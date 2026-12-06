@@ -145,3 +145,4 @@ Post one short message: the app's name, what it does in one sentence, the link, 
 - Never ask for the payment permission on load. Build `SignerManager` with `createProvider` returning `new HostProvider({ ..., requestChainSubmitPermission: false })` (and `new DevProvider(...)` for "dev"), then call `requestPermission({ tag: "ChainSubmit", value: undefined })` from `@parity/product-sdk-host` right before the first signature.
 - When the host connects but shares no account, tell the visitor to use "Sign in with Polkadot" at the top right of the page. Don't just say no account was shared.
 - Review at `https://<label>.paseo.li`, inside the host frame, at 500px and about 1280px wide, because that is what visitors see.
+- After a redeploy, paseo.li first shows the cached old version with a "New version available" banner. Press its Reload before judging the new build.
