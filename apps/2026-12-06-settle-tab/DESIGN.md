@@ -40,3 +40,4 @@ Tone: warm, a little playful, completely clear about money. It should feel like 
 - "Add me" showed before any account was shared: a `display` rule beat `hidden`. Fixed with a global `[hidden]` rule.
 - The host asked for the payment permission the moment the page loaded, before anyone wanted to pay. Now it's asked right before the first payment.
 - With no account shared, the chip now says to sign in with Polkadot at the top right.
+- Settle rows had 6 items on a 5-column grid, so amounts wrapped to a new line. Fixed the column count.
