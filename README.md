@@ -6,6 +6,6 @@ How each day's app is made is in [RECIPE.md](RECIPE.md).
 
 ## Sites so far
 
-| Date | App | What it does | Link |
-|---|---|---|---|
-| 2026-12-06 | Settle Tab | Split a shared bill, compute the fewest payments, pay your share in PAS from the Polkadot app | https://settle-tab-dec06.paseo.li |
+| Date | App | What it does | Look | Link |
+|---|---|---|---|---|
+| 2026-12-06 | Settle Tab | Split a shared bill, compute the fewest payments, pay your share in PAS from the Polkadot app | System font, Polkadot pink on warm off-white, single column of cards (made before the design bar) | https://settle-tab-dec06.paseo.li |
