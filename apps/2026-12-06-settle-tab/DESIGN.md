@@ -34,3 +34,9 @@ Tone: warm, a little playful, completely clear about money. It should feel like 
 - **Layout:** a single receipt column (max 560px) with a zig-zag torn edge, sections divided by dashed rules like a till slip. On desktop the receipt floats centred on the paper background with a soft shadow.
 - **Iconography:** no icon set; initial avatars in muted tints, an arrow glyph, and a rotated rubber-stamp PAID mark.
 - **Motion:** new line items print in (short slide and fade); the PAID stamp lands with a small scale-down thump. All motion off under prefers-reduced-motion.
+
+## Critique log (live, v1.1.0 → v1.2.0)
+- Quick-add form overflowed sideways at 500px: the amount input's natural width blew out the grid. Fixed with `minmax(0,1fr)` columns and full-width inputs.
+- "Add me" showed before any account was shared: a `display` rule beat `hidden`. Fixed with a global `[hidden]` rule.
+- The host asked for the payment permission the moment the page loaded, before anyone wanted to pay. Now it's asked right before the first payment.
+- With no account shared, the chip now says to sign in with Polkadot at the top right.

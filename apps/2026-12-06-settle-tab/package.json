@@ -1,6 +1,6 @@
 {
   "name": "settle-tab",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -14,7 +14,8 @@
     "@parity/product-sdk-signer": "0.17.12",
     "@parity/product-sdk-tx": "0.5.12",
     "polkadot-api": "3.3.0",
-    "rxjs": "^7.8.2"
+    "rxjs": "^7.8.2",
+    "@parity/product-sdk-host": "0.36.0"
   },
   "devDependencies": {
     "typescript": "^5.9.3",

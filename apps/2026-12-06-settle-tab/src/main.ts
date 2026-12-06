@@ -1,5 +1,6 @@
 import "./style.css";
-import { SignerManager, type SignerAccount } from "@parity/product-sdk-signer";
+import { SignerManager, HostProvider, DevProvider, type SignerAccount } from "@parity/product-sdk-signer";
+import { requestPermission } from "@parity/product-sdk-host";
 import { createChainClient } from "@parity/product-sdk-chain-client";
 import { paseo_asset_hub } from "@parity/product-sdk-descriptors/paseo-asset-hub";
 import { batchSubmitAndWatch, submitAndWatch } from "@parity/product-sdk-tx";
@@ -128,14 +129,23 @@ function openReview() {
   $<HTMLDialogElement>("review").showModal();
 }
 
+let canSubmit = false;
+
 async function pay() {
   $<HTMLDialogElement>("review").close();
   if (!me || !chain || busy) return;
   const m = mine();
   const status = $("pay-status");
   busy = true; updatePay();
-  status.textContent = "Approve the payment in the Polkadot app.";
+  status.className = "note";
   try {
+    if (!canSubmit) {
+      status.textContent = "Allow Settle Tab to send payments in the Polkadot app.";
+      const perm = await requestPermission({ tag: "ChainSubmit", value: undefined });
+      if (!perm.ok || !perm.value) throw new Error("payments weren't allowed in the Polkadot app");
+      canSubmit = true;
+    }
+    status.textContent = "Approve the payment in the Polkadot app.";
     const calls = m.map((t) => chain!.assetHub.tx.Balances.transfer_keep_alive({ dest: { type: "Id", value: person(t.to)!.addr! }, value: t.amount }));
     const onStatus = (s: string) => { if (s === "broadcasting") status.textContent = "Sending to Paseo…"; if (s === "in-block") status.textContent = "Included in a block. Finishing up…"; };
     const res = calls.length === 1
@@ -174,11 +184,17 @@ function setChip(on: boolean, text: string) {
 }
 
 async function connectHost() {
-  const manager = new SignerManager({ ss58Prefix: 0, dappName: "settle-tab", hostTimeout: 6000, maxRetries: 1 });
+  // Ask for the payment permission only when someone actually pays, not on load.
+  const manager = new SignerManager({
+    ss58Prefix: 0, dappName: "settle-tab", hostTimeout: 6000, maxRetries: 1,
+    createProvider: (type) => type === "host"
+      ? new HostProvider({ ss58Prefix: 0, maxRetries: 1, retryDelay: 500, dappName: "settle-tab", requestChainSubmitPermission: false })
+      : new DevProvider({ ss58Prefix: 0 }),
+  });
   const res = await manager.connect();
   if (!res.ok) { setChip(false, "Viewing in a browser · open in the Polkadot app to pay"); return; }
   const acct = await manager.getProductAccount(site.name, 0);
-  if (!acct.ok) { setChip(false, "Polkadot app didn't share an account"); return; }
+  if (!acct.ok) { setChip(false, "Sign in with Polkadot (top right) to pay from here"); return; }
   me = acct.value;
   setChip(true, "Connected to the Polkadot app");
   render();

@@ -138,3 +138,10 @@ Post one short message: the app's name, what it does in one sentence, the link, 
 - Deploys run on GitHub because the Claude cloud computer cannot reach Paseo servers. Build and validate locally; deploy only through the workflow.
 - Names are registered by the deploy tool's shared testnet account unless someone signs in with the Polkadot app.
 - The deploy tool may warn that DotNS is newer than the version it checked; that warning has been harmless so far.
+
+### Lessons from live reviews (apply every day)
+- Add `[hidden] { display: none !important; }` to the stylesheet. Any `display` rule on a button otherwise beats the `hidden` attribute, and controls that should be hidden show up.
+- Give every grid column `minmax(0, 1fr)` and every input `width: 100%; min-width: 0`. A bare `1fr` lets a number input's natural width push the page sideways on a phone.
+- Never ask for the payment permission on load. Build `SignerManager` with `createProvider` returning `new HostProvider({ ..., requestChainSubmitPermission: false })` (and `new DevProvider(...)` for "dev"), then call `requestPermission({ tag: "ChainSubmit", value: undefined })` from `@parity/product-sdk-host` right before the first signature.
+- When the host connects but shares no account, tell the visitor to use "Sign in with Polkadot" at the top right of the page. Don't just say no account was shared.
+- Review at `https://<label>.paseo.li`, inside the host frame, at 500px and about 1280px wide, because that is what visitors see.
