@@ -1,36 +1,140 @@
 # Daily recipe
 
-Goal: one new, genuinely useful small app per day that makes sense on Polkadot and uses the Polkadot app host (TrUAPI) through Parity's product SDK. Never repeat an idea already in the README table. Rotate across finance, social, games, tools, community, learning.
+Every morning one new app ships to the Paseo testnet bulletin chain and is announced with its link. The bar is simple and absolute: **every app must be beautiful, fully functional and top of the line**, the kind of thing a design-led product studio would be proud to put its name on. If a choice is between shipping on time and shipping something mediocre, make the app smaller, never worse.
 
-## Design bar
+Follow every section in order. Each section ends with checks; do not move on until every check passes. When this file says "must", there is no judgement call.
 
-Every site must look and feel like its own world-class product, not a variation of yesterday's. Design, UI and UX get as much effort as the code, every day.
+Reference implementation: `apps/2026-12-06-settle-tab` (read its `DESIGN.md` and `src/` before starting). Copy its tooling, never its look.
 
-Before writing any UI code:
+---
 
-1. **Research for this specific app.** Search the web for design and UX best practices for this kind of product (for example: bill splitting, habit tracking, voting, a puzzle game). Read at least four strong sources: respected design writing, platform guidelines (Apple HIG, Material), and two or three of the best-designed real products in the category. Note what they get right about flow, information hierarchy, empty states, feedback and trust. For anything that moves money or signs, research how good wallets and fintech apps confirm, show progress and recover from errors.
-2. **Write a design brief** in `apps/<dir>/DESIGN.md` before building: who it is for, the one job of each screen, the emotional tone, the key flows step by step, and the specific findings from the research with their source links.
-3. **Pick a distinct visual identity** and record it in the brief and the README table's Look column: a type pairing, a palette (light and dark), a layout idea, an iconography and illustration approach, and a motion style. Check the README table and don't reuse a previous day's fonts, palette or layout. Range widely: editorial, brutalist, playful, calm, retro, technical, luxurious, hand-made.
-4. **Self-host all assets.** Bundle fonts (for example with `@fontsource/*` packages) and images in the build; load nothing from third-party CDNs at runtime.
+## 1. Pick the idea (15 minutes)
 
-While building and before pushing:
+1. Read the README table. Never repeat an idea, a category two days running, or a look.
+2. Rotate categories: finance, social, games, productivity, community and governance, learning, creativity, health and habits, travel, local life.
+3. The idea must:
+   - solve one real, specific problem a person has today, stated in one sentence a non-crypto person understands;
+   - need the Polkadot app for something real: the person's product account, signing (transfers, remarks, batches), balances, or another host feature. A decorative wallet button does not count;
+   - work as a static site: no server of ours. State lives in the URL, in the host's local storage, or on chain;
+   - be finishable to a polished standard today. Cut scope, never quality.
+4. Write the one-sentence pitch and the single core action (for example "pay my share").
 
-- Mobile first, then make it great on desktop too. 16px minimum gutters, no sideways scroll, 44px touch targets.
-- Design every state: first-run and empty, loading, success, error, and outside the Polkadot app (read-only with a clear note).
-- Transaction UX: say what will be signed and what it costs before the approve prompt, show progress, and show a clear result with a way out of errors.
-- Accessibility: WCAG 2.2 AA contrast in both themes, real labels, visible focus, keyboard use, `prefers-reduced-motion` respected.
-- Micro-interactions and polish: considered spacing scale, type scale, transitions, and copy written in plain, friendly words.
-- **Critique pass:** build, then take screenshots at 390px and 1280px wide in light and dark (Playwright or a headless browser, if one is available), review them against the brief like a demanding design lead, and fix what falls short. Note the changes at the end of `DESIGN.md`.
+Checks: idea not in README; category differs from yesterday's; core action uses the host; static-only.
 
-## Steps
+## 2. Research (30 to 45 minutes, non-negotiable)
 
-1. Pick an idea not in the README table. It must work as a static site and use the host for something real: a product account and signing (transfers, remarks, batches), balances, statement store, or similar.
-2. Do the research, design brief and identity steps in "Design bar" above.
-3. Copy `apps/2026-12-06-settle-tab` to `apps/<YYYY-MM-DD>-<slug>` for its tooling only (package.json, tsconfig, vite.config.ts, the host and chain wiring in src/main.ts). Replace all of its markup, styles and copy with the new design. Keep the same pinned package versions unless a build needs a change.
-4. Choose the dotNS name: `<slug>-<mon><dd>.paseo`, all lowercase, base before the two digits at least 9 characters, ending in exactly two digits (for example `settle-tab-dec06.paseo`). Names of that shape need no personhood on Paseo.
-5. Write `site.json` (name, displayName, description) and `polkadot-app-deploy.config.ts` (same domain, icon `./icon.png`, app executable `./dist`). Make the icon with `python3 tools/make-icon.py apps/<dir>/icon.png <hexcolor> <slug>`.
-6. Host integration: `new SignerManager({ ss58Prefix: 0, dappName })`, `connect()`, then `getProductAccount(site.name, 0)`; sign with `account.getSigner()` through `submitAndWatch` / `batchSubmitAndWatch`. Connect to chains with `createChainClient({ chains: { assetHub: paseo_asset_hub } })` (only the chains used, to keep the upload small). The page must still work, read-only, outside the Polkadot app.
-7. Mobile first: 16px gutters, no sideways scroll, light and dark colours.
-8. `npm install`, `npm run build` must pass, and `npx -y @parity/polkadot-app-deploy@0.24.0 product validate polkadot-app-deploy.config.ts` must pass.
-9. Run the critique pass in "Design bar". Add the row to the README table, with its Look, commit `package-lock.json` (not node_modules or dist), push to main.
-10. Wait for the "Deploy site to Paseo" Actions run for that commit. On success, post the link. On failure, read the job log, fix, push again (at most two fixes), then report what failed.
+Search the web and read the pages themselves, not snippets. Cover all of:
+
+1. **The category:** two or more design critiques or case studies of the best products doing this job (for example for habits: Streaks, Finch; for polls: Doodle, Slido). What do they make effortless? What do people complain about?
+2. **Platform guidance:** the relevant parts of Apple's Human Interface Guidelines and Material Design for the controls you will use (sheets, lists, forms, buttons).
+3. **Money and signing** (whenever anything is signed): how good wallets and fintech apps present a transaction before approval, show progress and handle failure. Ledger's transaction design guidelines and Wise/Revolut-style confirmation flows are the baseline.
+4. **Visual inspiration:** at least three references for the look you are considering (type specimens, studios' sites, editorial design, posters). Name what you are taking from each.
+5. **Accessibility** for any unusual control (games, drag, canvas): the WAI-ARIA pattern for it.
+
+Record each finding with its source link in `DESIGN.md`. At least six sources; each finding must say what you will do because of it.
+
+Checks: six or more sources with links; each tied to a concrete decision.
+
+## 3. Design brief (`apps/<dir>/DESIGN.md`)
+
+Use these headings, all filled in:
+
+- **Who and what:** the person, the moment they use it, the one job, the emotional tone in three words.
+- **Screens and their one job:** every screen or section, each with one sentence.
+- **Key flows:** step by step, including first run, the core action, and recovery from every error.
+- **Research findings used:** finding, source link, decision.
+- **Visual identity:** type pairing, palette for light and dark with hex values, layout idea, iconography and illustration approach, motion style, and a name for the look.
+- **Critique log:** added in section 7.
+
+### Visual identity rules
+- A distinct look every day. Compare with the README Look column: no reused font family, no reused primary colour, no reused layout idea. Range across editorial, Swiss, brutalist, playful, calm, retro, technical, luxurious, hand-made, game-like.
+- Typography: one display face with character plus one workhorse (or a mono for numbers). Self-host with `@fontsource/*` packages, import only the weights used. A type scale of at most six sizes. Body text 16px minimum. Amounts and codes use tabular figures.
+- Colour: define every colour as a CSS custom property on `:root`; a full dark theme under `@media (prefers-color-scheme: dark)`; text contrast at least 4.5:1 (3:1 for large text and UI borders) in both themes. Check with a contrast calculation, not by eye. Status colours: success green, danger red, never colour alone (add a word or icon).
+- Spacing: a 4px-based scale (4, 8, 12, 16, 24, 32, 48). No arbitrary values.
+- Shape and depth: one radius family and one shadow style, used consistently.
+- Icons: inline SVG drawn for this app or a single consistent set bundled locally; no emoji as UI icons.
+- Motion: purposeful (state change, arrival, success), 150 to 400ms, ease-out; all off under `prefers-reduced-motion`.
+
+Checks: all headings filled; look differs from every previous row; palette contrast verified in both themes.
+
+## 4. Build
+
+1. Copy `apps/2026-12-06-settle-tab` to `apps/<YYYY-MM-DD>-<slug>`. Keep `package.json` pins, `tsconfig.json`, `vite.config.ts`. Delete its `index.html` body, `src/style.css`, copy and logic, then write the new app. Rename the package.
+2. dotNS name: `<slug>-<mon><dd>.paseo`, lowercase letters, digits and hyphens, the part before the final two digits at least 9 characters, ending in exactly two digits (for example `settle-tab-dec06.paseo`). This shape needs no personhood.
+3. `site.json`: `name`, `displayName`, `description` (one plain sentence).
+4. `polkadot-app-deploy.config.ts`: same `domain`, `displayName`, `description`, `icon: { path: "./icon.png", format: "png" }`, `executables: [{ kind: "app", path: "./dist", appVersion: [1, 0, 0] }]`.
+5. Icon: design it to match the look. 256 by 256 PNG. Draw it as SVG and rasterise, or use `python3 tools/make-icon.py apps/<dir>/icon.png <hex> <slug>` only as a fallback.
+6. Code structure: `src/main.ts` (wiring and events), pure logic in its own module(s) with no DOM, `src/style.css`. TypeScript strict, no `any` except where a library forces it.
+
+### Polkadot app integration (must)
+- `const manager = new SignerManager({ ss58Prefix: 0, dappName: "<slug>", hostTimeout: 6000, maxRetries: 1 })`, then `await manager.connect()`.
+- Product account: `await manager.getProductAccount(site.name, 0)`; sign with `account.getSigner()` via `submitAndWatch` (one call) or `batchSubmitAndWatch(calls, chain.assetHub, signer, { mode: "batch_all" })` (several).
+- Chains: `createChainClient({ chains: { assetHub: paseo_asset_hub } })` with only the chains used. Never `getChainAPI` (it bundles every network and bloats the upload).
+- PAS has 10 decimals. Do all money maths in `bigint` planck; never floats.
+- Outside the Polkadot app the page must still load fully, explain in one calm line that actions need the Polkadot app, and keep everything else usable.
+- Show the connection state in a small status chip: looking, connected (with balance where relevant), browser-only, or error.
+
+### Transaction UX (must, whenever anything is signed)
+- Before the approval prompt, a review sheet: an intent line ("Review payment · Paseo Asset Hub"), From (the product account), each recipient with name and shortened address, each amount, the total, a note that a network fee applies and that payments can't be undone. Cancel always visible.
+- During: "Approve in the Polkadot app", then "Sending to Paseo…", then "Included in a block…". Disable the action while busy.
+- After success: plain words with amount and recipient ("Paid 14.17 PAS to Ana") and block number; update all affected UI.
+- After failure: say nothing was sent (if true), the reason in plain words, and how to try again.
+
+### UX states (must, for every screen)
+- First run: an inviting empty state that explains the app in three short steps, with a one-tap sample or demo.
+- Loading: skeletons or a calm message; never a blank region.
+- Validation: inline, next to the field, as the person types where useful (addresses), in plain words.
+- Errors: what happened, what it means, what to do.
+- Success: a moment of delight (subtle motion), then the updated state.
+- Destructive actions: confirm, or offer undo.
+
+### Copy
+- Plain, warm, specific. Sentence case. No jargon ("product account" is fine in the review sheet only; elsewhere "your account"). No exclamation marks except in celebrations. Every button label starts with a verb.
+
+### Layout and responsiveness (must)
+- Mobile first at 360 to 430px wide, then 768px and 1280px. 16px minimum side gutters, safe-area insets, no horizontal scroll at any width.
+- Touch targets at least 44 by 44px. Primary action reachable by thumb on phones.
+- Desktop must feel designed, not stretched: constrained reading width, a composition that uses the space.
+
+### Accessibility (must)
+- Semantic HTML: landmarks, headings in order, real `<button>`, `<label>` for every field, `<dialog>` for sheets.
+- Visible focus style; everything works with a keyboard; focus moves into and out of dialogs correctly.
+- `aria-live` for status messages; `aria-label` for icon-only buttons.
+- Contrast as in section 3.
+
+### Performance (must)
+- No runtime requests to third-party hosts (fonts, images, analytics). Everything bundled.
+- Total `dist/` under 2 MB where possible; report it if bigger.
+- First paint must not wait on the chain or the host.
+
+Checks: `npm install` and `npm run build` succeed with zero TypeScript errors; `npx -y @parity/polkadot-app-deploy@0.24.0 product validate polkadot-app-deploy.config.ts` passes; pure logic tested with a quick script (`node --experimental-strip-types`) covering normal and edge cases (zero, one person, rounding, large numbers).
+
+## 5. Self-review against this checklist
+
+Go through every "must" in section 4 and tick it in the critique log. Anything not met gets fixed now.
+
+## 6. Ship
+
+1. Add the row to the README table (Date, App, What it does, Look, Link).
+2. Commit `package-lock.json`, never `node_modules` or `dist`. Commit message: what the app is in one line.
+3. Push to `main`. The "Deploy site to Paseo" workflow builds and deploys the newest changed app and checks the gateway answers HTTP 200.
+4. Wait for the run for your commit. If it fails, read the job log, fix, push again; at most three attempts, then report exactly what failed.
+
+## 7. Critique pass on the live site (must)
+
+1. Open `https://<label>.paseo.li` in a real browser (a local Playwright browser if one is available, otherwise the session's browser tool). Take screenshots at phone width and desktop width, in light and, if the browser allows, dark.
+2. Review them as a demanding design lead: hierarchy, alignment, spacing rhythm, type quality, colour, empty and filled states (load the sample), every state you can reach outside the host.
+3. Write what you found and changed in the critique log in `DESIGN.md`. Fix everything that falls short, bump `appVersion`, push, wait for the redeploy, and look again.
+
+Checks: no visual defect remains that you would point out in someone else's work.
+
+## 8. Report
+
+Post one short message: the app's name, what it does in one sentence, the link, and the look's name. Mention anything you could not verify (for example signing inside the Polkadot app itself).
+
+---
+
+### Known facts
+- Deploys run on GitHub because the Claude cloud computer cannot reach Paseo servers. Build and validate locally; deploy only through the workflow.
+- Names are registered by the deploy tool's shared testnet account unless someone signs in with the Polkadot app.
+- The deploy tool may warn that DotNS is newer than the version it checked; that warning has been harmless so far.
