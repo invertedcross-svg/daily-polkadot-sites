@@ -112,6 +112,7 @@ h2 { margin: 0; font: 26px/1.1 var(--serif); }
 .empty-title { font: 24px var(--serif); color: var(--ink); margin: 0 0 var(--s2); }
 .steps { text-align: left; display: inline-block; margin: 0; padding-left: 1.4em; }
 .steps li { padding: 2px 0; }
+.empty .pill { display: flex; margin: var(--s4) auto 0; }
 
 .settlements { list-style: none; padding: 0; margin: 0; }
 .settle { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--s2); padding: var(--s3); border-radius: 12px; }
@@ -175,8 +176,9 @@ h2 { margin: 0; font: 26px/1.1 var(--serif); }
   .layout { grid-template-columns: minmax(0, 7fr) minmax(340px, 5fr); gap: var(--s6); align-items: start; }
   .receipt { padding: var(--s6) 40px 40px; }
   .figure { font-size: 96px; }
-  .rail { position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow: auto; padding-bottom: var(--s2); }
 }
+/* Keep the actions in view only when the whole rail fits on screen. */
+@media (min-width: 960px) and (min-height: 820px) { .rail { position: sticky; top: 24px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 .quick-add input, .quick-add select { width: 100%; min-width: 0; }

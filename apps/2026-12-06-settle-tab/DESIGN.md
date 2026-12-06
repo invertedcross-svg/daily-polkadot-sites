@@ -46,3 +46,4 @@ Tone: warm, a little playful, completely clear about money. It should feel like 
 - **Phone (up to 719px):** one column. The receipt (total, who's in, items) comes first, then the add-item card right under the item list, then Settle up and sharing. The add form sits where new lines land, like writing the next line on a receipt.
 - **720 to 959px:** the same column, widened to 640px.
 - **Desktop (960px and up):** two columns, capped at 1120px. The receipt sits on the left (7 parts); on the right (5 parts) a sticky rail holds Add an item, Settle up and sharing, so the actions stay in view while the receipt grows. Top padding of 88px clears the host's floating bar.
+- Desktop review: the rail first got its own inner scrollbar when it was taller than the screen. Now it is sticky only on screens tall enough to show it whole. The sample button in the empty state now sits on its own line.

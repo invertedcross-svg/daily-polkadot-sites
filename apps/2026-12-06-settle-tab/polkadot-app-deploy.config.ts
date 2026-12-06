@@ -4,5 +4,5 @@ export default {
   displayName: "Settle Tab",
   description: "Split a shared bill and settle it in the fewest PAS payments.",
   icon: { path: "./icon.png", format: "png" },
-  executables: [{ kind: "app", path: "./dist", appVersion: [1, 3, 0] }],
+  executables: [{ kind: "app", path: "./dist", appVersion: [1, 3, 1] }],
 };
