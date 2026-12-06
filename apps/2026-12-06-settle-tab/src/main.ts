@@ -48,7 +48,7 @@ function renderSummary() {
   if (myId && tab.expenses.length) {
     const b = balances(tab.people, tab.expenses, tab.payments).get(myId) ?? 0n;
     if (b > 0n) { kick.textContent = "You're owed"; fig.classList.add("owed"); line.textContent = `Others will pay you back. Total spent ${formatPas(total)}.`; }
-    else if (b < 0n) { kick.textContent = "You owe"; fig.classList.add("owe"); line.textContent = `Settle up below in ${mine().length} payment${mine().length === 1 ? "" : "s"}.`; }
+    else if (b < 0n) { kick.textContent = "You owe"; fig.classList.add("owe"); line.textContent = `Settle up with ${mine().length} payment${mine().length === 1 ? "" : "s"}.`; }
     else { kick.textContent = "You're all square"; line.textContent = "Nothing left for you to pay or collect."; }
     fig.innerHTML = `${num(b < 0n ? -b : b)} <span class="unit">PAS</span>`;
     return;
@@ -57,7 +57,7 @@ function renderSummary() {
   fig.innerHTML = `${num(total)} <span class="unit">PAS</span>`;
   line.textContent = !tab.people.length ? "Add who's in and what was spent. We'll work out the fewest payments to square up."
     : !tab.expenses.length ? "Now add what each person paid."
-    : `${formatPas(total / BigInt(tab.people.length))} each across ${tab.people.length} people. Choose who you are below to see your part.`;
+    : `${formatPas(total / BigInt(tab.people.length))} each across ${tab.people.length} people. Choose who you are under Settle up to see your part.`;
 }
 
 function render() {

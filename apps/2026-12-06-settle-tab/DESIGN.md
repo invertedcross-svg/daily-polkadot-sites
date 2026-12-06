@@ -41,3 +41,8 @@ Tone: warm, a little playful, completely clear about money. It should feel like 
 - The host asked for the payment permission the moment the page loaded, before anyone wanted to pay. Now it's asked right before the first payment.
 - With no account shared, the chip now says to sign in with Polkadot at the top right.
 - Settle rows had 6 items on a 5-column grid, so amounts wrapped to a new line. Fixed the column count.
+
+## Layouts (v1.3.0)
+- **Phone (up to 719px):** one column. The receipt (total, who's in, items) comes first, then the add-item card right under the item list, then Settle up and sharing. The add form sits where new lines land, like writing the next line on a receipt.
+- **720 to 959px:** the same column, widened to 640px.
+- **Desktop (960px and up):** two columns, capped at 1120px. The receipt sits on the left (7 parts); on the right (5 parts) a sticky rail holds Add an item, Settle up and sharing, so the actions stay in view while the receipt grows. Top padding of 88px clears the host's floating bar.

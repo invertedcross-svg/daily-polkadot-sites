@@ -158,7 +158,25 @@ h2 { margin: 0; font: 26px/1.1 var(--serif); }
 .toast { position: fixed; left: 50%; bottom: max(var(--s5), env(safe-area-inset-bottom)); transform: translate(-50%, 20px); background: var(--ink); color: var(--receipt); padding: 10px 16px; border-radius: 999px; font-size: 14px; opacity: 0; pointer-events: none; transition: .2s; max-width: calc(100% - 32px); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-@media (min-width: 720px) { .page { padding-top: 48px; } .figure { font-size: 80px; } }
+/* ── Layout: one column on phones, receipt + sticky action rail on desktop ── */
+.layout { display: grid; gap: var(--s5); }
+.rail { display: grid; gap: var(--s4); align-content: start; }
+.panel { background: var(--receipt); border-radius: var(--r); box-shadow: var(--shadow); padding: var(--s5); }
+@media (max-width: 420px) { .panel { padding: var(--s5) var(--s4); } }
+.panel-h { margin-bottom: var(--s3); }
+.panel .quick-add { background: none; padding: 0; margin: 0; }
+.panel-share { box-shadow: none; background: transparent; padding: 0 var(--s2); }
+.receipt { margin-bottom: 10px; }
+@media (min-width: 720px) { .page { max-width: 640px; padding-top: 48px; } .figure { font-size: 80px; } }
+@media (min-width: 960px) {
+  /* The host's floating bar sits over the top of the page on desktop. */
+  .page { max-width: 1120px; padding: 88px var(--s6) var(--s6); }
+  .top { margin-bottom: var(--s5); }
+  .layout { grid-template-columns: minmax(0, 7fr) minmax(340px, 5fr); gap: var(--s6); align-items: start; }
+  .receipt { padding: var(--s6) 40px 40px; }
+  .figure { font-size: 96px; }
+  .rail { position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow: auto; padding-bottom: var(--s2); }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 .quick-add input, .quick-add select { width: 100%; min-width: 0; }

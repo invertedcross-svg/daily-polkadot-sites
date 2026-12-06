@@ -96,6 +96,16 @@ Checks: all headings filled; look differs from every previous row; palette contr
 - Touch targets at least 44 by 44px. Primary action reachable by thumb on phones.
 - Desktop must feel designed, not stretched: constrained reading width, a composition that uses the space.
 
+### Use of space on phone and desktop (must)
+Every site gets two deliberately designed layouts, not one layout that stretches or shrinks.
+- **Plan both in DESIGN.md first.** Under a "Layouts" heading, sketch in words what sits where at phone width (360 to 500px) and at desktop width (1280px and up), and why. Name what is primary at each size.
+- **Phone:** one column, the main content and main action in the first screen, nothing important below a long scroll of secondary material. Dense but calm: group related controls, no lone controls on full-width rows when they could share a row, no decorative blocks that push the content down. Leave room at the bottom for the host's bar.
+- **Desktop (960px and up):** use the width with a real composition, such as content plus a sticky side rail for actions, a two or three column grid, or a split view of list and detail. A single narrow column floating in empty space fails. Keep text lines at 45 to 75 characters by limiting column width, not the whole page. Cap the page at about 1100 to 1280px and centre it.
+- **Between sizes (720 to 959px):** a wider single column or a two column grid; check it does not look like a stretched phone.
+- **Host chrome:** on desktop paseo.li floats its bar over the top centre of the page, so leave about 88px at the top and set sticky offsets below it. On phones its bar sits at the bottom.
+- **Use CSS grid with `minmax(0, 1fr)` tracks** and switch layouts with media or container queries. Never let a fixed-width element set the page width.
+- **Checks:** screenshots of the live page at 500px and at 1280px wide, empty and filled (sample loaded), both in the critique log. At 1280px, the eye should not see a large unused band beside a narrow column; at 500px, the main action should be reachable without hunting. If either fails, redesign that layout before reporting.
+
 ### Accessibility (must)
 - Semantic HTML: landmarks, headings in order, real `<button>`, `<label>` for every field, `<dialog>` for sheets.
 - Visible focus style; everything works with a keyboard; focus moves into and out of dialogs correctly.
@@ -122,11 +132,11 @@ Go through every "must" in section 4 and tick it in the critique log. Anything n
 
 ## 7. Critique pass on the live site (must)
 
-1. Open `https://<label>.paseo.li` in a real browser (a local Playwright browser if one is available, otherwise the session's browser tool). Take screenshots at phone width and desktop width, in light and, if the browser allows, dark.
+1. Open `https://<label>.paseo.li` in a real browser (a local Playwright browser if one is available, otherwise the session's browser tool). Take screenshots at 500px and 1280px wide, empty and with sample data, in light and, if the browser allows, dark.
 2. Review them as a demanding design lead: hierarchy, alignment, spacing rhythm, type quality, colour, empty and filled states (load the sample), every state you can reach outside the host.
 3. Write what you found and changed in the critique log in `DESIGN.md`. Fix everything that falls short, bump `appVersion`, push, wait for the redeploy, and look again.
 
-Checks: no visual defect remains that you would point out in someone else's work.
+Checks: no visual defect remains that you would point out in someone else's work, and both layouts pass the use-of-space checks in section 4.
 
 ## 8. Report
 

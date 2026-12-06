@@ -16,6 +16,7 @@
       <div id="host" class="chip" role="status" aria-live="polite"><span class="dot"></span><span class="chip-text">Looking for the Polkadot app…</span></div>
     </header>
 
+    <div class="layout">
     <main id="receipt" class="receipt">
       <section class="summary" aria-live="polite">
         <p id="summary-kicker" class="kicker">Tonight's tab</p>
@@ -38,6 +39,24 @@
 
       <section aria-labelledby="items-h">
         <div class="section-head"><h2 id="items-h">Items</h2></div>
+        <ol id="items" class="items" aria-label="Items on this tab"></ol>
+        <div id="totals" class="totals"></div>
+        <div id="empty" class="empty">
+          <p class="empty-title">A clean slate</p>
+          <ol class="steps">
+            <li>Add everyone who's in.</li>
+            <li>Log what each person paid.</li>
+            <li>Settle up in as few payments as possible.</li>
+          </ol>
+          <button id="sample" class="pill" type="button">Try a sample tab</button>
+        </div>
+      </section>
+      <div class="tear" aria-hidden="true"></div>
+    </main>
+
+    <aside class="rail" aria-label="Add and settle">
+      <section class="panel" aria-labelledby="add-h">
+        <h2 id="add-h" class="panel-h">Add an item</h2>
         <form id="expense-form" class="quick-add" autocomplete="off" novalidate>
           <label class="amount-field">
             <span class="sr">Amount in PAS</span>
@@ -52,23 +71,10 @@
           <p id="expense-error" class="field-error" role="alert"></p>
           <button class="btn btn-ink" type="submit">Add item</button>
         </form>
-        <ol id="items" class="items" aria-label="Items on this tab"></ol>
-        <div id="totals" class="totals"></div>
-        <div id="empty" class="empty">
-          <p class="empty-title">A clean slate</p>
-          <ol class="steps">
-            <li>Add everyone who's in.</li>
-            <li>Log what each person paid.</li>
-            <li>Settle up in as few payments as possible.</li>
-          </ol>
-          <button id="sample" class="pill" type="button">Try a sample tab</button>
-        </div>
       </section>
 
-      <hr class="rule" />
-
-      <section aria-labelledby="settle-h">
-        <div class="section-head"><h2 id="settle-h">Settle up</h2></div>
+      <section class="panel panel-settle" aria-labelledby="settle-h">
+<h2 id="settle-h" class="panel-h">Settle up</h2>
         <ul id="settlements" class="settlements" aria-label="Payments to settle the tab"></ul>
         <div class="me-row">
           <label for="me">I am</label>
@@ -78,15 +84,13 @@
         <p id="pay-status" class="note" role="status" aria-live="polite"></p>
       </section>
 
-      <hr class="rule" />
-
-      <section class="share">
+      <section class="panel panel-share share">
         <button id="copy" class="pill" type="button">Copy link to this tab</button>
         <button id="reset" class="link-btn muted" type="button">Start a new tab</button>
         <p class="note">The whole tab lives in the link. Nothing is stored on a server.</p>
       </section>
-      <div class="tear" aria-hidden="true"></div>
-    </main>
+    </aside>
+    </div>
 
     <footer class="foot">Paseo testnet. PAS has no real value.</footer>
   </div>
