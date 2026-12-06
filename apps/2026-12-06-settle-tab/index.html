@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settle Tab</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Settle Tab</h1>
+    <p class="sub">Split a shared bill, see who owes whom in the fewest payments, and settle up in PAS from the Polkadot app.</p>
+    <div id="host" class="host">Checking for the Polkadot app…</div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>People</h2>
+      <p class="hint">Add everyone on the tab. A Paseo address lets others pay them directly.</p>
+      <form id="person-form" class="row">
+        <input id="person-name" placeholder="Name" required maxlength="24" />
+        <input id="person-addr" placeholder="Paseo address (optional)" />
+        <button type="submit">Add</button>
+      </form>
+      <button id="add-me" class="ghost" hidden>Add me with my app address</button>
+      <ul id="people" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Expenses</h2>
+      <form id="expense-form" class="row">
+        <input id="expense-what" placeholder="What for" required maxlength="40" />
+        <input id="expense-amount" type="number" min="0" step="0.01" placeholder="PAS" required />
+        <select id="expense-payer" required></select>
+        <button type="submit">Add</button>
+      </form>
+      <ul id="expenses" class="list"></ul>
+      <p id="total" class="hint"></p>
+    </section>
+
+    <section class="card">
+      <h2>Settle up</h2>
+      <p class="hint">The fewest payments that square everyone, split evenly.</p>
+      <ul id="settlements" class="list"></ul>
+      <div class="row">
+        <label for="me" class="grow">I am</label>
+        <select id="me"></select>
+      </div>
+      <button id="pay" class="primary" disabled>Pay my share</button>
+      <p id="pay-status" class="hint" role="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Share this tab</h2>
+      <p class="hint">The whole tab lives in the link. Nothing is stored on a server.</p>
+      <div class="row">
+        <button id="copy">Copy link</button>
+        <button id="reset" class="ghost">Start a new tab</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Runs on the Paseo testnet. PAS has no real value.</footer>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
