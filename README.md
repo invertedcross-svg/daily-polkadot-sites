@@ -8,4 +8,4 @@ How each day's app is made is in [RECIPE.md](RECIPE.md).
 
 | Date | App | What it does | Look | Link |
 |---|---|---|---|---|
-| 2026-12-06 | Settle Tab | Split a shared bill, compute the fewest payments, pay your share in PAS from the Polkadot app | System font, Polkadot pink on warm off-white, single column of cards (made before the design bar) | https://settle-tab-dec06.paseo.li |
+| 2026-12-06 | Settle Tab | Split a shared bill, compute the fewest payments, pay your share in PAS from the Polkadot app | Receipt: Instrument Serif and IBM Plex Mono on till-paper cream, torn-edge receipt, PAID stamp | https://settle-tab-dec06.paseo.li |

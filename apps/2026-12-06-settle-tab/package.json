@@ -1,12 +1,14 @@
 {
   "name": "settle-tab",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@parity/product-sdk-chain-client": "0.13.12",
     "@parity/product-sdk-descriptors": "0.14.0",
     "@parity/product-sdk-signer": "0.17.12",
