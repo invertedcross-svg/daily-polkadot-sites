@@ -2,7 +2,7 @@
 
 A new small app every morning, built for the Polkadot app (TrUAPI host) and published on the Paseo testnet bulletin chain. Each app lives in `apps/<date>-<slug>/`; pushing one runs `.github/workflows/deploy.yml`, which builds it and deploys it with Parity's `polkadot-app-deploy` to `https://<name>.paseo.li`.
 
-How each day's app is made is in [RECIPE.md](RECIPE.md).
+How each day's app is made is in [RECIPE.md](RECIPE.md). When an app needs a smart contract, its Solidity lives in `apps/<date>-<slug>/contracts/` and `.github/workflows/contracts.yml` compiles it and deploys it to Paseo Asset Hub (see `tools/contracts`).
 
 ## Sites so far
 

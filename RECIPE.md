@@ -15,11 +15,13 @@ Reference implementation: `apps/2026-12-06-settle-tab` (read its `DESIGN.md` and
 3. The idea must:
    - solve one real, specific problem a person has today, stated in one sentence a non-crypto person understands;
    - need the Polkadot app for something real: the person's product account, signing (transfers, remarks, batches), balances, or another host feature. A decorative wallet button does not count;
-   - work as a static site: no server of ours. State lives in the URL, in the host's local storage, or on chain;
+   - work as a static site: no server of ours. State lives in the URL, in the host's local storage, or on chain, including in a smart contract written and deployed for the site (section 4b);
    - be finishable to a polished standard today. Cut scope, never quality.
 4. Write the one-sentence pitch and the single core action (for example "pay my share").
 
 Checks: idea not in README; category differs from yesterday's; core action uses the host; static-only.
+
+Decide here whether the site needs a smart contract. Use one when it makes the product genuinely better: state shared between visitors (a board, a registry, a leaderboard), or rules that code should enforce rather than trust (escrow, voting, commitments, turn-based games). Never add one as decoration, and never when a remark, a transfer or the URL already does the job. If you use one, the contract is part of the product and is held to the same bar as the interface.
 
 ## 2. Research (30 to 45 minutes, non-negotiable)
 
@@ -120,13 +122,43 @@ Every site gets two deliberately designed layouts, not one layout that stretches
 
 Checks: `npm install` and `npm run build` succeed with zero TypeScript errors; `npx -y @parity/polkadot-app-deploy@0.24.0 product validate polkadot-app-deploy.config.ts` passes; pure logic tested with a quick script (`node --experimental-strip-types`) covering normal and edge cases (zero, one person, rounding, large numbers).
 
+## 4b. Smart contract (only when section 1 chose one)
+
+Paseo Asset Hub runs Solidity contracts through pallet-revive, which executes standard EVM bytecode. The repo has a working pipeline in `tools/contracts` and `.github/workflows/contracts.yml`; it was proven on 2026-12-07 by deploying `tools/contracts/example` (Tally), writing to it and reading it back.
+
+### Write it
+1. Put the source in `apps/<dir>/contracts/<Name>.sol`, Solidity `^0.8.28`, one contract per job, as small as the product allows.
+2. **No owner and no admin powers.** The deployer is the public dev account Alice, whose key anyone has, so nothing may depend on who deployed it: no `onlyOwner`, no upgrade proxy, no pause switch, no `selfdestruct`, no withdraw-to-deployer.
+3. Every rule the product promises is enforced in the contract, not only in the interface. Use custom errors with names that read as plain reasons (`error AlreadyVoted();`), and map each to plain words in the site.
+4. Emit an event for every state change, and give the site view functions that return exactly what each screen shows (paged when lists can grow). Reading past events from the host is not proven, so screens must not depend on them.
+5. No unbounded loops over growing storage in a write. Checks, then effects, then interactions. If the contract holds PAS, every holder must be able to withdraw their own share with no one's help.
+6. Compile locally before deploying: `cd tools/contracts && npm ci && cd ../.. && node tools/contracts/compile.mjs apps/<dir>`. Zero errors, and read every warning.
+7. Review it against this list and write the review in DESIGN.md under "Contract": who can call each function, what each can change, what happens with zero, one and many users, and how each error reaches the person.
+
+### Deploy it
+1. Push the branch with the contract, then start the workflow (the cloud computer cannot reach Paseo; the workflow can):
+   `gh api -X POST repos/invertedcross-svg/daily-polkadot-sites/actions/workflows/contracts.yml/dispatches -f ref=<branch> -f 'inputs[dir]=apps/<dir>' -f 'inputs[contract]=<Name>' -f 'inputs[args]=[...]' -f 'inputs[send_fn]=<core write>' -f 'inputs[send_args]=[...]' -f 'inputs[check_fn]=<view>' -f 'inputs[check_args]=[...]'`
+2. Always use `send_fn` and `check_fn` to run the core action once and read its result back: the deploy is not done until the log shows the write and the expected value.
+3. Wait for the run, read its job log, then `git pull` the branch: the workflow commits `apps/<dir>/contracts/deployments.json` (address, block, deployer) and `contracts/build/<Name>.json` (ABI, bytecode). Redeploying gives a new address and empty state, so deploy once the contract is final.
+4. If it fails, read the log, fix, and retry; at most three attempts, then report exactly what failed and ship the site without the contract only if it still works fully.
+
+### Use it from the site
+- Import the address from `../contracts/deployments.json` and the ABI from `../contracts/build/<Name>.json`. Encode and decode with `viem` (`encodeFunctionData`, `decodeFunctionResult`, `decodeErrorResult`), imported by name so the bundle stays small.
+- Read with a dry run: `api.apis.ReviveApi.call(origin, address, 0n, undefined, undefined, data)`, where `origin` is the person's account (or the deployer's SS58 when nobody is signed in). Check `result.success`, treat `result.value.flags & 1` as a revert, and decode the error into plain words.
+- Write with `api.tx.Revive.call({ dest, value, data, weight_limit, storage_deposit_limit })`, taking the weight and deposit from that dry run plus 30% headroom (see `tools/contracts/call.mjs`), and submit it with `submitAndWatch` like any other transaction. Always dry-run first and stop with a plain message if it would revert, so nobody signs a call that will fail.
+- Accounts are mapped automatically on this network (`Revive.AutoMap` is on), so no `map_account` step is needed. `msg.sender` is the account's 20-byte address, `deriveH160(publicKey)` from `@parity/product-sdk-address`; verify this matches on the first live write and note the result under Known facts.
+- The review sheet names the contract in plain words ("Tide board contract", short address), says what the call will do ("Adds your vote for Option B"), any PAS sent, the network fee and any storage deposit, and that it can't be undone. Progress and failure copy follow the Transaction UX rules.
+- Outside the Polkadot app the site cannot reach the chain at all, so it shows what it can and says in one calm line that live data needs the Polkadot app.
+
+Checks: contract compiled with zero errors and reviewed in DESIGN.md; no owner or admin powers; deployed with a logged write and read; `deployments.json` committed; every revert reaches the person as plain words.
+
 ## 5. Self-review against this checklist
 
-Go through every "must" in section 4 and tick it in the critique log. Anything not met gets fixed now.
+Go through every "must" in section 4 (and 4b when there is a contract) and tick it in the critique log. Anything not met gets fixed now.
 
 ## 6. Ship
 
-1. Add the row to the README table (Date, App, What it does, Look, Link).
+1. Add the row to the README table (Date, App, What it does, Look, Link). If the site has a contract, say so in What it does and deploy the contract (section 4b) before pushing the site.
 2. Commit `package-lock.json`, never `node_modules` or `dist`. Commit message: what the app is in one line.
 3. Push to `main`. The "Deploy site to Paseo" workflow builds and deploys the newest changed app and checks the gateway answers HTTP 200.
 4. Wait for the run for your commit. If it fails, read the job log, fix, push again; at most three attempts, then report exactly what failed.
@@ -149,6 +181,9 @@ Post one short message: the app's name, what it does in one sentence, the link, 
 - Deploys run on GitHub because the Claude cloud computer cannot reach Paseo servers. Build and validate locally; deploy only through the workflow.
 - Names are registered by the deploy tool's shared testnet account unless someone signs in with the Polkadot app.
 - The deploy tool may warn that DotNS is newer than the version it checked; that warning has been harmless so far.
+- Sites run on the Paseo Next network (`paseo-next-v2`). Its Asset Hub is `wss://paseo-asset-hub-next-rpc.polkadot.io`; contracts and DotNS live there, and Alice is funded on it.
+- The contracts workflow commits back to the branch it ran on, so `git pull` before pushing again or the push is rejected.
+- Calling a contract from inside the Polkadot app has not been tried yet. The first site that does it must confirm reads and writes work in the host and record what it learned here.
 
 ### Lessons from live reviews (apply every day)
 - Add `[hidden] { display: none !important; }` to the stylesheet. Any `display` rule on a button otherwise beats the `hidden` attribute, and controls that should be hidden show up.
