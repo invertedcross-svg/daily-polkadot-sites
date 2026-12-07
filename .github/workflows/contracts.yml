@@ -1,0 +1,84 @@
+name: Deploy contract to Paseo
+
+# Compiles the Solidity in <dir>/contracts with solc, deploys one contract to Paseo (Next)
+# Asset Hub through pallet-revive as the public dev account Alice, smoke-tests it with a
+# read call, and commits the address to <dir>/contracts/deployments.json on the same branch.
+on:
+  workflow_dispatch:
+    inputs:
+      dir:
+        description: "Folder holding contracts/, e.g. apps/2026-12-08-my-app"
+        required: true
+      contract:
+        description: "Contract name to deploy"
+        required: true
+      args:
+        description: "Constructor arguments as a JSON array"
+        required: false
+        default: "[]"
+      check_fn:
+        description: "Optional view function to call after deploying"
+        required: false
+        default: ""
+      check_args:
+        description: "Arguments for the check, as a JSON array"
+        required: false
+        default: "[]"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paseo-contracts
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DIR: ${{ inputs.dir }}
+      CONTRACT: ${{ inputs.contract }}
+      ARGS: ${{ inputs.args }}
+      CHECK_FN: ${{ inputs.check_fn }}
+      CHECK_ARGS: ${{ inputs.check_args }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check inputs
+        run: |
+          [[ "$DIR" =~ ^(apps/[a-z0-9-]+|tools/contracts/example)$ ]] || { echo "Bad dir: $DIR"; exit 1; }
+          [[ "$CONTRACT" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || { echo "Bad contract name: $CONTRACT"; exit 1; }
+          [[ -z "$CHECK_FN" || "$CHECK_FN" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || { echo "Bad check function: $CHECK_FN"; exit 1; }
+          echo "$ARGS" | jq -e 'type == "array"' >/dev/null || { echo "args must be a JSON array"; exit 1; }
+          echo "$CHECK_ARGS" | jq -e 'type == "array"' >/dev/null || { echo "check_args must be a JSON array"; exit 1; }
+
+      - name: Install tools
+        working-directory: tools/contracts
+        run: npm ci --no-audit --no-fund
+
+      - name: Compile
+        run: node tools/contracts/compile.mjs "$DIR"
+
+      - name: Deploy
+        run: |
+          node tools/contracts/deploy.mjs "$DIR" "$CONTRACT" "$ARGS" || {
+            echo "First attempt failed, retrying in 30s"; sleep 30
+            node tools/contracts/deploy.mjs "$DIR" "$CONTRACT" "$ARGS"
+          }
+
+      - name: Smoke test
+        if: inputs.check_fn != ''
+        run: node tools/contracts/call.mjs "$DIR" "$CONTRACT" "$CHECK_FN" "$CHECK_ARGS" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the address
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DIR/contracts/deployments.json" "$DIR/contracts/build"
+          git commit -m "Deploy $CONTRACT for $DIR to Paseo"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

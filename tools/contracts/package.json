@@ -1,0 +1,19 @@
+{
+  "name": "daily-sites-contracts",
+  "private": true,
+  "type": "module",
+  "description": "Compile Solidity with solc and deploy it to Paseo (Next) Asset Hub through pallet-revive. Runs in GitHub Actions; the Claude cloud computer cannot reach Paseo.",
+  "scripts": {
+    "compile": "node compile.mjs",
+    "deploy": "node deploy.mjs",
+    "call": "node call.mjs"
+  },
+  "dependencies": {
+    "@parity/product-sdk-address": "0.3.1",
+    "@parity/product-sdk-descriptors": "0.14.0",
+    "@parity/product-sdk-tx": "0.5.12",
+    "polkadot-api": "3.3.0",
+    "solc": "0.8.28",
+    "viem": "2.58.10"
+  }
+}
