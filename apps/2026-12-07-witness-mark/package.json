@@ -1,21 +1,21 @@
 {
   "name": "witness-mark",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
+    "@fontsource/bodoni-moda": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@parity/product-sdk-chain-client": "0.13.12",
     "@parity/product-sdk-descriptors": "0.14.0",
+    "@parity/product-sdk-host": "0.36.0",
     "@parity/product-sdk-signer": "0.17.12",
     "@parity/product-sdk-tx": "0.5.12",
     "polkadot-api": "3.3.0",
-    "rxjs": "^7.8.2",
-    "@parity/product-sdk-host": "0.36.0",
-    "@fontsource/unbounded": "^5.3.1",
-    "@fontsource/jetbrains-mono": "^5.3.1"
+    "rxjs": "^7.8.2"
   },
   "devDependencies": {
     "typescript": "^5.9.3",

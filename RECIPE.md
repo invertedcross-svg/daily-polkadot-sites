@@ -48,6 +48,7 @@ Use these headings, all filled in:
 
 ### Visual identity rules
 - A distinct look every day. Compare with the README Look column: no reused font family, no reused primary colour, no reused layout idea. Range across editorial, Swiss, brutalist, playful, calm, retro, technical, luxurious, hand-made, game-like.
+- **Never use the Unbounded font**, in any site, for any role (display, body or icon). This is the owner's rule, not a judgement call.
 - Typography: one display face with character plus one workhorse (or a mono for numbers). Self-host with `@fontsource/*` packages, import only the weights used. A type scale of at most six sizes. Body text 16px minimum. Amounts and codes use tabular figures.
 - Colour: define every colour as a CSS custom property on `:root`; a full dark theme under `@media (prefers-color-scheme: dark)`; text contrast at least 4.5:1 (3:1 for large text and UI borders) in both themes. Check with a contrast calculation, not by eye. Status colours: success green, danger red, never colour alone (add a word or icon).
 - Spacing: a 4px-based scale (4, 8, 12, 16, 24, 32, 48). No arbitrary values.
@@ -55,7 +56,7 @@ Use these headings, all filled in:
 - Icons: inline SVG drawn for this app or a single consistent set bundled locally; no emoji as UI icons.
 - Motion: purposeful (state change, arrival, success), 150 to 400ms, ease-out; all off under `prefers-reduced-motion`.
 
-Checks: all headings filled; look differs from every previous row; palette contrast verified in both themes.
+Checks: all headings filled; look differs from every previous row; no Unbounded anywhere (`grep -ri unbounded apps/<dir>` finds nothing outside `node_modules`); palette contrast verified in both themes.
 
 ## 4. Build
 

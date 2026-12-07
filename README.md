@@ -9,4 +9,4 @@ How each day's app is made is in [RECIPE.md](RECIPE.md).
 | Date | App | What it does | Look | Link |
 |---|---|---|---|---|
 | 2026-12-06 | Settle Tab | Split a shared bill, compute the fewest payments, pay your share in PAS from the Polkadot app | Receipt: Instrument Serif and IBM Plex Mono on till-paper cream, torn-edge receipt, PAID stamp | https://settle-tab-dec06.paseo.li |
-| 2026-12-07 | Witness Mark | Prove a file existed today without sharing it: fingerprint it on your device, seal the fingerprint on Paseo, keep a certificate anyone can check | Intaglio: Unbounded and JetBrains Mono, security-print certificate with a guilloché rosette drawn from each fingerprint, ultramarine on cool paper | https://witness-mark-dec07.paseo.li |
+| 2026-12-07 | Witness Mark | Prove a file existed today without sharing it: fingerprint it on your device, seal the fingerprint on Paseo, keep a certificate anyone can check | Intaglio: Bodoni Moda and JetBrains Mono, security-print certificate with a guilloché rosette drawn from each fingerprint, ultramarine on cool paper | https://witness-mark-dec07.paseo.li |
