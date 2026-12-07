@@ -39,7 +39,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .skip:focus { left: var(--s4); top: var(--s4); background: var(--sheet); padding: var(--s2) var(--s3); border-radius: var(--r-sm); z-index: 10; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: var(--r-sm); }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.break { overflow-wrap: anywhere; }
+.break { overflow-wrap: anywhere; word-break: break-all; }
 .ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ── Page ── */
@@ -70,7 +70,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .cert-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s4); align-items: start; }
 .kicker { margin: 0 0 var(--s2); font: 500 var(--t1)/1.3 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
 .cert-title { margin: 0; font: 700 var(--t5)/1.15 var(--display); letter-spacing: -.015em; overflow-wrap: anywhere; }
-.cert[data-state="empty"] .cert-title { color: var(--muted); font-weight: 500; }
+.cert[data-state="empty"] .cert-title { color: var(--muted); font-weight: 500; font-size: var(--t5); max-width: 16ch; }
 .badge { display: inline-flex; align-items: center; gap: 6px; margin: var(--s3) 0 0; padding: 4px 10px; border-radius: 999px; font: 500 var(--t1)/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; background: var(--tint); color: var(--muted); }
 .cert[data-state="draft"] .badge { background: color-mix(in srgb, var(--violet) 14%, transparent); color: var(--ink); }
 .cert[data-state="sealed"] .badge { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ink); }
@@ -81,7 +81,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .emblem { position: relative; width: 112px; height: 112px; }
 .rosette { width: 100%; height: 100%; display: block; }
 .rosette path { fill: none; stroke: url(#ink-rainbow); stroke-width: .55; vector-effect: non-scaling-stroke; }
-.cert[data-state="empty"] .rosette path { stroke: var(--field); opacity: .55; }
+.cert[data-state="empty"] .rosette path { stroke: var(--field); opacity: .45; }
 .rosette.draw path { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: draw 400ms ease-out forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .stamp { position: absolute; right: -10px; bottom: -14px; width: 76px; height: 76px; border-radius: 50%; border: 2px solid var(--ok); outline: 1px solid var(--ok); outline-offset: -6px; background: color-mix(in srgb, var(--sheet) 82%, transparent); color: var(--ok); display: grid; place-content: center; text-align: center; transform: rotate(-12deg); font: 500 9px/1.2 var(--display); text-transform: uppercase; letter-spacing: .1em; }
@@ -213,6 +213,15 @@ h2 { margin: 0; font: 500 var(--t4)/1.2 var(--display); letter-spacing: -.01em; 
 
 .toast { position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 999px; font-size: var(--t2); transition: opacity 200ms ease-out, transform 200ms ease-out; z-index: 20; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.fp-line { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: var(--s3); align-items: center; padding: var(--s2) var(--s3); border-radius: 10px; background: var(--tint); color: var(--ink); text-decoration: none; min-height: 56px; }
+.fp-line svg { width: 40px; height: 40px; }
+.fp-line svg path { fill: none; stroke: url(#ink-rainbow); stroke-width: .5; vector-effect: non-scaling-stroke; }
+.fp-text { display: grid; min-width: 0; }
+.fp-k { font-weight: 600; font-size: var(--t2); }
+.fp-text .mono { font-size: var(--t1); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fp-go { font-size: var(--t2); font-weight: 600; color: var(--blue); }
+@media (min-width: 960px) { .fp-line { display: none !important; } }
 
 /* ── Small phones ── */
 @media (max-width: 420px) {

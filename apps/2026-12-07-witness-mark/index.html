@@ -58,11 +58,11 @@
             </header>
 
             <div id="cert-empty" class="cert-empty">
-              <p class="lede">Prove a file existed today, without showing it to anyone.</p>
-              <ol class="steps">
-                <li><b>Choose a file.</b> It's fingerprinted here, on your device. Nothing is uploaded.</li>
-                <li><b>Seal it on Paseo.</b> The Polkadot app records only the fingerprint, with the time.</li>
-                <li><b>Keep the certificate.</b> With the original file, anyone can check it later.</li>
+              <p id="empty-lede" class="lede">Prove a file existed today, without showing it to anyone.</p>
+              <ol id="empty-steps" class="steps">
+                <li><span><b>Choose a file.</b> It's fingerprinted here, on your device. Nothing is uploaded.</span></li>
+                <li><span><b>Seal it on Paseo.</b> The Polkadot app records only the fingerprint, with the time.</span></li>
+                <li><span><b>Keep the certificate.</b> With the original file, anyone can check it later.</span></li>
               </ol>
             </div>
 
@@ -110,7 +110,7 @@
 
             <div id="text-box" class="text-box" hidden>
               <label class="label" for="seal-text">Text to seal</label>
-              <textarea id="seal-text" rows="5" placeholder="An idea, a lyric, a plan. Only its fingerprint goes on chain."></textarea>
+              <textarea id="seal-text" rows="4" placeholder="An idea, a lyric, a plan. Only its fingerprint goes on chain."></textarea>
               <div class="row-between">
                 <button id="sample" class="link-btn" type="button">Use a sample text</button>
                 <button id="use-file" class="link-btn" type="button">Choose a file instead</button>
@@ -124,6 +124,8 @@
             </div>
 
             <div id="seal-progress" class="progress" role="progressbar" aria-label="Fingerprinting" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
+
+            <a id="seal-fp" class="fp-line" href="#cert" hidden><svg id="seal-fp-rosette" viewBox="0 0 200 200" aria-hidden="true"></svg><span class="fp-text"><span class="fp-k">Fingerprint ready</span><span id="seal-fp-hex" class="mono"></span></span><span class="fp-go">View certificate</span></a>
 
             <div class="field">
               <label class="label" for="seal-title">Title on the certificate <span class="opt">optional</span></label>

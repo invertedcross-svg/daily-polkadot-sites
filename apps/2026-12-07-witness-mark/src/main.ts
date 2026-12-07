@@ -22,6 +22,8 @@ let chain: Awaited<ReturnType<typeof openChain>> | null = null;
 let free: bigint | null = null;
 let canSubmit = false;
 let busy = false;
+/** in a browser, in the host without an account, or signed in */
+let hostState: "browser" | "no-account" | "ready" = "browser";
 
 type Mode = "seal" | "check";
 let mode: Mode = "seal";
@@ -65,7 +67,7 @@ async function fingerprintFile(file: File, bar: HTMLElement): Promise<string> {
 
 // ── Rendering ──
 function drawRosette(svg: SVGElement, sha: string | null, animate = false) {
-  const r = rosette(sha ?? "0".repeat(64), 200, sha ? 18 : 10);
+  const r = rosette(sha ?? PLACEHOLDER, 200, sha ? 18 : 12);
   svg.innerHTML = r.paths.map((d) => `<path d="${d}"/>`).join("");
   svg.classList.remove("draw");
   if (animate) { void svg.getBoundingClientRect(); svg.classList.add("draw"); }
@@ -73,7 +75,16 @@ function drawRosette(svg: SVGElement, sha: string | null, animate = false) {
 const miniRosette = (sha: string) => `<svg viewBox="0 0 200 200" aria-hidden="true">${rosette(sha, 200, 10, 360).paths.map((d) => `<path d="${d}"/>`).join("")}</svg>`;
 const when = (ms: number) => new Date(ms).toLocaleString(undefined, { dateStyle: "long", timeStyle: "short" });
 
-let lastSha = "";
+const SEAL_STEPS = ["Prove a file existed today, without showing it to anyone.",
+  "<b>Choose a file.</b> It's fingerprinted here, on your device. Nothing is uploaded.",
+  "<b>Seal it on Paseo.</b> The Polkadot app records only the fingerprint, with the time.",
+  "<b>Keep the certificate.</b> With the original file, anyone can check it later."];
+const CHECK_STEPS = ["Check that a file is exactly the one that was sealed.",
+  "<b>Open the certificate.</b> Follow its link, or load the saved certificate file.",
+  "<b>Drop the original.</b> It's fingerprinted here and compared. Nothing is uploaded.",
+  "<b>Confirm on Paseo.</b> In the Polkadot app, read the seal from its block."];
+let lastSha = "_";
+const PLACEHOLDER = "7b8291d3d6dd4f566712000000000000000000000000000000000000000000aa";
 function renderCert() {
   const c = shown();
   const cert = $("cert");
@@ -89,7 +100,10 @@ function renderCert() {
   cert.style.setProperty("--micro", micro);
   if (!c) {
     $("cert-h").textContent = mode === "seal" ? "Your certificate will appear here" : "Open a certificate to check it";
-    $("cert-badge").textContent = "Nothing fingerprinted yet";
+    $("cert-badge").textContent = mode === "seal" ? "Nothing fingerprinted yet" : "No certificate open";
+    const steps = mode === "seal" ? SEAL_STEPS : CHECK_STEPS;
+    $("empty-lede").textContent = steps[0];
+    $("empty-steps").innerHTML = steps.slice(1).map((t) => `<li><span>${t}</span></li>`).join("");
     return;
   }
   $("cert-h").textContent = c.title || c.name || "Untitled";
@@ -108,12 +122,18 @@ function renderCert() {
   } else {
     $("cert-badge").textContent = "Draft · not yet sealed";
     $("cert-statement").innerHTML = mode === "seal"
-      ? "This is the fingerprint of your file, made on this device. Seal it on Paseo to add the block and the time it was recorded."
+      ? `This is the fingerprint of your ${c.name === "Typed text" ? "text" : "file"}, made on this device. Seal it on Paseo to add the block and the time it was recorded.`
       : "This certificate was never sealed, so it shows a fingerprint but no time on Paseo.";
   }
 }
 
 function renderSeal() {
+  $("seal-fp").hidden = !draft;
+  if (draft) {
+    $("seal-fp-hex").textContent = shortHex(draft.sha256, 8);
+    $("seal-fp").querySelector(".fp-k")!.textContent = isSealed(draft) ? `Sealed in block #${draft.block}` : "Fingerprint ready";
+    $("seal-fp-rosette").innerHTML = rosette(draft.sha256, 200, 10, 360).paths.map((d) => `<path d="${d}"/>`).join("");
+  }
   const btn = $<HTMLButtonElement>("seal-btn"), st = $("seal-status");
   const sealed = !!draft && isSealed(draft);
   $("seal-another").hidden = !sealed;
@@ -123,7 +143,7 @@ function renderSeal() {
   st.className = "note";
   if (sealed) { st.className = "note ok"; return; }
   if (!draft) { st.textContent = ""; return; }
-  if (!me) { st.textContent = "Open this page in the Polkadot app to seal it. Everything else works here."; return; }
+  if (!me) { st.textContent = hostState === "no-account" ? "Sign in with Polkadot at the top right of the page to seal it." : "Open this page in the Polkadot app to seal it. Everything else works here."; return; }
   if (!chain) { st.textContent = "Connecting to Paseo…"; return; }
   if (free !== null && free === 0n) { st.textContent = "Your account has no PAS for the network fee yet. Add some test PAS, then seal."; return; }
   st.textContent = "";
@@ -145,7 +165,7 @@ function renderCheck() {
   const btn = $<HTMLButtonElement>("confirm-chain");
   btn.disabled = !checking || !isSealed(checking) || !chain;
   const cr = $("chain-result");
-  if (!me) { cr.className = "note"; cr.textContent = "Open this page in the Polkadot app to read the record from Paseo."; }
+  if (!me) { cr.className = "note"; cr.textContent = hostState === "no-account" ? "Sign in with Polkadot at the top right to read the record from Paseo." : "Open this page in the Polkadot app to read the record from Paseo."; }
   else if (checking && !isSealed(checking) && !cr.dataset.kept) { cr.className = "note"; cr.textContent = "This certificate has no block to look up."; }
 }
 
@@ -477,8 +497,10 @@ async function connectHost() {
   const res = await manager.connect();
   if (!res.ok) { setChip("off", "Viewing in a browser · open in the Polkadot app to seal"); render(); return; }
   const acct = await manager.getProductAccount(site.name, 0);
+  hostState = "no-account";
   if (!acct.ok) { setChip("off", "Sign in with Polkadot (top right) to seal from here"); render(); return; }
   me = acct.value;
+  hostState = "ready";
   setChip("on", "Connected to the Polkadot app");
   render();
   try { chain = await openChain(); await refreshBalance(); }
