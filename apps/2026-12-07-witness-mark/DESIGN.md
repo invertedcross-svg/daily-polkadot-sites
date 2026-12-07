@@ -55,6 +55,7 @@ Live review at https://witness-mark-dec07.paseo.li inside the paseo.li host, at 
 - The Check tab's empty certificate now explains checking, not sealing.
 - v1.0.1 → 1.0.2: "top right" was wrong on phones, where the Polkadot bar sits at the bottom; hints now say "Sign in on the Polkadot bar". Pasting text to check now replaces the drop area, with a way back. The sealed statement says "a text" for typed text.
 - v1.0.2 → 1.0.3: Unbounded is no longer allowed in any site, so the display face is now Bodoni Moda, whose engraved contrast suits a certificate. Small uppercase labels, the stamp and the step numbers moved to JetBrains Mono, because didone hairlines break up at 9 to 12px.
+- 1.0.3 → 1.0.4, after looking at the live page: the small Bodoni headings (step titles, drop area) read thin at 16px, so they use the 700 weight. The certificate title and the empty-state lede now use balanced wrapping, and the lede's measure grew to 34ch because Bodoni sets narrower than Unbounded. The sealed certificate at 1280px and the phone layout at 500px were checked live.
 - Checked: certificate links open inside the host with the certificate intact (the host passes the hash through); typed-text check reports "Matches the certificate"; no horizontal scroll at 500px; at 1280px the certificate and rail fill the 1200px desk with no empty band.
 
 ### Section 4 checklist
