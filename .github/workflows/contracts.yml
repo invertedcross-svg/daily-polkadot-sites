@@ -16,8 +16,16 @@ on:
         description: "Constructor arguments as a JSON array"
         required: false
         default: "[]"
+      send_fn:
+        description: "Optional function to send once as Alice after deploying (a write test)"
+        required: false
+        default: ""
+      send_args:
+        description: "Arguments for the write test, as a JSON array"
+        required: false
+        default: "[]"
       check_fn:
-        description: "Optional view function to call after deploying"
+        description: "Optional view function to call after deploying (and after the write test)"
         required: false
         default: ""
       check_args:
@@ -40,6 +48,8 @@ jobs:
       DIR: ${{ inputs.dir }}
       CONTRACT: ${{ inputs.contract }}
       ARGS: ${{ inputs.args }}
+      SEND_FN: ${{ inputs.send_fn }}
+      SEND_ARGS: ${{ inputs.send_args }}
       CHECK_FN: ${{ inputs.check_fn }}
       CHECK_ARGS: ${{ inputs.check_args }}
     steps:
@@ -53,6 +63,8 @@ jobs:
         run: |
           [[ "$DIR" =~ ^(apps/[a-z0-9-]+|tools/contracts/example)$ ]] || { echo "Bad dir: $DIR"; exit 1; }
           [[ "$CONTRACT" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || { echo "Bad contract name: $CONTRACT"; exit 1; }
+          [[ -z "$SEND_FN" || "$SEND_FN" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || { echo "Bad send function: $SEND_FN"; exit 1; }
+          echo "$SEND_ARGS" | jq -e 'type == "array"' >/dev/null || { echo "send_args must be a JSON array"; exit 1; }
           [[ -z "$CHECK_FN" || "$CHECK_FN" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || { echo "Bad check function: $CHECK_FN"; exit 1; }
           echo "$ARGS" | jq -e 'type == "array"' >/dev/null || { echo "args must be a JSON array"; exit 1; }
           echo "$CHECK_ARGS" | jq -e 'type == "array"' >/dev/null || { echo "check_args must be a JSON array"; exit 1; }
@@ -70,6 +82,10 @@ jobs:
             echo "First attempt failed, retrying in 30s"; sleep 30
             node tools/contracts/deploy.mjs "$DIR" "$CONTRACT" "$ARGS"
           }
+
+      - name: Write test
+        if: inputs.send_fn != ''
+        run: node tools/contracts/call.mjs "$DIR" "$CONTRACT" "$SEND_FN" "$SEND_ARGS" --send | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Smoke test
         if: inputs.check_fn != ''
