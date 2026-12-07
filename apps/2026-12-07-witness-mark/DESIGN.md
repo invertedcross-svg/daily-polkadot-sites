@@ -25,7 +25,7 @@ Tone: exact, calm, quietly ceremonial. It should feel like having a document sta
 | WIPO: a fingerprint plus a permanent timestamp proves existence and integrity, but the smallest change to the file voids the proof, so the exact original must be kept; each version needs its own certificate. | https://www.wipo.int/web/wipo-magazine/articles/ip-is-a-journey-blockchain-and-encrypted-storage-are-your-best-friends-55851 | After sealing, tell people to keep the exact original next to the certificate, and offer Save certificate as a file. "Your seals" lists versions separately. |
 | Drag and drop is mouse-dependent; always pair it with a keyboard-reachable "Select file" button, and announce async results through `role="status"`; progress gets `role="progressbar"`. | https://design.visa.com/patterns/file-upload/accessibility/ | The drop area contains a real Choose a file button; status lines are live regions; the progress bar has role and values. |
 | Apple HIG: highlight a destination only while something is over it, give visual feedback when a drop fails, and show progress when a dropped item needs time. | https://developer.apple.com/design/human-interface-guidelines/drag-and-drop.md | Drop area lights up with an inked border only during dragover, shakes gently on a rejected drop, and shows progress during reading. |
-| Ledger: review starts with an intent line naming the action and network, explicit labels, reject always visible, never claim success before it is on chain. | https://developers.ledger.com/docs/device-app/integration/design-guidelines/transactions | Review sheet opens with "Record a fingerprint · Paseo Asset Hub", shows the exact on-chain text, Cancel always visible, and the certificate only says Sealed after finality. |
+| Ledger: review starts with an intent line naming the action and network, explicit labels, reject always visible, never claim success before it is on chain. | https://developers.ledger.com/docs/device-app/integration/design-guidelines/transactions | Review sheet opens with "Review fingerprint note · Paseo Asset Hub", shows the exact on-chain text, Cancel always visible, and the certificate only says Sealed after finality. |
 | EUIPO: guilloché is fine engraved wavy linework with gradual colour shifts, used on banknotes and certificates because it signals authenticity at a glance. | https://euipo.europa.eu/anti-counterfeiting-and-anti-piracy-technology-guide/marking-technologies/guillocherainbow-printing | The certificate's emblem is a guilloché rosette drawn from the fingerprint with a blue-to-teal-to-violet "rainbow print" gradient, so two different files visibly get two different rosettes. |
 | MathWorld: guilloché figures come from nested sums of sinusoids inside inner and outer envelopes. | https://mathworld.wolfram.com/GuillochePattern.html | The rosette is a family of polar curves, r(t) = base + a·sin(lobes·t) + b·sin(ripple·t), with lobes, ripple, depth and twist taken from fingerprint bytes. |
 | Unbounded is an open-source wide display face funded by the Polkadot treasury. | https://fonts.google.com/specimen/Unbounded/about | Unbounded for display: its wide, engraved-looking capitals suit certificate headings and fit a Polkadot-native app. |
@@ -44,4 +44,28 @@ Tone: exact, calm, quietly ceremonial. It should feel like having a document sta
 - **Desktop (960px and up):** a two-column desk capped at 1200px: the certificate on the left (about 7 parts) as the large object, a rail on the right (5 parts) with the Seal / Check control, the working card and Your seals. The rail is sticky only on screens at least 820px tall. 88px top padding clears the host's floating bar.
 
 ## Critique log
-(filled in after the live review)
+Live review at https://witness-mark-dec07.paseo.li inside the paseo.li host, at 500px and 1280px, empty, draft (sample text) and sealed (a test certificate link built locally, not sealed on chain).
+
+- v1.0.0 → 1.0.1: the empty-state steps broke into one word per line, because the bold lead and the sentence became separate grid cells. Wrapped each step in one span.
+- The empty rosette never drew on first load (the "last drawn" guard started equal to the empty fingerprint), and the all-zero placeholder drew a lumpy star. Now a fixed placeholder fingerprint draws a soft grey rosette.
+- The empty title ran to four lines at 40px on desktop. Empty state now uses the 28px step with a 16ch measure.
+- "Written on chain" broke at the hyphen in "witness-mark". Long mono values now break anywhere.
+- On phones the certificate sits below the controls, so a fingerprint was invisible after choosing a file. Added a "Fingerprint ready" line with a mini rosette in the Seal card linking to the certificate (phone and tablet only).
+- Copy for the host without a signed-in account now says to sign in, instead of "open in the Polkadot app".
+- The Check tab's empty certificate now explains checking, not sealing.
+- v1.0.1 → 1.0.2: "top right" was wrong on phones, where the Polkadot bar sits at the bottom; hints now say "Sign in on the Polkadot bar". Pasting text to check now replaces the drop area, with a way back. The sealed statement says "a text" for typed text.
+- Checked: certificate links open inside the host with the certificate intact (the host passes the hash through); typed-text check reports "Matches the certificate"; no horizontal scroll at 500px; at 1280px the certificate and rail fill the 1200px desk with no empty band.
+
+### Section 4 checklist
+- SignerManager with HostProvider, permission asked only before the first seal: yes.
+- Product account, `submitAndWatch` of `System.remark_with_event`, waits for finality: yes.
+- Chain client with only Paseo Asset Hub, no `getChainAPI`: yes.
+- Works outside the host with a calm line and status chip: yes.
+- Review sheet with intent line, From, exact text written, file stays local, public and permanent, fee, Cancel: yes.
+- Progress words during signing, success with block number, failure saying nothing was written: yes.
+- Empty state with three steps and a sample; progress bar while fingerprinting; inline errors; seal stamp moment; nothing destructive to confirm (clearing a file before sealing only): yes.
+- Landmarks, labels, real buttons, `<dialog>`, focus styles, live regions, tablist with arrow keys: yes.
+- Fonts bundled, no third-party requests, dist 1.8 MB (mostly the Paseo metadata): yes.
+- Contrast checked by calculation in both themes, all text ≥ 4.5:1 and borders ≥ 3:1: yes.
+
+Not verifiable here: sealing itself and "Confirm on Paseo", which need a signed-in Polkadot app account. Whether the host can read older blocks for "Confirm on Paseo" is untested; the app says so plainly when it can't.

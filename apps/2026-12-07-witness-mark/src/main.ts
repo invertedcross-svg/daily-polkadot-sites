@@ -118,7 +118,7 @@ function renderCert() {
     $("f-block").textContent = `#${c.block}${c.index !== undefined ? ` · extrinsic ${c.index}` : ""}`;
     $("f-account").textContent = c.account ?? "Not recorded";
     $("f-bhash").textContent = c.blockHash!;
-    $("cert-statement").innerHTML = `This certifies that a file with the fingerprint below was recorded on <strong>Paseo Asset Hub</strong> in block <strong>#${c.block}</strong>${c.time ? ` on <strong>${esc(when(c.time))}</strong>` : ""}. Only the fingerprint was written. The file itself was never uploaded.`;
+    $("cert-statement").innerHTML = `This certifies that ${c.name === "Typed text" ? "a text" : "a file"} with the fingerprint below was recorded on <strong>Paseo Asset Hub</strong> in block <strong>#${c.block}</strong>${c.time ? ` on <strong>${esc(when(c.time))}</strong>` : ""}. Only the fingerprint was written. The file itself was never uploaded.`;
   } else {
     $("cert-badge").textContent = "Draft · not yet sealed";
     $("cert-statement").innerHTML = mode === "seal"
@@ -143,7 +143,7 @@ function renderSeal() {
   st.className = "note";
   if (sealed) { st.className = "note ok"; return; }
   if (!draft) { st.textContent = ""; return; }
-  if (!me) { st.textContent = hostState === "no-account" ? "Sign in with Polkadot at the top right of the page to seal it." : "Open this page in the Polkadot app to seal it. Everything else works here."; return; }
+  if (!me) { st.textContent = hostState === "no-account" ? "Use Sign in on the Polkadot bar to seal it from here." : "Open this page in the Polkadot app to seal it. Everything else works here."; return; }
   if (!chain) { st.textContent = "Connecting to Paseo…"; return; }
   if (free !== null && free === 0n) { st.textContent = "Your account has no PAS for the network fee yet. Add some test PAS, then seal."; return; }
   st.textContent = "";
@@ -165,7 +165,7 @@ function renderCheck() {
   const btn = $<HTMLButtonElement>("confirm-chain");
   btn.disabled = !checking || !isSealed(checking) || !chain;
   const cr = $("chain-result");
-  if (!me) { cr.className = "note"; cr.textContent = hostState === "no-account" ? "Sign in with Polkadot at the top right to read the record from Paseo." : "Open this page in the Polkadot app to read the record from Paseo."; }
+  if (!me) { cr.className = "note"; cr.textContent = hostState === "no-account" ? "Use Sign in on the Polkadot bar to read the record from Paseo." : "Open this page in the Polkadot app to read the record from Paseo."; }
   else if (checking && !isSealed(checking) && !cr.dataset.kept) { cr.className = "note"; cr.textContent = "This certificate has no block to look up."; }
 }
 
@@ -412,7 +412,8 @@ wireDrop($("check-drop"), async (f) => {
   }
   checkFile(f);
 });
-$("check-text-btn").addEventListener("click", () => { $("check-text-box").hidden = false; $("check-text").focus(); });
+$("check-text-btn").addEventListener("click", () => { $("check-drop").hidden = true; $("check-text-box").hidden = false; $("check-text").focus(); });
+$("check-use-file").addEventListener("click", () => { $("check-text-box").hidden = true; $("check-drop").hidden = false; $("check-result").hidden = true; });
 $("check-text-go").addEventListener("click", async () => {
   const bytes = new TextEncoder().encode($<HTMLTextAreaElement>("check-text").value);
   showMatch(await sha256(bytes), "This text");
@@ -498,7 +499,7 @@ async function connectHost() {
   if (!res.ok) { setChip("off", "Viewing in a browser · open in the Polkadot app to seal"); render(); return; }
   const acct = await manager.getProductAccount(site.name, 0);
   hostState = "no-account";
-  if (!acct.ok) { setChip("off", "Sign in with Polkadot (top right) to seal from here"); render(); return; }
+  if (!acct.ok) { setChip("off", "Sign in with Polkadot to seal from here"); render(); return; }
   me = acct.value;
   hostState = "ready";
   setChip("on", "Connected to the Polkadot app");
