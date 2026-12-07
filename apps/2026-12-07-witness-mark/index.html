@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#eceee7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0e18" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Prove a file existed today without sharing it. Witness Mark records the file's fingerprint on Paseo and gives you a certificate anyone can check." />
+  <title>Witness Mark</title>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="ink-rainbow" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="var(--blue)" />
+        <stop offset=".55" stop-color="var(--teal)" />
+        <stop offset="1" stop-color="var(--violet)" />
+      </linearGradient>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /></symbol>
+      <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M5 11h14M5 16h9" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></symbol>
+      <symbol id="i-seal" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6" /><path d="M9 15l-1.5 6L12 19l4.5 2L15 15" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2" /><path d="M7 14h10v6H7z" /></symbol>
+      <symbol id="i-chain" viewBox="0 0 24 24"><rect x="3" y="8" width="8" height="8" rx="2" /><rect x="13" y="8" width="8" height="8" rx="2" /><path d="M11 12h2" /></symbol>
+      <symbol id="i-open" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" /></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#work">Skip to the controls</a>
+  <div class="page">
+    <header class="top">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><g id="brand-rosette"></g></svg>
+        <span>Witness Mark</span>
+      </div>
+      <div id="host" class="chip" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="chip-text">Looking for the Polkadot app…</span></div>
+    </header>
+
+    <div class="desk">
+      <main class="cert-col" aria-labelledby="cert-h">
+        <article id="cert" class="cert" data-state="empty">
+          <div class="microprint" aria-hidden="true"></div>
+          <div class="cert-inner">
+            <header class="cert-head">
+              <div>
+                <p class="kicker">Certificate of existence</p>
+                <h1 id="cert-h" class="cert-title">Your certificate will appear here</h1>
+                <p id="cert-badge" class="badge">Nothing fingerprinted yet</p>
+              </div>
+              <div class="emblem">
+                <svg id="rosette" class="rosette" viewBox="0 0 200 200" role="img" aria-label="Fingerprint rosette"></svg>
+                <div id="stamp" class="stamp" hidden><span>Sealed</span><b id="stamp-block"></b><span>Paseo</span></div>
+              </div>
+            </header>
+
+            <div id="cert-empty" class="cert-empty">
+              <p class="lede">Prove a file existed today, without showing it to anyone.</p>
+              <ol class="steps">
+                <li><b>Choose a file.</b> It's fingerprinted here, on your device. Nothing is uploaded.</li>
+                <li><b>Seal it on Paseo.</b> The Polkadot app records only the fingerprint, with the time.</li>
+                <li><b>Keep the certificate.</b> With the original file, anyone can check it later.</li>
+              </ol>
+            </div>
+
+            <div id="cert-body" class="cert-body" hidden>
+              <p id="cert-statement" class="statement"></p>
+              <dl class="fields">
+                <div class="f wide"><dt>Fingerprint <span class="dt-note">SHA-256</span></dt><dd id="f-sha" class="mono hash"></dd></div>
+                <div class="f"><dt>File</dt><dd id="f-name"></dd></div>
+                <div class="f"><dt>Size</dt><dd id="f-size" class="mono"></dd></div>
+                <div class="f sealed-only"><dt>Recorded</dt><dd id="f-time"></dd></div>
+                <div class="f sealed-only"><dt>Block</dt><dd id="f-block" class="mono"></dd></div>
+                <div class="f wide sealed-only"><dt>Signed by</dt><dd id="f-account" class="mono break"></dd></div>
+                <div class="f wide sealed-only"><dt>Block hash</dt><dd id="f-bhash" class="mono break"></dd></div>
+                <div class="f wide"><dt>Written on chain</dt><dd id="f-note" class="mono break"></dd></div>
+              </dl>
+              <div id="cert-actions" class="cert-actions" hidden>
+                <button id="copy-link" class="btn ghost" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link" /></svg>Copy link</button>
+                <button id="save-cert" class="btn ghost" type="button"><svg class="ic" aria-hidden="true"><use href="#i-down" /></svg>Save certificate</button>
+                <button id="print" class="btn ghost" type="button"><svg class="ic" aria-hidden="true"><use href="#i-print" /></svg>Print</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <aside class="rail" aria-label="Seal and check">
+        <section id="work" class="card work" aria-label="Seal or check a file">
+          <div class="seg" role="tablist" aria-label="What do you want to do?">
+            <button id="tab-seal" class="seg-btn" role="tab" aria-selected="true" aria-controls="panel-seal" type="button"><svg class="ic" aria-hidden="true"><use href="#i-seal" /></svg>Seal a file</button>
+            <button id="tab-check" class="seg-btn" role="tab" aria-selected="false" aria-controls="panel-check" type="button" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-check" /></svg>Check a file</button>
+          </div>
+
+          <!-- Seal -->
+          <div id="panel-seal" class="panel" role="tabpanel" aria-labelledby="tab-seal">
+            <div id="seal-drop" class="drop" aria-describedby="seal-privacy">
+              <svg class="drop-ic" aria-hidden="true"><use href="#i-file" /></svg>
+              <p class="drop-title">Drop a file here</p>
+              <p class="drop-sub">Any kind, up to 1 GB</p>
+              <div class="drop-actions">
+                <label class="btn" for="seal-file">Choose a file</label>
+                <button id="use-text" class="btn ghost" type="button"><svg class="ic" aria-hidden="true"><use href="#i-text" /></svg>Type text instead</button>
+              </div>
+              <input id="seal-file" class="vh" type="file" />
+            </div>
+
+            <div id="text-box" class="text-box" hidden>
+              <label class="label" for="seal-text">Text to seal</label>
+              <textarea id="seal-text" rows="5" placeholder="An idea, a lyric, a plan. Only its fingerprint goes on chain."></textarea>
+              <div class="row-between">
+                <button id="sample" class="link-btn" type="button">Use a sample text</button>
+                <button id="use-file" class="link-btn" type="button">Choose a file instead</button>
+              </div>
+            </div>
+
+            <div id="seal-file-row" class="file-row" hidden>
+              <svg class="ic" aria-hidden="true"><use href="#i-file" /></svg>
+              <span class="file-meta"><span id="seal-file-name" class="file-name"></span><span id="seal-file-size" class="file-size mono"></span></span>
+              <button id="seal-clear" class="icon-btn" type="button" aria-label="Remove this file"><svg class="ic" aria-hidden="true"><use href="#i-x" /></svg></button>
+            </div>
+
+            <div id="seal-progress" class="progress" role="progressbar" aria-label="Fingerprinting" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
+
+            <div class="field">
+              <label class="label" for="seal-title">Title on the certificate <span class="opt">optional</span></label>
+              <input id="seal-title" type="text" maxlength="80" autocomplete="off" placeholder="Chapter one, first draft" />
+              <p class="field-hint">Stays on your certificate. It isn't written on chain.</p>
+            </div>
+
+            <p id="seal-privacy" class="privacy"><svg class="ic" aria-hidden="true"><use href="#i-lock" /></svg>Your file never leaves this device. Only its fingerprint goes on chain.</p>
+
+            <button id="seal-btn" class="btn primary block" type="button" disabled><svg class="ic" aria-hidden="true"><use href="#i-seal" /></svg>Seal on Paseo</button>
+            <p id="seal-status" class="note" role="status" aria-live="polite"></p>
+            <button id="seal-another" class="link-btn" type="button" hidden>Seal another file</button>
+          </div>
+
+          <!-- Check -->
+          <div id="panel-check" class="panel" role="tabpanel" aria-labelledby="tab-check" hidden>
+            <ol class="check-steps">
+              <li id="cs-cert">
+                <p class="cs-h"><span class="num" aria-hidden="true">1</span>The certificate</p>
+                <p id="check-cert-line" class="note">Open a certificate link, or load a saved certificate file.</p>
+                <label class="btn ghost small" for="cert-file"><svg class="ic" aria-hidden="true"><use href="#i-open" /></svg>Load certificate file</label>
+                <input id="cert-file" class="vh" type="file" accept=".json,application/json" />
+              </li>
+              <li id="cs-file">
+                <p class="cs-h"><span class="num" aria-hidden="true">2</span>The original file</p>
+                <div id="check-drop" class="drop compact">
+                  <p class="drop-title">Drop the original here</p>
+                  <div class="drop-actions"><label class="btn small" for="check-file">Choose the file</label><button id="check-text-btn" class="btn ghost small" type="button">Paste text</button></div>
+                  <input id="check-file" class="vh" type="file" />
+                </div>
+                <div id="check-text-box" class="text-box" hidden>
+                  <label class="label" for="check-text">The sealed text, exactly</label>
+                  <textarea id="check-text" rows="4"></textarea>
+                  <button id="check-text-go" class="btn small" type="button">Check this text</button>
+                </div>
+                <div id="check-progress" class="progress" role="progressbar" aria-label="Fingerprinting" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
+                <div id="check-result" class="result" role="status" aria-live="polite" hidden></div>
+              </li>
+              <li id="cs-chain">
+                <p class="cs-h"><span class="num" aria-hidden="true">3</span>The record on Paseo</p>
+                <button id="confirm-chain" class="btn ghost small" type="button" disabled><svg class="ic" aria-hidden="true"><use href="#i-chain" /></svg>Confirm on Paseo</button>
+                <p id="chain-result" class="note" role="status" aria-live="polite">Open this page in the Polkadot app to read the record from Paseo.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="card seals" aria-labelledby="seals-h">
+          <div class="section-head">
+            <h2 id="seals-h">Your seals</h2>
+            <span id="seals-count" class="count"></span>
+          </div>
+          <ul id="seals" class="seal-list"></ul>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="foot"><p>Fingerprints are SHA-256, computed in your browser. Seals are notes on Paseo Asset Hub, a Polkadot test network.</p></footer>
+  </div>
+
+  <dialog id="review" class="sheet" aria-labelledby="review-h">
+    <form method="dialog" class="sheet-in">
+      <p class="intent">Review fingerprint note · Paseo Asset Hub</p>
+      <h2 id="review-h">Seal “<span id="review-title"></span>”</h2>
+      <dl class="review-rows">
+        <div><dt>From</dt><dd><span class="mono break" id="review-from"></span></dd></div>
+        <div><dt>Writes</dt><dd><span class="mono break" id="review-note"></span></dd></div>
+        <div><dt>File</dt><dd>Stays on this device. Only the fingerprint above is written.</dd></div>
+        <div><dt>Visibility</dt><dd>Public and permanent. A seal can't be removed.</dd></div>
+        <div><dt>Fees</dt><dd>A small network fee in PAS.</dd></div>
+      </dl>
+      <div class="sheet-actions">
+        <button class="btn ghost" value="cancel" type="submit">Cancel</button>
+        <button id="review-go" class="btn primary" value="go" type="button"><svg class="ic" aria-hidden="true"><use href="#i-seal" /></svg>Seal from the Polkadot app</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
