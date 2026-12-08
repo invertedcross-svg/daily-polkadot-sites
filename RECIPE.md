@@ -183,7 +183,10 @@ Post one short message: the app's name, what it does in one sentence, the link, 
 - The deploy tool may warn that DotNS is newer than the version it checked; that warning has been harmless so far.
 - Sites run on the Paseo Next network (`paseo-next-v2`). Its Asset Hub is `wss://paseo-asset-hub-next-rpc.polkadot.io`; contracts and DotNS live there, and Alice is funded on it.
 - The contracts workflow commits back to the branch it ran on, so `git pull` before pushing again or the push is rejected.
-- Calling a contract from inside the Polkadot app has not been tried yet. The first site that does it must confirm reads and writes work in the host and record what it learned here.
+- Calling a contract from inside the Polkadot app: reads work (2026-12-08, Show of Hands). `createChainClient` connects in the host before anyone signs in, and `ReviveApi.call` dry runs with the public Alice SS58 as origin return the contract's data. Writes from a real host account are still untested; the first site whose owner signs one must record the result here.
+- `block.timestamp` on Paseo Asset Hub's pallet-revive is in seconds (checked 2026-12-08).
+- `@fontsource/big-shoulders-display` (and some other fontsource packages) map `./*` to `./*.css`, so import `@fontsource/big-shoulders-display/latin-700` without `.css`.
+- No Playwright browser can be installed on the cloud computer; review the live site with the session's browser tool. The host only passes the page's hash on first load, so test hash routes by clicking links inside the page.
 
 ### Lessons from live reviews (apply every day)
 - Add `[hidden] { display: none !important; }` to the stylesheet. Any `display` rule on a button otherwise beats the `hidden` attribute, and controls that should be hidden show up.

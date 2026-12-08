@@ -65,4 +65,13 @@ Category: community and governance (yesterday was productivity and proof, the da
 - **Known fact:** `msg.sender` for Alice was `0x9621…f99d`, the same as `deriveH160` of her public key, so creator addresses match `ss58ToH160` in the site.
 
 ## Critique log
-(filled in after the live review)
+Live review at https://show-of-hands-dec08.paseo.li inside the paseo.li host (no account signed in), at 1280px and 500px: Ask (empty), poll #1 read live from the contract, and the sample poll before and after raising a hand.
+
+- Contract reads work inside the host: "On Paseo now" listed poll #1 and the poll screen showed its question, answers, counts, the chain's clock (29 days left) and the closing time.
+- v1.0.0 → 1.0.1: the "How it works" steps broke into one word per line, because the bold lead and the sentence became separate grid cells (the same trap Witness Mark hit). Each step is now wrapped in one span.
+- The question placeholder used the muted text colour at 48px and read like typed text. It now uses the lighter field colour (4.02:1, fine for large text).
+- A tie between two long answers made a two-line verdict ("The Thai place on Merchant Street and Tacos by the harbour are tied"). Long ties now read "Two answers are tied"; the bars already carry Tied tags.
+- The sample's "This poll" card kept an empty share row. The share row now hides as a whole.
+- Checked: the sample moves the count by one when a hand is raised (11 → 12) and percentages still add up to 100; the Your hand tag, Leading and Tied tags all show; no horizontal scroll at 500px; at 1280px the placard and rail fill the 1200px desk; the primary action sits at the foot of the placard on phones.
+- Self-review against section 4 and 4b: host connection, product account, permission asked only before the first signature, dry run before every write, review sheet naming the contract and the action, progress and failure copy, plain-word errors, keyboard radio group, focus styles, reduced motion, `[hidden]` rule, `minmax(0, 1fr)` tracks, no third-party requests, dist 1.8 MB.
+- Not tested: signing inside the Polkadot app (posting a poll or raising a hand from a real account), because that needs a signed-in Polkadot app account.

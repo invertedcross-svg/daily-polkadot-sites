@@ -159,7 +159,7 @@ a { color: inherit; }
   background: var(--paper); border: 2px solid var(--field); border-radius: var(--r);
   padding: var(--s3) var(--s4); min-height: 96px;
 }
-.q-input::placeholder { color: var(--muted); opacity: 1; }
+.q-input::placeholder { color: var(--field); opacity: 1; }
 .q-input:focus-visible { border-color: var(--ink); outline-offset: 0; }
 @media (min-width: 960px) { .q-input { font-size: 48px; min-height: 128px; } }
 .field-note { font-size: 14px; color: var(--muted); }

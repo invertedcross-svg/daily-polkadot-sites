@@ -422,8 +422,7 @@ function renderFacts() {
   $("f-closes").textContent = new Date(p.closesAt * 1000).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
   $("f-creator").textContent = sample ? "Sample" : myH160 && p.creator.toLowerCase() === myH160 ? `You (${shortAddr(p.creator)})` : shortAddr(p.creator);
   $("f-contract").textContent = sample ? "Nothing, it's a sample" : `Show of Hands contract ${shortAddr(CONTRACT)}`;
-  $("copy-link").hidden = sample;
-  $("refresh").hidden = sample;
+  $("share").hidden = sample;
 }
 
 function renderPoll(pop = false) {

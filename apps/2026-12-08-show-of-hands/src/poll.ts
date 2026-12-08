@@ -136,6 +136,7 @@ export function verdict(p: Pick<Poll, "options" | "counts" | "closesAt" | "now">
   if (!lead.length) return open ? "No hands yet" : "Closed with no hands raised";
   if (lead.length > 1) {
     const names = lead.map((i) => p.options[i]);
+    if (names.join("").length > 44) return open ? `${["", "", "Two", "Three", "Four", "Five", "Six"][names.length]} answers are tied` : `Closed in a ${names.length}-way tie`;
     const list = names.length === 2 ? `${names[0]} and ${names[1]}` : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
     return open ? `${list} are tied` : `Closed in a tie: ${list}`;
   }

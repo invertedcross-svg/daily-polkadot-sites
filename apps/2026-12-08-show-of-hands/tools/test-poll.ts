@@ -40,4 +40,5 @@ const moved = applyHand(applyHand(s, null, 0), 0, 2);
 eq([moved.voters, moved.counts], [12, [4, 5, 2, 1]], "raise then move keeps one hand");
 eq(elapsed({ opensAt: 0, closesAt: 100, now: 150 }), 1, "elapsed clamps");
 eq(byteLength("🙂"), 4, "emoji bytes");
+eq(verdict({ options: ["The Thai place on Merchant Street", "Tacos by the harbour"], counts: [2, 2], closesAt: 100, now: 50 }), "Two answers are tied", "long tie");
 if (fail) { console.error(`${fail} failed`); process.exit(1); }
