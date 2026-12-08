@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Settle a group decision in minutes: ask a question, share the link, everyone raises one hand from the Polkadot app." />
+    <title>Show of Hands</title>
+    <link rel="icon" type="image/png" href="./icon.png" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 10.5V4.5a1.5 1.5 0 0 1 3 0v6M14 10.5V5.5a1.5 1.5 0 0 1 3 0v6.5M17 11.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1.2a6 6 0 0 1-4.7-2.3l-2.8-3.6a1.6 1.6 0 0 1 2.4-2.1L8 15.4"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
+      </defs>
+    </svg>
+
+    <a class="skip" href="#stage">Skip to the poll</a>
+    <header class="top">
+      <a class="brand" href="#" aria-label="Show of Hands, home">
+        <span class="brand-mark" aria-hidden="true"><svg class="ic"><use href="#i-hand" /></svg></span>
+        <span class="brand-word">Show of Hands</span>
+      </a>
+      <p class="chip" id="host" role="status"><span class="dot" aria-hidden="true"></span><span class="chip-text">Looking for the Polkadot app…</span></p>
+    </header>
+
+    <main class="desk" id="main">
+      <section class="stage" id="stage" tabindex="-1">
+        <!-- Ask: create a poll -->
+        <form class="placard ask" id="ask" novalidate hidden>
+          <div class="placard-head">
+            <h1 class="display-l">Ask the room</h1>
+            <p class="lede">One question, a few answers, one hand each. Share the link and the room decides.</p>
+          </div>
+
+          <div class="q-wrap">
+            <label class="label" for="q">Your question</label>
+            <textarea id="q" class="q-input" rows="2" maxlength="300" placeholder="Where should Friday's team lunch be?" aria-describedby="q-note" autocomplete="off"></textarea>
+            <p class="field-note" id="q-note"><span id="q-count">0</span> of 140 characters</p>
+          </div>
+
+          <fieldset class="answers">
+            <legend class="label">Answers <span class="label-sub">2 to 6</span></legend>
+            <ol class="opt-list" id="opts"></ol>
+            <button type="button" class="btn ghost small" id="add-opt"><svg class="ic" aria-hidden="true"><use href="#i-plus" /></svg>Add an answer</button>
+          </fieldset>
+
+          <fieldset class="closes">
+            <legend class="label">Closes in</legend>
+            <div class="seg" id="durations"></div>
+          </fieldset>
+
+          <div class="placard-foot">
+            <p class="note" id="ask-status" aria-live="polite"></p>
+            <button type="submit" class="btn primary" id="post"><svg class="ic" aria-hidden="true"><use href="#i-hand" /></svg>Post the poll</button>
+          </div>
+        </form>
+
+        <!-- Poll: vote and see results -->
+        <article class="placard poll" id="poll" hidden aria-labelledby="poll-q">
+          <div class="poll-top">
+            <a class="back" href="#"><svg class="ic" aria-hidden="true"><use href="#i-back" /></svg>Ask a question</a>
+            <p class="kicker"><span id="poll-num"></span><span class="sep" aria-hidden="true">/</span><span id="poll-left"></span></p>
+          </div>
+          <p class="sample-band" id="sample-band" hidden>Sample poll · try it here, nothing is sent to Paseo</p>
+          <h1 class="display-l poll-q" id="poll-q"></h1>
+          <p class="verdict" id="verdict" aria-live="polite"></p>
+
+          <div class="bars" id="bars" role="radiogroup" aria-labelledby="poll-q"></div>
+
+          <div class="placard-foot">
+            <p class="note" id="vote-status" aria-live="polite"></p>
+            <button type="button" class="btn primary" id="raise" disabled><svg class="ic" aria-hidden="true"><use href="#i-hand" /></svg><span id="raise-text">Raise my hand</span></button>
+          </div>
+        </article>
+
+        <!-- Loading and missing poll states -->
+        <article class="placard state" id="poll-state" hidden aria-live="polite">
+          <div class="skeleton" id="poll-skeleton" aria-hidden="true"><span></span><span></span><span class="w60"></span><i></i><i></i><i></i></div>
+          <div id="poll-state-body" hidden>
+            <h1 class="display-m" id="poll-state-h"></h1>
+            <p class="lede" id="poll-state-p"></p>
+            <div class="state-actions">
+              <a class="btn primary" href="#">Ask a question</a>
+              <a class="btn ghost" href="#sample">See a sample poll</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <aside class="rail" aria-label="Poll details and recent polls">
+        <section class="card facts" id="facts" hidden aria-labelledby="facts-h">
+          <h2 class="card-h" id="facts-h">This poll</h2>
+          <div class="stats">
+            <p class="stat"><span class="stat-n" id="f-hands">0</span><span class="stat-k" id="f-hands-k">hands raised</span></p>
+            <p class="stat"><span class="stat-n" id="f-left">0</span><span class="stat-k" id="f-left-k">left to vote</span></p>
+          </div>
+          <div class="meter" role="progressbar" aria-label="Voting time used" aria-valuemin="0" aria-valuemax="100" id="f-meter"><span></span></div>
+          <dl class="facts-list">
+            <div><dt>Closes</dt><dd id="f-closes"></dd></div>
+            <div><dt>Asked by</dt><dd id="f-creator" class="mono"></dd></div>
+            <div><dt>Recorded by</dt><dd id="f-contract" class="mono"></dd></div>
+          </dl>
+          <div class="share">
+            <button type="button" class="btn ghost" id="copy-link"><svg class="ic" aria-hidden="true"><use href="#i-link" /></svg>Copy the poll link</button>
+            <button type="button" class="btn ghost icon-only" id="refresh" aria-label="Refresh the count"><svg class="ic" aria-hidden="true"><use href="#i-refresh" /></svg></button>
+          </div>
+        </section>
+
+        <section class="card how" id="how" aria-labelledby="how-h">
+          <h2 class="card-h" id="how-h">How it works</h2>
+          <ol class="steps">
+            <li><b>Ask.</b> Write the question and the answers, and pick when it closes.</li>
+            <li><b>Share the link.</b> Everyone opens it in the Polkadot app and raises one hand.</li>
+            <li><b>Decide.</b> Hands can move until the poll closes. Then the count is final.</li>
+          </ol>
+          <a class="btn ghost" href="#sample" id="try-sample">See a sample poll</a>
+        </section>
+
+        <section class="card board" id="board" aria-labelledby="board-h">
+          <div class="card-head">
+            <h2 class="card-h" id="board-h">On Paseo now</h2>
+            <span class="count-pill" id="board-count"></span>
+          </div>
+          <ul class="board-list" id="board-list"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <dialog class="sheet" id="review" aria-labelledby="review-h">
+      <form method="dialog" class="sheet-body">
+        <p class="sheet-intent" id="review-intent">Review · Paseo Asset Hub</p>
+        <h2 class="display-s" id="review-h"></h2>
+        <dl class="review-list" id="review-list"></dl>
+        <p class="sheet-note" id="review-note"></p>
+        <div class="sheet-actions">
+          <button type="submit" value="cancel" class="btn ghost">Cancel</button>
+          <button type="submit" value="go" class="btn primary" id="review-go"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
