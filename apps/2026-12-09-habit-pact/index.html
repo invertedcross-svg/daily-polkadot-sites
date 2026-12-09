@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Keep a small daily habit with friends: start a pact, share the link, and everyone marks each day from the Polkadot app. Missed days can't be filled in later." />
+    <title>Habit Pact</title>
+    <link rel="icon" type="image/png" href="./icon.png" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-needle" viewBox="0 0 24 24"><path d="M4.5 19.5 18 6M16.2 4.2a2.2 2.2 0 0 1 3.1 0l.5.5a2.2 2.2 0 0 1 0 3.1M17.3 5.4l1.3 1.3"/><path d="M4.5 19.5c-1.6 1.6 1.3 2.2 3.5.4 2.6-2.1 1.4-5.4 4.5-6.6 2.4-.9 4.6.4 6.5-.8"/></symbol>
+        <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-join" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5M18 8v6M15 11h6"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+      </defs>
+    </svg>
+
+    <a class="skip" href="#stage">Skip to the pact</a>
+    <header class="top">
+      <a class="brand" href="#" aria-label="Habit Pact, home">
+        <span class="brand-mark" aria-hidden="true"><svg class="ic"><use href="#i-needle" /></svg></span>
+        <span class="brand-word">Habit Pact</span>
+      </a>
+      <p class="chip" id="host" role="status"><span class="dot" aria-hidden="true"></span><span class="chip-text">Looking for the Polkadot app…</span></p>
+    </header>
+
+    <main class="desk" id="stage" tabindex="-1">
+      <!-- Home: start a pact -->
+      <div class="home" id="home" hidden>
+        <form class="card start" id="start" novalidate>
+          <div class="start-head">
+            <p class="eyebrow">A daily habit, kept together</p>
+            <h1 class="display">Make a pact with friends</h1>
+            <p class="lede">Pick one small thing to do every day. Share the link. Each day, everyone stitches their mark, and nobody can fill in a missed day later.</p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="habit">The habit</label>
+            <input id="habit" type="text" maxlength="120" placeholder="Walk for 20 minutes" autocomplete="off" aria-describedby="habit-note" />
+            <p class="field-note" id="habit-note">Small enough to do on a bad day.</p>
+          </div>
+
+          <fieldset class="field">
+            <legend class="label">For how long</legend>
+            <div class="seg" id="lengths"></div>
+          </fieldset>
+
+          <div class="field">
+            <label class="label" for="me-name">Your name in the pact</label>
+            <input id="me-name" type="text" maxlength="48" placeholder="Sam" autocomplete="nickname" aria-describedby="name-note" />
+            <p class="field-note" id="name-note">Friends see this next to your stitches.</p>
+          </div>
+
+          <div class="start-foot">
+            <p class="note" id="start-status" aria-live="polite"></p>
+            <button type="submit" class="btn primary" id="start-btn"><svg class="ic" aria-hidden="true"><use href="#i-needle" /></svg>Start the pact</button>
+          </div>
+        </form>
+
+        <aside class="home-side">
+          <section class="card mine" id="mine" aria-labelledby="mine-h" hidden>
+            <h2 class="h2" id="mine-h">Your pacts</h2>
+            <ul class="mine-list" id="mine-list"></ul>
+          </section>
+
+          <section class="card how" aria-labelledby="how-h">
+            <h2 class="h2" id="how-h">How a pact works</h2>
+            <ol class="steps">
+              <li><span class="step-n" aria-hidden="true">1</span><p><strong>Start it.</strong> Name one small habit and how many days it runs. Day one is today.</p></li>
+              <li><span class="step-n" aria-hidden="true">2</span><p><strong>Share the link.</strong> Friends join from the Polkadot app, up to eight of you.</p></li>
+              <li><span class="step-n" aria-hidden="true">3</span><p><strong>Stitch each day.</strong> One tap marks today. Missed days stay empty, for everyone.</p></li>
+            </ol>
+            <div class="mini-cloth" aria-hidden="true" id="mini-cloth"></div>
+            <a class="btn ghost" href="#sample" id="try-sample">See a sample pact</a>
+          </section>
+        </aside>
+      </div>
+
+      <!-- Pact view -->
+      <div class="pact" id="pact" hidden>
+        <div class="pact-main">
+          <header class="pact-head">
+            <div class="pact-top">
+              <a class="back" href="#"><svg class="ic" aria-hidden="true"><use href="#i-back" /></svg>Start a new pact</a>
+              <p class="kicker" id="pact-kicker"></p>
+            </div>
+            <p class="sample-band" id="sample-band" hidden>Sample pact · try stitching here, nothing is sent to Paseo</p>
+            <h1 class="display pact-habit" id="pact-habit"></h1>
+            <p class="verdict" id="verdict" aria-live="polite"></p>
+          </header>
+
+          <section class="cloth" id="cloth" aria-labelledby="cloth-h">
+            <h2 class="sr" id="cloth-h">Every day of the pact</h2>
+            <div class="cloth-inner" id="cloth-grid"></div>
+            <p class="cloth-key" aria-hidden="true"><span class="key-c done"></span>Kept <span class="key-c open"></span>Not marked <span class="key-c today"></span>Today</p>
+          </section>
+        </div>
+
+        <aside class="pact-rail">
+          <section class="card today" id="today" aria-labelledby="today-h">
+            <p class="today-date" id="today-date"></p>
+            <h2 class="h2" id="today-h">Today</h2>
+            <div class="today-body" id="today-body"></div>
+
+            <form class="join" id="join" novalidate hidden>
+              <label class="label" for="join-name">Your name in the pact</label>
+              <div class="join-row">
+                <input id="join-name" type="text" maxlength="48" placeholder="Your name" autocomplete="nickname" />
+                <button type="submit" class="btn primary" id="join-btn"><svg class="ic" aria-hidden="true"><use href="#i-join" /></svg>Join</button>
+              </div>
+              <p class="field-note err" id="join-err" hidden></p>
+            </form>
+
+            <button type="button" class="btn primary stitch" id="stitch" hidden><svg class="ic" aria-hidden="true"><use href="#i-cross" /></svg><span id="stitch-text">Stitch today's mark</span></button>
+            <p class="note" id="today-status" aria-live="polite"></p>
+          </section>
+
+          <section class="card people" aria-labelledby="people-h">
+            <h2 class="h2" id="people-h">In this pact</h2>
+            <ul class="people-list" id="people-list"></ul>
+            <button type="button" class="btn ghost" id="share"><svg class="ic" aria-hidden="true"><use href="#i-link" /></svg>Copy the invite link</button>
+          </section>
+
+          <dl class="facts" id="facts">
+            <div><dt>Runs</dt><dd id="f-runs"></dd></div>
+            <div><dt>Days turn</dt><dd id="f-turn"></dd></div>
+            <div><dt>Kept by</dt><dd id="f-contract"></dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <!-- Loading and not-found -->
+      <section class="card state" id="state" hidden aria-live="polite">
+        <div class="skeleton" id="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div id="state-body" hidden>
+          <h1 class="display" id="state-h"></h1>
+          <p class="lede" id="state-p"></p>
+          <a class="btn ghost" href="#">Start a new pact</a>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="sheet" id="review" aria-labelledby="review-h">
+      <form method="dialog">
+        <p class="intent" id="review-intent"></p>
+        <h2 class="h2" id="review-h"></h2>
+        <dl class="review-list" id="review-list"></dl>
+        <p class="review-note" id="review-note"></p>
+        <div class="sheet-actions">
+          <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+          <button class="btn primary" value="go" id="review-go"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
