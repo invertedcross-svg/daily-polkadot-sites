@@ -186,6 +186,7 @@ Post one short message: the app's name, what it does in one sentence, the link, 
 - Calling a contract from inside the Polkadot app: reads work (2026-12-08, Show of Hands). `createChainClient` connects in the host before anyone signs in, and `ReviveApi.call` dry runs with the public Alice SS58 as origin return the contract's data. Writes from a real host account are still untested; the first site whose owner signs one must record the result here.
 - `block.timestamp` on Paseo Asset Hub's pallet-revive is in seconds (checked 2026-12-08).
 - `@fontsource/big-shoulders-display` (and some other fontsource packages) map `./*` to `./*.css`, so import `@fontsource/big-shoulders-display/latin-700` without `.css`.
+- The deploy tool registers names with a shared testnet DotNS signer (`5DfhGyQd…`) that needs at least 16.1 PAS free; its own auto top-up only tries Alice and Bob and can fail. If a deploy stops with "DotNS signer … needs ≥16.1000 PAS", run the "Testnet dev funds" workflow (`.github/workflows/dev-funds.yml`): blank to see balances, or `top_up` (at most 40) to move test PAS from the best-funded dev account (Alice had about 486 PAS on 2026-12-09), then re-run the deploy.
 - No Playwright browser can be installed on the cloud computer; review the live site with the session's browser tool. The host only passes the page's hash on first load, so test hash routes by clicking links inside the page.
 
 ### Lessons from live reviews (apply every day)

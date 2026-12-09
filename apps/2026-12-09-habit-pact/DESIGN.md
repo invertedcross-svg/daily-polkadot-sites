@@ -66,4 +66,21 @@
 - **Deployed and tested:** contracts workflow run 48243892640 deployed it, sent `createPact("Walk for 20 minutes", 7, 60, "Alice")` as Alice and read it back with `getPact(1)` (start day 20796 = 9 Dec 2026, one member, no marks).
 
 ## Critique log
-Added after the live review (section 7).
+Reviewed live at https://habit-pact-dec09.paseo.li inside the paseo.li host, at 1280px and 500px wide, home (empty) and the sample pact (filled), before and after stitching. Light theme only: the browser tool can't switch to dark, so dark contrast was computed (see Visual identity).
+
+**1.0.0**
+- Today's cell in the sampler jumped out of its week and landed at the end of the grid with a red top border. Cause: the cell class `today` collided with the Today card's `.today { order: 2; display: grid; border-top }`. Renamed the cell state to `now` (cells and key).
+- Desktop: the people list sat in the rail and wrapped each line ("10 of 10 days · 10 in a row" on two lines), making the rail far taller than the main column and leaving a band of empty linen under the sampler. Moved "In this pact" under the sampler as a two-column list on desktop, with the invite button beside its heading; the rail now holds only Today and the facts. Shortened the line to "10/10 days kept · 10 in a row".
+- The legend read "Today ▢" with the swatch after its word (negative margin hack). Rebuilt as label pairs.
+- The mini sampler in How a pact works sat left with dead space on its right: centred, larger cells.
+- Screen-reader summary for future weeks said "0 of 0 days kept" for everyone; now "These days are still to come."
+
+**1.0.1 → 1.0.2**
+- Phone: the sign-in hint said "top right of the page", but on phones the host bar and its Sign in button are at the bottom. Now "in the Polkadot bar" everywhere.
+- Phone: "Done for today" box and the tally touched; the today card body is now a grid with 12px gaps. "17 h 8 min" no longer breaks across lines.
+- Phone: the five lengths wrapped 3 + 2; minimum chip width lowered so they sit on one row at 360 to 500px.
+- Sample pact: the viewer was named "You" and then tagged "you" again; renamed to Sam.
+
+**Checklist (section 4 and 4b musts):** product account via `getProductAccount`, chain client with only Asset Hub, payment permission asked right before the first signature, status chip with four states, page fully usable outside the host with a one-line explanation, review sheet before every signature with intent, From, contract, what it does, PAS sent, fees and storage deposit, progress copy, success with block number, failure saying whether anything was sent; empty state with three steps and a sample; skeleton while loading; inline validation; delight on a new stitch; `[hidden]` rule; `minmax(0, 1fr)` columns and `min-width: 0` inputs; 44px+ targets; landmarks, labels, `<dialog>`, focus styles, `aria-live` status; no third-party requests; contract with no owner, dry-run before every write, every revert mapped to words.
+
+**Size:** `dist/` is 1.8 MB, mostly the Paseo Asset Hub metadata (962 kB) that every site on this network bundles.
