@@ -352,13 +352,13 @@ function renderCloth() {
       return `<span class="c-who t-${thread}" title="${esc(m.name)}">${esc(initial(m.name))}</span>` + wk.map((d) => {
         const done = isDone(m.marks, d);
         const cls = done ? `c done t-${thread}${popDay && popDay.member === i && popDay.day === d ? " pop" : ""}`
-          : d === t && !over ? "c today" : d > t ? "c future" : "c open";
+          : d === t && !over ? "c now" : d > t ? "c future" : "c open";
         return `<span class="${cls}"></span>`;
       }).join("");
     }).join("");
-    const summary = p.members.map((m, i) => {
+    const passed = wk.filter((d) => d <= Math.min(t, p.length - 1)).length;
+    const summary = passed === 0 ? "These days are still to come." : p.members.map((m, i) => {
       const kept = wk.filter((d) => d <= Math.min(t, p.length - 1) && isDone(m.marks, d)).length;
-      const passed = wk.filter((d) => d <= Math.min(t, p.length - 1)).length;
       return `${st[i].name}: ${kept} of ${passed} days kept`;
     }).join("; ");
     return `<div class="week" role="group" aria-label="Week ${wi + 1}, ${esc(from)} to ${esc(to)}">
@@ -427,7 +427,7 @@ function renderPeople() {
   $("people-list").innerHTML = standings(p).map((s, i) => `<li>
       <span class="swatch t-${s.thread}" aria-hidden="true"></span>
       <span class="who"><span class="who-name">${esc(s.name)}${i === idx ? ` <em>you</em>` : ""}</span>
-      <span class="who-meta">${s.done} of ${lastOpenDay(p) + 1} days${s.streak > 1 ? ` · ${s.streak} in a row` : ""}</span></span>
+      <span class="who-meta">${s.done}/${lastOpenDay(p) + 1} days kept${s.streak > 1 ? ` · ${s.streak} in a row` : ""}</span></span>
       ${over ? "" : s.today ? `<span class="tag ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Done today</span>` : `<span class="tag">Not yet</span>`}
     </li>`).join("");
   $("share").hidden = over;
@@ -507,7 +507,7 @@ function renderMini() {
   const rows = [bits("1111011"), bits("1101111"), bits("0111110")];
   const threads = ["madder", "indigo", "moss"];
   $("mini-cloth").innerHTML = rows.map((m, i) =>
-    Array.from({ length: 7 }, (_, d) => `<span class="${isDone(m, d) ? `c done t-${threads[i]}` : d === 6 ? "c today" : "c open"}"></span>`).join("")).join("");
+    Array.from({ length: 7 }, (_, d) => `<span class="${isDone(m, d) ? `c done t-${threads[i]}` : d === 6 ? "c now" : "c open"}"></span>`).join("")).join("");
 }
 
 // ── Routing ──

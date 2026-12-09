@@ -4,5 +4,5 @@ export default {
   displayName: "Habit Pact",
   description: "Keep a small daily habit with friends: start a pact, share the link, and everyone marks each day from the Polkadot app.",
   icon: { path: "./icon.png", format: "png" },
-  executables: [{ kind: "app", path: "./dist", appVersion: [1, 0, 0] }],
+  executables: [{ kind: "app", path: "./dist", appVersion: [1, 0, 1] }],
 };

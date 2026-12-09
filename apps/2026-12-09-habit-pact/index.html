@@ -99,7 +99,13 @@
           <section class="cloth" id="cloth" aria-labelledby="cloth-h">
             <h2 class="sr" id="cloth-h">Every day of the pact</h2>
             <div class="cloth-inner" id="cloth-grid"></div>
-            <p class="cloth-key" aria-hidden="true"><span class="key-c done"></span>Kept <span class="key-c open"></span>Not marked <span class="key-c today"></span>Today</p>
+            <p class="cloth-key" aria-hidden="true"><span class="key"><span class="key-c done"></span>Kept</span><span class="key"><span class="key-c open"></span>Not marked</span><span class="key"><span class="key-c now"></span>Today</span></p>
+          </section>
+
+          <section class="card people" aria-labelledby="people-h">
+            <h2 class="h2" id="people-h">In this pact</h2>
+            <ul class="people-list" id="people-list"></ul>
+            <button type="button" class="btn ghost" id="share"><svg class="ic" aria-hidden="true"><use href="#i-link" /></svg>Copy the invite link</button>
           </section>
         </div>
 
@@ -122,11 +128,6 @@
             <p class="note" id="today-status" aria-live="polite"></p>
           </section>
 
-          <section class="card people" aria-labelledby="people-h">
-            <h2 class="h2" id="people-h">In this pact</h2>
-            <ul class="people-list" id="people-list"></ul>
-            <button type="button" class="btn ghost" id="share"><svg class="ic" aria-hidden="true"><use href="#i-link" /></svg>Copy the invite link</button>
-          </section>
 
           <dl class="facts" id="facts">
             <div><dt>Runs</dt><dd id="f-runs"></dd></div>
