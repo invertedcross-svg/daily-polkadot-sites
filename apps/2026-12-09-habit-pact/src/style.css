@@ -179,7 +179,13 @@ input[aria-invalid="true"] { border-color: var(--bad); }
   font-weight: 500; font-size: 15px; transition: all 150ms var(--ease);
 }
 .seg input:checked + span { border-color: var(--madder); background: var(--madder-wash); color: var(--ink); box-shadow: inset 0 0 0 1px var(--madder); }
-@media (max-width: 420px) { .seg span { font-size: 14px; padding: 4px; text-align: center; line-height: 1.2; } }
+.seg b, .seg small { font: inherit; }
+@media (max-width: 600px) {
+  .seg span { display: flex; flex-direction: column; justify-content: center; gap: 1px; min-height: 56px; padding: 6px 2px; line-height: 1.1; text-align: center; }
+  .seg b { font: 600 20px/1 var(--display); font-variation-settings: "SOFT" 100; }
+  .seg small { font-size: 12.5px; color: var(--muted); }
+  .seg input:checked + span small { color: inherit; }
+}
 .seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* ── Stitches ── */

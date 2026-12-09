@@ -105,7 +105,7 @@ let showErrors = false;
 
 function renderLengths() {
   $("lengths").innerHTML = LENGTHS.map((l) =>
-    `<label><input type="radio" name="len" value="${l.days}" ${l.days === days ? "checked" : ""}/><span>${l.label}</span></label>`).join("");
+    `<label><input type="radio" name="len" value="${l.days}" ${l.days === days ? "checked" : ""}/><span><b>${l.label.split(" ")[0]}</b> <small>${l.label.split(" ")[1]}</small></span></label>`).join("");
 }
 const draft = (): Draft => ({ habit: $<HTMLInputElement>("habit").value, days, name: $<HTMLInputElement>("me-name").value });
 const NOTES = { habit: "Small enough to do on a bad day.", name: "Friends see this next to your stitches." };
