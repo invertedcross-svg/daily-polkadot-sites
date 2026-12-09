@@ -170,7 +170,7 @@ input[type="text"]:focus { outline: none; border-color: var(--madder); box-shado
 input[aria-invalid="true"] { border-color: var(--bad); }
 .field + .field { margin-top: var(--s5); }
 
-.seg { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--s2); }
+.seg { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: var(--s2); }
 .seg label { position: relative; }
 .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .seg span {
@@ -313,6 +313,10 @@ input[aria-invalid="true"] { border-color: var(--bad); }
 /* Today panel */
 .today { display: grid; gap: var(--s3); border-top: 4px solid var(--madder); }
 .today-date { font-size: 14px; font-weight: 500; color: var(--muted); }
+.today-body { display: grid; gap: var(--s3); }
+.today-body:empty { display: none; }
+.today .note:empty { min-height: 0; margin-top: calc(-1 * var(--s3)); }
+.nowrap { white-space: nowrap; }
 .today-line { color: var(--muted); }
 .today-line a { color: var(--madder); font-weight: 600; }
 .tally { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }

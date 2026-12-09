@@ -177,7 +177,7 @@ export const shortAddr = (a: string, n = 4) => (a.length > 2 * n + 3 ? `${a.slic
 /** Bitmap from a string like "11011x1" (1 = done, anything else = not). */
 export const bits = (pattern: string) => [...pattern].reduce((m, c, i) => (c === "1" ? withDay(m, i) : m), 0n);
 
-/** A sample pact on day 10 of 21, with "you" as the last member and today still open. */
+/** A sample pact on day 10 of 21, with the viewer as Sam, the last member, and today still open. */
 export function samplePact(nowSec: number, offsetMinutes: number): Pact {
   const today = localDay(nowSec, offsetMinutes);
   return {
@@ -188,7 +188,7 @@ export function samplePact(nowSec: number, offsetMinutes: number): Pact {
       { address: "0x1", name: "Mira", marks: bits("1111111111") },
       { address: "0x2", name: "Tomás", marks: bits("1101111011") },
       { address: "0x3", name: "Joe", marks: bits("1110011100") },
-      { address: "0x4", name: "You", marks: bits("011111111") },
+      { address: "0x4", name: "Sam", marks: bits("011111111") },
     ],
   };
 }

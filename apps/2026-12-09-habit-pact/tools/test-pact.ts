@@ -54,7 +54,7 @@ assert.equal(P.verdict(s), "2 of 4 have marked day 10.");
 const s2 = P.applyMark(s, 3);
 assert.equal(P.doneToday(s2), 3);
 const st = P.standings(s2);
-assert.equal(st[3].streak, 9);
+assert.equal(st[3].streak, 9); assert.equal(st[3].name, "Sam");
 assert.equal(st[3].today, true);
 assert.equal(st[1].streak, 2);
 assert.equal(st[0].thread, "madder");

@@ -127,7 +127,7 @@ function renderStartState() {
   st.className = "note";
   if (hostState === "looking") st.textContent = "";
   else if (hostState === "browser") st.textContent = "Starting a pact needs the Polkadot app. Open this page there; you can try the sample here.";
-  else if (hostState === "no-account") st.textContent = "Use Sign in with Polkadot at the top right of the page to start a pact.";
+  else if (hostState === "no-account") st.textContent = "Use Sign in with Polkadot in the Polkadot bar to start a pact.";
   else if (hostState === "error") st.textContent = "Couldn't reach Paseo right now. Try again in a moment.";
   else if (free === 0n) st.textContent = "Your account has no PAS for the network fee yet. Add some test PAS, then start.";
   else st.textContent = `Day one is today. Days turn at midnight your time (${offsetLabel(OFFSET)}).`;
@@ -393,7 +393,7 @@ function renderToday() {
       say("");
     } else if (isDone(m.marks, t)) {
       const wait = fmtWait(secondsToNextDay(chainNow(), p.offsetMinutes));
-      body.innerHTML = `<div class="done-today"><span class="big-stitch t-${THREADS[idx % THREADS.length]}" aria-hidden="true"></span><p><strong>Done for today.</strong> Day ${t + 2 <= p.length ? t + 2 : t + 1} opens in ${esc(wait)}.</p></div>` + tally;
+      body.innerHTML = `<div class="done-today"><span class="big-stitch t-${THREADS[idx % THREADS.length]}" aria-hidden="true"></span><p><strong>Done for today.</strong> Day ${t + 2} opens in <span class="nowrap">${esc(wait)}</span>.</p></div>` + tally;
       if (t + 1 >= p.length) body.querySelector("p")!.innerHTML = "<strong>Done for today.</strong> That was the last day.";
       say("");
     } else {
@@ -402,7 +402,7 @@ function renderToday() {
       stitch.disabled = busy || (!sample && (!me || !chain));
       $("stitch-text").textContent = "Stitch today's mark";
       if (sample) say("");
-      else if (hostState === "no-account") say("Use Sign in with Polkadot at the top right of the page to mark today.");
+      else if (hostState === "no-account") say("Use Sign in with Polkadot in the Polkadot bar to mark today.");
       else if (free === 0n) say("Your account has no PAS for the network fee yet. Add some test PAS first.");
       else say(`Today closes at midnight ${offsetLabel(p.offsetMinutes)}, in ${fmtWait(secondsToNextDay(chainNow(), p.offsetMinutes))}.`);
     }
@@ -412,7 +412,7 @@ function renderToday() {
   if (p.members.length >= 8) { body.innerHTML = `<p class="today-line">This pact is full: eight people is the most it holds. <a href="#">Start your own</a>.</p>`; say(""); return; }
   const invite = `<p class="today-line">${p.members.length === 1 ? `${esc(p.members[0].name)} started this pact` : `${p.members.length} people are in`} and you're invited. Join to stitch your days next to theirs.</p>`;
   if (hostState === "browser") { body.innerHTML = invite; say("Joining needs the Polkadot app. Open this link there."); return; }
-  if (hostState === "no-account") { body.innerHTML = invite; say("Use Sign in with Polkadot at the top right of the page to join."); return; }
+  if (hostState === "no-account") { body.innerHTML = invite; say("Use Sign in with Polkadot in the Polkadot bar to join."); return; }
   body.innerHTML = invite;
   join.hidden = false;
   const input = $<HTMLInputElement>("join-name");
