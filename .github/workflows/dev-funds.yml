@@ -1,0 +1,38 @@
+name: Testnet dev funds
+
+# Shows the test PAS balances of the public dev accounts and the deploy tool's DotNS
+# signer on Paseo (Next) Asset Hub. With an amount, moves that much test PAS (at most 40)
+# from the best-funded dev account to the DotNS signer, so site deploys can register names.
+on:
+  workflow_dispatch:
+    inputs:
+      top_up:
+        description: "Test PAS to send to the DotNS signer (blank to only show balances)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  funds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TOP_UP: ${{ inputs.top_up }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install tools
+        working-directory: tools/contracts
+        run: npm ci --no-audit --no-fund
+      - name: Balances and top-up
+        run: |
+          if [ -n "$TOP_UP" ]; then
+            [[ "$TOP_UP" =~ ^[0-9]{1,2}$ ]] || { echo "top_up must be a whole number"; exit 1; }
+            node tools/contracts/dev-funds.mjs 5DfhGyQdFobKM8NsWvEeAKk5EQQgYe9AydgJ7rMB6E1EqRzV "$TOP_UP"
+          else
+            node tools/contracts/dev-funds.mjs
+          fi
