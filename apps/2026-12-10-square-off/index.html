@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="A slow game of dots and boxes with friends. Start a game, share the link, and take turns from the Polkadot app. A contract on Paseo keeps the board and the rules." />
+    <title>Square Off</title>
+    <link rel="icon" type="image/png" href="./icon.png" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M14 6.6l3.4 3.4"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-join" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5M18 8v6M15 11h6"/></symbol>
+        <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 6l8 6-8 6zM17 6v12"/></symbol>
+        <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6 9.5V19h12V9.5M10 19v-5h4v5"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+        <symbol id="i-redo" viewBox="0 0 24 24"><path d="M19 8a8 8 0 1 0 1.5 6M19 3.5V8h-4.5"/></symbol>
+      </defs>
+    </svg>
+
+    <a class="skip" href="#stage">Skip to the game</a>
+    <header class="top">
+      <a class="brand" href="#" aria-label="Square Off, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="bm-box" x="7" y="7" width="18" height="18"/><path class="bm-line" d="M7 7h18v18M7 7v18"/><path class="bm-open" d="M7 25h18"/><g class="bm-dots"><circle cx="7" cy="7" r="2.6"/><circle cx="25" cy="7" r="2.6"/><circle cx="7" cy="25" r="2.6"/><circle cx="25" cy="25" r="2.6"/></g></svg>
+        <span class="brand-word">Square Off</span>
+      </a>
+      <p class="chip" id="host" role="status"><span class="dot" aria-hidden="true"></span><span class="chip-text">Looking for the Polkadot app…</span></p>
+    </header>
+
+    <main class="desk" id="stage" tabindex="-1">
+      <!-- Home -->
+      <div class="home" id="home" hidden>
+        <div class="home-main">
+        <section class="intro" aria-labelledby="home-h">
+          <p class="eyebrow">Dots and boxes, by turns</p>
+          <h1 class="display" id="home-h">Square off with friends, one line at a time</h1>
+          <p class="lede">Start a board, send the link, and take your turn whenever you like. Close a box to claim it and draw again. Paseo keeps the board, so nobody can cheat or lose the game.</p>
+        </section>
+
+        <figure class="hero-board" aria-hidden="true">
+          <svg id="hero-svg" viewBox="0 0 420 420"></svg>
+          <figcaption class="hero-cap"><span class="ink-jade">Mira 3</span><span class="ink-plum">Theo 2</span><span>Mira to move</span></figcaption>
+        </figure>
+        <section class="how" aria-labelledby="how-h">
+          <h2 class="h3" id="how-h">How a game works</h2>
+          <ol class="steps">
+            <li><b>Start a board</b><span>Pick a size, how many play and how long each turn may take.</span></li>
+            <li><b>Share the link</b><span>Friends join from the Polkadot app. The game begins when every seat is taken.</span></li>
+            <li><b>Draw on your turn</b><span>Close a box to claim it and draw again. Most boxes when the last line is drawn wins.</span></li>
+          </ol>
+        </section>
+        </div>
+
+        <div class="home-side">
+        <form class="card start" id="start" novalidate aria-labelledby="start-h">
+          <h2 class="h2" id="start-h">Start a game</h2>
+          <fieldset class="field">
+            <legend class="label">Board</legend>
+            <div class="chips" id="sizes"></div>
+          </fieldset>
+          <div class="pair">
+            <fieldset class="field">
+              <legend class="label">Players</legend>
+              <div class="chips" id="seats"></div>
+            </fieldset>
+            <fieldset class="field">
+              <legend class="label">Time per turn</legend>
+              <div class="chips" id="times"></div>
+            </fieldset>
+          </div>
+          <div class="field">
+            <label class="label" for="me-name">Your name</label>
+            <input id="me-name" type="text" maxlength="40" placeholder="Mira" autocomplete="nickname" aria-describedby="name-note" />
+            <p class="field-note" id="name-note">Friends see this next to your score.</p>
+          </div>
+          <button class="btn primary wide" id="start-btn" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Start a game</button>
+          <p class="note" id="start-status" aria-live="polite"></p>
+        </form>
+
+        <section class="card practice" aria-labelledby="practice-h">
+          <div>
+            <h2 class="h2" id="practice-h">Practise against the house</h2>
+            <p class="muted">A quick game right here, on the board size above. No app or sign-in needed, and nothing is saved.</p>
+          </div>
+          <a class="btn ghost" href="#practice" id="practice-btn"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg>Play the house</a>
+        </section>
+
+        <section class="card mine" id="mine" hidden aria-labelledby="mine-h">
+          <h2 class="h2" id="mine-h">Your games</h2>
+          <ul class="mine-list" id="mine-list"></ul>
+        </section>
+        </div>
+
+      </div>
+
+      <!-- Game -->
+      <div class="game" id="game" hidden>
+        <div class="g-head">
+          <a class="back" href="#"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>All games</a>
+          <p class="eyebrow" id="g-kicker"></p>
+          <h1 class="display g-title" id="g-title"></h1>
+          <p class="verdict" id="verdict" aria-live="polite"></p>
+        </div>
+
+        <div class="board-wrap">
+          <div class="board-frame">
+            <svg id="board" role="group" aria-labelledby="board-label"></svg>
+            <p class="sr" id="board-label">Board. Use the arrow keys to move between lines and Enter to choose one.</p>
+          </div>
+        </div>
+
+        <aside class="rail" aria-label="Turn and players">
+          <section class="card turn" aria-labelledby="turn-h">
+            <p class="turn-who" id="turn-who"></p>
+            <h2 class="h2" id="turn-h"></h2>
+            <div id="turn-body"></div>
+            <div class="pick" id="pick" hidden>
+              <p class="pick-line"><span class="pick-swatch" id="pick-swatch" aria-hidden="true"></span><span id="pick-name"></span></p>
+              <p class="pick-hint" id="pick-hint"></p>
+              <div class="pick-actions">
+                <button class="btn ghost" id="pick-clear" type="button"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Clear</button>
+                <button class="btn primary" id="draw" type="button"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg><span id="draw-text">Draw this line</span></button>
+              </div>
+            </div>
+            <form class="join" id="join" hidden novalidate>
+              <label class="label" for="join-name">Your name</label>
+              <div class="join-row">
+                <input id="join-name" type="text" maxlength="40" placeholder="Theo" autocomplete="nickname" aria-describedby="join-err" />
+                <button class="btn primary" id="join-btn" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-join"/></svg>Take a seat</button>
+              </div>
+              <p class="field-note err" id="join-err" hidden></p>
+            </form>
+            <button class="btn ghost wide" id="pass" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-skip"/></svg><span id="pass-text">Pass the turn on</span></button>
+            <a class="btn ghost wide" id="again" href="#practice" hidden><svg class="ic" aria-hidden="true"><use href="#i-redo"/></svg>Play the house again</a>
+            <p class="note" id="turn-status" aria-live="polite"></p>
+          </section>
+
+          <section class="card players" aria-labelledby="players-h">
+            <div class="players-head">
+              <h2 class="h3" id="players-h">Scores</h2>
+              <button class="btn small ghost" id="share" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Copy invite</button>
+            </div>
+            <ol class="player-list" id="player-list"></ol>
+          </section>
+
+          <dl class="facts" id="facts">
+            <div><dt>Board</dt><dd id="f-board"></dd></div>
+            <div><dt>Each turn</dt><dd id="f-turn"></dd></div>
+            <div><dt>Kept by</dt><dd id="f-contract"></dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <!-- Loading or not found -->
+      <div class="state" id="state" hidden>
+        <div class="skeleton" id="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div id="state-body" hidden>
+          <h1 class="display" id="state-h"></h1>
+          <p class="lede" id="state-p"></p>
+          <a class="btn ghost" href="#">Start a new game</a>
+        </div>
+      </div>
+    </main>
+
+    <dialog class="sheet" id="review" aria-labelledby="review-h">
+      <form method="dialog">
+        <p class="intent" id="review-intent"></p>
+        <h2 class="h2" id="review-h"></h2>
+        <dl class="review-list" id="review-list"></dl>
+        <p class="review-note" id="review-note"></p>
+        <div class="sheet-actions">
+          <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+          <button class="btn primary" value="go" id="review-go"></button>
+        </div>
+      </form>
+    </dialog>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
