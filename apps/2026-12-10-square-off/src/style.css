@@ -386,10 +386,20 @@ input[aria-invalid="true"] { border-color: var(--bad); }
   .rail { grid-area: rail; grid-template-columns: minmax(0, 1fr); }
   .facts { grid-template-columns: minmax(0, 1fr); }
   .facts div { grid-template-columns: 96px minmax(0, 1fr); gap: var(--s3); }
-  .board-frame { margin: 0; max-width: min(680px, calc(100vh - 300px)); min-width: 440px; }
+  .board-frame { margin: 0; max-width: min(680px, calc(100vh - 380px)); min-width: 440px; }
 }
 @media (min-width: 960px) and (min-height: 820px) {
   .rail { position: sticky; top: 88px; }
+}
+
+/* Phone: keep the chosen line and its Draw button in reach while the board fills the screen. */
+@media (max-width: 719px) {
+  .pick:not([hidden]) {
+    position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30;
+    background: var(--sheet); border-style: solid; border-color: var(--rule-strong);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+  }
+  body.has-pick { padding-bottom: 200px; }
 }
 
 @media (max-width: 420px) {

@@ -537,6 +537,7 @@ $("pick-clear").addEventListener("click", () => { pick = null; renderGame(); (do
 $("draw").addEventListener("click", () => void drawPicked());
 
 // ── Practice against the house ──
+let houseNote = "";
 function playPractice(line: number) {
   if (!current) return;
   const before = current;
@@ -546,7 +547,8 @@ function playPractice(line: number) {
   pick = null;
   const st = $("turn-status");
   st.className = "note";
-  st.textContent = before.turn === 0 ? (r.claimed ? `You closed ${r.claimed === 1 ? "a box" : "two boxes"}. Draw again.` : "") : `The house drew ${lineName(before.size, line)}${r.claimed ? ` and closed ${r.claimed === 1 ? "a box" : "two boxes"}` : ""}.`;
+  houseNote = before.turn === 0 ? (r.claimed ? `You closed ${r.claimed === 1 ? "a box" : "two boxes"}. Draw again.` : "") : `The house drew ${lineName(before.size, line)}${r.claimed ? ` and closed ${r.claimed === 1 ? "a box" : "two boxes"}` : ""}.`;
+  st.textContent = houseNote;
   renderGame();
   if (current.status === PLAYING && current.turn === 1) scheduleHouse();
 }
@@ -579,6 +581,7 @@ function renderTurn() {
   const join = $("join"), pass = $<HTMLButtonElement>("pass"), again = $("again"), pk = $("pick");
   const st = $("turn-status");
   join.hidden = true; pass.hidden = true; again.hidden = true; pk.hidden = true;
+  document.body.classList.remove("has-pick");
   const keep = st.classList.contains("ok") || st.classList.contains("err");
   const say = (s: string) => { if (!keep && !busy) { st.className = "note"; st.textContent = s; } };
   who.className = "turn-who";
@@ -637,6 +640,7 @@ function renderTurn() {
       : "";
     if (pick !== null) {
       pk.hidden = false;
+      document.body.classList.add("has-pick");
       $("pick-name").textContent = `Line ${lineName(g.size, pick)}`;
       $("pick-swatch").className = `pick-swatch ink-${inkOf(idx)}`;
       const hint = hintFor(g, pick);
@@ -647,7 +651,7 @@ function renderTurn() {
       $("draw-text").textContent = practice ? "Draw this line" : "Review and draw";
     }
     if (!practice && hostState === "ready" && free === 0n) say("Your account has no PAS for the network fee yet. Add some test PAS first.");
-    else say(sending !== null ? "" : pick === null ? "" : practice ? "Or tap the same line again to draw it." : "Or tap the same line again.");
+    else say(sending !== null ? "" : pick === null ? (practice ? houseNote : "") : practice ? "Or tap the same line again to draw it." : "Or tap the same line again.");
     return;
   }
   // Someone else's move in a live game.
@@ -759,7 +763,7 @@ function renderHero() {
   const sample = practiceGame(n, "Mira", 0);
   sample.players[1].name = "Theo";
   let g = sample;
-  const seq = [0, 3, 12, 13, 1, 14, 4, 15, 2, 5, 16, 7, 17, 6, 9, 18, 20];
+  const seq = [14, 1, 5, 15, 9, 4, 23, 20, 7, 18, 13, 17, 0, 19, 2, 6, 8, 21];
   for (const l of seq) { try { g = playLine(g, l, 0); } catch { /* skip */ } }
   drawBoard($("hero-svg") as unknown as SVGSVGElement, g, { interactive: false, meSeat: 0, pick: null, sending: null, fresh: null, focus: 0 });
   const s = scores(g);
@@ -770,6 +774,7 @@ function renderHero() {
 // ── Routing ──
 function show(v: View) {
   view = v;
+  if (v !== "game") document.body.classList.remove("has-pick");
   $("home").hidden = v !== "home";
   $("game").hidden = v !== "game";
   $("state").hidden = v !== "loading" && v !== "missing";
@@ -815,7 +820,7 @@ async function loadGame(id: number, quiet = false) {
 }
 function startPractice() {
   clearTimeout(houseTimer); houseTimer = 0;
-  practice = true;
+  practice = true; houseNote = "";
   pick = null; fresh = null; focusLine = 0;
   current = practiceGame(size, cleanName(load("name") || $<HTMLInputElement>("me-name").value) || "You", Math.floor(Date.now() / 1000));
   readAt = Date.now();

@@ -4,5 +4,5 @@ export default {
   displayName: "Square Off",
   description: "Play a slow game of dots and boxes with friends: start a board, share the link, and take turns from the Polkadot app.",
   icon: { path: "./icon.png", format: "png" },
-  executables: [{ kind: "app", path: "./dist", appVersion: [1, 0, 0] }],
+  executables: [{ kind: "app", path: "./dist", appVersion: [1, 0, 1] }],
 };
