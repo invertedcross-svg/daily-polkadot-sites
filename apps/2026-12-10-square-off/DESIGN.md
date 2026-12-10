@@ -62,3 +62,15 @@
 - **Deployed and tested:** contracts workflow run 48495059273 deployed it, sent `createGame(3, 2, 86400, "Alice")` as Alice and read it back with `getGame(1)` (open, 3×3, 2 seats, one player).
 
 ## Critique log
+Reviewed live at https://square-off-dec10.paseo.li inside the paseo.li host, at 1280px and 500px wide, on the home (empty start form, sample board) and a practice game against the house (filled: drawn lines, a giveaway, a claimed box). Light theme only: the browser tool can't switch to dark, so dark contrast was computed (see Visual identity). Live game views (#g=N) need a signed-in Polkadot app account, so they were checked against Paseo with the contracts workflow (createGame then getGame read back) rather than on screen.
+
+**1.0.0 → 1.0.1**
+- The sample board on the home page read "Mira 1, Theo 4" with almost every box plum, which looked like a rout, not a game in progress. Rebuilt the move sequence so it shows Mira 3, Theo 2, five lines still free and no box left on three sides.
+- Practice: after the house moved, the turn card said only "Pick a line"; the note naming the house's line was cleared on the same render. The note ("The house drew C2 to D2.") now stays until your next move.
+- Desktop: on a 4×4 game the bottom row of dots sat below the fold at 1280×992. The board now caps at the window height minus the header (100vh − 380px, never under 440px), so the whole board and the rail fit.
+- Phone: after picking a line, the "Draw it?" panel was under the board and out of view, so the only visible way to draw was the undiscoverable second tap. Below 720px the pick panel is now pinned to the bottom of the screen with Clear and Draw, and the page gets room to scroll past it.
+- Checked and fine: chips, disabled Start with the sign-in hint, line hover diamond, safe/careful hints, the house claiming a box and drawing again, the score line "The house leads with 1, 15 boxes left."
+
+**Checklist (section 4 and 4b musts):** product account via `getProductAccount`, chain client with only Asset Hub, payment permission asked right before the first signature, status chip with four states, page usable outside the host (practice works with no app), review sheet before every signature with intent, From, contract, what it does, fees and storage deposit, progress copy, success with block number, failure saying whether anything was sent; empty state with three steps and a sample board; skeleton while loading; inline name validation; delight on a fresh line and a claimed box; `[hidden]` rule; `minmax(0, 1fr)` columns and `min-width: 0` inputs; 44px+ targets; landmarks, labels, `<dialog>`, focus styles, roving tabindex and arrow keys on the board, `aria-live` status; reduced motion; no third-party requests; contract with no owner, dry-run before every write, every revert mapped to words.
+
+**Size:** `dist/` is 1.8 MB, mostly the Paseo Asset Hub metadata that every site on this network bundles.
