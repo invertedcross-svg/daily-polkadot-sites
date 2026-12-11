@@ -64,4 +64,11 @@
 - **Deployed and tested:** contracts workflow run 48739813218 deployed it, sent `startShelf("Test shelf", "Alice")` as Alice in block 4272118 and read it back with `getShelf(1)` ("Test shelf", "Alice", 0 things). So the first real shelf is #2.
 
 ## Critique log
-(filled in after the live review)
+Live review of 1.0.0 inside paseo.li at 1280 and 500 wide, signed out, on the home page and the sample shelf (check out, ledger, filters, add form).
+
+- The shelf summary said "1 late" twice, once in the text and once in the red tag. The text now leaves the late count to the tag.
+- The Check it out button used an external-link arrow, which read as "this leaves the page". Check out and check in now use an arrow out of and into a tray.
+- The "Yours" filter also counted things you had borrowed, so it went from 2 to 3 when you checked out the drill while the card still said "Ben's". It is now labelled "Yours or with you".
+- Kept: on phones the "Who has what" ledger sits above the cards, because it answers the app's own question first; cards keep uneven heights so they read as a pile of index cards.
+
+Fixed in 1.0.1.

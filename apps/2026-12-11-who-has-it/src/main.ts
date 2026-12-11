@@ -507,7 +507,7 @@ function renderShelf() {
   const c = counts(s.things, now, meAddr());
   $("shelf-eyebrow").textContent = sample ? "Sample shelf" : `Shelf #${s.id} · started by ${s.starterName || "a neighbour"} on ${fmtDay(s.startedAt, false)}`;
   $("shelf-h").textContent = s.name;
-  $("shelf-summary").innerHTML = esc(summary(c)) + (c.late ? ` <span class="tag late">${c.late} late</span>` : "");
+  $("shelf-summary").innerHTML = esc(summary({ ...c, late: 0 })) + (c.late ? ` <span class="tag late">${c.late} late</span>` : "");
   $("sample-note").hidden = !sample;
   $("share").hidden = sample;
   renderFilters();

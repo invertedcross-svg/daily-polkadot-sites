@@ -132,7 +132,7 @@ export const FILTERS: { id: Filter; label: string }[] = [
   { id: "all", label: "Everything" },
   { id: "shelf", label: "On the shelf" },
   { id: "out", label: "Lent out" },
-  { id: "mine", label: "Yours" },
+  { id: "mine", label: "Yours or with you" },
 ];
 
 /** Things to show for a filter, in shelf order (newest last), removed ones hidden. */

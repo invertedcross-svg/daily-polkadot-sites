@@ -4,5 +4,5 @@ export default {
   displayName: "Who Has It",
   description: "Lend things to your neighbours and always know who has them: start a shelf, share the link, and check things out and in from the Polkadot app.",
   icon: { path: "./icon.png", format: "png" },
-  executables: [{ kind: "app", path: "./dist", appVersion: [1, 0, 0] }],
+  executables: [{ kind: "app", path: "./dist", appVersion: [1, 0, 1] }],
 };
