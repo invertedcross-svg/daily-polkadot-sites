@@ -1,0 +1,26 @@
+{
+  "name": "who-has-it",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@parity/product-sdk-address": "0.3.1",
+    "@parity/product-sdk-chain-client": "0.13.12",
+    "@parity/product-sdk-descriptors": "0.14.0",
+    "@parity/product-sdk-host": "0.36.0",
+    "@parity/product-sdk-signer": "0.17.12",
+    "@parity/product-sdk-tx": "0.5.12",
+    "polkadot-api": "3.3.0",
+    "rxjs": "^7.8.2",
+    "viem": "2.58.10",
+    "@fontsource/zilla-slab": "^5.3.1",
+    "@fontsource/libre-franklin": "^5.3.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1"
+  }
+}
