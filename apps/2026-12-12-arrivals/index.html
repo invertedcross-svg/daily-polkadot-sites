@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="A trip board for groups. Everyone posts when and how they arrive and leave, and the board shows who can share a ride. Paseo keeps the board." />
+    <title>Arrivals</title>
+    <link rel="icon" type="image/png" href="./icon.png" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+        <symbol id="i-arrive" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M4.5 9.5l2.2-.6 2.6 2.3 3.1-.8-3-6.2 2.3-.6 5.3 5.6 3.4-.9a1.6 1.6 0 0 1 .8 3.1L7.4 15 4.5 9.5z"/></symbol>
+        <symbol id="i-depart" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M3.6 13.6l1.9-1.1 3 1.6 2.8-1.6-4.3-5.3 2-1.2 6.5 4.2 3.1-1.8a1.6 1.6 0 0 1 1.6 2.8L8 17.6l-4.4-4z"/></symbol>
+        <symbol id="m-0" viewBox="0 0 24 24"><path d="M21 15.5v-2L13.5 9V4.5a1.5 1.5 0 0 0-3 0V9L3 13.5v2l7.5-2.3V18l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5v-4.8L21 15.5z"/></symbol>
+        <symbol id="m-1" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9.5 13h.01M14.5 13h.01M8.5 16 6.5 21M15.5 16l2 5M8 19h8"/></symbol>
+        <symbol id="m-2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="2.5"/><path d="M4 11h16M8 14h.01M16 14h.01M7 17v3M17 17v3M8 6.5h8"/></symbol>
+        <symbol id="m-3" viewBox="0 0 24 24"><path d="M5 16V12l1.8-4.6A2 2 0 0 1 8.6 6h6.8a2 2 0 0 1 1.8 1.4L19 12v4H5zM3.5 12H20.5M8 16v2.5M16 16v2.5"/><path d="M7.5 13.5h.01M16.5 13.5h.01"/></symbol>
+        <symbol id="m-4" viewBox="0 0 24 24"><path d="M3 18c1.5 1.3 3 1.3 4.5 0s3-1.3 4.5 0 3 1.3 4.5 0 3-1.3 4.5 0"/><path d="M5 15.5 4 11h16l-1.5 4.5M7 11V7h8l2 4M12 7V4"/></symbol>
+        <symbol id="m-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M7.5 12h9"/></symbol>
+        <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V12l1.8-4.6A2 2 0 0 1 8.6 6h6.8a2 2 0 0 1 1.8 1.4L19 12v4H5zM3.5 12H20.5M8 16v2.5M16 16v2.5"/></symbol>
+        <symbol id="i-lift" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-.6a5 5 0 0 1-3.9-1.9L4 14a1.6 1.6 0 0 1 2.4-2L8 13.5"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4.2-1 10.4-10.4a2 2 0 0 0-3.2-3.2L5 15.8 4 20zM13.5 7.5l3 3"/></symbol>
+        <symbol id="i-leave" viewBox="0 0 24 24"><path d="M14 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+      </defs>
+    </svg>
+
+    <a class="skip" href="#stage">Skip to the board</a>
+    <header class="top">
+      <a class="brand" href="#" aria-label="Arrivals, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="bm-sign" x="2" y="2" width="28" height="28" rx="3"/><g class="bm-plane" transform="translate(4 4)"><path d="M3 20h18"/><path d="M4.5 9.5l2.2-.6 2.6 2.3 3.1-.8-3-6.2 2.3-.6 5.3 5.6 3.4-.9a1.6 1.6 0 0 1 .8 3.1L7.4 15 4.5 9.5z"/></g></svg>
+        <span class="brand-word">Arrivals</span>
+      </a>
+      <p class="chip" id="host" role="status"><span class="dot" aria-hidden="true"></span><span class="chip-text">Looking for the Polkadot app…</span></p>
+    </header>
+
+    <main class="hall" id="stage" tabindex="-1">
+      <!-- Home -->
+      <div class="home" id="home" hidden>
+        <section class="intro" aria-labelledby="home-h">
+          <div class="sign-band">
+            <svg class="ic sign-ic" aria-hidden="true"><use href="#i-arrive"/></svg>
+            <p class="sign-word">Arrivals · Departures</p>
+          </div>
+          <div class="intro-body">
+            <div class="intro-text">
+              <h1 class="display" id="home-h">Who lands when, and who can share a ride.</h1>
+              <p class="lede">Start a board for a wedding, a weekend away or a team offsite. Everyone posts when and how they arrive and leave. The board lines it all up in the place's own time and spots people landing together, so nobody waits alone at the airport.</p>
+            </div>
+            <figure class="hero" aria-hidden="true">
+              <div class="mini-board">
+                <div class="mb-head"><span>Time</span><span>Name</span><span>From</span><span>Status</span></div>
+                <div class="mb-row"><span class="mb-time" data-flaps="15:40"></span><span>Priya</span><span>Dublin</span><span class="mb-st soon">Due soon</span></div>
+                <div class="mb-row"><span class="mb-time" data-flaps="16:15"></span><span>Jonas</span><span>Munich</span><span class="mb-st">Expected</span></div>
+                <div class="mb-row"><span class="mb-time" data-flaps="16:35"></span><span>Ana</span><span>Rome</span><span class="mb-st">Expected</span></div>
+                <div class="mb-ride"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg>Share a ride: 3 land within an hour</div>
+              </div>
+            </figure>
+          </div>
+        </section>
+
+        <form class="panel start" id="start" novalidate aria-labelledby="start-h">
+          <h2 class="h2" id="start-h">Start a board</h2>
+          <div class="field">
+            <label class="label" for="trip-name">Trip name</label>
+            <input id="trip-name" type="text" maxlength="48" placeholder="Maya and Tom's wedding" autocomplete="off" aria-describedby="trip-name-note" />
+            <p class="field-note" id="trip-name-note">Everyone with the link sees this.</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="trip-place">Where <span class="opt">(optional)</span></label>
+              <input id="trip-place" type="text" maxlength="40" placeholder="Għarb, Gozo" autocomplete="off" aria-describedby="trip-place-note" />
+              <p class="field-note" id="trip-place-note">A town or venue.</p>
+            </div>
+            <div class="field">
+              <label class="label" for="trip-tz">Its time zone</label>
+              <select id="trip-tz" aria-describedby="trip-tz-note"></select>
+              <p class="field-note" id="trip-tz-note">Times show in this zone.</p>
+            </div>
+          </div>
+          <button class="btn primary wide" id="start-btn" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Start the board</button>
+          <p class="note" id="start-status" aria-live="polite"></p>
+        </form>
+
+        <section class="panel mine" aria-labelledby="mine-h">
+          <h2 class="h2" id="mine-h">Your boards</h2>
+          <div id="mine-list"></div>
+          <a class="sample-link" href="#sample">
+            <svg class="ic" aria-hidden="true"><use href="#i-arrive"/></svg>
+            <span><b>Open the sample board</b><span class="muted small">A long weekend on Gozo with eight people. Try everything; nothing is sent.</span></span>
+          </a>
+        </section>
+
+        <section class="panel how" aria-labelledby="how-h">
+          <h2 class="h2" id="how-h">How it works</h2>
+          <ol class="steps">
+            <li><b>Start a board</b><span>Name the trip and pick the place's time zone, then send the link.</span></li>
+            <li><b>Everyone posts their times</b><span>When and how they arrive and leave, and whether they'd like a lift or have a car.</span></li>
+            <li><b>Share the ride</b><span>The board groups people landing at the same place within an hour.</span></li>
+          </ol>
+        </section>
+      </div>
+
+      <!-- Loading / missing -->
+      <section class="state" id="loading" hidden aria-live="polite">
+        <div class="skeleton-board" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="muted" id="loading-text">Opening the board from Paseo…</p>
+      </section>
+      <section class="state" id="missing" hidden>
+        <h1 class="h1" id="missing-h">There's no board here</h1>
+        <p class="muted" id="missing-p"></p>
+        <a class="btn ghost" href="#"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Back to the start</a>
+      </section>
+
+      <!-- Board -->
+      <div class="trip" id="trip" hidden>
+        <section class="trip-head" aria-labelledby="trip-h">
+          <a class="back" href="#"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>All boards</a>
+          <div class="sign">
+            <p class="sign-eyebrow" id="trip-eyebrow"></p>
+            <h1 class="sign-title" id="trip-h"></h1>
+            <p class="sign-meta"><span id="trip-place-line"></span><span class="clock" id="trip-clock"></span></p>
+          </div>
+          <div class="trip-bar">
+            <p class="trip-summary" id="trip-summary"></p>
+            <div class="trip-actions">
+              <button class="btn ghost" id="share" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Copy invite link</button>
+              <a class="btn primary" id="post-jump" href="#times-h"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg><span id="post-jump-text">Post my times</span></a>
+            </div>
+          </div>
+          <p class="sample-note" id="sample-note" hidden>This is a sample board. Post, change and clear times freely; nothing is sent to Paseo.</p>
+        </section>
+
+        <div class="trip-grid">
+          <section class="board-wrap" aria-labelledby="board-h">
+            <h2 class="sr-only" id="board-h">Board</h2>
+            <div class="tabs" role="tablist" aria-label="Show">
+              <button class="tab" role="tab" id="tab-arrive" aria-controls="board-panel" data-kind="arrive"><svg class="ic" aria-hidden="true"><use href="#i-arrive"/></svg>Arrivals<span class="count" id="n-arrive"></span></button>
+              <button class="tab" role="tab" id="tab-leave" aria-controls="board-panel" data-kind="leave"><svg class="ic" aria-hidden="true"><use href="#i-depart"/></svg>Departures<span class="count" id="n-leave"></span></button>
+            </div>
+            <div class="board" id="board-panel" role="tabpanel" tabindex="0">
+              <table class="flapboard" id="flapboard">
+                <caption class="sr-only" id="board-caption"></caption>
+                <thead><tr><th scope="col" aria-sort="ascending">Time</th><th scope="col">Name</th><th scope="col">Travel</th><th scope="col">At</th><th scope="col">Status</th></tr></thead>
+                <tbody id="board-rows"></tbody>
+              </table>
+              <div class="board-empty" id="board-empty" hidden></div>
+              <p class="board-foot" id="board-foot"></p>
+            </div>
+            <p class="sr-only" id="announce" role="status"></p>
+          </section>
+
+          <aside class="rail" aria-label="Rides and your times">
+            <section class="panel rides" aria-labelledby="rides-h">
+              <h2 class="h2" id="rides-h"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg>Share a ride</h2>
+              <div id="rides-list"></div>
+            </section>
+
+            <form class="panel times" id="times" novalidate aria-labelledby="times-h">
+              <h2 class="h2" id="times-h">Your times</h2>
+              <p class="muted small" id="times-intro"></p>
+              <div class="field" id="me-field">
+                <label class="label" for="me-name">Your name</label>
+                <input id="me-name" type="text" maxlength="24" placeholder="Ana" autocomplete="nickname" aria-describedby="me-name-note" />
+                <p class="field-note" id="me-name-note">How the group knows you.</p>
+              </div>
+              <fieldset class="leg" id="leg-arrive" data-kind="arrive">
+                <legend class="leg-h"><svg class="ic" aria-hidden="true"><use href="#i-arrive"/></svg>Arriving</legend>
+                <div class="field-row">
+                  <div class="field"><label class="label" for="arrive-date">Date</label><input id="arrive-date" type="date" /></div>
+                  <div class="field"><label class="label" for="arrive-time">Time <span class="opt tzlabel"></span></label><input id="arrive-time" type="time" step="300" /></div>
+                </div>
+                <div class="field">
+                  <span class="label" id="arrive-mode-l">By</span>
+                  <div class="modes" role="radiogroup" aria-labelledby="arrive-mode-l" data-for="arrive"></div>
+                </div>
+                <div class="field-row">
+                  <div class="field"><label class="label" for="arrive-by">Details <span class="opt">(optional)</span></label><input id="arrive-by" type="text" maxlength="40" autocomplete="off" /></div>
+                  <div class="field"><label class="label" for="arrive-point">Arriving at</label><input id="arrive-point" type="text" maxlength="40" list="points" autocomplete="off" /></div>
+                </div>
+                <p class="field-note" id="arrive-note"></p>
+              </fieldset>
+              <fieldset class="leg" id="leg-leave" data-kind="leave">
+                <legend class="leg-h"><svg class="ic" aria-hidden="true"><use href="#i-depart"/></svg>Leaving</legend>
+                <div class="field-row">
+                  <div class="field"><label class="label" for="leave-date">Date</label><input id="leave-date" type="date" /></div>
+                  <div class="field"><label class="label" for="leave-time">Time <span class="opt tzlabel"></span></label><input id="leave-time" type="time" step="300" /></div>
+                </div>
+                <div class="field">
+                  <span class="label" id="leave-mode-l">By</span>
+                  <div class="modes" role="radiogroup" aria-labelledby="leave-mode-l" data-for="leave"></div>
+                </div>
+                <div class="field-row">
+                  <div class="field"><label class="label" for="leave-by">Details <span class="opt">(optional)</span></label><input id="leave-by" type="text" maxlength="40" autocomplete="off" /></div>
+                  <div class="field"><label class="label" for="leave-point">Leaving from</label><input id="leave-point" type="text" maxlength="40" list="points" autocomplete="off" /></div>
+                </div>
+                <p class="field-note" id="leave-note"></p>
+              </fieldset>
+              <datalist id="points"></datalist>
+              <div class="flags">
+                <label class="check"><input type="checkbox" id="flag-lift" /><svg class="ic" aria-hidden="true"><use href="#i-lift"/></svg><span>I'd like a lift</span></label>
+                <label class="check"><input type="checkbox" id="flag-car" /><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg><span>I'll have a car to share</span></label>
+              </div>
+              <div class="times-actions">
+                <button class="btn quiet" id="clear-btn" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-leave"/></svg>Take me off</button>
+                <button class="btn primary" id="times-btn" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span id="times-btn-text">Review and post</span></button>
+              </div>
+              <p class="note" id="times-status" aria-live="polite"></p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <dialog class="sheet" id="review" aria-labelledby="review-h">
+      <form method="dialog">
+        <p class="sheet-intent" id="review-intent"></p>
+        <h2 class="h2" id="review-h"></h2>
+        <dl class="review-list" id="review-list"></dl>
+        <p class="muted small" id="review-note"></p>
+        <div class="sheet-actions">
+          <button class="btn ghost" value="cancel" type="submit">Cancel</button>
+          <button class="btn primary" id="review-go" value="go" type="submit"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
