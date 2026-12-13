@@ -74,4 +74,31 @@
 - **Deployed:** 13 Dec 2026, block 4361308, 0xa799926680d5b466e6597a102d07722078dbe7e0 (contracts workflow run 49093872710). Write test: Alice started club 1 "Test club" (12 chapters) and moved to chapter 3; `getReaders(1)` read back Alice at 3. `addNote` and `removeNote` were not exercised on chain.
 
 ## Critique log
-(see below, added after the live review)
+Live review at https://same-page-dec13.paseo.li inside the paseo.li host, with the session's browser tool, at 500px, 820px and 1280px wide, empty (start page) and filled (sample club). Light theme only: the browser tool can't switch to dark, so dark was checked by calculated contrast alone.
+
+### Pass 1 (v1.0.0)
+- **Folded notes wouldn't open.** "Read anyway" used `window.confirm`, which the host's iframe blocks silently (it returns false), so a folded note could never be opened. Replaced with an in-page two-step: the first press turns the slip into "Read it anyway? This note may spoil chapter N. Press again to open it", the second opens it with a "Fold again" link. Also replaced the `window.prompt` share fallback with the link shown in a note under the Share button.
+- **"You (you)" in the sample.** The sample's own reader was called "You". Renamed to "Jo", so the list reads "Jo (you)".
+- **Save button read only "Saved".** A greyed-out "Saved" didn't say what was saved. It now reads "Saved: chapter 5" or "Save: chapter 6".
+- **Note chapter stayed behind.** After moving the bookmark, the note form kept the old chapter. It now follows the bookmark whenever the bookmark changes, until the reader picks a chapter themselves.
+- **Chapter label crowding on phone.** "CHAPTER 1" ran into "2 notes" with no gap. Added a gap. Screen readers heard "Chapter 12 notes"; added a hidden comma.
+- **Strong rule too faint.** The dashed track line was 2.75:1 on the page; darkened to #867960 (3.7:1).
+
+### Pass 2 (v1.0.1 to 1.0.2)
+- **Start form pushed down on phone.** At 500px the open-book drawing sat between the steps and the form, so "Start a club" began below the first screen. The drawing is now desktop-only; on phones the form starts right under "Try a sample club".
+- Checked: two-step peek opens and refolds; "Saved: chapter 5" shows; posting a sample note adds it under chapter 5 with "Added on this screen only, because this is the sample" and a toast; "Hide all notes" hides every note and says how many wait, and unticking brings them back.
+
+### Pass 3 (v1.0.3)
+- **Character count wrapped.** On phone "216 left" broke onto two lines beside the hint. The count now stays on one line with tabular figures.
+- 820px: book header, then the bookmark and note cards side by side, then the ribbons and the margin notes full width. Doesn't read as a stretched phone.
+- 1280px: main column (book, ribbons, notes with chapter labels in the margin) and a sticky 360px rail with the bookmark and note form; no empty band.
+
+### Self-review against RECIPE section 4 and 4b
+- Integration: SignerManager with HostProvider (`requestChainSubmitPermission: false`), permission asked right before the first signature, product account, `submitAndWatch`, only `paseo_asset_hub`. Status chip shows looking, connected, browser-only or error. Outside the app the page loads fully, the sample works, and one line says to sign in. ✓
+- Transaction UX: a review sheet for start, bookmark, note and remove (intent line, from, contract, what it does, fee, can't be undone, notes are public), then approve / sending / included with the block number, and plain failure words that say nothing was saved. ✓
+- UX states: three-step empty state with a sample; loading message; inline validation with counts; errors mapped from every contract error; toast and an ink-in on success; removing a note goes through the review sheet. ✓
+- Copy: sentence case, verbs on buttons, "your account" outside the review sheet. ✓
+- Layouts: phone, 720 to 959 and 960 plus all designed and checked live; 44px targets; `minmax(0, 1fr)` grids; 88px top room on desktop; rail sticky only at min-height 820. ✓
+- Accessibility: landmarks, ordered headings, labels, `<dialog>` review sheet, spinbutton with keys, aria-live status and announcer, visible focus. ✓
+- Performance: fonts bundled, no third-party requests, first paint doesn't wait on the chain. `dist` is 2.2 MB, over the 2 MB aim: the Asset Hub metadata chunk alone is about 0.96 MB and the fonts about 0.4 MB. Reported. ⚠
+- Contract: compiled with zero errors, no owner or admin, events for every change, bounded loops, deployed with a logged write and read, `deployments.json` committed, every error has plain words. `addNote` and `removeNote` were not run on chain. ✓ (with that gap)

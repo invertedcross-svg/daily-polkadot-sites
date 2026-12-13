@@ -196,3 +196,4 @@ Post one short message: the app's name, what it does in one sentence, the link, 
 - When the host connects but shares no account, tell the visitor to use "Sign in with Polkadot" at the top right of the page. Don't just say no account was shared.
 - Review at `https://<label>.paseo.li`, inside the host frame, at 500px and about 1280px wide, because that is what visitors see.
 - After a redeploy, paseo.li first shows the cached old version with a "New version available" banner. Press its Reload before judging the new build.
+- Never use `window.confirm`, `window.alert` or `window.prompt`. The paseo.li host frame blocks them silently (`confirm` returns false, found 2026-12-13 on Same Page), so a confirm-gated action never runs. Confirm in the page instead, for example a second press on the same button.

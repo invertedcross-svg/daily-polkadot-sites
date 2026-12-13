@@ -4,5 +4,5 @@ export default {
   displayName: "Same Page",
   description: "Read a book with friends without spoilers: everyone keeps a bookmark in the Polkadot app, and notes past yours stay folded until you get there.",
   icon: { path: "./icon.png", format: "png" },
-  executables: [{ kind: "app", path: "./dist", appVersion: [1, 0, 2] }],
+  executables: [{ kind: "app", path: "./dist", appVersion: [1, 0, 3] }],
 };
