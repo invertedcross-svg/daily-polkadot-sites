@@ -159,6 +159,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .num { font: 600 24px/1 var(--hand); color: var(--gilt); text-align: center; }
 .hero-actions { margin-top: var(--s5); }
 .spread { margin: var(--s6) 0 0; max-width: 420px; }
+@media (max-width: 719px) { .spread { display: none; } }
 .spread svg { width: 100%; height: auto; display: block; overflow: visible; }
 .rib { transform-origin: top; animation: drop 600ms var(--ease) both; }
 .r2 { animation-delay: 120ms; } .r3 { animation-delay: 240ms; }
