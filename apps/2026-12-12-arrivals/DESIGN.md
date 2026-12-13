@@ -66,4 +66,30 @@
 - **Tested:** compiled with zero warnings; deployed in block 4360574 at `0xd9e8…d0d6`; the workflow started board 1 as Alice, posted Alice's times with structured legs, and read them back exactly.
 
 ## Critique log
-(see below)
+
+### Live review of 1.0.0 (13 Dec, inside paseo.li, 1280px and 500px)
+- **Home, 1280px:** the yellow sign band, headline and the mini board read as one airport sign; three panels sit under it without a stretched look. The time-zone select showed "UTC · UTC · UTC" in a UTC browser. Fixed: plain zones now read "UTC (no daylight saving)".
+- **Home, 500px:** one column, headline and mini board in the first screen, start form right after. No sideways scroll. Fine.
+- **Sample board, 1280px:** board plus 360px rail, both full height of their content; flaps flip only on changed rows. Two defects: the status cell kept "ARRIVED" and the "Has a car" tag on one line, so the tag rode into the status word; and the rail's "Review the change" button stuck out past the card's right edge. Fixed: the status word is its own line and tags wrap under it; the action row wraps. The details and place inputs in the 360px rail cut "KM 107 from Pa…", so in the rail they now stack one per line.
+- **Sample board, 500px:** rows become two-line strips (time, name, status; then travel and place with tags). Rides cards and the form fit cleanly; mode buttons stay 44px tall.
+- **Departures tab:** a day more than a day away showed its date twice ("WED 16 DEC WED 16 DEC"). Fixed: the second date only shows beside Today, Tomorrow or Yesterday. The live announcement for such a day now says "on Wed 16 Dec" instead of a lowercased date.
+- **Posting on the sample board:** it worked, the row flipped and the ride card updated, but the screen-reader announcement said "You changed their times". Fixed to "Your times are updated on the sample board".
+- **Fonts:** B612 draws Maltese letters (ħ, Ċ) correctly at 3x zoom.
+- **Dark theme:** the cloud browser can't switch colour scheme, so dark was checked by computed contrast only.
+
+### Live review of 1.0.1 (after pressing the host's Reload)
+- Time-zone select reads "UTC (no daylight saving)".
+- 1280px: status tags sit under the status word on every row; the rail's buttons stay inside the card; details and place stack one per line in the rail and show in full.
+- Departures: day headers read "WED 16 DEC" once.
+- Nothing left that I'd point out in someone else's work at either width. Dark theme still unchecked on screen.
+
+### Section 5 self-review
+- Setup: own folder, dotNS name `arrivals-board-dec12.paseo` (13 characters before the digits), site.json and config match, icon drawn for the look, logic in src/board.ts with no DOM, strict TypeScript.
+- Polkadot app: SignerManager with the host provider and payment permission asked only right before the first signature; product account; chain client with Asset Hub only; planck maths in bigint; page loads fully outside the app with one calm line; status chip shows looking, connected with balance, browser-only or error.
+- Transaction UX: review sheet with intent line, from account, contract in plain words, what changes and the fee; "Approve in the Polkadot app", "Sending to Paseo…", "Included in a block…"; success names the board and the block; failures say nothing was sent and how to retry. Checked in code; a real signature is untested.
+- UX states: first-run home with three steps and a sample board; loading and missing-board states; inline validation as you type; errors in plain words; flaps flip on success; "Take me off" goes through the review sheet.
+- Copy: sentence case, no jargon outside the review sheet, no exclamation marks.
+- Layout: phone and desktop plans in Layouts and both match the live page; `minmax(0, 1fr)` tracks; 72px top padding under the host bar; no sideways scroll at 500px; touch targets at least 44px.
+- Accessibility: landmarks, headings in order, a real table with caption and row headers, tabs on the APG pattern, labels on every field, dialog for the sheet, aria-live announcements, focus ring visible.
+- Performance: fonts bundled, no third-party requests, dist about 1.9 MB, first paint doesn't wait on the chain.
+- Contract (4b): no owner, every rule enforced on chain with named errors, events on each change, paged views, bounded loops, compiled with zero errors, deployed and checked with a write and a read back.
