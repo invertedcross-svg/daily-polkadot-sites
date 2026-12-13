@@ -111,6 +111,8 @@ let peeked = new Set<number>();
 let markValue = 0; // the number in the bookmark control
 let markFor: string | null = null; // which club + account the control was filled for
 let freshNote = -1;
+let selFor = -1; // the bookmark the note's chapter list was last built for
+let armed: number | null = null; // a folded chapter pressed once, waiting for the second press
 
 const meAddr = () => (sample ? SAMPLE_ME : myH160);
 const clubNow = () => (current && !sample ? current.now + Math.floor((Date.now() - readAt) / 1000) : nowSec());
@@ -118,10 +120,10 @@ const myReader = (): Reader | null => current?.readers.find((r) => r.who === meA
 const canWrite = () => sample || (hostState === "ready" && !!chain && !!me);
 const hideAll = () => !!current && load(`hide:${sample ? "sample" : current.id}`) === "1";
 
-function cantWriteWords(): string {
+function cantWriteWords(what = "save your place"): string {
   if (hostState === "looking") return "Looking for the Polkadot app…";
-  if (hostState === "browser") return "Saving needs the Polkadot app. Open this page there to move your bookmark and leave notes.";
-  if (hostState === "no-account") return "Use “Sign in with Polkadot” at the top right of the page to save your place.";
+  if (hostState === "browser") return `Open this page in the Polkadot app to ${what}.`;
+  if (hostState === "no-account") return `Use “Sign in with Polkadot” at the top right of the page to ${what}.`;
   if (hostState === "error") return "Paseo can't be reached right now. Try again in a moment.";
   return "";
 }
@@ -338,7 +340,7 @@ function renderStart() {
   const btn = $<HTMLButtonElement>("start-btn");
   btn.disabled = busy || hostState === "looking";
   const st = $("start-status");
-  if (!busy && !st.classList.contains("ok") && !st.classList.contains("err")) st.textContent = canWrite() || sample ? "" : cantWriteWords();
+  if (!busy && !st.classList.contains("ok") && !st.classList.contains("err")) st.textContent = canWrite() || sample ? "" : cantWriteWords("start a club");
 }
 $("start").addEventListener("input", (e) => {
   const st = $("start-status");
@@ -355,7 +357,7 @@ $("start").addEventListener("submit", (e) => {
   renderStart();
   const bad = (Object.keys(r.errs) as (keyof typeof r.errs)[]).find((k) => r.errs[k]);
   if (bad) { $({ title: "book-title", author: "book-author", chapters: "book-chapters", finish: "book-finish", name: "start-name" }[bad]).focus(); return; }
-  if (!canWrite() || sample) { const st = $("start-status"); st.className = "note err"; st.textContent = cantWriteWords() || "Starting a club needs the Polkadot app."; return; }
+  if (!canWrite() || sample) { const st = $("start-status"); st.className = "note err"; st.textContent = cantWriteWords("start a club") || "Starting a club needs the Polkadot app."; return; }
   void review({ kind: "start", title: r.title, author: r.author, chapters: r.chapters, finishBy: r.finishBy, name: r.name });
 });
 
@@ -441,10 +443,14 @@ function renderNotes(c: Club) {
     return;
   }
   $("notes").innerHTML = groups.map((g) => {
-    const head = `<h3 class="ch-label" id="ch-${g.chapter}">Chapter ${g.chapter}<small>${g.notes.length} note${g.notes.length === 1 ? "" : "s"}</small></h3>`;
+    const head = `<h3 class="ch-label" id="ch-${g.chapter}">Chapter ${g.chapter}<span class="sr">, </span><small>${g.notes.length} note${g.notes.length === 1 ? "" : "s"}</small></h3>`;
     if (!g.open) {
-      return `<section class="chapter" aria-labelledby="ch-${g.chapter}">${head}<div class="margin"><button class="folded" type="button" aria-expanded="false" data-peek="${g.chapter}">
-        <svg class="ic" aria-hidden="true"><use href="#i-fold"/></svg><span>Folded: past your bookmark<small>Finish chapter ${g.chapter} to open ${g.notes.length === 1 ? "it" : "them"}, or tap to read anyway</small></span></button></div></section>`;
+      const them = g.notes.length === 1 ? "it" : "them";
+      const words = armed === g.chapter
+        ? `Read ${them} anyway?<small>${g.notes.length === 1 ? "This note" : "These notes"} may spoil chapter ${g.chapter}. Press again to open ${them}.</small>`
+        : `Folded: past your bookmark<small>Finish chapter ${g.chapter} to open ${them}, or press to read anyway</small>`;
+      return `<section class="chapter" aria-labelledby="ch-${g.chapter}">${head}<div class="margin"><button class="folded${armed === g.chapter ? " armed" : ""}" type="button" aria-expanded="false" data-peek="${g.chapter}">
+        <svg class="ic" aria-hidden="true"><use href="#i-fold"/></svg><span>${words}</span></button></div></section>`;
     }
     const peek = g.chapter > myAt ? `<button class="btn link" type="button" aria-expanded="true" data-unpeek="${g.chapter}">Fold again</button>` : "";
     return `<section class="chapter" aria-labelledby="ch-${g.chapter}">${head}<div class="margin">${peek ? `<p class="peeked">You opened this early. ${peek}</p>` : ""}${g.notes.map((n) => noteHtml(c, n)).join("")}</div></section>`;
@@ -456,20 +462,20 @@ $("notes").addEventListener("click", (e) => {
   const peek = t.closest<HTMLElement>("[data-peek]");
   if (peek && current) {
     const ch = Number(peek.dataset.peek);
-    if (!window.confirm(`Read the notes on chapter ${ch}? They may spoil what happens.`)) return;
-    peeked.add(ch); renderNotes(current);
+    if (armed !== ch) { armed = ch; renderNotes(current); document.querySelector<HTMLElement>(`[data-peek="${ch}"]`)?.focus(); return; }
+    armed = null; peeked.add(ch); renderNotes(current);
     document.querySelector<HTMLElement>(`[data-unpeek="${ch}"]`)?.focus();
     return;
   }
   const unpeek = t.closest<HTMLElement>("[data-unpeek]");
+  if (!peek && armed !== null && current) { armed = null; renderNotes(current); }
   if (unpeek && current) { const ch = Number(unpeek.dataset.unpeek); peeked.delete(ch); renderNotes(current); document.querySelector<HTMLElement>(`[data-peek="${ch}"]`)?.focus(); return; }
   const rm = t.closest<HTMLElement>("[data-rm]");
   if (rm && current) {
     const n = current.notes.find((x) => x.index === Number(rm.dataset.rm));
     if (!n) return;
     if (sample) {
-      if (!window.confirm("Remove this note? In the sample this only changes your screen.")) return;
-      n.gone = true; renderClub(); toast("Note removed (sample only)"); return;
+      n.gone = true; renderClub(); toast("Note removed. This is the sample, so only your screen changed.", 3600); return;
     }
     if (busy) return;
     void review({ kind: "remove", club: current, note: n });
@@ -507,7 +513,7 @@ function renderMark() {
   const changed = joining || markValue !== r!.at;
   $("pace").innerHTML = esc(paceWords(c.chapters, markValue, c.finishBy, clubNow()));
   const btn = $<HTMLButtonElement>("mark-btn");
-  btn.querySelector("span")!.textContent = joining ? "Join and save my place" : changed ? `Save: ${markValue === 0 ? "not started" : markValue >= c.chapters ? "finished" : `chapter ${markValue}`}` : "Saved";
+  btn.querySelector("span")!.textContent = joining ? "Join and save my place" : `${changed ? "Save" : "Saved"}: ${markValue === 0 ? "not started" : markValue >= c.chapters ? "finished" : `chapter ${markValue}`}`;
   btn.disabled = busy || !changed || (!canWrite() && !sample);
   const st = $("mark-status");
   if (!busy && !st.classList.contains("ok") && !st.classList.contains("err")) st.textContent = canWrite() ? (joining ? "Joining adds your bookmark to the club." : "") : cantWriteWords();
@@ -563,7 +569,8 @@ function renderWrite() {
   const r = myReader();
   const at = r?.at ?? 0;
   const sel = $<HTMLSelectElement>("note-chapter");
-  const keep = Number(sel.value) || at;
+  const keep = at !== selFor ? at : Number(sel.value) || at;
+  selFor = at;
   sel.innerHTML = at ? Array.from({ length: at }, (_, i) => at - i).map((n) => `<option value="${n}"${n === Math.min(keep, at) ? " selected" : ""}>Chapter ${n}${n === at ? " (your bookmark)" : ""}</option>`).join("") : `<option value="">Finish chapter 1 first</option>`;
   sel.disabled = !at;
   const ta = $<HTMLTextAreaElement>("note-text");
@@ -618,7 +625,7 @@ async function shareLink() {
   if (!current) return;
   const url = `${SITE_URL}#c=${current.id}`;
   try { await navigator.clipboard.writeText(url); toast("Invite link copied. Send it to everyone reading."); }
-  catch { window.prompt("Copy this link and send it to everyone reading:", url); }
+  catch { const n = $("share-note"); n.hidden = false; n.innerHTML = `Copy this link and send it to everyone reading: <span class="url">${esc(url)}</span>`; }
 }
 $("share").addEventListener("click", () => void shareLink());
 

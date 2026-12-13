@@ -236,7 +236,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .chapter { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); padding: var(--s4) 0; border-bottom: 1px solid var(--rule); }
 .chapter:last-child { border-bottom: 0; }
 .ch-label { font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--gilt); }
-.ch-label small { letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--muted); }
+.ch-label small { margin-left: var(--s2); letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--muted); }
 .margin { display: grid; gap: var(--s3); }
 .mnote { position: relative; padding-left: var(--s4); border-left: 3px solid var(--c, var(--rule-strong)); }
 .mnote p { font: 500 24px/1.15 var(--hand); color: var(--pencil); white-space: pre-line; overflow-wrap: anywhere; }
@@ -253,6 +253,8 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .folded .ic { color: var(--muted); }
 .folded small { display: block; color: var(--muted); font-size: 14px; }
 .folded:hover { border-style: solid; }
+.folded.armed { border-style: solid; border-color: var(--gilt); background: var(--paper); }
+.url { user-select: all; overflow-wrap: anywhere; color: var(--ink); }
 .peeked { font-size: 14px; color: var(--muted); }
 .nothing { padding: var(--s5) 0; color: var(--muted); }
 .nothing p { font: 500 24px/1.15 var(--hand); color: var(--pencil); margin-bottom: var(--s1); }
@@ -321,7 +323,7 @@ dialog h2 { font-size: 24px; display: block; }
   .track li { grid-template-columns: 120px minmax(0, 1fr) auto; }
   .chapter { grid-template-columns: 150px minmax(0, 1fr); gap: var(--s5); }
   .ch-label { padding-top: var(--s2); }
-  .ch-label small { display: block; margin-top: var(--s1); }
+  .ch-label small { display: block; margin: var(--s1) 0 0; }
 }
 @media (min-width: 720px) and (max-width: 959px) {
   /* A wider single page: the bookmark and note cards sit side by side above the track and notes. */

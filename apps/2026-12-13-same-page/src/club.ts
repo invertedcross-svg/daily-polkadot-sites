@@ -197,7 +197,7 @@ export function sampleClub(now: number): Club {
   const r = (who: string, name: string, at: number, joined: number, moved: number): Reader => ({ who, name, at, joinedAt: ago(joined), movedAt: moved });
   const readers: Reader[] = [
     r("0x00000000000000000000000000000000000000b1", "Ana", 6, 9, ago(0, 3)),
-    r(SAMPLE_ME, "You", 5, 9, ago(1, 2)),
+    r(SAMPLE_ME, "Jo", 5, 9, ago(1, 2)),
     r("0x00000000000000000000000000000000000000b2", "Mira", 9, 8, ago(0, 20)),
     r("0x00000000000000000000000000000000000000b3", "Tom", 3, 8, ago(4)),
     r("0x00000000000000000000000000000000000000b4", "Sol", 5, 6, ago(2, 5)),
