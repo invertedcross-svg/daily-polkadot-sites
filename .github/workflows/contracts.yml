@@ -24,6 +24,14 @@ on:
         description: "Arguments for the write test, as a JSON array"
         required: false
         default: "[]"
+      send2_fn:
+        description: "Optional second write to send after the first (for example a write on what the first made)"
+        required: false
+        default: ""
+      send2_args:
+        description: "Arguments for the second write, as a JSON array"
+        required: false
+        default: "[]"
       check_fn:
         description: "Optional view function to call after deploying (and after the write test)"
         required: false
@@ -50,6 +58,8 @@ jobs:
       ARGS: ${{ inputs.args }}
       SEND_FN: ${{ inputs.send_fn }}
       SEND_ARGS: ${{ inputs.send_args }}
+      SEND2_FN: ${{ inputs.send2_fn }}
+      SEND2_ARGS: ${{ inputs.send2_args }}
       CHECK_FN: ${{ inputs.check_fn }}
       CHECK_ARGS: ${{ inputs.check_args }}
     steps:
@@ -65,6 +75,8 @@ jobs:
           [[ "$CONTRACT" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || { echo "Bad contract name: $CONTRACT"; exit 1; }
           [[ -z "$SEND_FN" || "$SEND_FN" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || { echo "Bad send function: $SEND_FN"; exit 1; }
           echo "$SEND_ARGS" | jq -e 'type == "array"' >/dev/null || { echo "send_args must be a JSON array"; exit 1; }
+          [[ -z "$SEND2_FN" || "$SEND2_FN" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || { echo "Bad second send function: $SEND2_FN"; exit 1; }
+          echo "$SEND2_ARGS" | jq -e 'type == "array"' >/dev/null || { echo "send2_args must be a JSON array"; exit 1; }
           [[ -z "$CHECK_FN" || "$CHECK_FN" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || { echo "Bad check function: $CHECK_FN"; exit 1; }
           echo "$ARGS" | jq -e 'type == "array"' >/dev/null || { echo "args must be a JSON array"; exit 1; }
           echo "$CHECK_ARGS" | jq -e 'type == "array"' >/dev/null || { echo "check_args must be a JSON array"; exit 1; }
@@ -86,6 +98,10 @@ jobs:
       - name: Write test
         if: inputs.send_fn != ''
         run: node tools/contracts/call.mjs "$DIR" "$CONTRACT" "$SEND_FN" "$SEND_ARGS" --send | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Second write test
+        if: inputs.send2_fn != ''
+        run: node tools/contracts/call.mjs "$DIR" "$CONTRACT" "$SEND2_FN" "$SEND2_ARGS" --send | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Smoke test
         if: inputs.check_fn != ''
