@@ -206,7 +206,7 @@ input[aria-invalid="true"] { border-color: var(--red); box-shadow: inset 0 0 0 1
 
 /* ── Board ── */
 .trip-grid { display: grid; gap: var(--s5); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 1040px) { .trip-grid { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; } }
+@media (min-width: 1040px) { .trip-grid { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; } .rail .field-row.meta { grid-template-columns: minmax(0, 1fr); } }
 .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--board); padding: 6px; border-radius: var(--r-l) var(--r-l) 0 0; gap: 6px; }
 .tab {
   min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); border: 0; border-radius: var(--r);
@@ -233,8 +233,8 @@ input[aria-invalid="true"] { border-color: var(--red); box-shadow: inset 0 0 0 1
 .via { overflow-wrap: anywhere; }
 .c-at { color: var(--flap-ink); overflow-wrap: anywhere; }
 .c-at .ic { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; color: var(--flap-dim); }
-.c-st { white-space: nowrap; }
-.st { display: inline-flex; align-items: center; gap: 6px; font: 700 14px/1.2 var(--mono); text-transform: uppercase; }
+.c-st { white-space: normal; }
+.st { display: flex; align-items: center; gap: 6px; white-space: nowrap; font: 700 14px/1.2 var(--mono); text-transform: uppercase; }
 .st-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .st-done { color: var(--b-green); }
 .st-soon { color: var(--b-yellow); }
@@ -267,6 +267,7 @@ input[aria-invalid="true"] { border-color: var(--red); box-shadow: inset 0 0 0 1
   .c-time { grid-area: time; align-self: center; }
   .c-name { grid-area: name; align-self: center; min-width: 0; }
   .c-st { grid-area: st; text-align: right; align-self: center; }
+  .c-st .st { justify-content: flex-end; }
   .c-st .tag:not(.changed) { display: none; }
   .c-via { grid-area: via; font-size: 14px; }
   .c-at { grid-area: at; font-size: 14px; color: var(--flap-dim); }
@@ -305,7 +306,7 @@ input[aria-invalid="true"] { border-color: var(--red); box-shadow: inset 0 0 0 1
 .check { display: flex; align-items: center; gap: var(--s2); min-height: 44px; cursor: pointer; }
 .check input { width: 22px; height: 22px; accent-color: var(--on-sign); margin: 0; flex: none; }
 @media (prefers-color-scheme: dark) { .check input { accent-color: var(--sign); } }
-.times-actions { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); }
+.times-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2); }
 .times-actions .btn.primary { margin-left: auto; }
 @media (min-width: 720px) and (max-width: 1039px) {
   .rail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }

@@ -302,7 +302,7 @@ function fillZones() {
   if (!zones.length) zones = ["UTC", "Europe/London", "Europe/Malta", "Europe/Paris", "America/New_York", "Asia/Tokyo"];
   if (!zones.includes(here)) zones.unshift(here);
   const now = nowSec();
-  const label = (z: string) => `${zoneCity(z)} · ${z.includes("/") ? z.split("/")[0].replace(/_/g, " ") : z} · ${zoneAbbr(now, z)}`;
+  const label = (z: string) => z.includes("/") ? `${zoneCity(z)} · ${z.split("/")[0].replace(/_/g, " ")} · ${zoneAbbr(now, z)}` : z === "UTC" ? "UTC (no daylight saving)" : z;
   const opts = zones.map((z) => ({ z, l: label(z) })).sort((a, b) => a.l.localeCompare(b.l));
   sel.innerHTML = opts.map((o) => `<option value="${esc(o.z)}"${o.z === here ? " selected" : ""}>${esc(o.l)}</option>`).join("");
 }
@@ -387,7 +387,8 @@ function renderBoard() {
   let html = "";
   let n = 0;
   for (const day of byDay(list, kind, b.tz)) {
-    html += `<tr class="day" role="row"><th colspan="5" scope="colgroup" role="columnheader">${esc(dayWords(day.at, now, b.tz))}<span>${esc(fmtDay(day.at, b.tz))}</span></th></tr>`;
+    const dw = dayWords(day.at, now, b.tz), dd = fmtDay(day.at, b.tz);
+    html += `<tr class="day" role="row"><th colspan="5" scope="colgroup" role="columnheader">${esc(dw)}${dw === dd ? "" : `<span>${esc(dd)}</span>`}</th></tr>`;
     for (const p of day.people) {
       const l = legOf(p, kind);
       const key = `${p.who}`;
@@ -622,7 +623,7 @@ $("times").addEventListener("submit", (e) => {
     formFor = null;
     renderTrip();
     const st = $("times-status"); st.className = "note ok"; st.textContent = "Posted to the sample board. Nothing was sent.";
-    announce(`${t.name} ${update ? "changed their times" : "posted"}`);
+    announce(update ? "Your times are updated on the sample board" : "Your times are on the sample board");
     return;
   }
   void review({ kind: "times", board: current, t, update }, $("times-status"));
@@ -679,7 +680,7 @@ async function reloadBoard(id: number) {
   try { current = await fetchBoard(id); readAt = Date.now(); } catch { /* keep the last copy */ }
   if (before && current) {
     const changed = current.people.filter((p) => p.here && before.get(p.who) !== sig(p, kind) && p.who !== meAddr());
-    if (changed.length) { const p = changed[0]; const l = legOf(p, kind); if (l.at) announce(`${p.name} ${kind === "arrive" ? "arrives" : "leaves"} ${dayWords(l.at, tripNow(), current.tz).toLowerCase()} at ${fmtTime(l.at, current.tz)}`); }
+    if (changed.length) { const p = changed[0]; const l = legOf(p, kind); if (l.at) announce(`${p.name} ${kind === "arrive" ? "arrives" : "leaves"} ${(() => { const w = dayWords(l.at, tripNow(), current!.tz); return w === fmtDay(l.at, current!.tz) ? `on ${w}` : w.toLowerCase(); })()} at ${fmtTime(l.at, current.tz)}`); }
   }
   renderTrip();
 }
