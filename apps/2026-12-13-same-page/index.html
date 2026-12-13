@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Read a book with friends without spoilers: everyone keeps a bookmark, and notes past yours stay folded." />
+  <title>Same Page</title>
+  <link rel="icon" href="./icon.png" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-mark" viewBox="0 0 24 24"><path d="M7 3.5h10v17l-5-4-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 013 3L8 18.5zM13.5 7l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-bin" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-fold" viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 4v3h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h6M9 15.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1.5 5.5-1.5 8 .5 2.5-2 5-2 8-.5V19c-3-1.5-5.5-1.5-8 .5-2.5-2-5-2-8-.5z M12 6v13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#stage">Skip to the page</a>
+  <header class="bar">
+    <a class="brand" href="#" aria-label="Same Page, start page">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8c5-2.5 9-2.5 13 .8 4-3.3 8-3.3 13-.8v18c-5-2.5-9-2.5-13 .8-4-3.3-8-3.3-13-.8z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8.8v18" stroke="var(--ink)" stroke-width="1.6"/><path d="M19.5 4h4v12l-2-1.6-2 1.6z" fill="var(--ribbon-0)"/></svg>
+      <span>Same Page</span>
+    </a>
+    <p id="host" class="chip" role="status"><span class="dot" aria-hidden="true"></span><span class="chip-text">Looking for the Polkadot app…</span></p>
+  </header>
+
+  <main id="stage" tabindex="-1">
+    <!-- Start page -->
+    <section id="home" class="home" aria-labelledby="home-h">
+      <div class="hero">
+        <p class="kicker">A read-along for book clubs</p>
+        <h1 id="home-h">Read together.<br /><em>Spoil nothing.</em></h1>
+        <p class="lede">Everyone in your club keeps a bookmark at the chapter they've finished. Leave a note on any chapter you've read, and notes past someone's bookmark stay folded until they get there.</p>
+        <ol class="steps">
+          <li><span class="num">1</span><span><strong>Start a club</strong> for one book and copy the invite link.</span></li>
+          <li><span class="num">2</span><span><strong>Move your bookmark</strong> as you read, from the Polkadot app.</span></li>
+          <li><span class="num">3</span><span><strong>Leave notes</strong> in the margin. Nobody reads ahead by accident.</span></li>
+        </ol>
+        <p class="hero-actions"><a class="btn ghost" href="#sample"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Try a sample club</a></p>
+        <figure class="spread" aria-hidden="true">
+          <svg viewBox="0 0 360 170">
+            <path d="M14 30c55-20 110-20 166 6 56-26 111-26 166-6v126c-55-20-110-20-166 6-56-26-111-26-166-6z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+            <path d="M180 36v126" stroke="var(--ink)" stroke-width="1.5"/>
+            <g stroke="var(--rule)" stroke-width="2.4" stroke-linecap="round"><path d="M36 54h112M36 68h120M36 82h104M36 96h116M36 110h96M36 124h112"/><path d="M212 54h80M212 68h76M212 82h82M212 96h70"/></g>
+            <path class="scribble" d="M300 58c8-4 14 2 20-2M298 72c10-3 16 1 24-3M302 86c6-3 12 0 16-2" fill="none" stroke="var(--pencil)" stroke-width="1.6" stroke-linecap="round"/>
+            <g class="fold"><path d="M212 112h110v34H212z" fill="var(--page)" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M226 129h82" stroke="var(--rule)" stroke-width="2.4" stroke-linecap="round"/></g>
+            <path class="rib r1" d="M110 0h14v58l-7-6-7 6z" fill="var(--ribbon-0)"/>
+            <path class="rib r2" d="M246 0h14v44l-7-6-7 6z" fill="var(--ribbon-2)"/>
+            <path class="rib r3" d="M268 0h14v70l-7-6-7 6z" fill="var(--ribbon-4)"/>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="home-side">
+        <form id="start" class="card start" novalidate aria-labelledby="start-h">
+          <h2 id="start-h">Start a club</h2>
+          <div class="field">
+            <label for="book-title">Book title</label>
+            <input id="book-title" autocomplete="off" maxlength="80" aria-describedby="book-title-note" />
+            <p id="book-title-note" class="hint">The book everyone is reading.</p>
+          </div>
+          <div class="pair">
+            <div class="field">
+              <label for="book-author">Author <span class="opt">optional</span></label>
+              <input id="book-author" autocomplete="off" maxlength="60" aria-describedby="book-author-note" />
+              <p id="book-author-note" class="hint"></p>
+            </div>
+            <div class="field narrow">
+              <label for="book-chapters">Chapters</label>
+              <input id="book-chapters" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-describedby="book-chapters-note" />
+              <p id="book-chapters-note" class="hint">1 to 150</p>
+            </div>
+          </div>
+          <div class="pair">
+            <div class="field">
+              <label for="book-finish">Finish by <span class="opt">optional</span></label>
+              <input id="book-finish" type="date" aria-describedby="book-finish-note" />
+              <p id="book-finish-note" class="hint">Sets a daily pace.</p>
+            </div>
+            <div class="field">
+              <label for="start-name">Your name</label>
+              <input id="start-name" autocomplete="nickname" maxlength="30" aria-describedby="start-name-note" />
+              <p id="start-name-note" class="hint">Shown on your bookmark.</p>
+            </div>
+          </div>
+          <button id="start-btn" class="btn primary wide" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Start the club</button>
+          <p id="start-status" class="note" aria-live="polite"></p>
+        </form>
+
+        <section id="mine" class="card mine" aria-labelledby="mine-h">
+          <h2 id="mine-h">Your clubs</h2>
+          <div id="mine-body"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- A club -->
+    <section id="club" class="club" aria-labelledby="club-title" hidden>
+      <div class="club-main">
+        <p class="crumbs"><a href="#"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>All clubs</a><span id="sample-tag" class="tag" hidden>Sample · nothing here is saved</span></p>
+        <article class="book">
+          <div class="cloth" aria-hidden="true"><span id="cloth-title"></span></div>
+          <div class="book-text">
+            <h1 id="club-title"></h1>
+            <p id="club-author" class="author"></p>
+            <p id="club-facts" class="facts"></p>
+            <button id="share" class="btn ghost small" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Copy invite link</button>
+          </div>
+        </article>
+
+        <section class="track-wrap" aria-labelledby="track-h">
+          <div class="sec-head">
+            <h2 id="track-h">Where everyone is</h2>
+            <p id="club-summary" class="sub"></p>
+          </div>
+          <ol id="track" class="track"></ol>
+        </section>
+
+        <section class="notes-wrap" aria-labelledby="notes-h">
+          <div class="sec-head">
+            <h2 id="notes-h">Margin notes</h2>
+            <label class="toggle"><input id="hide-notes" type="checkbox" /> Hide all notes</label>
+          </div>
+          <p id="fold-line" class="fold-line" hidden></p>
+          <div id="notes" class="notes"></div>
+        </section>
+      </div>
+
+      <aside class="club-rail" aria-label="Your bookmark and notes">
+        <section class="card mark" aria-labelledby="mark-h">
+          <h2 id="mark-h"><svg class="ic" aria-hidden="true"><use href="#i-mark"/></svg>Your bookmark</h2>
+          <div class="field" id="join-field" hidden>
+            <label for="join-name">Your name</label>
+            <input id="join-name" autocomplete="nickname" maxlength="30" aria-describedby="join-name-note" />
+            <p id="join-name-note" class="hint">Shown on your bookmark.</p>
+          </div>
+          <p class="mark-q" id="mark-q">Chapters you've finished</p>
+          <div class="stepper">
+            <button id="mark-down" class="step" type="button" aria-label="One chapter back"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <div class="spin">
+              <input id="mark-input" role="spinbutton" inputmode="numeric" autocomplete="off" aria-labelledby="mark-q" aria-valuemin="0" />
+              <span id="mark-of" class="of"></span>
+            </div>
+            <button id="mark-up" class="step" type="button" aria-label="One chapter on"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+          <p id="pace" class="pace"></p>
+          <button id="mark-btn" class="btn primary wide" type="button"><svg class="ic" aria-hidden="true"><use href="#i-mark"/></svg><span>Save my place</span></button>
+          <p id="mark-status" class="note" aria-live="polite"></p>
+        </section>
+
+        <form id="write" class="card write" novalidate aria-labelledby="write-h">
+          <h2 id="write-h"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>Leave a note</h2>
+          <div class="field">
+            <label for="note-chapter">On chapter</label>
+            <select id="note-chapter"></select>
+          </div>
+          <div class="field">
+            <label for="note-text" id="note-label">Your note</label>
+            <textarea id="note-text" rows="4" aria-describedby="note-count"></textarea>
+            <p class="hint row"><span id="note-help">Only chapters you've finished.</span><span id="note-count" class="count" aria-live="polite"></span></p>
+          </div>
+          <button id="note-btn" class="btn primary wide" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>Post note</button>
+          <p id="note-status" class="note" aria-live="polite"></p>
+        </form>
+      </aside>
+    </section>
+
+    <section id="loading" class="center" hidden aria-live="polite">
+      <div class="skel" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p id="loading-text">Opening the club…</p>
+    </section>
+
+    <section id="missing" class="center" hidden>
+      <h1 id="missing-h"></h1>
+      <p id="missing-p"></p>
+      <p><a class="btn ghost" href="#"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Go to the start page</a> <a class="btn ghost" href="#sample">Try the sample club</a></p>
+    </section>
+  </main>
+
+  <dialog id="review" aria-labelledby="review-h">
+    <form method="dialog">
+      <p id="review-intent" class="intent"></p>
+      <h2 id="review-h"></h2>
+      <dl id="review-list" class="review-list"></dl>
+      <p id="review-note" class="review-note"></p>
+      <div class="review-actions">
+        <button class="btn ghost" value="cancel">Cancel</button>
+        <button id="review-go" class="btn primary" value="go"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <p id="announce" class="sr" aria-live="polite"></p>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+import assert from "node:assert/strict";
+import * as c from "../src/club.ts";
+const now = 1_765_600_000;
+const D = 86400;
+let ok = 0; const t = (name: string, f: () => void) => { f(); ok++; void name; };
+t("pace finished", () => assert.equal(c.paceWords(9, 9, now + D, now), "You've finished the book."));
+t("pace no date", () => assert.equal(c.paceWords(9, 8, 0, now), "1 chapter to go."));
+t("pace per day", () => assert.equal(c.paceWords(20, 0, now + 10 * D, now), "20 chapters to go: about 2 chapters a day."));
+t("pace per day decimal", () => assert.equal(c.paceWords(15, 0, now + 10 * D, now), "15 chapters to go: about 1.5 chapters a day."));
+t("pace per week", () => assert.equal(c.paceWords(10, 0, now + 35 * D, now), "10 chapters to go: about 2 chapters a week."));
+t("pace easy", () => assert.equal(c.paceWords(2, 0, now + 30 * D, now), "2 chapters to go over 30 days, an easy pace."));
+t("pace passed", () => assert.equal(c.paceWords(5, 1, now - 10, now), "The finish date has passed, with 4 chapters to go."));
+t("pace today", () => assert.equal(c.paceWords(5, 1, now + 3600, now), "4 chapters to go, and the finish date is today."));
+t("one week exactly", () => assert.equal(c.paceWords(1, 0, now + 7 * D, now), "1 chapter to go: about 1 chapter a week."));
+t("chapters", () => { assert.equal(c.checkChapters("0").err, c.ERROR_WORDS.ChaptersOutOfRange); assert.equal(c.checkChapters("151").err, c.ERROR_WORDS.ChaptersOutOfRange); assert.equal(c.checkChapters("2.5").err, c.ERROR_WORDS.ChaptersOutOfRange); assert.equal(c.checkChapters("150").n, 150); assert.ok(c.checkChapters("").err); });
+t("name bytes", () => { assert.equal(c.checkName("é".repeat(12)), undefined); assert.ok(c.checkName("é".repeat(13))); assert.ok(c.checkName("")); });
+t("note", () => { assert.equal(c.checkNote("a".repeat(280)), undefined); assert.equal(c.checkNote("a".repeat(282)), "That's 2 characters too long."); assert.equal(c.cleanNote("  a  b \n\n\n\n c "), "a b\n\nc"); });
+t("hash", () => { assert.equal(c.clubIdFromHash("#c=12"), 12); assert.equal(c.clubIdFromHash("#c=0"), null); assert.equal(c.clubIdFromHash("#c=1x"), null); assert.equal(c.clubIdFromHash("#sample"), null); });
+t("finish date", () => { const v = c.dateInput(now + 3 * D); assert.ok(c.finishFromDate(v) > now); assert.equal(c.checkFinish(c.dateInput(now - D), now), "Pick a day after today, or leave it empty."); assert.equal(c.checkFinish("", now), undefined); });
+t("clamp", () => { assert.equal(c.clampChapter(-3, 9), 0); assert.equal(c.clampChapter(30, 9), 9); assert.equal(c.clampChapter(NaN, 9), 0); });
+t("standing", () => {
+  const club = { chapters: 20, startedAt: now - 10 * D, finishBy: now + 10 * D };
+  assert.equal(c.standing(club, 10, now), "on"); assert.equal(c.standing(club, 14, now), "ahead"); assert.equal(c.standing(club, 7, now), "behind"); assert.equal(c.standing(club, 20, now), "done");
+  assert.equal(c.standing({ ...club, finishBy: 0 }, 3, now), "none");
+});
+t("groups", () => {
+  const s = c.sampleClub(now);
+  const g = c.groupNotes(s.notes, 5, new Set(), false);
+  assert.deepEqual(g.map((x) => x.chapter), [1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.deepEqual(g.filter((x) => !x.open).map((x) => x.chapter), [6, 7, 8]);
+  assert.equal(c.foldedCount(g), 3);
+  assert.equal(c.foldedCount(c.groupNotes(s.notes, 5, new Set([7]), false)), 2);
+  assert.equal(c.foldedCount(c.groupNotes(s.notes, 0, new Set(), true)), 0);
+  assert.equal(c.groupNotes([{ ...s.notes[0], gone: true }], 9, new Set(), false).length, 0);
+  assert.equal(c.groupNotes([], 3, new Set(), false).length, 0);
+});
+t("sample rule: nobody writes past their bookmark", () => {
+  const s = c.sampleClub(now);
+  for (const n of s.notes) assert.ok(n.chapter <= s.readers.find((r) => r.who === n.who)!.at, `note ${n.index}`);
+  assert.ok(s.finishBy > now);
+});
+t("summary", () => {
+  const s = c.sampleClub(now);
+  assert.equal(c.summary(s), "5 readers · 1 finished · everyone has finished chapter 3");
+  assert.equal(c.summary({ ...s, readers: [] }), "No readers yet.");
+  assert.equal(c.summary({ ...s, readers: [s.readers[1]] }), "1 reader");
+  assert.equal(c.safeChapter(s), 3);
+});
+t("ribbons", () => { const s = c.sampleClub(now); assert.equal(c.ribbonOf(s, s.readers[2].who), 2); assert.equal(c.ribbonOf(s, "0xnope"), 0); });
+t("ago", () => { assert.equal(c.agoWords(now - 30, now), "just now"); assert.equal(c.agoWords(now - D, now), "yesterday"); assert.equal(c.agoWords(now - 3 * D, now), "3 days ago"); });
+console.log(`all ${ok} groups passed`);
