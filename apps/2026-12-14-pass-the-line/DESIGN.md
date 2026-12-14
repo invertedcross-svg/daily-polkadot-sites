@@ -87,6 +87,10 @@ Core action: add my line ("Pass the line"), signed in the Polkadot app and kept 
   - The start-page drawing's pink dot sat on top of the strips; it now sits behind them.
   - Headings left one word alone on the last line ("time."); they now use balanced wrapping.
   - The sign-in hint said "top right", but on phones the host's button is at the bottom; it now says "in the bar around this page".
+- 1.0.1 recheck at 500px: the fixes landed. Two more found and fixed in 1.0.2:
+  - On a favourite that wraps to two lines, the highlighter covered only the second line and ran to the edge; it now follows each line of the text.
+  - The start heading still left "time." alone at phone width, as balanced wrapping doesn't act across the line break; "a time." is now kept together.
+  - The sample's waiting card asked you to pass a link on; it now says your friends write the next lines.
 
 ### Self-review (section 4 and 4b musts)
 - Polkadot app integration: SignerManager with host provider, permission asked right before the first signature, product account, Asset Hub only, status chip with balance. ✓

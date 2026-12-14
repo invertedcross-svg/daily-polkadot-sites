@@ -456,7 +456,7 @@ function renderTurn(p: Poem) {
   }
   if (t === "wait") {
     box.innerHTML = `<div class="waiting">
-      <p><strong>You wrote line ${p.written}.</strong> The next line is someone else's, so pass the link on. This page checks for new lines while it's open.</p>
+      <p><strong>You wrote line ${p.written}.</strong> ${sample ? "Your friends write the next lines." : "The next line is someone else's, so pass the link on. This page checks for new lines while it's open."}</p>
       ${sample ? "" : `<button id="turn-copy" class="btn primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Copy link</button>`}</div>`;
     document.getElementById("turn-copy")?.addEventListener("click", () => void copyLink());
     return;
@@ -555,7 +555,7 @@ function renderVerses(p: Poem, animate: boolean) {
           aria-label="${picked ? "Your favourite" : "Pick as favourite"}: line ${l.number}"><svg class="ic" aria-hidden="true"><use href="#i-${picked ? "star-fill" : "star"}"/></svg><span>${l.favs || ""}</span></button>`;
     return `<li class="verse-row${top?.number === l.number ? " top" : ""}${own ? " own" : ""}${animate ? " unfolding" : ""}" style="--d:${i}">
       <span class="v-no" aria-hidden="true">${l.number}</span>
-      <p class="verse">${esc(l.text)}</p>
+      <p class="verse"><span class="hl">${esc(l.text)}</span></p>
       <p class="v-by">${esc(l.name || shortAddr(l.who))}${top?.number === l.number ? ` <span class="loved">most loved</span>` : ""}</p>
       ${favBtn}
     </li>`;

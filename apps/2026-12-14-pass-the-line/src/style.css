@@ -331,7 +331,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .verse-row .verse { grid-column: 2; }
 .v-by { grid-column: 2; font-size: var(--t-xs); color: var(--muted); font-style: italic; }
 .verse-row .fav, .verse-row .fav-own { grid-column: 3; grid-row: 1 / span 2; justify-self: end; }
-.verse-row.top .verse { justify-self: start; background: linear-gradient(transparent 58%, var(--pink-wash) 58%); }
+.verse-row.top .hl { background: linear-gradient(transparent 58%, var(--pink-wash) 58%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .loved { font: 700 var(--t-xs)/1 var(--display); font-style: normal; text-transform: uppercase; letter-spacing: 0.06em; color: var(--pink-ink); margin-left: var(--s1); }
 .fav {
   display: inline-flex; align-items: center; justify-content: center; gap: 2px;
