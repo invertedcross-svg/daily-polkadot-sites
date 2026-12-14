@@ -78,7 +78,15 @@ Core action: add my line ("Pass the line"), signed in the Polkadot app and kept 
 - **Reaching the person:** every custom error has a sentence in `ERROR_WORDS`; the site dry-runs before every review sheet and stops with that sentence instead of asking for a signature that would fail.
 
 ## Critique log
-- 1.0.0: first build. Self-review against section 4 and 4b below; live review follows.
+- 1.0.0: first build. Self-review against section 4 and 4b below.
+- 1.0.0 live review at 1280px and 500px in the paseo.li host: start page, empty-submit errors, the sample from line 8 to the end, unfold, favourite and the phone form all work. Found and fixed in 1.0.1:
+  - The waiting card read as a grey box (blue wash on paper); it now uses the strip colour with the dashed blue edge.
+  - Folded strips paired up visually (1-2, 3-4) because odd and even strips tilted opposite ways; they now cycle through three small tilts.
+  - The highlighter under the most-loved line ran the full width of the row; it now stops at the end of the text.
+  - The sample showed an invite link and Copy link that do nothing useful; both are hidden in the sample.
+  - The start-page drawing's pink dot sat on top of the strips; it now sits behind them.
+  - Headings left one word alone on the last line ("time."); they now use balanced wrapping.
+  - The sign-in hint said "top right", but on phones the host's button is at the bottom; it now says "in the bar around this page".
 
 ### Self-review (section 4 and 4b musts)
 - Polkadot app integration: SignerManager with host provider, permission asked right before the first signature, product account, Asset Hub only, status chip with balance. ✓

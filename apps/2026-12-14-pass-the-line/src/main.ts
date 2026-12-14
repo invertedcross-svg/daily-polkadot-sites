@@ -125,7 +125,7 @@ const unfoldKey = () => `open:${sample ? "sample" : current?.id ?? 0}`;
 function cantWriteWords(what: string): string {
   if (hostState === "looking") return "Looking for the Polkadot app…";
   if (hostState === "browser") return `Open this page in the Polkadot app to ${what}.`;
-  if (hostState === "no-account") return `Use “Sign in with Polkadot” at the top right of the page to ${what}.`;
+  if (hostState === "no-account") return `Use “Sign in with Polkadot” in the bar around this page to ${what}.`;
   if (hostState === "error") return "Paseo can't be reached right now. Try again in a moment.";
   return "";
 }
@@ -456,9 +456,9 @@ function renderTurn(p: Poem) {
   }
   if (t === "wait") {
     box.innerHTML = `<div class="waiting">
-      <p><strong>You wrote line ${p.written}.</strong> The next line is someone else's, so pass the link on. ${sample ? "" : "This page checks for new lines while it's open."}</p>
-      <button id="turn-copy" class="btn primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Copy link</button></div>`;
-    $("turn-copy").addEventListener("click", () => void copyLink());
+      <p><strong>You wrote line ${p.written}.</strong> The next line is someone else's, so pass the link on. This page checks for new lines while it's open.</p>
+      ${sample ? "" : `<button id="turn-copy" class="btn primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Copy link</button>`}</div>`;
+    document.getElementById("turn-copy")?.addEventListener("click", () => void copyLink());
     return;
   }
   const last = t === "last";
@@ -611,6 +611,7 @@ $("copy-poem").addEventListener("click", async () => {
 function renderRail(p: Poem) {
   const url = sample ? `${SITE_URL}#sample` : `${SITE_URL}#p=${p.id}`;
   $("invite-url").textContent = url.replace(/^https:\/\//, "");
+  ($("invite-url").parentElement as HTMLElement).hidden = sample;
   const t = turnOf(p, meAddr());
   $("pass-text").textContent = sample ? "In a real poem you'd send this link to friends. The sample stays on this device."
     : t === "finished" ? "The poem is finished. Send the link round so everyone can unfold it."
