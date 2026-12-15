@@ -236,3 +236,4 @@ One short message: the product's name and who it is for, what it does in one sen
 - After a redeploy, paseo.li first shows the cached old version with a "New version available" banner. Press its Reload before judging.
 - Never use `window.confirm`, `window.alert` or `window.prompt`: the paseo.li host frame blocks them silently.
 - CI screenshots run with reduced motion; check animations in the live review.
+- Load nothing that signs on the home page. Keep a read-only chain client for reads (your own contract, other sites' contracts) and connect the signer only when a screen needs it (2026-12-15: Room Draw 1.0.0 asked for the send permission as soon as the home page opened).
