@@ -71,7 +71,16 @@ jobs:
           # The chat worker goes first, on worker.<name>, so the page's manifest can point at it.
           if [ -f "apps/$APP/dist-worker/worker.js" ]; then
             worker() { npx -y @parity/polkadot-app-deploy@0.24.0 "apps/$APP/dist-worker" "worker.$NAME" --js-merkle --no-manifest; }
-            worker || { echo "Worker deploy failed, retrying in 60s"; sleep 60; worker; }
+            page_only() { npx -y @parity/polkadot-app-deploy@0.24.0 "apps/$APP/dist" "$NAME" --js-merkle --no-manifest; }
+            if ! worker; then
+              # On a site's first deploy the name doesn't exist yet, so worker.<name> can't be
+              # registered under it ("parent ... is owned by no one"). Publish the page alone
+              # first to register the name, then the worker, then the page with its manifest.
+              echo "Worker deploy failed; publishing the page first so the name exists, then retrying in 30s"
+              page_only || { sleep 60; page_only; }
+              sleep 30
+              worker || { echo "Worker deploy failed again, retrying in 60s"; sleep 60; worker; }
+            fi
             echo "Chat worker: https://worker.$NAME/worker.js" >> "$GITHUB_STEP_SUMMARY"
           fi
           deploy() {
