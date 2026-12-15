@@ -1,0 +1,10 @@
+{
+  "name": "daily-sites-probe",
+  "private": true,
+  "type": "module",
+  "description": "Reads what is really live on Paseo Next (runtime versions, pallets, RPC methods, key constants) and whether the newest product SDK descriptors match. Runs in GitHub Actions only.",
+  "dependencies": {
+    "@parity/product-sdk-descriptors": "0.17.0",
+    "polkadot-api": "3.3.2"
+  }
+}

@@ -1,0 +1,32 @@
+name: Probe Paseo
+
+# Reads what is really live on the Paseo Next chains (runtime versions, pallets, statement-store
+# RPCs, key constants) and whether the newest SDK descriptors match. Read only: signs nothing.
+on:
+  push:
+    paths: ["tools/probe/**", ".github/workflows/probe.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: tools/probe
+        run: npm install --no-audit --no-fund
+      - name: Probe
+        run: |
+          node tools/probe/probe.mjs | tee probe-report.md
+          cat probe-report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe-report
+          path: probe-report.md
