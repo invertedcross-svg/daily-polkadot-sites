@@ -1,199 +1,238 @@
 # Daily recipe
 
-Every morning one new app ships to the Paseo testnet bulletin chain and is announced with its link. The bar is simple and absolute: **every app must be beautiful, fully functional and top of the line**, the kind of thing a design-led product studio would be proud to put its name on. If a choice is between shipping on time and shipping something mediocre, make the app smaller, never worse.
+Every day one new product ships to the Paseo testnet and is announced with its link. It runs inside the Polkadot app (the TrUAPI host), is published on the Paseo bulletin chain and is served at `https://<label>.paseo.li`.
 
-Follow every section in order. Each section ends with checks; do not move on until every check passes. When this file says "must", there is no judgement call.
+**The bar: products, not toys.** Each site is a researched answer to a real problem for a named kind of person, built with the care of a design-led product studio, and it uses the Polkadot stack the way only this stack allows: several of its technologies working together, and where it makes sense, building on what earlier sites put on chain. Someone who has never heard of Polkadot should want to use it next week; someone who builds on Polkadot should want to read its source.
 
-Reference implementation: `apps/2026-12-06-settle-tab` (read its `DESIGN.md` and `src/` before starting). Copy its tooling, never its look.
+Quality beats speed. A build may take the whole day, or carry over into a second session, as long as nothing ships before the review gate in section 7 passes. If scope must shrink, cut features, never craft or tests.
+
+Follow the sections in order. Each ends with checks; do not move on until every check passes. "Must" means no judgement call. Research gathered on 15 Dec 2026 lives in [`docs/research/`](docs/research/): read it before your own research, then extend it, never repeat it.
+
+Reference implementation: `apps/2026-12-15-room-draw` (the first site built to this recipe). Copy its tooling, structure and tests, never its look.
 
 ---
 
-## 1. Pick the idea (15 minutes)
+## 0. Read first (15 minutes)
 
-1. Read the README table. Never repeat an idea, a category two days running, or a look.
-2. Rotate categories: finance, social, games, productivity, community and governance, learning, creativity, health and habits, travel, local life.
-3. The idea must:
-   - solve one real, specific problem a person has today, stated in one sentence a non-crypto person understands;
-   - need the Polkadot app for something real: the person's product account, signing (transfers, remarks, batches), balances, or another host feature. A decorative wallet button does not count;
-   - work as a static site: no server of ours. State lives in the URL, in the host's local storage, or on chain, including in a smart contract written and deployed for the site (section 4b);
-   - be finishable to a polished standard today. Cut scope, never quality.
-4. Write the one-sentence pitch and the single core action (for example "pay my share").
+1. README table: every idea, category and look so far.
+2. [`ECOSYSTEM.md`](ECOSYSTEM.md): every site's contract, the views other sites can read, the links other sites can open, and the shared statement topics. Your site can build on these.
+3. "Known facts" and "Lessons" at the end of this file.
+4. The previous site's critique log, for mistakes not to repeat.
+5. The latest "Probe Paseo" run (`.github/workflows/probe.yml`, runs on any push to `tools/probe/**`): what is live on the Paseo chains today.
 
-Checks: idea not in README; category differs from yesterday's; core action uses the host; static-only.
+## 1. Product research and the idea (60 minutes, in `PRODUCT.md`)
 
-Decide here whether the site needs a smart contract. Use one when it makes the product genuinely better: state shared between visitors (a board, a registry, a leaderboard), or rules that code should enforce rather than trust (escrow, voting, commitments, turn-based games). Never add one as decoration, and never when a remark, a transfer or the URL already does the job. If you use one, the contract is part of the product and is held to the same bar as the interface.
+### Idea rules
+- Never repeat an idea, a category two days running, or a look. Rotate: money, home and housing, social, games, work and productivity, community and governance, learning, creativity, health and habits, travel, local life, events, commerce.
+- Solve one real, specific, recurring problem, stated in one sentence a non-crypto person understands. Test: would the person reach for it again next week?
+- The Polkadot part must do real work the person feels: shared truth nobody controls, rules code enforces, private data only its owner can open, identity that works across apps, money that moves with the action. A decorative wallet button fails.
+- Static sites only: no server of ours. State lives on chain (contracts, statements, Bulletin), in host storage, or in the URL.
+- Aim high. Not every site needs every technology, but each should be something a builder would call impressive: a real algorithm, a real-time multi-person moment, cryptography that protects people, or a new kind of interplay between apps.
 
-## 2. Research (30 to 45 minutes, non-negotiable)
+### Research protocol (write all of it in `PRODUCT.md`)
+1. **Job stories (10 min):** three to five "When [situation], I want to [motivation], so I can [outcome]." Name the person and the moment.
+2. **Alternatives (10 min):** what people do today, including the group chat, the spreadsheet and doing nothing. Pick two to four, including one small or unusual product from a nearby field.
+3. **Teardown (15 min):** run the same two or three key tasks on each alternative (from its site, docs, screenshots and reviews). Record steps, what is effortless, where it fails.
+4. **Complaint mining (15 min):** read low-star App Store or Play reviews, Reddit or forum threads for the top two alternatives. Copy 10 or more complaints in the person's own words (no names), each tagged bug, missing, confusing, trust or cost, with its link.
+5. **Positioning:** "For [person] who [job], [product] is a [category] that [value]. Unlike [main alternative], it [the thing only we do]." Then one paragraph on **why this needs Polkadot**: what the stack makes possible that a normal web app could not, in plain words.
+6. **Scope:** the core action, three to six features each traced to a job story and to a complaint or teardown gap (cut anything that traces to neither), explicit non-goals, and the one number or fact that should be the largest thing on screen.
 
-Search the web and read the pages themselves, not snippets. Cover all of:
+Checks: job stories, alternatives, teardown, 10+ sourced complaints, positioning and "why Polkadot" written; every feature traces to research.
 
-1. **The category:** two or more design critiques or case studies of the best products doing this job (for example for habits: Streaks, Finch; for polls: Doodle, Slido). What do they make effortless? What do people complain about?
-2. **Platform guidance:** the relevant parts of Apple's Human Interface Guidelines and Material Design for the controls you will use (sheets, lists, forms, buttons).
-3. **Money and signing** (whenever anything is signed): how good wallets and fintech apps present a transaction before approval, show progress and handle failure. Ledger's transaction design guidelines and Wise/Revolut-style confirmation flows are the baseline.
-4. **Visual inspiration:** at least three references for the look you are considering (type specimens, studios' sites, editorial design, posters). Name what you are taking from each.
-5. **Accessibility** for any unusual control (games, drag, canvas): the WAI-ARIA pattern for it.
+## 2. Stack plan (in `PRODUCT.md`, under "Stack")
 
-Record each finding with its source link in `DESIGN.md`. At least six sources; each finding must say what you will do because of it.
+Pick the Polkadot capabilities that serve the product. **Use at least three that work together, and at least one tie to the wider ecosystem** (another site's contract or link, a shared statement topic, or a view other sites can build on). For each one write: what it does for the person, the exact package and call, the permission or allowance it needs, and what the site does when it is missing (outside the host, refused, or not supported on this device).
 
-Checks: six or more sources with links; each tied to a concrete decision.
+| Capability | Status on Paseo (15 Dec 2026) | How (details in `docs/research/polkadot-stack.md`) |
+|---|---|---|
+| Product account, signing, batches | Proven | `@parity/product-sdk-signer` `SignerManager`, `getSigner()`, `submitAndWatch`, `batchSubmitAndWatch` |
+| Solidity contracts (pallet-revive) | Proven (reads in host; writes from a dev key) | Section 4b. `ReviveApi.call` dry run, then `Revive.call`. `@parity/product-sdk-contracts` for typed calls |
+| Reading other sites' contracts | Proven (same as above) | ABI and address from `ECOSYSTEM.md` |
+| Statement store (live pub/sub, presence, signals) | Live on People chain (RPCs seen by the probe); untested from a site | `@parity/product-sdk-statement-store` `StatementStoreClient`, `ChannelStore`. One statement per account per channel (a new one replaces the old), short expiry, small per-account allowance: signals, not storage |
+| Bulletin storage (files, images, JSON by CID) | Live; untested from a site | `@parity/product-sdk-cloud-storage` `CloudStorageClient` (`store().send()`, `fetchBytes`). Needs `BulletinAllowance`. Content lasts about two weeks; keep anything permanent in a contract |
+| Host key-value storage | Live; untested | `@parity/product-sdk-local-storage` `createLocalKvStore` (device only, per product) |
+| Encryption and derived keys | Pure JS | `@parity/product-sdk-crypto` (sealed box, AES-GCM, XChaCha), `@parity/product-sdk-keys` with host `deriveEntropy` |
+| Usernames and personhood state | Live on People chain; untested | `signer.getUserId()`, `@parity/product-sdk-individuality` `readPersonhoodState`, `lookupUsername` |
+| Personhood in a contract | Precompile at `0x…0a010000` (`personhoodStatus`, `personhoodInfoByProof`); untested | Ring VRF proof from `signer.createRingVRFProof`; mock it in Foundry tests |
+| Notifications, deep links, opening another site | Live; untested | `@parity/product-sdk-host` `getNotificationManager().push({ text, deeplink, scheduledAt })`, `navigateTo("other.paseo/#...")` |
+| QR scanner, contact picker, payments, Pocket cards, chat rooms with custom cards | Live in the host API; untested | See `docs/research/prototypes.md` for working code in Parity's own products |
+| Assets, NFTs (Nfts, Scarcity), staking and pools, OpenGov | Pallets present on Asset Hub (probe) | PAPI calls on `chain.assetHub.tx.*`; no SDK helpers |
+| XCM between Paseo chains | Pallet present, routes unverified | Only with a dry run proving the route |
+| Attestations (reputation) | Not ready: no published Paseo address | Deploy your own only if the product needs it |
 
-## 3. Design brief (`apps/<dir>/DESIGN.md`)
+Rules:
+- Use a capability only when it makes the product better for the person. Each one used must appear in the interface as something the person understands ("Saved on Paseo", "Only you and Sam can open this"), never as jargon.
+- Every capability marked untested above is a risk: wrap it in an adapter with a timeout, detect support first (`featureSupported`, `isInsideContainer`), and give the person a working path without it. The first site that proves one from inside the Polkadot app records it under Known facts and updates this table.
+- Ask for a permission or allowance at the moment it is needed, after one line explaining why, never on load.
 
-Use these headings, all filled in:
+Checks: three or more capabilities working together; one ecosystem tie; each with a fallback; `ECOSYSTEM.md` updated with what this site offers others.
 
-- **Who and what:** the person, the moment they use it, the one job, the emotional tone in three words.
-- **Screens and their one job:** every screen or section, each with one sentence.
-- **Key flows:** step by step, including first run, the core action, and recovery from every error.
-- **Research findings used:** finding, source link, decision.
-- **Visual identity:** type pairing, palette for light and dark with hex values, layout idea, iconography and illustration approach, motion style, and a name for the look.
-- **Critique log:** added in section 7.
+## 3. Design research and design system (in `DESIGN.md` and `src/tokens.css`)
 
-### Visual identity rules
-- A distinct look every day. Compare with the README Look column: no reused font family, no reused primary colour, no reused layout idea. Range across editorial, Swiss, brutalist, playful, calm, retro, technical, luxurious, hand-made, game-like.
-- **Never use the Unbounded font**, in any site, for any role (display, body or icon). This is the owner's rule, not a judgement call.
-- Typography: one display face with character plus one workhorse (or a mono for numbers). Self-host with `@fontsource/*` packages, import only the weights used. A type scale of at most six sizes. Body text 16px minimum. Amounts and codes use tabular figures.
-- Colour: define every colour as a CSS custom property on `:root`; a full dark theme under `@media (prefers-color-scheme: dark)`; text contrast at least 4.5:1 (3:1 for large text and UI borders) in both themes. Check with a contrast calculation, not by eye. Status colours: success green, danger red, never colour alone (add a word or icon).
-- Spacing: a 4px-based scale (4, 8, 12, 16, 24, 32, 48). No arbitrary values.
-- Shape and depth: one radius family and one shadow style, used consistently.
-- Icons: inline SVG drawn for this app or a single consistent set bundled locally; no emoji as UI icons.
-- Motion: purposeful (state change, arrival, success), 150 to 400ms, ease-out; all off under `prefers-reduced-motion`.
+### Research (at least eight sources, each with link and the decision it drives)
+1. Interaction teardown of two best-in-class products doing a similar job: what they make effortless, their microcopy, their empty and error states.
+2. Platform guidance: Apple HIG and Material 3 for the controls you will use.
+3. Signing and money (whenever anything is signed): Ledger clear-signing guidelines and good wallet review sheets.
+4. At least three visual references for the look (type specimens, studios, editorial, print, posters) and what you take from each.
+5. The WAI-ARIA pattern for every non-standard control.
+6. The rules in `docs/research/product-design.md`, applied to this product.
 
-Checks: all headings filled; look differs from every previous row; no Unbounded anywhere (`grep -ri unbounded apps/<dir>` finds nothing outside `node_modules`); palette contrast verified in both themes.
+### The design system (must)
+- **Signature interaction:** one interaction designed for this product that people will remember and that no earlier site has (a physical metaphor, a live multi-person moment, a reveal). Describe it and its states in DESIGN.md.
+- **Tokens** in `src/tokens.css` as custom properties, and nothing raw in components:
+  - Colour from at most three inputs (neutral hue, accent hue, contrast), defined in OKLCH, with semantic names (`--bg`, `--surface`, `--fg`, `--fg-muted`, `--line`, `--accent`, `--on-accent`, `--danger`, `--success`, `--focus`) for light and dark. Text contrast 4.5:1 (3:1 for large text and UI borders) in both themes, checked by axe in CI.
+  - Type: one display face with character plus one workhorse (or a mono for numbers), self-hosted with `@fontsource/*`, only weights used. A fluid scale of at most six steps with `clamp()`. Body at least 16px. Tabular figures for amounts.
+  - Space on a 4px scale; at most four radii, concentric; at most three elevations.
+  - Motion tokens: durations (100, 160, 200, 300, 400ms), an ease-out curve (`cubic-bezier(0.23, 1, 0.32, 1)`), and a reduced-motion override.
+- **Components** with every state written out: rest, hover (fine pointers only), pressed, focus-visible, disabled, loading, selected, error. Data views also need empty, sparse, dense and error.
+- **Layouts** for phone (360 to 500px) and desktop (1280px), designed separately (section 4, "Use of space").
+- **Name the look.** It must differ from every README row in font families, primary colour and layout idea. **Never use the Unbounded font**, for any role, in any site (the owner's rule; `grep -ri unbounded apps/<dir> --exclude-dir=node_modules` must find nothing).
+
+Checks: eight or more sources tied to decisions; tokens file complete for light and dark; signature interaction described; look unique; no Unbounded.
 
 ## 4. Build
 
-1. Copy `apps/2026-12-06-settle-tab` to `apps/<YYYY-MM-DD>-<slug>`. Keep `package.json` pins, `tsconfig.json`, `vite.config.ts`. Delete its `index.html` body, `src/style.css`, copy and logic, then write the new app. Rename the package.
-2. dotNS name: `<slug>-<mon><dd>.paseo`, lowercase letters, digits and hyphens, the part before the final two digits at least 9 characters, ending in exactly two digits (for example `settle-tab-dec06.paseo`). This shape needs no personhood.
-3. `site.json`: `name`, `displayName`, `description` (one plain sentence).
-4. `polkadot-app-deploy.config.ts`: same `domain`, `displayName`, `description`, `icon: { path: "./icon.png", format: "png" }`, `executables: [{ kind: "app", path: "./dist", appVersion: [1, 0, 0] }]`.
-5. Icon: design it to match the look. 256 by 256 PNG. Draw it as SVG and rasterise, or use `python3 tools/make-icon.py apps/<dir>/icon.png <hex> <slug>` only as a fallback.
-6. Code structure: `src/main.ts` (wiring and events), pure logic in its own module(s) with no DOM, `src/style.css`. TypeScript strict, no `any` except where a library forces it.
+### Set-up
+1. Create `apps/<YYYY-MM-DD>-<slug>` by copying the reference implementation's tooling (`package.json` scripts and pins, `tsconfig.json`, `vite.config.ts`, `quality.json`, `contracts/foundry.toml`), then write the new app.
+2. DotNS name: `<slug>-<mon><dd>.paseo`, lowercase letters, digits and hyphens; the part before the final two digits at least 9 characters; ends in exactly two digits.
+3. `site.json` (`name`, `displayName`, `description`), `polkadot-app-deploy.config.ts` (same fields, `icon`, `executables: [{ kind: "app", path: "./dist", appVersion: [1, 0, 0] }]`), and a 256 by 256 PNG icon drawn for the look.
 
-### Polkadot app integration (must)
-- `const manager = new SignerManager({ ss58Prefix: 0, dappName: "<slug>", hostTimeout: 6000, maxRetries: 1 })`, then `await manager.connect()`.
-- Product account: `await manager.getProductAccount(site.name, 0)`; sign with `account.getSigner()` via `submitAndWatch` (one call) or `batchSubmitAndWatch(calls, chain.assetHub, signer, { mode: "batch_all" })` (several).
-- Chains: `createChainClient({ chains: { assetHub: paseo_asset_hub } })` with only the chains used. Never `getChainAPI` (it bundles every network and bloats the upload).
-- PAS has 10 decimals. Do all money maths in `bigint` planck; never floats.
-- Outside the Polkadot app the page must still load fully, explain in one calm line that actions need the Polkadot app, and keep everything else usable.
-- Show the connection state in a small status chip: looking, connected (with balance where relevant), browser-only, or error.
+### Architecture (must)
+```
+src/domain/   pure logic: no DOM, no SDK, no time or randomness except passed in. Fully tested.
+src/chain/    one adapter per capability (contract, statements, storage, host), each behind a small
+              interface, each with a timeout, plus an in-memory fake used by tests and by demo mode
+src/state/    one store: state + actions + a reducer (or small state machines). Pending chain writes
+              are a list of operations over confirmed state, so the UI can show them and roll back
+src/ui/       rendering and events only, reading from the store
+src/main.ts   wiring
+src/tokens.css, src/style.css
+```
+- TypeScript strict; no `any` except where a library forces it.
+- **SDK set:** the `@parity/product-sdk-*` packages pin each other exactly. Use one matching set (15 Dec 2026: host 0.37.2, signer 0.18.0, chain-client 0.14.2, descriptors 0.17.0, tx 0.5.15, address 0.3.1, plus statement-store 0.7.15, cloud-storage 0.14.2, local-storage 0.3.31 when used). Never mix with older pins.
+- **Chains:** `createChainClient({ chains: { assetHub: paseo_asset_hub, ... } })` with only the chains used; load it after first paint (dynamic `import()`), never block the first screen on the chain or the host.
+- **Host calls:** every one gets a timeout (some hang for two minutes) and a plain-words failure. Handle sign-out: with signer 0.18 a host sign-out clears accounts and a later sign-in fires `onConnect` again, so permission requests there must be safe to repeat.
+- **Money:** PAS has 10 decimals; all maths in `bigint` planck. Inside contracts, value is in 18-decimal units: `Revive.NativeToEthRatio` is 10^8 (probe, 15 Dec 2026), so an amount passed as a contract argument is planck × 10^8, while the `value` attached to `Revive.call` stays in planck.
+- **Demo mode:** a one-tap sample that runs the whole product on the fakes in `src/chain`, so every screen can be seen and tested outside the host, by people and by CI.
+- **Connection chip:** looking, connected (with name or balance where relevant), browser-only, or error.
+
+### Engineering (must)
+- **Tests** (`npm test`, run by the "Quality checks" workflow on every push):
+  - domain: unit tests for normal and edge cases (zero, one, many, rounding, large numbers, bad input), and property tests with `fast-check` for every invariant the product promises (for example "no one envies another's share", "amounts always add up");
+  - state: reducer tests for every action, including failure and rollback of a pending write;
+  - contract: Foundry tests in `contracts/test/` for every function, every custom error, and the attacks in section 4b;
+  - `quality.json`: the states CI screenshots at 390 and 1280px in light and dark and scans with axe (WCAG 2.2 AA). At least: start, demo loaded, the core action's review sheet, an error state.
+- **Performance budget:** initial JavaScript under 150 KiB gzipped before the chain client chunk; fonts as WOFF2, at most two preloaded; no runtime requests to third-party hosts; LCP under 2.5s, no layout shift on load. The CI step summary prints the bundle table; report anything over budget.
+- **States:** every screen has first-run, loading (skeleton after about 150ms, kept at least 300ms), empty, sparse, dense, error, offline or host-missing, and success states. Errors say what happened, what it means and what to do.
+- **Robustness:** reconnect after the host or chain drops; refresh after writes; never show stale data as current (mark it "as of block N" or refresh it); idempotent retries; no double submits.
+
+### Interaction quality (must)
+- Visible feedback within 100ms of every press; optimistic updates only with a visible pending state and rollback.
+- Prefer undo over confirm for reversible actions; for irreversible ones, confirm in the page (never `window.confirm`) with a button that names the outcome.
+- Animate only `transform` and `opacity`, never `transition: all`; 150 to 300ms (sheets up to 400ms), ease-out, exits faster than entrances, never from `scale(0)`; no animation on actions repeated many times or triggered by keyboard; everything still under `prefers-reduced-motion` except fades.
+- Desktop: keyboard paths for the core action (Enter to confirm, Escape to close, arrow keys in custom controls), visible focus.
+- Touch targets at least 44 by 44px; nothing important hidden behind the host's bars; a tap alternative for every drag.
+- Copy: plain, warm, specific, sentence case, verbs on buttons, the person's own words from complaint mining. "Product account" only in the review sheet.
 
 ### Transaction UX (must, whenever anything is signed)
-- Before the approval prompt, a review sheet: an intent line ("Review payment · Paseo Asset Hub"), From (the product account), each recipient with name and shortened address, each amount, the total, a note that a network fee applies and that payments can't be undone. Cancel always visible.
-- During: "Approve in the Polkadot app", then "Sending to Paseo…", then "Included in a block…". Disable the action while busy.
-- After success: plain words with amount and recipient ("Paid 14.17 PAS to Ana") and block number; update all affected UI.
-- After failure: say nothing was sent (if true), the reason in plain words, and how to try again.
-
-### UX states (must, for every screen)
-- First run: an inviting empty state that explains the app in three short steps, with a one-tap sample or demo.
-- Loading: skeletons or a calm message; never a blank region.
-- Validation: inline, next to the field, as the person types where useful (addresses), in plain words.
-- Errors: what happened, what it means, what to do.
-- Success: a moment of delight (subtle motion), then the updated state.
-- Destructive actions: confirm, or offer undo.
-
-### Copy
-- Plain, warm, specific. Sentence case. No jargon ("product account" is fine in the review sheet only; elsewhere "your account"). No exclamation marks except in celebrations. Every button label starts with a verb.
-
-### Layout and responsiveness (must)
-- Mobile first at 360 to 430px wide, then 768px and 1280px. 16px minimum side gutters, safe-area insets, no horizontal scroll at any width.
-- Touch targets at least 44 by 44px. Primary action reachable by thumb on phones.
-- Desktop must feel designed, not stretched: constrained reading width, a composition that uses the space.
+- Review sheet before the approval prompt: intent line ("Seal your bids · Paseo Asset Hub"), what it does in plain words, from (the product account), each recipient or contract by name with short address, each amount, the total, the network fee and any storage deposit, what becomes public, and that it can't be undone. Cancel always visible.
+- During: "Approve in the Polkadot app", "Sending to Paseo…", "Included in block N", "Finalized". A rejection returns to editing without an error tone; a timeout means "still confirming", never resubmit.
+- After success: plain words with what changed and the block number; update everything affected.
+- After failure: whether anything was sent, the reason in plain words, how to try again.
+- Batch related calls into one signature where the chain allows (`batchSubmitAndWatch`).
 
 ### Use of space on phone and desktop (must)
-Every site gets two deliberately designed layouts, not one layout that stretches or shrinks.
-- **Plan both in DESIGN.md first.** Under a "Layouts" heading, sketch in words what sits where at phone width (360 to 500px) and at desktop width (1280px and up), and why. Name what is primary at each size.
-- **Phone:** one column, the main content and main action in the first screen, nothing important below a long scroll of secondary material. Dense but calm: group related controls, no lone controls on full-width rows when they could share a row, no decorative blocks that push the content down. Leave room at the bottom for the host's bar.
-- **Desktop (960px and up):** use the width with a real composition, such as content plus a sticky side rail for actions, a two or three column grid, or a split view of list and detail. A single narrow column floating in empty space fails. Keep text lines at 45 to 75 characters by limiting column width, not the whole page. Cap the page at about 1100 to 1280px and centre it.
-- **Between sizes (720 to 959px):** a wider single column or a two column grid; check it does not look like a stretched phone.
-- **Host chrome:** on desktop paseo.li floats its bar over the top centre of the page, so leave about 88px at the top. Make a side rail sticky only when it fits the viewport height (for example `@media (min-height: 820px)`), never with its own inner scrollbar. On phones its bar sits at the bottom.
-- **Use CSS grid with `minmax(0, 1fr)` tracks** and switch layouts with media or container queries. Never let a fixed-width element set the page width.
-- **Checks:** screenshots of the live page at 500px and at 1280px wide, empty and filled (sample loaded), both in the critique log. At 1280px, the eye should not see a large unused band beside a narrow column; at 500px, the main action should be reachable without hunting. If either fails, redesign that layout before reporting.
+- Plan both in DESIGN.md under "Layouts": what sits where at 360 to 500px and at 1280px, and why.
+- **Phone:** one column; the main content and main action in the first screen; dense but calm; room at the bottom for the host's bar.
+- **Desktop (960px and up):** a real composition (content plus a sticky side rail, a two or three column grid, or a split list and detail); text lines 45 to 75 characters; page capped at about 1100 to 1280px and centred; leave about 88px at the top for paseo.li's floating bar; make a rail sticky only when it fits the viewport height.
+- **Between (720 to 959px):** a wider single column or a two column grid, never a stretched phone.
+- CSS grid with `minmax(0, 1fr)` tracks; no fixed-width element may set the page width.
 
 ### Accessibility (must)
-- Semantic HTML: landmarks, headings in order, real `<button>`, `<label>` for every field, `<dialog>` for sheets.
-- Visible focus style; everything works with a keyboard; focus moves into and out of dialogs correctly.
-- `aria-live` for status messages; `aria-label` for icon-only buttons.
-- Contrast as in section 3.
+- Semantic HTML: landmarks, headings in order, real buttons, labels for every field, `<dialog>` for sheets with focus moving in and back.
+- Everything works by keyboard with a visible focus style; `aria-live` for status; `aria-label` for icon-only buttons; the ARIA pattern for every custom control; a tap alternative for every drag; WCAG 2.2 target size and focus-not-obscured.
+- axe in CI reports no serious or critical problems in any listed state, light or dark.
 
-### Performance (must)
-- No runtime requests to third-party hosts (fonts, images, analytics). Everything bundled.
-- Total `dist/` under 2 MB where possible; report it if bigger.
-- First paint must not wait on the chain or the host.
+Checks: CI "Quality checks" green (typecheck, tests, build, screenshots, axe, Foundry); `npx -y @parity/polkadot-app-deploy@0.24.0 product validate polkadot-app-deploy.config.ts` passes in CI; bundle within budget or explained.
 
-Checks: `npm install` and `npm run build` succeed with zero TypeScript errors; `npx -y @parity/polkadot-app-deploy@0.24.0 product validate polkadot-app-deploy.config.ts` passes; pure logic tested with a quick script (`node --experimental-strip-types`) covering normal and edge cases (zero, one person, rounding, large numbers).
+## 4b. Smart contracts
 
-## 4b. Smart contract (only when section 1 chose one)
-
-Paseo Asset Hub runs Solidity contracts through pallet-revive, which executes standard EVM bytecode. The repo has a working pipeline in `tools/contracts` and `.github/workflows/contracts.yml`; it was proven on 2026-12-07 by deploying `tools/contracts/example` (Tally), writing to it and reading it back.
+Use a contract when state is shared between people or rules must be enforced by code. The repo's pipeline (`tools/contracts`, `.github/workflows/contracts.yml`) compiles with solc and deploys to Paseo Asset Hub through pallet-revive as the public dev account Alice.
 
 ### Write it
-1. Put the source in `apps/<dir>/contracts/<Name>.sol`, Solidity `^0.8.28`, one contract per job, as small as the product allows.
-2. **No owner and no admin powers.** The deployer is the public dev account Alice, whose key anyone has, so nothing may depend on who deployed it: no `onlyOwner`, no upgrade proxy, no pause switch, no `selfdestruct`, no withdraw-to-deployer.
-3. Every rule the product promises is enforced in the contract, not only in the interface. Use custom errors with names that read as plain reasons (`error AlreadyVoted();`), and map each to plain words in the site.
-4. Emit an event for every state change, and give the site view functions that return exactly what each screen shows (paged when lists can grow). Reading past events from the host is not proven, so screens must not depend on them.
-5. No unbounded loops over growing storage in a write. Checks, then effects, then interactions. If the contract holds PAS, every holder must be able to withdraw their own share with no one's help.
-6. Compile locally before deploying: `cd tools/contracts && npm ci && cd ../.. && node tools/contracts/compile.mjs apps/<dir>`. Zero errors, and read every warning.
-7. Review it against this list and write the review in DESIGN.md under "Contract": who can call each function, what each can change, what happens with zero, one and many users, and how each error reaches the person.
+1. Source in `apps/<dir>/contracts/<Name>.sol`, Solidity `^0.8.28`, one contract per job.
+2. **No owner and no admin powers** (the deployer key is public): no `onlyOwner`, proxy, pause, `selfdestruct` or withdraw-to-deployer.
+3. Every promised rule is enforced in the contract. Custom errors that read as plain reasons, each mapped to plain words in the site.
+4. An event for every change; view functions that return exactly what each screen needs, paged when lists grow. **Design views for other sites too** (for example "what does this address owe on board N", "who belongs to group N") and list them in `ECOSYSTEM.md`.
+5. No unbounded loops over growing storage in a write. Checks, effects, interactions. Anyone holding PAS in the contract can withdraw their own share with no one's help (pull payments).
+6. **Foundry tests** in `contracts/test/<Name>.t.sol` with `contracts/foundry.toml` (copy the reference's): every function, every error, zero/one/many users, deadlines on both sides (`vm.warp`), and an attacker list: someone acting twice, acting for someone else, acting out of order, front-running a reveal, griefing by never acting, sending dust or the maximum. Mock any precompile with `vm.mockCall`. The "Quality checks" workflow runs them.
+7. Write the review in DESIGN.md under "Contract": who can call each function, what each can change, how each attack above is stopped, and how each error reaches the person.
 
 ### Deploy it
-1. Push the branch with the contract, then start the workflow (the cloud computer cannot reach Paseo; the workflow can):
+1. Push the branch, then start the workflow:
    `gh api -X POST repos/invertedcross-svg/daily-polkadot-sites/actions/workflows/contracts.yml/dispatches -f ref=<branch> -f 'inputs[dir]=apps/<dir>' -f 'inputs[contract]=<Name>' -f 'inputs[args]=[...]' -f 'inputs[send_fn]=<core write>' -f 'inputs[send_args]=[...]' -f 'inputs[check_fn]=<view>' -f 'inputs[check_args]=[...]'`
-2. Always use `send_fn` and `check_fn` to run the core action once and read its result back: the deploy is not done until the log shows the write and the expected value.
-3. Wait for the run, read its job log, then `git pull` the branch: the workflow commits `apps/<dir>/contracts/deployments.json` (address, block, deployer) and `contracts/build/<Name>.json` (ABI, bytecode). Redeploying gives a new address and empty state, so deploy once the contract is final.
-4. If it fails, read the log, fix, and retry; at most three attempts, then report exactly what failed and ship the site without the contract only if it still works fully.
+2. Always run the core write once and read it back (`send_fn`, optional `send2_fn`, `check_fn`): the deploy is not done until the log shows both.
+3. Wait for the run, read the log, then `git pull`: the workflow commits `contracts/deployments.json` and `contracts/build/<Name>.json`. Redeploying gives a new address and empty state, so deploy once the contract is final and its tests pass.
+4. At most three attempts; then report exactly what failed.
 
 ### Use it from the site
-- Import the address from `../contracts/deployments.json` and the ABI from `../contracts/build/<Name>.json`. Encode and decode with `viem` (`encodeFunctionData`, `decodeFunctionResult`, `decodeErrorResult`), imported by name so the bundle stays small.
-- Read with a dry run: `api.apis.ReviveApi.call(origin, address, 0n, undefined, undefined, data)`, where `origin` is the person's account (or the deployer's SS58 when nobody is signed in). Check `result.success`, treat `result.value.flags & 1` as a revert, and decode the error into plain words.
-- Write with `api.tx.Revive.call({ dest, value, data, weight_limit, storage_deposit_limit })`, taking the weight and deposit from that dry run plus 30% headroom (see `tools/contracts/call.mjs`), and submit it with `submitAndWatch` like any other transaction. Always dry-run first and stop with a plain message if it would revert, so nobody signs a call that will fail.
-- Accounts are mapped automatically on this network (`Revive.AutoMap` is on), so no `map_account` step is needed. `msg.sender` is the account's 20-byte address, `deriveH160(publicKey)` from `@parity/product-sdk-address`; verify this matches on the first live write and note the result under Known facts.
-- The review sheet names the contract in plain words ("Tide board contract", short address), says what the call will do ("Adds your vote for Option B"), any PAS sent, the network fee and any storage deposit, and that it can't be undone. Progress and failure copy follow the Transaction UX rules.
-- Outside the Polkadot app the site cannot reach the chain at all, so it shows what it can and says in one calm line that live data needs the Polkadot app.
+- Address from `../contracts/deployments.json`, ABI from `../contracts/build/<Name>.json`, encoded with `viem` functions imported by name.
+- Read with a dry run: `api.apis.ReviveApi.call(origin, address, 0n, undefined, undefined, data)`; origin is the person's account or the deployer's SS58 when nobody is signed in. Check `result.success`, treat `flags & 1` as a revert, decode errors into plain words.
+- Write with `api.tx.Revive.call({ dest, value, data, weight_limit, storage_deposit_limit })` using the dry run's weight and deposit plus 30%. Always dry-run first and stop with a plain message if it would revert.
+- Accounts map automatically (`Revive.AutoMap` is on); `msg.sender` is `deriveH160(publicKey)`.
+- The review sheet names the contract in plain words with its short address, says what the call does, any PAS sent, fee and deposit, and that it can't be undone.
 
-Checks: contract compiled with zero errors and reviewed in DESIGN.md; no owner or admin powers; deployed with a logged write and read; `deployments.json` committed; every revert reaches the person as plain words.
+## 5. Ecosystem ties (must)
 
-## 5. Self-review against this checklist
+- Add the site to `ECOSYSTEM.md`: contract address, the views other sites can read, the hash links other sites can open (`navigateTo("<label>.paseo/#...")`), and any statement topics it publishes (`<slug>/v1/<purpose>/<id>`).
+- Where an earlier site has data this one can use, read it (for example import the people on an Arrivals board), and say so in the interface ("Imported from your Arrivals board").
+- Where this site can hand the person on to another site, do it with the state they need already filled in.
 
-Go through every "must" in section 4 (and 4b when there is a contract) and tick it in the critique log. Anything not met gets fixed now.
+## 6. Self-review against the musts
 
-## 6. Ship
+Go through every "must" in sections 2 to 5 and tick it in the critique log. Fix anything not met now.
 
-1. Add the row to the README table (Date, App, What it does, Look, Link). If the site has a contract, say so in What it does and deploy the contract (section 4b) before pushing the site.
-2. Commit `package-lock.json`, never `node_modules` or `dist`. Commit message: what the app is in one line.
-3. Push to `main`. The "Deploy site to Paseo" workflow builds and deploys the newest changed app and checks the gateway answers HTTP 200.
-4. Wait for the run for your commit. If it fails, read the job log, fix, push again; at most three attempts, then report exactly what failed.
+## 7. Review gate (must pass before publishing)
 
-## 7. Critique pass on the live site (must)
+1. **CI:** the "Quality checks" run for the final commit is green. Download its `quality-<app>` artifact (`gh api repos/invertedcross-svg/daily-polkadot-sites/actions/runs/<id>/artifacts`, then the `archive_download_url`) and read every screenshot: phone and desktop, light and dark, every listed state.
+2. **Live:** deploy (section 8), open `https://<label>.paseo.li` in the session's browser at 500px and about 1280px, press Reload on the host's "New version available" banner, and walk the demo through every state reachable outside the Polkadot app.
+3. **Score** each 1 to 5 in the critique log, with one line of evidence: product clarity (do the first screen and the pitch say who it is for and what to do?), visual craft, interaction quality, accessibility, performance, robustness (errors, offline, host missing), depth of Polkadot use, ecosystem tie. Anything under 4 gets fixed, redeployed and scored again.
+4. **Adversarial pass:** list what a hostile participant could do (contract attacker list, spam, abandoning a flow halfway) and what a confused one could do (back button, two tabs, refresh mid-sign, slow network). Fix or explain each.
+5. **Untested list:** write down every capability and flow that could not be exercised from inside the Polkadot app itself.
 
-1. Open `https://<label>.paseo.li` in a real browser (a local Playwright browser if one is available, otherwise the session's browser tool). Take screenshots at 500px and 1280px wide, empty and with sample data, in light and, if the browser allows, dark.
-2. Review them as a demanding design lead: hierarchy, alignment, spacing rhythm, type quality, colour, empty and filled states (load the sample), every state you can reach outside the host.
-3. Write what you found and changed in the critique log in `DESIGN.md`. Fix everything that falls short, bump `appVersion`, push, wait for the redeploy, and look again.
+## 8. Ship
 
-Checks: no visual defect remains that you would point out in someone else's work, and both layouts pass the use-of-space checks in section 4.
+1. Work on the session's branch. Add the README row (Date, App, What it does, Look, Link) and the `ECOSYSTEM.md` entry.
+2. Commit `package-lock.json`, never `node_modules` or `dist`. Commit messages say what changed in one line.
+3. Deploy the contract (4b) before the site. Deploy the site by starting "Deploy site to Paseo" on the branch: `gh api -X POST repos/invertedcross-svg/daily-polkadot-sites/actions/workflows/deploy.yml/dispatches -f ref=<branch> -f 'inputs[app]=<dir>'`. It builds, deploys and checks the gateway answers HTTP 200.
+4. After each fix from the live review: bump `appVersion`, push, redeploy, look again.
+5. Merging into `main` waits for the owner's yes.
 
-## 8. Report
+## 9. Report
 
-Post one short message: the app's name, what it does in one sentence, the link, and the look's name. Mention anything you could not verify (for example signing inside the Polkadot app itself).
+One short message: the product's name and who it is for, what it does in one sentence, the link, the look's name, which Polkadot technologies work together in it and how it ties into earlier sites, and what could not be tested inside the Polkadot app.
 
 ---
 
 ### Known facts
-- Deploys run on GitHub because the Claude cloud computer cannot reach Paseo servers. Build and validate locally; deploy only through the workflow.
-- Names are registered by the deploy tool's shared testnet account unless someone signs in with the Polkadot app.
-- The deploy tool may warn that DotNS is newer than the version it checked; that warning has been harmless so far.
-- Sites run on the Paseo Next network (`paseo-next-v2`). Its Asset Hub is `wss://paseo-asset-hub-next-rpc.polkadot.io`; contracts and DotNS live there, and Alice is funded on it.
-- The contracts workflow commits back to the branch it ran on, so `git pull` before pushing again or the push is rejected.
-- Calling a contract from inside the Polkadot app: reads work (2026-12-08, Show of Hands). `createChainClient` connects in the host before anyone signs in, and `ReviveApi.call` dry runs with the public Alice SS58 as origin return the contract's data. Writes from a real host account are still untested; the first site whose owner signs one must record the result here.
-- `block.timestamp` on Paseo Asset Hub's pallet-revive is in seconds (checked 2026-12-08).
-- `@fontsource/big-shoulders-display` (and some other fontsource packages) map `./*` to `./*.css`, so import `@fontsource/big-shoulders-display/latin-700` without `.css`.
-- The deploy tool registers names with a shared testnet DotNS signer (`5DfhGyQd…`) that needs at least 16.1 PAS free; its own auto top-up only tries Alice and Bob and can fail. If a deploy stops with "DotNS signer … needs ≥16.1000 PAS", run the "Testnet dev funds" workflow (`.github/workflows/dev-funds.yml`): blank to see balances, or `top_up` (at most 40) to move test PAS from the best-funded dev account (Alice had about 486 PAS on 2026-12-09), then re-run the deploy.
-- No Playwright browser can be installed on the cloud computer; review the live site with the session's browser tool. The host only passes the page's hash on first load, so test hash routes by clicking links inside the page.
+- Deploys and contract deploys run on GitHub, because the Claude cloud computer cannot reach Paseo servers. Do not install a project's npm dependencies on the cloud computer without the owner's yes; typecheck, test and build in the "Quality checks" workflow instead.
+- Sites run on Paseo Next (`paseo-next-v2`). Asset Hub `wss://paseo-asset-hub-next-rpc.polkadot.io` (runtime next-asset-hub-paseo 3006000 on 15 Dec 2026), People `wss://paseo-people-next-system-rpc.polkadot.io` (next-people-paseo 3006000, statement store RPCs live), Bulletin `wss://paseo-bulletin-next-rpc.polkadot.io` (bulletin-paseo 1000030, TransactionStorage and DataRenewal present). Inside the host, the chain client routes through the host and needs no URLs.
+- `Revive.NativeToEthRatio` is 100000000 and `Revive.AutoMap` is on (probe, 15 Dec 2026).
+- Names are registered by the deploy tool's shared testnet account unless someone signs in with the Polkadot app. The deploy tool may warn that DotNS is newer than it checked; harmless so far.
+- The contracts workflow commits back to the branch it ran on: `git pull` before pushing again.
+- Calling a contract from inside the Polkadot app: reads work (2026-12-08). `createChainClient` connects in the host before anyone signs in, and `ReviveApi.call` dry runs with the public Alice SS58 as origin return data. Writes from a real host account are still untested; the first site whose owner signs one must record the result here.
+- `block.timestamp` on Paseo Asset Hub's pallet-revive is in seconds.
+- Some `@fontsource` packages map `./*` to `./*.css`: import `@fontsource/<family>/latin-700` without `.css` if the `.css` form fails.
+- The deploy tool's DotNS signer (`5DfhGyQd…`) needs at least 16.1 PAS free. If a deploy stops on that, run "Testnet dev funds" (`dev-funds.yml`): blank to see balances, or `top_up` (at most 40).
+- No browser can be installed on the cloud computer; CI screenshots with Playwright, and the session's browser tool is for the live review. The host only passes the page's hash on first load, so test hash routes by clicking links inside the page.
+- Parity's own prototypes (cloned list and code paths in `docs/research/prototypes.md`) show working calls for the statement store, Bulletin, chat cards, Pocket cards, notifications and personhood. Apache-2.0 and MIT code may be reused with credit; GPL and AGPL code is for ideas only.
 
 ### Lessons from live reviews (apply every day)
-- Add `[hidden] { display: none !important; }` to the stylesheet. Any `display` rule on a button otherwise beats the `hidden` attribute, and controls that should be hidden show up.
-- Give every grid column `minmax(0, 1fr)` and every input `width: 100%; min-width: 0`. A bare `1fr` lets a number input's natural width push the page sideways on a phone.
-- Never ask for the payment permission on load. Build `SignerManager` with `createProvider` returning `new HostProvider({ ..., requestChainSubmitPermission: false })` (and `new DevProvider(...)` for "dev"), then call `requestPermission({ tag: "ChainSubmit", value: undefined })` from `@parity/product-sdk-host` right before the first signature.
-- When the host connects but shares no account, tell the visitor to use "Sign in with Polkadot" at the top right of the page. Don't just say no account was shared.
-- Review at `https://<label>.paseo.li`, inside the host frame, at 500px and about 1280px wide, because that is what visitors see.
-- After a redeploy, paseo.li first shows the cached old version with a "New version available" banner. Press its Reload before judging the new build.
-- Never use `window.confirm`, `window.alert` or `window.prompt`. The paseo.li host frame blocks them silently (`confirm` returns false, found 2026-12-13 on Same Page), so a confirm-gated action never runs. Confirm in the page instead, for example a second press on the same button.
+- Add `[hidden] { display: none !important; }` to the stylesheet.
+- Give every grid column `minmax(0, 1fr)` and every input `width: 100%; min-width: 0`.
+- Never ask for the payment permission on load. Build `SignerManager` with a `HostProvider` that has `requestChainSubmitPermission: false`, then `requestPermission({ tag: "ChainSubmit", value: undefined })` right before the first signature.
+- When the host connects but shares no account, tell the visitor to use "Sign in with Polkadot" at the top right of the page.
+- Review at `https://<label>.paseo.li`, inside the host frame, at 500px and about 1280px.
+- After a redeploy, paseo.li first shows the cached old version with a "New version available" banner. Press its Reload before judging.
+- Never use `window.confirm`, `window.alert` or `window.prompt`: the paseo.li host frame blocks them silently.
+- CI screenshots run with reduced motion; check animations in the live review.
