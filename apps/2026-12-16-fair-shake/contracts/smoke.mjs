@@ -1,13 +1,14 @@
 // End-to-end check of FairShake on Paseo, run by the "Deploy contract to Paseo" workflow right
 // after deploying: a real game with a real fee, more entries than places, the sealed draw on a
 // future block hash, a waiting-list drop-out refund and a withdrawal.
-export default async function smoke({ read, send, deployer, balance, ensureMapped }) {
+export default async function smoke({ read, send, deployer, balance, fund, ensureMapped }) {
   const FEE = 100_000_000n; // 0.01 PAS in planck
   const RATIO = 100_000_000n; // the contract counts planck x 1e8
   const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000));
   const alice = deployer("Alice"), bob = deployer("Bob"), charlie = deployer("Charlie");
-  const players = [alice, bob];
-  if ((await balance(charlie)) > 10n * FEE) players.push(charlie);
+  const players = [alice, bob, charlie];
+  // Charlie isn't funded on Paseo Next: three players for two places needs a third account.
+  if ((await balance(charlie)) < 20_000_000_000n) await fund(charlie, 30_000_000_000n); // 3 PAS of testnet money
   for (const p of players) await ensureMapped(p);
   const capacity = players.length - 1;
 

@@ -48,6 +48,14 @@ async function send(fn, args = [], who = deployer("Alice"), value = 0n) {
   console.log(`  ${who.name} sent ${fn}${value ? ` with ${value} planck` : ""} (block ${res.value.block.number})`);
   return res.value;
 }
+// Send `planck` of PAS from one dev account to another, so a test can have more players than
+// the funded dev accounts (Paseo testnet PAS only).
+async function fund(to, planck, from = deployer("Alice")) {
+  const tx = api.tx.Balances.transfer_keep_alive({ dest: { type: "Id", value: to.ss58 }, value: planck });
+  const res = await submitAndWatch(tx, from.signer, { waitFor: "finalized" });
+  if (!res.ok || !res.value.ok) throw new Error(`fund ${to.name}: failed ${json(res.ok ? res.value.dispatchError : res.error)}`);
+  console.log(`  ${from.name} sent ${planck} planck to ${to.name}`);
+}
 async function balance(who) {
   const a = await api.query.System.Account.getValue(who.ss58);
   return a.data.free;
@@ -55,7 +63,7 @@ async function balance(who) {
 
 try {
   const mod = await import(pathToFileURL(script).href);
-  await mod.default({ viem, viemAccounts, read, send, deployer, balance, ensureMapped: (w) => ensureMapped(api, w), address, json });
+  await mod.default({ viem, viemAccounts, read, send, deployer, balance, fund, ensureMapped: (w) => ensureMapped(api, w), address, json });
   console.log("Smoke test passed");
 } catch (e) {
   console.error(`Smoke test failed: ${e?.stack || e}`);
