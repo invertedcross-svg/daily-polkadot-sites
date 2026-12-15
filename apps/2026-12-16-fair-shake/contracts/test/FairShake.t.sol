@@ -479,8 +479,8 @@ contract FairShakeTest is Test {
             vm.warp(s.closesAt);
             fs.close(sid);
             s = fs.getSession(sid);
-            vm.setBlockhash(s.drawBlock, keccak256(abi.encode(salt, week)));
             vm.roll(s.drawBlock + 1);
+            vm.setBlockhash(s.drawBlock, keccak256(abi.encode(salt, week)));
             fs.draw(sid);
             for (uint256 i = 0; i < E; i++) {
                 if (_status(sid, i) == FairShake.Status.In) run[i] = 0;
