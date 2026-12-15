@@ -88,6 +88,13 @@ export async function connect(): Promise<Session | null> {
   return session;
 }
 
+export async function topUpFees(): Promise<void> {
+  try {
+    const { requestResourceAllocation } = await hostMod();
+    await timeout(requestResourceAllocation([{ tag: "SmartContractAllowance", value: { tag: "Index", value: 0 } }] as never), 60_000, null);
+  } catch { /* the send will say if fees are short */ }
+}
+
 /** The Polkadot app's "send transactions" permission, asked only when someone is about to sign. */
 export async function askToSend(): Promise<boolean> {
   try {

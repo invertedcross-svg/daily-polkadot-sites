@@ -14,6 +14,7 @@ import { ChainError, ERROR_WORDS, PHASES, STATUSES, type Backend, type Call, typ
 
 const ABI = artifact.abi as Abi;
 export const CONTRACT = book.contracts.FairShake.address as Hex;
+const PGAS = 2_000_000_000; // the fee allowance asset on Paseo Next Asset Hub
 const READER = "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY"; // any mapped account can dry-run a read
 
 const openChain = () => createChainClient({ chains: { assetHub: paseo_asset_hub } });
@@ -81,6 +82,8 @@ export class PaseoChain implements Backend {
   setSigning(s: Signing | null) { this.signing = s; }
   /** Inside the Polkadot app: asks for permission to send, right before the first signature. */
   askToSend: (() => Promise<boolean>) | null = null;
+  /** Inside the Polkadot app: asks it to top up the PGAS fee allowance. */
+  topUpFees: (() => Promise<void>) | null = null;
   private maySend = false;
   me() { return this.signing?.h160 ?? null; }
   now() { return Math.floor(Date.now() / 1000) + this.skew; }
@@ -177,11 +180,28 @@ export class PaseoChain implements Backend {
       if (!(await this.askToSend())) throw new ChainError("Fair Shake wasn't allowed to send in the Polkadot app, so nothing was sent.", "Denied", true);
       this.maySend = true;
     }
+    if (sign.pgas && this.topUpFees) await this.ensureFees(sign.address);
     onStatus?.("signing");
     const block = await watch(tx as unknown as Watchable, sign, onStatus);
     void this.syncClock();
     onStatus?.("done");
     return { block };
+  }
+
+  /**
+   * Fees inside the app come from the account's PGAS, an allowance the app tops up. Ask only
+   * when it's low, right before a send, so opening Fair Shake never prompts (Parity's
+   * host-playground and Mandate both do this).
+   */
+  private async ensureFees(address: string) {
+    let units = 0n;
+    try {
+      const q = this.chain.assetHub.query as unknown as { Assets: { Account: { getValue(id: number, who: string, o: object): Promise<{ balance: bigint } | undefined> } } };
+      const acct = await withTimeout(q.Assets.Account.getValue(PGAS, address, { at: "best" }), 10_000, "Paseo");
+      units = BigInt(acct?.balance ?? 0n);
+    } catch { return; } // can't tell; let the transaction say
+    if (units >= 10_000_000_000n) return;
+    await this.topUpFees?.();
   }
 
   async balance() {
