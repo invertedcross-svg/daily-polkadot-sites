@@ -59,8 +59,8 @@ Gone through sections 2 to 5 of RECIPE.md one by one.
 | Criterion | Score | Evidence |
 |---|---|---|
 | Product clarity | 4 | The home page says "No more racing for the last spot." next to a sample court, with "See a week play out" and "Start a game" in the first screen |
-| Visual craft | 4 | The sprung-floor look is distinct in light and dark; the Shake and the status card carry it |
-| Interaction quality | 4 | The Shake animates the draw in order; every signing step goes through a review sheet with Cancel; keyboard paths for sheets and levels |
+| Visual craft | 4 | The sprung-floor look is distinct; the Shake and the status card carry it. Light seen live on phone and desktop; dark only in the CI screenshots |
+| Interaction quality | 4 | The Shake animates the draw in order; every signing step goes through a review sheet with Not now; keyboard paths for sheets and levels |
 | Accessibility | 4 | axe in CI across eight states in light and dark; native radios and dialogs; the court has a text summary and the order is a list |
 | Performance | 4 | The first screen paints before the chain loads; the chain client loads after first paint |
 | Robustness | 4 | Timeouts on every host call, can't-reach-Paseo, not-found and broken-link states, dry runs before every write, no resubmits on timeout |
@@ -68,7 +68,12 @@ Gone through sections 2 to 5 of RECIPE.md one by one.
 | App integration | 4 | A room per game in Chats where people enter, pay, drop out and answer the roll call; notifications; usernames; theme. Not yet seen inside the app |
 
 ## Polish
-To be filled from the live review.
+Live review on 15 Dec 2026 at https://fair-shake-dec16.paseo.li through the dot.li browser bar, signed out, on a 500 px phone window and a 1280 px desktop window, light theme.
+
+- **Walked through:** the home page; game 1 (the smoke test's game) read from Paseo and listed under "Your games"; the whole demo week on the phone (enter, skip to closing, close, the sealed countdown, run the draw, the Shake, teams, "Check the draw yourself" with all three checks passing, game day with the roll call, after the game, settle); the same week on desktop up to the draw; the create form with an empty name, then its review sheet (closed with Not now, nothing sent); a game number that doesn't exist.
+- **Fixed after the review (14), in 1.0.1:** a cancelled week now says the fees came back instead of "Nobody has entered yet"; "Connecting…" turns into a sign-in line after six seconds outside the app; the demo's share card links the demo, not the real game 1; the header no longer wraps "Fair Shake" on phones; the open-week line no longer says "if more than 12 enter" when 13 have; demo skip buttons go away once their moment has passed; only the newest chat post keeps buttons; the draw scrolls into view before the Shake plays; the check card had a layout clash that made it overflow sideways on phones and split its heading on desktop; the roll-call buttons show which one you picked; "Say if you're on your way" leads on game day; the level help no longer says nobody sees it, since entries are public; every row of the order no longer repeats "In on the ticket"; the create form's lines are tidier ("1 hour", no repeated phrase, errors clear as you type).
+- **Seen and left:** the chat preview for game 1 counts entries from the current state, so after a drop-out it says 2 where 3 had entered; the court's halves aren't in the team colours (the rings show the teams); the dot.li bar sits over the middle of the header on desktop, which is the host's chrome.
+- **Not checked live:** the dark theme (axe in CI covers it in eight states), and anything inside the Polkadot app.
 
 ## Adversarial
 - **Hostile:** entering twice or with two accounts (refused, or keyed on the personhood alias), entering for someone else (every write uses the caller; proofs are bound to the caller), entering or leaving after seeing the block hash (entries are frozen once sealed), an organiser who never closes or draws (anyone can), an organiser who wants the money early (paid only at settle, after kick-off), dust or wrong fees (exact fee only), a flood of entries (48 at most), reentrancy on withdraw (credit zeroed first), spamming the roll call (only entrants' signals count, and the first key that speaks for a player is pinned).
