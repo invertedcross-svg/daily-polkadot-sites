@@ -1,0 +1,110 @@
+name: Quality checks
+
+# For the app changed in a push (or the one named by hand): install, typecheck, unit and
+# property tests, build, bundle size, then screenshots at phone and desktop sizes in light and
+# dark plus an axe WCAG 2.2 AA scan of every state listed in the app's quality.json. When the app
+# has contracts/test, its Foundry tests run too. Signs nothing and deploys nothing.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["apps/**", "tools/quality/**", ".github/workflows/quality.yml"]
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "Folder under apps/ to check"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      app: ${{ steps.pick.outputs.app }}
+      contracts: ${{ steps.pick.outputs.contracts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: pick
+        env:
+          INPUT_APP: ${{ inputs.app }}
+        run: |
+          if [ -n "$INPUT_APP" ]; then APP="$INPUT_APP"
+          elif git rev-parse -q --verify HEAD~1 >/dev/null; then APP=$(git diff --name-only HEAD~1 HEAD -- apps | cut -d/ -f2 | sort -u | tail -1); fi
+          [ -n "$APP" ] || APP=$(ls apps | sort | tail -1)
+          case "$APP" in *[!a-z0-9-]*|"") echo "Bad app folder: $APP"; exit 1;; esac
+          echo "app=$APP" >> "$GITHUB_OUTPUT"
+          if [ -d "apps/$APP/contracts/test" ]; then echo "contracts=yes" >> "$GITHUB_OUTPUT"; else echo "contracts=no" >> "$GITHUB_OUTPUT"; fi
+
+  app:
+    needs: pick
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APP: ${{ needs.pick.outputs.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: apps/${{ needs.pick.outputs.app }}
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        working-directory: apps/${{ needs.pick.outputs.app }}
+        run: npx tsc --noEmit
+      - name: Unit and property tests
+        working-directory: apps/${{ needs.pick.outputs.app }}
+        run: if npm run | grep -q "^  test$"; then npm test; else echo "::warning::No test script"; fi
+      - name: Build
+        working-directory: apps/${{ needs.pick.outputs.app }}
+        run: npm run build
+      - name: Bundle size
+        working-directory: apps/${{ needs.pick.outputs.app }}
+        run: |
+          {
+            echo "### Bundle for $APP"
+            echo "dist total: $(du -sk dist | cut -f1) KiB"
+            echo ""
+            echo "| File | KiB | gzip KiB |"; echo "|---|---|---|"
+            find dist -type f \( -name '*.js' -o -name '*.css' -o -name '*.woff2' -o -name '*.html' \) | sort | while read f; do
+              echo "| ${f#dist/} | $(( $(stat -c %s "$f") / 1024 )) | $(( $(gzip -c "$f" | wc -c) / 1024 )) |"
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Install quality tools
+        working-directory: tools/quality
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Screenshots and accessibility
+        run: |
+          (cd "apps/$APP" && npx vite preview --port 4173 --strictPort >/tmp/preview.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://localhost:4173/ >/dev/null && break; sleep 1; done
+          node tools/quality/check.mjs http://localhost:4173 "apps/$APP" quality-out || echo "QUALITY_FAILED=1" >> "$GITHUB_ENV"
+          cat quality-out/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-${{ needs.pick.outputs.app }}
+          path: quality-out
+      - name: Fail on quality problems
+        if: env.QUALITY_FAILED == '1'
+        run: echo "Overflow, console errors or serious accessibility problems; see the report" && exit 1
+
+  contracts:
+    needs: pick
+    if: needs.pick.outputs.contracts == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Foundry tests
+        working-directory: apps/${{ needs.pick.outputs.app }}/contracts
+        run: |
+          git clone --depth 1 https://github.com/foundry-rs/forge-std lib/forge-std
+          forge --version
+          forge test -vv --gas-report | tee forge.txt
+          { echo "### Contract tests"; echo '```'; tail -80 forge.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
