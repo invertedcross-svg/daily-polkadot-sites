@@ -133,7 +133,7 @@ input::placeholder { color: var(--ink-3); opacity: 0.85; }
 
 .tag { display: inline-flex; align-items: center; min-height: 26px; padding: 0 var(--s2); border-radius: var(--pill); font-size: var(--t-xs); font-weight: 700; white-space: nowrap; background: var(--floor-2); color: var(--ink-2); }
 .tag.st-in { background: var(--volt); color: var(--on-volt); }
-.tag.st-waiting { background: var(--paint-wash); color: var(--paint); }
+.tag.st-waiting { background: var(--paint-wash); color: var(--paint-ink); }
 .tag.st-left, .tag.st-forfeited { background: transparent; color: var(--ink-3); border: 1.5px dashed var(--rule); }
 
 /* ---------------------------------------------------------------- home */
@@ -227,7 +227,7 @@ input::placeholder { color: var(--ink-3); opacity: 0.85; }
 /* side cards */
 .mine-status { font-weight: 700; font-size: var(--t-l); }
 .mine-status.st-in { color: var(--volt-ink); }
-.mine-status.st-waiting { color: var(--paint); }
+.mine-status.st-waiting { color: var(--paint-ink); }
 .credit { font-weight: 700; color: var(--ok); }
 .promise-line { font-size: var(--t-m); }
 .points { margin: 0; padding-left: var(--s5); display: grid; gap: var(--s2); font-size: var(--t-s); color: var(--ink-2); }
@@ -251,7 +251,7 @@ code.link { display: block; padding: var(--s2) var(--s3); border-radius: var(--r
 .org { border-top: 1.5px solid var(--rule); padding-top: var(--s2); }
 
 /* game-day roll call */
-.live-dot { font-size: var(--t-xs); font-weight: 700; color: var(--paint); text-transform: uppercase; letter-spacing: 0.08em; }
+.live-dot { font-size: var(--t-xs); font-weight: 700; color: var(--paint-ink); text-transform: uppercase; letter-spacing: 0.08em; }
 .live-dot::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--paint); margin-right: 6px; animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.25; } }
 .rc-groups { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
@@ -294,10 +294,10 @@ code.link { display: block; padding: var(--s2) var(--s3); border-radius: var(--r
 .slot { display: grid; justify-items: center; min-height: 72px; }
 .slot.free::before { content: ""; width: 34px; height: 34px; border-radius: 50%; border: 2px dashed color-mix(in oklch, var(--court) 55%, transparent); margin-top: 4px; }
 .bench { display: grid; gap: var(--s2); padding: var(--s3); border-radius: var(--radius-m); border: var(--line-w) solid var(--paint); background: color-mix(in oklch, var(--paint) 9%, var(--floor)); }
-.bench-label { font-size: var(--t-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--paint); }
+.bench-label { font-size: var(--t-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--paint-ink); }
 .bench-balls { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); counter-reset: bench; }
 .bench-balls li { counter-increment: bench; display: flex; align-items: center; gap: 4px; }
-.bench-balls li::before { content: counter(bench); font-family: var(--display); color: var(--paint); font-size: var(--t-m); }
+.bench-balls li::before { content: counter(bench); font-family: var(--display); color: var(--paint-ink); font-size: var(--t-m); }
 
 .ball { --size: calc(38px + var(--weight) * 7px); position: relative; display: grid; justify-items: center; gap: 2px; min-width: 0; max-width: 100%; }
 .ball-face {

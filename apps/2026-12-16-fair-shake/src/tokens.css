@@ -22,6 +22,7 @@
   --court-deep: oklch(42% 0.12 252);
   --paint: oklch(55% 0.17 30);             /* red line: the cut-off, the waiting bench */
   --paint-wash: oklch(92% 0.04 35);
+  --paint-ink: oklch(45% 0.16 29);         /* the red line as small text, 4.5:1 on its wash */
 
   /* the bib: the one thing to press */
   --volt: oklch(88% 0.19 123);
@@ -90,6 +91,7 @@
   --court-deep: oklch(84% 0.09 245);
   --paint: oklch(74% 0.14 32);
   --paint-wash: oklch(31% 0.06 32);
+  --paint-ink: oklch(80% 0.12 32);
   --volt: oklch(88% 0.19 123);
   --volt-strong: oklch(92% 0.17 123);
   --on-volt: oklch(20% 0.04 135);

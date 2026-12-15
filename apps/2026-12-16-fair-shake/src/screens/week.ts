@@ -244,9 +244,9 @@ export class WeekScreen {
             : late ? "Joined after the draw, so in arrival order"
             : reason({ key: e.key, misses: e.missesBefore, ticket: e.ticket, rank: e.rank }, v.places);
           return h("li.order-row", { class: [mine ? "mine" : "", `st-${e.status}`].join(" ") },
-            ranked ? h("span.order-rank", { "aria-label": `${ordinal(e.rank)} in the order` }, String(e.rank)) : null,
+            ranked ? h("span.order-rank", h("span", { "aria-hidden": "true" }, String(e.rank)), h("span.sr-only", `${ordinal(e.rank)} in the order`)) : null,
             h("span.order-who", h("strong", e.nick), mine ? h("span.you-tag", "You") : null, h("span.order-why", why)),
-            h("span.order-misses", { "aria-label": `${e.missesBefore} weeks missed` }, Array.from({ length: Math.min(e.missesBefore, 4) }, () => h("i", { "aria-hidden": "true" }))),
+            h("span.order-misses", h("span.sr-only", `${e.missesBefore} ${e.missesBefore === 1 ? "week" : "weeks"} missed`), ...Array.from({ length: Math.min(e.missesBefore, 4) }, () => h("i", { "aria-hidden": "true" }))),
             ranked && !late ? h("code.ticket", { title: e.ticket }, e.ticket.slice(0, 8)) : null,
             h("span.order-status", { class: `tag st-${e.status}` }, status));
         })),
@@ -271,7 +271,7 @@ export class WeekScreen {
       h("h2#teams-title", "Teams"),
       h("p.panel-lede", t.gap === 0 ? "Worked out so the teams are exactly even on everyone's own rating." : `As even as these players allow: the totals differ by ${t.gap}.`),
       h("div.teams", t.teams.map((team, i) => h("div.team", { class: `team-${i}` },
-        h("h3", h("span.bib", { "aria-hidden": "true" }), TEAM_NAMES[i] ?? `Team ${i + 1}`, h("span.team-total", { "aria-label": `total level ${t.totals[i]}` }, String(t.totals[i]))),
+        h("h3", h("span.bib", { "aria-hidden": "true" }), TEAM_NAMES[i] ?? `Team ${i + 1}`, h("span.team-total", h("span.sr-only", "total level "), String(t.totals[i]))),
         h("ul", team.map((p) => h("li", h("span", nick.get(p.id) ?? short(p.id)), h("span.level", { "aria-label": `level ${p.level} of 5` }, "●".repeat(p.level)))))))),
       h("p.note", "Ratings are what each player chose when they entered. The split is an exact search, not a guess, and the same players always give the same teams."),
     );
