@@ -15,8 +15,10 @@ export default async function smoke({ read, send, deployer, balance, fund, ensur
   await send("createGame", ["Smoke test kickabout", "CI", capacity, 1, FEE * RATIO, false], alice);
   const games = await read("gamesOf", [alice.h160]);
   const gid = games[games.length - 1];
+  // Each send waits for finalization (about 30 s), so three entries need a few minutes of window:
+  // a dry run on finalized state can pass while the real call lands after the deadline.
   const now = Math.floor(Date.now() / 1000);
-  await send("openSession", [gid, BigInt(now + 50), BigInt(now + 50), BigInt(now + 600)], alice);
+  await send("openSession", [gid, BigInt(now + 240), BigInt(now + 240), BigInt(now + 900)], alice);
   const sids = await read("sessionsOf", [gid]);
   const sid = sids[sids.length - 1];
   console.log(`  game ${gid}, week ${sid}, ${players.length} players for ${capacity} places`);
@@ -29,7 +31,7 @@ export default async function smoke({ read, send, deployer, balance, fund, ensur
   // close once the chain's clock passes the deadline
   for (let t = 0; ; t++) {
     try { await send("close", [sid], alice); break; } catch (e) {
-      if (t > 8 || !/TooEarly/.test(String(e))) throw e;
+      if (t > 24 || !/TooEarly/.test(String(e))) throw e;
       await sleep(10);
     }
   }
