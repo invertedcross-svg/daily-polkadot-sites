@@ -37,7 +37,7 @@ export async function connect(): Promise<Session | null> {
   const listeners = new Set<(a: Account | null) => void>();
   const manager = new SignerManager({
     ss58Prefix: 0, dappName: LABEL, hostTimeout: 6000, maxRetries: 1,
-    createProvider: (type) => (type === "host" ? new HostProvider({ ss58Prefix: 0, maxRetries: 1, retryDelay: 500, dappName: LABEL }) : new DevProvider({ ss58Prefix: 0 })),
+    createProvider: (type) => (type === "host" ? new HostProvider({ ss58Prefix: 0, maxRetries: 1, retryDelay: 500, dappName: LABEL, requestChainSubmitPermission: false }) : new DevProvider({ ss58Prefix: 0 })),
     // Runs again after a sign-out and sign-in, so everything here must be safe to repeat.
     onConnect: async (_a, { requestResourceAllocation, signal }) => {
       try {
@@ -172,4 +172,13 @@ export async function openLive(drawId: number, me: string, onData: (data: string
       close: () => { sub.unsubscribe(); client.destroy(); },
     };
   } catch { return null; }
+}
+
+/** The Polkadot app's "send transactions" permission, asked only when someone is about to sign. */
+export async function askToSend(): Promise<boolean> {
+  try {
+    const { requestPermission } = await import("@parity/product-sdk-host");
+    const r = await requestPermission({ tag: "ChainSubmit", value: undefined });
+    return r.ok && r.value === true;
+  } catch { return false; }
 }

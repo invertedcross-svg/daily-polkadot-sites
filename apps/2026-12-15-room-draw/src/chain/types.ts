@@ -54,7 +54,7 @@ export interface Prepared {
   token: unknown;
 }
 
-export type SendStatus = "signing" | "broadcasting" | "in-block" | "done";
+export type SendStatus = "permission" | "signing" | "broadcasting" | "in-block" | "done";
 
 export interface Backend {
   readonly kind: "paseo" | "demo";

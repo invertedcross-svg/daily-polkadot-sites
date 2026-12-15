@@ -29,6 +29,7 @@ const DEMO_WORDS: Record<string, string> = {
 };
 
 const STATUS_WORDS: Record<string, string> = {
+  permission: "Allow Room Draw to send in the Polkadot app…",
   signing: "Waiting for your approval in the Polkadot app…",
   broadcasting: "Sending to Paseo…",
   "in-block": "In a block. Confirming…",

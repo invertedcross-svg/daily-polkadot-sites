@@ -51,6 +51,9 @@ export class PaseoChain implements Backend {
   }
 
   setAccount(a: SignerAccount | null) { this.account = a; }
+  /** Inside the Polkadot app: asks for permission to send, right before the first signature. */
+  askToSend: (() => Promise<boolean>) | null = null;
+  private maysend = false;
   me() { return this.account?.h160Address.toLowerCase() ?? null; }
   now() { return Math.floor(Date.now() / 1000) + this.skew; }
 
@@ -143,6 +146,11 @@ export class PaseoChain implements Backend {
       weight_limit: { ref_time: pad(dry.weight.ref_time), proof_size: pad(dry.weight.proof_size) },
       storage_deposit_limit: pad(dry.deposit),
     });
+    if (this.askToSend && !this.maysend) {
+      onStatus?.("permission");
+      if (!(await this.askToSend())) throw new ChainError("Room Draw wasn't allowed to send in the Polkadot app, so nothing was sent.", "Denied", true);
+      this.maysend = true;
+    }
     onStatus?.("signing");
     const res = await submitAndWatch(tx, acct.getSigner(), {
       waitFor: "best-block",

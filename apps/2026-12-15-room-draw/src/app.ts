@@ -6,7 +6,7 @@
 //   #demo, #demo=bid, #demo=result   the demo draw at different moments
 
 import { h, replace, toast } from "./ui/dom.ts";
-import { insideHost, openStore, connect, followHostTheme, type Store, type Session } from "./chain/host.ts";
+import { insideHost, openStore, connect, askToSend, followHostTheme, type Store, type Session } from "./chain/host.ts";
 import type { Backend } from "./chain/types.ts";
 import type { PaseoChain } from "./chain/paseo.ts";
 import { parseInvite } from "./domain/codec.ts";
@@ -128,6 +128,7 @@ async function openPaseo(ctx: Ctx): Promise<PaseoChain> {
     ctx.session = s;
     if (s) {
       chain.setAccount(s.account);
+      chain.askToSend = askToSend;
       s.onChange((a) => {
         chain.setAccount(a);
         toast(a ? "Signed in" : "Signed out of the Polkadot app", "info");
