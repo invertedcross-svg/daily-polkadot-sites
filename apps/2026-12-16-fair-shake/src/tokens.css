@@ -106,3 +106,21 @@
   --shadow-1: 0 1px 0 oklch(0% 0 0 / 0.3);
   --shadow-2: 0 14px 34px -12px oklch(0% 0 0 / 0.65);
 }
+
+/* Semantic names (the recipe's vocabulary) mapped onto the hall. Defined on the root so they
+   follow the theme above; components may use either name. */
+:root {
+  --bg: var(--floor);
+  --surface: var(--card);
+  --fg: var(--ink);
+  --fg-muted: var(--ink-3);
+  --line: var(--rule);
+  --accent: var(--volt);
+  --on-accent: var(--on-volt);
+  --danger: var(--err);
+  --success: var(--ok);
+  --focus: var(--court);
+
+  /* motion steps: 100, 160, 200, 300, 400ms; --fast, --base and --slow above are the ones in use */
+  --d-100: 100ms; --d-160: 160ms; --d-200: 200ms; --d-300: 300ms; --d-400: 400ms;
+}

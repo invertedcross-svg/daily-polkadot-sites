@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import fc from "fast-check";
 import { balance, snake, type Player } from "./teams.ts";
 
-const players = (max: number) =>
-  fc.array(fc.integer({ min: 1, max: 5 }), { minLength: 0, maxLength: max }).map((ls) => ls.map((level, i): Player => ({ id: "p" + String(i).padStart(2, "0"), level })));
+// size "max" so fast-check really generates groups up to `max` (its default size stops near 10)
+const players = (max: number, min = 0) =>
+  fc.array(fc.integer({ min: 1, max: 5 }), { minLength: min, maxLength: max, size: "max" }).map((ls) => ls.map((level, i): Player => ({ id: "p" + String(i).padStart(2, "0"), level })));
 
 function brute(ps: Player[], k: number): number {
   const n = ps.length;
@@ -60,7 +61,7 @@ test("the same players always give the same teams, whatever order they come in",
 });
 
 test("32 players in 4 teams finishes quickly", () => {
-  const rnd = fc.sample(players(32).filter((p) => p.length === 32), 12);
+  const rnd = fc.sample(players(32, 32), 12);
   for (const ps of rnd) {
     const t0 = performance.now();
     balance(ps, 4);
