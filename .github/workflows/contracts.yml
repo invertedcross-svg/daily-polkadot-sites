@@ -51,7 +51,11 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    defaults:
+      run:
+        # bash with pipefail, so a failing step piped into tee still fails the job
+        shell: bash
     env:
       DIR: ${{ inputs.dir }}
       CONTRACT: ${{ inputs.contract }}
@@ -107,6 +111,15 @@ jobs:
         if: inputs.check_fn != ''
         run: node tools/contracts/call.mjs "$DIR" "$CONTRACT" "$CHECK_FN" "$CHECK_ARGS" | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # The app's own end-to-end test runs before the address is saved, so a contract that fails it
+      # is never written to deployments.json.
+      - name: App smoke test
+        run: |
+          if [ -f "$DIR/contracts/smoke.mjs" ]; then
+            node tools/contracts/smoke.mjs "$DIR" "$CONTRACT" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+            exit ${PIPESTATUS[0]}
+          fi
+
       - name: Commit the address
         run: |
           git config user.name "github-actions[bot]"
@@ -114,10 +127,3 @@ jobs:
           git add "$DIR/contracts/deployments.json" "$DIR/contracts/build"
           git commit -m "Deploy $CONTRACT for $DIR to Paseo"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
-
-      - name: App smoke test
-        run: |
-          if [ -f "$DIR/contracts/smoke.mjs" ]; then
-            node tools/contracts/smoke.mjs "$DIR" "$CONTRACT" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
-            exit ${PIPESTATUS[0]}
-          fi

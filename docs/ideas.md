@@ -1,0 +1,40 @@
+# Ideas ledger
+
+Every daily site, with the person it serves, the problem, and its **shape**: the kind of product it is, apart from its topic. RECIPE.md gate 3 reads this table. Add your site's row before you build, and check its shape against the rules there.
+
+## Shapes
+
+| Shape | What it means | Status |
+|---|---|---|
+| `group-link` | Start a [thing], share the link, a closed group of friends each does one action from the Polkadot app, and the chain keeps the record | **Retired** on 16 Dec 2026: 11 of the first 12 sites have it |
+| `solo-proof` | One person proves or keeps something for themselves, others only check it | Used once (Witness Mark) |
+
+Shapes not tried yet, as a start (name your own when none fits):
+
+| Shape | What it means |
+|---|---|
+| `solo-daily` | A tool one person opens every day for their own life or work; other people appear only where they help |
+| `open-public` | Anyone can turn up, strangers included; personhood or rules in code keep it fair without an organiser |
+| `market` | Two sides who don't know each other trade, swap, hire or lend, and the chain holds what neither side would trust the other with |
+| `creator` | Someone makes something (a zine, a mix, a map, a guide) and publishes it; others collect, remix or support it |
+| `agent` | Software acts for the person inside limits they set, and leaves receipts (`lovelaced/mandate`) |
+| `live-game` | Real-time play, with strangers or friends, where the moment itself is the product |
+| `place` | Tied to a physical place or an in-person moment: a door, a stall, a venue, a QR code on a wall |
+| `civic` | Reads and acts on real public data or decisions, such as OpenGov referenda or treasury spends |
+| `chat-first` | Lives in the Polkadot app's Chats; the page only opens for detail |
+
+## Sites
+
+| Date | Site | Person | Problem | Shape | Signature interaction |
+|---|---|---|---|---|---|
+| 2026-12-06 | `settle-tab-dec06` | Friends after a shared meal | Working out who owes whom | `group-link` | Torn-edge receipt with a PAID stamp |
+| 2026-12-07 | `witness-mark-dec07` | Anyone who needs to prove a file existed on a date | Proof without sharing the file | `solo-proof` | Guilloché rosette drawn from each fingerprint |
+| 2026-12-08 | `show-of-hands-dec08` | A group deciding one question | Polls that anyone can stuff | `group-link` | Raising one hand on a placard |
+| 2026-12-09 | `habit-pact-dec09` | Friends keeping a daily habit | Back-filling missed days | `group-link` | A cross stitch per kept day |
+| 2026-12-10 | `square-off-dec10` | Two to four friends | A slow game of dots and boxes | `group-link` | Hatched boxes in each player's ink |
+| 2026-12-11 | `who-has-it-dec11` | Neighbours lending things | Forgetting who has what | `group-link` | Rubber date stamps on index cards |
+| 2026-12-12 | `arrivals-board-dec12` | A group travelling to one place | Who lands when, and sharing rides | `group-link` | Split-flap times that flip when they change |
+| 2026-12-13 | `same-page-dec13` | A book club | Spoilers in the group chat | `group-link` | Notes past your bookmark stay folded |
+| 2026-12-14 | `pass-the-line-dec14` | Friends writing together | A poem one line at a time | `group-link` | Folded paper strips that unfold at the end |
+| 2026-12-15 | `room-draw-dec15` | Housemates with unequal rooms | Splitting rent fairly | `group-link` | A floor plan that becomes the result, with hanko stamps |
+| 2026-12-16 | `fair-shake-dec16` (test, not merged) | A weekly drop-in sports group | Racing for the last spot | `group-link` | A draw on a court |

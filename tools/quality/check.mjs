@@ -1,5 +1,6 @@
 // Quality pass on a built site: screenshots at phone and desktop sizes in light and dark,
-// axe accessibility scan (WCAG 2.2 AA), horizontal overflow, console errors.
+// axe accessibility scan (WCAG 2.2 AA), horizontal overflow (the page and any element past the
+// screen edge), console errors.
 // Usage: node tools/quality/check.mjs <base-url> <app-dir> <out-dir>
 // States come from <app-dir>/quality.json: { "states": [{ "name": "empty", "hash": "" }, ...] }
 // A state may also list "clicks": CSS selectors pressed in order after load.
@@ -39,6 +40,36 @@ for (const size of sizes) {
       await page.waitForTimeout(st.wait ?? 400);
       const loadMs = Date.now() - t0;
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      // The page width alone misses an element that pokes past the screen edge when an ancestor
+      // has overflow hidden (Fair Shake's check card, 15 Dec 2026). Report visible elements that
+      // straddle the left or right edge, outside any sideways-scrolling container. Elements wholly
+      // off screen (skip links, closed drawers) and fixed ones are left alone.
+      const wide = await page.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        const hits = new Set();
+        for (const el of document.body.querySelectorAll("*")) {
+          const cs = getComputedStyle(el);
+          if (cs.display === "none" || cs.visibility === "hidden" || cs.position === "fixed" || Number(cs.opacity) === 0) continue;
+          const r = el.getBoundingClientRect();
+          if (r.width <= 1 || r.height <= 1) continue;
+          if (r.right <= 0 || r.left >= vw) continue;
+          if (r.right <= vw + 1 && r.left >= -1) continue;
+          let p = el.parentElement, inScroller = false;
+          while (p && p !== document.body) {
+            const ox = getComputedStyle(p).overflowX;
+            if (ox === "auto" || ox === "scroll") { inScroller = true; break; }
+            p = p.parentElement;
+          }
+          if (!inScroller) hits.add(el);
+        }
+        const name = (el) => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : "");
+        // only the outermost offenders
+        return [...hits].filter((el) => !hits.has(el.parentElement)).slice(0, 5).map((el) => {
+          const r = el.getBoundingClientRect();
+          return `${name(el)} (${Math.round(r.left)} to ${Math.round(r.right)} of ${vw}px)`;
+        });
+      });
+      if (wide.length) errors.push(...wide.map((w) => `past the screen edge: ${w}`));
       const file = `${st.name}-${size.name}-${scheme}.png`;
       await page.screenshot({ path: path.join(outDir, file), fullPage: true });
       let violations = [];
@@ -61,12 +92,12 @@ for (const size of sizes) {
 }
 await browser.close();
 fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(report, null, 2));
-const lines = ["| State | Size | Scheme | Overflow px | Console errors | Axe (serious+) |", "|---|---|---|---|---|---|"];
+const lines = ["| State | Size | Scheme | Overflow px | Errors (console or past the edge) | Axe (serious+) |", "|---|---|---|---|---|---|"];
 for (const r of report) {
   const s = r.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   lines.push(`| ${r.state} | ${r.size} | ${r.scheme} | ${r.overflow} | ${r.errors.length} | ${s.map((v) => `${v.id}×${v.nodes}`).join(", ") || "0"} |`);
 }
-const details = report.flatMap((r) => [...r.errors.map((e) => `- ${r.state}/${r.size}/${r.scheme} console: ${e}`), ...r.violations.map((v) => `- ${r.state}/${r.size}/${r.scheme} axe ${v.impact} ${v.id}: ${v.help} (${v.targets.join(" | ")})`)]);
+const details = report.flatMap((r) => [...r.errors.map((e) => `- ${r.state}/${r.size}/${r.scheme} ${e}`), ...r.violations.map((v) => `- ${r.state}/${r.size}/${r.scheme} axe ${v.impact} ${v.id}: ${v.help} (${v.targets.join(" | ")})`)]);
 fs.writeFileSync(path.join(outDir, "report.md"), lines.join("\n") + "\n\n" + details.join("\n") + "\n");
 console.log(fs.readFileSync(path.join(outDir, "report.md"), "utf8"));
 process.exit(failed ? 1 : 0);

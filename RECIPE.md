@@ -6,15 +6,102 @@ Every day one new product ships to the Paseo testnet and is announced with its l
 
 Quality beats speed. A build may take the whole day, or carry over into a second session, as long as nothing ships before the review gate in section 7 passes. If scope must shrink, cut features, never craft or tests.
 
-Follow the sections in order. Each ends with checks; do not move on until every check passes. "Must" means no judgement call. Research gathered on 15 Dec 2026 lives in [`docs/research/`](docs/research/): read it before your own research, then extend it, never repeat it.
+Follow the sections in order, starting with the gates below: they decide whether the product is worth having, and the rest of the recipe decides whether it is built well. Each section ends with checks; do not move on until every check passes. "Must" means no judgement call. Research gathered on 15 Dec 2026 lives in [`docs/research/`](docs/research/): read it before your own research, then extend it, never repeat it.
 
-Reference implementation: `apps/2026-12-15-room-draw` (the first site built to this recipe). Copy its tooling, structure and tests, never its look.
+Reference implementation: `apps/2026-12-15-room-draw` (the first site built to this recipe). Copy its tooling, structure and tests, never its look or its product shape: it was built before the gates and would fail gates 3 to 6.
+
+---
+
+## The gates: judged from evidence, never ticked
+
+Fair Shake, a test site built to this recipe on 15 Dec 2026, passed all 68 automated bar checks and was still a failure in the owner's eyes: weak on a phone, no real purpose, no visible chat in the Polkadot app, no screenshots and no reason to care. Its builder had marked every toy test "passes" and scored it 4 or 5 everywhere. Checklists and self-scores can't find those problems, so from 16 Dec 2026 seven gates come first, and two rules decide them:
+
+1. **Evidence, not claims.** A gate passes only on the evidence it names: a screenshot, a recording, a reviewer's words. A sentence saying it passes is not evidence.
+2. **The builder never grades their own work.** An independent reviewer (gate 7) judges the pitch before any code, and the finished site before it is reported. CI only checks that the evidence exists; passing CI never means a gate passed.
+
+A site that fails a gate is not done. It may still be deployed for review, but the report leads with the failing gate.
+
+| # | Gate | Passes when | Evidence | Judged at |
+|---|---|---|---|---|
+| 1 | A real person with a real, recurring problem | A specific person you can picture, a problem they hit weekly or at a moment they can't avoid, and why today's tools fail them, all from research | `PRODUCT.md` "Pitch" | Pitch review |
+| 2 | It beats the obvious alternative | Side by side with what they'd do anyway (usually a group chat), it's clearly better in their first minute, and the Polkadot part is the reason | `PRODUCT.md` "Pitch", "Beats the obvious alternative" | Pitch review |
+| 3 | Original | A new kind of product, not a retired shape or "like an earlier site, but for X" | `site.json` `originality`, `PRODUCT.md` "Originality", `docs/ideas.md` | Pitch review |
+| 4 | Phone first | The phone screens hold up next to three named best-in-class apps | Phone screenshots beside the references' | Final review |
+| 5 | Chat in the Polkadot app, visible and central | The core action can be done in the site's room in the app's Chats, and a capture from inside the app shows it | `proof/app-chat.*`, `REVIEW.md` "In-app proof" | Final review |
+| 6 | Explained, with hero screenshots | A stranger can tell in ten seconds what it's for and why they'd want it | `apps/<dir>/README.md`, `public/hero/`, the site's first screen | Final review |
+| 7 | Independently reviewed | A fresh reviewer's verdicts are pasted unedited, and every gate and score passes in the latest one | `PRODUCT.md` "Pitch review", `REVIEW.md` "Independent review" | — |
+
+### Gate 1: a real person with a real, recurring problem
+Write the pitch first, at the top of `PRODUCT.md` under "Pitch", before any other research write-up:
+- **Person:** one kind of person in one situation, specific enough to picture: "a nursery teacher who runs the class's parent fund", not "friends", "groups" or "communities".
+- **Problem:** what goes wrong for them, in their own words: two or more quotes from complaint mining, each with its link.
+- **How often:** weekly or more, or at a moment they can't avoid (rent day, every trip, every match). Once a year doesn't pass.
+- **What they use today:** the tools they actually use now, by name.
+- **Why those fail them:** what goes wrong with each, from the complaints and the teardown, never from guesses.
+
+Fails when the person is a category, the problem was picked to fit a technology, or the quotes don't show pain.
+
+### Gate 2: it beats the obvious alternative
+Name the obvious alternative: what this person would do anyway, most often a WhatsApp group, a pinned list, a shared note, a spreadsheet, a bank transfer, or just asking. Then, under "Beats the obvious alternative":
+- the job done the old way, step by step, and how long it takes;
+- the same job with this product, step by step, counting sign-in and every approval in the Polkadot app;
+- the one thing they get that the old way can't give them, which they'd notice in their first minute, and why the Polkadot part is what makes it possible.
+
+Fails when the product takes more steps for the same result, or the advantage only matters to a blockchain fan ("on chain", "trustless" with no consequence the person feels). Fair Shake failed here: a pinned list in the group chat already decides who plays, and the chain only added steps.
+
+### Gate 3: original, a new kind of product
+Eleven of the first twelve sites have one shape: start a [thing], share the link, a closed group of friends each does one action from the Polkadot app, and a contract keeps the record. [`docs/ideas.md`](docs/ideas.md) lists every site's shape, and that shape (`group-link`) is **retired**. Each new site:
+- names its shape in `site.json` `originality.shape` and adds its row to `docs/ideas.md`. The shape must not be retired, and must differ from the last three sites';
+- names its three nearest earlier sites in `originality.nearest`, and says under "Originality" in `PRODUCT.md` how it differs from each in person, problem, shape and signature interaction;
+- can't fairly be described as "like [earlier site], but for [X]".
+
+`docs/ideas.md` lists shapes nobody has tried: a tool one person uses every day, something strangers use in public, a market between strangers, a creator tool, an agent acting within limits, a live game, a moment tied to a place, a civic tool on real OpenGov data, a product that lives in the chat first. They are a start, not a menu. This is where the creativity goes: the boldest idea that still passes gates 1 and 2.
+
+**Pitch review, before any code:** once gates 1 to 3 are written, run the pitch review (gate 7). If its verdict is "rework" or "kill", do that before writing code. Try up to three ideas; if none passes, report that instead of building a weak one.
+
+### Gate 4: designed for the phone first, judged against named apps
+- **References first.** Before designing, pick three named phone apps that are the best at this kind of job (for example Splitwise, Revolut, Monzo, Partiful, Luma, Strava, Things, Linear, Apple Wallet, Airbnb). Save two or three phone screenshots of each, from their App Store page or their own site, in the session's working folder (not the repo: they're someone else's work). List them in `DESIGN.md` under "Phone references", with a link and what you take from each.
+- **Phone first.** Design and build every screen at 390 by 844 first. Desktop adapts the phone design, never the other way round.
+- **What the reviewer checks on the phone:** the first screen says what it is and for whom, with the main action in thumb reach (the bottom third, or a sticky bottom bar); one primary action per screen; lists as rows, not a column of heavy cards; no card inside a card; no decoration taking more than a quarter of the first screen unless it carries the product's information; body text 16px or more; 44px targets; bottom sheets for steps; the host's bars and safe areas respected.
+- **Evidence:** the live site's phone screenshots, light and dark, put beside the references' at the same size for the final review. The reviewer answers "would this look at home next to these apps, and what looks worst?" Fix what it names and review again.
+
+Fails when the phone screens are clearly weaker than the references, or a phone screen is a squeezed desktop layout. Fair Shake was built desktop first and squeezed down: a dense column of cards and a decorative court.
+
+### Gate 5: the chat in the Polkadot app is visible and central
+- **Central:** the product chat (section 4c) is part of the main flow, not an extra. The core action can be finished in the site's room, the page sends people there at the right moment ("Continue in Chats"), and the landing section (gate 6) shows the chat.
+- **Proof from inside the app:** a screenshot or screen recording taken in the Polkadot app, showing the site's room with real messages and their buttons, ideally with the core action finished there. Save it as `apps/<dir>/proof/app-chat.<png|jpg|webp|mp4|webm|mov>`, and under "In-app proof" in `REVIEW.md` say who captured it, on which device and app build, and when.
+- **Getting the proof:** a builder on the cloud computer can't open the Polkadot app. So deploy, report this gate as **failing: not yet proven**, and ask the owner in the report to open the site in the app, go to its room, and send a screenshot or recording (on a nightly build, the worker can be added under Settings → Debug menu → Product bots → Add product, with `https://worker.<label>.paseo/worker.js`). Her upload lands in `/mnt/project-files/uploads/hearth/`. Look at what it shows, then commit it. A room that is missing, broken or empty is a fail to fix, not proof.
+- **No mock chats.** Never draw a chat in the page or a screenshot as if it were the app. Fair Shake's "chat preview" card looked like a mock and counted against it.
+
+### Gate 6: explained, with hero screenshots
+- **The app's README** (`apps/<dir>/README.md`), in this order: one sentence on who it's for and what it does; two or three hero screenshots of the real product on a phone, from the live site, saved in `public/hero/` (one of them the chat in the app, once proven); "Why it's useful": three plain lines a non-crypto person understands, each a difference they'd feel; "How it works" in five steps or fewer; "Why Polkadot" in two or three lines; the link.
+- **The landing section:** the site's first screen, before someone starts or signs in, shows the same: what it is in one sentence, a hero screenshot of the real product (not an illustration), the three lines of why it's useful, and the main action. People who already have a group go straight to it.
+- The repo README's row for the site links the app's README.
+
+Fails when a stranger can't tell in ten seconds what it's for and why they'd want it, or the screenshots are mock-ups.
+
+### Gate 7: an independent review
+The prompts and the owner's own words for the reviewer are in [`docs/review-prompt.md`](docs/review-prompt.md). Each review is a **fresh** reviewer: a new general-purpose subagent started with the Agent tool, given only that prompt and what a stranger would see (the live link, the phone screenshots, the reference screenshots, the app README, the in-app proof). It forms its first impression before reading the builder's notes.
+- **Pitch review** (gates 1 to 3) before any code; its verdict goes word for word under "Pitch review" in `PRODUCT.md`.
+- **Final review** (gates 4 to 6, the owner's points on Fair Shake, the toy tests and the eight scores) after the live review; its verdict goes word for word under "Independent review" in `REVIEW.md`. Its scores are the site's scores.
+- Never edit a verdict. Fix the site and run a new review, keeping the older verdicts below the newest. A gate the reviewer fails, a score under 4, or one of the owner's points it says the site misses means fix and review again, up to three rounds; then report the site as not done, and say which gates fail.
+
+### Worked example: Fair Shake (16 Dec 2026) against the gates
+| Gate | Result | Why |
+|---|---|---|
+| 1 Person and problem | Weak | A real group, but a small problem, picked from online complaints, that most groups already handle with a list |
+| 2 Beats the alternative | **Fail** | A pinned list in the group chat already settles who plays; the draw, fees and personhood added steps nobody asked for |
+| 3 Original | **Fail** | The retired `group-link` shape, and a fair draw like Room Draw's the day before |
+| 4 Phone first | **Fail** | Built desktop first; a dense column of cards and a decorative court on the phone |
+| 5 Chat in the app | **Fail** | Never seen inside the app; the page showed a chat preview that looked like a mock |
+| 6 Explained | **Fail** | No product screenshots, no plain answer to why someone would want it |
+| 7 Independent review | **Fail** | Self-graded: every toy test "passes", every score 4 or 5 |
 
 ---
 
 ## The bar, made concrete
 
-"Impressive" is not a check, so this section turns it into checks. Read it before you pick an idea, and again before you ship. A site that fails any toy test, or misses any minimum below, does not ship that day: cut scope and keep the bar.
+"Impressive" is not a check, so this section turns the engineering and stack side of it into checks. It applies on top of the gates above, never instead of them. Read it before you pick an idea, and again before you ship. A site that fails any toy test, or misses any minimum below, does not ship that day: cut scope and keep the bar. The toy tests are answered by the independent reviewer (gate 7), not by the builder.
 
 ### Toy tests: any one of these fails the site
 1. **The contract is a database.** Taking Paseo away and storing the same rows on a server would change nothing for the person (a contract that only saves strings, a counter, a list of names).
@@ -31,12 +118,12 @@ Each is written up with evidence in the app's `REVIEW.md` (section 6), and CI ch
 
 | Bar | The minimum | Evidence |
 |---|---|---|
-| **Useful** | A named person, a real moment and a tool it replaces. A **week-in-the-life scenario** in `PRODUCT.md`: three or more named people, what each does on which day, and what would have gone wrong without the site. The demo plays this same scenario with realistic data (real-sounding names, amounts in a real currency, a believable place), never "Alice, Bob, test". | `PRODUCT.md` "Scenario"; demo data matches it |
+| **Useful** | Gates 1 and 2, plus a **week-in-the-life scenario** in `PRODUCT.md`: three or more named people, what each does on which day, and what would have gone wrong without the site. The demo plays this same scenario, with the same names and amounts, and gives the same outcome every time it runs (seeded, never `Math.random` or the clock), with realistic data (real-sounding names, amounts in a real currency, a believable place), never "Alice, Bob, test". | `PRODUCT.md` "Pitch" and "Scenario"; CI finds the scenario's names in the demo code |
 | **Deep** | At least **two** items from the depth menu below, each doing work the person feels. | `site.json` `bar.depth`; tests and code CI can find |
 | **Stack-deep** | At least **four areas** of the Polkadot stack used deeply, including a chain area and the app area, with two of them on the same core flow (see "Stack depth" below). Ties to other daily sites are optional and don't count. | `site.json` `bar.stack`; the code CI finds for each area; `REVIEW.md` "Stack depth" |
 | **Technical** | Pure domain logic with property tests for every invariant the product promises; a state machine whose every transition and failure has a test; a contract (when there is one) with a Foundry test for every external function, every custom error and every attack in section 4b; every untested host capability behind an adapter with a timeout and a fallback. | CI test output; `REVIEW.md` "Invariants" lists each promise and the test that checks it |
-| **Native** | A product chat (section 4c) whenever the site has more than one person, a deadline, a turn, an approval or a payment, where people can follow the group and finish small steps, paying included, without opening the page; plus at least two other app surfaces (notifications, Pocket card, payment sheet, contacts, usernames, trusted products). | `site.json` `bar.capabilities` includes `chat`; the worker in `polkadot-app-deploy.config.ts`; `REVIEW.md` "Untested" names each surface |
-| **Polished** | Every item of the polish list below, checked in the live review on phone and desktop, light and dark. | `REVIEW.md` "Polish" with a line of evidence each |
+| **Native** | A product chat (section 4c) on every site, central to the main flow and proven inside the app (gate 5), where people finish the core action, paying included, without opening the page; plus at least two other app surfaces (notifications, Pocket card, payment sheet, contacts, usernames, trusted products). | `site.json` `bar.capabilities` includes `chat`; the worker in `polkadot-app-deploy.config.ts`; `proof/app-chat.*`; `REVIEW.md` "Untested" names each other surface |
+| **Polished** | Every item of the polish list below, checked in the live review on phone and desktop, light and dark, and gate 4's comparison with the reference apps. | `REVIEW.md` "Polish" with a line of evidence each; the reviewer's phone verdict |
 
 ### Stack depth: the Polkadot part must be load-bearing (must)
 Each site draws on the **whole Polkadot technical stack**, not just one contract. Pick from the areas below. A site must use **at least four areas deeply**, and they must work together:
@@ -89,7 +176,7 @@ Not required. When a tie makes the product better for the person, use this ladde
 "Ideas for future ties" in `ECOSYSTEM.md` lists ones worth building.
 
 ### The polish list
-- **First screen:** says who it is for and what to do in one look on a 390px phone, with the main action visible without scrolling.
+- **First screen:** the landing section (gate 6) says who it is for, why they'd want it and what to do in one look on a 390px phone, with a hero screenshot of the real product and the main action in thumb reach without scrolling.
 - **Real content everywhere:** no lorem ipsum, no "Item 1"; empty states say what will appear and offer the first action.
 - **Numbers:** tabular figures, a real currency format with the right symbol and grouping, relative times ("in 2 hours") with the exact time on hover or long-press, plural forms right ("1 person", "2 people").
 - **Motion:** the signature interaction animates in the live review; every sheet and toast enters and leaves; nothing jumps when data loads.
@@ -99,6 +186,8 @@ Not required. When a tie makes the product better for the person, use this ladde
 - **Edges:** a broken or old link, a full group, a passed deadline, the host missing, a slow network: each has a designed state.
 
 ### Worked example: Room Draw (15 Dec 2026) against the bar
+Room Draw was built before the gates. Against them it would fail gate 3 (the retired `group-link` shape), gate 5 (no chat), gate 6 (no hero screenshots or app README) and gate 7 (self-reviewed); this table covers only the bar below.
+
 | Bar | How Room Draw clears it | Where it is still thin |
 |---|---|---|
 | Useful | Housemates and trip groups with unequal rooms; replaces the group-chat argument and Spliddit; 19 sourced complaints; scenario with four flatmates in `PRODUCT.md` | Not tried by a real group yet |
@@ -118,28 +207,34 @@ Room Draw shows the engineering depth to aim for (four depth items and a real al
 2. [`ECOSYSTEM.md`](ECOSYSTEM.md): every site's contract, the views other sites can read, the links other sites can open, and the shared statement topics. Your site can build on these.
 3. "Known facts" and "Lessons" at the end of this file.
 4. The previous site's `REVIEW.md`, for mistakes not to repeat and for the ties it hoped someone would build.
-5. [`docs/research/prototypes.md`](docs/research/prototypes.md): working code from Parity's own app prototypes, `lovelaced/mandate` and `Shawntabrizi/polkadot-chat-agents`. Pick at least one pattern from it you could use, and name it in `PRODUCT.md` under "Stack" (used, or considered and why not).
-6. The latest "Probe Paseo" run (`.github/workflows/probe.yml`, runs on any push to `tools/probe/**`): what is live on the Paseo chains today.
+5. [`docs/ideas.md`](docs/ideas.md): every earlier site's person, problem and shape, the retired shapes and the ones nobody has tried (gate 3).
+6. [`docs/review-prompt.md`](docs/review-prompt.md): the owner's own words on what she wants and why Fair Shake failed, and the prompts for the independent reviews (gate 7).
+7. [`docs/research/prototypes.md`](docs/research/prototypes.md): working code from Parity's own app prototypes, `lovelaced/mandate` and `Shawntabrizi/polkadot-chat-agents`. Pick at least one pattern from it you could use, and name it in `PRODUCT.md` under "Stack" (used, or considered and why not).
+8. The latest "Probe Paseo" run (`.github/workflows/probe.yml`, runs on any push to `tools/probe/**`): what is live on the Paseo chains today.
 
 ## 1. Product research and the idea (60 minutes, in `PRODUCT.md`)
 
 ### Idea rules
-- Never repeat an idea, a category two days running, or a look. Rotate: money, home and housing, social, games, work and productivity, community and governance, learning, creativity, health and habits, travel, local life, events, commerce.
-- Solve one real, specific, recurring problem, stated in one sentence a non-crypto person understands. Test: would the person reach for it again next week?
+- **Pitch first:** gates 1 to 3 are written at the top of `PRODUCT.md` and pass the pitch review (gate 7) before anything else in this section is final and before any code.
+- Never repeat an idea, a shape (gate 3), a category two days running, or a look. Rotate: money, home and housing, social, games, work and productivity, community and governance, learning, creativity, health and habits, travel, local life, events, commerce.
+- Solve one real, specific, recurring problem for one specific person, stated in one sentence a non-crypto person understands, that beats what they'd do anyway (gate 2). Test: would the person reach for it again next week, instead of the group chat?
 - The Polkadot part must do real work the person feels: shared truth nobody controls, rules code enforces, private data only its owner can open, identity that works across apps, money that moves with the action. A decorative wallet button fails.
 - Static sites only: no server of ours. State lives on chain (contracts, statements, Bulletin), in host storage, or in the URL.
 - Aim high. Not every site needs every technology, but each should be something a builder would call impressive: a real algorithm, a real-time multi-person moment, cryptography that protects people, or a new kind of interplay between apps.
 
 ### Research protocol (write all of it in `PRODUCT.md`)
+0. **Pitch (gates 1 to 3):** "Pitch" (person, problem with quotes, how often, what they use today, why those fail them, beats the obvious alternative) and "Originality" (shape, the three nearest earlier sites and how this differs). Steps 2 and 4 below feed it, so draft it, do them, then finish it. Add the site's row to `docs/ideas.md`.
 1. **Job stories (10 min):** three to five "When [situation], I want to [motivation], so I can [outcome]." Name the person and the moment.
 2. **Alternatives (10 min):** what people do today, including the group chat, the spreadsheet and doing nothing. Pick two to four, including one small or unusual product from a nearby field.
 3. **Teardown (15 min):** run the same two or three key tasks on each alternative (from its site, docs, screenshots and reviews). Record steps, what is effortless, where it fails.
 4. **Complaint mining (15 min):** read low-star App Store or Play reviews, Reddit or forum threads for the top two alternatives. Copy 10 or more complaints in the person's own words (no names), each tagged bug, missing, confusing, trust or cost, with its link.
 5. **Positioning:** "For [person] who [job], [product] is a [category] that [value]. Unlike [main alternative], it [the thing only we do]." Then one paragraph on **why this needs Polkadot**: what the stack makes possible that a normal web app could not, in plain words.
-6. **Scenario:** a week in the life with the product, in a section called "Scenario": three or more named people, what each does on which day, what they see, and what would have gone wrong without the site. Demo mode plays this exact scenario.
+6. **Scenario:** a week in the life with the product, in a section called "Scenario": three or more named people, what each does on which day, what they see, and what would have gone wrong without the site. Demo mode plays this exact scenario: the same names, amounts and outcome, every time it runs.
 7. **Scope:** the core action, three to six features each traced to a job story and to a complaint or teardown gap (cut anything that traces to neither), explicit non-goals, and the one number or fact that should be the largest thing on screen.
 
-Checks: job stories, alternatives, teardown, 10+ sourced complaints, positioning, "why Polkadot" and the scenario written; every feature traces to research; the idea passes every toy test.
+8. **Pitch review:** run it (gate 7, `docs/review-prompt.md`) and paste the verdict under "Pitch review". "Rework" or "kill" means back to step 0.
+
+Checks: the pitch, originality and a "build" verdict from the pitch review; job stories, alternatives, teardown, 10+ sourced complaints, positioning, "why Polkadot" and the scenario written; every feature traces to research.
 
 ## 2. Stack plan (in `PRODUCT.md`, under "Stack")
 
@@ -183,12 +278,12 @@ Rules:
 - Every capability marked untested above is a risk: wrap it in an adapter with a timeout, detect support first (`featureSupported`, `isInsideContainer`), and give the person a working path without it. The first site that proves one from inside the Polkadot app records it under Known facts and updates this table.
 - Ask for a permission or allowance at the moment it is needed, after one line explaining why, never on load.
 
-Checks: four or more stack areas used deeply, with the three questions answered for each; a product chat planned (section 4c) or a reason why not; two or more depth items; a pattern from the prototypes named; each capability with a fallback; `ECOSYSTEM.md` row added with what this site offers others.
+Checks: four or more stack areas used deeply, with the three questions answered for each; a product chat planned (section 4c) with the core action in it; two or more depth items; a pattern from the prototypes named; each capability with a fallback; `ECOSYSTEM.md` row added with what this site offers others.
 
 ## 3. Design research and design system (in `DESIGN.md` and `src/tokens.css`)
 
 ### Research (at least eight sources, each with link and the decision it drives)
-1. Interaction teardown of two best-in-class products doing a similar job: what they make effortless, their microcopy, their empty and error states.
+1. **Phone references (gate 4):** three named best-in-class phone apps for this kind of job, with two or three phone screenshots of each saved in the session's working folder, listed in `DESIGN.md` under "Phone references" with a link and what you take from each: what they make effortless, their layout on a phone, their microcopy, their empty and error states.
 2. Platform guidance: Apple HIG and Material 3 for the controls you will use.
 3. Signing and money (whenever anything is signed): Ledger clear-signing guidelines and good wallet review sheets.
 4. At least three visual references for the look (type specimens, studios, editorial, print, posters) and what you take from each.
@@ -198,22 +293,39 @@ Checks: four or more stack areas used deeply, with the three questions answered 
 ### The design system (must)
 - **Signature interaction:** one interaction designed for this product that people will remember and that no earlier site has (a physical metaphor, a live multi-person moment, a reveal). Describe it and its states in DESIGN.md.
 - **Tokens** in `src/tokens.css` as custom properties, and nothing raw in components:
-  - Colour from at most three inputs (neutral hue, accent hue, contrast), defined in OKLCH, with semantic names (`--bg`, `--surface`, `--fg`, `--fg-muted`, `--line`, `--accent`, `--on-accent`, `--danger`, `--success`, `--focus`) for light and dark. Text contrast 4.5:1 (3:1 for large text and UI borders) in both themes, checked by axe in CI.
+  - Colour from at most three inputs (neutral hue, accent hue, contrast), defined in OKLCH, for light and dark, with exactly these names, so every site reads the same way. A colour used for text has its own `-text` token, because a fill that works as a background is often too light for small text (Fair Shake's red):
+
+    | Token | Used for | Contrast it must meet |
+    |---|---|---|
+    | `--bg` | the page | — |
+    | `--surface`, `--surface-2` | cards and sheets; raised or inset areas | — |
+    | `--fg` | body text | 4.5:1 on `--bg` and both surfaces |
+    | `--fg-muted` | secondary text | 4.5:1 on `--bg` and both surfaces |
+    | `--line` | dividers and borders | 3:1 when it is a control's only edge |
+    | `--accent` | filled buttons, selected states | 3:1 against its neighbours |
+    | `--on-accent` | text on `--accent` | 4.5:1 on `--accent` |
+    | `--accent-text` | links and accent-coloured text | 4.5:1 on `--bg` and both surfaces |
+    | `--danger`, `--success`, `--warning` | status fills and icons | 3:1 on `--bg` |
+    | `--danger-text`, `--success-text`, `--warning-text` | status words | 4.5:1 on `--bg` and both surfaces |
+    | `--focus` | focus rings | 3:1 on everything it sits on |
+
+    Product-specific colours (a team colour, a room tint) get their own names after these, with a `-text` partner when they colour text. axe checks contrast in CI in both themes.
   - Type: one display face with character plus one workhorse (or a mono for numbers), self-hosted with `@fontsource/*`, only weights used. A fluid scale of at most six steps with `clamp()`. Body at least 16px. Tabular figures for amounts.
   - Space on a 4px scale; at most four radii, concentric; at most three elevations.
   - Motion tokens: durations (100, 160, 200, 300, 400ms), an ease-out curve (`cubic-bezier(0.23, 1, 0.32, 1)`), and a reduced-motion override.
 - **Components** with every state written out: rest, hover (fine pointers only), pressed, focus-visible, disabled, loading, selected, error. Data views also need empty, sparse, dense and error.
-- **Layouts** for phone (360 to 500px) and desktop (1280px), designed separately (section 4, "Use of space").
+- **Layouts** for phone (360 to 500px) first, then desktop (1280px) as an adaptation of the phone design (section 4, "Use of space"; gate 4).
+- **Landing section** (gate 6): the first screen before someone starts or signs in, with the one-sentence pitch, a hero screenshot of the real product, three lines of why it's useful and the main action.
 - **Name the look.** It must differ from every README row in font families, primary colour and layout idea. **Never use the Unbounded font**, for any role, in any site (the owner's rule; `grep -ri unbounded apps/<dir> --exclude-dir=node_modules` must find nothing).
 
-Checks: eight or more sources tied to decisions; tokens file complete for light and dark; signature interaction described; look unique; no Unbounded.
+Checks: three phone reference apps saved and listed; eight or more sources tied to decisions; tokens file complete for light and dark with the names above; signature interaction described; landing section planned; look unique; no Unbounded.
 
 ## 4. Build
 
 ### Set-up
 1. Create `apps/<YYYY-MM-DD>-<slug>` by copying the reference implementation's tooling (`package.json` scripts and pins, `tsconfig.json`, `vite.config.ts`, `quality.json`, `contracts/foundry.toml`), then write the new app.
 2. DotNS name: `<slug>-<mon><dd>.paseo`, lowercase letters, digits and hyphens; the part before the final two digits at least 9 characters; ends in exactly two digits.
-3. `site.json` (`name`, `displayName`, `description`, and `bar`: `{ "depth": [...], "tie": { "level": 2, "sites": ["<label>"] }, "capabilities": [...] }` with the ids from "The bar, made concrete" and `tools/quality/recipe-check.mjs`; copy the reference's), `polkadot-app-deploy.config.ts` (same fields, `icon`, `executables: [{ kind: "app", path: "./dist", appVersion: [1, 0, 0] }]`), and a 256 by 256 PNG icon drawn for the look.
+3. `site.json` (`name`, `displayName`, `description`, `originality`: `{ "shape": "<shape from docs/ideas.md>", "nearest": ["<label>", "<label>", "<label>"] }`, and `bar`: `{ "depth": [...], "stack": [...], "capabilities": [...], "tie": { "level": 2, "sites": ["<label>"] } }` with the ids from "The bar, made concrete" and `tools/quality/recipe-check.mjs`; the tie is optional), `polkadot-app-deploy.config.ts` (same fields, `icon`, `executables: [{ kind: "app", path: "./dist", appVersion: [1, 0, 0] }]`), and a 256 by 256 PNG icon drawn for the look.
 
 ### Architecture (must)
 ```
@@ -231,12 +343,12 @@ src/tokens.css, src/style.css
 - **Chains:** `createChainClient({ chains: { assetHub: paseo_asset_hub, ... } })` with only the chains used; load it after first paint (dynamic `import()`), never block the first screen on the chain or the host.
 - **Host calls:** every one gets a timeout (some hang for two minutes) and a plain-words failure. Handle sign-out: with signer 0.18 a host sign-out clears accounts and a later sign-in fires `onConnect` again, so permission requests there must be safe to repeat.
 - **Money:** PAS has 10 decimals; all maths in `bigint` planck. Inside contracts, value is in 18-decimal units: `Revive.NativeToEthRatio` is 10^8 (probe, 15 Dec 2026), so an amount passed as a contract argument is planck × 10^8, while the `value` attached to `Revive.call` stays in planck.
-- **Demo mode:** a one-tap sample that runs the whole product on the fakes in `src/chain`, so every screen can be seen and tested outside the host, by people and by CI.
+- **Demo mode:** a one-tap sample that runs the whole product on the fakes in `src/chain`, so every screen can be seen and tested outside the host, by people and by CI. It plays the `PRODUCT.md` scenario with the same names and amounts, and its outcome is the same on every run: any randomness comes from a fixed seed (a fixed "block hash" for a draw), never `Math.random()` or the clock, so screenshots, reviews and the README's hero images all show the same story.
 - **Connection chip:** looking, connected (with name or balance where relevant), browser-only, or error.
 
 ### Engineering (must)
 - **Tests** (`npm test`, run by the "Quality checks" workflow on every push):
-  - domain: unit tests for normal and edge cases (zero, one, many, rounding, large numbers, bad input), and property tests with `fast-check` for every invariant the product promises (for example "no one envies another's share", "amounts always add up");
+  - domain: unit tests for normal and edge cases (zero, one, many, rounding, large numbers, bad input), and property tests with `fast-check` for every invariant the product promises (for example "no one envies another's share", "amounts always add up"). fast-check's default sizes stay small (arrays of about ten), so ask for the sizes the product really meets (`fc.array(x, { minLength: 1, maxLength: 48 })`, `fc.integer({ min, max })`); never use `fc.pre` or `.filter` to reach a size, because a filter that rarely passes can spin until the test runner gives up (Fair Shake lost a CI run to this). Give slow properties an explicit `numRuns` and the test a timeout, and test the product's largest real case at least once;
   - state: reducer tests for every action, including failure and rollback of a pending write;
   - contract: Foundry tests in `contracts/test/` for every function, every custom error, and the attacks in section 4b;
   - `quality.json`: the states CI screenshots at 390 and 1280px in light and dark and scans with axe (WCAG 2.2 AA). At least: start, demo loaded, the core action's review sheet, an error state.
@@ -261,8 +373,8 @@ src/tokens.css, src/style.css
 
 ### Use of space on phone and desktop (must)
 - Plan both in DESIGN.md under "Layouts": what sits where at 360 to 500px and at 1280px, and why.
-- **Phone:** one column; the main content and main action in the first screen; dense but calm; room at the bottom for the host's bar.
-- **Desktop (960px and up):** a real composition (content plus a sticky side rail, a two or three column grid, or a split list and detail); text lines 45 to 75 characters; page capped at about 1100 to 1280px and centred; leave about 88px at the top for paseo.li's floating bar; make a rail sticky only when it fits the viewport height.
+- **Phone, designed first** (gate 4): one column; the main content and the main action in the first screen, the action within thumb reach; rows rather than a stack of heavy cards, and no card inside a card; dense but calm; room at the bottom for the host's bar.
+- **Desktop (960px and up), adapted from the phone:** a real composition (content plus a sticky side rail, a two or three column grid, or a split list and detail); text lines 45 to 75 characters; page capped at about 1100 to 1280px and centred; leave about 88px at the top for paseo.li's floating bar; make a rail sticky only when it fits the viewport height.
 - **Between (720 to 959px):** a wider single column or a two column grid, never a stretched phone.
 - CSS grid with `minmax(0, 1fr)` tracks; no fixed-width element may set the page width.
 
@@ -283,15 +395,16 @@ Use a contract when state is shared between people or rules must be enforced by 
 3. Every promised rule is enforced in the contract. Custom errors that read as plain reasons, each mapped to plain words in the site.
 4. An event for every change; view functions that return exactly what each screen needs, paged when lists grow. **Design views for other sites too** (for example "what does this address owe on board N", "who belongs to group N") and list them in `ECOSYSTEM.md`.
 5. No unbounded loops over growing storage in a write. Checks, effects, interactions. Anyone holding PAS in the contract can withdraw their own share with no one's help (pull payments).
-6. **Foundry tests** in `contracts/test/<Name>.t.sol` with `contracts/foundry.toml` (copy the reference's): every function, every error, zero/one/many users, deadlines on both sides (`vm.warp`), and an attacker list: someone acting twice, acting for someone else, acting out of order, front-running a reveal, griefing by never acting, sending dust or the maximum. Mock any precompile with `vm.mockCall`. The "Quality checks" workflow runs them.
+6. **Foundry tests** in `contracts/test/<Name>.t.sol` with `contracts/foundry.toml` (copy the reference's): every function, every error, zero/one/many users, deadlines on both sides (`vm.warp`), and an attacker list: someone acting twice, acting for someone else, acting out of order, front-running a reveal, griefing by never acting, sending dust or the maximum. Mock any precompile with `vm.mockCall`. The "Quality checks" workflow runs them and fails on any compile error or failing test (before 16 Dec 2026 a pipe hid both).
 7. Write the review in DESIGN.md under "Contract": who can call each function, what each can change, how each attack above is stopped, and how each error reaches the person.
 
 ### Deploy it
 1. Push the branch, then start the workflow:
    `gh api -X POST repos/invertedcross-svg/daily-polkadot-sites/actions/workflows/contracts.yml/dispatches -f ref=<branch> -f 'inputs[dir]=apps/<dir>' -f 'inputs[contract]=<Name>' -f 'inputs[args]=[...]' -f 'inputs[send_fn]=<core write>' -f 'inputs[send_args]=[...]' -f 'inputs[check_fn]=<view>' -f 'inputs[check_args]=[...]'`
 2. Always run the core write once and read it back (`send_fn`, optional `send2_fn`, `check_fn`): the deploy is not done until the log shows both.
-3. Wait for the run, read the log, then `git pull`: the workflow commits `contracts/deployments.json` and `contracts/build/<Name>.json`. Redeploying gives a new address and empty state, so deploy once the contract is final and its tests pass.
-4. At most three attempts; then report exactly what failed.
+3. **End-to-end smoke test** (for any contract that holds money or has phases): `contracts/smoke.mjs` exports `async function ({ read, send, deployer, balance, fund, ensureMapped })` and plays one real round, as Fair Shake's does. `send(fn, args, who, value)` attaches `value` planck to payable calls; `fund(who, planck)` sends testnet PAS from Alice to another dev account (Charlie and later dev accounts start empty on Paseo Next). Every `send` waits for finalisation, about 30 seconds, so set deadlines from the current time just before you need them and allow about a minute for each write that must land before the deadline. It runs before the address is saved, so a contract that fails it is never written to `deployments.json`.
+4. Wait for the run, read the log, then `git pull`: the workflow commits `contracts/deployments.json` and `contracts/build/<Name>.json`. Redeploying gives a new address and empty state, so deploy once the contract is final and its tests pass.
+5. At most three attempts; then report exactly what failed. Constructor arguments are appended to the code (Paseo Next refuses them in the call's data since 15 Dec 2026); `tools/contracts/deploy.mjs` does this.
 
 ### Use it from the site
 - Address from `../contracts/deployments.json`, ABI from `../contracts/build/<Name>.json`, encoded with `viem` functions imported by name.
@@ -307,14 +420,15 @@ A daily site is a **product in the Polkadot app**, not only a web page that happ
 ### The product chat
 A product chat is a room in the app's Chats that belongs to the site. It needs no AI: it is an interactive bot that posts what is happening ("Mira sealed her bid", "Bids close in 2 hours"), shows the person what to do next as buttons and cards, and lets them act, including paying, without leaving the chat. The page stays the place for rich editing. The chat is where the group already looks, so it is where people are nudged, answer, approve and pay.
 
-**Ship a product chat when** the site has more than one person, a deadline, a turn, an approval or a payment. That covers most sites built to this recipe. It must:
+**Every site ships a product chat, and it is central (gate 5).** Even a one-person tool has a room: the person's own bot that reminds, reports and takes the next step. The chat must:
+- let the person finish the **core action** there, not only small steps; the page sends people to the room at the right moment and its landing section shows the room;
 - post each event that changes what someone should do, in plain words, once (no chatter);
 - give every next step as a button or card in the message, and let the person finish small steps there (join, confirm, approve, pay, sign) without opening the page;
 - open the page with the right state for anything bigger (`navigateTo` or a notification `deeplink`);
 - answer typed messages with a short line and the buttons that apply, never silence;
 - keep working after the app restarts.
 
-**Skip it** for a plainly single-person tool with no deadline, and say why in `PRODUCT.md`.
+**Prove it inside the app** before calling it done: a screenshot or recording from the Polkadot app in `proof/app-chat.*` (gate 5 says how to get one). Until then the chat is unproven, whatever the tests say.
 
 ### Two ways to build a bot, and which one we use
 | | Product worker (we use this) | Chat contact bot (`polkadot-chat-agents`) |
@@ -342,7 +456,7 @@ A product chat is a room in the app's Chats that belongs to the site. It needs n
 8. **Watching:** poll the contract (Mandate uses 15 seconds) and subscribe to the statement-store topic where there is one. Post only on changes.
 9. **Notifications:** `(await getNotificationManager()).push({ text, deeplink, scheduledAt })` for the moments that matter, with a deep link to the page or the room.
 10. **Build:** bundle the worker with esbuild into `dist-worker/worker.js`, minified with `charset: "ascii"`, then fail the build if any byte is over 127, because the app reads worker code as Latin-1. On 12 Dec 2026, build 1100 of the Android app expected a room's `icon` as an optional string and a two-field room `config`, while `@parity/truapi` 0.33.0 (inside host 0.37.2) sends a string and three fields. Mandate's build swaps that one codec and fails loudly if the SDK changes. Mandate's build script is AGPL, so write your own esbuild plugin that does the same, and check whether it is still needed.
-11. **Deploy:** add the worker to `polkadot-app-deploy.config.ts`: `{ kind: "worker", path: "./dist-worker", appVersion: [...], entrypoint: "worker.js", includes: { chat: true, pocket: false } }`, and a `build:worker` script in `package.json`. The "Deploy site to Paseo" workflow then publishes `dist-worker` to `worker.<label>.paseo` before the page. The page deploy writes the manifest that gives the site's page "Proceed in chat" in the app. Mandate found that this manifest write fails for a name a phone owns; our names belong to the deploy tool's account, so it may work, and the first site to try records the result under Known facts. Until then, a nightly build of the app can add the worker by hand: Settings → Debug menu → Product bots → Add product, with the script URL `https://worker.<label>.paseo/worker.js` (the form Mandate uses).
+11. **Deploy:** add the worker to `polkadot-app-deploy.config.ts`: `{ kind: "worker", path: "./dist-worker", appVersion: [...], entrypoint: "worker.js", includes: { chat: true, pocket: false } }`, and a `build:worker` script in `package.json`. The "Deploy site to Paseo" workflow then publishes `dist-worker` to `worker.<label>.paseo` before the page. On a site's first deploy the name doesn't exist yet, so the worker can't go under it; the workflow then publishes the page alone first to register the name, then the worker, then the page with its manifest. The page deploy writes the manifest that gives the site's page "Proceed in chat" in the app. Mandate found that this manifest write fails for a name a phone owns; our names belong to the deploy tool's account, so it may work, and the first site to try records the result under Known facts. Until then, a nightly build of the app can add the worker by hand: Settings → Debug menu → Product bots → Add product, with the script URL `https://worker.<label>.paseo/worker.js` (the form Mandate uses).
 12. **Test:** unit-test the worker's event-to-message logic against a fake chat manager (what it posts for each chain change, what each press does, how it recovers after a restart). The worker itself can only be seen inside the app, so its first real run goes on the untested list.
 
 ### The other app surfaces
@@ -356,7 +470,7 @@ A product chat is a room in the app's Chats that belongs to the site. It needs n
 | Trusted products | Letting a sister site read this site's storage (`storage`) or act as its account (`context`) without a prompt | `trustedProducts: { "<other label>": ["storage"] }` in `polkadot-app-deploy.config.ts` (bare label, no `.paseo`) | Untested; `context` lets the other site sign as this one, so never grant it |
 | Theme | Following the app's light or dark mode | `getThemeProvider().subscribeTheme` | Untested |
 
-Checks: a product chat whenever the site has more than one person, a deadline, a turn, an approval or a payment (or a written reason why not); its worker shares the page's domain code; the worker bundle is ASCII; the event-to-message logic has tests; every surface used is listed with its fallback; the untested list names each surface.
+Checks: a product chat on every site, with the core action in it and proof from inside the app (gate 5); its worker shares the page's domain code; the worker bundle is ASCII; the event-to-message logic has tests; every surface used is listed with its fallback; the untested list names each surface.
 
 ## 5. Ecosystem: listing (must) and ties to other sites (optional)
 
@@ -366,39 +480,51 @@ Checks: a product chat whenever the site has more than one person, a deadline, a
 - Where this site can hand the person on to another site, do it with the state they need already filled in.
 - Add at least one idea to "Ideas for future ties" in `ECOSYSTEM.md`, naming the view a future site would call, and remove any idea this site has now built.
 
-## 6. Self-review in `REVIEW.md`
+## 6. `REVIEW.md`: the builder's evidence and the independent review
 
-Every site has an `apps/<dir>/REVIEW.md` with these sections, in this order (CI checks the headings and the scores):
+Every site has an `apps/<dir>/REVIEW.md` with these sections, in this order (CI checks the headings and the scores). The builder writes the evidence; the judgement comes from the reviewer.
 
-1. **Toy tests:** each of the eight, with one line on why the site passes it.
-2. **Minimums:** each of the six bars, with its evidence (file, test name, screenshot state).
-3. **Stack depth:** for each area claimed, the person's words, the flow and the removal test ("The bar, made concrete").
-4. **Invariants:** every promise the product makes (for example "the rent always adds up"), and the property test or Foundry test that checks it.
-5. **Musts:** every "must" in sections 2 to 5, ticked, or fixed now.
-6. **Scores:** a table `| Criterion | Score | Evidence |` with a 1 to 5 score for product clarity, visual craft, interaction quality, accessibility, performance, robustness, depth of Polkadot use and app integration. Anything under 4 gets fixed and scored again.
-7. **Polish:** each item of the polish list, with a line of evidence from the live review.
-8. **Adversarial:** what a hostile and a confused participant could do (section 7, step 4), and how each is handled.
-9. **Untested:** every capability and flow not exercised from inside the Polkadot app.
+1. **Independent review:** the final reviewer's verdicts (gate 7), word for word, newest first, each with its date. The newest one's scores table (`| Criterion | Score | Evidence |`, eight criteria) is the site's score, and CI reads it.
+2. **In-app proof:** what `proof/app-chat.*` shows, who captured it, on which device and app build, and when; or "Not yet proven", with what was asked of whom.
+3. **Gates:** one line per gate with its result from the newest review and the evidence's path.
+4. **Minimums:** each of the six bars, with its evidence (file, test name, screenshot state).
+5. **Stack depth:** for each area claimed, the person's words, the flow and the removal test ("The bar, made concrete").
+6. **Invariants:** every promise the product makes (for example "the rent always adds up"), and the property test or Foundry test that checks it.
+7. **Musts:** every "must" in sections 2 to 5, done, or fixed now.
+8. **Polish:** each item of the polish list, with a line of evidence from the live review.
+9. **Adversarial:** what a hostile and a confused participant could do (section 7, step 4), and how each is handled.
+10. **Untested:** every capability and flow not exercised from inside the Polkadot app.
 
-## 7. Review gate (must pass before publishing)
+There is no section where the builder scores the site or answers the toy tests: those are the reviewer's.
 
-1. **CI:** the "Quality checks" run for the final commit is green, including the **bar check** (`tools/quality/recipe-check.mjs`). The bar check fails the run when `PRODUCT.md`, `DESIGN.md` or `REVIEW.md` is missing a required section, a score is under 4, `site.json` `bar` claims fewer than two depth items or fewer than four stack areas (without a chain area or the app area), a claimed area lacks either half of its code evidence, a claim has no matching code (for example an optional tie whose contract address isn't in `src/`), `REVIEW.md` has no "Stack depth" section, there are no property tests, `quality.json` lacks a demo or error state, a contract has no Foundry tests or has owner powers, Unbounded appears, or the README or `ECOSYSTEM.md` row is missing. Then read every screenshot: download the `quality-<app>` artifact (`gh api repos/invertedcross-svg/daily-polkadot-sites/actions/runs/<id>/artifacts`, then the `archive_download_url`); where the download is refused from the cloud computer, read the report table in the job log (`gh api repos/invertedcross-svg/daily-polkadot-sites/actions/jobs/<job id>/logs`) and look at the states yourself in the live review.
-2. **Live:** deploy (section 8), open `https://<label>.paseo.li` in the session's browser at 500px and about 1280px, press Reload on the host's "New version available" banner, and walk the demo through every state reachable outside the Polkadot app.
-3. **Score** each 1 to 5 in `REVIEW.md`, with one line of evidence: product clarity (do the first screen and the pitch say who it is for and what to do?), visual craft, interaction quality, accessibility, performance, robustness (errors, offline, host missing), depth of Polkadot use, app integration. Anything under 4 gets fixed, redeployed and scored again.
+## 7. Review gate (must pass before the site is reported as done)
+
+1. **CI:** the "Quality checks" run for the final commit is green, including the **bar check** (`tools/quality/recipe-check.mjs`). The bar check fails the run when the evidence for a gate is missing (the pitch and its review, originality, phone references, the in-app proof, the app README and hero images, the independent review), when `PRODUCT.md`, `DESIGN.md` or `REVIEW.md` is missing a required section, a score in the newest review is under 4, the demo doesn't use the scenario's names or uses `Math.random`, `site.json` `bar` claims fewer than two depth items or fewer than four stack areas (without a chain area or the app area), a claimed area lacks either half of its code evidence, a claim has no matching code, there are no property tests, `quality.json` lacks a demo or error state, a contract has no Foundry tests or has owner powers, Unbounded appears, or the README or `ECOSYSTEM.md` row is missing. Green means the evidence exists, never that the gates pass. The screenshot step also fails on any element that pokes past the screen edge. Then look at every screenshot: download the `quality-<app>` artifact (`gh api repos/invertedcross-svg/daily-polkadot-sites/actions/runs/<id>/artifacts`, then the `archive_download_url`); where the download is refused from the cloud computer, read the report table in the job log (`gh api repos/invertedcross-svg/daily-polkadot-sites/actions/jobs/<job id>/logs`) and look at the states yourself in the live review.
+2. **Live:** deploy (section 8), open `https://<label>.paseo.li` in the session's browser at 390 to 500px first and then about 1280px, press Reload on the host's "New version available" banner, and walk the demo through every state reachable outside the Polkadot app. Fix what you find before the review.
+3. **Hero screenshots:** take the phone screenshots of the real product for `public/hero/` from the live site (or from CI's phone screenshots), write the app README (gate 6), redeploy so the landing section shows them, and check it live.
 4. **Adversarial pass:** list what a hostile participant could do (contract attacker list, spam, abandoning a flow halfway) and what a confused one could do (back button, two tabs, refresh mid-sign, slow network). Fix or explain each.
 5. **Untested list:** write down in `REVIEW.md` every capability and flow that could not be exercised from inside the Polkadot app itself.
+6. **Final review** (gate 7): a fresh reviewer with the prompt in `docs/review-prompt.md`, given the live phone screenshots, the reference screenshots, the app README and the in-app proof if there is one. Paste its verdict. Fix what it fails and review again, up to three rounds.
+7. **In-app proof** (gate 5): with no proof yet, the report asks the owner for it, and the site is reported as failing that gate until it arrives.
 
 ## 8. Ship
 
-1. Work on the session's branch. Add the README row (Date, App, What it does, Look, Link), the `ECOSYSTEM.md` entry and `REVIEW.md`.
+1. Work on the session's branch. Add the README row (Date, App, What it does, Look, Link, and a link to the app's README), the `ECOSYSTEM.md` entry, the `docs/ideas.md` row, the app README with `public/hero/`, and `REVIEW.md`.
 2. Commit `package-lock.json`, never `node_modules` or `dist`. Commit messages say what changed in one line.
 3. Deploy the contract (4b) before the site. Deploy the site by starting "Deploy site to Paseo" on the branch: `gh api -X POST repos/invertedcross-svg/daily-polkadot-sites/actions/workflows/deploy.yml/dispatches -f ref=<branch> -f 'inputs[app]=<dir>'`. It builds, deploys and checks the gateway answers HTTP 200.
-4. After each fix from the live review: bump `appVersion`, push, redeploy, look again.
+4. After each fix from the live review or the independent review: bump `appVersion`, push, redeploy, look again.
 5. Merging into `main` waits for the owner's yes.
 
 ## 9. Report
 
-One short message: the product's name and who it is for, what it does in one sentence, the link, the look's name, its depth items, tie level and app surfaces (product chat, notifications, payments), which Polkadot technologies work together in it and how it ties into earlier sites, and what could not be tested inside the Polkadot app.
+One short message that opens with the hero: attach the two best phone screenshots from `public/hero/` (copy them to `/mnt/project-files/` so they can be attached) and say in one sentence who it's for and why they'd want it. Then:
+- the link, and the app README's link;
+- each gate with its result from the newest independent review, failing gates first, in plain words;
+- the in-app proof: what it shows, or the ask, in one line: "Can you open <link> in the Polkadot app, go to its room in Chats, and send me a screenshot or a short screen recording?", with the Debug-menu path from gate 5 for a nightly build;
+- the stack areas that work together and the app surfaces, in a line each;
+- what could not be tested inside the Polkadot app.
+
+Never call a site done while a gate fails; say which gates fail and what would fix them.
 
 ---
 
@@ -412,9 +538,11 @@ One short message: the product's name and who it is for, what it does in one sen
 - `block.timestamp` on Paseo Asset Hub's pallet-revive is in seconds.
 - Some `@fontsource` packages map `./*` to `./*.css`: import `@fontsource/<family>/latin-700` without `.css` if the `.css` form fails.
 - The deploy tool's DotNS signer (`5DfhGyQd…`) needs at least 16.1 PAS free. If a deploy stops on that, run "Testnet dev funds" (`dev-funds.yml`): blank to see balances, or `top_up` (at most 40).
-- No browser can be installed on the cloud computer; CI screenshots with Playwright, and the session's browser tool is for the live review. The host only passes the page's hash on first load, so test hash routes by clicking links inside the page.
+- No browser can be installed on the cloud computer; CI screenshots with Playwright, and the session's browser tool is for the live review. The host (dot.li, behind paseo.li) only passes the page's hash on first load and never forwards later hash changes into the page. So in the live review, reach each state with the page's own links and buttons, or open the full link fresh in a new tab; editing the hash in the address bar does nothing. Make every state the review needs reachable from inside the page (demo controls that skip ahead).
 - Parity's own prototypes (cloned list and code paths in `docs/research/prototypes.md`) show working calls for the statement store, Bulletin, chat cards, Pocket cards, notifications and personhood. Apache-2.0 and MIT code may be reused with credit; GPL and AGPL code is for ideas only.
 
+- Statement store signing (Fair Shake, 15 Dec 2026): inside the Polkadot app the host signs statements with the product's statement allowance key, which is not the person's contract account (`msg.sender`). So a statement's signer can't be matched to a contract entry directly. Put the person's account in the statement's payload, treat a signer equal to the account as verified, and otherwise pin the first signer heard for that account and ignore others (Fair Shake's `src/domain/rollcall.ts`); or have the contract store the person's statement key at entry.
+- Dev accounts on Paseo Next (15 Dec 2026): Alice and Bob are funded; Charlie and later dev accounts start empty. The smoke helper's `fund` sends them testnet PAS from Alice.
 - Product chat (15 Dec 2026, from Mandate's notes and Parity's SDK, not yet tried in this repo): the worker runs only while the app is alive and restarts from nothing; `registerBot` is refused on the iOS and Android apps; Android build 1100 needs the room codec swap in section 4c; only nightly and debug builds open names that aren't built into the app. The first site that ships a chat worker records here whether "Proceed in chat" appeared, whether its room opened, and whether a payment sheet worked.
 
 ### Lessons from live reviews (apply every day)

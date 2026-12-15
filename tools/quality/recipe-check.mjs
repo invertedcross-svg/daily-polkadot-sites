@@ -1,6 +1,8 @@
-// The bar check from RECIPE.md ("The bar, made concrete" and section 7).
-// Reads an app folder and fails when a required write-up is missing, a score is under 4, or a
-// claim in site.json "bar" has no matching code. No dependencies; prints a Markdown report.
+// The bar check from RECIPE.md ("The gates", "The bar, made concrete" and section 7).
+// Reads an app folder and fails when the evidence a gate needs is missing, a required write-up is
+// missing, a score is under 4, or a claim in site.json "bar" has no matching code. It can only
+// check that evidence exists: whether a gate passes is the independent reviewer's call (gate 7).
+// No dependencies; prints a Markdown report.
 //
 // Usage: node tools/quality/recipe-check.mjs apps/<dir> [report.md]
 import { readFileSync, existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
@@ -19,6 +21,9 @@ const check = (cond, what, detail) => (cond ? pass : fail)(what, detail);
 const warn = (what, detail = "") => rows.push({ ok: true, warn: true, what, detail });
 // Rules added on 16 Dec 2026 (stack depth, product chat, app integration) fail only for sites from that day on.
 const NEW_BAR = "2026-12-16";
+// The gates (person, alternative, originality, phone, chat proof, explained, independent review)
+// apply to sites from this day on.
+const GATES = "2026-12-16";
 
 const read = (p) => (existsSync(p) ? readFileSync(p, "utf8") : null);
 function walk(p, acc = []) {
@@ -32,6 +37,17 @@ function walk(p, acc = []) {
 }
 const headings = (md) => (md ?? "").split("\n").filter((l) => /^#{1,4}\s/.test(l)).map((l) => l.replace(/^#+\s*/, "").toLowerCase());
 const hasHeading = (md, re) => headings(md).some((h) => re.test(h));
+// The text under the first heading matching re, up to the next heading of the same or a higher level.
+function section(md, re) {
+  const lines = (md ?? "").split("\n");
+  const i = lines.findIndex((l) => /^#{1,4}\s/.test(l) && re.test(l.replace(/^#+\s*/, "").toLowerCase()));
+  if (i < 0) return null;
+  const level = lines[i].match(/^#+/)[0].length;
+  const end = lines.findIndex((l, j) => j > i && /^#{1,4}\s/.test(l) && l.match(/^#+/)[0].length <= level);
+  return lines.slice(i + 1, end < 0 ? undefined : end).join("\n");
+}
+const links = (md) => [...(md ?? "").matchAll(/https?:\/\/[^\s)>\]]+/g)].map((m) => m[0]);
+const firstVerdict = (md) => (md ?? "").match(/verdict:\s*([^\n]*)/i)?.[1]?.trim().toLowerCase() ?? null;
 
 // Sites before the recipe's bar are not held to it.
 const date = app.slice(0, 10);
@@ -62,17 +78,23 @@ for (const [re, name] of [[/research/, "Research"], [/signature interaction/, "S
 }
 
 check(review, "REVIEW.md exists");
-for (const [re, name] of [[/toy test/, "Toy tests"], [/minimum/, "Minimums"], [/invariant/, "Invariants"], [/must/, "Musts"], [/stack depth/, "Stack depth"], [/score/, "Scores"], [/polish/, "Polish"], [/adversarial/, "Adversarial"], [/untested/, "Untested"]]) {
+const gated = date >= GATES;
+const reviewSections = gated
+  ? [[/independent review/, "Independent review"], [/in-app proof/, "In-app proof"], [/^gates/, "Gates"], [/minimum/, "Minimums"], [/stack depth/, "Stack depth"], [/invariant/, "Invariants"], [/must/, "Musts"], [/polish/, "Polish"], [/adversarial/, "Adversarial"], [/untested/, "Untested"]]
+  : [[/toy test/, "Toy tests"], [/minimum/, "Minimums"], [/invariant/, "Invariants"], [/must/, "Musts"], [/stack depth/, "Stack depth"], [/score/, "Scores"], [/polish/, "Polish"], [/adversarial/, "Adversarial"], [/untested/, "Untested"]];
+for (const [re, name] of reviewSections) {
   check(hasHeading(review, re), `REVIEW.md has "${name}"`);
 }
+// From the gates on, the scores are the independent reviewer's: read them from the newest review.
+const scoreSource = gated ? section(review, /independent review/) : review;
 const criteria = ["product clarity", "visual craft", "interaction quality", "accessibility", "performance", "robustness", "depth of polkadot use", "app integration"];
 for (const c of criteria) {
-  const line = (review ?? "").split("\n").find((l) => l.toLowerCase().startsWith(`| ${c}`));
+  const line = (scoreSource ?? "").split("\n").find((l) => l.toLowerCase().startsWith(`| ${c}`));
   const score = line ? Number(line.split("|")[2]?.trim()) : NaN;
   const ok = score >= 4 && score <= 5;
   const detail = Number.isNaN(score) ? "missing" : `scored ${score}`;
   if (!ok && c === "app integration" && date < NEW_BAR) warn(`Score for ${c} is 4 or 5 (from ${NEW_BAR})`, detail);
-  else check(ok, `Score for ${c} is 4 or 5`, detail);
+  else check(ok, `Score for ${c} is 4 or 5${gated ? " (independent review)" : ""}`, detail);
 }
 
 // 2. site.json "bar" claims, each checked against the code
@@ -168,15 +190,86 @@ for (const d of depth) {
 
 // Native: the product chat and other app surfaces (RECIPE.md section 4c), from 16 Dec 2026
 if (date >= NEW_BAR) {
-  const needsChat = depth.includes("multiparty") || depth.includes("realtime") || /deadline|turn|approv|pay/i.test(product ?? "");
-  const reason = typeof bar.noChat === "string" && bar.noChat.trim().length >= 20;
-  if (needsChat) check(caps.includes("chat") || reason, "Product chat for a group, deadline, approval or payment", caps.includes("chat") ? "" : reason ? `reason given: ${bar.noChat}` : "add a chat worker (section 4c) or bar.noChat with the reason");
+  check(caps.includes("chat"), "Product chat (every site, RECIPE.md section 4c and gate 5)", caps.includes("chat") ? "" : "add a chat worker and \"chat\" to bar.capabilities");
   const surfaces = ["notifications", "pocket", "payments", "contacts", "username", "trusted-products"].filter((c) => caps.includes(c));
   check(surfaces.length >= 2, "Two or more other app surfaces", surfaces.join(", ") || "none");
 }
 if (/kind:\s*["']worker["']/.test(deployConfig)) {
   check(pkg.scripts?.["build:worker"], "Worker has a build:worker script");
   check(walk(join(dir, "src", "worker")).some((f) => /\.test\.(ts|mjs|js)$/.test(f)), "Worker's event-to-message logic has tests");
+}
+
+// 4. The gates (RECIPE.md "The gates"), from GATES on. These check that each gate's evidence
+// exists; only the independent reviewer decides whether the gate passes.
+if (gated) {
+  const gate = (n, cond, what, detail = "") => check(cond, `Gate ${n}: ${what}`, detail);
+  // Gate 1 and 2: the pitch comes first in PRODUCT.md
+  const firstH2 = (product ?? "").split("\n").find((l) => /^##\s/.test(l)) ?? "";
+  const pitch = section(product, /^pitch$/) ?? "";
+  gate(1, /^##\s+pitch\s*$/i.test(firstH2.trim()), 'PRODUCT.md opens with "Pitch"', firstH2 ? `first section: ${firstH2.replace(/^#+\s*/, "")}` : "no sections");
+  const fields = [[/\*\*person/i, "Person"], [/\*\*problem/i, "Problem"], [/\*\*how often/i, "How often"], [/\*\*what they use today/i, "What they use today"], [/\*\*why (those|these|they|it) fail/i, "Why those fail them"]];
+  const missing = fields.filter(([re]) => !re.test(pitch)).map(([, n]) => n);
+  gate(1, missing.length === 0, "the pitch names the person, the problem, how often, today's tools and why they fail", missing.length ? `missing: ${missing.join(", ")}` : "");
+  gate(1, links(pitch).length >= 2, "the pitch quotes the person's complaints with links", `${links(pitch).length} links`);
+  gate(2, hasHeading(product, /beats the obvious alternative/), 'PRODUCT.md has "Beats the obvious alternative"');
+  const pitchVerdict = firstVerdict(section(product, /pitch review/));
+  gate(7, pitchVerdict?.startsWith("build"), 'the newest pitch review says "Verdict: build"', pitchVerdict ? `verdict: ${pitchVerdict}` : "no pitch review");
+
+  // Gate 3: originality, against docs/ideas.md
+  const ideas = read(join(root, "docs", "ideas.md")) ?? "";
+  const retired = ideas.split("\n").filter((l) => /^\|\s*`[\w-]+`/.test(l) && /retired/i.test(l)).map((l) => l.match(/`([\w-]+)`/)[1]);
+  const ledger = ideas.split("\n").filter((l) => /^\|\s*\d{4}-\d{2}-\d{2}\s*\|/.test(l)).map((l) => {
+    const cells = l.split("|").map((c) => c.trim());
+    return { date: cells[1], label: cells[2].match(/`([\w-]+)`/)?.[1], shape: cells[5]?.match(/`([\w-]+)`/)?.[1] };
+  });
+  const orig = site.originality ?? {};
+  const shape = typeof orig.shape === "string" ? orig.shape : "";
+  const earlier = ledger.filter((r) => r.date < date && r.label !== label).sort((a, b) => a.date.localeCompare(b.date));
+  const lastThree = earlier.slice(-3).map((r) => r.shape);
+  gate(3, shape && !retired.includes(shape), "site.json originality.shape is set and not retired", shape ? `${shape}${retired.length ? `; retired: ${retired.join(", ")}` : ""}` : "missing");
+  gate(3, shape && !lastThree.includes(shape), "the shape differs from the last three sites'", `last three: ${lastThree.join(", ") || "none"}`);
+  const nearest = Array.isArray(orig.nearest) ? orig.nearest : [];
+  const known = new Set(ledger.map((r) => r.label));
+  gate(3, nearest.length >= 3 && nearest.every((n) => known.has(n)), "site.json originality.nearest names three earlier sites from docs/ideas.md", nearest.join(", ") || "none");
+  gate(3, hasHeading(product, /originality/), 'PRODUCT.md has "Originality"');
+  gate(3, ledger.some((r) => r.label === label), "docs/ideas.md has this site's row");
+
+  // Gate 4: phone references
+  const refs = section(design, /phone references/);
+  gate(4, refs && links(refs).length >= 3, 'DESIGN.md "Phone references" links three apps', refs ? `${links(refs).length} links` : "missing");
+
+  // Gate 5: the chat, proven inside the Polkadot app
+  const proofDir = join(dir, "proof");
+  const proof = existsSync(proofDir) ? readdirSync(proofDir).filter((f) => /^app-chat\.(png|jpe?g|webp|mp4|webm|mov)$/i.test(f) && statSync(join(proofDir, f)).size > 10_000) : [];
+  gate(5, proof.length > 0, "a capture from inside the Polkadot app in proof/app-chat.*", proof.join(", ") || "not yet proven: ask the owner for a screenshot or recording (RECIPE.md gate 5)");
+
+  // Gate 6: the app's README and hero screenshots
+  const appReadme = read(join(dir, "README.md"));
+  gate(6, appReadme, "the app has its own README.md");
+  for (const [re, name] of [[/why it.?s useful/, "Why it's useful"], [/how it works/, "How it works"], [/why polkadot/, "Why Polkadot"]]) {
+    gate(6, hasHeading(appReadme, re), `the app README has "${name}"`);
+  }
+  const heroDir = join(dir, "public", "hero");
+  const heroes = existsSync(heroDir) ? readdirSync(heroDir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f) && statSync(join(heroDir, f)).size > 10_000) : [];
+  gate(6, heroes.length >= 2, "two or more hero screenshots in public/hero", heroes.join(", ") || "none");
+  const shown = heroes.filter((f) => (appReadme ?? "").includes(`hero/${f}`));
+  gate(6, shown.length >= 2, "the app README shows the hero screenshots", `${shown.length} shown`);
+  gate(6, /hero\//.test(src + (read(join(dir, "index.html")) ?? "")), "the site's landing section shows a hero screenshot");
+  gate(6, (read(join(root, "README.md")) ?? "").includes(`apps/${app}/README.md`), "the repo README links the app README");
+
+  // Gate 7: the final independent review
+  const finalVerdict = firstVerdict(section(review, /independent review/));
+  gate(7, finalVerdict?.startsWith("ship"), 'the newest independent review says "Verdict: ship"', finalVerdict ? `verdict: ${finalVerdict}` : "no independent review");
+
+  // The demo plays the scenario, the same way every time
+  const demoFiles = srcFiles.filter((f) => /demo/i.test(f) && !/\.test\./.test(f));
+  const demoSrc = demoFiles.map((f) => read(f)).join("\n");
+  const scenario = section(product, /scenario/) ?? "";
+  const common = new Set("The This That They Then When What Without With Without Each Every Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April June July August September October November December Polkadot Paseo Chats Pocket Day Week".split(" "));
+  const names = [...new Set([...scenario.matchAll(/\b[A-Z][a-z]{2,}\b/g)].map((m) => m[0]))].filter((n) => !common.has(n));
+  const inDemo = names.filter((n) => demoSrc.includes(n));
+  check(demoFiles.length > 0 && inDemo.length >= 3, "The demo uses the scenario's names", inDemo.slice(0, 8).join(", ") || "none found");
+  check(demoFiles.length > 0 && !/Math\.random\(/.test(demoSrc), "The demo is repeatable (no Math.random)");
 }
 
 // 3. Tests, screens, contract, look, listings
@@ -201,12 +294,13 @@ const failed = rows.filter((r) => !r.ok);
 const md = [
   `### Bar check for ${app}`,
   "",
-  (failed.length ? `**${failed.length} of ${rows.length} checks failed.** See RECIPE.md, "The bar, made concrete".` : `All ${rows.length} checks passed.`) +
-    (rows.some((r) => r.warn) ? ` ${rows.filter((r) => r.warn).length} would fail under the bar from ${NEW_BAR}.` : ""),
+  (failed.length ? `**${failed.length} of ${rows.length} checks failed.** See RECIPE.md, "The gates" and "The bar, made concrete".` : `All ${rows.length} checks passed.`) +
+    (rows.some((r) => r.warn) ? ` ${rows.filter((r) => r.warn).length} would fail under the bar from ${NEW_BAR}.` : "") +
+    (gated ? " These checks find the evidence for each gate; whether a gate passes is the independent reviewer's call." : ""),
   "",
   "| | Check | Detail |",
   "|---|---|---|",
-  ...rows.map((r) => `| ${r.warn ? "⚠️" : r.ok ? "✅" : "❌"} | ${r.what} | ${r.detail} |`),
+  ...[...rows.filter((r) => r.what.startsWith("Gate ")), ...rows.filter((r) => !r.what.startsWith("Gate "))].map((r) => `| ${r.warn ? "⚠️" : r.ok ? "✅" : "❌"} | ${r.what} | ${r.detail} |`),
   "",
 ].join("\n");
 console.log(md);
