@@ -30,6 +30,9 @@ interface State {
 /** A demo personhood alias: stable per account, different from the account key. */
 export const demoAlias = (account: string): Hex => keccak256(concat(new TextEncoder().encode("demo-person"), hexToBytes(account as Hex)));
 
+/** The demo's block hashes: a hash of the block number, so a replay always draws the same. */
+export const demoBlockHash = (n: number): Hex => keccak256(concat(new TextEncoder().encode("demo-block"), word(n)));
+
 export class FakeChain implements Backend {
   readonly kind = "demo" as const;
   s: State = {
@@ -63,6 +66,7 @@ export class FakeChain implements Backend {
   async gamesOf(who: string) { return [...(this.s.organised[who.toLowerCase()] ?? [])]; }
   async credit(who: string) { return this.s.credit[who.toLowerCase()] ?? 0n; }
   async balance() { return this.who ? this.s.wallets[this.who] ?? 0n : null; }
+  async blockHash(n: number): Promise<Hex | null> { return n < this.blockAt() ? demoBlockHash(n) : null; }
   missesOf(gid: number, key: Hex) { return this.s.misses[`${gid}:${key}`] ?? 0; }
 
   async prepare(call: Call): Promise<Prepared> {
@@ -241,8 +245,7 @@ export class FakeChain implements Backend {
     if (s.phase !== "sealed") fail("WrongState");
     const b = this.blockAt();
     if (b <= s.drawBlock) fail("TooEarly");
-    // The demo's block hashes: a hash of the block number, so a replay always draws the same.
-    const bh = keccak256(concat(new TextEncoder().encode("demo-block"), word(s.drawBlock)));
+    const bh = demoBlockHash(s.drawBlock);
     s.fromBlockhash = true;
     s.seed = seedOf(bh, s.acc, s.id);
     const g = gameOf(st, s.gameId);

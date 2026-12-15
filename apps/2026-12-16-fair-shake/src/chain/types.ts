@@ -100,6 +100,8 @@ export interface Backend {
   send(p: Prepared, onStatus?: (s: SendStatus) => void): Promise<{ block: number }>;
   /** Free PAS of the connected account, in planck, when known. */
   balance(): Promise<bigint | null>;
+  /** The hash of a recent block, so anyone can check a draw's seed; null once it's too old to look up. */
+  blockHash(n: number): Promise<Hex | null>;
 }
 
 export class ChainError extends Error {

@@ -152,6 +152,13 @@ export class PaseoChain implements Backend {
     }));
   }
 
+  async blockHash(n: number): Promise<Hex | null> {
+    try {
+      const v = await withTimeout(this.chain.assetHub.query.System.BlockHash.getValue(n, { at: "best" }), 15_000, "Paseo");
+      const hex = (typeof v === "string" ? v : (v as { asHex(): string }).asHex()) as Hex;
+      return /^0x0+$/.test(hex) ? null : hex; // pruned: the chain keeps only recent hashes
+    } catch { return null; }
+  }
   async sessionsOf(gameId: number) { return (await this.read<readonly bigint[]>("sessionsOf", [BigInt(gameId)])).map(Number); }
   async gamesOf(who: string) { return (await this.read<readonly bigint[]>("gamesOf", [who])).map(Number); }
   async credit(who: string) { return toPlanck(await this.read<bigint>("credit", [who])); }

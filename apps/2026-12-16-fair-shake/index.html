@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Fair sign-ups for weekly drop-in games: no racing for spots, whoever missed out goes first next week, fees held and refunded on Paseo, and balanced teams." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <title>Fair Shake</title>
+  </head>
+  <body>
+    <div id="app">
+      <a class="skip" href="#main">Skip to content</a>
+      <header class="top">
+        <a class="brand" href="#" aria-label="Fair Shake, home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" /><path d="M3.5 13.5c6 1.5 19 1.5 25 0M5 22c6-2 16-2 22 0M16 3c-4 6-4 20 0 26" /></svg>
+          <span>Fair Shake</span>
+        </a>
+        <span id="mode" class="mode" hidden></span>
+        <nav class="top-nav" aria-label="Main">
+          <a href="#how" class="nav-link">How it's fair</a>
+          <a href="#new" class="btn primary small">Start a game</a>
+        </nav>
+      </header>
+      <main id="main" tabindex="-1"></main>
+      <div id="live" class="sr-only" aria-live="polite"></div>
+      <div id="toast" aria-hidden="true"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
