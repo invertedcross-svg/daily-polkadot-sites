@@ -114,3 +114,10 @@ jobs:
           git add "$DIR/contracts/deployments.json" "$DIR/contracts/build"
           git commit -m "Deploy $CONTRACT for $DIR to Paseo"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+
+      - name: App smoke test
+        run: |
+          if [ -f "$DIR/contracts/smoke.mjs" ]; then
+            node tools/contracts/smoke.mjs "$DIR" "$CONTRACT" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+            exit ${PIPESTATUS[0]}
+          fi
