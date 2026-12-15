@@ -13,8 +13,10 @@ if (!appDir || !name) { console.error("Usage: node deploy.mjs <app-dir> <Contrac
 const artifact = JSON.parse(fs.readFileSync(path.join(appDir, "contracts", "build", `${name}.json`), "utf8"));
 const args = JSON.parse(argsJson);
 const initcode = encodeDeployData({ abi: artifact.abi, bytecode: artifact.bytecode, args });
-const code = fromHex(artifact.bytecode);
-const data = fromHex("0x" + initcode.slice(artifact.bytecode.length)); // constructor arguments only
+// Paseo Next refuses EVM constructor arguments in `data` (EvmConstructorNonEmptyData):
+// they go on the end of the code, the way an EVM deploy sends them, and `data` stays empty.
+const code = fromHex(initcode);
+const data = new Uint8Array(0);
 const salt = "0x" + crypto.randomBytes(32).toString("hex");
 
 const { client, api } = connect();
