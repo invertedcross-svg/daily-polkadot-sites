@@ -80,11 +80,11 @@ export class Ribbon {
         h("span.swatch", { "aria-hidden": "true" }, `R${i + 1}`),
         h("label.bid-name", { htmlFor: `bid-${i}` }, r.name),
         delta,
-        h("div.stepper",
-          h("button.step", { type: "button", "aria-label": `Less for ${r.name}`, onclick: () => this.nudge(i, -1) }, "−"),
+        h("div.amount-box",
+          h("button.nudge", { type: "button", "aria-label": `Less for ${r.name}`, onclick: () => this.nudge(i, -1) }, "−"),
           h("span.prefix", { "aria-hidden": "true" }, money.symbol(this.o.currency)),
           input,
-          h("button.step", { type: "button", "aria-label": `More for ${r.name}`, onclick: () => this.nudge(i, 1) }, "+"),
+          h("button.nudge", { type: "button", "aria-label": `More for ${r.name}`, onclick: () => this.nudge(i, 1) }, "+"),
         ),
       );
       list.append(row);
@@ -104,7 +104,7 @@ export class Ribbon {
       h("summary", "Add a budget limit"),
       h("div.cap-body",
         h("label", { htmlFor: "bid-cap" }, "The most I can pay"),
-        h("div.stepper.solo", h("span.prefix", { "aria-hidden": "true" }, money.symbol(this.o.currency)), this.capInput),
+        h("div.amount-box.solo", h("span.prefix", { "aria-hidden": "true" }, money.symbol(this.o.currency)), this.capInput),
         this.capNote,
       ),
     );
