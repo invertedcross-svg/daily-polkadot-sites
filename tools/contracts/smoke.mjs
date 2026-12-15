@@ -41,7 +41,7 @@ async function send(fn, args = [], who = deployer("Alice")) {
     dest: address, value: 0n, data: fromHex(data), storage_deposit_limit: pad(deposit),
     weight_limit: { ref_time: pad(r.weight_required.ref_time), proof_size: pad(r.weight_required.proof_size) },
   });
-  const res = await submitAndWatch(tx, who.signer, { waitFor: "best-block" });
+  const res = await submitAndWatch(tx, who.signer, { waitFor: "finalized" }); // dry runs read finalized state
   if (!res.ok) throw new Error(`${fn}: submit failed ${json(res.error)}`);
   if (!res.value.ok) throw new Error(`${fn}: dispatch failed ${formatDispatchError(res.value.dispatchError)}`);
   console.log(`  ${who.name} sent ${fn} (block ${res.value.block.number})`);
