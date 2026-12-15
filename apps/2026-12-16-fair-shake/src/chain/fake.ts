@@ -71,7 +71,7 @@ export class FakeChain implements Backend {
 
   async prepare(call: Call): Promise<Prepared> {
     if (!this.who) throw new ChainError("Sign in to the Polkadot app to take part.", "NoAccount");
-    const value = "fee" in call ? call.fee : 0n;
+    const value = valueOf(call);
     this.run(structuredClone(this.s), this.who, call, value); // a dry run on a copy
     return { call, value, deposit: 0n, token: null };
   }
@@ -89,7 +89,7 @@ export class FakeChain implements Backend {
 
   /** Someone else in the demo does something (no delays, no prompts). */
   as(who: string, call: Call) {
-    this.run(this.s, who.toLowerCase(), call, "fee" in call ? call.fee : 0n);
+    this.run(this.s, who.toLowerCase(), call, valueOf(call));
   }
 
   private run(st: State, from: string, call: Call, value: bigint) {
@@ -291,6 +291,9 @@ export class FakeChain implements Backend {
     g.live = 0;
   }
 }
+
+/** PAS sent with a call: only entering pays (createGame's fee is a setting, not a payment). */
+const valueOf = (call: Call): bigint => (call.fn === "enter" || call.fn === "enterAsPerson" ? call.fee : 0n);
 
 function refund(st: State, e: EntryView) {
   st.credit[e.account] = (st.credit[e.account] ?? 0n) + e.paid;
