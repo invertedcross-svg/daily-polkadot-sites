@@ -81,7 +81,7 @@ export class FakeChain implements Backend {
     const wait = () => new Promise((r) => setTimeout(r, this.delay));
     onStatus?.("signing"); await wait();
     onStatus?.("broadcasting"); await wait();
-    this.run(this.s, this.who, p.call, p.value);
+    this.commit(this.who, p.call, p.value);
     onStatus?.("in-block"); await wait();
     onStatus?.("done");
     return { block: this.blockAt() };
@@ -89,7 +89,14 @@ export class FakeChain implements Backend {
 
   /** Someone else in the demo does something (no delays, no prompts). */
   as(who: string, call: Call) {
-    this.run(this.s, who.toLowerCase(), call, valueOf(call));
+    this.commit(who.toLowerCase(), call, valueOf(call));
+  }
+
+  /** Like a chain: a call that fails changes nothing, the money it carried included. */
+  private commit(from: string, call: Call, value: bigint) {
+    const next = structuredClone(this.s);
+    this.run(next, from, call, value);
+    this.s = next;
   }
 
   private run(st: State, from: string, call: Call, value: bigint) {
