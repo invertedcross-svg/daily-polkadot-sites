@@ -19,7 +19,10 @@ export interface Ctx {
   store: Store;
   session: Session | null;
   /** The real backend, opened on first use. Rejects with plain words if Paseo can't be reached. */
+  /** Paseo with the Polkadot app signer connected: asks the host for permission, so call it only when the person acts. */
   paseo(): Promise<PaseoChain>;
+  /** Paseo for reading only: never asks for anything. */
+  reader(): Promise<PaseoChain>;
   go(hash: string): void;
   saved(): Promise<SavedDraw[]>;
   save(d: SavedDraw): Promise<void>;
@@ -27,6 +30,7 @@ export interface Ctx {
 }
 
 let paseoP: Promise<PaseoChain> | null = null;
+let readerP: Promise<PaseoChain> | null = null;
 let current: { destroy(): void } | null = null;
 let demo: Demo | null = null;
 
@@ -48,6 +52,7 @@ export async function boot(root: HTMLElement) {
     inHost,
     store,
     session: null,
+    reader: () => (readerP ??= import("./chain/paseo.ts").then((m) => m.PaseoChain.open()).catch((e) => { readerP = null; throw e; })),
     paseo: () => (paseoP ??= openPaseo(ctx).catch((e) => { paseoP = null; throw e; })),
     go: (hash) => { if (location.hash === hash) void route(); else location.hash = hash; },
     saved: async () => (await store.get<SavedDraw[]>("draws")) ?? [],
@@ -60,10 +65,7 @@ export async function boot(root: HTMLElement) {
   };
   ctx.setMode(inHost ? "Paseo" : "", "live");
 
-  if (inHost) {
-    // Sign-in runs alongside the first screen; screens that need it wait for ctx.paseo().
-    void ctx.paseo().catch(() => { /* the screen that needs it shows the error */ });
-  }
+  // No sign-in on load: the host's permission prompt waits until a screen needs the signer.
 
   async function route() {
     current?.destroy();
@@ -120,8 +122,7 @@ export async function boot(root: HTMLElement) {
 }
 
 async function openPaseo(ctx: Ctx): Promise<PaseoChain> {
-  const { PaseoChain } = await import("./chain/paseo.ts");
-  const chain = await PaseoChain.open();
+  const chain = await ctx.reader();
   if (ctx.inHost) {
     const s = await connect();
     ctx.session = s;

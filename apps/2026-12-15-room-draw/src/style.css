@@ -155,6 +155,8 @@ button.room { cursor: pointer; font: inherit; }
   .room { flex: 1 1 calc(50% - var(--wall)); min-height: 120px; }
   .plan-row .room:nth-child(odd) { border-left: 0; }
   .plan-row .room:nth-child(n+3) { border-top: var(--wall) solid var(--line); }
+  /* Once a room carries a name and a price stamp, those matter more than its features. */
+  .room:has(.hanko) .room-tags { display: none; }
 }
 .drop { animation: stamp 520ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
 .hanko.drop { animation-name: hanko; }

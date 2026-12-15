@@ -14,10 +14,19 @@ export interface SheetOptions {
   body?: Node;
   note?: string;
   confirm: string;
+  /** Demo: say plainly that nothing is signed or sent. */
+  demo?: boolean;
   tone?: "primary" | "danger";
   /** Do the work. Report progress through status. Throw to show an error. */
   run: (status: (s: SendStatus | string) => void) => Promise<void>;
 }
+
+const DEMO_WORDS: Record<string, string> = {
+  signing: "Demo: no signature needed…",
+  broadcasting: "Demo: pretending to send…",
+  "in-block": "Demo: nearly there…",
+  done: "Done",
+};
 
 const STATUS_WORDS: Record<string, string> = {
   signing: "Waiting for your approval in the Polkadot app…",
@@ -72,7 +81,7 @@ export function openSheet(o: SheetOptions): Promise<boolean> {
       close.disabled = true;
       go.classList.add("loading");
       const set = (s: string) => {
-        const words = STATUS_WORDS[s] ?? s;
+        const words = (o.demo ? DEMO_WORDS[s] : STATUS_WORDS[s]) ?? s;
         status.textContent = words;
         go.setAttribute("aria-label", words);
       };

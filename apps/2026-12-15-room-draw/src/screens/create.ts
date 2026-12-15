@@ -73,7 +73,7 @@ export class CreateScreen {
       tripBtn.disabled = true;
       tripNote.textContent = "Reading the board on Paseo…";
       try {
-        const chain = await this.ctx.paseo();
+        const chain = await this.ctx.reader();
         const b = await chain.arrivalsBoard(id);
         if (!b) { tripNote.textContent = "Couldn't read that board. Check the number and try again."; return; }
         this.arrivals = id;
@@ -89,7 +89,7 @@ export class CreateScreen {
           custom.value = new Date((Math.floor(Date.now() / 1000) + this.deadline) * 1000 - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
           (deadlines.querySelector('input[value="custom"]') as HTMLInputElement).checked = true;
         }
-        tripNote.textContent = `Using “${b.title}”: ${b.people.length} people${b.firstArrival ? `, first arrival ${when(b.firstArrival)}` : ""}. Bids close the day before.`;
+        tripNote.textContent = `Using “${b.title}”: ${b.people.length} ${b.people.length === 1 ? "person" : "people"}${b.firstArrival ? `, first arrival ${when(b.firstArrival)}` : ""}. Bids close the day before.`;
         this.renderRooms();
         this.paint();
       } catch (e) {

@@ -350,7 +350,7 @@ export class DrawScreen {
       r.capsIgnored ? h("p.notice", "Not every budget limit could be met at fair prices, so limits were set aside for everyone. Anyone can object instead of signing.") : null,
       ...r.placements.filter((p) => p.bidCounted === "even").map((p) => h("p.notice", `${this.name(this.members.find((m) => m.who === p.who)!)}'s bid couldn't be read, so it counted as an even split.`)),
       h("div.proof",
-        h("p", `Each phone works this out on its own from the revealed bids. ${signed} of ${this.d!.rooms} have signed the same result.`),
+        h("p", `Each phone works this out on its own from the revealed bids. ${signed} of ${this.d!.rooms} ${signed === 1 ? "has" : "have"} signed the same result.`),
         h("p.mono", { title: this.resultHash ?? "" }, `This phone's fingerprint: ${this.resultHash?.slice(0, 10)}…${this.resultHash?.slice(-6)}`),
         odd.length ? h("p.notice.err", `${odd.join(" and ")} signed a different result.`) : null,
       ),
@@ -386,7 +386,7 @@ export class DrawScreen {
       h("label", { htmlFor: "join-name" }, "Your name in this draw"),
       input,
       h("button.btn.primary.big.wide", { type: "submit", "data-act": "join" }, "Join the draw"),
-      h("p.hint", "You'll take one of the free rooms' places in the bidding. Which room you get is decided at the end."));
+      h("p.hint", "Joining gives you a place in the bidding. Which room you get is decided at the end."));
     return form;
   }
 
@@ -451,7 +451,7 @@ export class DrawScreen {
     const p = await this.prep(call);
     if (!p) return false;
     const ok = await openSheet({
-      title, lede: opts.lede, note: opts.note, confirm: opts.confirm, tone: opts.tone,
+      title, lede: opts.lede, note: opts.note, confirm: opts.confirm, tone: opts.tone, demo: this.o.demo,
       rows: [...(opts.rows ?? []), { label: "Storage deposit", value: `up to ${pas(p.deposit)}${this.o.demo ? " (demo, nothing is sent)" : " (test tokens)"}` }],
       run: async (status) => { await this.b.send(p, status); await after?.(); },
     });
@@ -511,8 +511,9 @@ export class DrawScreen {
       const ok = await openSheet({
         title: "Reveal your bid",
         lede: "Your amounts become readable to the group. They match the fingerprint you sealed, so it's clear nobody changed theirs.",
-        rows: [...meta.rooms.map((r, i) => ({ label: r.name, value: money.fmt(l.values[i]!, meta.currency) })), { label: "Storage deposit", value: `up to ${pas(p.deposit)}` }],
+        rows: [...meta.rooms.map((r, i) => ({ label: r.name, value: money.fmt(l.values[i]!, meta.currency) })), { label: "Storage deposit", value: `up to ${pas(p.deposit)}${this.o.demo ? " (demo, nothing is sent)" : " (test tokens)"}` }],
         confirm: "Reveal",
+        demo: this.o.demo,
         run: async (status) => { await this.b.send(p!, status); },
       });
       if (ok) { this.ping("revealed"); this.sig = ""; await this.refresh(); }
