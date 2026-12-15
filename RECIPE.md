@@ -2,7 +2,7 @@
 
 Every day one new product ships to the Paseo testnet and is announced with its link. It runs inside the Polkadot app (the TrUAPI host), is published on the Paseo bulletin chain and is served at `https://<label>.paseo.li`.
 
-**The bar: products, not toys.** Each site is a researched answer to a real problem for a named kind of person, built with the care of a design-led product studio, and it uses the Polkadot stack the way only this stack allows: several of its technologies working together, and where it makes sense, building on what earlier sites put on chain. Someone who has never heard of Polkadot should want to use it next week; someone who builds on Polkadot should want to read its source. "The bar, made concrete" below turns this into tests a site passes or fails.
+**The bar: products, not toys.** Each site is a researched answer to a real problem for a named kind of person, built with the care of a design-led product studio, and it uses the Polkadot stack the way only this stack allows: contracts, People chain identity, the statement store, Bulletin, native assets, XCM, governance and the Polkadot app's own chat, payments and notifications, several of them working together in the core flow. Someone who has never heard of Polkadot should want to use it next week; someone who builds on Polkadot should want to read its source. "The bar, made concrete" below turns this into tests a site passes or fails.
 
 Quality beats speed. A build may take the whole day, or carry over into a second session, as long as nothing ships before the review gate in section 7 passes. If scope must shrink, cut features, never craft or tests.
 
@@ -19,7 +19,7 @@ Reference implementation: `apps/2026-12-15-room-draw` (the first site built to t
 ### Toy tests: any one of these fails the site
 1. **The contract is a database.** Taking Paseo away and storing the same rows on a server would change nothing for the person (a contract that only saves strings, a counter, a list of names).
 2. **One person can use all of it alone.** Unless the product is plainly single-person (a habit, a journal), its core moment needs at least two people acting, and the site must show what the others did.
-3. **The tie is only a link.** Opening another site's URL, or naming it in the copy, is not an ecosystem tie (see the tie ladder below).
+3. **The Polkadot part is a token.** A technology is used only so it can be named: a balance on screen, a wallet button, a contract that stores a string, a statement nobody reads, a username shown and nothing more (see "Stack depth" below).
 4. **The demo is the product.** If the only way to see the core moment is demo mode, because the real flow stops at "coming soon" or an unhandled host error, the site is a mock-up.
 5. **No hard part.** Nothing in `src/domain` would take a strong engineer more than an hour, and nothing is property-tested.
 6. **Nobody would come back.** You can't name the moment next week or next month when the person opens it again (a deadline, someone else's turn, a reveal, a renewal, a reminder).
@@ -33,33 +33,60 @@ Each is written up with evidence in the app's `REVIEW.md` (section 6), and CI ch
 |---|---|---|
 | **Useful** | A named person, a real moment and a tool it replaces. A **week-in-the-life scenario** in `PRODUCT.md`: three or more named people, what each does on which day, and what would have gone wrong without the site. The demo plays this same scenario with realistic data (real-sounding names, amounts in a real currency, a believable place), never "Alice, Bob, test". | `PRODUCT.md` "Scenario"; demo data matches it |
 | **Deep** | At least **two** items from the depth menu below, each doing work the person feels. | `site.json` `bar.depth`; tests and code CI can find |
-| **Connected** | At least **level 2** on the tie ladder with a site already on Paseo, plus at least one view designed for a named future site and listed in `ECOSYSTEM.md`. | `site.json` `bar.tie`; the other site's contract address in `src/` |
+| **Stack-deep** | At least **four areas** of the Polkadot stack used deeply, including a chain area and the app area, with two of them on the same core flow (see "Stack depth" below). Ties to other daily sites are optional and don't count. | `site.json` `bar.stack`; the code CI finds for each area; `REVIEW.md` "Stack depth" |
 | **Technical** | Pure domain logic with property tests for every invariant the product promises; a state machine whose every transition and failure has a test; a contract (when there is one) with a Foundry test for every external function, every custom error and every attack in section 4b; every untested host capability behind an adapter with a timeout and a fallback. | CI test output; `REVIEW.md` "Invariants" lists each promise and the test that checks it |
 | **Native** | A product chat (section 4c) whenever the site has more than one person, a deadline, a turn, an approval or a payment, where people can follow the group and finish small steps, paying included, without opening the page; plus at least two other app surfaces (notifications, Pocket card, payment sheet, contacts, usernames, trusted products). | `site.json` `bar.capabilities` includes `chat`; the worker in `polkadot-app-deploy.config.ts`; `REVIEW.md` "Untested" names each surface |
 | **Polished** | Every item of the polish list below, checked in the live review on phone and desktop, light and dark. | `REVIEW.md` "Polish" with a line of evidence each |
 
-### The depth menu (pick at least two)
+### Stack depth: the Polkadot part must be load-bearing (must)
+Each site draws on the **whole Polkadot technical stack**, not just one contract. Pick from the areas below. A site must use **at least four areas deeply**, and they must work together:
+- at least one **chain area** (`contracts`, `assets`, `identity`, `statements`, `bulletin`, `xcm`, `governance`);
+- the **app area** (`app`), because every site is a product in the Polkadot app (section 4c);
+- at least **two areas on the same core flow**, passing data or authority from one to the next. For example, a personhood proof that a contract checks, a contract event that the product chat posts, a Bulletin CID that a contract stores, or a statement that triggers a payment sheet.
+
+| Id | Part of the stack | Deep use (counts) | Token use (does not count) | What CI looks for |
+|---|---|---|---|---|
+| `contracts` | Asset Hub smart contracts (pallet-revive) | The contract enforces a rule the product promises, and people write to it in the core flow | A contract that only stores a string or a counter | A `.sol` file with custom errors and Foundry tests, plus both a `Revive.call` write and a `ReviveApi.call` read in `src/` |
+| `assets` | Asset Hub native pallets: assets, NFTs, balances, staking and pools | Value or ownership moves as part of the core action: a ticket minted as an NFT, a deposit in an asset, a pool joined | Showing a balance | An `assetHub.tx.<Assets, Nfts, ForeignAssets, Balances, NominationPools or Staking>` call and an `assetHub.query` read |
+| `identity` | People chain: personhood, ring-VRF proofs, usernames | Personhood or a ring-VRF alias changes what someone may do: one vote per person, one claim per human, an anonymous but unique member | Showing a username | `readPersonhoodState`, `createRingVRFProof` or the personhood precompile (`0x…0a010000`). Usernames alone don't count |
+| `statements` | Statement store on the People chain | Live signals that change what people see or do: presence, turns, encrypted messages between members | A ping nobody reads | `@parity/product-sdk-statement-store` with both a submit and a subscribe |
+| `bulletin` | Bulletin chain storage | Content the product depends on, fetched by CID and verified, with expiry or renewal handled | Uploading a file nobody reads back | `@parity/product-sdk-cloud-storage` with both a store and a fetch |
+| `xcm` | XCM between Paseo chains | Value or a message crosses chains in the core flow, after a dry run proves the route | Mentioning XCM | An XCM pallet call and a dry run |
+| `governance` | OpenGov: referenda, conviction voting, treasury | The product helps people read, discuss or vote on real referenda, or ties its own decisions to them | A link to Polkassembly | A `Referenda` or `ConvictionVoting` query or call |
+| `app` | The Polkadot app as a host: product chat, payment sheets, notifications, Pocket cards, contacts, host storage, trusted products | A product chat where people act (section 4c), plus at least one more surface in the core flow | Only the default sign-in | A worker in `polkadot-app-deploy.config.ts` with `getChatManager` in `src/`, plus another surface's API |
+
+**How to tell deep from token,** for each area you claim, in `REVIEW.md` under "Stack depth":
+1. **The person's words:** what someone can do because of this area, in a sentence a non-crypto person understands.
+2. **The flow:** which step of the core flow uses it, and which other area hands it data or authority.
+3. **The removal test:** what breaks, or what someone could cheat, if it were removed or replaced by a server. If the honest answer is "nothing much", it is a token use.
+
+CI checks that each claimed area has both halves of its code evidence (a write and a read, or a publish and a subscribe). `REVIEW.md` must answer the three questions above. The live review judges the rest.
+
+Ties to other daily sites are **optional**. They're welcome when they help the person (section 5), but they never count towards this bar.
+
+### The depth menu: engineering depth (pick at least two)
 | Id | What it is | Counts only if | Examples |
 |---|---|---|---|
 | `algorithm` | A real algorithm with a stated guarantee | It is in `src/domain`, cited (paper, standard or well-known method) and its guarantee is a `fast-check` property | Envy-free rent division (Room Draw), stable matching, fair scheduling, ranked-choice counting, route or seating optimisation, conflict-free merging |
 | `crypto` | Cryptography that protects people | It changes what someone else can see or do: hiding, sealing, proving, gating | Commit-reveal, AES-GCM with a key that lives only in the link, signatures checked on chain, Merkle proofs, ring-VRF personhood proofs |
 | `multiparty` | A shared process with rules code enforces | Three or more phases, deadlines both ways, enforced on chain, and every person can leave without being stuck | Sealed bidding, turn-taking, quorum votes, escrow with release conditions |
 | `realtime` | A live moment between people | Uses the statement store for presence or signals, with a fallback that still works by polling the chain | "Mira is bidding now", live cursors, a shared countdown, "your turn" pings |
-| `composition` | This site's behaviour depends on another site's on-chain state | Tie level 3 or 4 (below) | Only members of a settled Room Draw can join; a poll whose voters are an Arrivals board |
+| `composition` | This site's behaviour depends on another product's on-chain state (a daily site, or any contract or pallet on Paseo) | Another product's state gates or changes what people can do here | Only members of a settled Room Draw can join; voters must hold a pool membership |
 | `storage` | Files or media kept on Bulletin, with a pointer in a contract | Content is fetched by CID and verified; renewal or expiry is handled in the interface | Photos, receipts, recordings, long documents |
 | `identity` | Personhood or usernames that change what the site allows | Read from People chain or checked by the personhood precompile | One person one vote, verified-human badges, username lookup instead of addresses |
 | `agent` | Software that acts for a person within limits they set | Limits are enforced by a contract or a signed mandate, and every action leaves a receipt the person can read | Patterns in `lovelaced/mandate` (mandates and receipts) and `polkadot-chat-agents` (bots in chat rooms with custom cards); see `docs/research/prototypes.md` |
 
-### The tie ladder
-| Level | What it means | Counts as the minimum? |
-|---|---|---|
-| 0 | Mentions another site | No |
-| 1 | Opens another site with a link or `navigateTo` | No |
-| 2 | **Reads** another site's contract and uses the data so the person does less (imports people, dates, places, results) | Yes |
-| 3 | **Composes:** what this site allows depends on another site's state (gates, eligibility, proofs of agreement) | Yes, and counts as `composition` |
-| 4 | **Two-way:** two sites read each other, or both use one shared statement topic, so acting in one changes the other | Yes, and counts as `composition` |
+### Ties to other daily sites (optional)
+Not required. When a tie makes the product better for the person, use this ladder to describe it in `site.json` `bar.tie`, and CI will check the claim:
 
-Aim for level 3. Before choosing the idea, read "Ideas for future ties" in `ECOSYSTEM.md`: picking one of them is the fastest way there.
+| Level | What it means |
+|---|---|
+| 1 | Opens another site with a link or `navigateTo` |
+| 2 | **Reads** another site's contract and uses the data so the person does less (imports people, dates, places, results) |
+| 3 | **Composes:** what this site allows depends on another site's state (gates, eligibility, proofs of agreement); counts as `composition` |
+| 4 | **Two-way:** two sites read each other, or share one statement topic |
+
+"Ideas for future ties" in `ECOSYSTEM.md` lists ones worth building.
 
 ### The polish list
 - **First screen:** says who it is for and what to do in one look on a 390px phone, with the main action visible without scrolling.
@@ -76,12 +103,12 @@ Aim for level 3. Before choosing the idea, read "Ideas for future ties" in `ECOS
 |---|---|---|
 | Useful | Housemates and trip groups with unequal rooms; replaces the group-chat argument and Spliddit; 19 sourced complaints; scenario with four flatmates in `PRODUCT.md` | Not tried by a real group yet |
 | Deep | `algorithm` (maximin envy-free division, Gal et al. 2016, property-tested to within 1 cent), `crypto` (commit-reveal, link-key AES-GCM, invite gate checked by `ecrecover`), `multiparty` (join, seal, reveal, sign, with deadlines and objections on chain), `realtime` (encrypted presence on the statement store) | Presence is untested inside the host |
-| Connected | Level 2: reads an Arrivals board (`getBoard`, `getEntries`) to fill names, place and deadline; offers `isMember` and `phaseOf` for future sites | Not yet level 3: nothing gates on Arrivals, and no site reads Room Draw yet |
+| Stack-deep | `contracts` (the RoomDraw contract enforces the seal, the reveal match and the signing) and `statements` (encrypted presence, both published and subscribed) are deep, and they share the core flow. Optional extra: it reads an Arrivals board | **Not met: 2 of 4 areas.** `app` needs a product chat; `identity` is usernames only, which is a token use. A personhood gate (one person, one place in a draw) or Bulletin floor-plan photos would make a fourth |
 | Technical | 40 unit and property tests; 29 Foundry tests with two fuzz tests and the attacker list; adapters with timeouts and fakes; demo on the same fakes | Real host signing untested |
 | Native | Notifications for the deadline, the app's theme, host storage, usernames | **Not met: no product chat.** Built before this bar; the next version should post joins, seals, reveals and the sign step in a room per draw, with Seal and Sign buttons |
 | Polished | Floor plan that becomes the result with hanko stamps; rent ribbon with keyboard and stepper paths; 28 CI screenshots clean; live review fixed a permission prompt on load and wording slips | — |
 
-Room Draw shows the depth to aim for, but not yet the app integration: four depth items, a real algorithm and a real tie. Two depth items and tie level 2 are the floor, not the target; a site that stops at the floor says why in `REVIEW.md`. Room Draw's own `REVIEW.md` and the `bar` block in its `site.json` are the templates to copy.
+Room Draw shows the engineering depth to aim for (four depth items and a real algorithm), but it falls short on the stack and the app: it would fail today's bar on Stack-deep and Native. Two depth items and four stack areas are the floor, not the target; a site that stops at the floor says why in `REVIEW.md`. Room Draw's own `REVIEW.md` and the `bar` block in its `site.json` are the templates to copy.
 
 ---
 
@@ -116,7 +143,7 @@ Checks: job stories, alternatives, teardown, 10+ sourced complaints, positioning
 
 ## 2. Stack plan (in `PRODUCT.md`, under "Stack")
 
-Pick the Polkadot capabilities that serve the product. **Use at least three that work together, reach at least level 2 on the tie ladder, and cover at least two items of the depth menu** ("The bar, made concrete"). Record the choice in `site.json` under `bar` (section 7 checks it against the code). For each one write: what it does for the person, the exact package and call, the permission or allowance it needs, and what the site does when it is missing (outside the host, refused, or not supported on this device).
+Pick the Polkadot capabilities that serve the product. **Use at least four stack areas deeply, including a chain area and the app area, with two of them on the same core flow, and cover at least two items of the depth menu** ("The bar, made concrete"). Record the choice in `site.json` under `bar` (section 7 checks it against the code). For each one write: what it does for the person, the exact package and call, the permission or allowance it needs, and what the site does when it is missing (outside the host, refused, or not supported on this device).
 
 | Capability | Status on Paseo (15 Dec 2026) | How (details in `docs/research/polkadot-stack.md`) |
 |---|---|---|
@@ -142,7 +169,9 @@ Pick the Polkadot capabilities that serve the product. **Use at least three that
 |---|---|---|
 | Contract + commit-reveal + link-key encryption | A sealed, private group decision nobody can peek at or rewrite | Room Draw (`src/domain/codec.ts`, `contracts/RoomDraw.sol`) |
 | Contract for the rules + statement store for the moment | Turns and deadlines enforced on chain, with live "here now" and "your turn" signals | Room Draw presence; `docs/research/prototypes.md` statement-store section |
-| Another site's contract read + this site's gate | Membership or eligibility carried between apps with no sign-up | Room Draw reads Arrivals (level 2); level 3 is open |
+| Personhood proof + contract gate | One person, one vote or one claim, without collecting identities | Personhood precompile; ring-VRF proofs in `docs/research/prototypes.md` 2.9 |
+| NFT or asset on Asset Hub + contract rules | Tickets, passes, shares or deposits that people actually hold and can move | `assetHub.tx.Nfts`, `assetHub.tx.Assets`; `docs/research/prototypes.md` 2.10 |
+| OpenGov referenda + statement store | A group reads, discusses and votes on real referenda together | `Referenda`, `ConvictionVoting` on the relay chain |
 | Bulletin for content + contract for the pointer and the rules | Photos, receipts or documents that a group shares and a contract refers to | `docs/research/prototypes.md` Bulletin section (mandate, chat-agents) |
 | Personhood + contract | One person, one vote or one claim, without collecting identities | Personhood precompile; `docs/research/prototypes.md` |
 | Product chat worker + contract + payment sheet | The group follows along, approves and pays inside the app's Chats, where it already talks | Section 4c; Mandate's worker (`docs/research/prototypes.md` 2.6) |
@@ -154,7 +183,7 @@ Rules:
 - Every capability marked untested above is a risk: wrap it in an adapter with a timeout, detect support first (`featureSupported`, `isInsideContainer`), and give the person a working path without it. The first site that proves one from inside the Polkadot app records it under Known facts and updates this table.
 - Ask for a permission or allowance at the moment it is needed, after one line explaining why, never on load.
 
-Checks: three or more capabilities working together; a product chat planned (section 4c) or a reason why not; tie level 2 or higher; two or more depth items; a pattern from the prototypes named; each capability with a fallback; `ECOSYSTEM.md` updated with what this site offers others.
+Checks: four or more stack areas used deeply, with the three questions answered for each; a product chat planned (section 4c) or a reason why not; two or more depth items; a pattern from the prototypes named; each capability with a fallback; `ECOSYSTEM.md` row added with what this site offers others.
 
 ## 3. Design research and design system (in `DESIGN.md` and `src/tokens.css`)
 
@@ -329,9 +358,9 @@ A product chat is a room in the app's Chats that belongs to the site. It needs n
 
 Checks: a product chat whenever the site has more than one person, a deadline, a turn, an approval or a payment (or a written reason why not); its worker shares the page's domain code; the worker bundle is ASCII; the event-to-message logic has tests; every surface used is listed with its fallback; the untested list names each surface.
 
-## 5. Ecosystem ties (must)
+## 5. Ecosystem: listing (must) and ties to other sites (optional)
 
-- Reach at least level 2 on the tie ladder ("The bar, made concrete"), and say in `PRODUCT.md` why you stopped where you did if it is not level 3.
+- Ties to other daily sites are optional. Use one when it makes the product better for the person, and describe it with the ladder in "The bar, made concrete".
 - Add the site to `ECOSYSTEM.md`: contract address, the views other sites can read, the hash links other sites can open (`navigateTo("<label>.paseo/#...")`), and any statement topics it publishes (`<slug>/v1/<purpose>/<id>`).
 - Where an earlier site has data this one can use, read it (for example import the people on an Arrivals board), and say so in the interface ("Imported from your Arrivals board").
 - Where this site can hand the person on to another site, do it with the state they need already filled in.
@@ -343,18 +372,19 @@ Every site has an `apps/<dir>/REVIEW.md` with these sections, in this order (CI 
 
 1. **Toy tests:** each of the eight, with one line on why the site passes it.
 2. **Minimums:** each of the six bars, with its evidence (file, test name, screenshot state).
-3. **Invariants:** every promise the product makes (for example "the rent always adds up"), and the property test or Foundry test that checks it.
-4. **Musts:** every "must" in sections 2 to 5, ticked, or fixed now.
-5. **Scores:** a table `| Criterion | Score | Evidence |` with a 1 to 5 score for product clarity, visual craft, interaction quality, accessibility, performance, robustness, depth of Polkadot use and ecosystem tie. Anything under 4 gets fixed and scored again.
-6. **Polish:** each item of the polish list, with a line of evidence from the live review.
-7. **Adversarial:** what a hostile and a confused participant could do (section 7, step 4), and how each is handled.
-8. **Untested:** every capability and flow not exercised from inside the Polkadot app.
+3. **Stack depth:** for each area claimed, the person's words, the flow and the removal test ("The bar, made concrete").
+4. **Invariants:** every promise the product makes (for example "the rent always adds up"), and the property test or Foundry test that checks it.
+5. **Musts:** every "must" in sections 2 to 5, ticked, or fixed now.
+6. **Scores:** a table `| Criterion | Score | Evidence |` with a 1 to 5 score for product clarity, visual craft, interaction quality, accessibility, performance, robustness, depth of Polkadot use and app integration. Anything under 4 gets fixed and scored again.
+7. **Polish:** each item of the polish list, with a line of evidence from the live review.
+8. **Adversarial:** what a hostile and a confused participant could do (section 7, step 4), and how each is handled.
+9. **Untested:** every capability and flow not exercised from inside the Polkadot app.
 
 ## 7. Review gate (must pass before publishing)
 
-1. **CI:** the "Quality checks" run for the final commit is green, including the **bar check** (`tools/quality/recipe-check.mjs`). The bar check fails the run when `PRODUCT.md`, `DESIGN.md` or `REVIEW.md` is missing a required section, a score is under 4, `site.json` `bar` claims fewer than two depth items, fewer than three capabilities or a tie below level 2, a claim has no matching code (for example a tie whose contract address isn't in `src/`), there are no property tests, `quality.json` lacks a demo or error state, a contract has no Foundry tests or has owner powers, Unbounded appears, or the README or `ECOSYSTEM.md` row is missing. Then read every screenshot: download the `quality-<app>` artifact (`gh api repos/invertedcross-svg/daily-polkadot-sites/actions/runs/<id>/artifacts`, then the `archive_download_url`); where the download is refused from the cloud computer, read the report table in the job log (`gh api repos/invertedcross-svg/daily-polkadot-sites/actions/jobs/<job id>/logs`) and look at the states yourself in the live review.
+1. **CI:** the "Quality checks" run for the final commit is green, including the **bar check** (`tools/quality/recipe-check.mjs`). The bar check fails the run when `PRODUCT.md`, `DESIGN.md` or `REVIEW.md` is missing a required section, a score is under 4, `site.json` `bar` claims fewer than two depth items or fewer than four stack areas (without a chain area or the app area), a claimed area lacks either half of its code evidence, a claim has no matching code (for example an optional tie whose contract address isn't in `src/`), `REVIEW.md` has no "Stack depth" section, there are no property tests, `quality.json` lacks a demo or error state, a contract has no Foundry tests or has owner powers, Unbounded appears, or the README or `ECOSYSTEM.md` row is missing. Then read every screenshot: download the `quality-<app>` artifact (`gh api repos/invertedcross-svg/daily-polkadot-sites/actions/runs/<id>/artifacts`, then the `archive_download_url`); where the download is refused from the cloud computer, read the report table in the job log (`gh api repos/invertedcross-svg/daily-polkadot-sites/actions/jobs/<job id>/logs`) and look at the states yourself in the live review.
 2. **Live:** deploy (section 8), open `https://<label>.paseo.li` in the session's browser at 500px and about 1280px, press Reload on the host's "New version available" banner, and walk the demo through every state reachable outside the Polkadot app.
-3. **Score** each 1 to 5 in `REVIEW.md`, with one line of evidence: product clarity (do the first screen and the pitch say who it is for and what to do?), visual craft, interaction quality, accessibility, performance, robustness (errors, offline, host missing), depth of Polkadot use, ecosystem tie. Anything under 4 gets fixed, redeployed and scored again.
+3. **Score** each 1 to 5 in `REVIEW.md`, with one line of evidence: product clarity (do the first screen and the pitch say who it is for and what to do?), visual craft, interaction quality, accessibility, performance, robustness (errors, offline, host missing), depth of Polkadot use, app integration. Anything under 4 gets fixed, redeployed and scored again.
 4. **Adversarial pass:** list what a hostile participant could do (contract attacker list, spam, abandoning a flow halfway) and what a confused one could do (back button, two tabs, refresh mid-sign, slow network). Fix or explain each.
 5. **Untested list:** write down in `REVIEW.md` every capability and flow that could not be exercised from inside the Polkadot app itself.
 

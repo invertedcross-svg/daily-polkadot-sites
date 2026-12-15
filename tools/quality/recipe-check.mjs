@@ -16,6 +16,9 @@ const rows = [];
 const pass = (what, detail = "") => rows.push({ ok: true, what, detail });
 const fail = (what, detail = "") => rows.push({ ok: false, what, detail });
 const check = (cond, what, detail) => (cond ? pass : fail)(what, detail);
+const warn = (what, detail = "") => rows.push({ ok: true, warn: true, what, detail });
+// Rules added on 16 Dec 2026 (stack depth, product chat, app integration) fail only for sites from that day on.
+const NEW_BAR = "2026-12-16";
 
 const read = (p) => (existsSync(p) ? readFileSync(p, "utf8") : null);
 function walk(p, acc = []) {
@@ -59,14 +62,17 @@ for (const [re, name] of [[/research/, "Research"], [/signature interaction/, "S
 }
 
 check(review, "REVIEW.md exists");
-for (const [re, name] of [[/toy test/, "Toy tests"], [/minimum/, "Minimums"], [/invariant/, "Invariants"], [/must/, "Musts"], [/score/, "Scores"], [/polish/, "Polish"], [/adversarial/, "Adversarial"], [/untested/, "Untested"]]) {
+for (const [re, name] of [[/toy test/, "Toy tests"], [/minimum/, "Minimums"], [/invariant/, "Invariants"], [/must/, "Musts"], [/stack depth/, "Stack depth"], [/score/, "Scores"], [/polish/, "Polish"], [/adversarial/, "Adversarial"], [/untested/, "Untested"]]) {
   check(hasHeading(review, re), `REVIEW.md has "${name}"`);
 }
-const criteria = ["product clarity", "visual craft", "interaction quality", "accessibility", "performance", "robustness", "depth of polkadot use", "ecosystem tie"];
+const criteria = ["product clarity", "visual craft", "interaction quality", "accessibility", "performance", "robustness", "depth of polkadot use", "app integration"];
 for (const c of criteria) {
   const line = (review ?? "").split("\n").find((l) => l.toLowerCase().startsWith(`| ${c}`));
   const score = line ? Number(line.split("|")[2]?.trim()) : NaN;
-  check(score >= 4 && score <= 5, `Score for ${c} is 4 or 5`, Number.isNaN(score) ? "missing" : `scored ${score}`);
+  const ok = score >= 4 && score <= 5;
+  const detail = Number.isNaN(score) ? "missing" : `scored ${score}`;
+  if (!ok && c === "app integration" && date < NEW_BAR) warn(`Score for ${c} is 4 or 5 (from ${NEW_BAR})`, detail);
+  else check(ok, `Score for ${c} is 4 or 5`, detail);
 }
 
 // 2. site.json "bar" claims, each checked against the code
@@ -101,22 +107,47 @@ const capabilityEvidence = {
   assets: () => /assetHub\.tx\.(Assets|Nfts|Balances)/.test(src),
 };
 const caps = Array.isArray(bar.capabilities) ? bar.capabilities : [];
-check(caps.length >= 3, "Three or more Polkadot capabilities claimed", caps.join(", ") || "none");
 for (const c of caps) {
   const ev = capabilityEvidence[c];
   check(ev && ev(), `Capability "${c}" found in the code`, ev ? "" : `unknown id; use one of ${Object.keys(capabilityEvidence).join(", ")}`);
 }
 
+// Ties to other daily sites are optional; a claimed tie is checked against the code.
 const tie = bar.tie ?? {};
 const level = Number(tie.level ?? 0);
-check(level >= 2, "Tie ladder level 2 or higher", `level ${level}`);
 for (const other of tie.sites ?? []) {
   const row = ecosystem.split("\n").find((l) => l.includes(`\`${other}\``));
   const addr = row?.match(/0x[0-9a-fA-F]{40}/)?.[0];
   check(row, `Tied site "${other}" is in ECOSYSTEM.md`);
   if (level >= 2) check(addr && src.toLowerCase().includes(addr.toLowerCase()), `This site reads "${other}"'s contract`, addr ? `${addr} in src/` : "no contract address in its ECOSYSTEM.md row");
 }
-check((tie.sites ?? []).length > 0, "Tied sites named in site.json bar.tie.sites");
+if (level > 0) check((tie.sites ?? []).length > 0, "Tied sites named in site.json bar.tie.sites");
+
+// Stack depth: each claimed area needs both halves of its evidence (RECIPE.md "Stack depth").
+const both = (...res) => res.every((re) => re.test(src));
+const workerInConfig = /kind:\s*["']worker["']/.test(deployConfig);
+const stackEvidence = {
+  contracts: () => contracts.length > 0 && /\berror\s+\w+/.test(contractSrc) && walk(join(dir, "contracts", "test")).some((f) => f.endsWith(".t.sol")) && both(/Revive\.call|Revive\.call\(/, /ReviveApi\.call/),
+  assets: () => both(/tx\.(Assets|Nfts|ForeignAssets|Balances|NominationPools|Staking)\./, /query\.(Assets|Nfts|ForeignAssets|System|Balances|NominationPools|Staking)\./),
+  identity: () => /readPersonhoodState|createRingVRFProof|personhoodStatus|personhoodInfoByProof|0a010000/.test(src + contractSrc),
+  statements: () => /product-sdk-statement-store|getStatementStore/.test(src) && both(/\.subscribe\(/, /\.(publish|submit)\(/),
+  bulletin: () => /product-sdk-cloud-storage/.test(src) && both(/\.store\(/, /fetchBytes|\.fetch\(/),
+  xcm: () => both(/XcmPallet|PolkadotXcm/, /DryRunApi|dry_run|dryRun/),
+  governance: () => /Referenda|ConvictionVoting/.test(src),
+  app: () => workerInConfig && /getChatManager/.test(src) && /getPaymentManager|getNotificationManager|getPocketManager|contacts\.pick|getHostLocalStorage/.test(src),
+};
+const chainAreas = ["contracts", "assets", "identity", "statements", "bulletin", "xcm", "governance"];
+const stack = Array.isArray(bar.stack) ? bar.stack : [];
+for (const a of stack) {
+  const ev = stackEvidence[a];
+  check(ev && ev(), `Stack area "${a}" used deeply (both halves found in the code)`, ev ? "" : `unknown id; use one of ${Object.keys(stackEvidence).join(", ")}`);
+}
+const deep = stack.filter((a) => stackEvidence[a]?.());
+const stackOk = deep.length >= 4 && deep.some((a) => chainAreas.includes(a)) && deep.includes("app");
+const stackDetail = `${deep.length} deep: ${deep.join(", ") || "none"}`;
+if (date >= NEW_BAR) check(stackOk, "Four or more stack areas, including a chain area and the app", stackDetail);
+else if (!stackOk) warn(`Four or more stack areas, including a chain area and the app (from ${NEW_BAR})`, stackDetail);
+else pass("Four or more stack areas, including a chain area and the app", stackDetail);
 
 const depthEvidence = {
   algorithm: () => /from ["']fast-check["']/.test(testSrc),
@@ -136,7 +167,7 @@ for (const d of depth) {
 }
 
 // Native: the product chat and other app surfaces (RECIPE.md section 4c), from 16 Dec 2026
-if (date >= "2026-12-16") {
+if (date >= NEW_BAR) {
   const needsChat = depth.includes("multiparty") || depth.includes("realtime") || /deadline|turn|approv|pay/i.test(product ?? "");
   const reason = typeof bar.noChat === "string" && bar.noChat.trim().length >= 20;
   if (needsChat) check(caps.includes("chat") || reason, "Product chat for a group, deadline, approval or payment", caps.includes("chat") ? "" : reason ? `reason given: ${bar.noChat}` : "add a chat worker (section 4c) or bar.noChat with the reason");
@@ -170,11 +201,12 @@ const failed = rows.filter((r) => !r.ok);
 const md = [
   `### Bar check for ${app}`,
   "",
-  failed.length ? `**${failed.length} of ${rows.length} checks failed.** See RECIPE.md, "The bar, made concrete".` : `All ${rows.length} checks passed.`,
+  (failed.length ? `**${failed.length} of ${rows.length} checks failed.** See RECIPE.md, "The bar, made concrete".` : `All ${rows.length} checks passed.`) +
+    (rows.some((r) => r.warn) ? ` ${rows.filter((r) => r.warn).length} would fail under the bar from ${NEW_BAR}.` : ""),
   "",
   "| | Check | Detail |",
   "|---|---|---|",
-  ...rows.map((r) => `| ${r.ok ? "✅" : "❌"} | ${r.what} | ${r.detail} |`),
+  ...rows.map((r) => `| ${r.warn ? "⚠️" : r.ok ? "✅" : "❌"} | ${r.what} | ${r.detail} |`),
   "",
 ].join("\n");
 console.log(md);

@@ -1,6 +1,6 @@
 # The daily sites as one ecosystem
 
-Every daily site lives on Paseo, so each one can read the others' contracts and open the others' links. This file lists what each site offers. Add your site when you ship it (see RECIPE.md, section 5). Every new site must reach level 2 on the tie ladder in RECIPE.md ("The bar, made concrete"): it reads another site's contract and uses the data. Level 3, where what one site allows depends on another site's state, is the aim.
+Every daily site lives on Paseo, so each one can read the others' contracts and open the others' links. This file lists what each site offers. Add your site when you ship it (see RECIPE.md, section 5). Every site lists itself here, so others can build on it. **Ties between daily sites are optional**: build one when it makes the product better for the person. What every site must do is use the whole Polkadot stack deeply (RECIPE.md, "Stack depth").
 
 **Reading another site's contract:** dry-run `ReviveApi.call(origin, contract, 0n, undefined, undefined, calldata, { at: "best" })` on Paseo Asset Hub with any origin (for example `5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY`), then decode with the ABI in `apps/<dir>/contracts/build/<Name>.json`. Reads cost nothing and need no account. Room Draw's `src/chain/arrivals.ts` is a worked example.
 
@@ -26,7 +26,7 @@ Every daily site lives on Paseo, so each one can read the others' contracts and 
 |---|---|---|---|
 | Arrivals | Room Draw | 2 (read) | Room Draw starts a draw from an Arrivals board (title, place, number of people, the day before the first arrival as the deadline) and links back to the board |
 
-## Ideas for future ties
+## Ideas for future ties (optional)
 Each idea names the view it would call, so a builder can start from it. Pick one, build it, and move it into "Ties between sites".
 
 - **Level 3, Room Draw → a shared-costs site:** only people for whom `RoomDraw.isMember(id, who)` is true and whose draw has `phaseOf(id)` signed can join "the flat's" bills, and each person's share of the rent starts from their agreed room price.

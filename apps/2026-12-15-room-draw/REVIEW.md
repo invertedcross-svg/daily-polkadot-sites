@@ -1,22 +1,33 @@
 # Room Draw: review
 
-Written after the live review on 15 Dec 2026, against RECIPE.md "The bar, made concrete". Version 1.0.2.
+Written after the live review on 15 Dec 2026, against RECIPE.md "The bar, made concrete". Version 1.0.2. Room Draw was built before the bar's Stack-deep and Native minimums (16 Dec 2026), and it does not meet them yet; both are marked below.
 
 ## Toy tests
 1. **The contract is a database:** passes. The contract keeps sealed fingerprints and refuses a reveal that doesn't match. It moves the draw through its phases by deadline, and marks it signed only when every fingerprint matches. A server would have to be trusted to do the same.
 2. **One person can use all of it alone:** passes. A draw needs every member to seal, reveal and sign, and everyone sees who has done each step.
-3. **The tie is only a link:** passes. Room Draw reads an Arrivals board's title, place, people and dates from its contract and fills in the new draw with them.
+3. **The Polkadot part is a token:** passes for the contract and the statement store, which do real work. Usernames are only shown, which is a token use and isn't counted.
 4. **The demo is the product:** passes for the code, which runs the real flow on Paseo through the same screens. Signing from inside the Polkadot app is still untested (see Untested).
 5. **No hard part:** passes. The maximin envy-free division is property-tested for adding up, no envy beyond one cent, welfare maximising and maximin.
 6. **Nobody would come back:** passes. People come back at the bid deadline, the reveal and the signature, with a reminder they can set.
 7. **It looks like a template:** passes. The Madori floor plan, hanko stamps and rent ribbon are drawn for this product, and desktop has its own two-column layout.
+8. **It ignores the app:** fails. Room Draw has no product chat, and the notification reminder is its only app surface beyond sign-in and storage.
 
 ## Minimums
 - **Useful:** the scenario is in `PRODUCT.md`, and demo mode plays it (Sliema flat, €2,400, Alex, Bea, Kofi, Mira). The research has 19 sourced complaints.
 - **Deep:** `algorithm`, `crypto`, `multiparty` and `realtime` (see `site.json` `bar`).
-- **Connected:** level 2, reading Arrivals `getBoard` and `getEntries` in `src/chain/arrivals.ts`. The `isMember` and `phaseOf` views are offered for a future shared-costs site.
+- **Stack-deep: not met (2 of 4).** `contracts` and `statements` are deep and share the core flow. See Stack depth.
+- **Native: not met.** No product chat yet.
+- **Optional tie:** level 2, reading Arrivals `getBoard` and `getEntries` in `src/chain/arrivals.ts`.
 - **Technical:** 40 unit and property tests and 29 Foundry tests, two of them fuzz tests. Adapters with timeouts in `src/chain/`, and a fake chain used by tests and demo mode.
 - **Polished:** see Polish.
+
+## Stack depth
+| Area | The person's words | The flow | Removal test |
+|---|---|---|---|
+| `contracts` | "Nobody, not even the organiser, can see or change my bid before everyone has sealed, and the result we signed can't be rewritten." | Join, seal, reveal and sign all write to RoomDraw; the result is read back from it | Replace it with a server and everyone has to trust that server not to peek or edit |
+| `statements` | "I can see Mira is bidding right now." | While bidding, each phone publishes an encrypted presence ping and subscribes to the others | Remove it and status comes only from the chain every 7 seconds; nobody can cheat, so this is the lighter of the two |
+
+**To reach four:** a product chat with Seal and Sign buttons and deadline posts (`app`); a personhood gate so one human holds one place in a draw (`identity`); or floor-plan photos on Bulletin referenced by the draw (`bulletin`).
 
 ## Invariants
 | Promise | Checked by |
@@ -47,7 +58,7 @@ Gone through sections 2 to 5 of RECIPE.md one by one.
 | Performance | 4 | The first screen paints before the chain loads; main JS is about 58 KiB gzip |
 | Robustness | 4 | Timeouts, a can't-reach-Paseo state, a broken-link state, lapsed deadlines and lost-bid recovery. Real signing is untested |
 | Depth of Polkadot use | 5 | Contract, commit-reveal, link-key encryption, invite gate on chain, statement store, host storage and notifications working together |
-| Ecosystem tie | 4 | Level 2 read of Arrivals, plus views built for level 3. Not yet level 3 |
+| App integration | 2 | No product chat; a notification reminder and host storage only. Below the bar from 16 Dec 2026 |
 
 ## Polish
 - **First screen:** the title, one-line pitch, Start a draw and Try the demo are all visible at 390px.

@@ -9,12 +9,10 @@
       "multiparty",
       "realtime"
     ],
-    "tie": {
-      "level": 2,
-      "sites": [
-        "arrivals-board-dec12"
-      ]
-    },
+    "stack": [
+      "contracts",
+      "statements"
+    ],
     "capabilities": [
       "contract",
       "signer",
@@ -24,6 +22,12 @@
       "encryption",
       "username",
       "open-site"
-    ]
+    ],
+    "tie": {
+      "level": 2,
+      "sites": [
+        "arrivals-board-dec12"
+      ]
+    }
   }
 }
