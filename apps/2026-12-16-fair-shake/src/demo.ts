@@ -123,8 +123,9 @@ export async function startDemo(start: DemoStart): Promise<Demo> {
     nextSkip(s) {
       if (!s) return null;
       const now = chain.now();
-      if (s.phase === "open") return { label: "Skip to entries closing", to: s.closesAt + 5 };
-      if (s.phase === "sealed") return { label: "Skip to the draw block", to: now + 20 };
+      // Once entries are past closing, the next step is the organiser's Close button, not a skip.
+      if (s.phase === "open") return now < s.closesAt ? { label: "Skip to entries closing", to: s.closesAt + 5 } : null;
+      if (s.phase === "sealed") return chain.blockAt() > s.drawBlock ? null : { label: "Skip to the draw block", to: now + 20 };
       if (s.phase === "drawn" && now < s.startsAt - 3 * HOUR) return { label: "Skip to game day", to: s.startsAt - 50 * 60 };
       if (s.phase === "drawn" && now < s.startsAt) return { label: "Skip to after the game", to: s.startsAt + 2 * HOUR };
       return null;

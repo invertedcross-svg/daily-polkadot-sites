@@ -50,6 +50,7 @@ export class WeekScreen {
   private rcFor = 0;
   private reminded = new Set<number>();
   private cur: Currency;
+  private opened = Date.now();
 
   constructor(private main: HTMLElement, private ctx: Ctx, private o: WeekOpts) {
     this.b = o.backend;
@@ -136,7 +137,7 @@ export class WeekScreen {
   private render(first: boolean) {
     const v = this.compute();
     const d = this.data!;
-    const sig = JSON.stringify([v.headline, v.detail, v.steps.map((s) => s.title + s.words), d.entries, d.session, d.credit, d.me, d.weeks, this.o.demo ? this.o.demo.nextSkip(d.session)?.label : 0],
+    const sig = JSON.stringify([v.headline, v.detail, v.steps.map((s) => s.title + s.words), d.entries, d.session, d.credit, d.me, d.weeks, this.o.demo ? this.o.demo.nextSkip(d.session)?.label : 0, this.waitedForAccount()],
       (_k, x) => (typeof x === "bigint" ? x.toString() : x));
     this.view = v;
     if (sig === this.sig) { this.ticker(); return; }
@@ -152,7 +153,17 @@ export class WeekScreen {
     this.ticker();
     this.renderRollCall();
     if (focusKey) this.main.querySelector<HTMLElement>(`[data-focus="${focusKey}"]`)?.focus({ preventScroll: true });
-    if (justDrawn) { const fig = this.main.querySelector<HTMLElement>(".shake"); if (fig) void play(fig); }
+    if (justDrawn) {
+      const fig = this.main.querySelector<HTMLElement>(".shake");
+      if (fig) {
+        // Bring the drum into view first, so the person sees the draw rather than its result.
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!still) for (const b of fig.querySelectorAll<HTMLElement>(".slot.taken .ball, .bench-balls .ball")) b.style.opacity = "0";
+        const r = fig.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) fig.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+        window.setTimeout(() => void play(fig), 350);
+      }
+    }
     if (phase === "drawn") void this.openRollCall();
   }
 
@@ -192,7 +203,7 @@ export class WeekScreen {
               : null,
             !canAct && v.steps.length ? h("p.note", "To enter or change anything, open this game in the Polkadot app. Here you can watch it live.") : null,
           ),
-          s ? h("section.panel.shake-panel", { "aria-labelledby": "court-title" },
+          s && s.phase !== "cancelled" ? h("section.panel.shake-panel", { "aria-labelledby": "court-title" },
             h("div.panel-head",
               h("h2#court-title", s.phase === "drawn" || s.phase === "settled" ? "Who's playing" : "The draw"),
               (s.phase === "drawn" || s.phase === "settled") && s.drawBlock > 0
@@ -219,7 +230,7 @@ export class WeekScreen {
     const demo = this.o.demo!;
     const next = demo.nextSkip(s);
     return h("div.demo-bar", { role: "region", "aria-label": "Demo controls" },
-      h("p", h("strong", "Demo"), " · You're Sam, a regular at Maria's Tuesday volleyball. € stands in for PAS."),
+      h("p", h("strong", "Demo"), " · You're Sam, new to Maria's Tuesday volleyball. € stands in for PAS."),
       h("div.row",
         next ? h("button.btn.small", { type: "button", "data-focus": "skip", onclick: () => { demo.skipTo(next.to); this.sig = ""; void this.refresh(); } }, next.label) : null,
         h("a.btn.quiet.small", { href: "#demo" }, "Start over")));
@@ -227,12 +238,25 @@ export class WeekScreen {
 
   private orderPanel(v: WeekView): HTMLElement {
     const s = v.session!;
+    if (s.phase === "cancelled") {
+      const had = v.order.filter((e) => e.status !== "left" && e.status !== "forfeited");
+      return h("section.panel", { "aria-labelledby": "order-title" },
+        h("h2#order-title", "Who had entered"),
+        h("p.panel-lede", "Every fee went back to its owner to collect, and nobody's missed weeks changed."),
+        had.length === 0 ? h("p.empty", "Nobody had entered.") : h("ol.order",
+          had.map((e) => h("li.order-row", { class: e.account === v.mine?.account ? "mine" : "" },
+            h("span.order-who", h("strong", e.nick), e.account === v.mine?.account ? h("span.you-tag", "You") : null),
+            h("span.order-status", { class: "tag st-left" }, "Refunded")))));
+    }
     const ranked = s.phase === "drawn" || s.phase === "settled";
     const rows = v.order.filter((e) => ranked ? e.rank > 0 : e.status === "entered");
     const sorted = ranked ? rows : [...rows].sort((a, b) => b.missesBefore - a.missesBefore || a.index - b.index);
     return h("section.panel", { "aria-labelledby": "order-title" },
       h("h2#order-title", ranked ? "Why everyone is where they are" : "Who's entered"),
-      !ranked ? h("p.panel-lede", v.live > v.places
+      ranked && s.drawBlock > 0 ? h("p.panel-lede", `Whoever missed the most weeks in a row goes first. Everyone else is sorted by a ticket made from the hash of block #${s.drawBlock.toLocaleString("en")}, lowest first.`) : null,
+      !ranked ? h("p.panel-lede", v.live > v.places && (s.phase === "sealed" || this.b!.now() >= s.closesAt)
+        ? `Entries are closed with more than there are places. Whoever missed the most weeks in a row goes first; the sealed Paseo block decides the rest.`
+        : v.live > v.places
         ? `More have entered than there are places. When entries close, whoever missed the most weeks in a row goes first; a draw on a Paseo block decides the rest. Entering early changes nothing.`
         : `Everyone who's entered so far fits. Entering early changes nothing: if more enter than fit, the draw decides, with whoever missed out last time first.`) : null,
       sorted.length === 0 ? h("p.empty", "Nobody yet.") : h("ol.order", { class: ranked ? "ranked" : "" },
@@ -283,7 +307,11 @@ export class WeekScreen {
     const e = v.mine;
     const bits: Node[] = [];
     if (!d.me) {
-      bits.push(h("p", this.ctx.inHost ? "Connecting to your Polkadot account…" : "You're watching. Open this game in the Polkadot app to take part."));
+      bits.push(this.ctx.inHost && !this.waitedForAccount()
+        ? h("p", { "data-connecting": "" }, "Connecting to your Polkadot account…")
+        : h("p", this.ctx.inHost ? "You're watching. Sign in with your Polkadot account to enter or drop out." : "You're watching. Open this game in the Polkadot app to take part."));
+    } else if (s?.phase === "cancelled" && e && e.status !== "left" && e.status !== "forfeited") {
+      bits.push(h("p.mine-status", "This week was called off, so your fee came back to you to collect."));
     } else if (!e || e.status === "left") {
       bits.push(h("p", s && s.phase !== "settled" && s.phase !== "cancelled" ? "You haven't entered this week." : "Nothing of yours this week."));
     } else {
@@ -299,7 +327,7 @@ export class WeekScreen {
       }
     }
     if (d.credit > 0n) bits.push(h("p.credit", `${money(d.credit, this.cur)} is waiting for you to collect.`));
-    const remindable = s && e && (e.status === "in" || e.status === "waiting") && this.b!.now() < s.startsAt - 3600;
+    const remindable = s && s.phase !== "cancelled" && e && (e.status === "in" || e.status === "waiting") && this.b!.now() < s.startsAt - 3600;
     return h("section.side-card.mine", { "aria-labelledby": "mine-title" },
       h("h2#mine-title", "You"),
       bits,
@@ -342,7 +370,7 @@ export class WeekScreen {
         h("span", h("span.sr-only", ok === null ? "Not checked: " : ok ? "Passed: " : "Failed: "), text))));
       announce(items.every(([ok]) => ok !== false) ? "The draw checks out." : "Something in the draw doesn't match.");
     };
-    return h("section.side-card.check", { "aria-labelledby": "check-title" },
+    return h("section.side-card.verify", { "aria-labelledby": "check-title" },
       h("h2#check-title", "Check the draw yourself"),
       h("p.small", "Your device works out every ticket again from what's on Paseo. Nobody, the organiser included, could pick the order."),
       out,
@@ -358,17 +386,18 @@ export class WeekScreen {
       h("p.small", this.ctx.inHost
         ? "Fair Shake has a room for this game in the Polkadot app's Chats. It posts when something changes, and you can enter, pay, drop out or say you're on your way from there."
         : "In the Polkadot app, Fair Shake keeps a room for this game in Chats, with buttons to enter, pay and drop out. It says things like:"),
-      posts.length ? h("ol.bubbles", posts.map((p) => h("li.bubble", h("p", p.text), p.actions.length ? h("p.bubble-actions", { "aria-label": "Buttons in the chat" }, p.actions.slice(0, 3).map((a) => h("span", a.title))) : null))) : null,
+      posts.length ? h("ol.bubbles", posts.map((p, i) => h("li.bubble", h("p", p.text), p.actions.length && i === posts.length - 1 ? h("p.bubble-actions", { "aria-label": "Buttons in the chat" }, p.actions.slice(0, 3).map((a) => h("span", a.title))) : null))) : null,
     );
   }
 
   private shareCard(v: WeekView): HTMLElement {
     const d = this.data!;
-    const link = `${SITE_URL}#g=${d.game.id}`;
+    // The demo's game lives only in this tab, so its card shares the demo, not a real game number.
+    const link = this.o.demo ? `${SITE_URL}#demo` : `${SITE_URL}#g=${d.game.id}`;
     const past = d.weeks.filter((w) => w !== d.session?.id).slice(-4).reverse();
     return h("section.side-card.share", { "aria-labelledby": "share-title" },
-      h("h2#share-title", "Invite the group"),
-      h("p.small", "Anyone with this link can see the game and, in the Polkadot app, enter."),
+      h("h2#share-title", this.o.demo ? "Share the demo" : "Invite the group"),
+      h("p.small", this.o.demo ? "A real game gets its own link to send the group. This one opens the demo." : "Anyone with this link can see the game and, in the Polkadot app, enter."),
       h("div.copy-row", h("code.link", link), h("button.btn.small", { type: "button", "data-focus": "copy", onclick: async () => toast((await copy(link)) ? "Link copied" : "Couldn't copy. Select the link instead.", "info") }, "Copy")),
       !this.o.demo && past.length ? h("nav.weeks", { "aria-label": "Other weeks" }, h("p.small", "Other weeks"), h("ul", past.map((w) => h("li", h("a", { href: `#g=${d.game.id}&w=${w}` }, `Week ${d.weeks.indexOf(w) + 1}`))),
         this.o.weekId ? h("li", h("a", { href: `#g=${d.game.id}` }, "This week")) : null)) : null,
@@ -376,8 +405,14 @@ export class WeekScreen {
     );
   }
 
+  /** Inside a host with no account after a few seconds: the person isn't signed in. */
+  private waitedForAccount(): boolean {
+    return !this.data?.me && Date.now() - this.opened > 6000;
+  }
+
   private ticker() {
     if (!this.b) return;
+    if (this.ctx.inHost && !this.o.demo && this.waitedForAccount() && this.main.querySelector("[data-connecting]")) { this.sig = ""; this.render(false); return; }
     const now = this.b.now();
     for (const el of this.main.querySelectorAll<HTMLElement>("[data-at]")) el.textContent = inWords(Number(el.dataset.at) - now);
     const v = this.view;
@@ -415,6 +450,7 @@ export class WeekScreen {
     const playing = d.entries.filter((e) => e.status === "in");
     const mine = playing.some((e) => e.account === d.me);
     const canSay = mine && (!!this.o.demo || !!this.rc);
+    const myMark = d.me ? this.marks.get(d.me)?.signal ?? null : null;
     const groups: [string, (m: Mark | undefined) => boolean][] = [
       ["Here", (m) => m?.signal === "here"], ["On the way", (m) => m?.signal === "omw" || m?.signal === "late"],
       ["Can't make it", (m) => m?.signal === "out"], ["Not heard from", (m) => !m],
@@ -433,10 +469,10 @@ export class WeekScreen {
       })),
       canSay ? h("div.rc-say", h("p.small", "Tell the others:"),
         h("div.row",
-          h("button.btn.small", { type: "button", "data-focus": "rc-omw", onclick: () => say("omw") }, SIGNAL_WORDS.omw),
-          h("button.btn.small", { type: "button", "data-focus": "rc-late", onclick: () => say("late", 15) }, "Running late, 15 min"),
-          h("button.btn.small", { type: "button", "data-focus": "rc-here", onclick: () => say("here") }, SIGNAL_WORDS.here),
-          h("button.btn.quiet.small", { type: "button", "data-focus": "rc-out", onclick: () => say("out") }, SIGNAL_WORDS.out)),
+          h("button.btn.small", { type: "button", "data-focus": "rc-omw", "aria-pressed": String(myMark === "omw"), onclick: () => say("omw") }, SIGNAL_WORDS.omw),
+          h("button.btn.small", { type: "button", "data-focus": "rc-late", "aria-pressed": String(myMark === "late"), onclick: () => say("late", 15) }, "Running late, 15 min"),
+          h("button.btn.small", { type: "button", "data-focus": "rc-here", "aria-pressed": String(myMark === "here"), onclick: () => say("here") }, SIGNAL_WORDS.here),
+          h("button.btn.quiet.small", { type: "button", "data-focus": "rc-out", "aria-pressed": String(myMark === "out"), onclick: () => say("out") }, SIGNAL_WORDS.out)),
         h("p.small", "Can't make it here only tells the others. To give your place to whoever's waiting, use Can't make it above."))
         : mine ? h("p.small", "Open this game in the Polkadot app to tell the others.") : null,
     );
@@ -574,7 +610,7 @@ export class WeekScreen {
       h("span", h("strong", String(i + 1)), " ", label)));
     const el = h("div.sheet-form",
       h("label.field", { for: "f-nick" }, h("span.field-label", "Your name, as the others know you"), nick),
-      h("fieldset.field", h("legend.field-label", "How do you play?"), h("div.levels", radios), h("p.field-help", "Only used to make the teams even. Nobody sees it but the team split.")),
+      h("fieldset.field", h("legend.field-label", "How do you play?"), h("div.levels", radios), h("p.field-help", "Only used to make the teams even. It shows beside your name in the team split, and like every entry it is public on Paseo.")),
       this.data!.game.personOnly ? h("p.field-help.person", "This game gives one place per person. The Polkadot app proves you're a verified person without saying who you are, and the same person can't enter twice from another account.") : null);
     return { el, nick: () => nick.value.trim(), level: () => level };
   }

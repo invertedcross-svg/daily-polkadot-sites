@@ -31,18 +31,20 @@ export class CreateScreen {
     const fee = h("input#c-fee", { type: "text", inputMode: "decimal", value: "0", "aria-describedby": "e-fee h-fee" });
     const person = h("input#c-person", { type: "checkbox" });
     const kick = h("input#c-kick", { type: "datetime-local", value: local(t), required: true, "aria-describedby": "e-kick" });
-    const close = h("select#c-close", ["2", "6", "12", "24", "48"].map((v) => h("option", { value: v, selected: v === "24" }, `${v} hours before kick-off`)));
-    const cut = h("select#c-cut", ["1", "2", "4", "8", "24"].map((v) => h("option", { value: v, selected: v === "4" }, `${v} hours before kick-off`)));
+    const close = h("select#c-close", ["2", "6", "12", "24", "48"].map((v) => h("option", { value: v, selected: v === "24" }, `${v} hours before`)));
+    const cut = h("select#c-cut", ["1", "2", "4", "8", "24"].map((v) => h("option", { value: v, selected: v === "4" }, `${v} ${v === "1" ? "hour" : "hours"} before`)));
     const promiseLine = h("p.small.promise-line");
     const updatePromise = () => {
       const c = Number(cap.value);
-      promiseLine.textContent = Number.isInteger(c) && c >= 2 ? `${promise(c + 3, c)} (with ${c + 3} regulars)` : "";
+      promiseLine.textContent = Number.isInteger(c) && c >= 2 ? `For example, ${promise(c + 3, c).charAt(0).toLowerCase()}${promise(c + 3, c).slice(1)}` : "";
     };
     cap.addEventListener("input", updatePromise);
     updatePromise();
 
     const errors: Record<string, HTMLElement> = { title: err("e-title"), cap: err("e-cap"), fee: err("e-fee"), kick: err("e-kick") };
     const inputs: Record<string, HTMLElement> = { title, cap, fee, kick };
+    // Clear a field's error as soon as it is edited, so a fixed field stops looking wrong.
+    for (const k of Object.keys(inputs)) inputs[k].addEventListener("input", () => { errors[k].hidden = true; inputs[k].removeAttribute("aria-invalid"); });
 
     const read = (): Form | null => {
       for (const k of Object.keys(errors)) { errors[k].hidden = true; inputs[k].removeAttribute("aria-invalid"); }

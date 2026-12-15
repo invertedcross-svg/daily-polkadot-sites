@@ -6,7 +6,7 @@ export default {
   description: "Fair sign-ups for weekly drop-in games: no racing for spots, whoever missed out goes first next week, fees held and refunded automatically, and balanced teams.",
   icon: { path: "./icon.png", format: "png" },
   executables: [
-    { kind: "app", path: "./dist", appVersion: [1, 0, 0] },
-    { kind: "worker", path: "./dist-worker", appVersion: [1, 0, 0], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
+    { kind: "app", path: "./dist", appVersion: [1, 0, 1] },
+    { kind: "worker", path: "./dist-worker", appVersion: [1, 0, 1], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
   ],
 };

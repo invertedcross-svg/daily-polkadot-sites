@@ -59,6 +59,8 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
 .nav-link:hover { color: var(--ink); text-decoration: underline; }
 @media (max-width: 560px) { .nav-link { display: none; } }
 @media (max-width: 400px) { .brand span { display: none; } }
+.brand { white-space: nowrap; }
+@media (max-width: 560px) { .mode-more { display: none; } }
 
 /* ---------------------------------------------------------------- buttons */
 .btn {
@@ -239,7 +241,7 @@ input::placeholder { color: var(--ink-3); opacity: 0.85; }
 .checks .bad .check-mark { background: var(--err); color: var(--card); }
 .seed { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--s3); margin: 0; font-size: var(--t-xs); color: var(--ink-3); }
 .seed dd { margin: 0; overflow-wrap: anywhere; }
-.check .btn { justify-self: start; }
+.verify .btn { justify-self: start; }
 .bubbles { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
 .bubble { background: var(--court-wash); border-radius: var(--radius-m) var(--radius-m) var(--radius-m) 4px; padding: var(--s3); font-size: var(--t-s); display: grid; gap: var(--s2); }
 .bubble-actions { display: flex; flex-wrap: wrap; gap: var(--s1); }
@@ -372,3 +374,4 @@ dialog.sheet::backdrop { background: oklch(20% 0.02 255 / 0.45); backdrop-filter
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
+.rc-say .btn[aria-pressed="true"] { background: var(--volt); color: var(--on-volt); border-color: var(--on-volt); }

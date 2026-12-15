@@ -73,10 +73,10 @@ The whole product is a promise about fairness and money between people who don't
 
 ## Scenario
 
-Maria runs Tuesday volleyball at Marsa Sports Complex, court 2, 19:00: 12 places, two teams, €6 each (6 PAS on Paseo). Sixteen people want to play. The demo plays this week.
+Maria runs Tuesday volleyball at Marsa Sports Complex, court 2, 19:00: 12 places, two teams, €6 each (6 PAS on Paseo). Sixteen people want to play. The demo plays a week like it with fourteen in the draw. The block hash decides who lands where, so in the demo Sam may get a place or land on the waiting list.
 
 - **Thursday, 20:00.** Maria opens next Tuesday's entries in Fair Shake: closes Sunday 21:00, drop-outs refunded until Monday 18:00. The game's room in Chats posts "Entries are open for Tuesday" with an Enter button.
-- **Friday, 08:40.** Sam, new to the group, taps Enter in the chat on the bus, picks "Some experience" and pays the €6 in one confirm card. Without Fair Shake the list would have filled in the first minute on Thursday night and Sam would never have seen it.
+- **Friday, 08:40.** Sam, new to the group, taps Enter in the chat on the bus, picks "Solid" and pays the €6 in one confirm card. Without Fair Shake the list would have filled in the first minute on Thursday night and Sam would never have seen it.
 - **Saturday.** Sixteen people have entered for 12 places. The ones who missed out last week are marked "first in line" on the page.
 - **Sunday, 21:00.** Entries close and the draw is sealed to a Paseo block two ahead. Luca presses "Shake": the balls leave the drum in order, last week's unlucky ones first, then by ticket. Sam lands on the waiting list this time. Everyone gets their own line in the chat. Luca opens "Check the draw yourself" and sees the block hash, every ticket and why each person sits where they do.
 - **Tuesday, 13:00.** Kurt's knee is sore and he drops out, then two more people can't make it. Each place goes straight to the next person waiting, and one of them is Sam. The person who takes each place paid when they entered, so Kurt's €6 goes back to his balance even though it's past the refund cutoff. Without Fair Shake, Maria would be texting the next name and refunding by bank transfer.

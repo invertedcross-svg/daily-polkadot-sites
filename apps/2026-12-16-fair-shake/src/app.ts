@@ -68,7 +68,12 @@ export async function boot(root: HTMLElement) {
       list.unshift(id);
       await store.set("follow", list.slice(0, 12));
     },
-    setMode: (text, kind = "view") => { mode.textContent = text; mode.dataset.kind = kind; mode.hidden = !text; },
+    setMode: (text, kind = "view") => {
+      // "Demo: nothing goes on chain" -> "Demo" plus a tail that narrow screens hide.
+      const [head, tail] = text.split(/(?=: )/);
+      mode.replaceChildren(head ?? "", ...(tail ? [Object.assign(document.createElement("span"), { className: "mode-more", textContent: tail })] : []));
+      mode.dataset.kind = kind; mode.hidden = !text;
+    },
   };
 
   // No sign-in on load: the host's permission prompt waits until a screen needs the signer.

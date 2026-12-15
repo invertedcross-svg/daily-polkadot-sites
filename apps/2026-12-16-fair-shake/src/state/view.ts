@@ -129,7 +129,7 @@ export function week(i: WeekInput): WeekView {
   if (s.phase === "open") {
     if (now < s.closesAt) {
       headline = `${live} in the draw for ${places} places`;
-      detail = live <= places ? `Everyone who enters before entries close gets a place so far.` : `If more than ${places} enter, whoever missed the most weeks goes first, then a draw on Paseo decides.`;
+      detail = live <= places ? `Everyone who enters before entries close gets a place so far.` : `More have entered than there are places, so whoever missed the most weeks goes first and a draw on Paseo decides the rest.`;
       next = { label: "Entries close", at: s.closesAt };
       if (canEnter) steps.push({ id: "enter", title: `Enter${feeWords}`, words: fee > 0n ? `Puts you in this week's draw. ${money(fee, cur)} is held by the Fair Shake contract: it goes to the organiser only if you play, and comes back to you if you don't get a place.` : "Puts you in this week's draw.", money: fee });
       if (myStatus === "entered") steps.push({ id: "leave", title: "Drop out", words: "", quiet: true });
@@ -159,7 +159,8 @@ export function week(i: WeekInput): WeekView {
       steps.push({ id: "settle", title: "Settle the week", words: "Anyone can do this. Fees for the places played go to the organiser; everyone else gets theirs back." });
     }
     if (myStatus === "in" && now >= s.startsAt - 3 * HOUR && now < s.startsAt + 2 * HOUR) {
-      steps.push({ id: "rollcall", title: "Say if you're on your way", words: "Tells the others if you're on your way, running late, here, or can't make it after all." });
+      // On game day the everyday act is saying you're coming, so it leads; dropping out comes second.
+      steps.unshift({ id: "rollcall", title: "Say if you're on your way", words: "Tells the others if you're on your way, running late, here, or can't make it after all." });
     }
   }
   for (const st of steps) if (st.id === "leave") st.words = leaveWords({ session: s, mine, order, game: g }, now, cur);

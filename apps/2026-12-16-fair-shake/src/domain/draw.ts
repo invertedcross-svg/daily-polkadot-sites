@@ -57,5 +57,5 @@ export const longestWait = (entrants: number, places: number): number =>
 export function reason(r: Ranked, places: number): string {
   const weeks = r.misses === 1 ? "1 week" : `${r.misses} weeks`;
   if (r.misses > 0) return `Missed ${weeks} in a row, so ahead of anyone who missed fewer`;
-  return r.rank <= places ? "In on the ticket" : "Ticket further back";
+  return r.rank <= places ? "Ticket low enough for a place" : "Ticket after the last place";
 }
