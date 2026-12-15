@@ -1,0 +1,104 @@
+/* Room Draw design tokens: "Madori", after the floor plans on Japanese estate-agent flyers.
+   Washi paper, ink line work, Shinbashi teal for actions, an umber seal for prices and a
+   pastel tint per room. Dark mode is a night blueprint. Colours in OKLCH. */
+
+:root {
+  color-scheme: light;
+
+  /* paper and ink */
+  --paper: oklch(96.4% 0.013 85);
+  --paper-2: oklch(93.6% 0.017 84);
+  --card: oklch(98.6% 0.007 85);
+  --ink: oklch(24% 0.018 220);
+  --ink-2: oklch(41% 0.02 220);
+  --ink-3: oklch(52% 0.018 220);
+  --line: oklch(24% 0.018 220 / 0.9);
+  --line-soft: oklch(24% 0.018 220 / 0.16);
+  --grid: oklch(48% 0.05 215 / 0.075);
+
+  /* action and seal */
+  --teal: oklch(47.5% 0.085 200);
+  --teal-strong: oklch(40% 0.08 200);
+  --teal-wash: oklch(91% 0.035 195);
+  --on-teal: oklch(98.5% 0.01 195);
+  --umber: oklch(44% 0.075 55);
+  --umber-wash: oklch(91% 0.03 60);
+  --ok: oklch(46% 0.09 150);
+  --warn: oklch(52% 0.12 70);
+  --err: oklch(48% 0.15 28);
+  --err-wash: oklch(93% 0.035 28);
+
+  /* six room tints */
+  --r0: oklch(88% 0.055 15);   /* sakura */
+  --r1: oklch(89% 0.06 130);   /* matcha */
+  --r2: oklch(88% 0.05 235);   /* sora */
+  --r3: oklch(91% 0.075 90);   /* kincha */
+  --r4: oklch(87% 0.05 300);   /* fuji */
+  --r5: oklch(88% 0.065 55);   /* kaki */
+  --r6: oklch(89% 0.04 185);   /* asagi */
+  --r7: oklch(87% 0.03 260);   /* nezumi */
+
+  /* type: Dela Gothic One for the flyer voice, Archivo for everything you read */
+  --display: "Dela Gothic One", "Archivo Variable", system-ui, sans-serif;
+  --text: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --t-xs: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
+  --t-s: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --t-m: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --t-l: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --t-xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
+  --t-xxl: clamp(2.25rem, 1.7rem + 2.8vw, 4rem);
+
+  /* 4px spacing scale */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+  --wall: 3px;
+  --hairline: 1px;
+
+  --shadow-1: 0 1px 0 oklch(24% 0.018 220 / 0.06), 0 1px 3px oklch(24% 0.018 220 / 0.06);
+  --shadow-2: 0 2px 0 oklch(24% 0.018 220 / 0.05), 0 10px 28px -8px oklch(24% 0.018 220 / 0.22);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --fast: 150ms;
+  --base: 220ms;
+  --slow: 380ms;
+
+  --page: 1120px;
+  --tap: 44px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: oklch(20.5% 0.035 240);
+  --paper-2: oklch(24% 0.04 240);
+  --card: oklch(23.5% 0.038 240);
+  --ink: oklch(94% 0.015 215);
+  --ink-2: oklch(82% 0.025 215);
+  --ink-3: oklch(73% 0.03 215);
+  --line: oklch(86% 0.06 210 / 0.9);
+  --line-soft: oklch(86% 0.06 210 / 0.2);
+  --grid: oklch(80% 0.07 210 / 0.07);
+  --teal: oklch(78% 0.1 195);
+  --teal-strong: oklch(84% 0.09 195);
+  --teal-wash: oklch(32% 0.05 205);
+  --on-teal: oklch(20% 0.04 220);
+  --umber: oklch(80% 0.09 60);
+  --umber-wash: oklch(32% 0.04 60);
+  --ok: oklch(80% 0.12 150);
+  --warn: oklch(83% 0.12 80);
+  --err: oklch(76% 0.13 28);
+  --err-wash: oklch(31% 0.06 28);
+  --r0: oklch(38% 0.06 15);
+  --r1: oklch(38% 0.06 130);
+  --r2: oklch(38% 0.06 235);
+  --r3: oklch(40% 0.06 90);
+  --r4: oklch(38% 0.06 300);
+  --r5: oklch(39% 0.06 55);
+  --r6: oklch(38% 0.05 185);
+  --r7: oklch(37% 0.035 260);
+  --shadow-1: 0 1px 0 oklch(0% 0 0 / 0.25);
+  --shadow-2: 0 12px 30px -10px oklch(0% 0 0 / 0.6);
+}
