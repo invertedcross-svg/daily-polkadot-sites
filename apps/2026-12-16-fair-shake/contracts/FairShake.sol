@@ -376,10 +376,9 @@ contract FairShake {
     // ----------------------------------------------------------------- internal
 
     function _enter(Session storage s, uint256 sid, bytes32 key, string calldata nick, uint8 level) internal {
-        Game storage g = games[s.gameId];
         uint256 nl = bytes(nick).length;
         if (nl == 0 || nl > 24 || level == 0 || level > 5) revert BadInput();
-        if (msg.value != uint256(g.fee)) revert WrongFee();
+        if (msg.value != uint256(games[s.gameId].fee)) revert WrongFee();
         Phase p = s.phase;
         if (p == Phase.Open) {
             if (block.timestamp >= s.closesAt) revert TooLate();
@@ -390,25 +389,43 @@ contract FairShake {
         } else {
             revert WrongState();
         }
-        Entry[] storage list = entries[sid];
         uint256 back = slotOfAccount[sid][msg.sender];
         if (back != 0) {
-            // changed your mind before the draw: come back in on the same entry
-            Entry storage b = list[back - 1];
-            if (p != Phase.Open || b.status != Status.Left || b.key != key) revert AlreadyEntered();
-            b.paid = uint128(msg.value);
-            b.level = level;
-            b.nick = nick;
-            b.status = Status.Entered;
-            s.acc = keccak256(abi.encodePacked(s.acc, key, msg.sender));
-            emit Entered(sid, back - 1, key);
+            _comeBack(s, sid, back - 1, key, nick, level, p);
             return;
         }
         if (slotOfKey[sid][key] != 0) revert AlreadyEntered();
-        if (list.length >= MAX_ENTRIES) revert Full();
+        if (entries[sid].length >= MAX_ENTRIES) revert Full();
+        uint256 i = _push(s, sid, key, nick, level);
+        if (p == Phase.Open) {
+            entries[sid][i].status = Status.Entered;
+        } else {
+            _seatLate(s, sid, i, key);
+        }
+        emit Entered(sid, i, key);
+    }
 
+    /// Changed your mind before the draw: come back in on the same entry.
+    function _comeBack(Session storage s, uint256 sid, uint256 i, bytes32 key, string calldata nick, uint8 level, Phase p)
+        internal
+    {
+        Entry storage b = entries[sid][i];
+        if (p != Phase.Open || b.status != Status.Left || b.key != key) revert AlreadyEntered();
+        b.paid = uint128(msg.value);
+        b.level = level;
+        b.nick = nick;
+        b.status = Status.Entered;
+        s.acc = keccak256(abi.encodePacked(s.acc, key, msg.sender));
+        emit Entered(sid, i, key);
+    }
+
+    function _push(Session storage s, uint256 sid, bytes32 key, string calldata nick, uint8 level)
+        internal
+        returns (uint256 i)
+    {
+        Entry[] storage list = entries[sid];
         list.push();
-        uint256 i = list.length - 1;
+        i = list.length - 1;
         Entry storage e = list[i];
         e.account = msg.sender;
         e.key = key;
@@ -419,23 +436,21 @@ contract FairShake {
         slotOfKey[sid][key] = i + 1;
         slotOfAccount[sid][msg.sender] = i + 1;
         s.acc = keccak256(abi.encodePacked(s.acc, key, msg.sender));
+    }
 
-        if (p == Phase.Open) {
-            e.status = Status.Entered;
+    /// After the draw: a free place goes straight to the latecomer, else the end of the queue.
+    function _seatLate(Session storage s, uint256 sid, uint256 i, bytes32 key) internal {
+        Entry storage e = entries[sid][i];
+        uint8[] storage ord = order[sid];
+        ord.push(uint8(i));
+        e.rank = uint8(ord.length);
+        if (s.inCount < games[s.gameId].capacity) {
+            e.status = Status.In;
+            s.inCount++;
+            misses[s.gameId][key] = 0;
         } else {
-            // after the draw: a free place goes straight to the latecomer, else the end of the queue
-            uint8[] storage ord = order[sid];
-            ord.push(uint8(i));
-            e.rank = uint8(ord.length);
-            if (s.inCount < g.capacity) {
-                e.status = Status.In;
-                s.inCount++;
-                misses[s.gameId][key] = 0;
-            } else {
-                e.status = Status.Waiting;
-            }
+            e.status = Status.Waiting;
         }
-        emit Entered(sid, i, key);
     }
 
     /// Tickets every entry still in and sorts them: misses descending, then ticket ascending.

@@ -119,5 +119,11 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/foundry-rs/forge-std lib/forge-std
           forge --version
-          forge test -vv --gas-report | tee forge.txt
+          set +e
+          forge test -vv --gas-report > forge.txt 2>&1
+          code=$?
+          set -e
+          cat forge.txt
           { echo "### Contract tests"; echo '```'; tail -80 forge.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          # a pipe into tee used to hide a failed compile or test here
+          exit $code
