@@ -2,7 +2,7 @@
 
 Every day one new product ships to the Paseo testnet and is announced with its link. It runs inside the Polkadot app (the TrUAPI host), is published on the Paseo bulletin chain and is served at `https://<label>.paseo.li`.
 
-**The bar: products, not toys.** Each site is a researched answer to a real problem for a named kind of person, built with the care of a design-led product studio, and it uses the Polkadot stack the way only this stack allows: several of its technologies working together, and where it makes sense, building on what earlier sites put on chain. Someone who has never heard of Polkadot should want to use it next week; someone who builds on Polkadot should want to read its source.
+**The bar: products, not toys.** Each site is a researched answer to a real problem for a named kind of person, built with the care of a design-led product studio, and it uses the Polkadot stack the way only this stack allows: several of its technologies working together, and where it makes sense, building on what earlier sites put on chain. Someone who has never heard of Polkadot should want to use it next week; someone who builds on Polkadot should want to read its source. "The bar, made concrete" below turns this into tests a site passes or fails.
 
 Quality beats speed. A build may take the whole day, or carry over into a second session, as long as nothing ships before the review gate in section 7 passes. If scope must shrink, cut features, never craft or tests.
 
@@ -12,13 +12,84 @@ Reference implementation: `apps/2026-12-15-room-draw` (the first site built to t
 
 ---
 
+## The bar, made concrete
+
+"Impressive" is not a check, so this section turns it into checks. Read it before you pick an idea, and again before you ship. A site that fails any toy test, or misses any minimum below, does not ship that day: cut scope and keep the bar.
+
+### Toy tests: any one of these fails the site
+1. **The contract is a database.** Taking Paseo away and storing the same rows on a server would change nothing for the person (a contract that only saves strings, a counter, a list of names).
+2. **One person can use all of it alone.** Unless the product is plainly single-person (a habit, a journal), its core moment needs at least two people acting, and the site must show what the others did.
+3. **The tie is only a link.** Opening another site's URL, or naming it in the copy, is not an ecosystem tie (see the tie ladder below).
+4. **The demo is the product.** If the only way to see the core moment is demo mode, because the real flow stops at "coming soon" or an unhandled host error, the site is a mock-up.
+5. **No hard part.** Nothing in `src/domain` would take a strong engineer more than an hour, and nothing is property-tested.
+6. **Nobody would come back.** You can't name the moment next week or next month when the person opens it again (a deadline, someone else's turn, a reveal, a renewal, a reminder).
+7. **It looks like a template.** Default component styling, a centred card on a plain background, stock icons, or a layout that is the phone layout stretched to 1280px.
+
+### The five minimums
+Each is written up with evidence in the app's `REVIEW.md` (section 6), and CI checks what it can (section 7).
+
+| Bar | The minimum | Evidence |
+|---|---|---|
+| **Useful** | A named person, a real moment and a tool it replaces. A **week-in-the-life scenario** in `PRODUCT.md`: three or more named people, what each does on which day, and what would have gone wrong without the site. The demo plays this same scenario with realistic data (real-sounding names, amounts in a real currency, a believable place), never "Alice, Bob, test". | `PRODUCT.md` "Scenario"; demo data matches it |
+| **Deep** | At least **two** items from the depth menu below, each doing work the person feels. | `site.json` `bar.depth`; tests and code CI can find |
+| **Connected** | At least **level 2** on the tie ladder with a site already on Paseo, plus at least one view designed for a named future site and listed in `ECOSYSTEM.md`. | `site.json` `bar.tie`; the other site's contract address in `src/` |
+| **Technical** | Pure domain logic with property tests for every invariant the product promises; a state machine whose every transition and failure has a test; a contract (when there is one) with a Foundry test for every external function, every custom error and every attack in section 4b; every untested host capability behind an adapter with a timeout and a fallback. | CI test output; `REVIEW.md` "Invariants" lists each promise and the test that checks it |
+| **Polished** | Every item of the polish list below, checked in the live review on phone and desktop, light and dark. | `REVIEW.md` "Polish" with a line of evidence each |
+
+### The depth menu (pick at least two)
+| Id | What it is | Counts only if | Examples |
+|---|---|---|---|
+| `algorithm` | A real algorithm with a stated guarantee | It is in `src/domain`, cited (paper, standard or well-known method) and its guarantee is a `fast-check` property | Envy-free rent division (Room Draw), stable matching, fair scheduling, ranked-choice counting, route or seating optimisation, conflict-free merging |
+| `crypto` | Cryptography that protects people | It changes what someone else can see or do: hiding, sealing, proving, gating | Commit-reveal, AES-GCM with a key that lives only in the link, signatures checked on chain, Merkle proofs, ring-VRF personhood proofs |
+| `multiparty` | A shared process with rules code enforces | Three or more phases, deadlines both ways, enforced on chain, and every person can leave without being stuck | Sealed bidding, turn-taking, quorum votes, escrow with release conditions |
+| `realtime` | A live moment between people | Uses the statement store for presence or signals, with a fallback that still works by polling the chain | "Mira is bidding now", live cursors, a shared countdown, "your turn" pings |
+| `composition` | This site's behaviour depends on another site's on-chain state | Tie level 3 or 4 (below) | Only members of a settled Room Draw can join; a poll whose voters are an Arrivals board |
+| `storage` | Files or media kept on Bulletin, with a pointer in a contract | Content is fetched by CID and verified; renewal or expiry is handled in the interface | Photos, receipts, recordings, long documents |
+| `identity` | Personhood or usernames that change what the site allows | Read from People chain or checked by the personhood precompile | One person one vote, verified-human badges, username lookup instead of addresses |
+| `agent` | Software that acts for a person within limits they set | Limits are enforced by a contract or a signed mandate, and every action leaves a receipt the person can read | Patterns in `lovelaced/mandate` (mandates and receipts) and `polkadot-chat-agents` (bots in chat rooms with custom cards); see `docs/research/prototypes.md` |
+
+### The tie ladder
+| Level | What it means | Counts as the minimum? |
+|---|---|---|
+| 0 | Mentions another site | No |
+| 1 | Opens another site with a link or `navigateTo` | No |
+| 2 | **Reads** another site's contract and uses the data so the person does less (imports people, dates, places, results) | Yes |
+| 3 | **Composes:** what this site allows depends on another site's state (gates, eligibility, proofs of agreement) | Yes, and counts as `composition` |
+| 4 | **Two-way:** two sites read each other, or both use one shared statement topic, so acting in one changes the other | Yes, and counts as `composition` |
+
+Aim for level 3. Before choosing the idea, read "Ideas for future ties" in `ECOSYSTEM.md`: picking one of them is the fastest way there.
+
+### The polish list
+- **First screen:** says who it is for and what to do in one look on a 390px phone, with the main action visible without scrolling.
+- **Real content everywhere:** no lorem ipsum, no "Item 1"; empty states say what will appear and offer the first action.
+- **Numbers:** tabular figures, a real currency format with the right symbol and grouping, relative times ("in 2 hours") with the exact time on hover or long-press, plural forms right ("1 person", "2 people").
+- **Motion:** the signature interaction animates in the live review; every sheet and toast enters and leaves; nothing jumps when data loads.
+- **Craft details:** a drawn icon and favicon in the look, a `<title>` and description, focus rings designed in the look (not the browser default), designed hover and pressed states, a skeleton that matches the real layout.
+- **Copy:** read every string aloud once; no jargon outside the review sheet; buttons say what will happen.
+- **Dark mode:** designed rather than inverted; images and tints still read.
+- **Edges:** a broken or old link, a full group, a passed deadline, the host missing, a slow network: each has a designed state.
+
+### Worked example: Room Draw (15 Dec 2026) against the bar
+| Bar | How Room Draw clears it | Where it is still thin |
+|---|---|---|
+| Useful | Housemates and trip groups with unequal rooms; replaces the group-chat argument and Spliddit; 19 sourced complaints; scenario with four flatmates in `PRODUCT.md` | Not tried by a real group yet |
+| Deep | `algorithm` (maximin envy-free division, Gal et al. 2016, property-tested to within 1 cent), `crypto` (commit-reveal, link-key AES-GCM, invite gate checked by `ecrecover`), `multiparty` (join, seal, reveal, sign, with deadlines and objections on chain), `realtime` (encrypted presence on the statement store) | Presence is untested inside the host |
+| Connected | Level 2: reads an Arrivals board (`getBoard`, `getEntries`) to fill names, place and deadline; offers `isMember` and `phaseOf` for future sites | Not yet level 3: nothing gates on Arrivals, and no site reads Room Draw yet |
+| Technical | 40 unit and property tests; 29 Foundry tests with two fuzz tests and the attacker list; adapters with timeouts and fakes; demo on the same fakes | Real host signing untested |
+| Polished | Floor plan that becomes the result with hanko stamps; rent ribbon with keyboard and stepper paths; 28 CI screenshots clean; live review fixed a permission prompt on load and wording slips | — |
+
+Room Draw shows the depth to aim for: four depth items, a real algorithm and a real tie. Two depth items and tie level 2 are the floor, not the target; a site that stops at the floor says why in `REVIEW.md`. Room Draw's own `REVIEW.md` and the `bar` block in its `site.json` are the templates to copy.
+
+---
+
 ## 0. Read first (15 minutes)
 
 1. README table: every idea, category and look so far.
 2. [`ECOSYSTEM.md`](ECOSYSTEM.md): every site's contract, the views other sites can read, the links other sites can open, and the shared statement topics. Your site can build on these.
 3. "Known facts" and "Lessons" at the end of this file.
-4. The previous site's critique log, for mistakes not to repeat.
-5. The latest "Probe Paseo" run (`.github/workflows/probe.yml`, runs on any push to `tools/probe/**`): what is live on the Paseo chains today.
+4. The previous site's `REVIEW.md`, for mistakes not to repeat and for the ties it hoped someone would build.
+5. [`docs/research/prototypes.md`](docs/research/prototypes.md): working code from Parity's own app prototypes, `lovelaced/mandate` and `Shawntabrizi/polkadot-chat-agents`. Pick at least one pattern from it you could use, and name it in `PRODUCT.md` under "Stack" (used, or considered and why not).
+6. The latest "Probe Paseo" run (`.github/workflows/probe.yml`, runs on any push to `tools/probe/**`): what is live on the Paseo chains today.
 
 ## 1. Product research and the idea (60 minutes, in `PRODUCT.md`)
 
@@ -35,13 +106,14 @@ Reference implementation: `apps/2026-12-15-room-draw` (the first site built to t
 3. **Teardown (15 min):** run the same two or three key tasks on each alternative (from its site, docs, screenshots and reviews). Record steps, what is effortless, where it fails.
 4. **Complaint mining (15 min):** read low-star App Store or Play reviews, Reddit or forum threads for the top two alternatives. Copy 10 or more complaints in the person's own words (no names), each tagged bug, missing, confusing, trust or cost, with its link.
 5. **Positioning:** "For [person] who [job], [product] is a [category] that [value]. Unlike [main alternative], it [the thing only we do]." Then one paragraph on **why this needs Polkadot**: what the stack makes possible that a normal web app could not, in plain words.
-6. **Scope:** the core action, three to six features each traced to a job story and to a complaint or teardown gap (cut anything that traces to neither), explicit non-goals, and the one number or fact that should be the largest thing on screen.
+6. **Scenario:** a week in the life with the product, in a section called "Scenario": three or more named people, what each does on which day, what they see, and what would have gone wrong without the site. Demo mode plays this exact scenario.
+7. **Scope:** the core action, three to six features each traced to a job story and to a complaint or teardown gap (cut anything that traces to neither), explicit non-goals, and the one number or fact that should be the largest thing on screen.
 
-Checks: job stories, alternatives, teardown, 10+ sourced complaints, positioning and "why Polkadot" written; every feature traces to research.
+Checks: job stories, alternatives, teardown, 10+ sourced complaints, positioning, "why Polkadot" and the scenario written; every feature traces to research; the idea passes every toy test.
 
 ## 2. Stack plan (in `PRODUCT.md`, under "Stack")
 
-Pick the Polkadot capabilities that serve the product. **Use at least three that work together, and at least one tie to the wider ecosystem** (another site's contract or link, a shared statement topic, or a view other sites can build on). For each one write: what it does for the person, the exact package and call, the permission or allowance it needs, and what the site does when it is missing (outside the host, refused, or not supported on this device).
+Pick the Polkadot capabilities that serve the product. **Use at least three that work together, reach at least level 2 on the tie ladder, and cover at least two items of the depth menu** ("The bar, made concrete"). Record the choice in `site.json` under `bar` (section 7 checks it against the code). For each one write: what it does for the person, the exact package and call, the permission or allowance it needs, and what the site does when it is missing (outside the host, refused, or not supported on this device).
 
 | Capability | Status on Paseo (15 Dec 2026) | How (details in `docs/research/polkadot-stack.md`) |
 |---|---|---|
@@ -60,12 +132,26 @@ Pick the Polkadot capabilities that serve the product. **Use at least three that
 | XCM between Paseo chains | Pallet present, routes unverified | Only with a dry run proving the route |
 | Attestations (reputation) | Not ready: no published Paseo address | Deploy your own only if the product needs it |
 
+
+**Combinations that work.** The stack is most impressive when pieces lean on each other. Start from one of these and make it your own:
+
+| Combination | What it gives people | Where it is proven or shown |
+|---|---|---|
+| Contract + commit-reveal + link-key encryption | A sealed, private group decision nobody can peek at or rewrite | Room Draw (`src/domain/codec.ts`, `contracts/RoomDraw.sol`) |
+| Contract for the rules + statement store for the moment | Turns and deadlines enforced on chain, with live "here now" and "your turn" signals | Room Draw presence; `docs/research/prototypes.md` statement-store section |
+| Another site's contract read + this site's gate | Membership or eligibility carried between apps with no sign-up | Room Draw reads Arrivals (level 2); level 3 is open |
+| Bulletin for content + contract for the pointer and the rules | Photos, receipts or documents that a group shares and a contract refers to | `docs/research/prototypes.md` Bulletin section (mandate, chat-agents) |
+| Personhood + contract | One person, one vote or one claim, without collecting identities | Personhood precompile; `docs/research/prototypes.md` |
+| Chat room with custom cards + contract | The product lives inside the Polkadot app's chat, where the group already talks | `registerRoom` in `lovelaced/mandate` (`docs/research/prototypes.md`) |
+| Signed mandate + agent + receipts on the statement store | Software that acts for you inside limits you set, and shows what it did | `lovelaced/mandate` |
+| Notifications scheduled from on-chain deadlines | People come back at the right moment without a server | Room Draw (untested in host) |
+
 Rules:
 - Use a capability only when it makes the product better for the person. Each one used must appear in the interface as something the person understands ("Saved on Paseo", "Only you and Sam can open this"), never as jargon.
 - Every capability marked untested above is a risk: wrap it in an adapter with a timeout, detect support first (`featureSupported`, `isInsideContainer`), and give the person a working path without it. The first site that proves one from inside the Polkadot app records it under Known facts and updates this table.
 - Ask for a permission or allowance at the moment it is needed, after one line explaining why, never on load.
 
-Checks: three or more capabilities working together; one ecosystem tie; each with a fallback; `ECOSYSTEM.md` updated with what this site offers others.
+Checks: three or more capabilities working together; tie level 2 or higher; two or more depth items; a pattern from the prototypes named; each capability with a fallback; `ECOSYSTEM.md` updated with what this site offers others.
 
 ## 3. Design research and design system (in `DESIGN.md` and `src/tokens.css`)
 
@@ -95,7 +181,7 @@ Checks: eight or more sources tied to decisions; tokens file complete for light 
 ### Set-up
 1. Create `apps/<YYYY-MM-DD>-<slug>` by copying the reference implementation's tooling (`package.json` scripts and pins, `tsconfig.json`, `vite.config.ts`, `quality.json`, `contracts/foundry.toml`), then write the new app.
 2. DotNS name: `<slug>-<mon><dd>.paseo`, lowercase letters, digits and hyphens; the part before the final two digits at least 9 characters; ends in exactly two digits.
-3. `site.json` (`name`, `displayName`, `description`), `polkadot-app-deploy.config.ts` (same fields, `icon`, `executables: [{ kind: "app", path: "./dist", appVersion: [1, 0, 0] }]`), and a 256 by 256 PNG icon drawn for the look.
+3. `site.json` (`name`, `displayName`, `description`, and `bar`: `{ "depth": [...], "tie": { "level": 2, "sites": ["<label>"] }, "capabilities": [...] }` with the ids from "The bar, made concrete" and `tools/quality/recipe-check.mjs`; copy the reference's), `polkadot-app-deploy.config.ts` (same fields, `icon`, `executables: [{ kind: "app", path: "./dist", appVersion: [1, 0, 0] }]`), and a 256 by 256 PNG icon drawn for the look.
 
 ### Architecture (must)
 ```
@@ -184,25 +270,36 @@ Use a contract when state is shared between people or rules must be enforced by 
 
 ## 5. Ecosystem ties (must)
 
+- Reach at least level 2 on the tie ladder ("The bar, made concrete"), and say in `PRODUCT.md` why you stopped where you did if it is not level 3.
 - Add the site to `ECOSYSTEM.md`: contract address, the views other sites can read, the hash links other sites can open (`navigateTo("<label>.paseo/#...")`), and any statement topics it publishes (`<slug>/v1/<purpose>/<id>`).
 - Where an earlier site has data this one can use, read it (for example import the people on an Arrivals board), and say so in the interface ("Imported from your Arrivals board").
 - Where this site can hand the person on to another site, do it with the state they need already filled in.
+- Add at least one idea to "Ideas for future ties" in `ECOSYSTEM.md`, naming the view a future site would call, and remove any idea this site has now built.
 
-## 6. Self-review against the musts
+## 6. Self-review in `REVIEW.md`
 
-Go through every "must" in sections 2 to 5 and tick it in the critique log. Fix anything not met now.
+Every site has an `apps/<dir>/REVIEW.md` with these sections, in this order (CI checks the headings and the scores):
+
+1. **Toy tests:** each of the seven, with one line on why the site passes it.
+2. **Minimums:** each of the five bars, with its evidence (file, test name, screenshot state).
+3. **Invariants:** every promise the product makes (for example "the rent always adds up"), and the property test or Foundry test that checks it.
+4. **Musts:** every "must" in sections 2 to 5, ticked, or fixed now.
+5. **Scores:** a table `| Criterion | Score | Evidence |` with a 1 to 5 score for product clarity, visual craft, interaction quality, accessibility, performance, robustness, depth of Polkadot use and ecosystem tie. Anything under 4 gets fixed and scored again.
+6. **Polish:** each item of the polish list, with a line of evidence from the live review.
+7. **Adversarial:** what a hostile and a confused participant could do (section 7, step 4), and how each is handled.
+8. **Untested:** every capability and flow not exercised from inside the Polkadot app.
 
 ## 7. Review gate (must pass before publishing)
 
-1. **CI:** the "Quality checks" run for the final commit is green. Download its `quality-<app>` artifact (`gh api repos/invertedcross-svg/daily-polkadot-sites/actions/runs/<id>/artifacts`, then the `archive_download_url`) and read every screenshot: phone and desktop, light and dark, every listed state.
+1. **CI:** the "Quality checks" run for the final commit is green, including the **bar check** (`tools/quality/recipe-check.mjs`). The bar check fails the run when `PRODUCT.md`, `DESIGN.md` or `REVIEW.md` is missing a required section, a score is under 4, `site.json` `bar` claims fewer than two depth items, fewer than three capabilities or a tie below level 2, a claim has no matching code (for example a tie whose contract address isn't in `src/`), there are no property tests, `quality.json` lacks a demo or error state, a contract has no Foundry tests or has owner powers, Unbounded appears, or the README or `ECOSYSTEM.md` row is missing. Then read every screenshot: download the `quality-<app>` artifact (`gh api repos/invertedcross-svg/daily-polkadot-sites/actions/runs/<id>/artifacts`, then the `archive_download_url`); where the download is refused from the cloud computer, read the report table in the job log (`gh api repos/invertedcross-svg/daily-polkadot-sites/actions/jobs/<job id>/logs`) and look at the states yourself in the live review.
 2. **Live:** deploy (section 8), open `https://<label>.paseo.li` in the session's browser at 500px and about 1280px, press Reload on the host's "New version available" banner, and walk the demo through every state reachable outside the Polkadot app.
-3. **Score** each 1 to 5 in the critique log, with one line of evidence: product clarity (do the first screen and the pitch say who it is for and what to do?), visual craft, interaction quality, accessibility, performance, robustness (errors, offline, host missing), depth of Polkadot use, ecosystem tie. Anything under 4 gets fixed, redeployed and scored again.
+3. **Score** each 1 to 5 in `REVIEW.md`, with one line of evidence: product clarity (do the first screen and the pitch say who it is for and what to do?), visual craft, interaction quality, accessibility, performance, robustness (errors, offline, host missing), depth of Polkadot use, ecosystem tie. Anything under 4 gets fixed, redeployed and scored again.
 4. **Adversarial pass:** list what a hostile participant could do (contract attacker list, spam, abandoning a flow halfway) and what a confused one could do (back button, two tabs, refresh mid-sign, slow network). Fix or explain each.
-5. **Untested list:** write down every capability and flow that could not be exercised from inside the Polkadot app itself.
+5. **Untested list:** write down in `REVIEW.md` every capability and flow that could not be exercised from inside the Polkadot app itself.
 
 ## 8. Ship
 
-1. Work on the session's branch. Add the README row (Date, App, What it does, Look, Link) and the `ECOSYSTEM.md` entry.
+1. Work on the session's branch. Add the README row (Date, App, What it does, Look, Link), the `ECOSYSTEM.md` entry and `REVIEW.md`.
 2. Commit `package-lock.json`, never `node_modules` or `dist`. Commit messages say what changed in one line.
 3. Deploy the contract (4b) before the site. Deploy the site by starting "Deploy site to Paseo" on the branch: `gh api -X POST repos/invertedcross-svg/daily-polkadot-sites/actions/workflows/deploy.yml/dispatches -f ref=<branch> -f 'inputs[app]=<dir>'`. It builds, deploys and checks the gateway answers HTTP 200.
 4. After each fix from the live review: bump `appVersion`, push, redeploy, look again.
@@ -210,7 +307,7 @@ Go through every "must" in sections 2 to 5 and tick it in the critique log. Fix 
 
 ## 9. Report
 
-One short message: the product's name and who it is for, what it does in one sentence, the link, the look's name, which Polkadot technologies work together in it and how it ties into earlier sites, and what could not be tested inside the Polkadot app.
+One short message: the product's name and who it is for, what it does in one sentence, the link, the look's name, its depth items and tie level, which Polkadot technologies work together in it and how it ties into earlier sites, and what could not be tested inside the Polkadot app.
 
 ---
 

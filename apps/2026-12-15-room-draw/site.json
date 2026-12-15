@@ -1,5 +1,29 @@
 {
   "name": "room-draw-dec15.paseo",
   "displayName": "Room Draw",
-  "description": "Split the rent fairly, room by room: everyone seals what each room is worth to them, and Room Draw sets prices nobody would swap."
+  "description": "Split the rent fairly, room by room: everyone seals what each room is worth to them, and Room Draw sets prices nobody would swap.",
+  "bar": {
+    "depth": [
+      "algorithm",
+      "crypto",
+      "multiparty",
+      "realtime"
+    ],
+    "tie": {
+      "level": 2,
+      "sites": [
+        "arrivals-board-dec12"
+      ]
+    },
+    "capabilities": [
+      "contract",
+      "signer",
+      "statement-store",
+      "host-storage",
+      "notifications",
+      "encryption",
+      "username",
+      "open-site"
+    ]
+  }
 }

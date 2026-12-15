@@ -30,6 +30,17 @@ For housemates and trip groups with rooms that aren't equal, Room Draw is a seal
 - **Private by default without a server.** Names, rooms and bids are AES-GCM encrypted with a key that only exists in the invite link; the invite gate is a signature from a key derived from that link, checked on chain, so only invited people can join and a copied signature is useless to anyone else.
 - **It plugs into the other daily sites.** A draw can start from an Arrivals trip board (read straight from that site's contract) and links back to it.
 
+## Scenario: a week in a Sliema flat
+This is the story demo mode plays.
+
+- **Monday evening.** Bea has signed for a four-bedroom flat in Sliema from February at €2,400 a month. The front room has a balcony, the garden room has its own bathroom, and the box room is small. She starts a draw in the Polkadot app, names the rooms and sets bids to close on Thursday. She sends the invite link to Alex, Kofi and Mira in the group chat.
+- **Tuesday.** Kofi opens the link and joins. He wants the garden room but can't pay more than €700, so he sets a private budget limit. Alex joins on the bus and drags the rent ribbon towards the front room, which matters most to them. Nobody can see anyone else's numbers, only who has sealed.
+- **Wednesday.** Mira hasn't bid yet. Bea sees "Waiting for Mira" and nothing more, so there's no guilt message to send. Mira seals that evening.
+- **Thursday.** Once everyone has sealed, each person reveals. Every phone works out the same result. Alex gets the front room for €744.67 and can see why they wouldn't swap: every other room at its price is worth less to them. The four prices add up to exactly €2,400.
+- **Friday.** All four sign the result, and the draw shows Settled. Ten months later, when someone says the box room was a bad deal, the signed result is still on Paseo with each person's reasoning on their own receipt.
+
+**Without Room Draw:** the loudest person argues for a discount in the group chat, Bea is accused of keeping the best room, and the split is reopened months later.
+
 ## Scope
 **Core action:** seal what each room is worth to you.
 
@@ -59,6 +70,10 @@ For housemates and trip groups with rooms that aren't equal, Room Draw is a seal
 | Notifications | "Bids close in two hours" | `requestDevicePermission("Notifications")`, `getNotificationManager().push({ scheduledAt })`, asked when you tap the reminder | Device notifications | Button hidden |
 | Theme | Follows the Polkadot app's light or dark | `getThemeProvider().subscribeTheme` | None | `prefers-color-scheme` |
 | Ecosystem: Arrivals | Start from a trip board; open it from the draw | Reads `getBoard` and `getEntries` on `0xd9e8…d0d6`; `navigateTo("https://arrivals-board-dec12.paseo/#b=<id>")` | None | Link opens in a browser tab |
+
+**Pattern from the prototypes** (`docs/research/prototypes.md`): presence is built on the statement store as Parity's prototypes use it, with one short-lived statement per account per channel. A chat room with custom cards, as `lovelaced/mandate` uses `registerRoom`, was considered and left for later: bids need a private page, and a room card can't yet carry the sealed editor.
+
+**Tie level:** 2. Room Draw reads Arrivals. It stops short of level 3 because no earlier site has state that should decide who may join a draw; the invite link does that. Its `isMember` and `phaseOf` views are built for a level 3 tie from a future shared-costs site.
 
 ## What other sites can build on
 See the Room Draw entry in [`ECOSYSTEM.md`](../../ECOSYSTEM.md).

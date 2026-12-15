@@ -1,6 +1,6 @@
 # The daily sites as one ecosystem
 
-Every daily site lives on Paseo, so each one can read the others' contracts and open the others' links. This file lists what each site offers. Add your site when you ship it (see RECIPE.md, section 6).
+Every daily site lives on Paseo, so each one can read the others' contracts and open the others' links. This file lists what each site offers. Add your site when you ship it (see RECIPE.md, section 5). Every new site must reach level 2 on the tie ladder in RECIPE.md ("The bar, made concrete"): it reads another site's contract and uses the data. Level 3, where what one site allows depends on another site's state, is the aim.
 
 **Reading another site's contract:** dry-run `ReviveApi.call(origin, contract, 0n, undefined, undefined, calldata, { at: "best" })` on Paseo Asset Hub with any origin (for example `5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY`), then decode with the ABI in `apps/<dir>/contracts/build/<Name>.json`. Reads cost nothing and need no account. Room Draw's `src/chain/arrivals.ts` is a worked example.
 
@@ -22,8 +22,15 @@ Every daily site lives on Paseo, so each one can read the others' contracts and 
 | 2026-12-15 | Room Draw (`room-draw-dec15`) | `0x66c0add260e281c47d0db2f4a3ff49cbcb669ff1` | `getDraw(id)` (phase, rooms, counts, deadlines, result fingerprint), `getMembers(id)`, `phaseOf(id)`, `isMember(id, who)`, `drawsOf(who)`, `nextId()`. Names, rooms and bids are encrypted with the invite key, so other sites see who took part and whether it settled, never who got which room or what they pay | `#d=<id>&k=<key>` (the invite; the key is a secret), `#demo` | `room-draw/v1/<id>`: presence pings, AES-GCM encrypted with the draw key, 45-second expiry, one per account per draw |
 
 ## Ties between sites
-- **Arrivals → Room Draw:** Room Draw can start a draw from an Arrivals board (title, place, number of people, the day before the first arrival as the deadline) and links back to the board.
+| From | To | Level | What it does |
+|---|---|---|---|
+| Arrivals | Room Draw | 2 (read) | Room Draw starts a draw from an Arrivals board (title, place, number of people, the day before the first arrival as the deadline) and links back to the board |
 
 ## Ideas for future ties
-- Habit Pact or Same Page could gate a group on `isMember` of a settled Room Draw ("the people in this flat").
-- A shared-costs site could read `getDraw(id).phase == signed` as proof that rooms and prices were agreed.
+Each idea names the view it would call, so a builder can start from it. Pick one, build it, and move it into "Ties between sites".
+
+- **Level 3, Room Draw → a shared-costs site:** only people for whom `RoomDraw.isMember(id, who)` is true and whose draw has `phaseOf(id)` signed can join "the flat's" bills, and each person's share of the rent starts from their agreed room price.
+- **Level 3, Arrivals → any group site:** "who is on this trip" comes from `Arrivals.getEntries(id, from, count)`; a poll, a pact or a shared list opens only to people listed there.
+- **Level 3, Show of Hands → Habit Pact or Same Page:** a group that voted together (`handOf(id, who)`) becomes the members of a pact or a club without anyone re-inviting.
+- **Level 4, a shared statement topic for "who is here now":** several sites publish to one encrypted presence topic per group, so arriving in one shows you as here in the others.
+- **Level 3, Who Has It → a lending deposit site:** a deposit is released only when `getThings(id, …)` shows the item back with its owner.

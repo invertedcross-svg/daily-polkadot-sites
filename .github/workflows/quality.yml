@@ -1,6 +1,6 @@
 name: Quality checks
 
-# For the app changed in a push (or the one named by hand): install, typecheck, unit and
+# For the app changed in a push (or the one named by hand): the bar check, install, typecheck, unit and
 # property tests, build, bundle size, then screenshots at phone and desktop sizes in light and
 # dark plus an axe WCAG 2.2 AA scan of every state listed in the app's quality.json. When the app
 # has contracts/test, its Foundry tests run too. Signs nothing and deploys nothing.
@@ -49,6 +49,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Bar check (RECIPE.md, "The bar, made concrete")
+        run: |
+          node tools/quality/recipe-check.mjs "apps/$APP" bar.md || echo "BAR_FAILED=1" >> "$GITHUB_ENV"
+          cat bar.md >> "$GITHUB_STEP_SUMMARY"
       - name: Install
         working-directory: apps/${{ needs.pick.outputs.app }}
         run: npm ci --no-audit --no-fund
@@ -89,6 +93,9 @@ jobs:
         with:
           name: quality-${{ needs.pick.outputs.app }}
           path: quality-out
+      - name: Fail on the bar check
+        if: env.BAR_FAILED == '1'
+        run: echo "The site doesn't meet the bar in RECIPE.md; see the bar check table above" && exit 1
       - name: Fail on quality problems
         if: env.QUALITY_FAILED == '1'
         run: echo "Overflow, console errors or serious accessibility problems; see the report" && exit 1
