@@ -1,0 +1,29 @@
+# The daily sites as one ecosystem
+
+Every daily site lives on Paseo, so each one can read the others' contracts and open the others' links. This file lists what each site offers. Add your site when you ship it (see RECIPE.md, section 6).
+
+**Reading another site's contract:** dry-run `ReviveApi.call(origin, contract, 0n, undefined, undefined, calldata, { at: "best" })` on Paseo Asset Hub with any origin (for example `5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY`), then decode with the ABI in `apps/<dir>/contracts/build/<Name>.json`. Reads cost nothing and need no account. Room Draw's `src/chain/arrivals.ts` is a worked example.
+
+**Opening another site:** inside the Polkadot app, `navigateTo("https://<label>.paseo/<hash>")` from `@parity/product-sdk-host`; outside it, `https://<label>.paseo.li/<hash>`. The iOS host may drop the hash (Parity's own notes), so the target should still be useful without it.
+
+**Shared statement topics:** list any topic your site publishes as `<slug>/v1/<purpose>/<id>`, what its payload is and whether it's encrypted.
+
+| Date | Site | Contract on Paseo Asset Hub | Views other sites can read | Links other sites can open | Statement topics |
+|---|---|---|---|---|---|
+| 2026-12-06 | Settle Tab (`settle-tab-dec06`) | none | — | — | — |
+| 2026-12-07 | Witness Mark (`witness-mark-dec07`) | none | — | `#c=<…>` | — |
+| 2026-12-08 | Show of Hands (`show-of-hands-dec08`) | `0x56bf66c57746dfc9ceddb507b3b6a48d9ef2abaf` | `getPoll(id)`, `handOf(id, who)`, `recent(from, count)`, `pollCount()` | `#p=<id>` | — |
+| 2026-12-09 | Habit Pact (`habit-pact-dec09`) | `0x48945de7331b18f7608b1243534fc958a6705978` | `getPact(id)`, `pactsOf(who, from, count)`, `pactCount()` | `#p=<id>` | — |
+| 2026-12-10 | Square Off (`square-off-dec10`) | `0xe09f862fcdd19c73c835509264a1f9917b0b7240` | `getGame(id)`, `gamesOf(who, from, count)`, `gameCount()` | `#g=<id>` | — |
+| 2026-12-11 | Who Has It (`who-has-it-dec11`) | `0xf945398cd326a5a3531db1aeb7d6060fac77f28a` | `getShelf(id, you)`, `getThings(id, from, count)`, `shelvesOf(who)`, `shelfCount()` | `#s=<id>` | — |
+| 2026-12-12 | Arrivals (`arrivals-board-dec12`) | `0xd9e863f952a868c050b5750dac34999df4d9d0d6` | `getBoard(id, you)` (title, place, time zone, people listed and here), `getEntries(id, from, count)` (each person's arrival and departure), `boardsOf(who)`, `boardCount()` | `#b=<id>` | — |
+| 2026-12-13 | Same Page (`same-page-dec13`) | `0xa799926680d5b466e6597a102d07722078dbe7e0` | `getClub(id)`, `getReaders(id)`, `getNotes(id, from, count)`, `clubsOf(who)`, `clubCount()` | `#c=<id>` | — |
+| 2026-12-14 | Pass the Line (`pass-the-line-dec14`) | `0xe94041fcac36d82173c59cda352b0f84b2be7f09` | `getPoem(id)`, `getLines(id)`, `getWriters(id)`, `poemsOf(who)`, `poemCount()` | `#p=<id>` | — |
+| 2026-12-15 | Room Draw (`room-draw-dec15`) | `0x66c0add260e281c47d0db2f4a3ff49cbcb669ff1` | `getDraw(id)` (phase, rooms, counts, deadlines, result fingerprint), `getMembers(id)`, `phaseOf(id)`, `isMember(id, who)`, `drawsOf(who)`, `nextId()`. Names, rooms and bids are encrypted with the invite key, so other sites see who took part and whether it settled, never who got which room or what they pay | `#d=<id>&k=<key>` (the invite; the key is a secret), `#demo` | `room-draw/v1/<id>`: presence pings, AES-GCM encrypted with the draw key, 45-second expiry, one per account per draw |
+
+## Ties between sites
+- **Arrivals → Room Draw:** Room Draw can start a draw from an Arrivals board (title, place, number of people, the day before the first arrival as the deadline) and links back to the board.
+
+## Ideas for future ties
+- Habit Pact or Same Page could gate a group on `isMember` of a settled Room Draw ("the people in this flat").
+- A shared-costs site could read `getDraw(id).phase == signed` as proof that rooms and prices were agreed.

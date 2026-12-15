@@ -8,7 +8,8 @@ import * as money from "../domain/money.ts";
 import { evenSplit, MAX_ROOMS, MIN_ROOMS } from "../domain/fair.ts";
 import { ROOM_TAGS, LIMITS, checkMeta, deriveKeys, newKey, packMeta, packName, b64url, type Meta, type Room, type RoomTag } from "../domain/codec.ts";
 import { gateAddress } from "../chain/gate.ts";
-import { parseBoardRef, ARRIVALS_SITE } from "../chain/arrivals.ts";
+import { parseBoardRef, ARRIVALS_LABEL } from "../chain/arrivals.ts";
+import { openSite } from "../chain/host.ts";
 import type { Ctx } from "../app.ts";
 import { when } from "./common.ts";
 
@@ -102,7 +103,7 @@ export class CreateScreen {
       h("details.trip-start",
         h("summary", "Start from an Arrivals trip board"),
         h("div.trip-body", h("label", { htmlFor: "trip" }, "Arrivals board"), h("div.row.tight", tripInput, tripBtn), tripNote,
-          h("p.hint", "Don't have one? ", h("a", { href: ARRIVALS_SITE, target: "_blank", rel: "noopener" }, "Arrivals"), " is where a group says when each person gets there."))),
+          h("p.hint", "Don't have one? ", h("button.link", { type: "button", onclick: () => void openSite(ARRIVALS_LABEL) }, "Arrivals"), " is where a group says when each person gets there."))),
       field("title", "Name of the place", title, "Everyone in the draw sees this."),
       h("div.field",
         h("label", { htmlFor: "rent" }, "Total rent"),

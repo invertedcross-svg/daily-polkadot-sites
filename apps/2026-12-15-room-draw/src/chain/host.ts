@@ -114,14 +114,19 @@ export async function followHostTheme(apply: (dark: boolean) => void): Promise<b
   } catch { return false; }
 }
 
-/** Open another site in the Polkadot app (falls back to a normal link outside it). */
-export async function openSite(url: string): Promise<void> {
+/**
+ * Open another daily site. Inside the Polkadot app that's navigateTo("https://<label>.paseo/#..."),
+ * which hands over to the other product; outside it, a normal tab on <label>.paseo.li.
+ */
+export async function openSite(label: string, hash = ""): Promise<void> {
   try {
     const h = await hostMod();
-    const r = await timeout(h.navigateTo(url), 4000, null);
-    if (r && r.ok) return;
+    if (h.isInsideContainerSync?.() !== false) {
+      const r = await timeout(h.navigateTo(`https://${label}.paseo/${hash}`), 4000, null);
+      if (r && r.ok) return;
+    }
   } catch { /* fall through */ }
-  window.open(url, "_blank", "noopener");
+  window.open(`https://${label}.paseo.li/${hash}`, "_blank", "noopener");
 }
 
 export async function canNotify(): Promise<boolean> {

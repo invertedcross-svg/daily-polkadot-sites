@@ -5,7 +5,7 @@ import { h, replace } from "../ui/dom.ts";
 import { plan } from "../ui/plan.ts";
 import * as money from "../domain/money.ts";
 import type { Ctx, SavedDraw } from "../app.ts";
-import { ARRIVALS_SITE } from "../chain/arrivals.ts";
+import { ARRIVALS_LABEL } from "../chain/arrivals.ts";
 import { openSite } from "../chain/host.ts";
 import book from "../../contracts/deployments.json";
 import { when } from "./common.ts";
@@ -75,7 +75,7 @@ export class HomeScreen {
           h("h2#trip-h.section-title", "Going on a trip together?"),
           h("p", "Start a draw from an Arrivals trip board and the name, the number of people and the deadline come with it. The draw links back to the board."),
         ),
-        h("button.btn.ghost", { type: "button", onclick: () => void openSite(ARRIVALS_SITE) }, "Open Arrivals"),
+        h("button.btn.ghost", { type: "button", onclick: () => void openSite(ARRIVALS_LABEL) }, "Open Arrivals"),
       ),
       h("footer.foot",
         h("p", "Room Draw keeps no money and moves none: it settles who gets which room and what each person pays. Each write to Paseo holds a small storage deposit in test PAS."),

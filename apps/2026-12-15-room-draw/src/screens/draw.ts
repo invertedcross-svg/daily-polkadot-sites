@@ -15,7 +15,7 @@ import { keccak256 } from "../chain/hash.ts";
 import { signInvite } from "../chain/gate.ts";
 import { ChainError, type Backend, type Call, type DrawView, type Hex, type MemberView } from "../chain/types.ts";
 import { SITE_URL, openSite, openLive, canNotify, remind, type Live, type Store } from "../chain/host.ts";
-import { ARRIVALS_SITE } from "../chain/arrivals.ts";
+import { ARRIVALS_LABEL } from "../chain/arrivals.ts";
 import type { FakeChain } from "../chain/fake.ts";
 import type { Ctx } from "../app.ts";
 import { when, stepper, initials, copy } from "./common.ts";
@@ -182,7 +182,7 @@ export class DrawScreen {
     const v = this.view;
 
     const tripLink = meta.arrivals
-      ? h("button.link", { type: "button", onclick: () => void openSite(`${ARRIVALS_SITE}#b=${meta.arrivals}`) }, "Trip board on Arrivals")
+      ? h("button.link", { type: "button", onclick: () => void openSite(ARRIVALS_LABEL, `#b=${meta.arrivals}`) }, "Trip board on Arrivals")
       : null;
     replace(s.head,
       h("p.eyebrow", this.o.demo ? "Demo draw" : `Draw ${this.o.id}${d.round ? ` · round ${d.round + 1}` : ""}`),
