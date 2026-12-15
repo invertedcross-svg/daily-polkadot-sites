@@ -78,6 +78,8 @@ const contractSrc = contracts.map((f) => read(f)).join("\n");
 const tests = walk(join(dir, "src")).filter((f) => /\.test\.(ts|js|mjs)$/.test(f));
 const testSrc = tests.map((f) => read(f)).join("\n");
 const ecosystem = read(join(root, "ECOSYSTEM.md")) ?? "";
+const deployConfig = read(join(dir, "polkadot-app-deploy.config.ts")) ?? "";
+const pkg = JSON.parse(read(join(dir, "package.json")) ?? "{}");
 
 const capabilityEvidence = {
   contract: () => contracts.length > 0 && /deployments\.json/.test(src),
@@ -90,7 +92,12 @@ const capabilityEvidence = {
   personhood: () => /product-sdk-individuality|createRingVRFProof|personhood/i.test(src),
   username: () => /getUserId|lookupUsername/.test(src),
   "open-site": () => /navigateTo/.test(src),
-  chat: () => /registerRoom/.test(src),
+  chat: () => /getChatManager|registerRoom/.test(src) && /kind:\s*["']worker["']/.test(deployConfig),
+  payments: () => /getPaymentManager/.test(src),
+  pocket: () => /getPocketManager/.test(src),
+  contacts: () => /contacts\.pick/.test(src),
+  "trusted-products": () => /trustedProducts/.test(deployConfig),
+  theme: () => /getThemeProvider/.test(src),
   assets: () => /assetHub\.tx\.(Assets|Nfts|Balances)/.test(src),
 };
 const caps = Array.isArray(bar.capabilities) ? bar.capabilities : [];
@@ -126,6 +133,19 @@ check(depth.length >= 2, "Two or more depth items claimed", depth.join(", ") || 
 for (const d of depth) {
   const ev = depthEvidence[d];
   check(ev && ev(), `Depth "${d}" backed by code`, ev ? "" : `unknown id; use one of ${Object.keys(depthEvidence).join(", ")}`);
+}
+
+// Native: the product chat and other app surfaces (RECIPE.md section 4c), from 16 Dec 2026
+if (date >= "2026-12-16") {
+  const needsChat = depth.includes("multiparty") || depth.includes("realtime") || /deadline|turn|approv|pay/i.test(product ?? "");
+  const reason = typeof bar.noChat === "string" && bar.noChat.trim().length >= 20;
+  if (needsChat) check(caps.includes("chat") || reason, "Product chat for a group, deadline, approval or payment", caps.includes("chat") ? "" : reason ? `reason given: ${bar.noChat}` : "add a chat worker (section 4c) or bar.noChat with the reason");
+  const surfaces = ["notifications", "pocket", "payments", "contacts", "username", "trusted-products"].filter((c) => caps.includes(c));
+  check(surfaces.length >= 2, "Two or more other app surfaces", surfaces.join(", ") || "none");
+}
+if (/kind:\s*["']worker["']/.test(deployConfig)) {
+  check(pkg.scripts?.["build:worker"], "Worker has a build:worker script");
+  check(walk(join(dir, "src", "worker")).some((f) => /\.test\.(ts|mjs|js)$/.test(f)), "Worker's event-to-message logic has tests");
 }
 
 // 3. Tests, screens, contract, look, listings

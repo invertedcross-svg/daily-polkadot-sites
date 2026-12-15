@@ -24,8 +24,9 @@ Reference implementation: `apps/2026-12-15-room-draw` (the first site built to t
 5. **No hard part.** Nothing in `src/domain` would take a strong engineer more than an hour, and nothing is property-tested.
 6. **Nobody would come back.** You can't name the moment next week or next month when the person opens it again (a deadline, someone else's turn, a reveal, a renewal, a reminder).
 7. **It looks like a template.** Default component styling, a centred card on a plain background, stock icons, or a layout that is the phone layout stretched to 1280px.
+8. **It ignores the app.** It behaves the same in a browser tab as inside the Polkadot app: no room in Chats, no notification, no app sheet, nothing in the Pocket (section 4c).
 
-### The five minimums
+### The six minimums
 Each is written up with evidence in the app's `REVIEW.md` (section 6), and CI checks what it can (section 7).
 
 | Bar | The minimum | Evidence |
@@ -34,6 +35,7 @@ Each is written up with evidence in the app's `REVIEW.md` (section 6), and CI ch
 | **Deep** | At least **two** items from the depth menu below, each doing work the person feels. | `site.json` `bar.depth`; tests and code CI can find |
 | **Connected** | At least **level 2** on the tie ladder with a site already on Paseo, plus at least one view designed for a named future site and listed in `ECOSYSTEM.md`. | `site.json` `bar.tie`; the other site's contract address in `src/` |
 | **Technical** | Pure domain logic with property tests for every invariant the product promises; a state machine whose every transition and failure has a test; a contract (when there is one) with a Foundry test for every external function, every custom error and every attack in section 4b; every untested host capability behind an adapter with a timeout and a fallback. | CI test output; `REVIEW.md` "Invariants" lists each promise and the test that checks it |
+| **Native** | A product chat (section 4c) whenever the site has more than one person, a deadline, a turn, an approval or a payment, where people can follow the group and finish small steps, paying included, without opening the page; plus at least two other app surfaces (notifications, Pocket card, payment sheet, contacts, usernames, trusted products). | `site.json` `bar.capabilities` includes `chat`; the worker in `polkadot-app-deploy.config.ts`; `REVIEW.md` "Untested" names each surface |
 | **Polished** | Every item of the polish list below, checked in the live review on phone and desktop, light and dark. | `REVIEW.md` "Polish" with a line of evidence each |
 
 ### The depth menu (pick at least two)
@@ -76,9 +78,10 @@ Aim for level 3. Before choosing the idea, read "Ideas for future ties" in `ECOS
 | Deep | `algorithm` (maximin envy-free division, Gal et al. 2016, property-tested to within 1 cent), `crypto` (commit-reveal, link-key AES-GCM, invite gate checked by `ecrecover`), `multiparty` (join, seal, reveal, sign, with deadlines and objections on chain), `realtime` (encrypted presence on the statement store) | Presence is untested inside the host |
 | Connected | Level 2: reads an Arrivals board (`getBoard`, `getEntries`) to fill names, place and deadline; offers `isMember` and `phaseOf` for future sites | Not yet level 3: nothing gates on Arrivals, and no site reads Room Draw yet |
 | Technical | 40 unit and property tests; 29 Foundry tests with two fuzz tests and the attacker list; adapters with timeouts and fakes; demo on the same fakes | Real host signing untested |
+| Native | Notifications for the deadline, the app's theme, host storage, usernames | **Not met: no product chat.** Built before this bar; the next version should post joins, seals, reveals and the sign step in a room per draw, with Seal and Sign buttons |
 | Polished | Floor plan that becomes the result with hanko stamps; rent ribbon with keyboard and stepper paths; 28 CI screenshots clean; live review fixed a permission prompt on load and wording slips | — |
 
-Room Draw shows the depth to aim for: four depth items, a real algorithm and a real tie. Two depth items and tie level 2 are the floor, not the target; a site that stops at the floor says why in `REVIEW.md`. Room Draw's own `REVIEW.md` and the `bar` block in its `site.json` are the templates to copy.
+Room Draw shows the depth to aim for, but not yet the app integration: four depth items, a real algorithm and a real tie. Two depth items and tie level 2 are the floor, not the target; a site that stops at the floor says why in `REVIEW.md`. Room Draw's own `REVIEW.md` and the `bar` block in its `site.json` are the templates to copy.
 
 ---
 
@@ -142,7 +145,7 @@ Pick the Polkadot capabilities that serve the product. **Use at least three that
 | Another site's contract read + this site's gate | Membership or eligibility carried between apps with no sign-up | Room Draw reads Arrivals (level 2); level 3 is open |
 | Bulletin for content + contract for the pointer and the rules | Photos, receipts or documents that a group shares and a contract refers to | `docs/research/prototypes.md` Bulletin section (mandate, chat-agents) |
 | Personhood + contract | One person, one vote or one claim, without collecting identities | Personhood precompile; `docs/research/prototypes.md` |
-| Chat room with custom cards + contract | The product lives inside the Polkadot app's chat, where the group already talks | `registerRoom` in `lovelaced/mandate` (`docs/research/prototypes.md`) |
+| Product chat worker + contract + payment sheet | The group follows along, approves and pays inside the app's Chats, where it already talks | Section 4c; Mandate's worker (`docs/research/prototypes.md` 2.6) |
 | Signed mandate + agent + receipts on the statement store | Software that acts for you inside limits you set, and shows what it did | `lovelaced/mandate` |
 | Notifications scheduled from on-chain deadlines | People come back at the right moment without a server | Room Draw (untested in host) |
 
@@ -151,7 +154,7 @@ Rules:
 - Every capability marked untested above is a risk: wrap it in an adapter with a timeout, detect support first (`featureSupported`, `isInsideContainer`), and give the person a working path without it. The first site that proves one from inside the Polkadot app records it under Known facts and updates this table.
 - Ask for a permission or allowance at the moment it is needed, after one line explaining why, never on load.
 
-Checks: three or more capabilities working together; tie level 2 or higher; two or more depth items; a pattern from the prototypes named; each capability with a fallback; `ECOSYSTEM.md` updated with what this site offers others.
+Checks: three or more capabilities working together; a product chat planned (section 4c) or a reason why not; tie level 2 or higher; two or more depth items; a pattern from the prototypes named; each capability with a fallback; `ECOSYSTEM.md` updated with what this site offers others.
 
 ## 3. Design research and design system (in `DESIGN.md` and `src/tokens.css`)
 
@@ -268,6 +271,64 @@ Use a contract when state is shared between people or rules must be enforced by 
 - Accounts map automatically (`Revive.AutoMap` is on); `msg.sender` is `deriveH160(publicKey)`.
 - The review sheet names the contract in plain words with its short address, says what the call does, any PAS sent, fee and deposit, and that it can't be undone.
 
+## 4c. Inside the Polkadot app: the product chat and the other app surfaces
+
+A daily site is a **product in the Polkadot app**, not only a web page that happens to open there. The app gives a product more surfaces than its page: a room in the app's Chats, buttons and cards inside messages, notifications that open the right screen, payment approval sheets, a card in the Pocket, and grants between products. The best Parity prototypes (`lovelaced/mandate`, Shawn Tabrizi's `polkadot-chat-agents`, the individuality apps) live mostly in these surfaces, and so should we.
+
+### The product chat
+A product chat is a room in the app's Chats that belongs to the site. It needs no AI: it is an interactive bot that posts what is happening ("Mira sealed her bid", "Bids close in 2 hours"), shows the person what to do next as buttons and cards, and lets them act, including paying, without leaving the chat. The page stays the place for rich editing. The chat is where the group already looks, so it is where people are nudged, answer, approve and pay.
+
+**Ship a product chat when** the site has more than one person, a deadline, a turn, an approval or a payment. That covers most sites built to this recipe. It must:
+- post each event that changes what someone should do, in plain words, once (no chatter);
+- give every next step as a button or card in the message, and let the person finish small steps there (join, confirm, approve, pay, sign) without opening the page;
+- open the page with the right state for anything bigger (`navigateTo` or a notification `deeplink`);
+- answer typed messages with a short line and the buttons that apply, never silence;
+- keep working after the app restarts.
+
+**Skip it** for a plainly single-person tool with no deadline, and say why in `PRODUCT.md`.
+
+### Two ways to build a bot, and which one we use
+| | Product worker (we use this) | Chat contact bot (`polkadot-chat-agents`) |
+|---|---|---|
+| Where it runs | Inside the Polkadot app, as the site's `worker` executable, while the app is alive | A process on a laptop or server, talking over the statement store |
+| Fits "static sites, no server of ours" | Yes | No: it needs a machine running all the time |
+| Who signs | The person's product account, from the worker, with the app's approval prompt | The bot never signs for the person: a `tx` button carries a TxIntent (spec 0007) that the person's client dry-runs and signs |
+| What to borrow | Everything below | Its UX rules: at most 8 rows of 4 buttons, one-shot button sets, a transaction reference message after each send, Revive limits at 1.5× the worst-case dry run (`reviveIntentLimits`), chunking long answers, acknowledging every message. MIT licence, so code may be reused with credit |
+
+### The worker, step by step (APIs from `@parity/product-sdk-host` 0.37.2)
+1. **Code layout:** `src/worker/main.ts` next to the page. It imports the same `src/domain` and `src/chain` code as the page, so the rules are written once. It has no DOM.
+2. **The room:** `const chat = await getChatManager()` (null outside the app). `chat.registerRoom({ roomIdSource: "<slug>/<id>", name, icon, config: { productSource: false, reactionDetails: false, reportSeen: false } })`. The same `roomIdSource` always gives the same room, so use one room per group (per draw, per board) or one room per product. `registerBot` is refused on the iOS and Android apps (Parity's individuality apps), so use rooms.
+3. **Messages:** `chat.sendMessage(roomId, payload, { alt })`, where `payload` is:
+   - `{ tag: "Text", value: { text } }` for a plain line;
+   - `{ tag: "Actions", value: { text, actions: [{ actionId, title }], layout: "Column" | "Grid" } }` for host-drawn buttons (a press arrives as `ActionTriggered` in `chat.subscribeAction`);
+   - `{ tag: "Custom", value: { messageType, payload } }` for a card the worker draws. `chat.onCustomMessageRenderingRequest(req => ...)` streams a renderer tree (`Text`, `Button` with `clickAction`, `Column`, `Row`, modifiers such as `Padding` and `FillWidth`) and `req.subscribeActions` receives the presses. Redraw the card when its state changes (sending, done, failed).
+   - Always give `alt`, the one line the chat list shows.
+   Host limits: text 16 KiB, at most 32 actions per message, custom payload 256 KiB.
+4. **Typed messages and commands:** `chat.subscribeAction(a => ...)` with `a.payload.tag` `MessagePosted`, `ActionTriggered` or `Command`.
+5. **Footer:** `(await getTruApi()).chat.setRoomFooter({ roomId, footer: { tag: "Card", value } })` replaces the text box with a card (for example "Seal your bid" or "Pay your share"). Use `"TextInput"` when typing helps.
+6. **Acting and paying from the chat:**
+   - **Contract calls:** the worker signs with the person's product account, exactly as the page does. Mandate's worker sends `approveRequest` from an Approve button this way, and the app shows its approval prompt. Use the same review words as the page's review sheet in the card before the press.
+   - **Paying a person or a business:** `(await getPaymentManager()).requestPayment({ id, amount, destination })` asks the app to show its own payment sheet from the person's balance. Follow it with `subscribePaymentStatus(id, ...)`; reusing an `id` is refused, so derive ids from your state to make retries safe. Balances need the `BalanceAccess` permission. This is the "send money directly in the app" path, and it is **untested on Paseo**: Parity's W3S Receipts prototype uses it on Android against the CASH coinage purse, and nothing in this repo has tried it yet.
+7. **Memory:** the worker restarts from nothing whenever the app does. Keep the room id, which events already have a message and each card's state in `getHostLocalStorage()` (`readJSON`, `writeJSON`), and write through one promise chain so saves never interleave.
+8. **Watching:** poll the contract (Mandate uses 15 seconds) and subscribe to the statement-store topic where there is one. Post only on changes.
+9. **Notifications:** `(await getNotificationManager()).push({ text, deeplink, scheduledAt })` for the moments that matter, with a deep link to the page or the room.
+10. **Build:** bundle the worker with esbuild into `dist-worker/worker.js`, minified with `charset: "ascii"`, then fail the build if any byte is over 127, because the app reads worker code as Latin-1. On 12 Dec 2026, build 1100 of the Android app expected a room's `icon` as an optional string and a two-field room `config`, while `@parity/truapi` 0.33.0 (inside host 0.37.2) sends a string and three fields. Mandate's build swaps that one codec and fails loudly if the SDK changes. Mandate's build script is AGPL, so write your own esbuild plugin that does the same, and check whether it is still needed.
+11. **Deploy:** add the worker to `polkadot-app-deploy.config.ts`: `{ kind: "worker", path: "./dist-worker", appVersion: [...], entrypoint: "worker.js", includes: { chat: true, pocket: false } }`, and a `build:worker` script in `package.json`. The "Deploy site to Paseo" workflow then publishes `dist-worker` to `worker.<label>.paseo` before the page. The page deploy writes the manifest that gives the site's page "Proceed in chat" in the app. Mandate found that this manifest write fails for a name a phone owns; our names belong to the deploy tool's account, so it may work, and the first site to try records the result under Known facts. Until then, a nightly build of the app can add the worker by hand: Settings → Debug menu → Product bots → Add product, with the script URL `https://worker.<label>.paseo/worker.js` (the form Mandate uses).
+12. **Test:** unit-test the worker's event-to-message logic against a fake chat manager (what it posts for each chain change, what each press does, how it recovers after a restart). The worker itself can only be seen inside the app, so its first real run goes on the untested list.
+
+### The other app surfaces
+| Surface | Use it for | API | Status on Paseo (15 Dec 2026) |
+|---|---|---|---|
+| Notifications | The moment someone must act; scheduled from on-chain deadlines | `getNotificationManager().push({ text, deeplink, scheduledAt })`, `cancel(id)` | Untested |
+| Pocket card | A live card in the person's Pocket: a balance, a pass, the current state of their group | Worker with `includes: { pocket: true }`, `getPocketManager()`, `drawPocketCard` from `@parity/product-sdk-react-renderer` | Untested; see `docs/research/prototypes.md` 2.7 |
+| Payments | Paying a person or business from the app's own sheet | `getPaymentManager().requestPayment`, `subscribePaymentStatus` | Untested on Paseo |
+| Contacts | Choosing who to invite from the person's contacts instead of pasting links | `(await getTruApi()).contacts.pick(...)` | Untested |
+| Usernames | Showing people by their app name | `signer.getUserId()`, `lookupUsername` | Untested |
+| Trusted products | Letting a sister site read this site's storage (`storage`) or act as its account (`context`) without a prompt | `trustedProducts: { "<other label>": ["storage"] }` in `polkadot-app-deploy.config.ts` (bare label, no `.paseo`) | Untested; `context` lets the other site sign as this one, so never grant it |
+| Theme | Following the app's light or dark mode | `getThemeProvider().subscribeTheme` | Untested |
+
+Checks: a product chat whenever the site has more than one person, a deadline, a turn, an approval or a payment (or a written reason why not); its worker shares the page's domain code; the worker bundle is ASCII; the event-to-message logic has tests; every surface used is listed with its fallback; the untested list names each surface.
+
 ## 5. Ecosystem ties (must)
 
 - Reach at least level 2 on the tie ladder ("The bar, made concrete"), and say in `PRODUCT.md` why you stopped where you did if it is not level 3.
@@ -280,8 +341,8 @@ Use a contract when state is shared between people or rules must be enforced by 
 
 Every site has an `apps/<dir>/REVIEW.md` with these sections, in this order (CI checks the headings and the scores):
 
-1. **Toy tests:** each of the seven, with one line on why the site passes it.
-2. **Minimums:** each of the five bars, with its evidence (file, test name, screenshot state).
+1. **Toy tests:** each of the eight, with one line on why the site passes it.
+2. **Minimums:** each of the six bars, with its evidence (file, test name, screenshot state).
 3. **Invariants:** every promise the product makes (for example "the rent always adds up"), and the property test or Foundry test that checks it.
 4. **Musts:** every "must" in sections 2 to 5, ticked, or fixed now.
 5. **Scores:** a table `| Criterion | Score | Evidence |` with a 1 to 5 score for product clarity, visual craft, interaction quality, accessibility, performance, robustness, depth of Polkadot use and ecosystem tie. Anything under 4 gets fixed and scored again.
@@ -307,7 +368,7 @@ Every site has an `apps/<dir>/REVIEW.md` with these sections, in this order (CI 
 
 ## 9. Report
 
-One short message: the product's name and who it is for, what it does in one sentence, the link, the look's name, its depth items and tie level, which Polkadot technologies work together in it and how it ties into earlier sites, and what could not be tested inside the Polkadot app.
+One short message: the product's name and who it is for, what it does in one sentence, the link, the look's name, its depth items, tie level and app surfaces (product chat, notifications, payments), which Polkadot technologies work together in it and how it ties into earlier sites, and what could not be tested inside the Polkadot app.
 
 ---
 
@@ -323,6 +384,8 @@ One short message: the product's name and who it is for, what it does in one sen
 - The deploy tool's DotNS signer (`5DfhGyQd…`) needs at least 16.1 PAS free. If a deploy stops on that, run "Testnet dev funds" (`dev-funds.yml`): blank to see balances, or `top_up` (at most 40).
 - No browser can be installed on the cloud computer; CI screenshots with Playwright, and the session's browser tool is for the live review. The host only passes the page's hash on first load, so test hash routes by clicking links inside the page.
 - Parity's own prototypes (cloned list and code paths in `docs/research/prototypes.md`) show working calls for the statement store, Bulletin, chat cards, Pocket cards, notifications and personhood. Apache-2.0 and MIT code may be reused with credit; GPL and AGPL code is for ideas only.
+
+- Product chat (15 Dec 2026, from Mandate's notes and Parity's SDK, not yet tried in this repo): the worker runs only while the app is alive and restarts from nothing; `registerBot` is refused on the iOS and Android apps; Android build 1100 needs the room codec swap in section 4c; only nightly and debug builds open names that aren't built into the app. The first site that ships a chat worker records here whether "Proceed in chat" appeared, whether its room opened, and whether a payment sheet worked.
 
 ### Lessons from live reviews (apply every day)
 - Add `[hidden] { display: none !important; }` to the stylesheet.

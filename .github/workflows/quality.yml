@@ -64,7 +64,13 @@ jobs:
         run: if npm run | grep -q "^  test$"; then npm test; else echo "::warning::No test script"; fi
       - name: Build
         working-directory: apps/${{ needs.pick.outputs.app }}
-        run: npm run build
+        run: |
+          npm run build
+          if npm run | grep -q "^  build:worker$"; then
+            npm run build:worker
+            if LC_ALL=C grep -q -P '[^\x00-\x7F]' dist-worker/worker.js; then echo "::error::dist-worker/worker.js has non-ASCII bytes; the app reads worker code as Latin-1"; exit 1; fi
+            echo "Chat worker: $(( $(stat -c %s dist-worker/worker.js) / 1024 )) KiB" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Bundle size
         working-directory: apps/${{ needs.pick.outputs.app }}
         run: |

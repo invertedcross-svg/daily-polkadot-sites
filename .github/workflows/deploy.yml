@@ -57,12 +57,23 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run build
+          # A product chat worker (RECIPE.md section 4c): the app reads worker code as Latin-1.
+          if npm run | grep -q "^  build:worker$"; then
+            npm run build:worker
+            if LC_ALL=C grep -q -P '[^\x00-\x7F]' dist-worker/worker.js; then echo "dist-worker/worker.js has non-ASCII bytes"; exit 1; fi
+          fi
 
       - name: Deploy to the Paseo bulletin chain
         env:
           APP: ${{ steps.pick.outputs.app }}
           NAME: ${{ steps.pick.outputs.name }}
         run: |
+          # The chat worker goes first, on worker.<name>, so the page's manifest can point at it.
+          if [ -f "apps/$APP/dist-worker/worker.js" ]; then
+            worker() { npx -y @parity/polkadot-app-deploy@0.24.0 "apps/$APP/dist-worker" "worker.$NAME" --js-merkle --no-manifest; }
+            worker || { echo "Worker deploy failed, retrying in 60s"; sleep 60; worker; }
+            echo "Chat worker: https://worker.$NAME/worker.js" >> "$GITHUB_STEP_SUMMARY"
+          fi
           deploy() {
             npx -y @parity/polkadot-app-deploy@0.24.0 "apps/$APP/dist" "$NAME" \
               --js-merkle --config "apps/$APP/polkadot-app-deploy.config.ts"
