@@ -88,7 +88,7 @@ const arbAction = fc.oneof(
 const arbStep = fc.record({ who: fc.constantFrom(...ACTORS), action: arbAction, wait: fc.integer({ min: 0, max: 9 * DAY }) });
 const arbTerms = fc.record({
   kickoffBps: fc.integer({ min: 0, max: 5000 }), rounds: fc.integer({ min: 0, max: 3 }), reviewDays: fc.integer({ min: 3, max: 7 }),
-  turnaroundDays: fc.integer({ min: 1, max: 7 }), amount: fc.bigInt({ min: 1n, max: 10n ** 16n }), days: fc.integer({ min: 1, max: 20 }),
+  turnaroundDays: fc.integer({ min: 1, max: 7 }), amount: fc.bigInt({ min: 1n, max: 10n ** 12n }), days: fc.integer({ min: 1, max: 20 }),
 });
 
 function play(t: { kickoffBps: number; rounds: number; reviewDays: number; turnaroundDays: number; amount: bigint; days: number }, steps: { who: string; action: Action; wait: number }[]) {

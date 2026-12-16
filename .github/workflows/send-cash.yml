@@ -1,0 +1,27 @@
+name: Test CASH balances and sends
+
+# Shows the test CASH (pUSD, asset 50000413) held by the public dev accounts and by the account in
+# tools/contracts/cash-request.json. With an amount (whole CASH, at most 20), sends that much test
+# CASH on Paseo Asset Hub from a dev account, minting it from USDt through the Psm pallet when no
+# dev account holds enough. Testnet only.
+on:
+  push:
+    paths: ["tools/contracts/cash-request.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  cash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install tools
+        working-directory: tools/contracts
+        run: npm ci --no-audit --no-fund
+      - name: Balances and send
+        run: node tools/contracts/send-cash.mjs
