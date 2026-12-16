@@ -2,7 +2,7 @@
 
 import { inviteHash } from "../domain/crypto.ts";
 import { DAY, type Terms } from "../domain/job.ts";
-import { PLANCK_PER_PAS } from "../domain/money.ts";
+import { UNIT } from "../domain/money.ts";
 
 export const ANA = "0x00000000000000000000000000000000000000a1";
 export const MARCO = "0x00000000000000000000000000000000000000b2";
@@ -11,11 +11,11 @@ export const INES = "0x00000000000000000000000000000000000000c3";
 export const T0 = Date.UTC(2026, 11, 7, 13, 30) / 1000;
 export const LINK = new Uint8Array(16).map((_, n) => n + 1);
 export const SECRET = new Uint8Array(32).map((_, n) => 200 - n);
-export const PAS = (n: number) => BigInt(n) * PLANCK_PER_PAS;
+export const CASH = (n: number) => BigInt(n) * UNIT;
 
 export function terms(over: Partial<Terms> = {}, now = T0): Terms {
   return {
-    sealedTerms: "0x" + "07".repeat(64), items: 3, amount: PAS(600), kickoffBps: 5000,
+    sealedTerms: "0x" + "07".repeat(64), items: 3, amount: CASH(600), kickoffBps: 5000,
     deliverBy: now + 4 * DAY, rounds: 2, reviewDays: 5, turnaroundDays: 3, peopleOnly: false,
     inviteHash: inviteHash(LINK), ...over,
   };
@@ -39,7 +39,7 @@ export class MemKV implements KV {
 
 /** A chain with Ana's logo job written, and key rings for Ana's and Marco's devices. */
 export async function world(o: { rounds?: number } = {}) {
-  const chain = new FakeChain({ now: T0, people: { [ANA]: 2, [MARCO]: 2 }, balances: { [MARCO]: PAS(2000) } });
+  const chain = new FakeChain({ now: T0, people: { [ANA]: 2, [MARCO]: 2 }, balances: { [MARCO]: CASH(2000) } });
   const ana = new KeyRing(new MemKV());
   const marco = new KeyRing(new MemKV());
   const sealed = await sealWords(LINK, WORDS);

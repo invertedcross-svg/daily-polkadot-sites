@@ -31,6 +31,8 @@ const DEMO_WORDS: Record<string, string> = {
 
 const STATUS_WORDS: Record<string, string> = {
   permission: "Allow Sign Off to send in the Polkadot app…",
+  approving: "Step 1 of 2: approve letting Sign Off take the CASH, in the Polkadot app…",
+  approved: "Step 2 of 2: approve the lock in the Polkadot app…",
   signing: "Waiting for your approval in the Polkadot app…",
   broadcasting: "Sending to Paseo…",
   "in-block": "In a block. Confirming…",

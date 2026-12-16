@@ -3,7 +3,7 @@
 // the jobs this person is part of.
 
 import { h, replace } from "../ui/dom.ts";
-import { euros } from "../domain/money.ts";
+import { dollars } from "../domain/money.ts";
 import { loadView } from "../state/load.ts";
 import { proofSkeleton } from "../ui/proof.ts";
 import { jobHash } from "../domain/link.ts";
@@ -41,10 +41,10 @@ export class HomeScreen {
             h("a.btn.primary", { href: "#new", "data-focus": "start" }, "Start a job"),
             h("a.btn.quiet", { href: "#demo", "data-focus": "sample" }, "See a sample job"),
           ),
-          h("p.hint", "On Paseo, Polkadot's test network. 1 test PAS is shown as €1."),
+          h("p.hint", "On Paseo, Polkadot's test network, paid in test CASH, the dollar coin the Polkadot app shows."),
         ),
         h("div.hero-shots", { tabindex: "0", role: "region", "aria-label": "Screenshots" },
-          shot("hero/job-phone.png", "A Sign Off job on a phone: a roastery logo with €300 paid at kickoff, €300 held for sign-off and the review clock", "The job", 485, 844),
+          shot("hero/job-phone.png", "A Sign Off job on a phone: a roastery logo with $300 paid at kickoff, $300 held for sign-off and the review clock", "The job", 485, 844),
           shot("hero/chat-phone.png", "The job's room as the site replays it: the next step as a message with buttons to sign off or ask for changes", "Its room, replayed from the bot code", 485, 703),
         ),
       ),
@@ -94,7 +94,7 @@ export class HomeScreen {
       replace(rows, views.map((v, n) => v ? h("a.job-row", { href: jobHash(list[n], links[n]), dataset: { tone: v.tone } },
         h("span.job-row-dot", { "aria-hidden": "true" }),
         h("span.job-row-main", h("b", v.title), h("span", v.status)),
-        h("span.job-row-amount", euros(v.job.amount)),
+        h("span.job-row-amount", dollars(v.job.amount)),
       ) : null));
     } catch {
       if (this.alive && !card.hidden) replace(rows, h("p.empty", "Your jobs didn't load from Paseo."), h("button.btn.small.quiet", { type: "button", onclick: () => void this.fillYours(rows) }, "Try again"));

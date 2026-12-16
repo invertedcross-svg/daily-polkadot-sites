@@ -3,13 +3,13 @@
 // every key is fixed, so it plays the same way every time. Nothing here touches Paseo.
 //
 //   Ana Vella, illustrator in Valletta (Europe/Malta)
-//   Marco Ferreira, Harbour Street Roasters, Toronto: "Roastery logo", €600
-//   Ines Duarte, Pão Bakery, Austin: "Menu board", €250
+//   Marco Ferreira, Harbour Street Roasters, Toronto: "Roastery logo", $600
+//   Ines Duarte, Pão Bakery, Austin: "Menu board", $250
 
 import { FakeChain, MemoryFiles } from "./chain/fake.ts";
 import { invite, inviteHash } from "./domain/crypto.ts";
 import { DAY, type Terms } from "./domain/job.ts";
-import { PLANCK_PER_PAS } from "./domain/money.ts";
+import { UNIT } from "./domain/money.ts";
 import { sealClient, sealWords, type Words } from "./domain/words.ts";
 import { KeyRing, type KV } from "./state/keys.ts";
 import { sealDelivery, secretFor } from "./state/deliver.ts";
@@ -33,7 +33,7 @@ export const STAGES: Stage[] = ["start", "locked", "delivered", "changes", "sile
 
 const utc = (d: number, h: number, m = 0) => Date.UTC(2026, 11, d, h, m) / 1000;
 const nov = (d: number, h: number) => Date.UTC(2026, 10, d, h) / 1000;
-const PAS = (n: number) => BigInt(n) * PLANCK_PER_PAS;
+const CASH = (n: number) => BigInt(n) * UNIT;
 
 /** A small fixed generator for the demo's keys and nonces (never for anything real). */
 function seeded(seed: number) {
@@ -69,7 +69,7 @@ interface Event {
 }
 
 export class Demo {
-  chain = new FakeChain({ now: nov(16, 9), people: { [ANA]: 2, [MARCO]: 2, [INES]: 1, [LUCA]: 2 }, balances: { [MARCO]: PAS(1500), [INES]: PAS(600), [LUCA]: PAS(400) } });
+  chain = new FakeChain({ now: nov(16, 9), people: { [ANA]: 2, [MARCO]: 2, [INES]: 1, [LUCA]: 2 }, balances: { [MARCO]: CASH(1500), [INES]: CASH(600), [LUCA]: CASH(400) } });
   files = new MemoryFiles();
   /** One device for the demo, holding what both of them would hold on theirs. */
   keys = new KeyRing(new MemKV());
@@ -84,7 +84,7 @@ export class Demo {
 
   private events: Event[] = [
     { label: "Ana's earlier job for a café in Valletta", at: nov(16, 9), run: async (d) => {
-      const id = await d.write(SAMPLE_WORDS, { amount: PAS(180), rounds: 1, deliverBy: nov(20, 17) });
+      const id = await d.write(SAMPLE_WORDS, { amount: CASH(180), rounds: 1, deliverBy: nov(20, 17) });
       d.chain.setNow(nov(16, 15));
       await d.lock(id, LUCA, { name: "Luca Borg", tz: "Europe/Malta" });
       d.chain.setNow(nov(19, 12));
@@ -94,16 +94,16 @@ export class Demo {
       d.chain.run(ANA, { fn: "collect", id, secret: toHex((await d.keys.secret(id))!) });
     } },
     { label: "Ana writes the menu board for Ines", at: utc(3, 12), run: async (d) => {
-      d.menu = await d.write(MENU_WORDS, { amount: PAS(250), rounds: 1, deliverBy: utc(10, 17) });
+      d.menu = await d.write(MENU_WORDS, { amount: CASH(250), rounds: 1, deliverBy: utc(10, 17) });
       d.chain.setNow(utc(3, 18));
       await d.lock(d.menu, INES, { name: "Ines Duarte", tz: "America/Chicago" });
     } },
     { label: "Ana writes the roastery logo for Marco", at: utc(7, 9), run: async (d) => {
-      d.logo = await d.write(LOGO_WORDS, { amount: PAS(600), rounds: 2, deliverBy: utc(11, 17) });
+      d.logo = await d.write(LOGO_WORDS, { amount: CASH(600), rounds: 2, deliverBy: utc(11, 17) });
       d.focus = d.logo;
     } },
     { stage: "start", label: "Marco opens the link", at: utc(7, 13, 25), run: async (d) => { d.viewer = "marco"; d.focus = d.logo; } },
-    { stage: "locked", label: "Marco locks €600", needs: ["logo", "open"], at: utc(7, 13, 30), run: async (d) => {
+    { stage: "locked", label: "Marco locks $600", needs: ["logo", "open"], at: utc(7, 13, 30), run: async (d) => {
       if (await d.phase(d.logo) === "open") await d.lock(d.logo, MARCO, { name: "Marco Ferreira", tz: "America/Toronto" });
       d.viewer = "ana";
     } },
@@ -119,7 +119,7 @@ export class Demo {
       d.viewer = "ana"; d.focus = d.logo;
     } },
     { stage: "silence", label: "Ines's review time runs out", at: utc(14, 10), run: async (d) => { d.viewer = "ana"; d.focus = d.menu; } },
-    { label: "Ana collects €125 from Ines's job", needs: ["menu", "delivered"], at: utc(14, 10, 2), run: async (d) => {
+    { label: "Ana collects $125 from Ines's job", needs: ["menu", "delivered"], at: utc(14, 10, 2), run: async (d) => {
       if (await d.phase(d.menu) === "delivered") d.chain.run(ANA, { fn: "collect", id: d.menu, secret: toHex((await d.keys.secret(d.menu))!) });
       d.focus = d.logo;
     } },
@@ -131,7 +131,7 @@ export class Demo {
       if (await d.phase(d.logo) === "delivered") d.chain.run(MARCO, { fn: "signOff", id: d.logo });
       d.viewer = "ana"; d.focus = d.logo;
     } },
-    { stage: "paid", label: "Ana collects €300", needs: ["logo", "released"], at: utc(15, 17, 22), run: async (d) => {
+    { stage: "paid", label: "Ana collects $300", needs: ["logo", "released"], at: utc(15, 17, 22), run: async (d) => {
       if (await d.phase(d.logo) === "released") d.chain.run(ANA, { fn: "collect", id: d.logo, secret: toHex((await d.keys.secret(d.logo))!) });
       d.viewer = "marco"; d.focus = d.logo;
     } },

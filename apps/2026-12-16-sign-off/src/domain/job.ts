@@ -9,7 +9,7 @@
 // form (Asokan, Schunter, Waidner 1997): the client checks the previews, and the contract only
 // arbitrates time. Property 3 in job.test.ts checks it over random histories.
 
-import { MAX_PLANCK, split } from "./money.ts";
+import { MAX_AMOUNT, split } from "./money.ts";
 
 export type Phase = "open" | "locked" | "delivered" | "changes" | "flagged" | "released" | "paid" | "refunded" | "cancelled";
 export const PHASES: readonly Phase[] = ["open", "locked", "delivered", "changes", "flagged", "released", "paid", "refunded", "cancelled"];
@@ -24,7 +24,7 @@ export type Person = 0 | 1 | 2 | 255;
 export interface Terms {
   sealedTerms: string; // hex
   items: number; // checklist lines, 1 to 8
-  amount: bigint; // planck
+  amount: bigint; // CASH base units (6 decimals)
   kickoffBps: number; // 0 to 5000
   deliverBy: number; // unix seconds
   rounds: number; // 0 to 5
@@ -38,7 +38,7 @@ export interface Job extends Terms {
   id: number;
   freelancer: string; // lower-case H160
   client: string | null;
-  kickoff: bigint; // planck
+  kickoff: bigint; // CASH base units
   createdAt: number;
   deliveredAt: number;
   reviewEnds: number;
@@ -70,7 +70,7 @@ export type Action =
   | { kind: "reshare"; filesCid: string };
 
 export type ErrorName =
-  | "NotFreelancer" | "NotClient" | "SelfDeal" | "WrongPhase" | "WrongAmount" | "BadTerms" | "BadInvite"
+  | "NotFreelancer" | "NotClient" | "SelfDeal" | "WrongPhase" | "NoCash" | "BadTerms" | "BadInvite"
   | "BadKey" | "TooEarly" | "TooLate" | "NoRoundsLeft" | "ChangesLeft" | "NotAPerson" | "NothingToTake";
 
 export class RuleError extends Error {
@@ -93,7 +93,7 @@ export const ZERO = "0x" + "0".repeat(64);
 const bytesOfHex = (h: string) => Math.max(0, (h.length - 2) / 2);
 
 export function checkTerms(t: Terms, now: number): ErrorName | null {
-  if (t.amount <= 0n || t.amount > MAX_PLANCK || t.kickoffBps < 0 || t.kickoffBps > 5000 || t.rounds < 0 || t.rounds > 5) return "BadTerms";
+  if (t.amount <= 0n || t.amount > MAX_AMOUNT || t.kickoffBps < 0 || t.kickoffBps > 5000 || t.rounds < 0 || t.rounds > 5) return "BadTerms";
   if (t.reviewDays < 3 || t.reviewDays > 7 || t.turnaroundDays < 1 || t.turnaroundDays > 7) return "BadTerms";
   if (t.items < 1 || t.items > 8) return "BadTerms";
   const n = bytesOfHex(t.sealedTerms);
@@ -135,9 +135,9 @@ export function apply(j0: Job, who: string, a: Action, now: number): Outcome {
       if (isF) fail("SelfDeal");
       if (a.inviteHash !== j.inviteHash) fail("BadInvite");
       if (now >= j.deliverBy) fail("TooLate");
-      if (a.value !== j.amount) fail("WrongAmount");
       if (bytesOfHex(a.note) > 256) fail("BadTerms");
       if (j.peopleOnly && (a.person === 0 || a.person === 255)) fail("NotAPerson");
+      if (a.value !== j.amount) fail("NoCash"); // the contract pulls exactly the job's amount of CASH
       j.client = by;
       j.clientPerson = a.person;
       j.clientNote = a.note;

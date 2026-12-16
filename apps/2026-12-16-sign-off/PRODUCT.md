@@ -54,7 +54,7 @@ Counted: Ana approves once to write the payment, once per delivery and once to c
 
 **The chat walks each of them through it.** The job's room greets each side with what the job is and what they do first, says after every step whose move it is and by when, answers typed questions ("when do I get paid?", "how many changes are left?", "what if I don't like it?") with a short answer and the buttons that apply, and reminds each side before their clock runs out. The page is for writing the payment and looking at the files.
 
-**The money, and Marco's way in, honestly.** This is a Paseo demo of what the Polkadot app makes possible once people can add euros or dollars to it. On the Paseo test network the money is test PAS, and the site shows 1 PAS as standing in for €1 so the story reads in euros; no real money moves. For real jobs it would hold a euro or dollar stablecoin on Asset Hub, which the Polkadot app would need to let people add from a bank card; the contract's rules wouldn't change. Until then, a client like Marco needs the Polkadot app and money in it, which is a bigger ask than a PayPal payment, and the first web page says so. Why he'd do it: hiring a stranger abroad, it's the only way his money comes back by itself if she disappears.
+**The money, and Marco's way in, honestly.** Sign Off pays in CASH, the dollar coin the Polkadot app shows on its home screen. On Paseo that's test CASH: the pUSD asset on Asset Hub, which is what backs the app's CASH balance and what the contract holds; no real money moves. (Until 16 Dec the demo used test PAS shown as euros; the reviews below quote those figures.) The app's CASH balance itself is a set of private coins on the People chain, which a contract can't hold, so on Paseo Marco funds the account the app keeps for Sign Off with test pUSD; paying straight from the app's CASH balance needs the app's payment request, which isn't tested on Paseo yet. The contract's rules don't change either way. A client like Marco still needs the Polkadot app and CASH in it, which is a bigger ask than a PayPal payment, and the first web page says so. Why he'd do it: hiring a stranger abroad, it's the only way his money comes back by itself if she disappears.
 
 **The one thing they get, in their first minute:** Ana sees the client's money locked before she starts, with a clock that pays her if he goes quiet, and no fees taken out of it. Marco locks his money instead of sending a deposit to a stranger abroad, and sees exactly what happens to it in every case.
 
@@ -129,7 +129,7 @@ A normal web app would have to hold the money itself: be a bank, take a fee, and
 
 ## Scenario
 
-A week in December 2026, in euros (on Paseo, test PAS stands in: 1 PAS shows as €1).
+A week in December 2026, in euros as first pitched (the site now shows the same figures in dollars of CASH).
 
 - **Monday 7 Dec, 10:00 (Valletta).** Ana Vella writes "Roastery logo" for Marco Ferreira, who runs Harbour Street Roasters in Toronto: €600, half of it hers on an on-time delivery, two rounds of changes, five review days, delivery by Friday 11 Dec at 18:00, and a checklist ("three logo concepts", "the chosen logo as SVG and PNG"). She sends Marco the link on Instagram.
 - **Monday 7 Dec, 14:30 (09:30 in Toronto).** Marco opens it in the Polkadot app, sees Ana's record and that she's a verified person, and locks €600. The room in Chats greets both of them; Ana's says "Marco locked €600. Deliver by Fri 18:00."

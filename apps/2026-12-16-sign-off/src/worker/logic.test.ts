@@ -8,7 +8,7 @@ import { DAY } from "../domain/job.ts";
 import { loadView } from "../state/load.ts";
 import { Bot, type ChatLike, type Payload } from "./bot.ts";
 import { actionsFor, answer, newPosts, parseAction, emptyMemory } from "./logic.ts";
-import { ANA, LINK, MARCO, MemKV, PAS, world } from "../test/fixtures.ts";
+import { ANA, LINK, MARCO, MemKV, CASH, world } from "../test/fixtures.ts";
 import type { KeyRing } from "../state/keys.ts";
 import type { FakeChain } from "../chain/fake.ts";
 
@@ -54,11 +54,11 @@ test("the client locks from the room, with a confirm card first", async () => {
   const lockBtn = chat.last().actions.find((a) => a.startsWith("lock:"))!;
   assert.ok(lockBtn);
   await press(b, room, lockBtn);
-  assert.match(chat.last().text, /Lock €600\?/i);
+  assert.match(chat.last().text, /Lock \$600\?/i);
   assert.equal((await chain.getJob(id))!.phase, "open"); // nothing yet
   await press(b, room, chat.last().actions[0]);
   assert.equal((await chain.getJob(id))!.phase, "locked");
-  assert.match(chat.last().text, /Done: €600 is locked/);
+  assert.match(chat.last().text, /Done: \$600 is locked/);
   // The step it just announced isn't posted twice.
   const before = chat.sent.length;
   await b.tick();
@@ -69,7 +69,7 @@ test("an old button can't act on a newer state", async () => {
   const { chain, id, marco, deliver } = await world();
   chain.as(MARCO);
   const { b, chat } = bot(chain, marco);
-  chain.run(MARCO, { fn: "lock", id, invite: invite(LINK), note: "0x", value: PAS(600) });
+  chain.run(MARCO, { fn: "lock", id, invite: invite(LINK), note: "0x", value: CASH(600) });
   chain.advance(DAY);
   chain.run(ANA, deliver);
   await b.tick();
@@ -83,7 +83,7 @@ test("an old button can't act on a newer state", async () => {
 
 test("the freelancer hears when the review runs out with no answer, and collects from the room", async () => {
   const { chain, id, ana, deliver } = await world();
-  chain.run(MARCO, { fn: "lock", id, invite: invite(LINK), note: "0x", value: PAS(600) });
+  chain.run(MARCO, { fn: "lock", id, invite: invite(LINK), note: "0x", value: CASH(600) });
   chain.advance(DAY);
   chain.run(ANA, deliver);
   chain.as(ANA);
@@ -92,18 +92,18 @@ test("the freelancer hears when the review runs out with no answer, and collects
   assert.ok(reminders.length >= 1, "a reminder for the end of the review");
   chain.advance(5 * DAY + 60);
   await b.tick();
-  const silence = chat.sent.find((m) => /didn't answer in 5 days, so €300 is yours to collect/.test(m.text));
+  const silence = chat.sent.find((m) => /didn't answer in 5 days, so \$300 is yours to collect/.test(m.text));
   assert.ok(silence);
   const collect = silence.actions.find((a) => a.startsWith("collect:"))!;
   await press(b, silence.roomId, collect);
   await press(b, silence.roomId, chat.last().actions[0]);
   assert.equal((await chain.getJob(id))!.phase, "paid");
-  assert.equal(chain.balances.get(ANA), PAS(600));
+  assert.equal(chain.balances.get(ANA), CASH(600));
 });
 
 test("a flag goes through a picker and a confirm", async () => {
   const { chain, id, marco, deliver } = await world({ rounds: 0 });
-  chain.run(MARCO, { fn: "lock", id, invite: invite(LINK), note: "0x", value: PAS(600) });
+  chain.run(MARCO, { fn: "lock", id, invite: invite(LINK), note: "0x", value: CASH(600) });
   chain.advance(DAY);
   chain.run(ANA, deliver);
   chain.as(MARCO);
@@ -125,7 +125,7 @@ test("typed questions get a short answer and the buttons that apply", async () =
   chain.as(MARCO);
   const v = (await loadView(chain, id, marco, "Europe/Malta"))!;
   const a = answer(v, "where is the money?", chain.now());
-  assert.match(a.text, /Of €600/);
+  assert.match(a.text, /Of \$600/);
   assert.ok(a.actions.length >= 1 && a.actions.length <= 5);
   assert.match(answer(v, "help", chain.now()).text, /nobody can freeze the money/);
   assert.deepEqual(actionsFor(v).map((x) => x.actionId.split(":")[0]), ["lock", "page"]);

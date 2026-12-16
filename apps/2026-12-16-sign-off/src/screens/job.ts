@@ -7,7 +7,7 @@ import { openSheet, type SheetRow } from "../ui/sheet.ts";
 import { proofPanel, proofSkeleton } from "../ui/proof.ts";
 import { readFile, watermark } from "../ui/art.ts";
 import { DomChat } from "../ui/room.ts";
-import { euros, pas } from "../domain/money.ts";
+import { dollars, cash } from "../domain/money.ts";
 import { when } from "../domain/clock.ts";
 import { FILES_KEPT } from "../domain/job.ts";
 import { jobHash } from "../domain/link.ts";
@@ -146,8 +146,8 @@ export class JobScreen {
     const kick = j.kickoff;
     const lockLines = j.phase === "open" && v.role === "invitee"
       ? h("ul.lock-lines",
-          h("li", `All ${euros(j.amount)} comes back to you by itself if ${v.freelancer} misses ${when(j.deliverBy, this.tz)}.`),
-          kick > 0n ? h("li", `${euros(kick)} goes to ${v.freelancer} when the work arrives on time.`) : null,
+          h("li", `All ${dollars(j.amount)} comes back to you by itself if ${v.freelancer} misses ${when(j.deliverBy, this.tz)}.`),
+          kick > 0n ? h("li", `${dollars(kick)} goes to ${v.freelancer} when the work arrives on time.`) : null,
           h("li", `${kick > 0n ? "The rest" : "It"} goes to ${v.freelancer} when you sign off, or after ${j.reviewDays} days with no answer. You can ask for changes ${j.rounds} time${j.rounds === 1 ? "" : "s"}.`),
         )
       : null;
@@ -247,7 +247,7 @@ export class JobScreen {
       url ? h("input.link-field", { type: "text", readOnly: true, value: url, "aria-label": "The job's link", onfocus: (e: Event) => (e.target as HTMLInputElement).select() }) : h("p.muted", "Open the job from the link you saved to copy it again."),
       url ? h("div.row",
         h("button.btn.primary", { type: "button", onclick: () => void this.copy(url) }, "Copy the link"),
-        typeof navigator.share === "function" ? h("button.btn.quiet", { type: "button", onclick: () => void navigator.share({ title: v.title, text: `${v.title}: lock ${euros(v.job.amount)} in Sign Off`, url }).catch(() => undefined) }, "Share") : null,
+        typeof navigator.share === "function" ? h("button.btn.quiet", { type: "button", onclick: () => void navigator.share({ title: v.title, text: `${v.title}: lock ${dollars(v.job.amount)} in Sign Off`, url }).catch(() => undefined) }, "Share") : null,
       ) : null,
     );
   }
@@ -310,7 +310,7 @@ export class JobScreen {
         h("button.btn.primary.small", { type: "button", "data-focus": "download", onclick: (e: Event) => void this.download(v, link, e.currentTarget as HTMLElement) }, "Download the files"),
       );
     } else {
-      unlock = h("p.unlock.locked", h("span.lock", { "aria-hidden": "true" }), ` Full files are sealed with ${v.role === "freelancer" ? "your" : `${v.freelancer}'s`} key. They unlock when ${v.role === "freelancer" ? "you collect" : `${v.freelancer} collects`} ${euros(j.amount - j.kickoff)}.${v.role === "freelancer" ? ` ${v.client} sees only the previews until then, so make sure they match the full files.` : " No contract can check that they match the previews, so check the previews and the checklist before you sign off."}`);
+      unlock = h("p.unlock.locked", h("span.lock", { "aria-hidden": "true" }), ` Full files are sealed with ${v.role === "freelancer" ? "your" : `${v.freelancer}'s`} key. They unlock when ${v.role === "freelancer" ? "you collect" : `${v.freelancer} collects`} ${dollars(j.amount - j.kickoff)}.${v.role === "freelancer" ? ` ${v.client} sees only the previews until then, so make sure they match the full files.` : " No contract can check that they match the previews, so check the previews and the checklist before you sign off."}`);
     }
     return h("div.files", h("h3", `Previews${j.isFix ? " of the fix" : ""}`), grid, h("h3", "Full files"), listing, unlock);
   }
@@ -423,15 +423,15 @@ export class JobScreen {
     return h("section.card.terms",
       h("h2", "Terms"),
       h("dl.terms-list",
-        row("Amount", `${euros(j.amount)} (${pas(j.amount)})`),
-        row("Kickoff", j.kickoff > 0n ? `${euros(j.kickoff)}, paid on an on-time delivery` : "None"),
+        row("Amount", `${dollars(j.amount)} (${cash(j.amount)})`),
+        row("Kickoff", j.kickoff > 0n ? `${dollars(j.kickoff)}, paid on an on-time delivery` : "None"),
         row("Delivery by", when(j.deliverBy, tz)),
         row("Changes", `${j.roundsUsed} of ${j.rounds} round${j.rounds === 1 ? "" : "s"} used`),
         row("Review", `${j.reviewDays} days after each delivery`),
         row("Turnaround", `${j.turnaroundDays} day${j.turnaroundDays === 1 ? "" : "s"} for changes or a fix`),
         row("Who can lock", j.peopleOnly ? "Verified people only" : "Anyone with the link"),
       ),
-      h("p.muted.small", "Held by the Sign Off contract on Paseo Asset Hub. Nobody, including us, can move it except by these terms. On Paseo, 1 test PAS stands in for €1."),
+      h("p.muted.small", "Held by the Sign Off contract on Paseo Asset Hub. Nobody, including us, can move it except by these terms. On Paseo it holds test CASH."),
     );
   }
 
@@ -471,7 +471,7 @@ export class JobScreen {
     const rows: SheetRow[] = [];
     if (a.money) {
       const to = a.id === "lock" ? "The Sign Off contract (held by its rules)" : a.id === "reclaim" ? "You" : a.id === "signOff" ? `${v.freelancer}, when ${v.freelancer} collects` : "You";
-      rows.push({ label: "Amount", value: `${euros(a.money)} · ${pas(a.money)}`, strong: true }, { label: "Goes to", value: to });
+      rows.push({ label: "Amount", value: `${dollars(a.money)} · ${cash(a.money)}`, strong: true }, { label: "Goes to", value: to });
     }
     rows.push({ label: "Network", value: this.demo ? "Demo: nothing is signed or sent" : "Paseo Asset Hub, the fee comes from the app's allowance" });
     if (a.id === "lock") rows.push({ label: "Public on Paseo", value: "That you locked job " + v.job.id + ". Its words and your name stay sealed." });
@@ -491,8 +491,8 @@ export class JobScreen {
         const short = free !== null && free < amount;
         replace(box,
           h("p.pay-from-line", "Paying from the account the Polkadot app keeps for Sign Off: ", h("code.addr", addr),
-            free === null ? ". Its balance didn't load." : `, which holds ${pas(free)}.`),
-          short ? h("p.pay-from-short", `That's less than the ${pas(amount)} to lock. Send test PAS on Paseo Asset Hub to this address first.`) : "",
+            free === null ? ". Its balance didn't load." : `, which holds ${cash(free)}.`),
+          short ? h("p.pay-from-short", `That's less than the ${cash(amount)} to lock. Send test CASH (pUSD on Paseo Asset Hub) to this address first.`) : "",
           h("button.btn.small.quiet", { type: "button", onclick: () => void this.copy(addr, "address") }, "Copy the address"));
       } catch {
         replace(box, h("p.hint", "The account Sign Off pays from didn't load."));
@@ -517,7 +517,9 @@ export class JobScreen {
     await openSheet({
       title: a.title, lede: a.words, rows: this.rowsFor(v, a), body, confirm: a.title, demo: !!this.demo,
       tone: a.danger ? "danger" : "primary",
-      note: this.demo ? undefined : "The Polkadot app asks you to approve it. Nothing moves until you do.",
+      note: this.demo ? undefined : a.id === "lock"
+        ? "The Polkadot app may ask you to approve twice: once to let Sign Off take the CASH, then the lock itself. Nothing moves until you approve."
+        : "The Polkadot app asks you to approve it. Nothing moves until you do.",
       run: async (status) => {
         if (a.id === "flag" && !item) throw new ChainError("Pick the checklist line that's missing.", "NoItem", true);
         const backend = await this.backendToSend();
@@ -552,14 +554,14 @@ export class JobScreen {
       ? h("p", "In the demo, Ana delivers sample artwork: previews with PROOF printed across, and the full files sealed with her key.")
       : h("div", full.el, prev.el);
     const rows: SheetRow[] = [
-      ...(!j.kickoffPaid && j.kickoff > 0n ? [{ label: "Paid to you now", value: `${euros(j.kickoff)} · ${pas(j.kickoff)}`, strong: true }] : []),
+      ...(!j.kickoffPaid && j.kickoff > 0n ? [{ label: "Paid to you now", value: `${dollars(j.kickoff)} · ${cash(j.kickoff)}`, strong: true }] : []),
       { label: "Then", value: `${v.client} has ${j.reviewDays} days to review` },
       { label: "Stored on", value: demo ? "Demo: in memory" : "Bulletin, Paseo's file store, for about two weeks" },
     ];
     await openSheet({
       title: j.phase === "flagged" ? "Deliver the fix" : j.phase === "changes" ? "Deliver the changes" : "Deliver", rows, body, demo: !!demo,
       lede: `${v.client} sees the previews at once. The full files stay sealed until you collect.`,
-      confirm: j.kickoffPaid || j.kickoff === 0n ? "Deliver" : `Deliver and get ${euros(j.kickoff)}`,
+      confirm: j.kickoffPaid || j.kickoff === 0n ? "Deliver" : `Deliver and get ${dollars(j.kickoff)}`,
       run: async (status) => {
         if (demo) {
           await demo.deliverFor(j.id);

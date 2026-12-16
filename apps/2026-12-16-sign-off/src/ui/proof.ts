@@ -2,7 +2,7 @@
 // that's running under it. The bar is thin; the legend under it names each part and its state, and
 // the fill matches: solid when paid, a wash while held, striped when ready to collect, grey when back.
 
-import { euros } from "../domain/money.ts";
+import { dollars } from "../domain/money.ts";
 import { span } from "../domain/clock.ts";
 import type { JobView } from "../state/view.ts";
 import { h } from "./dom.ts";
@@ -59,7 +59,7 @@ export function proofPanel(v: JobView, now: number): HTMLElement {
   const seg = (part: "kickoff" | "rest", amount: bigint, s: PartState, width: number) =>
     h("div.seg", { dataset: { state: s, part }, style: `--w:${width}` });
   const legend = (part: "kickoff" | "rest", amount: bigint, s: PartState, title: string) =>
-    h("div.legend-item", { dataset: { state: s } }, h("span.legend-dot", { "aria-hidden": "true" }), h("span.legend-text", h("b", `${title} ${euros(amount)}`), h("span", who(s, part))));
+    h("div.legend-item", { dataset: { state: s } }, h("span.legend-dot", { "aria-hidden": "true" }), h("span.legend-text", h("b", `${title} ${dollars(amount)}`), h("span", who(s, part))));
 
   const c = v.clock;
   const clockEl = c
@@ -80,11 +80,11 @@ export function proofPanel(v: JobView, now: number): HTMLElement {
       )
     : null;
 
-  const summary = `${head.label}: ${euros(head.amount)} of ${euros(j.amount)}. ${k > 0n ? `Kickoff ${euros(k)}: ${who(p.kickoff, "kickoff")}. ` : ""}${k > 0n ? "Rest" : "All"} ${euros(rest)}: ${who(p.rest, "rest")}.`;
+  const summary = `${head.label}: ${dollars(head.amount)} of ${dollars(j.amount)}. ${k > 0n ? `Kickoff ${dollars(k)}: ${who(p.kickoff, "kickoff")}. ` : ""}${k > 0n ? "Rest" : "All"} ${dollars(rest)}: ${who(p.rest, "rest")}.`;
   return h("figure.proof", { dataset: { tone: v.tone, phase: j.phase } },
     h("div.proof-head",
       h("p.proof-label", head.label),
-      h("p.proof-amount", ...amountParts(euros(head.amount)), head.amount !== j.amount ? h("span.proof-of", ` of ${euros(j.amount)}`) : null),
+      h("p.proof-amount", ...amountParts(dollars(head.amount)), head.amount !== j.amount ? h("span.proof-of", ` of ${dollars(j.amount)}`) : null),
     ),
     h("div.bar", { "aria-hidden": "true" },
       k > 0n ? seg("kickoff", k, p.kickoff, share) : null,
@@ -96,9 +96,9 @@ export function proofPanel(v: JobView, now: number): HTMLElement {
   );
 }
 
-/** "€600" as a small text-face euro sign and the figure, so the display face's € can't read as a struck price. */
+/** "$600" as a small text-face dollar sign and the figure, so the display face's $ can't read as a struck price. */
 function amountParts(text: string): (HTMLElement | string)[] {
-  return text.startsWith("€") ? [h("span.cur", "€"), text.slice(1)] : [text];
+  return text.startsWith("$") ? [h("span.cur", "$"), text.slice(1)] : [text];
 }
 
 /** A loading stand-in with the panel's shape. */

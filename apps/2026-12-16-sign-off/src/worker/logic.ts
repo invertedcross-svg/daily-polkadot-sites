@@ -7,7 +7,7 @@
 // anything that moves money or can't be undone gets a confirm card with the page's own words; a
 // typed message always gets a short answer and the buttons that apply.
 
-import { euros } from "../domain/money.ts";
+import { dollars } from "../domain/money.ts";
 import type { Act, JobView } from "../state/view.ts";
 
 export interface ChatAction { actionId: string; title: string }
@@ -83,7 +83,7 @@ export function confirmCard(v: JobView, a: Act): Post {
 export function flagPicker(v: JobView): Post {
   return {
     key: `pick:${v.job.id}:${stamp(v)}`,
-    text: `Which line of the checklist is missing? ${v.freelancer} gets one fix; if it still misses it, ${euros(v.job.amount - v.job.kickoff)} comes back to you.`,
+    text: `Which line of the checklist is missing? ${v.freelancer} gets one fix; if it still misses it, ${dollars(v.job.amount - v.job.kickoff)} comes back to you.`,
     alt: "Pick the missing line",
     actions: [...v.checklist.slice(0, 7).map((line, n) => ({ actionId: `item:${v.job.id}:${n + 1}:${stamp(v)}`, title: line.length > 40 ? line.slice(0, 39) + "…" : line })), { actionId: "no", title: "Not now" }],
   };
@@ -91,7 +91,7 @@ export function flagPicker(v: JobView): Post {
 
 export function flagConfirm(v: JobView, item: number): Post {
   const line = v.checklist[item - 1] ?? `line ${item}`;
-  const rest = euros(v.job.amount - v.job.kickoff);
+  const rest = dollars(v.job.amount - v.job.kickoff);
   const what = v.job.isFix
     ? `The fix still misses "${line}", so ${rest} goes straight back to you and the files stay locked.`
     : `${v.freelancer} gets ${v.job.turnaroundDays} days to deliver "${line}". If the fix still misses it, ${rest} comes back to you.`;
@@ -121,7 +121,7 @@ export function newPosts(v: JobView, mem: Memory, now: number): Post[] {
   const firstTime = !mem.posted[hello];
   if (firstTime) {
     const who = v.role === "freelancer" ? `you and ${v.client}` : v.role === "client" ? `you and ${v.freelancer}` : `${v.freelancer} and ${v.client}`;
-    add(hello, `This room follows "${v.title}" between ${who}: ${euros(v.job.amount)}, ${v.job.rounds} round${v.job.rounds === 1 ? "" : "s"} of changes, ${v.job.reviewDays} review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.`, `Room for ${v.title}`, false);
+    add(hello, `This room follows "${v.title}" between ${who}: ${dollars(v.job.amount)}, ${v.job.rounds} round${v.job.rounds === 1 ? "" : "s"} of changes, ${v.job.reviewDays} review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.`, `Room for ${v.title}`, false);
   }
   // History steps: on the first visit only the latest one, after that each new one.
   const steps = v.trail;
@@ -142,7 +142,7 @@ export function newPosts(v: JobView, mem: Memory, now: number): Post[] {
   }
   // The review ran out with no answer: the freelancer can collect.
   if (v.job.phase === "delivered" && now >= v.job.reviewEnds && v.tone === "ready") {
-    add(`${id}:silence:${v.job.reviewEnds}`, v.role === "freelancer" ? `${v.client} didn't answer in ${v.job.reviewDays} days, so ${euros(v.job.amount - v.job.kickoff)} is yours to collect.` : `The review time ended without an answer, so ${v.freelancer} can collect ${euros(v.job.amount - v.job.kickoff)}.`, "Review time ended");
+    add(`${id}:silence:${v.job.reviewEnds}`, v.role === "freelancer" ? `${v.client} didn't answer in ${v.job.reviewDays} days, so ${dollars(v.job.amount - v.job.kickoff)} is yours to collect.` : `The review time ended without an answer, so ${v.freelancer} can collect ${dollars(v.job.amount - v.job.kickoff)}.`, "Review time ended");
   }
   return out;
 }
@@ -150,13 +150,13 @@ export function newPosts(v: JobView, mem: Memory, now: number): Post[] {
 /** The answer to anything typed in the room: where things stand and the buttons that apply. */
 export function answer(v: JobView, text: string, now: number): Post {
   const t = text.trim().toLowerCase();
-  const rest = euros(v.job.amount - v.job.kickoff);
+  const rest = dollars(v.job.amount - v.job.kickoff);
   let line: string;
   if (/^(help|\?|what is|how does)/.test(t)) {
     line = `Sign Off holds the job's money in a contract on Paseo, not with either of you. ${v.freelancer} delivers, ${v.client} has ${v.job.reviewDays} days to sign off, ask for one of ${v.job.rounds} rounds of changes or say something's missing, and if nobody answers, ${v.freelancer} is paid. Every deadline works both ways, so nobody can freeze the money.`;
   } else if (/money|paid|pay|refund|back|where/.test(t)) {
     const m = v.money;
-    line = `Of ${euros(m.total)}: ${euros(m.toFreelancer)} paid to ${v.role === "freelancer" ? "you" : v.freelancer}, ${euros(m.held)} held by the contract${m.toClient ? `, ${euros(m.toClient)} back to ${v.role === "client" ? "you" : v.client}` : ""}. ${v.next}`;
+    line = `Of ${dollars(m.total)}: ${dollars(m.toFreelancer)} paid to ${v.role === "freelancer" ? "you" : v.freelancer}, ${dollars(m.held)} held by the contract${m.toClient ? `, ${dollars(m.toClient)} back to ${v.role === "client" ? "you" : v.client}` : ""}. ${v.next}`;
   } else if (/change|round|missing/.test(t)) {
     line = `${v.job.roundsUsed} of ${v.job.rounds} rounds of changes used.${v.job.roundsUsed >= v.job.rounds ? ` After that, if a checklist line is missing, there's one fix, then ${rest} goes back.` : ""}`;
   } else if (/file|download|unlock|key/.test(t)) {
@@ -170,11 +170,11 @@ export function answer(v: JobView, text: string, now: number): Post {
 /** One line for each act's result. */
 export function doneWords(a: Act["id"], v: JobView): string {
   switch (a) {
-    case "lock": return `Done: ${euros(v.job.amount)} is locked. ${v.freelancer} can start.`;
-    case "signOff": return `Done: you signed off. ${v.freelancer} collects ${euros(v.job.amount - v.job.kickoff)} next, and that unlocks your files.`;
+    case "lock": return `Done: ${dollars(v.job.amount)} is locked. ${v.freelancer} can start.`;
+    case "signOff": return `Done: you signed off. ${v.freelancer} collects ${dollars(v.job.amount - v.job.kickoff)} next, and that unlocks your files.`;
     case "askChanges": return `Done: round ${v.job.roundsUsed} of changes asked. Tell ${v.freelancer} what to change.`;
     case "flag": return v.job.phase === "refunded" ? "Done: the money is back in your account." : `Done: ${v.freelancer} has until ${v.clock?.label.replace(/^Deliver the fix by /, "") ?? "the new deadline"} to fix it.`;
-    case "collect": return `Done: ${euros(v.job.amount - v.job.kickoff)} is in your account, and the files are unlocked for ${v.client}.`;
+    case "collect": return `Done: ${dollars(v.job.amount - v.job.kickoff)} is in your account, and the files are unlocked for ${v.client}.`;
     case "reclaim": return "Done: the money is back in your account.";
     case "giveBack": return `Done: the job is ended, and ${v.client} can take the money back.`;
     case "cancel": return "Done: the job is withdrawn.";

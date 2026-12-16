@@ -5,7 +5,7 @@ import { DAY } from "../domain/job.ts";
 import { callFor } from "./calls.ts";
 import { loadView } from "./load.ts";
 import { KeyRing } from "./keys.ts";
-import { ANA, LINK, MARCO, MemKV, PAS, world } from "../test/fixtures.ts";
+import { ANA, LINK, MARCO, MemKV, CASH, world } from "../test/fixtures.ts";
 
 const TZ = "Europe/Malta";
 
@@ -17,8 +17,8 @@ test("the invitee sees the job's words and one clear way to start", async () => 
   assert.equal(v.title, "Logo for Harbour Street Roasters");
   assert.equal(v.freelancer, "Ana");
   assert.deepEqual(v.acts.map((a) => a.id), ["lock"]);
-  assert.equal(v.acts[0].title, "Lock €600");
-  assert.match(v.acts[0].words, /€300 of it is Ana's on an on-time delivery/);
+  assert.equal(v.acts[0].title, "Lock $600");
+  assert.match(v.acts[0].words, /\$300 of it is Ana's on an on-time delivery/);
   const call = await callFor("lock", v, marco, { clientName: "Marco Ferreira", tz: "America/Toronto" });
   assert.equal(call.fn, "lock");
 });
@@ -34,16 +34,16 @@ test("without the link the job is private, even its title", async () => {
 
 test("after delivery the client holds the clock, and silence pays the freelancer", async () => {
   const { chain, id, ana, marco, deliver } = await world();
-  chain.run(MARCO, { fn: "lock", id, invite: invite(LINK), note: "0x", value: PAS(600) });
+  chain.run(MARCO, { fn: "lock", id, invite: invite(LINK), note: "0x", value: CASH(600) });
   chain.advance(2 * DAY);
   chain.run(ANA, deliver);
   chain.as(MARCO);
   let v = (await loadView(chain, id, marco, TZ))!;
   assert.equal(v.role, "client");
   assert.equal(v.clock?.whose, "client");
-  assert.match(v.clock!.then, /Ana is paid €300/);
+  assert.match(v.clock!.then, /Ana is paid \$300/);
   assert.deepEqual(v.acts.map((a) => a.id), ["signOff", "askChanges"]);
-  assert.deepEqual([v.money.toFreelancer, v.money.held], [PAS(300), PAS(300)]);
+  assert.deepEqual([v.money.toFreelancer, v.money.held], [CASH(300), CASH(300)]);
   chain.advance(5 * DAY + 1);
   chain.as(ANA);
   v = (await loadView(chain, id, ana, TZ))!;
@@ -69,11 +69,11 @@ test("the client's sealed name replaces the name the freelancer typed", async ()
 
 test("a missed delivery date lets the client take the money back", async () => {
   const { chain, id, marco } = await world();
-  chain.run(MARCO, { fn: "lock", id, invite: invite(LINK), note: "0x", value: PAS(600) });
+  chain.run(MARCO, { fn: "lock", id, invite: invite(LINK), note: "0x", value: CASH(600) });
   chain.advance(4 * DAY + 10);
   chain.as(MARCO);
   const v = (await loadView(chain, id, marco, TZ))!;
   assert.equal(v.tone, "back");
   assert.equal(v.acts[0].id, "reclaim");
-  assert.equal(v.acts[0].money, PAS(600));
+  assert.equal(v.acts[0].money, CASH(600));
 });

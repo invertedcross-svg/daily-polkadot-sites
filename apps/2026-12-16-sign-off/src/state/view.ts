@@ -2,7 +2,7 @@
 // demo: whose move it is, the one clock, where the money is, and what they can do now, in words.
 
 import { FILES_KEPT, refundOf, restOf, type Job, type Person, type Step } from "../domain/job.ts";
-import { euros } from "../domain/money.ts";
+import { dollars } from "../domain/money.ts";
 import { elsewhere, progress, relative, when, days as dayCount } from "../domain/clock.ts";
 import { firstName, type ClientWords, type Words } from "../domain/words.ts";
 
@@ -18,7 +18,7 @@ export interface Act {
   title: string; // the button
   primary?: boolean;
   danger?: boolean;
-  money?: bigint; // planck that moves when it's done
+  money?: bigint; // CASH base units that move when it's done
   /** What happens, in one or two sentences: the review sheet and the chat's confirm card. */
   words: string;
   /** True when it signs something on Paseo. */
@@ -146,20 +146,20 @@ export function view(i: ViewInput): JobView {
   let status = "";
   let next = "";
   let clock: Clock | null = null;
-  const kickoffLine = j.kickoff > 0n ? `${euros(j.kickoff)} of it is ${F === "you" ? "yours" : `${f}'s`} on an on-time delivery` : "Nothing is paid before the work is signed off";
+  const kickoffLine = j.kickoff > 0n ? `${dollars(j.kickoff)} of it is ${F === "you" ? "yours" : `${f}'s`} on an on-time delivery` : "Nothing is paid before the work is signed off";
 
   switch (j.phase) {
     case "open": {
       tone = "open";
       if (role === "freelancer") {
-        status = `Waiting for ${c} to lock ${euros(j.amount)}`;
+        status = `Waiting for ${c} to lock ${dollars(j.amount)}`;
         next = `Send ${c} the link. Nothing starts until the money is locked, and ${c} can lock it until ${at(j.deliverBy)}.`;
         add({ id: "share", title: `Send ${c} the link`, primary: true, words: "Copies the job's link. It's the only way to open the job's words and lock it.", signs: false });
         add({ id: "cancel", title: "Withdraw the job", danger: true, words: "Withdraws the job before anyone locks money in it. The link stops working.", signs: true });
       } else if (role === "invitee") {
         status = `${f} wrote this job for you`;
-        next = `Lock ${euros(j.amount)} to start. ${cap(kickoffLine)}; the rest waits for your sign-off, and you get it back if ${f} misses a deadline.`;
-        add({ id: "lock", title: `Lock ${euros(j.amount)}`, primary: true, money: j.amount, words: `Sends ${euros(j.amount)} into the Sign Off contract on Paseo, held by its rules, not by ${f}. ${cap(kickoffLine)}. The rest is ${f}'s when you sign off or say nothing for ${j.reviewDays} days after a delivery. If ${f} misses the delivery date or gives the job back, it all comes back to you.`, signs: true });
+        next = `Lock ${dollars(j.amount)} to start. ${cap(kickoffLine)}; the rest waits for your sign-off, and you get it back if ${f} misses a deadline.`;
+        add({ id: "lock", title: `Lock ${dollars(j.amount)}`, primary: true, money: j.amount, words: `Sends ${dollars(j.amount)} into the Sign Off contract on Paseo, held by its rules, not by ${f}. ${cap(kickoffLine)}. The rest is ${f}'s when you sign off or say nothing for ${j.reviewDays} days after a delivery. If ${f} misses the delivery date or gives the job back, it all comes back to you.`, signs: true });
       } else {
         status = i.hasLink ? "This job has already been taken" : "This job is private";
         next = i.hasLink ? "Someone else locked it first." : "Only the person with its link can read it or lock it.";
@@ -177,18 +177,18 @@ export function view(i: ViewInput): JobView {
       if (late) {
         tone = "back";
         status = `The delivery date passed`;
-        next = role === "client" ? `You can take back ${euros(refundOf(j))} now.` : `${cap(C)} can take back ${euros(refundOf(j))}.`;
-        if (role === "client") add({ id: "reclaim", title: `Take back ${euros(refundOf(j))}`, primary: true, money: refundOf(j), words: `Sends ${euros(refundOf(j))} back to you from the contract. ${j.kickoffPaid ? `The ${euros(j.kickoff)} kickoff stays with ${f}, as agreed.` : ""}`.trim(), signs: true });
+        next = role === "client" ? `You can take back ${dollars(refundOf(j))} now.` : `${cap(C)} can take back ${dollars(refundOf(j))}.`;
+        if (role === "client") add({ id: "reclaim", title: `Take back ${dollars(refundOf(j))}`, primary: true, money: refundOf(j), words: `Sends ${dollars(refundOf(j))} back to you from the contract. ${j.kickoffPaid ? `The ${dollars(j.kickoff)} kickoff stays with ${f}, as agreed.` : ""}`.trim(), signs: true });
       } else {
-        clock = clockOf(`${what} by`, "freelancer", start, j.deliverBy, `If ${F} miss${F === "you" ? "" : "es"} it, ${C === "you" ? "you" : c} can take back ${euros(refundOf(j))}.`);
-        status = role === "freelancer" ? (reason || `${cap(c)} locked ${euros(j.amount)}. Over to you.`) : role === "client" ? (reason ? `${reason} ${f} is on it.` : `${f} is working on it`) : `${f} is working on it`;
-        next = role === "freelancer" ? `Deliver by ${at(j.deliverBy)}.${!j.kickoffPaid && j.kickoff > 0n ? ` ${euros(j.kickoff)} is yours the moment you do.` : ""}` : `Due ${at(j.deliverBy)}. If it doesn't come, you can take back ${euros(refundOf(j))}.`;
+        clock = clockOf(`${what} by`, "freelancer", start, j.deliverBy, `If ${F} miss${F === "you" ? "" : "es"} it, ${C === "you" ? "you" : c} can take back ${dollars(refundOf(j))}.`);
+        status = role === "freelancer" ? (reason || `${cap(c)} locked ${dollars(j.amount)}. Over to you.`) : role === "client" ? (reason ? `${reason} ${f} is on it.` : `${f} is working on it`) : `${f} is working on it`;
+        next = role === "freelancer" ? `Deliver by ${at(j.deliverBy)}.${!j.kickoffPaid && j.kickoff > 0n ? ` ${dollars(j.kickoff)} is yours the moment you do.` : ""}` : `Due ${at(j.deliverBy)}. If it doesn't come, you can take back ${dollars(refundOf(j))}.`;
         if (role === "freelancer") {
-          add({ id: "deliver", title: j.phase === "flagged" ? "Deliver the fix" : j.phase === "changes" ? "Deliver the changes" : "Deliver", primary: true, money: j.kickoffPaid ? undefined : j.kickoff || undefined, words: `Uploads previews ${c} can see now and the full files, locked until you collect. ${!j.kickoffPaid && j.kickoff > 0n ? `${euros(j.kickoff)} is paid to you at once. ` : ""}${c} then has ${j.reviewDays} days to review.`, signs: true });
+          add({ id: "deliver", title: j.phase === "flagged" ? "Deliver the fix" : j.phase === "changes" ? "Deliver the changes" : "Deliver", primary: true, money: j.kickoffPaid ? undefined : j.kickoff || undefined, words: `Uploads previews ${c} can see now and the full files, locked until you collect. ${!j.kickoffPaid && j.kickoff > 0n ? `${dollars(j.kickoff)} is paid to you at once. ` : ""}${c} then has ${j.reviewDays} days to review.`, signs: true });
           if (role === "freelancer") add({ id: "remind", title: "Remind me the day before", words: "A reminder from the Polkadot app a day before the deadline.", signs: false });
         }
       }
-      if (role === "freelancer") add({ id: "giveBack", title: "Give the job back", danger: true, words: `Ends the job and lets ${c} take back ${euros(refundOf(j))}.${j.kickoffPaid ? ` The ${euros(j.kickoff)} kickoff stays yours.` : ""} This can't be undone.`, signs: true });
+      if (role === "freelancer") add({ id: "giveBack", title: "Give the job back", danger: true, words: `Ends the job and lets ${c} take back ${dollars(refundOf(j))}.${j.kickoffPaid ? ` The ${dollars(j.kickoff)} kickoff stays yours.` : ""} This can't be undone.`, signs: true });
       break;
     }
     case "delivered": {
@@ -198,26 +198,26 @@ export function view(i: ViewInput): JobView {
       if (kept) {
         tone = "back";
         status = "The files weren't collected in time";
-        next = role === "client" ? `You can take back ${euros(rest)}.` : `${cap(C)} can take back ${euros(rest)}.`;
-        if (role === "client") add({ id: "reclaim", title: `Take back ${euros(rest)}`, primary: true, money: rest, words: `Sends ${euros(rest)} back to you. ${f} kept the ${euros(j.kickoff)} kickoff.`, signs: true });
+        next = role === "client" ? `You can take back ${dollars(rest)}.` : `${cap(C)} can take back ${dollars(rest)}.`;
+        if (role === "client") add({ id: "reclaim", title: `Take back ${dollars(rest)}`, primary: true, money: rest, words: `Sends ${dollars(rest)} back to you. ${f} kept the ${dollars(j.kickoff)} kickoff.`, signs: true });
         break;
       }
       if (!over) {
-        clock = clockOf("Review until", "client", j.deliveredAt, j.reviewEnds, `If ${C === "you" ? "you don't" : `${c} doesn't`} answer, ${F === "you" ? "you're" : `${f} is`} paid ${euros(rest)}.`);
+        clock = clockOf("Review until", "client", j.deliveredAt, j.reviewEnds, `If ${C === "you" ? "you don't" : `${c} doesn't`} answer, ${F === "you" ? "you're" : `${f} is`} paid ${dollars(rest)}.`);
         if (role === "client") {
           status = j.isFix ? `${f} delivered the fix` : `${f} delivered. Your move.`;
-          next = `Sign off to pay ${euros(rest)} and unlock the files. If you say nothing, ${f} is paid when the review time ends.`;
-          add({ id: "signOff", title: `Sign off and pay ${euros(rest)}`, primary: true, money: rest, words: `Releases ${euros(rest)} to ${f}. The files unlock when ${f} collects. This can't be undone.`, signs: true });
+          next = `Sign off to pay ${dollars(rest)} and unlock the files. If you say nothing, ${f} is paid when the review time ends.`;
+          add({ id: "signOff", title: `Sign off and pay ${dollars(rest)}`, primary: true, money: rest, words: `Releases ${dollars(rest)} to ${f}. The files unlock when ${f} collects. This can't be undone.`, signs: true });
           if (!j.isFix && j.roundsUsed < j.rounds) {
             add({ id: "askChanges", title: `Ask for changes (${j.roundsUsed + 1} of ${j.rounds})`, words: `Uses round ${j.roundsUsed + 1} of ${j.rounds}. ${f} has ${j.turnaroundDays} days to deliver the changes, and the review clock starts again then. Tell ${f} what to change in the chat.`, signs: true });
           } else {
             add({ id: "flag", title: "Something's missing", danger: true, words: j.isFix
-              ? `Says the fix still misses a checklist line. ${euros(rest)} goes straight back to you, ${f} keeps the ${euros(j.kickoff)} kickoff, and the files stay locked.`
-              : `The agreed rounds of changes are used. Pick the checklist line that's missing: ${f} gets one fix, ${j.turnaroundDays} days, and if it still misses it, ${euros(rest)} comes back to you.`, signs: true });
+              ? `Says the fix still misses a checklist line. ${dollars(rest)} goes straight back to you, ${f} keeps the ${dollars(j.kickoff)} kickoff, and the files stay locked.`
+              : `The agreed rounds of changes are used. Pick the checklist line that's missing: ${f} gets one fix, ${j.turnaroundDays} days, and if it still misses it, ${dollars(rest)} comes back to you.`, signs: true });
           }
         } else if (role === "freelancer") {
           status = j.isFix ? `${cap(c)} is checking the fix` : `${cap(c)} is reviewing`;
-          next = `If ${c} doesn't answer, you're paid ${euros(rest)} ${at(j.reviewEnds)}.`;
+          next = `If ${c} doesn't answer, you're paid ${dollars(rest)} ${at(j.reviewEnds)}.`;
           add({ id: "remind", title: "Remind me when it ends", words: "A reminder from the Polkadot app when the review time ends.", signs: false });
         } else {
           status = `${cap(c)} is reviewing`;
@@ -225,12 +225,12 @@ export function view(i: ViewInput): JobView {
         }
       } else {
         tone = "ready";
-        clock = clockOf("Collect by", "freelancer", j.reviewEnds, filesUntil, `After that the files may be gone from Bulletin, and ${C === "you" ? "you" : c} can take ${euros(rest)} back.`);
-        status = role === "freelancer" ? `${cap(c)} didn't answer, so ${euros(rest)} is yours` : role === "client" ? "The review time ended" : "The review time ended";
-        next = role === "freelancer" ? "Collect it. Collecting publishes your key, and the files unlock for the link holders." : `${f} can collect ${euros(rest)} now, and the files unlock when ${f} does.`;
-        if (role === "freelancer") add({ id: "collect", title: `Collect ${euros(rest)}`, primary: true, money: rest, words: `Pays ${euros(rest)} to you and publishes the key that unlocks the files for ${c}.${i.hasSecret ? "" : " This device doesn't hold your key: open Sign Off on the device you delivered from, or use your saved key link."}`, signs: true });
+        clock = clockOf("Collect by", "freelancer", j.reviewEnds, filesUntil, `After that the files may be gone from Bulletin, and ${C === "you" ? "you" : c} can take ${dollars(rest)} back.`);
+        status = role === "freelancer" ? `${cap(c)} didn't answer, so ${dollars(rest)} is yours` : role === "client" ? "The review time ended" : "The review time ended";
+        next = role === "freelancer" ? "Collect it. Collecting publishes your key, and the files unlock for the link holders." : `${f} can collect ${dollars(rest)} now, and the files unlock when ${f} does.`;
+        if (role === "freelancer") add({ id: "collect", title: `Collect ${dollars(rest)}`, primary: true, money: rest, words: `Pays ${dollars(rest)} to you and publishes the key that unlocks the files for ${c}.${i.hasSecret ? "" : " This device doesn't hold your key: open Sign Off on the device you delivered from, or use your saved key link."}`, signs: true });
       }
-      if (role === "freelancer") add({ id: "giveBack", title: "Give the job back", danger: true, words: `Ends the job and lets ${c} take back ${euros(rest)}. The ${euros(j.kickoff)} kickoff stays yours. This can't be undone.`, signs: true });
+      if (role === "freelancer") add({ id: "giveBack", title: "Give the job back", danger: true, words: `Ends the job and lets ${c} take back ${dollars(rest)}. The ${dollars(j.kickoff)} kickoff stays yours. This can't be undone.`, signs: true });
       break;
     }
     case "released": {
@@ -239,19 +239,19 @@ export function view(i: ViewInput): JobView {
       if (kept) {
         tone = "back";
         status = "The files weren't collected in time";
-        next = role === "client" ? `You can take back ${euros(rest)}.` : `${cap(C)} can take back ${euros(rest)}.`;
-        if (role === "client") add({ id: "reclaim", title: `Take back ${euros(rest)}`, primary: true, money: rest, words: `Sends ${euros(rest)} back to you.`, signs: true });
+        next = role === "client" ? `You can take back ${dollars(rest)}.` : `${cap(C)} can take back ${dollars(rest)}.`;
+        if (role === "client") add({ id: "reclaim", title: `Take back ${dollars(rest)}`, primary: true, money: rest, words: `Sends ${dollars(rest)} back to you.`, signs: true });
         break;
       }
-      clock = clockOf("Collect by", "freelancer", j.reviewEnds > now ? j.deliveredAt : j.reviewEnds, filesUntil, `After that ${C === "you" ? "you" : c} can take ${euros(rest)} back.`);
-      status = role === "freelancer" ? `${cap(c)} signed off. ${euros(rest)} is yours` : role === "client" ? `You signed off. ${f} collects next` : `${cap(c)} signed off`;
-      next = role === "freelancer" ? "Collect it. Collecting publishes your key, and the files unlock for the link holders." : `The files unlock when ${f} collects ${euros(rest)}.`;
-      if (role === "freelancer") add({ id: "collect", title: `Collect ${euros(rest)}`, primary: true, money: rest, words: `Pays ${euros(rest)} to you and publishes the key that unlocks the files for ${c}.${i.hasSecret ? "" : " This device doesn't hold your key: open Sign Off on the device you delivered from, or use your saved key link."}`, signs: true });
+      clock = clockOf("Collect by", "freelancer", j.reviewEnds > now ? j.deliveredAt : j.reviewEnds, filesUntil, `After that ${C === "you" ? "you" : c} can take ${dollars(rest)} back.`);
+      status = role === "freelancer" ? `${cap(c)} signed off. ${dollars(rest)} is yours` : role === "client" ? `You signed off. ${f} collects next` : `${cap(c)} signed off`;
+      next = role === "freelancer" ? "Collect it. Collecting publishes your key, and the files unlock for the link holders." : `The files unlock when ${f} collects ${dollars(rest)}.`;
+      if (role === "freelancer") add({ id: "collect", title: `Collect ${dollars(rest)}`, primary: true, money: rest, words: `Pays ${dollars(rest)} to you and publishes the key that unlocks the files for ${c}.${i.hasSecret ? "" : " This device doesn't hold your key: open Sign Off on the device you delivered from, or use your saved key link."}`, signs: true });
       break;
     }
     case "paid": {
       tone = "paid";
-      status = role === "freelancer" ? `Paid ${euros(j.amount)} in full` : `Paid. The files are yours`;
+      status = role === "freelancer" ? `Paid ${dollars(j.amount)} in full` : `Paid. The files are yours`;
       const gone = now > filesUntil;
       next = role === "client" ? (gone ? `Bulletin may no longer hold the files. Ask ${f} to share them again.` : `Download them by ${at(filesUntil)}, while Bulletin keeps them.`) : (gone ? `If ${c} still needs the files, share them again.` : `${c} can download the files until ${at(filesUntil)}.`);
       if (role === "client" || (role === "visitor" && i.hasLink)) add({ id: "files", title: "Download the files", primary: true, words: "Fetches the files from Bulletin and opens them with the published key and your link.", signs: false });
@@ -262,12 +262,12 @@ export function view(i: ViewInput): JobView {
       tone = "back";
       const amt = refundOf(j);
       if (!j.refundTaken) {
-        status = role === "client" ? `${euros(amt)} is back to collect` : `${euros(amt)} goes back to ${c}`;
-        next = role === "client" ? "Take it back to your account." : j.kickoffPaid ? `The ${euros(j.kickoff)} kickoff stays ${F === "you" ? "yours" : `${f}'s`}.` : "";
-        if (role === "client") add({ id: "reclaim", title: `Take back ${euros(amt)}`, primary: true, money: amt, words: `Sends ${euros(amt)} back to you from the contract.`, signs: true });
+        status = role === "client" ? `${dollars(amt)} is back to collect` : `${dollars(amt)} goes back to ${c}`;
+        next = role === "client" ? "Take it back to your account." : j.kickoffPaid ? `The ${dollars(j.kickoff)} kickoff stays ${F === "you" ? "yours" : `${f}'s`}.` : "";
+        if (role === "client") add({ id: "reclaim", title: `Take back ${dollars(amt)}`, primary: true, money: amt, words: `Sends ${dollars(amt)} back to you from the contract.`, signs: true });
       } else {
-        status = role === "client" ? `${euros(amt)} came back to you` : `${euros(amt)} went back to ${c}`;
-        next = j.kickoffPaid && j.kickoff > 0n ? `${cap(F)} kept the ${euros(j.kickoff)} kickoff.` : "";
+        status = role === "client" ? `${dollars(amt)} came back to you` : `${dollars(amt)} went back to ${c}`;
+        next = j.kickoffPaid && j.kickoff > 0n ? `${cap(F)} kept the ${dollars(j.kickoff)} kickoff.` : "";
       }
       break;
     }

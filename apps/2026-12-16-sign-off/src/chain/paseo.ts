@@ -1,7 +1,9 @@
 // The real backend: the SignOff contract on Paseo Asset Hub through pallet-revive. Reads are dry
 // runs (ReviveApi.call) from any account; writes are signed by the person's Sign Off account in
 // the Polkadot app (Revive.call) and pay their fee from the app's PGAS allowance (the AsPgas
-// extension, as Parity's host-playground does), while a locked amount travels as the call's value.
+// extension, as Parity's host-playground does). Money is CASH, the pUSD asset (50000413) that the
+// contract reaches through the asset's ERC20 address: a lock first approves the contract for the
+// amount (skipped when an earlier approval still covers it), then calls lock, which pulls it in.
 // Adapted from Fair Shake (this repo). Shared by the page and the chat worker.
 
 import { createChainClient } from "@parity/product-sdk-chain-client";
@@ -10,7 +12,6 @@ import { encodeFunctionData, decodeFunctionResult, decodeErrorResult, bytesToHex
 import artifact from "../../contracts/build/SignOff.json";
 import book from "../../contracts/deployments.json";
 import { PHASES, type Person } from "../domain/job.ts";
-import { toPlanck, toUnits } from "../domain/money.ts";
 import { ChainError, ERROR_WORDS, type Backend, type Call, type Hex, type Job, type Prepared, type SendStatus, type Stats, type Step } from "./types.ts";
 
 const ABI = artifact.abi as Abi;
@@ -18,6 +19,14 @@ export const CONTRACT = book.contracts.SignOff.address as Hex;
 const PERSONHOOD = "0x000000000000000000000000000000000a010000" as Hex;
 const PERSON_ABI = [{ type: "function", name: "personhoodStatus", stateMutability: "view", inputs: [{ name: "who", type: "address" }, { name: "context", type: "bytes32" }], outputs: [{ name: "status", type: "uint8" }, { name: "contextAlias", type: "bytes32" }] }] as const;
 const PGAS = 2_000_000_000; // the fee allowance asset on Paseo Asset Hub
+export const CASH_ID = 50_000_413; // pUSD, the asset behind the Polkadot app's CASH (probe, 16 Dec 2026)
+/** An asset's ERC20 address on Asset Hub: its id in the first four bytes, then 0x01200000 at the end. */
+export const assetAddress = (id: number) => `0x${id.toString(16).padStart(8, "0")}${"0".repeat(24)}01200000` as Hex;
+export const CASH = assetAddress(CASH_ID);
+const ERC20 = [
+  { type: "function", name: "approve", stateMutability: "nonpayable", inputs: [{ name: "spender", type: "address" }, { name: "amount", type: "uint256" }], outputs: [{ name: "", type: "bool" }] },
+  { type: "function", name: "allowance", stateMutability: "view", inputs: [{ name: "owner", type: "address" }, { name: "spender", type: "address" }], outputs: [{ name: "", type: "uint256" }] },
+] as const;
 const READER = "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY"; // any mapped account can dry-run a read
 
 const openChain = () => createChainClient({ chains: { assetHub: paseo_asset_hub } });
@@ -59,11 +68,11 @@ export function argsOf(c: Call): [string, unknown[], bigint] {
     case "create": {
       const t = c.terms;
       return ["create", [{
-        sealedTerms: t.sealedTerms, items: t.items, amount: toUnits(t.amount), kickoffBps: t.kickoffBps, deliverBy: BigInt(t.deliverBy),
+        sealedTerms: t.sealedTerms, items: t.items, amount: t.amount, kickoffBps: t.kickoffBps, deliverBy: BigInt(t.deliverBy),
         rounds: t.rounds, reviewDays: t.reviewDays, turnaroundDays: t.turnaroundDays, peopleOnly: t.peopleOnly, inviteHash: t.inviteHash,
       }], 0n];
     }
-    case "lock": return ["lock", [BigInt(c.id), c.invite, c.note], c.value];
+    case "lock": return ["lock", [BigInt(c.id), c.invite, c.note], 0n]; // the CASH moves by approval, not as value
     case "deliver": return ["deliver", [BigInt(c.id), c.previewCid, c.filesCid, c.keyHash], 0n];
     case "flag": return ["flag", [BigInt(c.id), c.item], 0n];
     case "collect": return ["collect", [BigInt(c.id), c.secret], 0n];
@@ -78,7 +87,7 @@ export function decodeJob(id: number, v: Record<string, unknown>): Job {
   const key = String(v.key);
   return {
     id, freelancer: lower(v.freelancer), client: client === ZERO_ADDR ? null : client,
-    amount: toPlanck(v.amount as bigint), kickoff: toPlanck(v.kickoffAmount as bigint),
+    amount: v.amount as bigint, kickoff: v.kickoffAmount as bigint,
     deliverBy: num(v.deliverBy), deliveredAt: num(v.deliveredAt), reviewEnds: num(v.reviewEnds), createdAt: num(v.createdAt),
     kickoffBps: num(v.kickoffBps), reviewDays: num(v.reviewDays), turnaroundDays: num(v.turnaroundDays), rounds: num(v.rounds),
     roundsUsed: num(v.roundsUsed), flaggedItem: num(v.flaggedItem), freelancerPerson: num(v.freelancerPerson) as Person,
@@ -133,7 +142,7 @@ export class PaseoChain implements Backend {
     );
     if (!r.result.success) {
       const why = JSON.stringify(r.result.value ?? "", (_k, v) => (typeof v === "bigint" ? v.toString() : v));
-      if (/Balance|Funds|NotEnough/i.test(why)) throw new ChainError("Your Sign Off account doesn't hold enough PAS for this.", "Funds");
+      if (/Balance|Funds|NotEnough/i.test(why)) throw new ChainError("Your Sign Off account can't cover this: it needs the CASH, and a little test PAS for Paseo's storage deposit.", "Funds");
       throw new ChainError("Paseo couldn't run that just now. Try again in a moment.", "DryRun");
     }
     const out = r.result.value as { flags: number; data: Uint8Array | { asHex(): string } };
@@ -168,7 +177,7 @@ export class PaseoChain implements Backend {
 
   async statsOf(who: string): Promise<Stats> {
     const s = await this.read<Record<string, unknown>>("statsOf", [who]);
-    return { paidJobs: num(s.paidJobs), refundedJobs: num(s.refundedJobs), paidTotal: toPlanck(s.paidTotal as bigint) };
+    return { paidJobs: num(s.paidJobs), refundedJobs: num(s.refundedJobs), paidTotal: s.paidTotal as bigint };
   }
 
   /** Asks the personhood precompile directly, as the contract does at create and lock. */
@@ -182,22 +191,40 @@ export class PaseoChain implements Backend {
     } catch { return 255; }
   }
 
+  /** How much CASH the signer has already allowed the contract to take. */
+  private async allowance(): Promise<bigint> {
+    const s = this.signing!;
+    const input = encodeFunctionData({ abi: ERC20, functionName: "allowance", args: [s.h160 as Hex, CONTRACT] });
+    const { data } = await this.dryRaw(CASH, input, 0n, s.address);
+    return decodeFunctionResult({ abi: ERC20, functionName: "allowance", data }) as bigint;
+  }
+
   async prepare(call: Call): Promise<Prepared> {
     if (!this.signing) throw new ChainError("Sign in to the Polkadot app to take part.", "NoAccount");
     const [fn, args, value] = argsOf(call);
+    if (call.fn === "lock") {
+      const held = await this.balance();
+      if (held !== null && held < call.value) throw new ChainError(ERROR_WORDS.NoCash, "NoCash");
+      if ((await this.allowance()) < call.value) {
+        // lock can't be dry-run until the approval is on chain, so send checks it after step 1.
+        const approve = encodeFunctionData({ abi: ERC20, functionName: "approve", args: [CONTRACT, call.value] });
+        const dryApprove = await this.dryRaw(CASH, approve, 0n, this.signing.address);
+        return { call, value: call.value, deposit: dryApprove.deposit, token: { fn, args, dry: null, approve: { input: approve, dry: dryApprove } } };
+      }
+    }
     const dry = await this.dry(fn, args, value, this.signing.address);
-    return { call, value, deposit: dry.deposit, token: { fn, args, dry } };
+    return { call, value: call.fn === "lock" ? call.value : value, deposit: dry.deposit, token: { fn, args, dry } };
   }
 
   async send(p: Prepared, onStatus?: (s: SendStatus) => void) {
     const sign = this.signing;
     if (!sign) throw new ChainError("Sign in to the Polkadot app to take part.", "NoAccount");
-    const { fn, args, dry } = p.token as { fn: string; args: unknown[]; dry: Dry };
+    const tok = p.token as { fn: string; args: unknown[]; dry: Dry | null; approve?: { input: Hex; dry: Dry } };
     const pad = (n: bigint) => (n * 15n) / 10n + 1n;
-    const tx = this.chain.assetHub.tx.Revive.call({
-      dest: CONTRACT as never,
-      value: p.value,
-      data: hexToBytes(encodeFunctionData({ abi: ABI, functionName: fn, args })) as never,
+    const reviveCall = (dest: Hex, input: Hex, dry: Dry) => this.chain.assetHub.tx.Revive.call({
+      dest: dest as never,
+      value: 0n,
+      data: hexToBytes(input) as never,
       weight_limit: { ref_time: pad(dry.weight.ref_time), proof_size: pad(dry.weight.proof_size) },
       storage_deposit_limit: pad(dry.deposit),
     });
@@ -207,8 +234,17 @@ export class PaseoChain implements Backend {
       this.maySend = true;
     }
     if (sign.pgas && this.topUpFees) await this.ensureFees(sign.address);
-    onStatus?.("signing");
-    const block = await watch(tx as unknown as Watchable, sign, onStatus);
+    let dry = tok.dry;
+    if (tok.approve) {
+      // Step 1 of 2: let the contract take this job's CASH. Nothing is locked yet.
+      onStatus?.("approving");
+      await watch(reviveCall(CASH, tok.approve.input, tok.approve.dry) as unknown as Watchable, sign, (s) => { if (s !== "signing") onStatus?.(s); });
+      dry = (await this.dry(tok.fn, tok.args, 0n, sign.address));
+      onStatus?.("approved");
+    }
+    const input = encodeFunctionData({ abi: ABI, functionName: tok.fn, args: tok.args }) as Hex;
+    if (!tok.approve) onStatus?.("signing");
+    const block = await watch(reviveCall(CONTRACT, input, dry!) as unknown as Watchable, sign, (s) => { if (!(tok.approve && s === "signing")) onStatus?.(s); });
     void this.syncClock();
     onStatus?.("done");
     return { block };
@@ -226,11 +262,13 @@ export class PaseoChain implements Backend {
     await this.topUpFees?.();
   }
 
+  /** The signer's CASH (pUSD on Asset Hub), in base units. */
   async balance() {
     if (!this.signing) return null;
     try {
-      const info = await this.chain.assetHub.query.System.Account.getValue(this.signing.address, { at: "best" });
-      return info.data.free;
+      const q = this.chain.assetHub.query as unknown as { Assets: { Account: { getValue(id: number, who: string, o: object): Promise<{ balance: bigint } | undefined> } } };
+      const acct = await withTimeout(q.Assets.Account.getValue(CASH_ID, this.signing.address, { at: "best" }), 10_000, "Paseo");
+      return BigInt(acct?.balance ?? 0n);
     } catch { return null; }
   }
 }
@@ -269,7 +307,7 @@ function watch(tx: Watchable, sign: Signing, onStatus?: (s: SendStatus) => void)
           const words = /reject|cancel|denied|declin/i.test(msg)
             ? "You didn't approve it in the Polkadot app, so nothing was sent."
             : /Payment|balance|funds/i.test(msg)
-              ? "Your Sign Off account couldn't pay for this. Top it up with test PAS from the Paseo faucet."
+              ? "Your Sign Off account couldn't pay for this. It needs the CASH, and a little test PAS for Paseo's storage deposit."
               : "It wasn't sent: " + msg.slice(0, 140);
           done(() => reject(new ChainError(words, "Submit", true)));
         },

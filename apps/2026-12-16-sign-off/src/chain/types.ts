@@ -23,12 +23,12 @@ export type Call =
 /** A checked call, ready to sign. */
 export interface Prepared {
   call: Call;
-  value: bigint; // planck sent with the call
-  deposit: bigint; // planck held as a storage deposit, at most
+  value: bigint; // CASH base units the call moves from the signer (lock)
+  deposit: bigint; // PAS planck held as a storage deposit, at most
   token: unknown;
 }
 
-export type SendStatus = "permission" | "signing" | "broadcasting" | "in-block" | "done";
+export type SendStatus = "permission" | "approving" | "approved" | "signing" | "broadcasting" | "in-block" | "done";
 
 export interface Backend {
   readonly kind: "paseo" | "demo";
@@ -48,7 +48,7 @@ export interface Backend {
   prepare(call: Call): Promise<Prepared>;
   /** Sign and send. Resolves once the call is in a block. */
   send(p: Prepared, onStatus?: (s: SendStatus) => void): Promise<{ block: number }>;
-  /** Free PAS of the connected account, in planck, when known. */
+  /** CASH held by the connected account, in base units, when known. */
   balance(): Promise<bigint | null>;
 }
 
@@ -71,7 +71,6 @@ export const ERROR_WORDS: Record<string, string> = {
   NotClient: "Only the client who locked the money can do that.",
   SelfDeal: "You wrote this job, so you can't also be its client. Send the link to your client.",
   WrongPhase: "This job has moved on since the page loaded. It's been refreshed.",
-  WrongAmount: "The amount doesn't match the job. Reload and try again.",
   BadTerms: "Something in the job isn't allowed. Check the amount, the dates and the checklist.",
   BadInvite: "This link doesn't open this job. Ask for the link again.",
   BadKey: "That key doesn't match the one given at delivery, so nothing was paid.",
@@ -81,5 +80,6 @@ export const ERROR_WORDS: Record<string, string> = {
   ChangesLeft: "There are still agreed rounds of changes. Ask for changes first.",
   NotAPerson: "This job is for verified people, and the Polkadot app didn't confirm you as one.",
   NothingToTake: "That money has already been sent back.",
+  NoCash: "Your Sign Off account doesn't hold the CASH for this job yet, or didn't approve it. Add test CASH and try again.",
   TransferFailed: "Paseo couldn't pay that out just now, so nothing changed. Try again in a minute.",
 };

@@ -68,7 +68,7 @@ export class FakeChain implements Backend {
       const action = toAction(call, this.people[by] ?? 255);
       if (call.fn === "lock") {
         const have = this.balances.get(by) ?? 0n;
-        if (have < call.value) throw new ChainError("Your Sign Off account doesn't hold enough PAS for this.", "Funds");
+        if (have < call.value) throw new ChainError(ERROR_WORDS.NoCash, "NoCash");
       }
       const out = apply(j, by, action, at);
       if (call.fn === "lock") {
@@ -133,7 +133,7 @@ export class FakeChain implements Backend {
     return c;
   }
 
-  /** Money still held by the contract, in planck (the tests check it adds up). */
+  /** Money still held by the contract, in CASH base units (the tests check it adds up). */
   /** The phase of a job right now, without waiting (the demo's Skip ahead label). */
   phaseNow(id: number): Job["phase"] | null { return this.jobs[id]?.phase ?? null; }
 

@@ -9,6 +9,14 @@ interface IPersonhoodStatus {
     function personhoodStatus(address who, bytes32 context) external view returns (uint8 status, bytes32 contextAlias);
 }
 
+/// The ERC20 face of a pallet-assets asset on Asset Hub. CASH is pUSD, asset 50000413, at the
+/// precompile 0x02faf21d00000000000000000000000001200000 (the asset id in the first four bytes).
+interface ICash {
+    function transfer(address to, uint256 amount) external returns (bool);
+    function transferFrom(address from, address to, uint256 amount) external returns (bool);
+    function balanceOf(address who) external view returns (uint256);
+}
+
 /// Sign Off: a freelancer is paid by itself when the client goes quiet.
 ///
 /// The freelancer writes the job (amount, kickoff share, delivery date, checklist, rounds of
@@ -21,7 +29,9 @@ interface IPersonhoodStatus {
 /// client). If the client says nothing, the freelancer can collect the rest when the clock
 /// runs out. Collecting publishes the key that opens the delivered files, and the contract
 /// checks that key against the fingerprint given at delivery. Every deadline works both ways,
-/// so neither side can freeze the money by doing nothing. There is no owner or admin.
+/// so neither side can freeze the money by doing nothing. Money is CASH (pUSD, 6 decimals):
+/// the client approves the amount and `lock` pulls it in; every payout is a CASH transfer.
+/// There is no owner or admin.
 contract SignOff {
     address internal constant PERSONHOOD = 0x000000000000000000000000000000000a010000;
 
@@ -40,7 +50,7 @@ contract SignOff {
     struct Job {
         address freelancer;
         address client;
-        uint128 amount; // in the contract's 18-decimal units (planck x 1e8)
+        uint128 amount; // CASH base units (6 decimals)
         uint128 kickoffAmount;
         uint64 deliverBy; // current delivery deadline (seconds)
         uint64 deliveredAt; // latest delivery
@@ -86,12 +96,13 @@ contract SignOff {
         uint128 paidTotal;
     }
 
-    uint256 public constant MAX_AMOUNT = 1e30;
+    uint256 public constant MAX_AMOUNT = 1_000_000e6; // one million CASH
     uint64 public constant FILES_KEPT = 12 days; // collect within this of the latest delivery
     uint256 public constant MIN_SEALED = 31; // "SO1", a 12-byte nonce and a 16-byte tag
     uint256 public constant MAX_SEALED = 1024;
     uint256 public constant MAX_NOTE = 256;
     bytes32 public immutable personhoodContext;
+    ICash public immutable cash;
 
     Job[] internal jobs;
     mapping(address => uint256[]) internal mine;
@@ -115,7 +126,6 @@ contract SignOff {
     error NotClient();
     error SelfDeal();
     error WrongPhase();
-    error WrongAmount();
     error BadTerms();
     error BadInvite();
     error BadKey();
@@ -126,9 +136,11 @@ contract SignOff {
     error NotAPerson();
     error NothingToTake();
     error TransferFailed();
+    error NoCash();
 
-    constructor(bytes32 context) {
+    constructor(bytes32 context, ICash cash_) {
         personhoodContext = context;
+        cash = cash_;
     }
 
     // ---- writes ----
@@ -184,13 +196,12 @@ contract SignOff {
         emit Cancelled(id);
     }
 
-    function lock(uint256 id, bytes32 invite, bytes calldata note) external payable {
+    function lock(uint256 id, bytes32 invite, bytes calldata note) external {
         Job storage j = _job(id);
         if (j.phase != Phase.Open) revert WrongPhase();
         if (msg.sender == j.freelancer) revert SelfDeal();
         if (keccak256(abi.encodePacked(invite)) != j.inviteHash) revert BadInvite();
         if (block.timestamp >= j.deliverBy) revert TooLate();
-        if (msg.value != j.amount) revert WrongAmount();
         if (note.length > MAX_NOTE) revert BadTerms();
         uint8 p = _person(msg.sender);
         if (j.peopleOnly && (p == 0 || p == 255)) revert NotAPerson();
@@ -201,6 +212,7 @@ contract SignOff {
         mine[msg.sender].push(id);
         _log(id, 2, p);
         emit Locked(id, msg.sender, p);
+        _pull(j.amount);
     }
 
     function deliver(uint256 id, string calldata previewCid, string calldata filesCid, bytes32 keyHash) external {
@@ -392,9 +404,19 @@ contract SignOff {
         trail[id].push(Step(kind, detail, uint40(block.timestamp), uint32(block.number)));
     }
 
+    /// Takes the job's amount from the client; they approve it first. A token that answers
+    /// false, nothing or a short balance all fail the same way.
+    function _pull(uint256 value) internal {
+        uint256 before = cash.balanceOf(address(this));
+        (bool ok, bytes memory out) =
+            address(cash).call(abi.encodeWithSelector(ICash.transferFrom.selector, msg.sender, address(this), value));
+        if (!ok || (out.length > 0 && !abi.decode(out, (bool)))) revert NoCash();
+        if (cash.balanceOf(address(this)) < before + value) revert NoCash();
+    }
+
     function _send(uint256 value) internal {
-        (bool ok,) = payable(msg.sender).call{value: value}("");
-        if (!ok) revert TransferFailed();
+        (bool ok, bytes memory out) = address(cash).call(abi.encodeWithSelector(ICash.transfer.selector, msg.sender, value));
+        if (!ok || (out.length > 0 && !abi.decode(out, (bool)))) revert TransferFailed();
     }
 
     /// 0 none, 1 lite, 2 full, 255 when the precompile didn't answer.

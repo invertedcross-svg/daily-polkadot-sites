@@ -4,7 +4,7 @@
 
 import { h, replace, toast } from "../ui/dom.ts";
 import { openSheet } from "../ui/sheet.ts";
-import { euros, parseEuros, pas, split } from "../domain/money.ts";
+import { dollars, parseDollars, cash, split } from "../domain/money.ts";
 import { when } from "../domain/clock.ts";
 import { checkTerms, DAY, type Terms } from "../domain/job.ts";
 import { checkWords, LIMITS, sealWords, tidy, type Words } from "../domain/words.ts";
@@ -65,7 +65,7 @@ export class CreateScreen {
     if (!w.checklist.length) this.errors.set("lines", "Add at least one thing you'll deliver.");
     const other = checkWords(w);
     if (other && !this.errors.size) this.errors.set("lines", other);
-    const amount = parseEuros(this.d.amount);
+    const amount = parseDollars(this.d.amount);
     if (!amount) this.errors.set("amount", "Type a price, like 600 or 249.50.");
     const t = this.deadline();
     const now = Math.floor(Date.now() / 1000);
@@ -128,7 +128,7 @@ export class CreateScreen {
       ),
       h("section.card",
         h("h2", "Money and time"),
-        this.field("amount", "Price in €", this.text("amount", { inputMode: "decimal", placeholder: "600", autocomplete: "off" }), "On Paseo, 1 test PAS stands in for €1."),
+        this.field("amount", "Price in CASH ($)", this.text("amount", { inputMode: "decimal", placeholder: "600", autocomplete: "off" }), "Paid in CASH, the dollar coin the Polkadot app shows. On Paseo it's test CASH."),
         h("div.field", h("span.label", "Kickoff share, yours on an on-time delivery"), kick, h("p.hint", "Like a deposit, except the client's money is safe until you deliver.")),
         h("div.field.two", { dataset: { field: "date" } },
           h("div", h("label", { htmlFor: "f-date" }, "Deliver by"), h("input.field-input", { id: "f-date", type: "date", value: this.d.date, oninput: (e: Event) => { this.d.date = (e.target as HTMLInputElement).value; this.save(); } })),
@@ -154,7 +154,7 @@ export class CreateScreen {
   private drawPreview() {
     if (!this.preview) return;
     const w = this.words();
-    const amount = parseEuros(this.d.amount);
+    const amount = parseDollars(this.d.amount);
     const t = this.deadline();
     const f = w.from.split(/\s+/)[0] || null;
     const c = w.to.split(/\s+/)[0] || null;
@@ -163,11 +163,11 @@ export class CreateScreen {
     replace(this.preview,
       h("p.eyebrow", `What ${client} reads`),
       h("p.preview-title", w.title || "Your job title"),
-      h("p.preview-amount", euros(amount ?? 0n)),
+      h("p.preview-amount", dollars(amount ?? 0n)),
       h("ul.preview-lines",
         h("li", `It all comes back to ${client} if ${f ? `${f} misses` : "you miss"} ${Number.isFinite(t) ? when(t) : "the delivery date"}.`),
-        this.d.kickoff ? h("li", `${amount ? euros(kickoff) : `${this.d.kickoff / 100}%`} is ${f ? `${f}'s` : "yours"} on an on-time delivery.`) : h("li", "Nothing is paid before the work is signed off."),
-        h("li", `The rest${amount ? `, ${euros(rest)},` : ""} when ${client} signs off, or ${this.d.review} days after a delivery if ${c ? `${c} doesn't` : "they don't"} answer.`),
+        this.d.kickoff ? h("li", `${amount ? dollars(kickoff) : `${this.d.kickoff / 100}%`} is ${f ? `${f}'s` : "yours"} on an on-time delivery.`) : h("li", "Nothing is paid before the work is signed off."),
+        h("li", `The rest${amount ? `, ${dollars(rest)},` : ""} when ${client} signs off, or ${this.d.review} days after a delivery if ${c ? `${c} doesn't` : "they don't"} answer.`),
         h("li", `${this.d.rounds} round${this.d.rounds === 1 ? "" : "s"} of changes, ${this.d.turnaround} day${this.d.turnaround === 1 ? "" : "s"} each. Then, if a checklist line is missing, one fix.`),
       ),
       w.checklist.length ? h("ol.checklist.small", w.checklist.map((l) => h("li", h("span.tick", { "aria-hidden": "true" }), h("span", l)))) : null,
@@ -176,7 +176,7 @@ export class CreateScreen {
 
   private async submit() {
     if (!this.validate()) { this.render(); toast("A few things need fixing.", "err"); return; }
-    const amount = parseEuros(this.d.amount)!;
+    const amount = parseDollars(this.d.amount)!;
     const w = this.words();
     const deliverBy = this.deadline();
     const link = randomBytes(16);
@@ -197,9 +197,9 @@ export class CreateScreen {
     let id: number | null = null;
     const ok = await openSheet({
       title: `Create "${w.title}"`,
-      lede: `Puts the job on Paseo with its words sealed. ${w.to.split(/\s+/)[0]} locks ${euros(amount)} from the link you send next.`,
+      lede: `Puts the job on Paseo with its words sealed. ${w.to.split(/\s+/)[0]} locks ${dollars(amount)} from the link you send next.`,
       rows: [
-        { label: "Price", value: `${euros(amount)} · ${pas(amount)}`, strong: true },
+        { label: "Price", value: `${dollars(amount)} · ${cash(amount)}`, strong: true },
         { label: "Deliver by", value: when(deliverBy) },
         { label: "Public on Paseo", value: "The amount, the dates and the number of checklist lines. The words stay sealed." },
         { label: "Network", value: "Paseo Asset Hub, the fee comes from the app's allowance" },
