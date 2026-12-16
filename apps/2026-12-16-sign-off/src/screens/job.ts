@@ -255,7 +255,7 @@ export class JobScreen {
       files = h("div.files.empty", h("p", j.client ? `Nothing delivered yet. Previews appear here the moment ${v.role === "freelancer" ? "you deliver" : `${v.freelancer} delivers`}.` : "Previews appear here once the work is delivered."));
     }
     return h("section.card.deliverable",
-      h("h2", v.role === "client" ? "What you get" : `What ${v.role === "freelancer" ? v.client : "the client"} gets`),
+      h("h2", v.role === "freelancer" ? `What ${v.client} gets` : "What you get"),
       checklist,
       v.words?.note ? h("p.note", v.words.note) : null,
       files,
@@ -299,7 +299,7 @@ export class JobScreen {
         h("button.btn.primary.small", { type: "button", "data-focus": "download", onclick: (e: Event) => void this.download(v, link, e.currentTarget as HTMLElement) }, "Download the files"),
       );
     } else {
-      unlock = h("p.unlock.locked", h("span.lock", { "aria-hidden": "true" }), ` Full files are sealed with ${v.role === "freelancer" ? "your" : `${v.freelancer}'s`} key. They unlock when ${v.role === "freelancer" ? "you collect" : `${v.freelancer} collects`} ${euros(j.amount - j.kickoff)}. No contract can check that they match the previews, so check the previews and the checklist before you sign off.`);
+      unlock = h("p.unlock.locked", h("span.lock", { "aria-hidden": "true" }), ` Full files are sealed with ${v.role === "freelancer" ? "your" : `${v.freelancer}'s`} key. They unlock when ${v.role === "freelancer" ? "you collect" : `${v.freelancer} collects`} ${euros(j.amount - j.kickoff)}.${v.role === "freelancer" ? ` ${v.client} sees only the previews until then, so make sure they match the full files.` : " No contract can check that they match the previews, so check the previews and the checklist before you sign off."}`);
     }
     return h("div.files", h("h3", `Previews${j.isFix ? " of the fix" : ""}`), grid, h("h3", "Full files"), listing, unlock);
   }

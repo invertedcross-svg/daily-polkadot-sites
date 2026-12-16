@@ -60,7 +60,7 @@ export function proofPanel(v: JobView, now: number): HTMLElement {
     h("div.seg", { dataset: { state: s, part }, style: `--w:${width}` },
       h("span.seg-ink", { "aria-hidden": "true" }),
       h("span.seg-key", { "aria-hidden": "true" }),
-      s === "paid" ? h("span.stamp", { "aria-hidden": "true" }, part === "rest" && j.phase === "paid" ? "Signed off" : "Paid") : null,
+      s === "paid" ? h("span.stamp", { "aria-hidden": "true" }, part === "rest" && j.phase === "paid" ? "Collected" : "Paid") : null,
     );
   const legend = (part: "kickoff" | "rest", amount: bigint, s: PartState, title: string) =>
     h("div.legend-item", { dataset: { state: s } }, h("span.legend-dot", { "aria-hidden": "true" }), h("span.legend-text", h("b", `${title} ${euros(amount)}`), h("span", who(s, part))));
