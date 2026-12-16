@@ -50,13 +50,77 @@ function chatWithFallback(raw: ChatLike, note: (e: string) => void): ChatLike & 
   };
 }
 
+// ---------------------------------------------------------------- cards with buttons
+// Android build 1100 says "this host cannot render a Actions message", so a post with buttons goes
+// out as a Custom message that this worker draws itself, the way Mandate's worker draws its approval
+// cards (lovelaced/mandate studio/src/worker/main.ts). A press comes back through the renderer.
+
+interface RenderReq { messageId: string; subscribeActions(f: (actionId: string) => void): () => void }
+interface RawChat {
+  registerRoom: ChatLike["registerRoom"];
+  sendMessage(roomId: string, payload: unknown, options?: { alt?: string }): Promise<{ messageId: string }>;
+  subscribeAction(f: (a: unknown) => void): unknown;
+  onCustomMessageRenderingRequest?(f: (req: RenderReq) => { subscribe(o: { next?(n: unknown): void }): { unsubscribe(): void } }): unknown;
+}
+interface Card { roomId: string; text: string; actions: { actionId: string; title: string }[]; at: number }
+type Node = Record<string, unknown>;
+const textNode = (t: string, style = "BodyMediumRegular", color?: string): Node => ({
+  tag: "Text",
+  value: { modifiers: [], props: { style, color }, children: [{ tag: "String", value: { text: t } }] },
+});
+const buttonNode = (label: string, action: string, primary: boolean): Node => ({
+  tag: "Button",
+  value: { modifiers: [{ tag: "FillWidth", value: true }], props: { text: label, variant: primary ? "Primary" : "Secondary", enabled: true, loading: false, clickAction: action }, children: [] },
+});
+const columnNode = (children: Node[], gap = 0): Node => ({
+  tag: "Column",
+  value: {
+    modifiers: gap ? [{ tag: "Padding", value: { top: gap, bottom: gap, start: 0, end: 0 } }] : [],
+    props: { horizontalAlignment: undefined, verticalArrangement: undefined },
+    children,
+  },
+});
+const drawCard = (c: Card): Node => columnNode([
+  ...(c.text ? [textNode(c.text)] : []),
+  columnNode(c.actions.map((a, i) => buttonNode(a.title, a.actionId, i === 0)), 6),
+], 4);
+
 async function main() {
   const raw = await timeout(getChatManager(), 8000, null);
   if (!raw) return; // not inside the app
   const errors: string[] = [];
   const note = (e: string) => { errors.push(e); if (errors.length > 5) errors.shift(); };
-  const chat = chatWithFallback(raw as unknown as ChatLike, note);
+  const rawChat = raw as unknown as RawChat;
   const store = await openStore(true);
+  const saved = await store.get<Record<string, Card>>("cards");
+  const cards: Record<string, Card> = saved && typeof saved === "object" ? saved : {};
+  const canDraw = typeof rawChat.onCustomMessageRenderingRequest === "function";
+  const keepCard = async (messageId: string, c: Card) => {
+    cards[messageId] = c;
+    const ids = Object.keys(cards).sort((a, b) => cards[a]!.at - cards[b]!.at);
+    for (const id of ids.slice(0, Math.max(0, ids.length - 200))) delete cards[id];
+    await store.set("cards", cards).catch(() => undefined);
+  };
+  // Posts with buttons become cards this worker draws; if the app takes no cards either, the words
+  // still go out, with a pointer to the page for the buttons.
+  const withCards: ChatLike = {
+    registerRoom: (req) => rawChat.registerRoom(req),
+    async sendMessage(roomId, payload, options) {
+      if (payload.tag !== "Actions") return rawChat.sendMessage(roomId, payload, options);
+      const { text = "", actions } = payload.value;
+      const alt = (options?.alt || text).slice(0, 120);
+      if (canDraw) {
+        try {
+          const r = await rawChat.sendMessage(roomId, { tag: "Custom", value: { messageType: "card", payload: "0x01" } }, { alt });
+          await keepCard(r.messageId, { roomId, text, actions, at: Date.now() });
+          return r;
+        } catch (e) { note(`card: ${short(e)}`); }
+      }
+      const words = [text, `On the Sign Off page: ${actions.map((a) => a.title).join(", ")}.`].filter(Boolean).join("\n\n");
+      return rawChat.sendMessage(roomId, { tag: "Text", value: { text: words } }, { alt });
+    },
+  };
+  const chat = chatWithFallback(withCards, note);
 
   // Our own room first, so a person sees the bot is alive before anything slow happens.
   let home: string | null = null;
@@ -124,6 +188,21 @@ async function main() {
   });
   await bot.start();
   raw.subscribeAction((a) => { void bot.onAction(a as unknown as Received).catch((e) => note(`action: ${short(e)}`)); });
+  rawChat.onCustomMessageRenderingRequest?.((req) => ({
+    subscribe(observer) {
+      const c = cards[req.messageId];
+      if (!c) {
+        observer.next?.(textNode("This card is no longer on this phone. Open Sign Off to carry on.", "BodySmallRegular", "FgSecondary"));
+        return { unsubscribe() {} };
+      }
+      observer.next?.(drawCard(c));
+      const off = req.subscribeActions((actionId) => {
+        const press: Received = { roomId: c.roomId, payload: { tag: "ActionTriggered", value: { messageId: req.messageId, actionId } } };
+        void bot.onAction(press).catch((e) => note(`button: ${short(e)}`));
+      });
+      return { unsubscribe() { off(); } };
+    },
+  }));
 
   for (;;) {
     let seen = 0;
@@ -131,6 +210,7 @@ async function main() {
       if (!ch.me()) await watch();
       seen = (await bot.jobs()).length;
       await bot.tick();
+      errors.length = 0; // a clean check: earlier problems are over
     } catch (e) { note(`check: ${short(e)}`); }
     const who = session?.signing() ? "signed in" : ch.watching ? "not signed in here, reading the account you used on the Sign Off page" : "not signed in, and I don't know your account yet (open Sign Off once and sign in)";
     const rooms = Object.keys(bot.mem.rooms).length;
