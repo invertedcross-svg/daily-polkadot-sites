@@ -1,0 +1,26 @@
+name: Send test PAS to a username
+
+# Resolves the Polkadot app username in tools/contracts/send-request.json to its account on the
+# Paseo Next People chain and shows its test PAS balance. With an amount (at most 100), sends
+# that much test PAS on Paseo Asset Hub from the best-funded public dev account. Testnet only.
+on:
+  push:
+    paths: ["tools/contracts/send-request.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install tools
+        working-directory: tools/contracts
+        run: npm ci --no-audit --no-fund
+      - name: Resolve and send
+        run: node tools/contracts/send-pas.mjs
