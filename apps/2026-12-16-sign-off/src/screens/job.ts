@@ -376,10 +376,17 @@ export class JobScreen {
 
   private ticking = false;
   private pressing = 0;
+  private tickAgain = false;
   private async tickRoom() {
-    if (!this.demo || this.ticking || this.pressing) return;
+    if (!this.demo || this.pressing) return;
+    if (this.ticking) { this.tickAgain = true; return; }
     this.ticking = true;
-    try { await this.room(this.demo.viewer).bot.tick(); } finally { this.ticking = false; }
+    try {
+      do {
+        this.tickAgain = false;
+        await this.room(this.demo.viewer).bot.tick();
+      } while (this.tickAgain);
+    } finally { this.ticking = false; }
   }
 
   private historyBlock(v: JobView): HTMLElement {

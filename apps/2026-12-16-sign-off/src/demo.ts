@@ -141,7 +141,7 @@ export class Demo {
     const d = new Demo();
     const target = d.events.findIndex((e) => e.stage === (stage ?? "start"));
     await d.playTo(target < 0 ? d.events.findIndex((e) => e.stage === "start") : target);
-    d.chain.onChange(() => d.emit());
+    d.chain.onChange(() => { if (!d.playing) d.emit(); });
     return d;
   }
 
@@ -178,13 +178,21 @@ export class Demo {
   onChange(f: () => void) { this.listeners.add(f); return () => this.listeners.delete(f); }
   private emit() { for (const f of this.listeners) f(); }
 
+  /** True while events play: the chain changes hands mid-way, so nobody should look until it's done. */
+  private playing = false;
+
   private async playTo(n: number) {
-    while (this.step <= n && this.step < this.events.length) {
-      const e = this.events[this.step++];
-      this.chain.setNow(e.at);
-      await e.run(this);
+    this.playing = true;
+    try {
+      while (this.step <= n && this.step < this.events.length) {
+        const e = this.events[this.step++];
+        this.chain.setNow(e.at);
+        await e.run(this);
+      }
+    } finally {
+      this.chain.as(PEOPLE[this.viewer].addr);
+      this.playing = false;
     }
-    this.chain.as(PEOPLE[this.viewer].addr);
   }
 
   async phase(id: number) { return (await this.chain.getJob(id))?.phase; }
