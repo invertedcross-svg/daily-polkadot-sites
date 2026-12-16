@@ -1,0 +1,108 @@
+// The front page: what Sign Off is for in one sentence, the two hero shots (the job on a phone,
+// and its room in the Polkadot app's Chats), three reasons, how it works, and, inside the app,
+// the jobs this person is part of.
+
+import { h, replace } from "../ui/dom.ts";
+import { euros } from "../domain/money.ts";
+import { loadView } from "../state/load.ts";
+import { proofSkeleton } from "../ui/proof.ts";
+import { jobHash } from "../domain/link.ts";
+import type { Ctx } from "../app.ts";
+
+const REASONS: [string, string][] = [
+  ["The money is there before you start", "Your client locks the whole price on Paseo when they accept the job. Neither of you can take it out alone."],
+  ["Silence isn't a no", "After you deliver, your client has a set number of days to sign off or ask for changes. If they say nothing, it's paid to you by itself."],
+  ["Changes have a limit", "The rounds of changes you agreed are counted. After them, your client can only point at a checklist line that's missing."],
+];
+
+const STEPS: [string, string][] = [
+  ["Write the job", "A title, a checklist, the price and a delivery date. The words are sealed with a key that only lives in the link."],
+  ["Send the link", "Your client opens it in the Polkadot app and locks the money. If you asked for a kickoff share, that part is yours on an on-time delivery."],
+  ["Deliver", "Upload watermarked previews and the real files. Both are encrypted on this phone and stored on Bulletin; the files stay locked."],
+  ["They sign off, or the clock runs out", "Your client signs off, asks for a round of changes, or does nothing. The review clock decides what happens next."],
+  ["Collect, and their files unlock", "Collecting the rest publishes the file key, so the files open for your client at the moment you're paid."],
+];
+
+export class HomeScreen {
+  private alive = true;
+  constructor(private main: HTMLElement, private ctx: Ctx) {}
+  destroy() { this.alive = false; }
+
+  async start() {
+    const yours = this.ctx.inHost ? h("section.card.your-jobs", { "aria-labelledby": "yours-h" }, h("h2#yours-h", "Your jobs"), h("div.rows", h("p.hint", "Looking for your jobs…"))) : null;
+    replace(this.main, h("div.page.home",
+      h("section.hero", { "aria-labelledby": "hero-h" },
+        h("div.hero-copy",
+          h("p.eyebrow", "For freelancers and the people who hire them"),
+          h("h1#hero-h", "Get paid for the work you deliver."),
+          h("p.lede", "Your client locks the money before you start. You deliver. If they sign off, or say nothing until the review date, it's paid to you by itself."),
+          h("div.row.hero-actions",
+            h("a.btn.primary", { href: "#new", "data-focus": "start" }, "Start a job"),
+            h("a.btn.quiet", { href: "#demo", "data-focus": "sample" }, "See a sample job"),
+          ),
+          h("p.hint", "On Paseo, Polkadot's test network. 1 test PAS is shown as €1."),
+        ),
+        h("div.hero-shots",
+          shot("hero/job-phone.png", "A Sign Off job on a phone: €600 locked for a roastery logo, with a review clock showing when it's paid by itself", "The job"),
+          shot("hero/chat-phone.png", "The job's room in Chats: a card with buttons to sign off or ask for changes, and the history as messages", "Its room in Chats"),
+        ),
+      ),
+      yours,
+      h("section.reasons", { "aria-label": "Why it's useful" }, REASONS.map(([t, d], n) => h("article.reason",
+        h("span.reason-n", { "aria-hidden": "true" }, String(n + 1).padStart(2, "0")),
+        h("h2", t), h("p", d)))),
+      h("section.how#how", { "aria-labelledby": "how-h" },
+        h("h2#how-h", "How it works"),
+        h("ol.steps", STEPS.map(([t, d]) => h("li", h("h3", t), h("p", d)))),
+      ),
+      h("section.card.app-part", { "aria-labelledby": "app-h" },
+        h("h2#app-h", "Made for the Polkadot app"),
+        h("ul.app-list",
+          h("li", h("b", "A room for every job in Chats. "), "Each step arrives as a message with the buttons for your next move: lock, deliver, sign off, ask for changes or collect."),
+          h("li", h("b", "Reminders before the clock runs out. "), "A day before your review ends, and when the money is ready to collect."),
+          h("li", h("b", "Verified people, if you want them. "), "A job can require that only someone the People chain has verified can lock it."),
+          h("li", h("b", "Approve every send in the app. "), "Nothing moves until you approve it, with fees covered by the app's allowance."),
+        ),
+        !this.ctx.inHost ? h("p.hint", "Writing and locking jobs happens in the Polkadot app. Here you can read a job from its link, or try the sample.") : null,
+      ),
+      h("footer.foot",
+        h("p", "Sign Off runs on a contract on Paseo Asset Hub, with files on Bulletin. Nobody can move the money except as the job's terms say."),
+        h("p", h("a", { href: "#demo" }, "See a sample job"), " · ", h("a", { href: "#how" }, "How it works")),
+      ),
+    ));
+    if (this.ctx.inHost && yours) await this.fillYours(yours.querySelector<HTMLElement>(".rows")!);
+  }
+
+  private async fillYours(rows: HTMLElement) {
+    try {
+      const reader = await this.ctx.reader();
+      const ids = new Set<number>(await this.ctx.keys.followed());
+      const me = this.ctx.session?.account?.h160Address?.toLowerCase();
+      if (me) for (const id of await reader.jobsOf(me)) ids.add(id);
+      const list = [...ids].sort((a, b) => b - a).slice(0, 12);
+      if (!this.alive) return;
+      if (!list.length) {
+        replace(rows, h("p.empty", "No jobs yet. Write one, or open a job link someone sent you."), h("a.btn.small.ink", { href: "#new" }, "Start a job"));
+        return;
+      }
+      replace(rows, list.map(() => proofSkeleton()));
+      const views = await Promise.all(list.map((id) => loadView(reader, id, this.ctx.keys).catch(() => null)));
+      if (!this.alive) return;
+      const links = await Promise.all(list.map((id) => this.ctx.keys.link(id)));
+      replace(rows, views.map((v, n) => v ? h("a.job-row", { href: jobHash(list[n], links[n]), dataset: { tone: v.tone } },
+        h("span.job-row-dot", { "aria-hidden": "true" }),
+        h("span.job-row-main", h("b", v.title), h("span", v.status)),
+        h("span.job-row-amount", euros(v.job.amount)),
+      ) : null));
+    } catch {
+      if (this.alive) replace(rows, h("p.empty", "Your jobs didn't load from Paseo."), h("button.btn.small.quiet", { type: "button", onclick: () => void this.fillYours(rows) }, "Try again"));
+    }
+  }
+}
+
+function shot(src: string, alt: string, caption: string) {
+  const img = h("img", { src, alt, width: 390, height: 844, loading: "eager", decoding: "async" });
+  const fig = h("figure.shot", h("div.shot-frame", img), h("figcaption", caption));
+  img.addEventListener("error", () => { fig.hidden = true; });
+  return fig;
+}

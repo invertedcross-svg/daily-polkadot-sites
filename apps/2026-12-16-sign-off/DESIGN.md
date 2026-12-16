@@ -92,7 +92,7 @@ Toasts enter from below in 200ms and leave in 160ms; sheets rise in 400ms and le
 
 | Function | Who can call | What it changes |
 |---|---|---|
-| `create` | anyone (becomes the freelancer) | a new job: title, checklist, amount, kickoff share (at most 50%), delivery deadline (1 hour to 90 days ahead), rounds (0 to 5), review days (3 to 7), turnaround days (1 to 7), the invite fingerprint, verified-people-only; records the freelancer's personhood status |
+| `create` | anyone (becomes the freelancer) | a new job: the sealed words (title, checklist and names, encrypted with the link key) and the number of checklist lines, amount, kickoff share (at most 50%), delivery deadline (1 hour to 90 days ahead), rounds (0 to 5), review days (3 to 7), turnaround days (1 to 7), the invite fingerprint, verified-people-only; records the freelancer's personhood status |
 | `cancel` | the freelancer, before it is locked | closes the job |
 | `lock` | anyone holding the invite, not the freelancer, before the deadline | takes exactly the amount and becomes the client; in verified-people-only jobs the personhood precompile must report the caller as a person; records the client's status |
 | `deliver` | the freelancer, on time | saves the preview and files pointers and the key fingerprint; on the first on-time delivery pays the kickoff share to the freelancer; starts the review clock |
@@ -117,4 +117,4 @@ How the attacks are stopped:
 - **Dust or the maximum:** exact value only (`WrongAmount`); amount above zero and at most 10^30; strings bounded (`BadTerms`); no loops over growing storage in writes.
 - **Reentrancy:** state and flags change before every transfer; a failed transfer reverts (`TransferFailed`).
 
-Each error reaches the person as a plain sentence (`src/chain/words.ts`), for example `TooLate` becomes "The deadline for that has passed." and `NotAPerson` "This job is for verified people, and the app didn't confirm you as one."
+Each error reaches the person as a plain sentence (`ERROR_WORDS` in `src/chain/types.ts`), for example `TooLate` becomes "The deadline for that has passed." and `NotAPerson` "This job is for verified people, and the app didn't confirm you as one."

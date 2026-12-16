@@ -1,0 +1,11 @@
+{
+  "name": "sign-off-dec16.paseo",
+  "displayName": "Sign Off",
+  "description": "Get paid for the work you deliver: your client locks the money before you start, and if they sign off or say nothing until the review date, it's paid to you by itself.",
+  "bar": {
+    "depth": ["multiparty", "crypto", "storage", "identity", "algorithm"],
+    "stack": ["contracts", "bulletin", "identity", "app"],
+    "capabilities": ["contract", "signer", "bulletin", "personhood", "encryption", "chat", "notifications", "username", "host-storage", "theme", "open-site"]
+  },
+  "originality": { "shape": "market", "nearest": ["settle-tab-dec06", "witness-mark-dec07", "room-draw-dec15"] }
+}
