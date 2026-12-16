@@ -14,8 +14,8 @@ export default async function smoke({ viem, read, send, deployer, balance, ensur
   const secret = keccak256(toHex(`smoke secret ${Date.now()}`));
   const now = Math.floor(Date.now() / 1000);
   const terms = {
-    title: "Smoke test logo",
-    checklist: "Three concepts\nFinal files",
+    sealedTerms: toHex(new Uint8Array(64).fill(7)), // the site seals real words; any 31+ bytes do here
+    items: 2,
     amount: AMOUNT * RATIO,
     kickoffBps: 5000,
     deliverBy: BigInt(now + 3 * 3600),
@@ -29,9 +29,9 @@ export default async function smoke({ viem, read, send, deployer, balance, ensur
   const mine = await read("jobsOf", [alice.h160]);
   const id = mine[mine.length - 1];
   let j = await read("getJob", [id]);
-  console.log(`  job ${id}: "${j.title}", personhood of the freelancer: ${j.freelancerPerson}`);
+  console.log(`  job ${id}: ${j.items} checklist lines, personhood of the freelancer: ${j.freelancerPerson}`);
 
-  await send("lock", [id, invite], bob, AMOUNT);
+  await send("lock", [id, invite, "0x"], bob, AMOUNT);
   j = await read("getJob", [id]);
   if (Number(j.phase) !== 1) throw new Error(`expected Locked, got phase ${j.phase}`);
   if (j.client.toLowerCase() !== bob.h160.toLowerCase()) throw new Error("the client wasn't recorded");
@@ -49,5 +49,7 @@ export default async function smoke({ viem, read, send, deployer, balance, ensur
   if (Number(j.phase) !== 6) throw new Error(`expected Paid, got phase ${j.phase}`);
   if (j.key !== secret) throw new Error("the key wasn't published");
   const st = await read("statsOf", [alice.h160]);
-  console.log(`  signed off and collected; Alice has ${st.paidJobs} paid job(s)`);
+  const trail = await read("trailOf", [id]);
+  if (trail.map((t) => Number(t.kind)).join(",") !== "1,2,3,6,7") throw new Error(`unexpected trail ${trail.map((t) => t.kind)}`);
+  console.log(`  signed off and collected; Alice has ${st.paidJobs} paid job(s); trail of ${trail.length} steps, last at block ${trail[trail.length - 1].blockNumber}`);
 }

@@ -7,7 +7,7 @@ import {SignOff, IPersonhoodStatus} from "../SignOff.sol";
 /// A client or freelancer that refuses payment, so a payout to it fails.
 contract Refuser {
     function lock(SignOff s, uint256 id, bytes32 invite) external payable {
-        s.lock{value: msg.value}(id, invite);
+        s.lock{value: msg.value}(id, invite, "");
     }
 
     function reclaim(SignOff s, uint256 id) external {
@@ -24,7 +24,7 @@ contract Reenterer {
     function lock(SignOff s_, uint256 id_, bytes32 invite) external payable {
         s = s_;
         id = id_;
-        s_.lock{value: msg.value}(id_, invite);
+        s_.lock{value: msg.value}(id_, invite, "");
     }
 
     function reclaim() external {
@@ -63,8 +63,8 @@ contract SignOffTest is Test {
     // ---- helpers ----
 
     function terms() internal view returns (SignOff.Terms memory t) {
-        t.title = "Roastery logo";
-        t.checklist = "Logo in 3 concepts\nFinal in SVG and PNG\nColour and mono versions";
+        t.sealedTerms = new bytes(96);
+        t.items = 3;
         t.amount = AMOUNT;
         t.kickoffBps = 5000;
         t.deliverBy = t0 + 4 days;
@@ -83,7 +83,7 @@ contract SignOffTest is Test {
     function locked() internal returns (uint256 id) {
         id = created();
         vm.prank(marco);
-        s.lock{value: AMOUNT}(id, INVITE);
+        s.lock{value: AMOUNT}(id, INVITE, "");
     }
 
     function delivered() internal returns (uint256 id) {
@@ -127,7 +127,7 @@ contract SignOffTest is Test {
 
     function test_create_rejects_bad_terms() public {
         SignOff.Terms memory t;
-        uint8[13] memory cases = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+        uint8[14] memory cases = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
         for (uint256 i = 0; i < cases.length; i++) {
             t = terms();
             if (i == 0) t.amount = 0;
@@ -137,12 +137,13 @@ contract SignOffTest is Test {
             if (i == 4) t.reviewDays = 2;
             if (i == 5) t.reviewDays = 8;
             if (i == 6) t.turnaroundDays = 0;
-            if (i == 7) t.title = "";
-            if (i == 8) t.checklist = "";
-            if (i == 9) t.checklist = "a\nb\nc\nd\ne\nf\ng\nh\ni";
+            if (i == 7) t.sealedTerms = new bytes(30);
+            if (i == 8) t.items = 0;
+            if (i == 9) t.items = 9;
             if (i == 10) t.inviteHash = bytes32(0);
             if (i == 11) t.deliverBy = t0 + 30 minutes;
             if (i == 12) t.deliverBy = t0 + 91 days;
+            if (i == 13) t.sealedTerms = new bytes(1025);
             vm.prank(ana);
             vm.expectRevert(SignOff.BadTerms.selector);
             s.create(t);
@@ -156,7 +157,8 @@ contract SignOffTest is Test {
         t.reviewDays = 3;
         t.turnaroundDays = 7;
         t.deliverBy = t0 + 1 hours;
-        t.checklist = "a\nb\nc\nd\ne\nf\ng\nh";
+        t.items = 8;
+        t.sealedTerms = new bytes(1024);
         vm.prank(ana);
         uint256 id = s.create(t);
         assertEq(s.getJob(id).kickoffAmount, 0);
@@ -171,7 +173,7 @@ contract SignOffTest is Test {
         assertEq(uint8(phase(id)), uint8(SignOff.Phase.Cancelled));
         vm.prank(marco);
         vm.expectRevert(SignOff.WrongPhase.selector);
-        s.lock{value: AMOUNT}(id, INVITE);
+        s.lock{value: AMOUNT}(id, INVITE, "");
     }
 
     function test_cancel_only_freelancer_and_only_open() public {
@@ -180,7 +182,7 @@ contract SignOffTest is Test {
         vm.expectRevert(SignOff.NotFreelancer.selector);
         s.cancel(id);
         vm.prank(marco);
-        s.lock{value: AMOUNT}(id, INVITE);
+        s.lock{value: AMOUNT}(id, INVITE, "");
         vm.prank(ana);
         vm.expectRevert(SignOff.WrongPhase.selector);
         s.cancel(id);
@@ -210,31 +212,42 @@ contract SignOffTest is Test {
         vm.deal(ana, AMOUNT);
         vm.prank(ana);
         vm.expectRevert(SignOff.SelfDeal.selector);
-        s.lock{value: AMOUNT}(id, INVITE);
+        s.lock{value: AMOUNT}(id, INVITE, "");
 
         vm.prank(marco);
         vm.expectRevert(SignOff.BadInvite.selector);
-        s.lock{value: AMOUNT}(id, keccak256("guess"));
+        s.lock{value: AMOUNT}(id, keccak256("guess"), "");
 
         vm.prank(marco);
         vm.expectRevert(SignOff.WrongAmount.selector);
-        s.lock{value: AMOUNT - 1}(id, INVITE);
+        s.lock{value: AMOUNT - 1}(id, INVITE, "");
 
         vm.prank(marco);
         vm.expectRevert(SignOff.WrongAmount.selector);
-        s.lock{value: 1}(id, INVITE);
+        s.lock{value: 1}(id, INVITE, "");
 
         vm.warp(t0 + 4 days);
         vm.prank(marco);
         vm.expectRevert(SignOff.TooLate.selector);
-        s.lock{value: AMOUNT}(id, INVITE);
+        s.lock{value: AMOUNT}(id, INVITE, "");
+    }
+
+    function test_lock_keeps_the_client_note() public {
+        uint256 id = created();
+        vm.prank(marco);
+        s.lock{value: AMOUNT}(id, INVITE, hex"0102");
+        assertEq(s.getJob(id).clientNote, hex"0102");
+        uint256 id2 = created();
+        vm.prank(marco);
+        vm.expectRevert(SignOff.BadTerms.selector);
+        s.lock{value: AMOUNT}(id2, INVITE, new bytes(257));
     }
 
     function test_lock_twice_fails() public {
         uint256 id = locked();
         vm.prank(eve);
         vm.expectRevert(SignOff.WrongPhase.selector);
-        s.lock{value: AMOUNT}(id, INVITE);
+        s.lock{value: AMOUNT}(id, INVITE, "");
     }
 
     function test_people_only() public {
@@ -245,16 +258,16 @@ contract SignOffTest is Test {
         // no precompile answer: refused
         vm.prank(marco);
         vm.expectRevert(SignOff.NotAPerson.selector);
-        s.lock{value: AMOUNT}(id, INVITE);
+        s.lock{value: AMOUNT}(id, INVITE, "");
         // answered "not a person": refused
         mockPerson(marco, 0);
         vm.prank(marco);
         vm.expectRevert(SignOff.NotAPerson.selector);
-        s.lock{value: AMOUNT}(id, INVITE);
+        s.lock{value: AMOUNT}(id, INVITE, "");
         // a lite person: accepted and recorded
         mockPerson(marco, 1);
         vm.prank(marco);
-        s.lock{value: AMOUNT}(id, INVITE);
+        s.lock{value: AMOUNT}(id, INVITE, "");
         assertEq(s.getJob(id).clientPerson, 1);
     }
 
@@ -290,7 +303,7 @@ contract SignOffTest is Test {
         s.deliver(id, "p", "f", SECRET);
 
         vm.prank(marco);
-        s.lock{value: AMOUNT}(id, INVITE);
+        s.lock{value: AMOUNT}(id, INVITE, "");
         vm.prank(eve);
         vm.expectRevert(SignOff.NotFreelancer.selector);
         s.deliver(id, "p", "f", SECRET);
@@ -397,7 +410,7 @@ contract SignOffTest is Test {
         vm.prank(ana);
         id = s.create(t);
         vm.prank(marco);
-        s.lock{value: AMOUNT}(id, INVITE);
+        s.lock{value: AMOUNT}(id, INVITE, "");
         vm.prank(ana);
         s.deliver(id, "p", "f", keccak256(abi.encodePacked(SECRET)));
     }
@@ -680,6 +693,58 @@ contract SignOffTest is Test {
         assertEq(ana.balance, AMOUNT);
     }
 
+    // ---- the trail ----
+
+    function test_trail_records_every_step_in_order() public {
+        vm.roll(100);
+        uint256 id = delivered();
+        vm.warp(t0 + 1 days);
+        vm.roll(200);
+        vm.prank(marco);
+        s.askChanges(id);
+        vm.prank(ana);
+        s.deliver(id, "bafy-p2", "bafy-f2", keccak256(abi.encodePacked(SECRET)));
+        vm.prank(marco);
+        s.signOff(id);
+        vm.prank(ana);
+        s.collect(id, SECRET);
+        SignOff.Step[] memory t = s.trailOf(id);
+        assertEq(t.length, 7);
+        uint8[7] memory kinds = [uint8(1), 2, 3, 4, 3, 6, 7];
+        for (uint256 i = 0; i < 7; i++) assertEq(t[i].kind, kinds[i]);
+        assertEq(t[3].detail, 1); // round 1
+        assertEq(t[0].at, t0);
+        assertEq(t[0].blockNumber, 100);
+        assertEq(t[3].at, t0 + 1 days);
+        assertEq(t[3].blockNumber, 200);
+    }
+
+    function test_trail_after_collect_and_refund_paths() public {
+        uint256 id = delivered();
+        vm.prank(marco);
+        s.signOff(id);
+        vm.prank(ana);
+        s.collect(id, SECRET);
+        SignOff.Step[] memory t = s.trailOf(id);
+        assertEq(t[t.length - 1].kind, 7);
+
+        uint256 id2 = locked();
+        vm.prank(ana);
+        s.giveBack(id2);
+        vm.prank(marco);
+        s.reclaim(id2);
+        t = s.trailOf(id2);
+        assertEq(t.length, 4);
+        assertEq(t[2].kind, 8);
+        assertEq(t[2].detail, 2);
+        assertEq(t[3].kind, 9);
+    }
+
+    function test_trail_not_found() public {
+        vm.expectRevert(SignOff.NotFound.selector);
+        s.trailOf(0);
+    }
+
     // ---- reshare ----
 
     function test_reshare() public {
@@ -733,7 +798,7 @@ contract SignOffTest is Test {
         uint256 id = s.create(t);
         vm.deal(marco, amount);
         vm.prank(marco);
-        s.lock{value: amount}(id, INVITE);
+        s.lock{value: amount}(id, INVITE, "");
         vm.prank(ana);
         s.deliver(id, "p", "f", keccak256(abi.encodePacked(SECRET)));
         if (signOff_) {

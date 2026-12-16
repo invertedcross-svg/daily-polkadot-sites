@@ -12,7 +12,9 @@ interface IPersonhoodStatus {
 /// Sign Off: a freelancer is paid by itself when the client goes quiet.
 ///
 /// The freelancer writes the job (amount, kickoff share, delivery date, checklist, rounds of
-/// changes, review days) and shares a link. The client locks the whole amount. When the
+/// changes, review days) and shares a link. The words of the job (title, checklist, names) are
+/// stored sealed with a key that only the link carries, so a client list isn't public; the
+/// contract needs only the number of checklist lines. The client locks the whole amount. When the
 /// freelancer delivers on time, the kickoff share is hers at once and a review clock starts.
 /// The client can sign off, ask for one of the agreed rounds of changes, or, once those are
 /// used, say something on the checklist is missing (one fix, then the rest goes back to the
@@ -60,10 +62,22 @@ contract SignOff {
         bytes32 inviteHash; // keccak256(invite secret from the link)
         bytes32 keyHash; // keccak256(the freelancer's file secret)
         bytes32 key; // published at collect
-        string title;
-        string checklist; // newline-separated, 1 to 8 lines
+        uint8 items; // checklist lines, 1 to 8
+        bytes terms; // title, checklist and names, sealed with a key from the link (AES-GCM)
+        bytes clientNote; // the client's name, sealed the same way, given at lock
         string previewCid;
         string filesCid;
+    }
+
+    /// One line of the job's history, kept on chain so both sides read the same trail.
+    /// kind: 1 written, 2 locked, 3 delivered, 4 changes asked, 5 flagged, 6 signed off,
+    /// 7 collected, 8 refunded, 9 refund taken, 10 files shared again, 11 cancelled.
+    /// detail: the round for 4, the checklist line for 5, 1 for a fix delivery, the reason for 8.
+    struct Step {
+        uint8 kind;
+        uint8 detail;
+        uint40 at;
+        uint32 blockNumber;
     }
 
     struct Stats {
@@ -74,11 +88,15 @@ contract SignOff {
 
     uint256 public constant MAX_AMOUNT = 1e30;
     uint64 public constant FILES_KEPT = 12 days; // collect within this of the latest delivery
+    uint256 public constant MIN_SEALED = 31; // "SO1", a 12-byte nonce and a 16-byte tag
+    uint256 public constant MAX_SEALED = 1024;
+    uint256 public constant MAX_NOTE = 256;
     bytes32 public immutable personhoodContext;
 
     Job[] internal jobs;
     mapping(address => uint256[]) internal mine;
     mapping(address => Stats) internal stats;
+    mapping(uint256 => Step[]) internal trail;
 
     event Created(uint256 indexed id, address indexed freelancer, uint256 amount, uint64 deliverBy);
     event Cancelled(uint256 indexed id);
@@ -116,8 +134,8 @@ contract SignOff {
     // ---- writes ----
 
     struct Terms {
-        string title;
-        string checklist;
+        bytes sealedTerms; // the words of the job, readable only with the link
+        uint8 items; // how many checklist lines they hold
         uint128 amount;
         uint16 kickoffBps;
         uint64 deliverBy;
@@ -129,12 +147,10 @@ contract SignOff {
     }
 
     function create(Terms calldata t) external returns (uint256 id) {
-        uint256 lines = _lines(t.checklist);
         if (
             t.amount == 0 || t.amount > MAX_AMOUNT || t.kickoffBps > 5000 || t.rounds > 5 || t.reviewDays < 3
-                || t.reviewDays > 7 || t.turnaroundDays < 1 || t.turnaroundDays > 7 || bytes(t.title).length == 0
-                || bytes(t.title).length > 80 || lines == 0 || lines > 8 || bytes(t.checklist).length > 600
-                || t.inviteHash == bytes32(0)
+                || t.reviewDays > 7 || t.turnaroundDays < 1 || t.turnaroundDays > 7 || t.items == 0 || t.items > 8
+                || t.sealedTerms.length < MIN_SEALED || t.sealedTerms.length > MAX_SEALED || t.inviteHash == bytes32(0)
         ) revert BadTerms();
         if (t.deliverBy < block.timestamp + 1 hours || t.deliverBy > block.timestamp + 90 days) revert BadTerms();
 
@@ -151,10 +167,11 @@ contract SignOff {
         j.turnaroundDays = t.turnaroundDays;
         j.peopleOnly = t.peopleOnly;
         j.inviteHash = t.inviteHash;
-        j.title = t.title;
-        j.checklist = t.checklist;
+        j.items = t.items;
+        j.terms = t.sealedTerms;
         j.freelancerPerson = _person(msg.sender);
         mine[msg.sender].push(id);
+        _log(id, 1, 0);
         emit Created(id, msg.sender, t.amount, t.deliverBy);
     }
 
@@ -163,22 +180,26 @@ contract SignOff {
         if (msg.sender != j.freelancer) revert NotFreelancer();
         if (j.phase != Phase.Open) revert WrongPhase();
         j.phase = Phase.Cancelled;
+        _log(id, 11, 0);
         emit Cancelled(id);
     }
 
-    function lock(uint256 id, bytes32 invite) external payable {
+    function lock(uint256 id, bytes32 invite, bytes calldata note) external payable {
         Job storage j = _job(id);
         if (j.phase != Phase.Open) revert WrongPhase();
         if (msg.sender == j.freelancer) revert SelfDeal();
         if (keccak256(abi.encodePacked(invite)) != j.inviteHash) revert BadInvite();
         if (block.timestamp >= j.deliverBy) revert TooLate();
         if (msg.value != j.amount) revert WrongAmount();
+        if (note.length > MAX_NOTE) revert BadTerms();
         uint8 p = _person(msg.sender);
         if (j.peopleOnly && (p == 0 || p == 255)) revert NotAPerson();
         j.client = msg.sender;
         j.clientPerson = p;
+        j.clientNote = note;
         j.phase = Phase.Locked;
         mine[msg.sender].push(id);
+        _log(id, 2, p);
         emit Locked(id, msg.sender, p);
     }
 
@@ -208,6 +229,7 @@ contract SignOff {
             j.kickoffPaid = true;
             pay = j.kickoffAmount;
         }
+        _log(id, 3, j.isFix ? 1 : 0);
         emit Delivered(id, j.reviewEnds, pay, j.isFix);
         if (pay > 0) _send(pay);
     }
@@ -221,6 +243,7 @@ contract SignOff {
         j.roundsUsed += 1;
         j.deliverBy = uint64(block.timestamp) + uint64(j.turnaroundDays) * 1 days;
         j.phase = Phase.Changes;
+        _log(id, 4, j.roundsUsed);
         emit ChangesAsked(id, j.roundsUsed, j.deliverBy);
     }
 
@@ -230,7 +253,7 @@ contract SignOff {
         if (j.phase != Phase.Delivered) revert WrongPhase();
         if (block.timestamp >= j.reviewEnds) revert TooLate();
         if (j.roundsUsed < j.rounds) revert ChangesLeft();
-        if (item == 0 || item > _lines(j.checklist)) revert BadTerms();
+        if (item == 0 || item > j.items) revert BadTerms();
         j.flaggedItem = item;
         if (j.isFix) {
             // The one fix didn't satisfy the client: the rest goes back, the files stay locked.
@@ -238,6 +261,9 @@ contract SignOff {
             j.phase = Phase.Refunded;
             j.refundTaken = true;
             stats[j.freelancer].refundedJobs += 1;
+            _log(id, 5, item);
+            _log(id, 8, 1);
+            _log(id, 9, 0);
             emit Refunded(id, back, 1);
             emit RefundTaken(id, back);
             if (back > 0) _send(back);
@@ -245,6 +271,7 @@ contract SignOff {
         }
         j.deliverBy = uint64(block.timestamp) + uint64(j.turnaroundDays) * 1 days;
         j.phase = Phase.Flagged;
+        _log(id, 5, item);
         emit Flagged(id, item, j.deliverBy);
     }
 
@@ -257,6 +284,7 @@ contract SignOff {
         }
         j.phase = Phase.Refunded;
         stats[j.freelancer].refundedJobs += 1;
+        _log(id, 8, 2);
         emit Refunded(id, uint256(j.amount) - (j.kickoffPaid ? j.kickoffAmount : 0), 2);
     }
 
@@ -265,6 +293,7 @@ contract SignOff {
         if (msg.sender != j.client) revert NotClient();
         if (j.phase != Phase.Delivered) revert WrongPhase();
         j.phase = Phase.Released;
+        _log(id, 6, 0);
         emit SignedOff(id);
     }
 
@@ -284,6 +313,7 @@ contract SignOff {
         Stats storage s = stats[msg.sender];
         s.paidJobs += 1;
         s.paidTotal += j.amount;
+        _log(id, 7, 0);
         emit Collected(id, rest, secret);
         if (rest > 0) _send(rest);
     }
@@ -297,12 +327,14 @@ contract SignOff {
             if (block.timestamp <= j.deliverBy) revert TooEarly();
             j.phase = Phase.Refunded;
             stats[j.freelancer].refundedJobs += 1;
+            _log(id, 8, 3);
             emit Refunded(id, uint256(j.amount) - (j.kickoffPaid ? j.kickoffAmount : 0), 3);
         } else if (ph == Phase.Delivered || ph == Phase.Released) {
             // The freelancer never collected while the files were kept.
             if (block.timestamp <= uint256(j.deliveredAt) + FILES_KEPT) revert TooEarly();
             j.phase = Phase.Refunded;
             stats[j.freelancer].refundedJobs += 1;
+            _log(id, 8, 4);
             emit Refunded(id, uint256(j.amount) - j.kickoffAmount, 4);
         } else if (ph != Phase.Refunded) {
             revert WrongPhase();
@@ -310,6 +342,7 @@ contract SignOff {
         if (j.refundTaken) revert NothingToTake();
         j.refundTaken = true;
         uint256 back = uint256(j.amount) - (j.kickoffPaid ? j.kickoffAmount : 0);
+        _log(id, 9, 0);
         emit RefundTaken(id, back);
         if (back > 0) _send(back);
     }
@@ -320,6 +353,7 @@ contract SignOff {
         if (j.phase != Phase.Paid) revert WrongPhase();
         if (bytes(filesCid).length == 0 || bytes(filesCid).length > 128) revert BadTerms();
         j.filesCid = filesCid;
+        _log(id, 10, 0);
         emit Reshared(id, filesCid);
     }
 
@@ -342,11 +376,20 @@ contract SignOff {
         return stats[who];
     }
 
+    function trailOf(uint256 id) external view returns (Step[] memory) {
+        if (id >= jobs.length) revert NotFound();
+        return trail[id];
+    }
+
     // ---- internals ----
 
     function _job(uint256 id) internal view returns (Job storage) {
         if (id >= jobs.length) revert NotFound();
         return jobs[id];
+    }
+
+    function _log(uint256 id, uint8 kind, uint8 detail) internal {
+        trail[id].push(Step(kind, detail, uint40(block.timestamp), uint32(block.number)));
     }
 
     function _send(uint256 value) internal {
@@ -362,14 +405,5 @@ contract SignOff {
         if (!ok || out.length < 64) return 255;
         (uint256 status,) = abi.decode(out, (uint256, bytes32));
         return status > 2 ? 255 : uint8(status);
-    }
-
-    function _lines(string memory s) internal pure returns (uint256 n) {
-        bytes memory b = bytes(s);
-        if (b.length == 0) return 0;
-        n = 1;
-        for (uint256 i = 0; i < b.length; i++) {
-            if (b[i] == 0x0a) n++;
-        }
     }
 }
