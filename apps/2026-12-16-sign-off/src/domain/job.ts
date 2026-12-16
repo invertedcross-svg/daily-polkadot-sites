@@ -1,6 +1,13 @@
 // The job's rules, written once and shared by the page, the chat worker, the demo and the tests.
 // They mirror contracts/SignOff.sol step for step: the in-memory backend runs on them, and the
 // property tests check the promises (the money always adds up, nobody can be stuck) on them.
+//
+// The exchange at the end is hash-locked: the first delivery commits keccak(key) for the sealed full
+// files, and the rest is paid only by collect(), which must publish the key with that hash. Payment
+// and the key change hands in one step, so neither side can take one without giving the other.
+// This is a contingent payment (Maxwell 2011, "zero-knowledge contingent payments") in its optimistic
+// form (Asokan, Schunter, Waidner 1997): the client checks the previews, and the contract only
+// arbitrates time. Property 3 in job.test.ts checks it over random histories.
 
 import { MAX_PLANCK, split } from "./money.ts";
 

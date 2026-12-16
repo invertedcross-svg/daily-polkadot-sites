@@ -1,6 +1,9 @@
 // The two promises Sign Off makes, checked over thousands of random histories:
 // 1. the money always adds up: what was locked equals what was paid out plus what is still held;
-// 2. nobody is stuck: from any state, one side can end the job alone once its clock runs out.
+// 2. nobody is stuck: from any state, one side can end the job alone once its clock runs out;
+// 3. fair exchange: the rest reaches the freelancer only in the step that publishes the key to the
+//    files of her first delivery (a hash-locked payment, as in zero-knowledge contingent payments,
+//    Maxwell 2011, and the optimistic fair exchange of Asokan, Schunter and Waidner, 1997).
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -14,6 +17,10 @@ const KH = keyHash(SECRET);
 const lock = (amount = terms().amount): Action => ({ kind: "lock", inviteHash: INV, value: amount, person: 2, note: "0x" });
 const deliver: Action = { kind: "deliver", previewCid: "bafkprev", filesCid: "bafkfiles", keyHash: KH };
 const collect: Action = { kind: "collect", keyHashOfSecret: KH, secret: toHex(SECRET) };
+// Someone else's key: a redelivery with new files, or a collect that publishes the wrong key.
+const OTHER = new Uint8Array(32).fill(7);
+const otherDeliver: Action = { kind: "deliver", previewCid: "bafkprev2", filesCid: "bafkfiles2", keyHash: keyHash(OTHER) };
+const otherCollect: Action = { kind: "collect", keyHashOfSecret: keyHash(OTHER), secret: toHex(OTHER) };
 
 function code(f: () => unknown): string {
   try { f(); return "ok"; } catch (e) { if (e instanceof RuleError) return e.code; throw e; }
@@ -76,6 +83,7 @@ const arbAction = fc.oneof(
   fc.constant<Action>({ kind: "cancel" }), fc.constant(lock()), fc.constant(deliver), fc.constant<Action>({ kind: "askChanges" }),
   fc.integer({ min: 0, max: 4 }).map((item): Action => ({ kind: "flag", item })), fc.constant<Action>({ kind: "giveBack" }),
   fc.constant<Action>({ kind: "signOff" }), fc.constant(collect), fc.constant<Action>({ kind: "reclaim" }),
+  fc.constant(otherDeliver), fc.constant(otherCollect),
 );
 const arbStep = fc.record({ who: fc.constantFrom(...ACTORS), action: arbAction, wait: fc.integer({ min: 0, max: 9 * DAY }) });
 const arbTerms = fc.record({
@@ -88,12 +96,25 @@ function play(t: { kickoffBps: number; rounds: number; reviewDays: number; turna
   let j: Job = create(0, terms({ ...t, deliverBy: T0 + t.days * DAY }), ANA, now, 2);
   let locked = 0n;
   let paid = 0n;
+  let firstKey: string | null = null;
   for (const s of steps) {
     now += s.wait;
     const a = s.action.kind === "lock" ? lock(t.amount) : s.action;
     try {
       const o = apply(j, s.who, a, now);
       if (a.kind === "lock") locked += t.amount;
+      if (a.kind === "deliver") {
+        firstKey ??= a.keyHash;
+        // 3. once delivered, the fingerprint never changes.
+        assert.equal(o.job.keyHash, firstKey);
+      }
+      if (o.payout?.why === "rest") {
+        // 3. the rest goes to the freelancer, in a collect that publishes the first delivery's key.
+        assert.equal(a.kind, "collect");
+        assert.equal(o.payout.to, o.job.freelancer);
+        assert.ok(o.job.key, "paid without publishing the key");
+        assert.equal(keyHash(fromHex(o.job.key)), firstKey);
+      }
       if (o.payout) {
         paid += o.payout.amount;
         // Payouts only ever reach the two people in the job, and only the one who asked.
@@ -113,6 +134,10 @@ test("the money always adds up", () => {
   fc.assert(fc.property(arbTerms, fc.array(arbStep, { maxLength: 30 }), (t, steps) => { play(t, steps); }), { numRuns: 3000 });
 });
 
+test("fair exchange: the rest is paid only with the key to the first delivery's files", () => {
+  fc.assert(fc.property(arbTerms, fc.array(arbStep, { maxLength: 30 }), (t, steps) => { play(t, steps); }), { numRuns: 3000 });
+});
+
 test("nobody is stuck: one side can always finish the job alone", () => {
   fc.assert(fc.property(arbTerms, fc.array(arbStep, { maxLength: 30 }), (t, steps) => {
     let { j, now, locked, paid } = play(t, steps);
@@ -122,7 +147,7 @@ test("nobody is stuck: one side can always finish the job alone", () => {
       assert.ok(e, `no way out of ${j.phase}`);
       now = Math.max(now, e.at);
       const who = e.who === "freelancer" ? j.freelancer : j.client!;
-      const a: Action = j.phase === "open" ? { kind: "cancel" } : e.who === "freelancer" ? collect : { kind: "reclaim" };
+      const a: Action = j.phase === "open" ? { kind: "cancel" } : e.who === "freelancer" ? (j.keyHash === KH ? collect : otherCollect) : { kind: "reclaim" };
       const o = apply(j, who, a, now);
       paid += o.payout?.amount ?? 0n;
       j = o.job;
