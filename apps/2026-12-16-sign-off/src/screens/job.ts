@@ -235,8 +235,8 @@ export class JobScreen {
     return link ? `${APP_URL}${jobHash(v.job.id, link)}` : null;
   }
 
-  private async copy(text: string) {
-    try { await navigator.clipboard.writeText(text); toast("Link copied", "ok"); } catch { toast("Couldn't copy. Select the link and copy it.", "err"); }
+  private async copy(text: string, what = "link") {
+    try { await navigator.clipboard.writeText(text); toast(`${what[0].toUpperCase()}${what.slice(1)} copied`, "ok"); } catch { toast(`Couldn't copy. Select the ${what} and copy it.`, "err"); }
   }
 
   private shareBlock(v: JobView): HTMLElement {
@@ -479,6 +479,28 @@ export class JobScreen {
     return rows;
   }
 
+  /** Which account a lock pays from and what it holds: in the Polkadot app that's the account the app keeps for Sign Off, not the person's main account. */
+  private payingFrom(amount: bigint): HTMLElement {
+    const box = h("div.pay-from", { "aria-live": "polite" }, h("p.hint", "Checking the account Sign Off pays from…"));
+    void (async () => {
+      try {
+        const c = await this.ctx.paseo();
+        const addr = c.address();
+        if (!addr) { replace(box, h("p.hint", "Sign in to the Polkadot app to see the account Sign Off pays from.")); return; }
+        const free = await c.balance();
+        const short = free !== null && free < amount;
+        replace(box,
+          h("p.pay-from-line", "Paying from the account the Polkadot app keeps for Sign Off: ", h("code.addr", addr),
+            free === null ? ". Its balance didn't load." : `, which holds ${pas(free)}.`),
+          short ? h("p.pay-from-short", `That's less than the ${pas(amount)} to lock. Send test PAS on Paseo Asset Hub to this address first.`) : "",
+          h("button.btn.small.quiet", { type: "button", onclick: () => void this.copy(addr, "address") }, "Copy the address"));
+      } catch {
+        replace(box, h("p.hint", "The account Sign Off pays from didn't load."));
+      }
+    })();
+    return box;
+  }
+
   private async signSheet(v: JobView, a: Act) {
     let item = 0;
     let nameInput: HTMLInputElement | null = null;
@@ -487,6 +509,7 @@ export class JobScreen {
       nameInput = h("input.field-input", { type: "text", id: "lock-name", maxLength: 60, autocomplete: "name", value: this.demo ? this.demo.me.name : this.ctx.session?.username ?? v.words?.to ?? "" });
       body = h("div.field", h("label", { htmlFor: "lock-name" }, `Your name, as ${v.freelancer} will see it`), nameInput, h("p.hint", "Sealed with the job's words: only the two of you can read it."));
     }
+    if (a.money && a.id === "lock" && !this.demo) body = h("div", body ?? "", this.payingFrom(a.money));
     if (a.id === "flag") {
       body = h("fieldset.choices", h("legend", "Which line is missing?"), v.checklist.map((line, n) => h("label.choice",
         h("input", { type: "radio", name: "flag-item", value: String(n + 1), onchange: () => { item = n + 1; } }), h("span", line))));

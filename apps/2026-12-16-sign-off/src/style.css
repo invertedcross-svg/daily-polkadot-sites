@@ -86,6 +86,10 @@ img, svg { display: block; max-width: 100%; }
 .btn.quiet { --b: transparent; --bd: transparent; color: var(--key-2); padding: 0 var(--s3); text-decoration: underline; text-underline-offset: 3px; }
 .btn.quiet:hover { color: var(--key); box-shadow: none; }
 .btn.danger-text { color: var(--err); }
+.pay-from { display: grid; gap: var(--s2); justify-items: start; margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--rule); }
+.pay-from-line { font-size: var(--t-s); color: var(--key-2); }
+.pay-from-short { font-size: var(--t-s); font-weight: 700; color: var(--err); }
+.addr { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95em; overflow-wrap: anywhere; }
 .btn.small { min-height: 40px; padding: 0 var(--s4); }
 .btn.quiet.small { padding: 0 var(--s2); }
 .btn.loading::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.8s linear infinite; }
