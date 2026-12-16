@@ -21,8 +21,13 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const short = (e: unknown) => (e instanceof Error ? e.message : typeof e === "string" ? e : JSON.stringify(e ?? null)).slice(0, 160);
 
 /** Like timeout(), but keeps the app's own error, which is what the status line needs. */
+// Built so that no promise is ever left to reject unwatched: a race with a rejecting timer leaves
+// one behind every time the real answer wins, and an unhandled rejection can end a worker in the app.
 const within = <T>(p: Promise<T>, ms: number, what: string) =>
-  Promise.race([p, sleep(ms).then((): never => { throw new Error(`no answer to ${what}`); })]);
+  new Promise<T>((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error(`no answer to ${what}`)), ms);
+    p.then((v) => { clearTimeout(t); resolve(v); }, (e) => { clearTimeout(t); reject(e); });
+  });
 
 type RoomReq = Parameters<ChatLike["registerRoom"]>[0];
 type Codec = "android" | "sdk";
@@ -137,7 +142,7 @@ async function main() {
   await watch();
   ch.askToSend = askToSend;
   ch.topUpFees = topUpFees;
-  session?.onChange(() => { void watch(); });
+  session?.onChange(() => { watch().catch(() => undefined); });
 
   let tz: string | undefined;
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { tz = undefined; }
@@ -189,4 +194,9 @@ async function main() {
   }
 }
 
-void main();
+// Nothing may end the worker by surprise: swallow any rejection nobody caught.
+try {
+  (globalThis as { addEventListener?: (t: string, f: (e: { preventDefault?(): void }) => void) => void })
+    .addEventListener?.("unhandledrejection", (e) => { e.preventDefault?.(); });
+} catch { /* no events in this host */ }
+main().catch(() => undefined);

@@ -113,7 +113,7 @@ export class Bot {
         const key = `${id}:remind:${c.end}`;
         if (at > now && !this.mem.posted[key]) {
           this.mem.posted[key] = now;
-          void this.d.remind(mine ? `${v.title}: ${c.label}. ${c.then}` : `${v.title}: the review time is over. Collect what's yours.`, at, id);
+          void this.d.remind(mine ? `${v.title}: ${c.label}. ${c.then}` : `${v.title}: the review time is over. Collect what's yours.`, at, id).catch(() => undefined);
         }
       }
       await this.save();
