@@ -29,7 +29,7 @@ export class HomeScreen {
   destroy() { this.alive = false; }
 
   async start() {
-    const yours = this.ctx.inHost ? h("section.card.your-jobs", { "aria-labelledby": "yours-h" }, h("h2#yours-h", "Your jobs"), h("div.rows", h("p.hint", "Looking for your jobs…"))) : null;
+    const yours = this.ctx.inHost ? h("section.card.your-jobs", { "aria-labelledby": "yours-h", hidden: true }, h("h2#yours-h", "Your jobs"), h("div.rows")) : null;
     replace(this.main, h("div.page.home",
       h("section.hero", { "aria-labelledby": "hero-h" },
         h("div.hero-copy",
@@ -73,20 +73,20 @@ export class HomeScreen {
     if (this.ctx.inHost && yours) await this.fillYours(yours.querySelector<HTMLElement>(".rows")!);
   }
 
+  // The card stays hidden until there is a job to list: a first-time visitor sees the hero and the
+  // reasons, and the page never says "Looking…" while Paseo is still connecting.
   private async fillYours(rows: HTMLElement) {
+    const card = rows.closest<HTMLElement>(".your-jobs")!;
+    const ids = new Set<number>(await this.ctx.keys.followed().catch(() => [] as number[]));
+    const show = (n: number) => { if (!this.alive || !n) return; card.hidden = false; replace(rows, Array.from({ length: Math.min(n, 3) }, () => proofSkeleton())); };
+    show(ids.size);
     try {
       const reader = await this.ctx.reader();
-      const ids = new Set<number>(await this.ctx.keys.followed());
       const me = this.ctx.session?.account?.h160Address?.toLowerCase();
       if (me) for (const id of await reader.jobsOf(me)) ids.add(id);
       const list = [...ids].sort((a, b) => b - a).slice(0, 12);
-      if (!this.alive) return;
-      if (!list.length) {
-        // Nothing to list: the page's own Start a job says the rest.
-        rows.closest<HTMLElement>(".your-jobs")!.hidden = true;
-        return;
-      }
-      replace(rows, list.map(() => proofSkeleton()));
+      if (!this.alive || !list.length) return;
+      if (card.hidden) show(list.length);
       const views = await Promise.all(list.map((id) => loadView(reader, id, this.ctx.keys).catch(() => null)));
       if (!this.alive) return;
       const links = await Promise.all(list.map((id) => this.ctx.keys.link(id)));
@@ -96,7 +96,7 @@ export class HomeScreen {
         h("span.job-row-amount", euros(v.job.amount)),
       ) : null));
     } catch {
-      if (this.alive) replace(rows, h("p.empty", "Your jobs didn't load from Paseo."), h("button.btn.small.quiet", { type: "button", onclick: () => void this.fillYours(rows) }, "Try again"));
+      if (this.alive && !card.hidden) replace(rows, h("p.empty", "Your jobs didn't load from Paseo."), h("button.btn.small.quiet", { type: "button", onclick: () => void this.fillYours(rows) }, "Try again"));
     }
   }
 }

@@ -156,17 +156,18 @@ export class CreateScreen {
     const w = this.words();
     const amount = parseEuros(this.d.amount);
     const t = this.deadline();
-    const f = w.from.split(/\s+/)[0] || "You";
-    const c = w.to.split(/\s+/)[0] || "Your client";
+    const f = w.from.split(/\s+/)[0] || null;
+    const c = w.to.split(/\s+/)[0] || null;
+    const client = c ?? "your client";
     const { kickoff, rest } = amount ? split(amount, this.d.kickoff) : { kickoff: 0n, rest: 0n };
     replace(this.preview,
-      h("p.eyebrow", `What ${c} reads`),
+      h("p.eyebrow", `What ${client} reads`),
       h("p.preview-title", w.title || "Your job title"),
-      h("p.preview-amount", amount ? euros(amount) : "€—"),
+      h("p.preview-amount", euros(amount ?? 0n)),
       h("ul.preview-lines",
-        h("li", `It all comes back to ${c} if ${f} misses ${Number.isFinite(t) ? when(t) : "the delivery date"}.`),
-        this.d.kickoff ? h("li", `${amount ? euros(kickoff) : `${this.d.kickoff / 100}%`} is ${f}'s on an on-time delivery.`) : h("li", "Nothing is paid before the work is signed off."),
-        h("li", `The rest${amount ? `, ${euros(rest)},` : ""} when ${c} signs off, or ${this.d.review} days after a delivery if ${c} doesn't answer.`),
+        h("li", `It all comes back to ${client} if ${f ? `${f} misses` : "you miss"} ${Number.isFinite(t) ? when(t) : "the delivery date"}.`),
+        this.d.kickoff ? h("li", `${amount ? euros(kickoff) : `${this.d.kickoff / 100}%`} is ${f ? `${f}'s` : "yours"} on an on-time delivery.`) : h("li", "Nothing is paid before the work is signed off."),
+        h("li", `The rest${amount ? `, ${euros(rest)},` : ""} when ${client} signs off, or ${this.d.review} days after a delivery if ${c ? `${c} doesn't` : "they don't"} answer.`),
         h("li", `${this.d.rounds} round${this.d.rounds === 1 ? "" : "s"} of changes, ${this.d.turnaround} day${this.d.turnaround === 1 ? "" : "s"} each. Then, if a checklist line is missing, one fix.`),
       ),
       w.checklist.length ? h("ol.checklist.small", w.checklist.map((l) => h("li", h("span.tick", { "aria-hidden": "true" }), h("span", l)))) : null,

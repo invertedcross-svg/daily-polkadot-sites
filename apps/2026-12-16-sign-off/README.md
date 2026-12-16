@@ -6,7 +6,7 @@ Live on Paseo: [sign-off-dec16.paseo.li](https://sign-off-dec16.paseo.li) · in 
 
 | The job on a phone | Its room in the Polkadot app's Chats |
 |---|---|
-| ![A Sign Off job: €600 locked for a roastery logo, the money bar and the review clock](public/hero/job-phone.png) | ![The job's room in Chats: the next step as a message with buttons](public/hero/chat-phone.png) |
+| ![A Sign Off job for a roastery logo: €300 paid at kickoff, €300 held for sign-off, and the review clock](public/hero/job-phone.png) | ![The job's room in Chats: the next step as a message with buttons](public/hero/chat-phone.png) |
 
 ## Why it's useful
 

@@ -359,8 +359,10 @@ dialog { color: var(--key); }
 .preview-lines { list-style: none; display: grid; gap: var(--s2); font-size: var(--t-s); color: var(--key-2); }
 .preview-lines li { padding-left: var(--s4); position: relative; }
 .preview-lines li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; background: var(--magenta); }
-.create .actionbar { display: flex; gap: var(--s2); }
-.create .actionbar .btn.primary { flex: 1; min-height: 52px; }
+.create-page .actionbar { display: flex; align-items: center; gap: var(--s2); }
+.create-page .actionbar > .btn { width: auto; white-space: nowrap; }
+.create-page .actionbar > .btn.primary { flex: 1 1 auto; }
+.create-page .actionbar > .btn.quiet { flex: 0 0 auto; padding-inline: var(--s4); }
 
 /* ---------------------------------------------------------------- wider screens */
 @media (min-width: 720px) {
