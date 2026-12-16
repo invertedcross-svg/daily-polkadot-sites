@@ -1,7 +1,8 @@
 // Resolve a Polkadot app username to its account on Paseo (Next), and optionally send it
 // test PAS on Paseo Asset Hub from the best-funded public dev account. Testnet only: the
 // dev keys are public and PAS has no value. Reads tools/contracts/send-request.json:
-//   { "username": "name.01", "amount": 0 }   amount 0 only resolves and shows the balance.
+//   { "username": "name.01", "amount": 0, "expect": "<ss58>" }   amount 0 only resolves and
+//   shows the balance; with "expect", nothing is sent unless the name still resolves there.
 // The send goes only to the one account the People chain names as the username's owner.
 import { readFileSync } from "node:fs";
 import { createClient, Binary } from "polkadot-api";
@@ -61,6 +62,7 @@ try {
 
 const ss58 = typeof owner === "string" ? owner : ss58Encode(owner, 42);
 console.log(`RESOLVED ${username} -> ${ss58}`);
+if (req.expect && req.expect !== ss58) throw new Error(`"${username}" now resolves to ${ss58}, not ${req.expect}; nothing sent.`);
 
 const { client, api } = connect();
 const free = async (a) => (await api.query.System.Account.getValue(a)).data.free;
