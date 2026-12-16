@@ -89,12 +89,14 @@ async function main() {
   const raw = await timeout(getChatManager(), 8000, null);
   if (!raw) return; // not inside the app
   const errors: string[] = [];
-  const note = (e: string) => { errors.push(e); if (errors.length > 5) errors.shift(); };
+  const note = (e: string) => { errors.push(`${new Date().toISOString().slice(11, 16)} UTC ${e}`); if (errors.length > 5) errors.shift(); };
   const rawChat = raw as unknown as RawChat;
   const store = await openStore(true);
   const saved = await store.get<Record<string, Card>>("cards");
   const cards: Record<string, Card> = saved && typeof saved === "object" ? saved : {};
   const canDraw = typeof rawChat.onCustomMessageRenderingRequest === "function";
+  const count = { cards: 0, texts: 0, drawn: 0, missing: 0, presses: 0 };
+  const pending: Card[] = [];
   const keepCard = async (messageId: string, c: Card) => {
     cards[messageId] = c;
     const ids = Object.keys(cards).sort((a, b) => cards[a]!.at - cards[b]!.at);
@@ -106,18 +108,29 @@ async function main() {
   const withCards: ChatLike = {
     registerRoom: (req) => rawChat.registerRoom(req),
     async sendMessage(roomId, payload, options) {
-      if (payload.tag !== "Actions") return rawChat.sendMessage(roomId, payload, options);
+      if (payload.tag !== "Actions") {
+        const r = await within(rawChat.sendMessage(roomId, payload, options), 10_000, "a text message");
+        count.texts++;
+        return r;
+      }
       const { text = "", actions } = payload.value;
       const alt = (options?.alt || text).slice(0, 120);
       if (canDraw) {
         try {
-          const r = await rawChat.sendMessage(roomId, { tag: "Custom", value: { messageType: "card", payload: "0x01" } }, { alt });
-          await keepCard(r.messageId, { roomId, text, actions, at: Date.now() });
+          // Kept before the send too, so a render request that comes before the answer finds it.
+          const card: Card = { roomId, text, actions, at: Date.now() };
+          pending.push(card);
+          const r = await within(rawChat.sendMessage(roomId, { tag: "Custom", value: { messageType: "card", payload: "0x01" } }, { alt }), 10_000, "a card");
+          pending.splice(pending.indexOf(card), 1);
+          await keepCard(r.messageId, card);
+          count.cards++;
           return r;
         } catch (e) { note(`card: ${short(e)}`); }
       }
       const words = [text, `On the Sign Off page: ${actions.map((a) => a.title).join(", ")}.`].filter(Boolean).join("\n\n");
-      return rawChat.sendMessage(roomId, { tag: "Text", value: { text: words } }, { alt });
+      const r = await within(rawChat.sendMessage(roomId, { tag: "Text", value: { text: words } }, { alt }), 10_000, "a text message");
+      count.texts++;
+      return r;
     },
   };
   const chat = chatWithFallback(withCards, note);
@@ -134,7 +147,7 @@ async function main() {
   }
   const say = async (text: string) => {
     if (!home) return;
-    await within(chat.sendMessage(home, { tag: "Text", value: { text } }, { alt: text.slice(0, 80) }), 8000, "a message").catch((e) => note(`message: ${short(e)}`));
+    await within(rawChat.sendMessage(home, { tag: "Text", value: { text } }, { alt: text.slice(0, 80) }), 8000, "a message").catch((e) => note(`message: ${short(e)}`));
   };
   // Say a status line only when it changes, so the room doesn't fill up with repeats.
   let lastSaid = (await store.get<string>("home-said")) ?? "";
@@ -190,17 +203,28 @@ async function main() {
   raw.subscribeAction((a) => { void bot.onAction(a as unknown as Received).catch((e) => note(`action: ${short(e)}`)); });
   rawChat.onCustomMessageRenderingRequest?.((req) => ({
     subscribe(observer) {
-      const c = cards[req.messageId];
-      if (!c) {
-        observer.next?.(textNode("This card is no longer on this phone. Open Sign Off to carry on.", "BodySmallRegular", "FgSecondary"));
-        return { unsubscribe() {} };
-      }
-      observer.next?.(drawCard(c));
-      const off = req.subscribeActions((actionId) => {
-        const press: Received = { roomId: c.roomId, payload: { tag: "ActionTriggered", value: { messageId: req.messageId, actionId } } };
-        void bot.onAction(press).catch((e) => note(`button: ${short(e)}`));
-      });
-      return { unsubscribe() { off(); } };
+      let off: (() => void) | null = null;
+      let gone = false;
+      const show = (c: Card) => {
+        count.drawn++;
+        observer.next?.(drawCard(c));
+        off = req.subscribeActions((actionId) => {
+          count.presses++;
+          const press: Received = { roomId: c.roomId, payload: { tag: "ActionTriggered", value: { messageId: req.messageId, actionId } } };
+          void bot.onAction(press).catch((e) => note(`button: ${short(e)}`));
+        });
+      };
+      // The app can ask to draw a card before sendMessage has told us its id: wait for it briefly.
+      const find = (left: number) => {
+        if (gone) return;
+        const c = cards[req.messageId];
+        if (c) return show(c);
+        if (left > 0) { setTimeout(() => find(left - 1), 250); return; }
+        count.missing++;
+        observer.next?.(textNode(pending[0]?.text || "This card is no longer on this phone. Open Sign Off to carry on.", "BodyMediumRegular"));
+      };
+      find(20);
+      return { unsubscribe() { gone = true; off?.(); } };
     },
   }));
 
@@ -210,12 +234,11 @@ async function main() {
       if (!ch.me()) await watch();
       seen = (await bot.jobs()).length;
       await bot.tick();
-      errors.length = 0; // a clean check: earlier problems are over
     } catch (e) { note(`check: ${short(e)}`); }
     const who = session?.signing() ? "signed in" : ch.watching ? "not signed in here, reading the account you used on the Sign Off page" : "not signed in, and I don't know your account yet (open Sign Off once and sign in)";
     const rooms = Object.keys(bot.mem.rooms).length;
     await tell([
-      `Status: ${who}. Jobs I can see: ${seen}. Job rooms open: ${rooms}.`,
+      `Status: ${who}. Jobs I can see: ${seen}. Job rooms open: ${rooms}. Cards sent: ${count.cards}, drawn: ${count.drawn}, not found: ${count.missing}, presses: ${count.presses}. Texts sent: ${count.texts}.${canDraw ? "" : " This app gives me no way to draw cards."}`,
       errors.length ? `Last problem: ${errors[errors.length - 1]}` : "",
     ].filter(Boolean).join(" "));
     await sleep(POLL_MS);

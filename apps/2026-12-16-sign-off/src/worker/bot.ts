@@ -102,6 +102,7 @@ export class Bot {
       for (const p of posts) {
         await this.post(roomId, p);
         this.mem.posted[p.key] = now;
+        await this.save(); // so a restart doesn't say it twice
       }
       // A reminder from the app: a day before the clock that's this person's runs out, or, for the
       // freelancer waiting on a review, when it ends and the money is hers to collect.
