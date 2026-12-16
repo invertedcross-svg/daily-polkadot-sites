@@ -53,7 +53,7 @@ await build({
   charset: "ascii",
   legalComments: "none",
   plugins: [roomCodec],
-  define: { __ROOM_ICON__: JSON.stringify(ICON) },
+  define: { __ROOM_ICON__: JSON.stringify(ICON), __BUILD__: JSON.stringify(new Date().toISOString().slice(5, 16).replace("T", " ")) },
   logLevel: "warning",
 });
 if (swapped === 0) throw new Error("build-worker: the truapi types file wasn't bundled, so the room codec wasn't swapped");

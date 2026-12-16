@@ -10,8 +10,10 @@ import { APP_URL, askToSend, connect, openInApp, openStore, timeout, topUpFees }
 import { PaseoChain } from "../chain/paseo.ts";
 import { KeyRing } from "../state/keys.ts";
 import { Bot, type ChatLike, type Payload, type Received } from "./bot.ts";
+import { optionsText, pick, type Option } from "./logic.ts";
 
 declare const __ROOM_ICON__: string; // set by build-worker.mjs: public/icon.png as a data: URL
+declare const __BUILD__: string; // set by build-worker.mjs: when this bundle was built (UTC)
 
 const POLL_MS = 15_000; // as Mandate's worker does
 const HOME = "sign-off/home";
@@ -50,41 +52,17 @@ function chatWithFallback(raw: ChatLike, note: (e: string) => void): ChatLike & 
   };
 }
 
-// ---------------------------------------------------------------- cards with buttons
-// Android build 1100 says "this host cannot render a Actions message", so a post with buttons goes
-// out as a Custom message that this worker draws itself, the way Mandate's worker draws its approval
-// cards (lovelaced/mandate studio/src/worker/main.ts). A press comes back through the renderer.
+// ---------------------------------------------------------------- options as plain text
+// Android build 1100 can't draw an Actions message ("this host cannot render a Actions message"), and
+// a Custom card stopped the worker for good after the hello. Plain text is the one kind of message
+// proven to arrive, so a post with buttons becomes words plus numbered options, and the person
+// replies with the number (or the option's words). The page keeps the real buttons.
 
-interface RenderReq { messageId: string; subscribeActions(f: (actionId: string) => void): () => void }
 interface RawChat {
   registerRoom: ChatLike["registerRoom"];
   sendMessage(roomId: string, payload: unknown, options?: { alt?: string }): Promise<{ messageId: string }>;
   subscribeAction(f: (a: unknown) => void): unknown;
-  onCustomMessageRenderingRequest?(f: (req: RenderReq) => { subscribe(o: { next?(n: unknown): void }): { unsubscribe(): void } }): unknown;
 }
-interface Card { roomId: string; text: string; actions: { actionId: string; title: string }[]; at: number }
-type Node = Record<string, unknown>;
-const textNode = (t: string, style = "BodyMediumRegular", color?: string): Node => ({
-  tag: "Text",
-  value: { modifiers: [], props: { style, color }, children: [{ tag: "String", value: { text: t } }] },
-});
-const buttonNode = (label: string, action: string, primary: boolean): Node => ({
-  tag: "Button",
-  value: { modifiers: [{ tag: "FillWidth", value: true }], props: { text: label, variant: primary ? "Primary" : "Secondary", enabled: true, loading: false, clickAction: action }, children: [] },
-});
-const columnNode = (children: Node[], gap = 0): Node => ({
-  tag: "Column",
-  value: {
-    modifiers: gap ? [{ tag: "Padding", value: { top: gap, bottom: gap, start: 0, end: 0 } }] : [],
-    props: { horizontalAlignment: undefined, verticalArrangement: undefined },
-    children,
-  },
-});
-const drawCard = (c: Card): Node => columnNode([
-  ...(c.text ? [textNode(c.text)] : []),
-  columnNode(c.actions.map((a, i) => buttonNode(a.title, a.actionId, i === 0)), 6),
-], 4);
-
 async function main() {
   const raw = await timeout(getChatManager(), 8000, null);
   if (!raw) return; // not inside the app
@@ -92,48 +70,25 @@ async function main() {
   const note = (e: string) => { errors.push(`${new Date().toISOString().slice(11, 16)} UTC ${e}`); if (errors.length > 5) errors.shift(); };
   const rawChat = raw as unknown as RawChat;
   const store = await openStore(true);
-  const saved = await store.get<Record<string, Card>>("cards");
-  const cards: Record<string, Card> = saved && typeof saved === "object" ? saved : {};
-  const canDraw = typeof rawChat.onCustomMessageRenderingRequest === "function";
-  const count = { cards: 0, texts: 0, drawn: 0, missing: 0, presses: 0 };
-  const pending: Card[] = [];
-  const keepCard = async (messageId: string, c: Card) => {
-    cards[messageId] = c;
-    const ids = Object.keys(cards).sort((a, b) => cards[a]!.at - cards[b]!.at);
-    for (const id of ids.slice(0, Math.max(0, ids.length - 200))) delete cards[id];
-    await store.set("cards", cards).catch(() => undefined);
-  };
-  // Posts with buttons become cards this worker draws; if the app takes no cards either, the words
-  // still go out, with a pointer to the page for the buttons.
-  const withCards: ChatLike = {
+  const count = { texts: 0, picks: 0 };
+  // The options last offered in each room, so a typed number means what the person saw.
+  const savedOffers = await store.get<Record<string, Option[]>>("offers");
+  const offers: Record<string, Option[]> = savedOffers && typeof savedOffers === "object" ? savedOffers : {};
+  const withOptions: ChatLike = {
     registerRoom: (req) => rawChat.registerRoom(req),
     async sendMessage(roomId, payload, options) {
-      if (payload.tag !== "Actions") {
-        const r = await within(rawChat.sendMessage(roomId, payload, options), 10_000, "a text message");
-        count.texts++;
-        return r;
-      }
-      const { text = "", actions } = payload.value;
-      const alt = (options?.alt || text).slice(0, 120);
-      if (canDraw) {
-        try {
-          // Kept before the send too, so a render request that comes before the answer finds it.
-          const card: Card = { roomId, text, actions, at: Date.now() };
-          pending.push(card);
-          const r = await within(rawChat.sendMessage(roomId, { tag: "Custom", value: { messageType: "card", payload: "0x01" } }, { alt }), 10_000, "a card");
-          pending.splice(pending.indexOf(card), 1);
-          await keepCard(r.messageId, card);
-          count.cards++;
-          return r;
-        } catch (e) { note(`card: ${short(e)}`); }
-      }
-      const words = [text, `On the Sign Off page: ${actions.map((a) => a.title).join(", ")}.`].filter(Boolean).join("\n\n");
+      const words = payload.tag === "Actions" ? optionsText(payload.value.text ?? "", payload.value.actions) : payload.value.text;
+      const alt = (options?.alt || words).slice(0, 120);
       const r = await within(rawChat.sendMessage(roomId, { tag: "Text", value: { text: words } }, { alt }), 10_000, "a text message");
       count.texts++;
+      if (payload.tag === "Actions") {
+        offers[roomId] = payload.value.actions;
+        await store.set("offers", offers).catch(() => undefined);
+      }
       return r;
     },
   };
-  const chat = chatWithFallback(withCards, note);
+  const chat = chatWithFallback(withOptions, note);
 
   // Our own room first, so a person sees the bot is alive before anything slow happens.
   let home: string | null = null;
@@ -158,6 +113,10 @@ async function main() {
     await store.set("home-said", text).catch(() => undefined);
   };
   if (home && !lastSaid) await say("Hi, this is Sign Off. I open a room here for each job you're in, and post in it when it's your move or money has moved.");
+  if (home && (await store.get<string>("build")) !== __BUILD__) {
+    await say(`Bot updated (build ${__BUILD__}). In a job's room, I list what you can do as numbered options: reply with the number.`);
+    await store.set("build", __BUILD__).catch(() => undefined);
+  }
 
   const session = await connect();
   let chain: PaseoChain | null = null;
@@ -200,33 +159,18 @@ async function main() {
     },
   });
   await bot.start();
-  raw.subscribeAction((a) => { void bot.onAction(a as unknown as Received).catch((e) => note(`action: ${short(e)}`)); });
-  rawChat.onCustomMessageRenderingRequest?.((req) => ({
-    subscribe(observer) {
-      let off: (() => void) | null = null;
-      let gone = false;
-      const show = (c: Card) => {
-        count.drawn++;
-        observer.next?.(drawCard(c));
-        off = req.subscribeActions((actionId) => {
-          count.presses++;
-          const press: Received = { roomId: c.roomId, payload: { tag: "ActionTriggered", value: { messageId: req.messageId, actionId } } };
-          void bot.onAction(press).catch((e) => note(`button: ${short(e)}`));
-        });
-      };
-      // The app can ask to draw a card before sendMessage has told us its id: wait for it briefly.
-      const find = (left: number) => {
-        if (gone) return;
-        const c = cards[req.messageId];
-        if (c) return show(c);
-        if (left > 0) { setTimeout(() => find(left - 1), 250); return; }
-        count.missing++;
-        observer.next?.(textNode(pending[0]?.text || "This card is no longer on this phone. Open Sign Off to carry on.", "BodyMediumRegular"));
-      };
-      find(20);
-      return { unsubscribe() { gone = true; off?.(); } };
-    },
-  }));
+  rawChat.subscribeAction((a) => {
+    let got = a as Received;
+    // A typed number (or an option's words) counts as pressing that option.
+    if (got.payload.tag === "MessagePosted") {
+      const chosen = pick(got.payload.value.value?.text ?? "", offers[got.roomId] ?? []);
+      if (chosen) {
+        count.picks++;
+        got = { roomId: got.roomId, payload: { tag: "ActionTriggered", value: { messageId: "", actionId: chosen.actionId } } };
+      }
+    }
+    void bot.onAction(got).catch((e) => note(`reply: ${short(e)}`));
+  });
 
   for (;;) {
     let seen = 0;
@@ -238,7 +182,7 @@ async function main() {
     const who = session?.signing() ? "signed in" : ch.watching ? "not signed in here, reading the account you used on the Sign Off page" : "not signed in, and I don't know your account yet (open Sign Off once and sign in)";
     const rooms = Object.keys(bot.mem.rooms).length;
     await tell([
-      `Status: ${who}. Jobs I can see: ${seen}. Job rooms open: ${rooms}. Cards sent: ${count.cards}, drawn: ${count.drawn}, not found: ${count.missing}, presses: ${count.presses}. Texts sent: ${count.texts}.${canDraw ? "" : " This app gives me no way to draw cards."}`,
+      `Status: ${who}. Jobs I can see: ${seen}. Job rooms open: ${rooms}. Messages sent: ${count.texts}. Options picked: ${count.picks}. Build ${__BUILD__}.`,
       errors.length ? `Last problem: ${errors[errors.length - 1]}` : "",
     ].filter(Boolean).join(" "));
     await sleep(POLL_MS);

@@ -7,7 +7,7 @@ import { invite } from "../domain/crypto.ts";
 import { DAY } from "../domain/job.ts";
 import { loadView } from "../state/load.ts";
 import { Bot, type ChatLike, type Payload } from "./bot.ts";
-import { actionsFor, answer, newPosts, parseAction, emptyMemory } from "./logic.ts";
+import { actionsFor, answer, newPosts, parseAction, emptyMemory, optionsText, pick } from "./logic.ts";
 import { ANA, LINK, MARCO, MemKV, CASH, world } from "../test/fixtures.ts";
 import type { KeyRing } from "../state/keys.ts";
 import type { FakeChain } from "../chain/fake.ts";
@@ -141,4 +141,16 @@ test("the room's button opens the job in the app", async () => {
   await b.tick();
   await press(b, chat.sent[0].roomId, `page:${id}`);
   assert.deepEqual(opened, [id]);
+});
+
+test("a typed reply picks the numbered option the room offered", () => {
+  const offered = [{ actionId: "a:1", title: "Lock $300" }, { actionId: "b:1", title: "Not now" }];
+  assert.equal(optionsText("Your move.", offered), "Your move.\n\nReply with a number:\n1. Lock $300\n2. Not now");
+  assert.equal(pick("1", offered)?.actionId, "a:1");
+  assert.equal(pick(" 2. ", offered)?.actionId, "b:1");
+  assert.equal(pick("lock", offered)?.actionId, "a:1");
+  assert.equal(pick("not now!", offered)?.actionId, "b:1");
+  assert.equal(pick("3", offered), null);
+  assert.equal(pick("ok", offered), null);
+  assert.equal(pick("when is it due?", offered), null);
 });

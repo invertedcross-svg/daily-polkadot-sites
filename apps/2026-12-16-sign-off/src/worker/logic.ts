@@ -181,3 +181,20 @@ export function doneWords(a: Act["id"], v: JobView): string {
     default: return "Done.";
   }
 }
+
+// ---------------------------------------------------------------- options as plain text
+// Android build 1100 shows only plain text from a product (no Actions, and a Custom card stopped the
+// worker), so the worker writes a post's buttons as numbered options and reads a typed reply back.
+
+export type Option = { actionId: string; title: string };
+
+export const optionsText = (text: string, actions: Option[]) =>
+  [text, actions.length ? "Reply with a number:\n" + actions.map((a, i) => `${i + 1}. ${a.title}`).join("\n") : ""].filter(Boolean).join("\n\n");
+
+/** Which offered option a typed reply picks: "2", "2.", "lock", "Lock $300". */
+export function pick(typed: string, actions: Option[]): Option | null {
+  const t = typed.trim().toLowerCase().replace(/[.)!]+$/, "");
+  if (/^\d{1,2}$/.test(t)) return actions[Number(t) - 1] ?? null;
+  if (t.length < 3) return null;
+  return actions.find((a) => a.title.toLowerCase() === t) ?? actions.find((a) => a.title.toLowerCase().startsWith(t)) ?? null;
+}
