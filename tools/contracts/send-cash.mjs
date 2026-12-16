@@ -43,6 +43,16 @@ try {
     devs.push({ ...d, cash: await asset(CASH, d.ss58), usdt: await asset(USDT, d.ss58), pas: await free(d.ss58) });
   }
   for (const d of devs) console.log(`${d.name.padEnd(8)} ${d.ss58}  ${fmt(d.cash, "CASH")}  ${fmt(d.usdt, "USDt")}  ${pas(d.pas)}`);
+  // Is there a pool that would turn test PAS into test CASH? (read only)
+  try {
+    const pools = await unsafe.query.AssetConversion.Pools.getEntries();
+    const hits = pools.filter((p) => json(p.keyArgs).includes("50000413") || json(p.keyArgs).includes("50,000,413"));
+    console.log(`AssetConversion pools: ${pools.length}; with CASH: ${hits.length}`);
+    for (const p of hits) console.log(`  pool ${json(p.keyArgs).replace(/\s+/g, "")}`);
+    const native = { parents: 1, interior: { type: "Here", value: undefined } };
+    const q = await unsafe.apis.AssetConversionApi.quote_price_exact_tokens_for_tokens(native, loc(CASH), 10n * 10n ** 10n, true);
+    console.log(`Quote: 10 PAS -> ${q == null ? "no pool" : fmt(BigInt(q), "CASH")}`);
+  } catch (e) { console.log(`Pool check failed: ${e?.message ?? e}`); }
   if (to) console.log(`TARGET   ${to}  ${fmt(await asset(CASH, to), "CASH")}  ${pas(await free(to))}`);
   if (amount > 0n) {
     const need = amount * UNIT;
