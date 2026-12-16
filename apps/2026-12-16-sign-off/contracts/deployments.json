@@ -3,14 +3,14 @@
   "rpc": "wss://paseo-asset-hub-next-rpc.polkadot.io",
   "contracts": {
     "SignOff": {
-      "address": "0x1101560a5ffed74e196737453388319215114da9",
-      "block": 4492455,
-      "blockHash": "0x37b6d1a2ee10afa8a9952e3310b3fdaaafbd9a26e66fac4051080a12a03b582d",
-      "txHash": "0x582d2a27cd6d87ae4174cb8f86180c5c681cc8d3b116f44fba864ed6e6f7f16f",
+      "address": "0x626b93646be75834f7bd99430344a34f4ed169e3",
+      "block": 4497342,
+      "blockHash": "0xdab29438f06dde28d1672b54c824b908a69a8f43c7e0cd2635c8fb512d15e1e7",
+      "txHash": "0x3691a10ee9e7ef33399d8035521c3274035d8f1d28dcb78f1f95b571232addda",
       "deployer": "0x9621dde636de098b43efb0fa9b61facfe328f99d",
-      "salt": "0x09d0baaeffbae39f032a6262e3db4db61e0a3bb66917a222041f1247524d9809",
+      "salt": "0xd20ef736bc217d17d0ef6d79db53f0431d77f31df63baf3c657570a08c7950df",
       "solc": "0.8.28+commit.7893614a.Emscripten.clang",
-      "deployedAt": "2026-12-16T11:29:18.128Z"
+      "deployedAt": "2026-12-16T14:12:50.681Z"
     }
   }
 }
