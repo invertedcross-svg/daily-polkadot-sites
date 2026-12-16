@@ -8,6 +8,7 @@
   --paper: oklch(97.6% 0.005 250);
   --paper-2: oklch(94.4% 0.008 250);
   --sheet: oklch(99.4% 0.002 250);
+  --seg-on: var(--sheet);
   --key: oklch(19% 0.012 265);          /* the black plate: type and outlines */
   --key-2: oklch(36% 0.014 265);
   --key-3: oklch(46% 0.014 265);
@@ -69,6 +70,7 @@
   --paper: oklch(16.5% 0.018 262);
   --paper-2: oklch(21% 0.022 262);
   --sheet: oklch(21.5% 0.024 262);
+  --seg-on: oklch(34% 0.03 262);
   --key: oklch(96% 0.006 250);
   --key-2: oklch(84% 0.01 250);
   --key-3: oklch(75% 0.012 250);

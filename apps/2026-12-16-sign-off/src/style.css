@@ -96,7 +96,7 @@ img, svg { display: block; max-width: 100%; }
 .chip[aria-pressed="true"] { border-color: var(--key); background: var(--key); color: var(--paper); }
 .seg-ctl { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--pill); background: var(--paper-2); border: 1px solid var(--rule); }
 .seg-ctl button { min-height: 38px; padding: 0 var(--s4); border: 0; border-radius: var(--pill); background: transparent; font-weight: 700; font-size: var(--t-s); color: var(--key-2); cursor: pointer; }
-.seg-ctl button[aria-pressed="true"], .seg-ctl button[aria-checked="true"] { background: var(--sheet); color: var(--key); box-shadow: var(--shadow-1); }
+.seg-ctl button[aria-pressed="true"], .seg-ctl button[aria-checked="true"] { background: var(--seg-on); color: var(--key); box-shadow: var(--shadow-1); }
 
 /* ---------------------------------------------------------------- forms */
 .field-input, input[type="date"], input[type="time"] {
