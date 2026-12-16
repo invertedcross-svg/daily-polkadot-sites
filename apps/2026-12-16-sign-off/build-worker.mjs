@@ -9,7 +9,8 @@
 import { build } from "esbuild";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
-// The app wants a room's icon as a data: URL of 64 KiB or less (docs/research/prototypes.md).
+// For the SDK's room shape only: a room's icon as a data: URL of 64 KiB or less (docs/research/prototypes.md).
+// Android build 1100's shape gets no icon (see src/worker/main.ts).
 const png = readFileSync("public/icon.png");
 if (png.length > 48 * 1024) throw new Error("build-worker: public/icon.png is too big for a room icon");
 const ICON = "data:image/png;base64," + png.toString("base64");

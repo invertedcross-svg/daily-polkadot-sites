@@ -31,7 +31,10 @@ function chatWithFallback(raw: ChatLike, note: (e: string) => void): ChatLike & 
   let works: Codec | null = null;
   const tryOne = async (c: Codec, req: RoomReq) => {
     g.__signOffRoomCodec = c;
-    const r = await within(raw.registerRoom(req), 12_000, `the room request (${c} shape)`);
+    // Build 1100 wants the icon as an Option<ImageSource>, not a string, and turns a string down as a
+    // malformed frame. Mandate's working worker sends none, so the Android shape sends none too.
+    const sent: RoomReq = c === "android" ? { ...req, icon: undefined as unknown as string } : req;
+    const r = await within(raw.registerRoom(sent), 12_000, `the room request (${c} shape)`);
     if (!r || typeof r.roomId !== "string" || !r.roomId) throw new Error(`an empty answer to the room request (${c} shape)`);
     works = c;
     return r;
