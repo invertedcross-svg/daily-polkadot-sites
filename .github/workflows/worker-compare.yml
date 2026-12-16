@@ -1,0 +1,55 @@
+name: Compare chat workers
+
+# Builds Sign Off's chat worker and sets it beside Mandate's, whose worker the Polkadot app runs:
+# bundle format, size, anything a worker can't evaluate, and what Mandate's build and room code do.
+# Read only: signs nothing, deploys nothing.
+on:
+  push:
+    paths: [".github/workflows/worker-compare.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Mandate's worker build and room code
+        run: |
+          git clone --depth 1 https://github.com/lovelaced/mandate.git /tmp/mandate
+          cd /tmp/mandate
+          find . -path ./node_modules -prune -o -name "build-worker*" -print
+          for f in $(find . -path '*/node_modules' -prune -o -name "build-worker*" -print); do echo "=== $f"; cat "$f"; done
+          for f in $(grep -rl "registerRoom" --include=*.ts --include=*.js --include=*.mjs . | grep -v node_modules | head -5); do echo "=== $f"; sed -n 1,200p "$f"; done
+          echo "=== worker manifests and deploy config"
+          for f in $(find . -path '*/node_modules' -prune -o \( -name "*deploy.config*" -o -name "worker.json" \) -print); do echo "=== $f"; cat "$f"; done
+          echo "=== package.json of the studio"; cat studio/package.json 2>/dev/null | head -60
+      - name: Build Sign Off's worker
+        working-directory: apps/2026-12-16-sign-off
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:worker
+          W=dist-worker/worker.js
+          ls -la dist-worker
+          echo "import.meta: $(grep -o 'import\.meta' $W | wc -l)"
+          echo "top-level export/import statements:"; grep -oE '(^|;)(export|import)[ {*]' $W | head -5
+          echo "first 400 chars:"; head -c 400 $W; echo
+          echo "last 300 chars:"; tail -c 300 $W; echo
+          echo "mentions of window/document/localStorage:"; for w in 'window\.' 'document\.' 'localStorage' 'WebSocket'; do echo "$w $(grep -oE "$w" $W | wc -l)"; done
+      - name: Evaluate Sign Off's worker in Node (no host; looks for errors at load)
+        working-directory: apps/2026-12-16-sign-off
+        run: |
+          cat > /tmp/load.mjs <<'EOF'
+          process.on("unhandledRejection", (e) => console.log("UNHANDLED", e && (e.stack || e)));
+          try { await import(process.argv[2]); console.log("module evaluated"); } catch (e) { console.log("LOAD ERROR", e && (e.stack || e)); }
+          setTimeout(() => process.exit(0), 15000);
+          EOF
+          node /tmp/load.mjs "$PWD/dist-worker/worker.js" 2>&1 | head -40
+          echo "=== as a classic script"
+          node -e 'const fs=require("fs");const vm=require("vm");try{new vm.Script(fs.readFileSync(process.argv[1],"latin1"));console.log("parses as a classic script")}catch(e){console.log("CLASSIC PARSE ERROR",e.message)}' dist-worker/worker.js
