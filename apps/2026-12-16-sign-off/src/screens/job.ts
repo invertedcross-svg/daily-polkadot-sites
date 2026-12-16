@@ -13,7 +13,7 @@ import { FILES_KEPT } from "../domain/job.ts";
 import { jobHash } from "../domain/link.ts";
 import type { FileItem } from "../domain/bundle.ts";
 import { ChainError, type Backend, type Files } from "../chain/types.ts";
-import { APP_URL, remind } from "../chain/host.ts";
+import { APP_URL, openInApp, remind } from "../chain/host.ts";
 import { callFor } from "../state/calls.ts";
 import { loadView } from "../state/load.ts";
 import { openFiles, openPreviews, sealDelivery, secretFor } from "../state/deliver.ts";
@@ -143,9 +143,18 @@ export class JobScreen {
       ) : null,
     );
 
+    // Before he locks, the client sees what happens to his money in every case, above the button.
+    const kick = j.kickoff;
+    const lockLines = j.phase === "open" && v.role === "invitee"
+      ? h("ul.lock-lines",
+          h("li", `All ${euros(j.amount)} comes back to you by itself if ${v.freelancer} misses ${when(j.deliverBy, this.tz)}.`),
+          kick > 0n ? h("li", `${euros(kick)} goes to ${v.freelancer} when the work arrives on time.`) : null,
+          h("li", `${kick > 0n ? "The rest" : "It"} goes to ${v.freelancer} when you sign off, or after ${j.reviewDays} days with no answer. You can ask for changes ${j.rounds} time${j.rounds === 1 ? "" : "s"}.`),
+        )
+      : null;
     const status = h("div.status", { dataset: { tone: v.tone } },
       h("h2.status-line", v.status),
-      v.next ? h("p.status-next", v.next) : null,
+      lockLines ? lockLines : v.next ? h("p.status-next", v.next) : null,
       v.role === "invitee" && this.stats ? h("p.status-record", this.stats) : null,
     );
 
@@ -154,8 +163,7 @@ export class JobScreen {
       h("div.job-grid",
         h("div.job-main",
           head,
-          proofPanel(v, now),
-          status,
+          ...(lockLines ? [status, proofPanel(v, now)] : [proofPanel(v, now), status]),
           this.actionBar(v),
           j.phase === "open" && v.role === "freelancer" ? this.shareBlock(v) : null,
           this.deliverable(v, now),
@@ -179,24 +187,26 @@ export class JobScreen {
     return h("div.demo-bar", { role: "region", "aria-label": "Demo controls" },
       h("div.demo-row",
         h("p.demo-when", h("span.demo-tag", "Demo"), ` ${when(d.now(), d.me.tz)} in ${d.me.city}`),
+        h("a.btn.small.quiet", { href: location.hash === "#demo=start" ? "#demo" : "#demo=start" }, "Start over"),
+      ),
+      h("div.demo-row.jobs",
         h("div.seg-ctl", { role: "group", "aria-label": "View as" }, viewers.map((w) => h("button", {
           type: "button", "aria-pressed": String(d.viewer === w), "data-focus": `view-${w}`,
           onclick: () => { d.setViewer(w); this.id = d.focus; void this.refresh(true); },
-        }, w === "ana" ? "Ana's view" : "Marco's view"))),
+        }, w === "ana" ? "Ana" : "Marco"))),
+        jobs.length ? h("div.demo-row", { role: "group", "aria-label": "Ana's jobs" }, jobs.map((x) => h("button.chip", {
+          type: "button", "aria-pressed": String(d.focus === x.id), onclick: () => { d.focus = x.id; this.id = x.id; void this.refresh(true); },
+        }, x.name))) : null,
       ),
-      jobs.length ? h("div.demo-row.jobs", { role: "group", "aria-label": "Ana's jobs" }, jobs.map((x) => h("button.chip", {
-        type: "button", "aria-pressed": String(d.focus === x.id), onclick: () => { d.focus = x.id; this.id = x.id; void this.refresh(true); },
-      }, x.name))) : null,
-      h("div.demo-row",
-        nxt ? h("button.btn.small.ink", { type: "button", "data-focus": "skip", onclick: async (e: Event) => {
+      nxt ? h("div.demo-row",
+        h("button.btn.small.ink.demo-skip", { type: "button", "data-focus": "skip", onclick: async (e: Event) => {
           (e.currentTarget as HTMLButtonElement).disabled = true;
           await d.skip();
           this.id = d.focus;
           await this.refresh(true);
           announce(`Skipped to ${when(d.now(), d.me.tz)}.`);
-        } }, `Skip ahead: ${nxt.label}`) : h("p.demo-end", "That's the whole week."),
-        h("a.btn.small.quiet", { href: location.hash === "#demo=start" ? "#demo" : "#demo=start" }, "Start over"),
-      ),
+        } }, `Skip ahead: ${nxt.label}`),
+      ) : h("p.demo-end", "That's the whole week."),
     );
   }
 
@@ -344,8 +354,15 @@ export class JobScreen {
       this.ctx.inHost
         ? h("p", `Sign Off keeps a room for this job in your Chats. It posts when it's your move, reminds you before a clock runs out, answers questions, and has the same buttons as this page.`)
         : h("p", "In the Polkadot app, each job gets a room in Chats that posts when it's your move and has the same buttons as this page."),
+      v.role !== "visitor" && this.ctx.inHost ? h("button.btn.small.room-open", { type: "button", onclick: () => void this.openRoom(v) }, "Open the room") : null,
       v.role !== "visitor" && this.ctx.inHost ? h("button.btn.small.quiet", { type: "button", onclick: () => void this.remindMe(v) }, "Remind me before the clock runs out") : null,
     );
+  }
+
+  /** Takes them to Chats, where the job's room is; says where to look if the app can't be asked to. */
+  private async openRoom(v: JobView): Promise<void> {
+    const ok = await openInApp("polkadotapp://chats");
+    if (!ok) toast(`Open Chats in the app. The room is called "${v.title}".`, "ok");
   }
 
   private room(w: Viewer) {

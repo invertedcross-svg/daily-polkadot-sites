@@ -4,9 +4,11 @@
 
 Live on Paseo: [sign-off-dec16.paseo.li](https://sign-off-dec16.paseo.li) · in the Polkadot app: `sign-off-dec16.paseo` · try the [sample job](https://sign-off-dec16.paseo.li/#demo)
 
-| The job on a phone | Its room in the Polkadot app's Chats |
+| The sample job on a phone | The job's room, as the sample shows it |
 |---|---|
-| ![A Sign Off job for a roastery logo: €300 paid at kickoff, €300 held for sign-off, and the review clock](public/hero/job-phone.png) | ![The job's room in Chats: the next step as a message with buttons](public/hero/chat-phone.png) |
+| ![A Sign Off job for a roastery logo: €300 paid at kickoff, €300 held for sign-off, and the review clock](public/hero/job-phone.png) | ![The job's room: the next step as a message with buttons to sign off or ask for changes](public/hero/chat-phone.png) |
+
+Both are the [sample job](https://sign-off-dec16.paseo.li/#demo) on the live site. The room on the right is drawn by the site, but its messages and buttons come from the same bot code that runs the room in the Polkadot app's Chats. A capture from inside the app is still to come.
 
 ## Why it's useful
 

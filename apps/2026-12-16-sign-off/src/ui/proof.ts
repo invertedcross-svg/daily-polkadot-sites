@@ -1,6 +1,6 @@
-// The review clock: the job's money as one bar in a crop-marked proof panel, split into kickoff
-// and rest, with the one clock that's running under it. Held money is printed a hair out of
-// register (the magenta plate offset from its key outline); paid money snaps into register.
+// The review clock: the job's money as one bar, split into kickoff and rest, with the one clock
+// that's running under it. Each part says its state in words and in fill: solid when paid, an
+// outline on a wash while held, striped when ready to collect, grey when it went back.
 
 import { euros } from "../domain/money.ts";
 import { span } from "../domain/clock.ts";
@@ -58,9 +58,7 @@ export function proofPanel(v: JobView, now: number): HTMLElement {
   };
   const seg = (part: "kickoff" | "rest", amount: bigint, s: PartState, width: number) =>
     h("div.seg", { dataset: { state: s, part }, style: `--w:${width}` },
-      h("span.seg-ink", { "aria-hidden": "true" }),
-      h("span.seg-key", { "aria-hidden": "true" }),
-      s === "paid" ? h("span.stamp", { "aria-hidden": "true" }, part === "rest" && j.phase === "paid" ? "Collected" : "Paid") : null,
+      s === "open" ? null : h("span.seg-word", s === "paid" && part === "rest" ? "Collected" : s === "ready" ? "Ready" : WORD[s]),
     );
   const legend = (part: "kickoff" | "rest", amount: bigint, s: PartState, title: string) =>
     h("div.legend-item", { dataset: { state: s } }, h("span.legend-dot", { "aria-hidden": "true" }), h("span.legend-text", h("b", `${title} ${euros(amount)}`), h("span", who(s, part))));
@@ -86,10 +84,9 @@ export function proofPanel(v: JobView, now: number): HTMLElement {
 
   const summary = `${head.label}: ${euros(head.amount)} of ${euros(j.amount)}. ${k > 0n ? `Kickoff ${euros(k)}: ${who(p.kickoff, "kickoff")}. ` : ""}${k > 0n ? "Rest" : "All"} ${euros(rest)}: ${who(p.rest, "rest")}.`;
   return h("figure.proof", { dataset: { tone: v.tone, phase: j.phase } },
-    h("span.crop.tl", { "aria-hidden": "true" }), h("span.crop.tr", { "aria-hidden": "true" }), h("span.crop.bl", { "aria-hidden": "true" }), h("span.crop.br", { "aria-hidden": "true" }),
     h("div.proof-head",
       h("p.proof-label", head.label),
-      h("p.proof-amount", euros(head.amount), head.amount !== j.amount ? h("span.proof-of", ` of ${euros(j.amount)}`) : null),
+      h("p.proof-amount", ...amountParts(euros(head.amount)), head.amount !== j.amount ? h("span.proof-of", ` of ${euros(j.amount)}`) : null),
     ),
     h("div.bar", { "aria-hidden": "true" },
       k > 0n ? seg("kickoff", k, p.kickoff, share) : null,
@@ -101,10 +98,14 @@ export function proofPanel(v: JobView, now: number): HTMLElement {
   );
 }
 
+/** "€600" as a small text-face euro sign and the figure, so the display face's € can't read as a struck price. */
+function amountParts(text: string): (HTMLElement | string)[] {
+  return text.startsWith("€") ? [h("span.cur", "€"), text.slice(1)] : [text];
+}
+
 /** A loading stand-in with the panel's shape. */
 export function proofSkeleton(): HTMLElement {
   return h("figure.proof.skeleton", { "aria-hidden": "true" },
-    h("span.crop.tl"), h("span.crop.tr"), h("span.crop.bl"), h("span.crop.br"),
     h("div.sk.sk-line"), h("div.sk.sk-big"), h("div.sk.sk-bar"), h("div.sk.sk-line"),
   );
 }
