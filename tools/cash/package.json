@@ -1,0 +1,9 @@
+{
+  "name": "daily-sites-cash-probe",
+  "private": true,
+  "type": "module",
+  "description": "Reads how CASH works on Paseo Next: the CASH asset on Asset Hub, its ERC20 precompile for contracts, the PSM, dev balances, and the Coinage pallet on People. Read only. Runs in GitHub Actions.",
+  "dependencies": {
+    "@polkadot/api": "^16.4.0"
+  }
+}
