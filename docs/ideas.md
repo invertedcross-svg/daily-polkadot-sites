@@ -8,6 +8,7 @@ Every daily site, with the person it serves, the problem, and its **shape**: the
 |---|---|---|
 | `group-link` | Start a [thing], share the link, a closed group of friends each does one action from the Polkadot app, and the chain keeps the record | **Retired** on 16 Dec 2026: 11 of the first 12 sites have it |
 | `solo-proof` | One person proves or keeps something for themselves, others only check it | Used once (Witness Mark) |
+| `market` | Two sides who don't know each other trade, swap, hire or lend, and the chain holds what neither side would trust the other with | Used once (Sign Off) |
 
 Shapes not tried yet, as a start (name your own when none fits):
 
@@ -15,7 +16,6 @@ Shapes not tried yet, as a start (name your own when none fits):
 |---|---|
 | `solo-daily` | A tool one person opens every day for their own life or work; other people appear only where they help |
 | `open-public` | Anyone can turn up, strangers included; personhood or rules in code keep it fair without an organiser |
-| `market` | Two sides who don't know each other trade, swap, hire or lend, and the chain holds what neither side would trust the other with |
 | `creator` | Someone makes something (a zine, a mix, a map, a guide) and publishes it; others collect, remix or support it |
 | `agent` | Software acts for the person inside limits they set, and leaves receipts (`lovelaced/mandate`) |
 | `live-game` | Real-time play, with strangers or friends, where the moment itself is the product |
@@ -38,3 +38,4 @@ Shapes not tried yet, as a start (name your own when none fits):
 | 2026-12-14 | `pass-the-line-dec14` | Friends writing together | A poem one line at a time | `group-link` | Folded paper strips that unfold at the end |
 | 2026-12-15 | `room-draw-dec15` | Housemates with unequal rooms | Splitting rent fairly | `group-link` | A floor plan that becomes the result, with hanko stamps |
 | 2026-12-16 | `fair-shake-dec16` (test, not merged) | A weekly drop-in sports group | Racing for the last spot | `group-link` | A draw on a court |
+| 2026-12-16 | `sign-off-dec16` | A freelance illustrator and her small-business clients abroad | Getting paid for finished work without chasing or fees, and clients not losing deposits to strangers | `market` | The review clock: the job's money held in view, counting down to a sign-off or an automatic payment |

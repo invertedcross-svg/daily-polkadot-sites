@@ -1,0 +1,14 @@
+{
+  "states": [
+    { "name": "home", "hash": "" },
+    { "name": "write-a-job", "hash": "#new" },
+    { "name": "demo-start", "hash": "#demo", "wait": 1800 },
+    { "name": "demo-lock-sheet", "hash": "#demo=start", "wait": 1800, "clicks": ["[data-focus=view-marco]", "[data-focus=act-lock]"] },
+    { "name": "demo-locked", "hash": "#demo=locked", "wait": 1800 },
+    { "name": "demo-delivered", "hash": "#demo=delivered", "wait": 2200 },
+    { "name": "demo-changes", "hash": "#demo=changes", "wait": 2200 },
+    { "name": "demo-silence", "hash": "#demo=silence", "wait": 2200 },
+    { "name": "demo-paid", "hash": "#demo=paid", "wait": 2200 },
+    { "name": "broken-link", "hash": "#j=abc" }
+  ]
+}

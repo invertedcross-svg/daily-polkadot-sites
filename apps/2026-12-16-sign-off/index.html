@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Get paid for the work you deliver: your client locks the money before you start, and if they sign off or say nothing until the review date, it's paid to you by itself. On Paseo, with a room in the Polkadot app's Chats." />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:image" content="./hero/job-phone.png" />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <title>Sign Off</title>
+  </head>
+  <body>
+    <div id="app">
+      <a class="skip" href="#main">Skip to content</a>
+      <header class="top">
+        <a class="brand" href="#" aria-label="Sign Off, home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9" /><path d="M16 2v28M2 16h28" /><circle class="m" cx="16" cy="16" r="9" /></svg>
+          <span>Sign Off</span>
+        </a>
+        <span id="mode" class="mode" hidden></span>
+        <nav class="top-nav" aria-label="Main">
+          <a href="#how" class="nav-link">How it works</a>
+          <a href="#new" class="btn primary small">Start a job</a>
+        </nav>
+      </header>
+      <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <main id="main" tabindex="-1"></main>
+      <div id="live" class="sr-only" aria-live="polite"></div>
+      <div id="toast" aria-hidden="true"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

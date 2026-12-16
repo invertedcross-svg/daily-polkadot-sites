@@ -1,0 +1,27 @@
+name: Probe CASH on Paseo
+
+# Read only: how CASH works on Paseo Next (the asset on Asset Hub, its ERC20 precompile, the PSM,
+# dev balances, the Coinage pallet on People). Signs nothing.
+on:
+  push:
+    paths: ["tools/cash/**", ".github/workflows/cash-probe.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EXTRA_ACCOUNTS: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: tools/cash
+        run: npm install --no-audit --no-fund
+      - name: Probe
+        run: node tools/cash/probe.mjs
