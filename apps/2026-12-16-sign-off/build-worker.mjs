@@ -9,8 +9,23 @@
 import { build } from "esbuild";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
+// The app wants a room's icon as a data: URL of 64 KiB or less (docs/research/prototypes.md).
+const png = readFileSync("public/icon.png");
+if (png.length > 48 * 1024) throw new Error("build-worker: public/icon.png is too big for a room icon");
+const ICON = "data:image/png;base64," + png.toString("base64");
+
 const OLD = "export const HostChatCreateRoomRequest = S.lazy(() => S.Struct({ roomIdSource: S.str, name: S.str, icon: S.str, config: ChatRoomConfig }));";
-const NEW = "export const HostChatCreateRoomRequest = S.lazy(() => S.Struct({ roomIdSource: S.str, name: S.str, icon: S.Option(S.str), config: S.Struct({ productSource: S.bool, reactionDetails: S.bool }) }));";
+// Both shapes go in, and the worker picks one at run time (globalThis.__signOffRoomCodec), because a
+// newer app build may want the SDK's shape back. `S.lazy` caches its first answer, so the switch is a
+// hand-made codec: scale-ts reads a codec as [enc, dec] and as { enc, dec }.
+const NEW = [
+  "const __roomAndroid = S.Struct({ roomIdSource: S.str, name: S.str, icon: S.Option(S.str), config: S.Struct({ productSource: S.bool, reactionDetails: S.bool }) });",
+  "let __roomSdk;",
+  "const __roomPick = () => (globalThis.__signOffRoomCodec === 'sdk' ? (__roomSdk ??= S.Struct({ roomIdSource: S.str, name: S.str, icon: S.str, config: ChatRoomConfig })) : __roomAndroid);",
+  "const __roomEnc = (v) => __roomPick().enc(v);",
+  "const __roomDec = (b) => __roomPick().dec(b);",
+  "export const HostChatCreateRoomRequest = Object.assign([__roomEnc, __roomDec], { enc: __roomEnc, dec: __roomDec });",
+].join("\n");
 
 let swapped = 0;
 const roomCodec = {
@@ -37,6 +52,7 @@ await build({
   charset: "ascii",
   legalComments: "none",
   plugins: [roomCodec],
+  define: { __ROOM_ICON__: JSON.stringify(ICON) },
   logLevel: "warning",
 });
 if (swapped === 0) throw new Error("build-worker: the truapi types file wasn't bundled, so the room codec wasn't swapped");
@@ -45,4 +61,4 @@ const out = readFileSync("dist-worker/worker.js");
 const bad = out.findIndex((b) => b > 127);
 if (bad >= 0) throw new Error(`build-worker: non-ASCII byte at ${bad}`);
 writeFileSync("dist-worker/worker.js", out);
-console.log(`worker.js: ${(out.length / 1024).toFixed(1)} KiB, ASCII, room codec swapped`);
+console.log(`worker.js: ${(out.length / 1024).toFixed(1)} KiB, ASCII, room codec switchable`);

@@ -133,16 +133,25 @@ async function openPaseo(ctx: Ctx): Promise<PaseoChain> {
     ctx.session = s;
     if (s) {
       chain.setSigning(s.signing());
+      rememberAccount(ctx, s);
       chain.askToSend = askToSend;
       chain.topUpFees = topUpFees;
       s.onChange((a) => {
         chain.setSigning(s.signing());
+        rememberAccount(ctx, s);
         toast(a ? "Signed in" : "Signed out of the Polkadot app", "info");
         window.dispatchEvent(new Event("sign-off:account"));
       });
     }
   }
   return chain;
+}
+
+/** Leaves the account's contract address in the app's storage, so the chat bot can find this
+ *  person's jobs even when the app gives the bot no account of its own. Read-only: it can't sign. */
+function rememberAccount(ctx: Ctx, s: { signing(): { h160: string } | null }) {
+  const h160 = s.signing()?.h160;
+  if (h160) void ctx.store.set("account", { h160, at: Date.now() }).catch(() => undefined);
 }
 
 function brokenLink(main: HTMLElement) {

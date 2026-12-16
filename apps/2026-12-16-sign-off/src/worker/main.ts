@@ -1,38 +1,115 @@
 // The product chat worker: runs inside the Polkadot app while it is alive, with no DOM. It shares
 // src/domain, src/state and src/chain with the page, so the rules live in one place.
+//
+// It also keeps a "Sign Off" room of its own in Chats that says, in plain words, whether it is
+// signed in, how many jobs it can see and what went wrong last. Nobody can watch a worker run, so
+// that room is how a person (and the next builder) finds out why a job's room is missing.
 
 import { getChatManager, getNotificationManager } from "@parity/product-sdk-host";
-import { APP_URL, askToSend, connect, openInApp, openStore, SITE_URL, timeout, topUpFees } from "../chain/host.ts";
+import { APP_URL, askToSend, connect, openInApp, openStore, timeout, topUpFees } from "../chain/host.ts";
 import { PaseoChain } from "../chain/paseo.ts";
 import { KeyRing } from "../state/keys.ts";
-import { Bot, type ChatLike, type Received } from "./bot.ts";
+import { Bot, type ChatLike, type Payload, type Received } from "./bot.ts";
+
+declare const __ROOM_ICON__: string; // set by build-worker.mjs: public/icon.png as a data: URL
 
 const POLL_MS = 15_000; // as Mandate's worker does
+const HOME = "sign-off/home";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const short = (e: unknown) => (e instanceof Error ? e.message : typeof e === "string" ? e : JSON.stringify(e ?? null)).slice(0, 160);
+
+/** Like timeout(), but keeps the app's own error, which is what the status line needs. */
+const within = <T>(p: Promise<T>, ms: number, what: string) =>
+  Promise.race([p, sleep(ms).then((): never => { throw new Error(`no answer to ${what}`); })]);
+
+type RoomReq = Parameters<ChatLike["registerRoom"]>[0];
+type Codec = "android" | "sdk";
+const g = globalThis as { __signOffRoomCodec?: Codec };
+
+/** The app's chat, with a room request that tries the Android 1100 shape and then the SDK's. */
+function chatWithFallback(raw: ChatLike, note: (e: string) => void): ChatLike & { codec(): Codec | null } {
+  let works: Codec | null = null;
+  const tryOne = async (c: Codec, req: RoomReq) => {
+    g.__signOffRoomCodec = c;
+    const r = await within(raw.registerRoom(req), 12_000, `the room request (${c} shape)`);
+    if (!r || typeof r.roomId !== "string" || !r.roomId) throw new Error(`an empty answer to the room request (${c} shape)`);
+    works = c;
+    return r;
+  };
+  return {
+    codec: () => works,
+    sendMessage: (roomId: string, payload: Payload, options?: { alt?: string }) => raw.sendMessage(roomId, payload, options),
+    async registerRoom(req) {
+      if (works) return tryOne(works, req);
+      try { return await tryOne("android", req); } catch (e) { note(`room (android shape): ${short(e)}`); }
+      try { return await tryOne("sdk", req); } catch (e) { note(`room (sdk shape): ${short(e)}`); throw e; }
+    },
+  };
+}
 
 async function main() {
-  const chat = await timeout(getChatManager(), 8000, null);
-  if (!chat) return; // not inside the app
-  const session = await connect();
+  const raw = await timeout(getChatManager(), 8000, null);
+  if (!raw) return; // not inside the app
+  const errors: string[] = [];
+  const note = (e: string) => { errors.push(e); if (errors.length > 5) errors.shift(); };
+  const chat = chatWithFallback(raw as unknown as ChatLike, note);
   const store = await openStore(true);
-  let chain: PaseoChain | null = null;
-  while (!chain) {
-    try { chain = await PaseoChain.open(); } catch { await sleep(POLL_MS); }
+
+  // Our own room first, so a person sees the bot is alive before anything slow happens.
+  let home: string | null = null;
+  try {
+    home = (await chat.registerRoom({ roomIdSource: HOME, name: "Sign Off", icon: __ROOM_ICON__, config: { productSource: false, reactionDetails: false, reportSeen: false } })).roomId;
+    errors.length = 0; // a refused first shape isn't a problem once the other one works
+  } catch {
+    // No room at all: try a notification once per app start, so there is some sign of life.
+    const n = await timeout(getNotificationManager(), 2500, null);
+    if (n) await timeout(n.push({ title: "Sign Off", text: `The Sign Off bot is running, but the app turned down its chat room. ${errors.join("; ")}`.slice(0, 200), deeplink: APP_URL, scheduledAt: BigInt(Date.now() + 2000) }), 6000, null).catch(() => null);
   }
-  chain.setSigning(session?.signing() ?? null);
-  chain.askToSend = askToSend;
-  chain.topUpFees = topUpFees;
-  session?.onChange(() => chain?.setSigning(session.signing()));
+  const say = async (text: string) => {
+    if (!home) return;
+    await within(chat.sendMessage(home, { tag: "Text", value: { text } }, { alt: text.slice(0, 80) }), 8000, "a message").catch((e) => note(`message: ${short(e)}`));
+  };
+  // Say a status line only when it changes, so the room doesn't fill up with repeats.
+  let lastSaid = (await store.get<string>("home-said")) ?? "";
+  const tell = async (text: string) => {
+    if (text === lastSaid) return;
+    lastSaid = text;
+    await say(text);
+    await store.set("home-said", text).catch(() => undefined);
+  };
+  if (home && !lastSaid) await say("Hi, this is Sign Off. I open a room here for each job you're in, and post in it when it's your move or money has moved.");
+
+  const session = await connect();
+  let chain: PaseoChain | null = null;
+  let tries = 0;
+  while (!chain) {
+    try { chain = await PaseoChain.open(); } catch (e) {
+      if (++tries === 2) await tell(`I can't reach Paseo yet (${short(e)}). I'll keep trying.`);
+      await sleep(POLL_MS);
+    }
+  }
+  const ch = chain;
+  const watch = async () => {
+    ch.setSigning(session?.signing() ?? null);
+    if (ch.me() && session?.signing()) { ch.watching = null; return; }
+    const saved = await store.get<{ h160?: string }>("account");
+    ch.watching = saved && typeof saved.h160 === "string" && /^0x[0-9a-f]{40}$/i.test(saved.h160) ? saved.h160.toLowerCase() : null;
+  };
+  await watch();
+  ch.askToSend = askToSend;
+  ch.topUpFees = topUpFees;
+  session?.onChange(() => { void watch(); });
 
   let tz: string | undefined;
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { tz = undefined; }
 
+  const keys = new KeyRing(store);
   const bot = new Bot({
-    chat: chat as unknown as ChatLike,
-    backend: chain,
+    chat,
+    backend: ch,
     store,
-    keys: new KeyRing(store),
-    icon: SITE_URL + "icon.png",
+    keys,
+    icon: __ROOM_ICON__,
     tz,
     nick: () => session?.username ?? null,
     openPage: async (id) => { await openInApp(`${APP_URL}#j=${id}`); },
@@ -43,9 +120,21 @@ async function main() {
     },
   });
   await bot.start();
-  chat.subscribeAction((a) => { void bot.onAction(a as unknown as Received).catch(() => undefined); });
+  raw.subscribeAction((a) => { void bot.onAction(a as unknown as Received).catch((e) => note(`action: ${short(e)}`)); });
+
   for (;;) {
-    try { await bot.tick(); } catch { /* try again next time */ }
+    let seen = 0;
+    try {
+      if (!ch.me()) await watch();
+      seen = (await bot.jobs()).length;
+      await bot.tick();
+    } catch (e) { note(`check: ${short(e)}`); }
+    const who = session?.signing() ? "signed in" : ch.watching ? "not signed in here, reading the account you used on the Sign Off page" : "not signed in, and I don't know your account yet (open Sign Off once and sign in)";
+    const rooms = Object.keys(bot.mem.rooms).length;
+    await tell([
+      `Status: ${who}. Jobs I can see: ${seen}. Job rooms open: ${rooms}.`,
+      errors.length ? `Last problem: ${errors[errors.length - 1]}` : "",
+    ].filter(Boolean).join(" "));
     await sleep(POLL_MS);
   }
 }

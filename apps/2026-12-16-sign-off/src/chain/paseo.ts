@@ -119,7 +119,9 @@ export class PaseoChain implements Backend {
   /** Inside the Polkadot app: asks it to top up the PGAS fee allowance. */
   topUpFees: (() => Promise<void>) | null = null;
   private maySend = false;
-  me() { return this.signing?.h160 ?? null; }
+  /** The chat worker only: whose jobs to read when it can't sign (the page's account, read-only). */
+  watching: string | null = null;
+  me() { return this.signing?.h160 ?? this.watching; }
   address() { return this.signing?.address ?? null; }
   now() { return Math.floor(Date.now() / 1000) + this.skew; }
 

@@ -13,7 +13,7 @@ import { FILES_KEPT } from "../domain/job.ts";
 import { jobHash } from "../domain/link.ts";
 import type { FileItem } from "../domain/bundle.ts";
 import { ChainError, NOT_SIGNED_IN, type Backend, type Files } from "../chain/types.ts";
-import { APP_URL, openInApp, remind, timeout } from "../chain/host.ts";
+import { APP_URL, remind, timeout } from "../chain/host.ts";
 import { callFor } from "../state/calls.ts";
 import { loadView } from "../state/load.ts";
 import { openFiles, openPreviews, sealDelivery, secretFor } from "../state/deliver.ts";
@@ -355,15 +355,10 @@ export class JobScreen {
       this.ctx.inHost
         ? h("p", `Sign Off keeps a room for this job in your Chats. It posts when it's your move, reminds you before a clock runs out, answers questions, and has the same buttons as this page.`)
         : h("p", "In the Polkadot app, each job gets a room in Chats that posts when it's your move and has the same buttons as this page."),
-      v.role !== "visitor" && this.ctx.inHost ? h("button.btn.small.room-open", { type: "button", onclick: () => void this.openRoom(v) }, "Open the room") : null,
+      // The app has no link that opens a room yet, so say where it is instead of a button that may go nowhere.
+      v.role !== "visitor" && this.ctx.inHost ? h("p.muted.room-where", `To open it, go to Chats in the app and look for "${v.title}". A room called Sign Off says whether the bot is running and what it can see.`) : null,
       v.role !== "visitor" && this.ctx.inHost ? h("button.btn.small.quiet", { type: "button", onclick: () => void this.remindMe(v) }, "Remind me before the clock runs out") : null,
     );
-  }
-
-  /** Takes them to Chats, where the job's room is; says where to look if the app can't be asked to. */
-  private async openRoom(v: JobView): Promise<void> {
-    const ok = await openInApp("polkadotapp://chats");
-    if (!ok) toast(`Open Chats in the app. The room is called "${v.title}".`, "ok");
   }
 
   private room(w: Viewer) {

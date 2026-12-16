@@ -266,7 +266,7 @@ img, svg { display: block; max-width: 100%; }
 .room-sub { font-size: var(--t-xs); color: var(--key-3); }
 .room-list { list-style: none; display: flex; flex-direction: column; gap: var(--s2); padding: var(--s3); }
 .room-card, .job-side .history, .job-side .terms { background: none; border: 0; border-radius: 0; padding: var(--s5) 0 0; border-top: 1px solid var(--rule); }
-.room-open { justify-self: start; }
+.room-where { margin: 0; }
 .msg { max-width: 86%; display: grid; gap: var(--s2); animation: in var(--base) var(--ease-out); }
 .msg.bot { align-self: flex-start; }
 .msg.mine { align-self: flex-end; }
