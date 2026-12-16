@@ -1,0 +1,32 @@
+{
+  "name": "fair-shake-dec16.paseo",
+  "displayName": "Fair Shake",
+  "description": "Fair sign-ups for weekly drop-in games: no racing for spots, whoever missed out goes first next week, fees held and refunded automatically, and balanced teams.",
+  "bar": {
+    "depth": [
+      "algorithm",
+      "crypto",
+      "multiparty",
+      "identity",
+      "realtime"
+    ],
+    "stack": [
+      "contracts",
+      "identity",
+      "statements",
+      "app"
+    ],
+    "capabilities": [
+      "contract",
+      "signer",
+      "personhood",
+      "statement-store",
+      "chat",
+      "notifications",
+      "username",
+      "host-storage",
+      "theme",
+      "open-site"
+    ]
+  }
+}
