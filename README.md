@@ -22,3 +22,7 @@ How each day's app is made is in [RECIPE.md](RECIPE.md). From 16 Dec 2026 every 
 | 2026-12-16 | Fair Shake | Fair sign-ups for a weekly drop-in game (volleyball, five-a-side): the organiser opens a week, everyone enters and pays the fee before the deadline from the page or the game's room in the Polkadot app's Chats, then one draw sealed to a future Paseo block decides who plays, with whoever missed out last time going first; a FairShake contract holds the fees, passes a drop-out's place and money to the next person waiting, refunds whoever doesn't play and pays the organiser after kick-off. Optional one place per person by personhood proof, balanced teams from self-rated levels, and a game-day roll call over the statement store | Sprung floor: Saira Stencil One kit numbers and Barlow on maple floorboards, painted court lines in blue and red, a volt-green bib for the main action, and the week drawn as a court with a ball drum and a waiting bench; floodlit night-game dark mode | https://fair-shake-dec16.paseo.li |
 
 Every site's contract, readable views, links and statement topics: [ECOSYSTEM.md](ECOSYSTEM.md).
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). Fonts come from their own projects under their own licences (mostly SIL OFL).
