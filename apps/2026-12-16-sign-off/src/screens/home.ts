@@ -44,8 +44,8 @@ export class HomeScreen {
           h("p.hint", "On Paseo, Polkadot's test network. 1 test PAS is shown as €1."),
         ),
         h("div.hero-shots", { tabindex: "0", role: "region", "aria-label": "Screenshots" },
-          shot("hero/job-phone.png", "A Sign Off job on a phone: a roastery logo with €300 paid at kickoff, €300 held for sign-off and the review clock", "The job"),
-          shot("hero/chat-phone.png", "The job's room as the site replays it: the next step as a message with buttons to sign off or ask for changes", "Its room, replayed from the bot code"),
+          shot("hero/job-phone.png", "A Sign Off job on a phone: a roastery logo with €300 paid at kickoff, €300 held for sign-off and the review clock", "The job", 485, 844),
+          shot("hero/chat-phone.png", "The job's room as the site replays it: the next step as a message with buttons to sign off or ask for changes", "Its room, replayed from the bot code", 485, 703),
         ),
       ),
       yours,
@@ -103,11 +103,11 @@ export class HomeScreen {
 }
 
 /** A hero shot in the light and the dark theme; CSS shows the one that matches, and the other never loads. */
-function shot(src: string, alt: string, caption: string) {
+function shot(src: string, alt: string, caption: string, w: number, ht: number) {
   const dark = src.replace(/\.png$/, "-dark.png");
-  const light = h("img.shot-light", { src, alt, width: 390, height: 844, loading: "lazy", decoding: "async" });
-  const night = h("img.shot-dark", { src: dark, alt, width: 390, height: 844, loading: "lazy", decoding: "async" });
-  const fig = h("figure.shot", h("div.shot-frame", light, night), h("figcaption", caption));
+  const light = h("img.shot-light", { src, alt, width: w, height: ht, loading: "lazy", decoding: "async" });
+  const night = h("img.shot-dark", { src: dark, alt, width: w, height: ht, loading: "lazy", decoding: "async" });
+  const fig = h("figure.shot", h("div.shot-frame", { style: `--ar:${w} / ${ht}` }, light, night), h("figcaption", caption));
   light.addEventListener("error", () => { fig.hidden = true; });
   night.addEventListener("error", () => { night.remove(); light.classList.remove("shot-light"); });
   return fig;

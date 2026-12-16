@@ -190,7 +190,16 @@ Not yet proven. The room runs from the same code (`src/worker/bot.ts`, `src/work
 
 ## Polish
 
-(Filled in from the live review on phone and desktop, light and dark.)
+Checked live on Paseo (sign-off-dec16.paseo.li, commit ae0def0) in a 500px phone window inside dot.li, light and dark, and at desktop width; the Quality checks run adds 390px and desktop shots in both themes with overflow, console and axe checks.
+
+- **First screen:** at phone width the headline, who it's for, the plain promise and the test-network line fit above the fold; "Start a job" and "See a sample job" sit in a fixed bottom bar in thumb reach; the hero shots scroll sideways under the promise (light and dark versions of the real job and its room). The three reasons start just below the fold, which round 2 asked to move up; not done.
+- **Real content everywhere:** the demo is the PRODUCT.md week (Ana, Marco, Ines, euros, Valletta and Toronto); empty states say what will appear ("Previews appear here once the work is delivered", "Nothing delivered yet").
+- **Numbers:** euro amounts with the symbol and grouping; clocks show both people's local times ("09:00 · 15:00 in Malta") and a countdown ("5d 00h"); "1 Sign Off job", "Ask for changes (1 of 2)".
+- **Motion:** the money bar and the stamp animate on each step, toasts enter and leave ("Skipped to Fri 11 Dec, 09:00"); reduced motion is respected in CSS. Not checked frame by frame.
+- **Craft details:** a drawn crosshair mark and favicon, title and description, designed focus rings, a pressed state on the role toggle that reads in dark mode (fixed in 23473fc), 44px room buttons.
+- **Copy:** each side reads its own voice ("Ana wrote this job for you", "Marco locked €600. Over to you."); buttons say what happens ("Sign off and pay €300", "Lock €600"); the drawn room says it's a replay, not the app.
+- **Dark mode:** its own palette, not an inversion; the pink turns lighter for contrast, the money bar and the room cards keep their shapes, and the hero shots have dark versions.
+- **Edges:** an incomplete link gets its own page ("This job link is incomplete"), a passed deadline offers the money back, and outside the Polkadot app a job opens viewing only; a slow network shows the "didn't load from Paseo" state with Try again. Known small slips left: after collecting on the menu-board job the demo returns to the logo job, "Delivery by" in Terms shows the latest round's date, and "Give the job back" still shows once the money is ready to collect.
 
 ## Adversarial
 
