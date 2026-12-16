@@ -130,11 +130,10 @@ export class JobScreen {
     const scrollY = window.scrollY;
     const j = v.job;
     const words = v.words;
-    const forWhom = words?.toOrg ? ` for ${words.toOrg}` : "";
     const badge = (p: number) => h("span.badge", { dataset: { person: String(p) } }, v.personWords(p as 0));
 
     const head = h("header.job-head",
-      h("p.eyebrow", `Job ${j.id}${forWhom}`),
+      h("p.eyebrow", words?.toOrg ? `For ${words.toOrg}` : `Job ${j.id}`),
       h("h1.job-title", v.title),
       words ? h("p.between",
         h("span.who", h("b", words.from), badge(v.people.freelancer)),
@@ -158,15 +157,19 @@ export class JobScreen {
       v.role === "invitee" && this.stats ? h("p.status-record", this.stats) : null,
     );
 
+    const reviewing = v.role === "client" && j.phase === "delivered";
     const body = h("section.page.job", { dataset: { tone: v.tone } },
       this.demo ? this.demoBar() : null,
       h("div.job-grid",
         h("div.job-main",
           head,
-          ...(lockLines ? [status, proofPanel(v, now)] : [proofPanel(v, now), status]),
-          this.actionBar(v),
-          j.phase === "open" && v.role === "freelancer" ? this.shareBlock(v) : null,
-          this.deliverable(v, now),
+          // The client reviewing a delivery sees the work before the money and the button to pay.
+          ...(reviewing
+            ? [status, this.deliverable(v, now), proofPanel(v, now), this.actionBar(v)]
+            : [...(lockLines ? [status, proofPanel(v, now)] : [proofPanel(v, now), status]),
+              this.actionBar(v),
+              j.phase === "open" && v.role === "freelancer" ? this.shareBlock(v) : null,
+              this.deliverable(v, now)]),
         ),
         h("aside.job-side",
           this.roomBlock(v),
@@ -197,16 +200,14 @@ export class JobScreen {
         jobs.length ? h("div.demo-row", { role: "group", "aria-label": "Ana's jobs" }, jobs.map((x) => h("button.chip", {
           type: "button", "aria-pressed": String(d.focus === x.id), onclick: () => { d.focus = x.id; this.id = x.id; void this.refresh(true); },
         }, x.name))) : null,
-      ),
-      nxt ? h("div.demo-row",
-        h("button.btn.small.ink.demo-skip", { type: "button", "data-focus": "skip", onclick: async (e: Event) => {
+        nxt ? h("button.btn.small.ink.demo-skip", { type: "button", "data-focus": "skip", onclick: async (e: Event) => {
           (e.currentTarget as HTMLButtonElement).disabled = true;
           await d.skip();
           this.id = d.focus;
           await this.refresh(true);
           announce(`Skipped to ${when(d.now(), d.me.tz)}.`);
-        } }, `Skip ahead: ${nxt.label}`),
-      ) : h("p.demo-end", "That's the whole week."),
+        } }, `Skip ahead: ${nxt.label}`) : h("p.demo-end", "That's the whole week."),
+      ),
     );
   }
 
@@ -344,8 +345,8 @@ export class JobScreen {
       const room = this.room(this.demo.viewer);
       room.chat.show(v.job.id);
       return h("section.card.room-card",
-        h("h2", "In Chats"),
-        h("p.muted", `This is ${this.demo.me.name.split(" ")[0]}'s room for the job, run by the same code as the Polkadot app's. Its buttons act on the demo contract.`),
+        h("h2", "The job's room"),
+        h("p.muted", `In the Polkadot app this room is in ${this.demo.me.name.split(" ")[0]}'s Chats. Here it's a replay run by the same bot code, and its buttons act on the demo contract.`),
         room.chat.el,
       );
     }

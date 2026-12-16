@@ -1,6 +1,6 @@
 // The review clock: the job's money as one bar, split into kickoff and rest, with the one clock
-// that's running under it. Each part says its state in words and in fill: solid when paid, an
-// outline on a wash while held, striped when ready to collect, grey when it went back.
+// that's running under it. The bar is thin; the legend under it names each part and its state, and
+// the fill matches: solid when paid, a wash while held, striped when ready to collect, grey when back.
 
 import { euros } from "../domain/money.ts";
 import { span } from "../domain/clock.ts";
@@ -57,9 +57,7 @@ export function proofPanel(v: JobView, now: number): HTMLElement {
     return part === "kickoff" ? `${v.role === "freelancer" ? "Yours" : `${v.freelancer}'s`} on delivery` : "Held for sign-off";
   };
   const seg = (part: "kickoff" | "rest", amount: bigint, s: PartState, width: number) =>
-    h("div.seg", { dataset: { state: s, part }, style: `--w:${width}` },
-      s === "open" ? null : h("span.seg-word", s === "paid" && part === "rest" ? "Collected" : s === "ready" ? "Ready" : WORD[s]),
-    );
+    h("div.seg", { dataset: { state: s, part }, style: `--w:${width}` });
   const legend = (part: "kickoff" | "rest", amount: bigint, s: PartState, title: string) =>
     h("div.legend-item", { dataset: { state: s } }, h("span.legend-dot", { "aria-hidden": "true" }), h("span.legend-text", h("b", `${title} ${euros(amount)}`), h("span", who(s, part))));
 

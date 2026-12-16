@@ -36,6 +36,7 @@ export class HomeScreen {
           h("p.eyebrow", "For freelancers and the people who hire them"),
           h("h1#hero-h", "Get paid for the work you deliver."),
           h("p.lede", "Your client locks the money before you start. You deliver. If they sign off, or say nothing until the review date, it's paid to you by itself."),
+          // On a phone this row rides at the bottom of the screen, in thumb reach.
           h("div.row.hero-actions",
             h("a.btn.primary", { href: "#new", "data-focus": "start" }, "Start a job"),
             h("a.btn.quiet", { href: "#demo", "data-focus": "sample" }, "See a sample job"),
@@ -44,7 +45,7 @@ export class HomeScreen {
         ),
         h("div.hero-shots",
           shot("hero/job-phone.png", "A Sign Off job on a phone: a roastery logo with €300 paid at kickoff, €300 held for sign-off and the review clock", "The job"),
-          shot("hero/chat-phone.png", "The job's room in Chats: a card with buttons to sign off or ask for changes, and the history as messages", "Its room, from the same bot code as Chats"),
+          shot("hero/chat-phone.png", "The job's room as the site replays it: the next step as a message with buttons to sign off or ask for changes", "Its room, replayed from the bot code"),
         ),
       ),
       yours,
@@ -101,9 +102,13 @@ export class HomeScreen {
   }
 }
 
+/** A hero shot in the light and the dark theme; CSS shows the one that matches, and the other never loads. */
 function shot(src: string, alt: string, caption: string) {
-  const img = h("img", { src, alt, width: 390, height: 844, loading: "eager", decoding: "async" });
-  const fig = h("figure.shot", h("div.shot-frame", img), h("figcaption", caption));
-  img.addEventListener("error", () => { fig.hidden = true; });
+  const dark = src.replace(/\.png$/, "-dark.png");
+  const light = h("img.shot-light", { src, alt, width: 390, height: 844, loading: "lazy", decoding: "async" });
+  const night = h("img.shot-dark", { src: dark, alt, width: 390, height: 844, loading: "lazy", decoding: "async" });
+  const fig = h("figure.shot", h("div.shot-frame", light, night), h("figcaption", caption));
+  light.addEventListener("error", () => { fig.hidden = true; });
+  night.addEventListener("error", () => { night.remove(); light.classList.remove("shot-light"); });
   return fig;
 }

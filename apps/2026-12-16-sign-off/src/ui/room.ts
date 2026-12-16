@@ -34,8 +34,8 @@ export class DomChat implements ChatLike {
       this.draw();
       this.onPress?.({ roomId: this.shown, payload: { tag: "MessagePosted", value: { tag: "Text", value: { text } } } });
     });
-    this.el = h("div.room", { role: "region", "aria-label": `${who}'s room in Chats` },
-      h("div.room-head", h("span.room-icon", { "aria-hidden": "true" }), h("div", this.title, h("p.room-sub", `Sign Off · ${who}'s Chats`))),
+    this.el = h("div.room", { role: "region", "aria-label": `${who}'s room for the job` },
+      h("div.room-head", h("span.room-icon", { "aria-hidden": "true" }), h("div", this.title, h("p.room-sub", `Sign Off · ${who}'s room, replayed`))),
       this.list, form);
   }
 
@@ -57,7 +57,11 @@ export class DomChat implements ChatLike {
     const room = this.rooms.get(roomId);
     if (!room) return { messageId: id };
     if (p.tag === "Text") room.msgs.push({ id, text: p.value.text, actions: [], mine: false, used: false });
-    else room.msgs.push({ id, text: p.value.text ?? "", actions: p.value.actions, mine: false, used: false });
+    else {
+      // Only the newest card is live, as in Chats: a step done anywhere spends the cards before it.
+      if (p.value.actions.length) for (const m of room.msgs) m.used = true;
+      room.msgs.push({ id, text: p.value.text ?? "", actions: p.value.actions, mine: false, used: false });
+    }
     if (roomId === this.shown) this.draw();
     return { messageId: id };
   }
@@ -68,7 +72,7 @@ export class DomChat implements ChatLike {
     if (!room) { replace(this.list, h("li.msg.empty", "Nothing in this room yet.")); return; }
     replace(this.list, room.msgs.slice(-16).map((m) => h("li.msg", { class: m.mine ? "mine" : "bot" },
       h("p.msg-text", m.text.split("\n").map((line, i) => [i ? h("br") : null, line])),
-      m.actions.length ? h("div.msg-actions", m.actions.map((a) => h("button.msg-btn", {
+      m.actions.length && !m.used ? h("div.msg-actions", m.actions.map((a) => h("button.msg-btn", {
         type: "button", disabled: m.used,
         onclick: () => {
           if (a.actionId === "no") { m.used = true; this.draw(); return; }

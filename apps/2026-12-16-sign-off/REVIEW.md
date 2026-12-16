@@ -4,7 +4,108 @@ The builder's evidence for each bar, then the independent reviewer's verdicts. T
 
 ## Independent review
 
-(Pending: the final review is pasted here word for word, newest first.)
+### Round 2, Wed 16 Dec 2026 (fresh reviewer; headings demoted to fit this file, words as written)
+
+#### Final review: Sign Off (2026-12-16)
+
+I couldn't open the live site. The proxy refused sign-off-dec16.paseo.li with a 403, so I judged it from the seven phone screenshots, the hero PNGs and the source.
+
+##### Step 1, first impression (before the builder's notes)
+
+**What it's for.** Holding a freelance job's money. The client locks the full price first. The freelancer gets a kickoff share when she delivers on time, and the rest when the client signs off or says nothing for N days. The client gets everything back if she misses her date. The full files unlock in the same step as the final payment.
+
+**Who would use it.** A solo designer who finds clients on Instagram, and the small business abroad that hires her.
+
+**Would I use it?** As the freelancer, yes: "silence pays" is a real hook. As the client, not today, because I'd have to install the Polkadot app and fund it before I could lock anything.
+
+**The first thing that looks worse than the reference apps** is the top of every job screen. A pink, bordered "DEMO" control panel sits there: date line, Ana/Marco switch, a black "Skip ahead" bar. Above it runs a four-colour CMYK stripe. Together they take about a quarter of the screen before the job title. Wise and Monzo open on one big number and a row list. Sign Off opens on test controls, then a pink-ruled block of three bulleted sentences.
+
+Other things a stranger sees in the first minute:
+- **Home (dark):** "Start a job" sits at about 43% of the screen height, so it is not in thumb reach. Below it are two light-mode screenshots of the site itself, each about 180px wide. Their text is unreadable, and they glare on the dark page. The three "why it's useful" reasons are below the fold.
+- **Marco's review screen ("Sign off and pay €300"):** the work he is approving isn't on screen. The previews section comes after the money card, the status line and the action bar. He is asked to pay before he sees what he's paying for.
+- **Money card:** big "PAID" and "HELD" boxes, then a legend right under them that says the same thing again ("Kickoff €300 / Paid to Ana", "Rest €300 / Held for sign-off").
+- **Lock screen:** two empty hatched boxes stand in for the bar, and their captions ("Not locked yet") are cut off by the sticky action bar.
+- **Wrong voice for Marco:** his own screen and his own room say "Ana wrote this job for Marco" and then "comes back to you". The eyebrow "JOB 2 FOR HARBOUR STREET ROASTERS" shows an internal id.
+- **Room:** every message has stacked, full-width outlined buttons, with "Open the job" repeated on each. "Lock €600" still looks live after "You locked the money.", because a lock done from the page doesn't mark the room's card as spent (`src/ui/room.ts`). The chat buttons are 40px tall and the "Verified person" badge is 11px.
+
+##### Step 3, gates and the owner's points
+
+- **Gate 4, phone first: fail.**
+  - The job screens do some things right: one primary action in a sticky bottom bar, which is in thumb reach, and a strong serif number.
+  - Next to Wise and Monzo they read as dense and boxy: the demo panel, the CMYK stripe, the hatched placeholder boxes, the duplicated PAID/HELD legend, and a bordered room holding bordered bubbles holding outlined buttons.
+  - The home screen's main action is mid-screen, and its hero shots are decoration at that size.
+- **Gate 5, chat in the app: fail.**
+  - There is no `proof/` folder, and `REVIEW.md` says it is "Not yet proven".
+  - The site does the thing the recipe forbids: it draws a chat in the page ("In Chats", "Marco's Chats") and uses it as a README hero. It is honestly captioned and runs the real bot code, but it is still not the Polkadot app.
+- **Gate 6, explained: fail, narrowly.**
+  - The headline and lede ("Get paid for the work you deliver…") make the purpose clear in ten seconds, and the README's "Why it's useful" is good.
+  - The hero evidence falls short. `job-phone.png` is the real site, but in demo mode with the demo panel on top. `chat-phone.png` is the page-drawn room, not the app.
+  - On the landing screen the three reasons are below the fold, and the hero shots can't be read on a phone.
+- **The owner's Fair Shake points:**
+
+| Her point | Fixed? | Why |
+|---|---|---|
+| UI on mobile | Partly | Job screens are built phone-first. Home and the demo chrome are weak, and the review screen hides the work. |
+| Real purpose | Yes | A real, recurring problem for a specific person, sourced. |
+| Chat integration | No | A worker exists in code (`src/worker/main.ts`), but no one has seen it in the app. The visible "chat" is drawn by the page. |
+| Hero screenshots | Partly | They exist and come from the real site. One shows demo chrome, one is the drawn room, and the home shows light shots in dark mode. |
+| Why it's useful | Yes | Clear in both the README and the home reasons. |
+| Creativity | Partly | The fair exchange (payment publishes the file key) and "silence pays" are clever. On screen it still looks like a generic milestone escrow. The one expressive motif, the CMYK registration mark and stripe, carries no information. |
+
+- **Toy tests:**
+  - None clearly fails.
+  - **#4 (demo is the product) and #8 (ignores the app) are unproven.** Signing from the page and from the room, the Bulletin store and fetch, the personhood check, notifications and the room itself have only run against the fakes. Today the core moment can only be seen in demo mode.
+  - Tests #1, #2, #3, #5, #6 and #7 pass: a real escrow contract with 16 custom errors and 48 Foundry tests, two parties acting, fast-check properties, clocks that bring people back, and a custom type system.
+
+##### Step 4, scores
+
+| Criterion | Score | Evidence |
+|---|---|---|
+| Product clarity | 3 | The headline and README are clear, but the hero shots are unreadable on a phone. Marco's screen mixes "Marco" and "you", shows "Job 2", and asks him to pay before showing the previews. |
+| Visual craft | 3 | Good pairing of Gloock and Hanken Grotesk, and a designed dark mode. Against that: the CMYK stripe, the pink demo box, hatched placeholders, the duplicated PAID/HELD legend, light hero shots on the dark home, and heavy outlined chat buttons. |
+| Interaction quality | 3 | Sticky primary action and confirm sheets that name the outcome. But spent room buttons still look live, "Ask for changes" is a small text link, and the review screen's order is wrong. |
+| Accessibility | 3 | Landmarks, `<dialog>` sheets and live regions; axe is clean per CI. Badge text is 11px, eyebrows about 12.5px, chat buttons 40px (under 44px). |
+| Performance | 3 | The claimed first-screen JS is small (about 13 KiB gzipped) with no third-party requests. Not measured: the live site wasn't reachable. |
+| Robustness | 3 | Strong tests (37 unit and property tests, 48 Foundry tests) and designed error states. Every host path is untested in the app. |
+| Depth of Polkadot use | 3 | Contract, Bulletin, personhood and the app are load-bearing by design. Only the contract has run live (smoke round). Bulletin, personhood and in-app signing are unexercised. |
+| App integration | 2 | Worker, notifications, host storage and `navigateTo` exist in code. Nothing is proven in the app, and the visible room is a page drawing. |
+
+##### Step 5, the three changes that would most improve it
+
+1. **Prove and use the real room.**
+   - Run the worker in the Polkadot app, and capture Marco locking €600 and signing off from the room's buttons. Save it as `proof/app-chat.*`.
+   - Make that capture the chat hero, in place of `chat-phone.png`.
+   - Stop presenting the page-drawn room as "In Chats". Show the real room, or frame the drawn one as a replay.
+   - Fix the stale-button state, and make chat buttons at least 44px.
+2. **Rebuild Marco's job screens for the phone.**
+   - Put the delivered previews first on the review screen.
+   - Shrink the demo controls to a slim bar or a sheet.
+   - Drop the hatched placeholder boxes and the duplicated PAID/HELD legend. Use one bar with inline labels.
+   - Speak to Marco as "you" throughout ("Ana wrote this job for you"), and drop "Job 2".
+3. **Fix the home first screen.**
+   - Move the main action to a sticky bottom bar.
+   - Replace the two tiny self-screenshots with one large, readable shot of the real product (the in-app room once it's proven), with dark-mode versions.
+   - Bring the three reasons above the fold as rows.
+   - Cut the CMYK stripe, or make it carry information.
+
+Verdict: not yet: gates 4, 5 and 6 fail; every score is under 4 (product clarity, visual craft, interaction quality, accessibility, performance, robustness and depth of Polkadot use 3; app integration 2).
+
+### Round 1, Wed 16 Dec 2026 (fresh reviewer, on build 550275c)
+
+The reviewer's full text from this round was not kept; only its scores and verdict line were recorded. Its main complaints (a busy job screen with crop marks and a stamp, a heavy demo panel, cards in cards in the side column, and no in-app proof) led to the changes in commit 0a0f3f1.
+
+| Criterion (round 1) | Score |
+|---|---|
+| Product clarity (round 1) | 4 |
+| Visual craft (round 1) | 3 |
+| Interaction quality (round 1) | 3 |
+| Accessibility (round 1) | 3 |
+| Performance (round 1) | 4 |
+| Robustness (round 1) | 3 |
+| Depth of Polkadot use (round 1) | 4 |
+| App integration (round 1) | 2 |
+
+Verdict (round 1): not yet: gates 4, 5 and 6 fail; toy tests 4 and 8 fail on the evidence; visual craft 3, interaction quality 3, accessibility 3, robustness 3, app integration 2.
 
 ## In-app proof
 

@@ -157,7 +157,7 @@ export function view(i: ViewInput): JobView {
         add({ id: "share", title: `Send ${c} the link`, primary: true, words: "Copies the job's link. It's the only way to open the job's words and lock it.", signs: false });
         add({ id: "cancel", title: "Withdraw the job", danger: true, words: "Withdraws the job before anyone locks money in it. The link stops working.", signs: true });
       } else if (role === "invitee") {
-        status = `${f} wrote this job for ${w ? firstName(w.to) : "you"}`;
+        status = `${f} wrote this job for you`;
         next = `Lock ${euros(j.amount)} to start. ${cap(kickoffLine)}; the rest waits for your sign-off, and you get it back if ${f} misses a deadline.`;
         add({ id: "lock", title: `Lock ${euros(j.amount)}`, primary: true, money: j.amount, words: `Sends ${euros(j.amount)} into the Sign Off contract on Paseo, held by its rules, not by ${f}. ${cap(kickoffLine)}. The rest is ${f}'s when you sign off or say nothing for ${j.reviewDays} days after a delivery. If ${f} misses the delivery date or gives the job back, it all comes back to you.`, signs: true });
       } else {
