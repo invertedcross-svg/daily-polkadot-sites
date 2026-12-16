@@ -43,7 +43,7 @@ export class HomeScreen {
           ),
           h("p.hint", "On Paseo, Polkadot's test network. 1 test PAS is shown as €1."),
         ),
-        h("div.hero-shots",
+        h("div.hero-shots", { tabindex: "0", role: "region", "aria-label": "Screenshots" },
           shot("hero/job-phone.png", "A Sign Off job on a phone: a roastery logo with €300 paid at kickoff, €300 held for sign-off and the review clock", "The job"),
           shot("hero/chat-phone.png", "The job's room as the site replays it: the next step as a message with buttons to sign off or ask for changes", "Its room, replayed from the bot code"),
         ),
