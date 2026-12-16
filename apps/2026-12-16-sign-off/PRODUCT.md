@@ -76,6 +76,106 @@ Counted: Ana approves once to write the payment, once per delivery and once to c
 
 It can't fairly be called "like Settle Tab, but for freelancers": Settle Tab records a debt after spending; Sign Off holds money before work and releases it by rules over weeks, with deadlines both ways, changes counted against what was agreed, a kickoff share that's hers on an on-time delivery, a fix-or-refund rule for the rest, and files that unlock in the same step as the payment.
 
+## Job stories
+
+1. **When** Ana agrees a €600 logo with a roaster in Toronto she has never met, **I want** to see his money really set aside before I sketch anything, **so I can** start the work without wondering whether a deposit will ever come.
+2. **When** Ana has delivered and the client goes quiet over the holidays, **I want** the money to come to me by itself after the agreed days, **so I can** stop writing "just following up" emails into January.
+3. **When** a client asks for a fourth round of changes, **I want** both of us to see "0 of 2 changes left" on the same screen we agreed, **so I can** say no without an argument or a threat of a dispute.
+4. **When** Marco hires a freelancer abroad from Instagram, **I want** my money to come back by itself if she misses her date, **so I can** hire someone new without losing a deposit to a stranger.
+5. **When** Marco opens the job in the Polkadot app, **I want** the room in Chats to tell me whose move it is and what my buttons do, **so I can** sign off from a message without reading terms.
+
+## Alternatives and teardown
+
+The two or three key tasks, run on each alternative from its own site, help pages and reviews: (a) get the client's money committed before work, (b) get paid without chasing when the client goes quiet, (c) limit the rounds of changes.
+
+| Alternative | (a) Money before work | (b) Paid without chasing | (c) Limits on changes | Where it fails Ana or Marco |
+|---|---|---|---|---|
+| **PayPal invoice, 50% deposit** (what Ana does for clients abroad) | Half, after the client pays the invoice; 3.4% + 1.99% international + up to 3% conversion ([PayPal Malta fees](https://www.paypal.com/mt/webapps/mpp/merchant-fees)) | No: second invoice, then chase | None | Fees on both halves; Goods and Services claims and chargebacks can reverse a payment months later; the client's deposit is lost if the freelancer disappears |
+| **Wise or SEPA transfer and a WhatsApp thread** | Half, when the client gets round to it | No | None | Cheap and final, but holds nothing and pays nothing by itself; Marco carries all the risk on the deposit |
+| **Upwork fixed-price contract** | Yes: the client funds a milestone into escrow | Yes: a submitted milestone is released automatically after 14 days ([Upwork help](https://support.upwork.com/hc/en-us/articles/211063718-Get-Paid-for-Fixed-Price-Contracts)) | Not built in | Both sides must join Upwork and pay its fees; Ana's Instagram clients are not on it; freelancers report "funds promised by clients withheld" ([Freelancers Union](https://blog.freelancersunion.org/2026/07/21/freelance-platforms-is-it-working-the-way-you-want/)) |
+| **VGen** (a small commission marketplace for illustrators, from a nearby field) | Yes, paid up front through the platform | Yes | Revision count can be set per commission | Fees "not eligible for refund under any circumstances", and a client can still be refunded through PayPal disputes for up to 150 days ([VGen help](https://help.vgen.co/hc/en-us/articles/24137084086295)); only for commissions bought on VGen |
+| **Escrow.com** | Yes | Only when the buyer accepts or the inspection period ends | No | Built for cars and domain names: identity checks, a fee per transaction, days of setup for a €300 job |
+
+What is effortless elsewhere and we keep: Upwork's "funded" badge (the client sees the money is in), its automatic release after silence, VGen's visible revision count. What fails everywhere and we fix: the marketplace in the middle and its cut, reversals after the fact, and a client abroad having no protection for a deposit.
+
+## Complaint mining
+
+Low-star reviews and forum threads for the top two alternatives (PayPal invoices and marketplaces with escrow), in the person's own words. Tags: bug, missing, confusing, trust, cost.
+
+| # | Complaint | Tag | Source |
+|---|---|---|---|
+| 1 | "I did a piece of digital art for someone who then issued a chargeback for it almost 2 months later." | trust | [PayPal community](https://www.paypal-community.com/t5/Disputes-and-Limitations/Seller-protection-Doesn-t-seem-like-it/m-p/1699923) |
+| 2 | "I fear a scammer will try to get a refund after i've given them art" | trust | [PayPal community](https://www.paypal-community.com/t5/Managing-Risk-and-Fraud/I-fear-a-scammer-will-try-to-get-a-refund-after-i-ve-given-them/m-p/2812339) |
+| 3 | A digital artist, paid for an order the client had approved, faces a refund request weeks later: "It never happened before." | trust | [PayPal community](https://www.paypal-community.com/t5/About-Protections/The-client-asks-to-refund-the-money-for-digital-services/m-p/1162094) |
+| 4 | "I've paid $120 for a commission that was split into 2 payments. They barely sent any sketches" | trust | [PayPal community](https://www.paypal-community.com/t5/Security-and-Fraud/Fraud-by-Commission-Artist/td-p/3120134) |
+| 5 | A client who paid $700 for a commission got two sketches in a month: "it's been a month and there has been little to no progress on it." | trust | [PayPal community](https://www.paypal-community.com/t5/Security-and-Fraud-Archives/Disputing-payment-for-art-commission/m-p/3029363) |
+| 6 | "they're threatening to dispute the payment and leave a bad review" over a redesign outside the scope | missing | [terms.law forum](https://www.terms.law/forum/thread/upwork-client-demanding-revisions.html) |
+| 7 | "My latest buyer is really giving me a headache. He keeps asking for more revisions on his completed work." | missing | [Fiverr community](https://community.fiverr.com/public/forum/boards/ask-the-community-xsm/posts/326084-buyer-keeps-sending-me-revisions-indefinitely) |
+| 8 | Upwork's fees "from nada to prada", now with withdrawal fees for freelancers outside the US | cost | [HackerNoon](https://hackernoon.com/upwork-fees-from-2016-to-2026-from-nada-to-prada) |
+| 9 | "funds promised by clients withheld" and "a distinct lack of control ... over money owed to them" | trust | [Freelancers Union](https://blog.freelancersunion.org/2026/07/21/freelance-platforms-is-it-working-the-way-you-want/) |
+| 10 | VGen's fees are "not eligible for refund under any circumstances", while PayPal refunds stay open for 150 days | cost | [VGen help](https://help.vgen.co/hc/en-us/articles/24137084086295) |
+| 11 | "I just had a client ghost me after I delivered the final files." | trust | [Fishbowl](https://www.fishbowlapp.com/post/i-just-had-a-client-ghost-me-after-i-delivered-the-final-files-we-had-a-solid-relationship-for-six-months-so-i-didnt-see-it-coming) |
+| 12 | 34% of freelancers "frequently chase late payments"; 40% of late payers take a week to a month | missing | [IPSE](https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html) |
+
+The pattern: the money and the work change hands at different times, the client keeps a way to take money back after the work, and nothing limits the asks. Sign Off answers each with a rule both agree up front (the lock, the clock, the counted changes) and makes the payment final.
+
+## Positioning
+
+For freelancers who take small jobs from clients they've never met, Sign Off is a payment agreement in the Polkadot app that pays them by itself when the client goes quiet. Unlike a PayPal invoice or a marketplace, the client's money is locked before work starts, can't be taken back after the work is paid for, and no platform takes a cut.
+
+### Why this needs Polkadot
+
+A normal web app would have to hold the money itself: be a bank, take a fee, and be trusted by both sides to follow its own rules. On Polkadot the money sits in a contract on Paseo Asset Hub that nobody, including us, can move except by the rules Ana and Marco both accepted, so the clock that pays Ana and the deadline that refunds Marco need no company to run them. The key to the full files is published in the same transaction that pays her, which no bank transfer can do. The files themselves live on the Bulletin chain, encrypted so only the two of them can open them. The People chain says whether each of them is a verified person, and the contract records it with the agreement. And because the Polkadot app has Chats, the job's room is where both of them already are.
+
+## Scenario
+
+A week in December 2026, in euros (on Paseo, test PAS stands in: 1 PAS shows as €1).
+
+- **Monday 7 Dec, 10:00 (Valletta).** Ana Vella writes "Roastery logo" for Marco Ferreira, who runs Harbour Street Roasters in Toronto: €600, half of it hers on an on-time delivery, two rounds of changes, five review days, delivery by Friday 11 Dec at 18:00, and a checklist ("three logo concepts", "the chosen logo as SVG and PNG"). She sends Marco the link on Instagram.
+- **Monday 7 Dec, 14:30 (09:30 in Toronto).** Marco opens it in the Polkadot app, sees Ana's record and that she's a verified person, and locks €600. The room in Chats greets both of them; Ana's says "Marco locked €600. Deliver by Fri 18:00."
+- **Wednesday 9 Dec.** Ana delivers a menu illustration to Ines Duarte, who runs Pão Bakery in Austin (€250, half on delivery). Her €125 kickoff is hers at once.
+- **Friday 11 Dec, 15:00.** Ana delivers three concepts to Marco. €300 is hers on the spot. Marco's room shows the previews and a clock: "Review until Wed 16 Dec, 15:00. If you don't answer, Ana is paid."
+- **Saturday 12 Dec.** Marco asks for changes (1 of 2): "Concept B, in a warmer brown." The clock moves to Ana: "Deliver the changes by Tue 15 Dec, 15:00."
+- **Monday 14 Dec, 11:00.** Ines hasn't answered for five days: the clock runs out and Ana collects €125 without writing to her. Without Sign Off, Ana would be chasing Ines into January.
+- **Monday 14 Dec, 16:00.** Ana delivers the changes. The clock goes back to Marco.
+- **Tuesday 15 Dec, 18:20.** Marco taps "Sign off and pay €300" in the room. Ana taps "Collect €300", which publishes her key; Marco's files unlock in the room, with "Download by Sat 26 Dec."
+
+What would have gone wrong without it: Marco would have wired a €300 deposit to a stranger in Malta with no way back; Ana would have lost about €32 to €48 to PayPal fees across both halves; the third round would have been an argument; Ines's €125 would still be a polite reminder email.
+
+## Scope
+
+**Core action:** lock the money, deliver, and sign off (or let the clock pay), in the room or on the page.
+
+| Feature | Job story | Complaint or teardown gap |
+|---|---|---|
+| Write the job on one screen: amount, kickoff share, delivery date, checklist, rounds of changes, review days | 1, 3 | Teardown: Upwork's milestone without the marketplace; complaints 6, 7 |
+| Lock the money from the link, with what happens to it in every case shown first | 1, 4 | Complaints 4, 5; teardown (a) |
+| Deliver previews and encrypted files; the kickoff share is paid on an on-time delivery | 1 | Complaint 11 |
+| One clock: whose move it is and what happens when it runs out; paid by itself after the review days | 2 | Complaint 12; teardown (b) |
+| Counted changes, then "Something's missing" with fix-or-refund | 3 | Complaints 6, 7 |
+| The room in Chats: greets, says whose move, answers typed questions, has the buttons, reminds before each clock ends | 5 | Teardown: every alternative needs email and chasing |
+
+**Non-goals:** a referee or split decisions; several milestones in one payment (a bigger job is two Sign Offs); real euros; invoices and tax documents; a marketplace or a directory of freelancers; ratings with comments.
+
+**The largest thing on screen:** the money bar with the one clock under it ("Paid to you by itself in 4 days").
+
+## Stack
+
+| Capability | What it does for the person | Package and call | Permission or allowance | Without it |
+|---|---|---|---|---|
+| **Contract** (`contracts`) | Holds the money and enforces the lock, the kickoff, the clock, the counted changes, the fix-or-refund rule and the key swap | `contracts/SignOff.sol`; `ReviveApi.call` dry runs to read, `Revive.call` to write, with viem encoding | ChainSubmit, asked right before the first signature; fees from the app's PGAS allowance | Outside the app: read-only, with demo mode for everything else |
+| **Bulletin** (`bulletin`) | Stores the previews and the full files, encrypted, and fetches them back by CID; shows when they expire and lets Ana upload again | `@parity/product-sdk-cloud-storage` `CloudStorageClient.create({ environment: "paseo", signer })`, `.store(bytes).send()`, `fetchBytes(cid)` | BulletinAllowance, asked when Ana first delivers | Untested from a site. If storing fails, the delivery doesn't go on chain and Ana is told; the demo uses an in-memory store |
+| **Personhood** (`identity`) | Each side sees whether the other is a verified person, and the contract records it with the agreement | The personhood precompile at `0x…0a010000`, `personhoodStatus(account, context)`, read by the contract at create and lock (with `try`) and by the site | None to read | Untested on Paseo. If the call fails, the contract records "not checked" and the page says "Not verified" |
+| **Encryption** (`crypto`) | Previews readable only with the link; full files readable only after Ana publishes her key, and only by link holders | `crypto.subtle` AES-GCM; the file key is SHA-256 of the link key and Ana's secret; the contract checks `keccak256(secret)` | None | Pure JS, always on |
+| **Product chat** (`app`) | One room per job: greets each side, posts each change once, says whose move it is, answers typed questions, has Lock, Sign off, Ask for changes and Collect buttons | `getChatManager().registerRoom`, `sendMessage` with `Actions`, `subscribeAction`; worker built with `build-worker.mjs` | Chat in the app | Outside the app: the page does everything |
+| **Notifications** | A reminder a day before each clock runs out, opening the job | `getNotificationManager().push({ title, text, deeplink, scheduledAt })` | Notifications, asked when someone first sets a reminder | The room's messages and the page's clock |
+| **Usernames** | Shows "@marco" instead of an address | `signer.getUserId()` | None | A short address |
+| **Host storage and theme** | The worker remembers what it posted; Ana's secret is kept on her device; the page follows the app's light or dark mode | `getHostLocalStorage()`, `getThemeProvider().subscribeTheme` | None | `localStorage`, `prefers-color-scheme` |
+
+**Two areas on one flow:** Ana's delivery stores the encrypted files on **Bulletin** and puts their CID and her key's fingerprint into the **contract**; the **chat** posts the delivery with the review clock from the contract; collecting reveals the key in the contract, and the page and the room fetch the files back from Bulletin and open them. The **personhood** status the contract records at create and lock is what each side sees about the other before agreeing.
+
+**Patterns from the prototypes** (`docs/research/prototypes.md`): from `lovelaced/mandate`, the product worker with a room per job, `Actions` buttons whose presses sign with the person's account, memory in host storage written through one promise chain, and a 15-second poll of the contract; from `Shawntabrizi/polkadot-chat-agents`, its chat rules: acknowledge every typed message, at most a few buttons per message, a reference message with the block number after each send, and Revive limits padded over the dry run. Considered and not used: the app's payment sheet (`getPaymentManager().requestPayment`), because it pays a person or business from the person's balance, while Sign Off's money has to go into a contract with rules; the chat-agents contact bot, because it needs a server.
+
 ## Pitch review
 
 ### 2026-12-16, review 7
