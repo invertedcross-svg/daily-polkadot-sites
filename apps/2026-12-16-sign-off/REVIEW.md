@@ -111,6 +111,8 @@ Verdict (round 1): not yet: gates 4, 5 and 6 fail; toy tests 4 and 8 fail on the
 
 Not yet proven. The room runs from the same code (`src/worker/bot.ts`, `src/worker/logic.ts`) in the page's demo and in the deployed chat worker, and the worker is published with the site (`polkadot-app-deploy.config.ts`, `worker.js` with `includes: ["chat"]`). Nobody has yet opened it inside the Polkadot app. Asked of the owner: a screenshot or screen recording from the Polkadot app of the job's room in Chats, ideally with a lock or a sign-off finished from its buttons, to save as `proof/app-chat.png` (or `.mp4`), with the device, app build and time.
 
+The third and last independent review round is kept for after this capture: without it gate 5 fails, so no round can say "ship". The Quality checks run for 80ae6ac is otherwise clean (typecheck, 37 tests, build, bundle, and every screenshot state on phone and desktop, light and dark, with no overflow, console error or serious axe issue); the bar check fails only on gate 5 and on the round 2 scores and verdict.
+
 ## Gates
 
 (Results come from the newest independent review; this section lists where each gate's evidence lives.)
