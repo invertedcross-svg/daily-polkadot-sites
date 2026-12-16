@@ -10,7 +10,8 @@ import { checkTerms, DAY, type Terms } from "../domain/job.ts";
 import { checkWords, LIMITS, sealWords, tidy, type Words } from "../domain/words.ts";
 import { inviteHash, randomBytes } from "../domain/crypto.ts";
 import { jobHash } from "../domain/link.ts";
-import { ChainError } from "../chain/types.ts";
+import { ChainError, NOT_SIGNED_IN } from "../chain/types.ts";
+import { timeout } from "../chain/host.ts";
 import type { Ctx } from "../app.ts";
 
 interface Draft {
@@ -208,8 +209,9 @@ export class CreateScreen {
       note: "The Polkadot app asks you to approve it.",
       run: async (status) => {
         const chain = await this.ctx.paseo();
+        if (!chain.me() && this.ctx.session) await timeout(this.ctx.session.retry(), 15_000, null);
         const me = chain.me();
-        if (!me) throw new ChainError("Sign in to the Polkadot app to write a job.", "NoAccount", true);
+        if (!me) throw new ChainError(NOT_SIGNED_IN, "NoAccount", true);
         await this.ctx.store.set("pending", { link: Array.from(link), sealedTerms });
         const p = await chain.prepare({ fn: "create", terms });
         await chain.send(p, status);

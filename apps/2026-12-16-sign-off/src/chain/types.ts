@@ -65,6 +65,9 @@ export class ChainError extends Error {
 }
 
 /** Contract errors in plain words, for people. Every error in SignOff.sol has a line here. */
+/** When the app hasn't handed over Sign Off's account (outside the app, or prompts still open). */
+export const NOT_SIGNED_IN = "The Polkadot app hasn't handed over the account it keeps for Sign Off yet. If it showed an approval prompt, approve it and try again. If not, sign out of the app and back in, then reopen this page.";
+
 export const ERROR_WORDS: Record<string, string> = {
   NotFound: "There's no job with that number on Paseo. Check the link.",
   NotFreelancer: "Only the person who wrote this job can do that.",

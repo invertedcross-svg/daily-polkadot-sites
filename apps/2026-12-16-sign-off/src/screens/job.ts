@@ -12,8 +12,8 @@ import { when } from "../domain/clock.ts";
 import { FILES_KEPT } from "../domain/job.ts";
 import { jobHash } from "../domain/link.ts";
 import type { FileItem } from "../domain/bundle.ts";
-import { ChainError, type Backend, type Files } from "../chain/types.ts";
-import { APP_URL, openInApp, remind } from "../chain/host.ts";
+import { ChainError, NOT_SIGNED_IN, type Backend, type Files } from "../chain/types.ts";
+import { APP_URL, openInApp, remind, timeout } from "../chain/host.ts";
 import { callFor } from "../state/calls.ts";
 import { loadView } from "../state/load.ts";
 import { openFiles, openPreviews, sealDelivery, secretFor } from "../state/deliver.ts";
@@ -463,7 +463,9 @@ export class JobScreen {
     if (this.demo) return this.demo.chain;
     const c = await this.ctx.paseo();
     this.backend = c;
-    if (!c.me()) throw new ChainError("Sign in to the Polkadot app to take part.", "NoAccount", true);
+    // The app may still be handing over Sign Off's account after its approval prompts: ask once more.
+    if (!c.me() && this.ctx.session) await timeout(this.ctx.session.retry(), 15_000, null);
+    if (!c.me()) throw new ChainError(NOT_SIGNED_IN, "NoAccount", true);
     return c;
   }
 
@@ -486,7 +488,18 @@ export class JobScreen {
       try {
         const c = await this.ctx.paseo();
         const addr = c.address();
-        if (!addr) { replace(box, h("p.hint", "Sign in to the Polkadot app to see the account Sign Off pays from.")); return; }
+        if (!addr) {
+          const s = this.ctx.session;
+          replace(box, h("p.hint", s
+            ? "The Polkadot app hasn't handed over the account it keeps for Sign Off yet. If it asked you to approve something, approve it, then try again."
+            : "Open this page in the Polkadot app to see the account Sign Off pays from."),
+            s ? h("button.btn.small.quiet", { type: "button", onclick: async (e: Event) => {
+              (e.currentTarget as HTMLButtonElement).disabled = true;
+              await timeout(s.retry(), 15_000, null);
+              box.replaceWith(this.payingFrom(amount));
+            } }, "Try again") : "");
+          return;
+        }
         const free = await c.balance();
         const short = free !== null && free < amount;
         replace(box,

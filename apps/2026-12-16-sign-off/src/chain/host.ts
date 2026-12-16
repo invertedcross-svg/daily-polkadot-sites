@@ -38,8 +38,16 @@ export interface Session {
   manager: Manager;
   signing(): Signing | null;
   onChange(f: (a: Account | null) => void): void;
+  /** Asks the app for Sign Off's account again (the "Try again" button when it hasn't arrived). */
+  retry(): Promise<Account | null>;
 }
 
+/**
+ * Connects to the Polkadot app. The app may show several approval prompts first (the account for
+ * this site, the fee allowance), and people can take as long as they like over them. So nothing
+ * here gives up for good: the page waits a few seconds for a first answer, then carries on, and
+ * the account arrives through onChange whenever the app hands it over.
+ */
 export async function connect(): Promise<Session | null> {
   const { SignerManager, HostProvider, DevProvider } = await import("@parity/product-sdk-signer");
   const listeners = new Set<(a: Account | null) => void>();
@@ -48,17 +56,16 @@ export async function connect(): Promise<Session | null> {
     createProvider: (type) => (type === "host"
       ? new HostProvider({ ss58Prefix: 0, maxRetries: 1, retryDelay: 500, dappName: LABEL, requestChainSubmitPermission: false })
       : new DevProvider({ ss58Prefix: 0 })),
-    // Runs again after a sign-out and sign-in, so everything here must be safe to repeat.
+    // Runs again after a sign-out and sign-in, so everything here must be safe to repeat. Not
+    // awaited: the allowance prompt mustn't hold up the account.
     onConnect: async (_a, { requestResourceAllocation }) => {
-      try {
-        await requestResourceAllocation([
+      void Promise.resolve()
+        .then(() => requestResourceAllocation([
           { tag: "SmartContractAllowance", value: { tag: "Index", value: 0 } },
-        ] as never);
-      } catch { /* allowances are a convenience; signing still asks */ }
+        ] as never))
+        .catch(() => { /* allowances are a convenience; signing still asks */ });
     },
   });
-  const res = await timeout(manager.connect(), 8000, { ok: false } as Awaited<ReturnType<typeof manager.connect>>);
-  if (!res.ok) return null;
   const session: Session = {
     account: null, username: null, manager,
     signing: () => {
@@ -68,21 +75,56 @@ export async function connect(): Promise<Session | null> {
       return { address: a.address, h160: a.h160Address.toLowerCase(), signer: a.getSigner(), pgas: true };
     },
     onChange: (f) => listeners.add(f),
+    retry: () => pick(),
   };
-  const pick = async () => {
-    const acct = await timeout(manager.getProductAccount(site.name, 0), 8000, null);
-    session.account = acct && acct.ok ? acct.value : null;
-    for (const f of listeners) f(session.account);
+  let connected = false;
+  let asking: Promise<Account | null> | null = null;
+  let round = 0; // a sign-in as someone else starts a new round; older answers are dropped
+  const set = (a: Account | null) => {
+    const changed = (a?.address ?? null) !== (session.account?.address ?? null);
+    session.account = a;
+    if (changed) for (const f of listeners) f(a);
   };
-  await pick();
-  const id = await timeout(manager.getUserId(), 4000, null);
-  session.username = id && id.ok ? id.value.primaryUsername : null;
-  let had = !!manager.getState().selectedAccount;
-  manager.subscribe((s) => {
-    const has = !!s.selectedAccount;
-    if (has !== had) { had = has; void pick(); }
-  });
+  // One request at a time; a late answer still lands.
+  const pick = (): Promise<Account | null> => {
+    if (!connected) return Promise.resolve(null);
+    if (asking) return asking;
+    const mine = round;
+    const p: Promise<Account | null> = manager.getProductAccount(site.name, 0)
+      .then((r) => (r && r.ok ? r.value : null), () => null)
+      .then((a) => {
+        if (mine !== round) return session.account;
+        if (asking === p) asking = null;
+        set(a);
+        return a;
+      });
+    asking = p;
+    return p;
+  };
+  const started = manager.connect().then(async (res) => {
+    if (!res.ok) return;
+    connected = true;
+    let last = selectedOf(manager.getState());
+    manager.subscribe((s) => {
+      // Signed in, out or as someone else in the app, or signed in while the account was still missing.
+      const now = selectedOf(s);
+      if (now !== last) {
+        last = now;
+        round++; asking = null;
+        if (!now) set(null); else void pick();
+      } else if (now && !session.account) void pick();
+    });
+    await pick();
+    const id = await timeout(manager.getUserId(), 4000, null);
+    session.username = id && id.ok ? id.value.primaryUsername : null;
+  }).catch(() => { /* not in the app, or the app refused: the page says so where it matters */ });
+  await timeout(started, 8000, undefined);
   return session;
+}
+
+function selectedOf(s: { selectedAccount?: unknown }): string | null {
+  const a = s.selectedAccount as { address?: string } | null | undefined;
+  return a ? a.address ?? "signed-in" : null;
 }
 
 export async function topUpFees(): Promise<void> {

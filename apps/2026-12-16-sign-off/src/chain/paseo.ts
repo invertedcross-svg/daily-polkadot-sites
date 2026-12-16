@@ -12,7 +12,7 @@ import { encodeFunctionData, decodeFunctionResult, decodeErrorResult, bytesToHex
 import artifact from "../../contracts/build/SignOff.json";
 import book from "../../contracts/deployments.json";
 import { PHASES, type Person } from "../domain/job.ts";
-import { ChainError, ERROR_WORDS, type Backend, type Call, type Hex, type Job, type Prepared, type SendStatus, type Stats, type Step } from "./types.ts";
+import { ChainError, ERROR_WORDS, NOT_SIGNED_IN, type Backend, type Call, type Hex, type Job, type Prepared, type SendStatus, type Stats, type Step } from "./types.ts";
 
 const ABI = artifact.abi as Abi;
 export const CONTRACT = book.contracts.SignOff.address as Hex;
@@ -200,7 +200,7 @@ export class PaseoChain implements Backend {
   }
 
   async prepare(call: Call): Promise<Prepared> {
-    if (!this.signing) throw new ChainError("Sign in to the Polkadot app to take part.", "NoAccount");
+    if (!this.signing) throw new ChainError(NOT_SIGNED_IN, "NoAccount");
     const [fn, args, value] = argsOf(call);
     if (call.fn === "lock") {
       const held = await this.balance();
@@ -218,7 +218,7 @@ export class PaseoChain implements Backend {
 
   async send(p: Prepared, onStatus?: (s: SendStatus) => void) {
     const sign = this.signing;
-    if (!sign) throw new ChainError("Sign in to the Polkadot app to take part.", "NoAccount");
+    if (!sign) throw new ChainError(NOT_SIGNED_IN, "NoAccount");
     const tok = p.token as { fn: string; args: unknown[]; dry: Dry | null; approve?: { input: Hex; dry: Dry } };
     const pad = (n: bigint) => (n * 15n) / 10n + 1n;
     const reviveCall = (dest: Hex, input: Hex, dry: Dry) => this.chain.assetHub.tx.Revive.call({
