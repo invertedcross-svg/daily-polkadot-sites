@@ -134,6 +134,9 @@ export class FakeChain implements Backend {
   }
 
   /** Money still held by the contract, in planck (the tests check it adds up). */
+  /** The phase of a job right now, without waiting (the demo's Skip ahead label). */
+  phaseNow(id: number): Job["phase"] | null { return this.jobs[id]?.phase ?? null; }
+
   held(): bigint {
     let locked = 0n;
     for (const j of this.jobs) if (j.client) locked += j.amount;

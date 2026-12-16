@@ -72,7 +72,8 @@ export class DomChat implements ChatLike {
         type: "button", disabled: m.used,
         onclick: () => {
           if (a.actionId === "no") { m.used = true; this.draw(); return; }
-          if (a.actionId.startsWith("ok:")) m.used = true;
+          // A pressed card is spent (the room answers with a new one); opening the page is not.
+          if (!a.actionId.startsWith("page:")) m.used = true;
           room.msgs.push({ id: "me" + this.n++, text: a.title, actions: [], mine: true, used: false });
           this.draw();
           this.onPress?.({ roomId: this.shown, payload: { tag: "ActionTriggered", value: { messageId: m.id, actionId: a.actionId } } });

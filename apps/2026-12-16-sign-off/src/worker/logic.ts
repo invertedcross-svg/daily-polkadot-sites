@@ -131,7 +131,8 @@ export function newPosts(v: JobView, mem: Memory, now: number): Post[] {
     if (n < from) { mem.posted[key] = mem.posted[key] || now; continue; }
     if (mem.posted[key]) continue;
     const last = n === steps.length - 1;
-    add(key, last ? `${steps[n].text}. ${v.status}. ${clockLine(v)}`.replace(/\.\./g, ".").trim() : `${steps[n].text}.`, steps[n].text, last);
+    // The newest step is posted as the job's status, which already says what just happened.
+    add(key, last ? `${v.status}. ${clockLine(v)}`.replace(/\.\./g, ".").trim() : `${steps[n].text}.`, steps[n].text, last);
   }
   // A clock about to run out, for the person whose move it is.
   const c = v.clock;

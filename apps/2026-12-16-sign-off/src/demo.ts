@@ -62,7 +62,11 @@ const MENU_WORDS: Words = {
   checklist: ["Illustrated menu board, 60 × 90 cm", "Print-ready PDF"],
 };
 
-interface Event { stage?: Stage; label: string; at: number; run(d: Demo): Promise<void> }
+interface Event {
+  stage?: Stage; label: string; at: number; run(d: Demo): Promise<void>;
+  /** The job and phase this moment acts on; once that phase has passed (the viewer did it themselves), Skip ahead names the next moment instead. */
+  needs?: ["logo" | "menu", string];
+}
 
 export class Demo {
   chain = new FakeChain({ now: nov(16, 9), people: { [ANA]: 2, [MARCO]: 2, [INES]: 1, [LUCA]: 2 }, balances: { [MARCO]: PAS(1500), [INES]: PAS(600), [LUCA]: PAS(400) } });
@@ -99,35 +103,35 @@ export class Demo {
       d.focus = d.logo;
     } },
     { stage: "start", label: "Marco opens the link", at: utc(7, 13, 25), run: async (d) => { d.viewer = "marco"; d.focus = d.logo; } },
-    { stage: "locked", label: "Marco locks €600", at: utc(7, 13, 30), run: async (d) => {
+    { stage: "locked", label: "Marco locks €600", needs: ["logo", "open"], at: utc(7, 13, 30), run: async (d) => {
       if (await d.phase(d.logo) === "open") await d.lock(d.logo, MARCO, { name: "Marco Ferreira", tz: "America/Toronto" });
       d.viewer = "ana";
     } },
     { label: "Ana delivers the menu board to Ines", at: utc(9, 10), run: async (d) => {
       await d.deliverFor(d.menu);
     } },
-    { stage: "delivered", label: "Ana delivers three concepts", at: utc(11, 14), run: async (d) => {
+    { stage: "delivered", label: "Ana delivers three concepts", needs: ["logo", "locked"], at: utc(11, 14), run: async (d) => {
       if (await d.phase(d.logo) === "locked") await d.deliverFor(d.logo);
       d.viewer = "marco"; d.focus = d.logo;
     } },
-    { stage: "changes", label: "Marco asks for changes", at: utc(12, 14), run: async (d) => {
+    { stage: "changes", label: "Marco asks for changes", needs: ["logo", "delivered"], at: utc(12, 14), run: async (d) => {
       if (await d.phase(d.logo) === "delivered") d.chain.run(MARCO, { fn: "askChanges", id: d.logo });
       d.viewer = "ana"; d.focus = d.logo;
     } },
     { stage: "silence", label: "Ines's review time runs out", at: utc(14, 10), run: async (d) => { d.viewer = "ana"; d.focus = d.menu; } },
-    { label: "Ana collects €125 from Ines's job", at: utc(14, 10, 2), run: async (d) => {
+    { label: "Ana collects €125 from Ines's job", needs: ["menu", "delivered"], at: utc(14, 10, 2), run: async (d) => {
       if (await d.phase(d.menu) === "delivered") d.chain.run(ANA, { fn: "collect", id: d.menu, secret: toHex((await d.keys.secret(d.menu))!) });
       d.focus = d.logo;
     } },
-    { label: "Ana delivers the changes", at: utc(14, 15), run: async (d) => {
+    { label: "Ana delivers the changes", needs: ["logo", "changes"], at: utc(14, 15), run: async (d) => {
       if (await d.phase(d.logo) === "changes") await d.deliverFor(d.logo);
       d.viewer = "marco"; d.focus = d.logo;
     } },
-    { stage: "signed", label: "Marco signs off", at: utc(15, 17, 20), run: async (d) => {
+    { stage: "signed", label: "Marco signs off", needs: ["logo", "delivered"], at: utc(15, 17, 20), run: async (d) => {
       if (await d.phase(d.logo) === "delivered") d.chain.run(MARCO, { fn: "signOff", id: d.logo });
       d.viewer = "ana"; d.focus = d.logo;
     } },
-    { stage: "paid", label: "Ana collects €300", at: utc(15, 17, 22), run: async (d) => {
+    { stage: "paid", label: "Ana collects €300", needs: ["logo", "released"], at: utc(15, 17, 22), run: async (d) => {
       if (await d.phase(d.logo) === "released") d.chain.run(ANA, { fn: "collect", id: d.logo, secret: toHex((await d.keys.secret(d.logo))!) });
       d.viewer = "marco"; d.focus = d.logo;
     } },
@@ -151,12 +155,24 @@ export class Demo {
 
   /** What "Skip ahead" does next, if anything is left. */
   next(): { label: string; at: number } | null {
-    const e = this.events[this.step];
-    return e ? { label: e.label, at: e.at } : null;
+    for (let n = this.step; n < this.events.length; n++) {
+      const e = this.events[n];
+      if (e.needs && this.chain.phaseNow(this[e.needs[0]]) !== e.needs[1]) continue;
+      return { label: e.label, at: e.at };
+    }
+    return null;
   }
 
+  /** Plays up to and including the next moment that still applies. */
   async skip() {
-    if (this.step < this.events.length) await this.playTo(this.step);
+    let n = this.step;
+    while (n < this.events.length) {
+      const e = this.events[n];
+      if (!e.needs || this.chain.phaseNow(this[e.needs[0]]) === e.needs[1]) break;
+      n++;
+    }
+    if (n < this.events.length) await this.playTo(n);
+    else await this.playTo(this.events.length - 1);
   }
 
   onChange(f: () => void) { this.listeners.add(f); return () => this.listeners.delete(f); }

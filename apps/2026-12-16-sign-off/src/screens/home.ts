@@ -82,7 +82,8 @@ export class HomeScreen {
       const list = [...ids].sort((a, b) => b - a).slice(0, 12);
       if (!this.alive) return;
       if (!list.length) {
-        replace(rows, h("p.empty", "No jobs yet. Write one, or open a job link someone sent you."), h("a.btn.small.ink", { href: "#new" }, "Start a job"));
+        // Nothing to list: the page's own Start a job says the rest.
+        rows.closest<HTMLElement>(".your-jobs")!.hidden = true;
         return;
       }
       replace(rows, list.map(() => proofSkeleton()));

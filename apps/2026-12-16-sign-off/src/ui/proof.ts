@@ -84,7 +84,7 @@ export function proofPanel(v: JobView, now: number): HTMLElement {
       )
     : null;
 
-  const summary = `${head.label}: ${euros(head.amount)} of ${euros(j.amount)}. ${p.kickoff !== "open" && k > 0n ? `Kickoff ${euros(k)}: ${who(p.kickoff, "kickoff")}. ` : ""}Rest ${euros(rest)}: ${who(p.rest, "rest")}.`;
+  const summary = `${head.label}: ${euros(head.amount)} of ${euros(j.amount)}. ${k > 0n ? `Kickoff ${euros(k)}: ${who(p.kickoff, "kickoff")}. ` : ""}${k > 0n ? "Rest" : "All"} ${euros(rest)}: ${who(p.rest, "rest")}.`;
   return h("figure.proof", { dataset: { tone: v.tone, phase: j.phase } },
     h("span.crop.tl", { "aria-hidden": "true" }), h("span.crop.tr", { "aria-hidden": "true" }), h("span.crop.bl", { "aria-hidden": "true" }), h("span.crop.br", { "aria-hidden": "true" }),
     h("div.proof-head",

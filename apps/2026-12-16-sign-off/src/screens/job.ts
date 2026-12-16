@@ -359,7 +359,8 @@ export class JobScreen {
         store: { get: async <T>(k: string) => (mem.has(k) ? (JSON.parse(mem.get(k)!) as T) : null), set: async (k, val) => { mem.set(k, JSON.stringify(val)); } },
         tz: d.me.tz, nick: () => d.me.name,
         openPage: async () => { document.querySelector(".job-main")?.scrollIntoView({ behavior: "smooth", block: "start" }); },
-        remind: async (text, at) => { if (d.viewer === w) toast(`Reminder set for ${when(at, d.me.tz)}`, "info"); void text; },
+        // The worker schedules these quietly in the app; the demo has no notifications to show.
+        remind: async () => undefined,
         approveLine: "Demo: in the Polkadot app, this is where you'd approve it.",
       });
       chat.onPress = (a) => {
