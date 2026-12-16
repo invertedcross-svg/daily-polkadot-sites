@@ -67,7 +67,7 @@ contract SignOffTest is Test {
         t.items = 3;
         t.amount = AMOUNT;
         t.kickoffBps = 5000;
-        t.deliverBy = t0 + 4 days;
+        t.deliverBy = uint64(block.timestamp) + 4 days;
         t.rounds = 2;
         t.reviewDays = 5;
         t.turnaroundDays = 3;
