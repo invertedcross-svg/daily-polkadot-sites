@@ -3,8 +3,10 @@
 // the pUSD asset (id 50000413, 6 decimals), which is what contracts hold. Testnet only: the dev
 // keys are public and test CASH has no value. Reads tools/contracts/cash-request.json:
 //   { "to": "<ss58>", "amount": 0 }   amount is whole CASH, 0 to 20; 0 only shows balances.
-// When no dev account holds enough pUSD but one holds USDt, the tool mints pUSD from USDt
-// through the Psm pallet first (Paseo's peg: 1 USDt in, 1 pUSD out, less a small fee).
+// It buys the CASH with test PAS from the best-funded dev account through Asset Hub's PAS/pUSD
+// pool (AssetConversion; 10 PAS bought about 18 CASH on 16 Dec 2026), sending it straight to the
+// target, so the dev accounts' own CASH stays for smoke tests. If that fails, it falls back to a
+// dev account's CASH, then to minting from USDt through the Psm pallet.
 import { readFileSync } from "node:fs";
 import { connect, deployer, submitAndWatch, formatDispatchError, json } from "./lib.mjs";
 
@@ -56,6 +58,19 @@ try {
   if (to) console.log(`TARGET   ${to}  ${fmt(await asset(CASH, to), "CASH")}  ${pas(await free(to))}`);
   if (amount > 0n) {
     const need = amount * UNIT;
+    const native = { parents: 1, interior: { type: "Here", value: undefined } };
+    try {
+      const inPas = BigInt(await unsafe.apis.AssetConversionApi.quote_price_tokens_for_exact_tokens(native, loc(CASH), need, true) ?? 0n);
+      const max = (inPas * 11n) / 10n + 1n;
+      const payer = devs.filter((d) => d.pas > max + 20n * 10n ** 10n).sort((a, b) => (b.pas > a.pas ? 1 : -1))[0];
+      if (!inPas || !payer) throw new Error("no pool quote or no dev account with the PAS");
+      console.log(`Buying ${amount} CASH for at most ${pas(max)} from ${payer.name}, sent straight to ${to}…`);
+      const tx = unsafe.tx.AssetConversion.swap_tokens_for_exact_tokens({ path: [native, loc(CASH)], amount_out: need, amount_in_max: max, send_to: to, keep_alive: true });
+      await submit(tx, payer, "AssetConversion.swap_tokens_for_exact_tokens");
+      console.log(`SENT. ${to} now holds ${fmt(await asset(CASH, to), "CASH")}`);
+      client.destroy();
+      process.exit(0);
+    } catch (e) { console.log(`Swap didn't work (${e?.message ?? e}); trying the dev accounts' CASH.`); }
     let from = devs.filter((d) => d.cash >= need && d.pas > 10n ** 10n).sort((a, b) => (b.cash > a.cash ? 1 : -1))[0];
     if (!from) {
       // Mint pUSD from USDt through the peg, with 1 USDt to spare for the fee.
