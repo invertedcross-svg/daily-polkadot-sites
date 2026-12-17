@@ -66,6 +66,18 @@ for (const c of CHAINS) {
     }
     if (c.name === "Asset Hub") {
       // OpenGov on Asset Hub: are referenda and treasury spends really happening here?
+      // Does the personhood precompile answer a contract-style call? personhoodStatus(address, bytes32)
+      await check("personhood precompile dry run", async () => {
+        const { keccak_256 } = await import("@noble/hashes/sha3");
+        const sel = keccak_256(new TextEncoder().encode("personhoodStatus(address,bytes32)")).slice(0, 4);
+        const who = new Uint8Array(32); who.set(Array.from({ length: 20 }, (_, i) => i + 1), 12);
+        const ctx = keccak_256(new TextEncoder().encode("open-books-probe"));
+        const data = new Uint8Array(4 + 64); data.set(sel, 0); data.set(who, 4); data.set(ctx, 36);
+        const r = await un.apis.ReviveApi.call("5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY", "0x000000000000000000000000000000000a010000", 0n, undefined, undefined, data);
+        const ok = r.result.success;
+        const v = ok ? r.result.value : r.result.value;
+        return `selector 0x${Buffer.from(sel).toString("hex")} success=${ok} ${j(v).slice(0, 400)}`;
+      });
       await check("Referenda.ReferendumCount", async () => String(await un.query.Referenda.ReferendumCount.getValue()));
       await check("Referenda tracks", async () => (await un.constants.Referenda.Tracks()).map(([id, t]) => `${id}:${t.name}`).join(", "));
       await check("latest referenda", async () => {
