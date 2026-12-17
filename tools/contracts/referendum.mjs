@@ -36,7 +36,8 @@ const has = (hay, needle) => {
   }
   return false;
 };
-const bytesOf = (v) => (v instanceof Uint8Array ? v : v?.asBytes ? v.asBytes() : null);
+const bytesOf = (v) => (v instanceof Uint8Array ? v : v?.asBytes ? v.asBytes() : typeof v === "string" && /^0x/.test(v) ? fromHex(v) : null);
+const enc = async (tx) => bytesOf(await tx.getEncodedData());
 
 async function proposalBytes(p) {
   if (p.type === "Inline") return bytesOf(p.value);
@@ -61,10 +62,10 @@ try {
   console.log(`Alice ${alice.ss58}: free ${json((await un.query.System.Account.getValue(alice.ss58)).data.free)} planck PAS`);
   console.log(`Referenda.SubmissionDeposit ${json(await un.constants.Referenda.SubmissionDeposit())}`);
   const tracks = await un.constants.Referenda.Tracks();
-  console.log("Tracks: " + tracks.map(([id, t]) => `${id}:${t.name}`).join(", "));
+  console.log("Tracks: " + tracks.map(([id, t]) => `${id}:${String(t.name).trim()}`).join(", "));
 
   // Where pallet-assets sits in this runtime, from the first byte of an encoded Assets call.
-  const assetsIndex = (await un.tx.Assets.transfer_keep_alive({ id: Number(CASH_ID), target: { type: "Id", value: alice.ss58 }, amount: 1n }).getEncodedData()).asBytes()[0];
+  const assetsIndex = (await enc(un.tx.Assets.transfer_keep_alive({ id: Number(CASH_ID), target: { type: "Id", value: alice.ss58 }, amount: 1n })))[0];
   console.log(`pallet-assets index ${assetsIndex}`);
 
   let found = await findExisting();
@@ -84,7 +85,7 @@ try {
     for (const [v, asset, ben] of shapes) {
       try {
         const tx = un.tx.Treasury.spend({ asset_kind: { type: v, value: asset }, amount, beneficiary: { type: v, value: ben }, valid_from: undefined });
-        call = { tx, bytes: (await tx.getEncodedData()).asBytes(), v };
+        call = { tx, bytes: await enc(tx), v };
         break;
       } catch (e) { console.log(`Treasury.spend in XCM ${v}: ${String(e?.message ?? e).slice(0, 200)}`); }
     }
@@ -105,7 +106,7 @@ try {
     }
 
     // Origin: the smallest spender track this runtime has.
-    const names = tracks.map(([, t]) => String(t.name));
+    const names = tracks.map(([, t]) => String(t.name).trim());
     const order = ["small_spender", "medium_spender", "big_spender", "treasurer"].filter((n) => names.includes(n));
     if (!order.length) fail("No spender track on this chain.");
     let sent = false;
@@ -113,7 +114,7 @@ try {
       const variant = name.split("_").map((w) => w[0].toUpperCase() + w.slice(1)).join("");
       try {
         const tx = un.tx.Referenda.submit({ proposal_origin: { type: "Origins", value: { type: variant, value: undefined } }, proposal, enactment_moment: { type: "After", value: 10 } });
-        await tx.getEncodedData();
+        await enc(tx);
         console.log(`Submitting on track ${name} (origin ${variant})…`);
         const res = await submitAndWatch(tx, alice.signer, { waitFor: "finalized" });
         if (!res.ok) fail("Referenda.submit failed: " + json(res.error));
