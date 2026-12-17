@@ -278,7 +278,7 @@ export class FundScreen {
       r.link ? h("p.req-link", h("a", { href: r.link, target: "_blank", rel: "noopener noreferrer" }, "What it's for (link)")) : null,
       h("ul.marks", { "aria-label": "Curators' marks" },
         f.info.curators.map((c, i) => h("li.mark", { class: ms[i] }, h("span.dot", { "aria-hidden": "true" }), `${this.first(c)}: ${ms[i] === "signed" ? "signed" : ms[i] === "refused" ? "said no" : c === r.payee ? "can't sign (it's theirs)" : "not yet"}`))),
-      isOpen ? h("p.need", this.needWords(f, r), r.expiresAt > now ? ` Closes ${when(r.expiresAt, now)} if unsigned.` : "") : null,
+      isOpen ? h("p.need", this.needWords(f, r), r.expiresAt > now ? ` Closes ${when(r.expiresAt, now)} if unsigned.` : "", " Curators also get it in the fund's room in Chats, in the Polkadot app.") : null,
       why,
       acts.length ? h("div.req-acts", acts) : null,
     );
@@ -414,7 +414,7 @@ export class FundScreen {
         const why = askProblem(f, preview.line, units, purpose.value.trim(), link.value.trim(), isCurator);
         if (why) throw new ChainError(why === "BadRequest" && !purpose.value.trim() ? "Say what the money is for, in a line voters can read." : ERROR_WORDS[why] ?? why, why);
         await this.send({ fn: "ask", line: preview.line, amount: units, purpose: purpose.value.trim(), link: link.value.trim() }, status);
-        toast(`Asked for ${dollars(units)} from ${f.lines[preview.line].name}`, "ok");
+        toast(`Asked for ${dollars(units)} from ${f.lines[preview.line].name}. The curators get it in the fund's room in Chats.`, "ok");
       },
     });
     this.tab = "open";

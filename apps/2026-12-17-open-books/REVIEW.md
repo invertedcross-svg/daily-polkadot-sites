@@ -105,6 +105,8 @@ Smaller things I saw straight away:
 
 Verdict: not yet: gate 4 (phone first) and gate 5 (no in-app proof) fail; toy tests 4 and 8 fail; every score is under 4 (product clarity 3, visual craft 3, interaction quality 3, accessibility 3, performance 3, robustness 3, depth of Polkadot use 3, app integration 2).
 
+After round 2 the builder changed: on a phone, a curator with a request waiting now sees it right under the fund's name, above the budget sheet; the sample bar is no longer pinned and its four moments are named pills ("Kemi asks", "Ana signs", "Tomasz signs and pays", "What voters see") that scroll sideways, with a 44px role picker; budget lines are denser, with 12px bars; small text is 14px or more; in the ask sheet the line picker is compact rows and the Ask button stays pinned at the bottom of the sheet; "Open the fund" is gone from the header on fund pages; when the fund holds less than its lines have left, the headline is what it can pay now ("$0.50 can be paid now", with "$1,998.50 of $2,000 not yet spent" under it); a waiting request and the toast after asking say the curators also get it in the fund's room in Chats; the home hero and the README heroes are new crops of the live site with no sample panel and no scrollbar. Not changed: there is no button that opens the room, because the app's host API offers no link to a room that the builder could find; the Paseo fund still has test-account curators, $0.50 in it and no referendum, because funding it more and submitting a referendum wait for the owner's yes; the in-app capture is still to come.
+
 ### Round 1, Thu 17 Dec 2026 (fresh reviewer, on the live build from 0f34777; headings demoted to fit this file, words as written)
 
 #### Open Books: final review (17 Dec 2026)
@@ -312,7 +314,7 @@ Not yet proven. The fund's room runs from the same code (`src/worker/bot.ts`, `s
 - `quality.json`: eight states including the demo stages, the ask and sign sheets and a broken link. Done; all 32 screenshots (phone and desktop, light and dark) had no overflow, console error or serious axe issue.
 - Interaction: in-page sheets that name the outcome, no `window.confirm`, transform and opacity motion only, reduced motion honoured, 44px targets. Done.
 - Transaction UX: review sheets with what the call does, the line, the amount, what becomes public and that it can't be undone; status words through approval, sending and confirming; plain-words errors that say whether anything was sent. Done.
-- Space: one column on phones with a sticky action bar that carries the curator's Sign when one is waiting; on desktop the budget sheet beside the requests. Done.
+- Space: one column on phones, with the request waiting for you first and a sticky action bar that carries the curator's Sign; the sample bar scrolls away with the page; on desktop the budget sheet beside the requests. Done.
 - Accessibility: landmarks, `<dialog>` sheets with focus in and back, labelled controls, tabs with arrow keys, each bar with a text label. Done.
 - Contract: no owner or admin, custom errors mapped to words, events for every change, bounded loops, views for other sites listed in `ECOSYSTEM.md`. Done; deployed with a smoke round.
 - Product chat: posts each change once, numbered options for every next step, a confirm before the signature that pays, typed messages answered, "Open the fund" to the page. Done in code; unproven in the app.
@@ -324,7 +326,7 @@ Not yet proven. The fund's room runs from the same code (`src/worker/bot.ts`, `s
 
 Checked live on Paseo (open-books-dec17.paseo.li) through the dot.li browser bar, signed out, in a 500px phone window and a 1280px desktop window, light theme. The Quality checks run adds 390px and desktop shots in light and dark with overflow, console and axe checks.
 
-- **First screen:** "Public money, on an open budget sheet" with "Open the Paseo fund" and "See a sample fund" on a phone, the sample fund page as the hero, and "Open the fund" in the header. On the fund page the budget sheet comes straight after the fund's name, and a curator with a request to sign sees "Sign Kemi's $400" in the sticky bar (checked live on 1.0.2 at 500px and 1280px).
+- **First screen:** "Public money, on an open budget sheet" with "Open the Paseo fund" and "See a sample fund" on a phone, and a clean crop of the sample fund as the hero. On the fund page a curator with a request waiting sees it straight after the fund's name, with "Sign Kemi's $400" in the sticky bar; everyone else gets the budget sheet next (checked live on 1.0.4 at 500px and 1280px).
 - **Real content everywhere:** the sample is the PRODUCT.md fund (Ana, Tomasz, Joy, Kemi, Rafael; Lagos workshops, translations); empty states say what will appear ("Nothing is waiting for a signature.", "No referendum names this fund yet").
 - **Numbers:** dollars with grouping ("$54,900 left of $60,000"), relative times ("Closes in 30 days if unsigned", "just now"), plural forms ("2 of 3 curators sign", "Waiting (1)").
 - **Motion:** the dashed slice appears as an amount is typed in the ask sheet (amount first, then the line; Ask stays off until the request is complete), and the bars change width over 260ms after a payout; reduced motion is honoured in CSS. Not checked frame by frame.

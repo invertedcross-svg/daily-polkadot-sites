@@ -6,7 +6,7 @@ Live on Paseo: [open-books-dec17.paseo.li](https://open-books-dec17.paseo.li) ·
 
 | The sample fund on a phone | Kemi asking to be paid, with the line it would leave |
 |---|---|
-| ![The sample fund as Ana, a curator: the budget sheet with $400 waiting on Workshops, and a Sign Kemi's $400 button at the bottom](public/hero/fund-phone.png) | ![The ask sheet: Workshops chosen, $400 typed, and a dashed slice on the Workshops bar showing $4,400 left after this](public/hero/ask-phone.png) |
+| ![The sample fund as Ana, a curator: Kemi's $400 request for two workshops waits above the budget sheet, with a Sign Kemi's $400 button pinned at the bottom](public/hero/fund-phone.png) | ![The ask sheet as Kemi: $400 typed, Workshops chosen with a dashed slice showing $4,400 left after this, and the Ask button pinned at the bottom](public/hero/ask-phone.png) |
 
 | On a desktop, Ana about to sign Kemi's request |
 |---|

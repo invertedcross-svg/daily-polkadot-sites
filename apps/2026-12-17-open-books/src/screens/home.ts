@@ -11,7 +11,7 @@ export class HomeScreen {
 
   async start() {
     const hero = h("figure.hero-shot",
-      h("img", { src: "./hero/fund-phone.png", alt: "The Open Books fund page on a phone: a budget sheet whose lines drain as payouts are signed, and a request waiting for its second signature.", width: 500, height: 900, decoding: "async", onerror: (e: Event) => { ((e.target as HTMLElement).closest("figure") as HTMLElement).hidden = true; } }),
+      h("img", { src: "./hero/fund-phone.png", alt: "The Open Books fund page on a phone, as a curator: Kemi's $400 request for two workshops waits for signatures above the budget sheet, with a Sign Kemi's $400 button at the bottom.", width: 485, height: 840, decoding: "async", onerror: (e: Event) => { ((e.target as HTMLElement).closest("figure") as HTMLElement).hidden = true; } }),
     );
     replace(this.main,
       h("section.page.home",
