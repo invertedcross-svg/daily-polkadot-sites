@@ -28,6 +28,33 @@ const un = client.getUnsafeApi();
 const alice = deployer("Alice");
 const fail = (m) => { console.error(m); client.destroy(); process.exit(1); };
 
+
+let _builder = null;
+async function runtimeCodec(pallet, name) {
+  if (!_builder) {
+    const { decAnyMetadata, unifyMetadata } = await import("@polkadot-api/substrate-bindings");
+    const { getLookupFn, getDynamicBuilder } = await import("@polkadot-api/metadata-builders");
+    const md = unifyMetadata(decAnyMetadata(fromHex(await client._request("state_getMetadata", []))));
+    const lookup = getLookupFn(md);
+    _builder = { md, lookup, b: getDynamicBuilder(lookup) };
+  }
+  const built = _builder.b.buildCall(pallet, name);
+  const p = _builder.md.pallets.find((x) => x.name === pallet);
+  const fields = _builder.lookup(p.calls.type ?? p.calls).value[name].value ?? {};
+  return { ...built, fields };
+}
+const shape = (e, d = 0) => {
+  if (!e || d > 3) return "…";
+  if (e.type === "lookupEntry") return shape(e.value, d);
+  if (e.type === "struct") return `{ ${Object.entries(e.value).map(([k, v]) => `${k}: ${shape(v, d + 1)}`).join(", ")} }`;
+  if (e.type === "enum") return `enum{ ${Object.entries(e.value).map(([k, v]) => k + (v.type === "void" ? "" : `(${shape(v, d + 1)})`)).join(" | ").slice(0, 900)} }`;
+  if (e.type === "array") return `[${shape(e.value, d + 1)}; ${e.len}]`;
+  if (e.type === "sequence") return `Vec<${shape(e.value, d + 1)}>`;
+  if (e.type === "option") return `Option<${shape(e.value, d + 1)}>`;
+  if (e.type === "tuple") return `(${e.value.map((x) => shape(x, d + 1)).join(", ")})`;
+  return e.value ?? e.type;
+};
+
 const has = (hay, needle) => {
   outer: for (let i = 0; i + needle.length <= hay.length; i++) {
     for (let j = 0; j < needle.length; j++) if (hay[i + j] !== needle[j]) continue outer;
@@ -146,17 +173,31 @@ try {
     let sent = false;
     for (const name of order) {
       const variant = name.split("_").map((w) => w[0].toUpperCase() + w.slice(1)).join("");
+      const args = { proposal_origin: { type: "Origins", value: { type: variant, value: undefined } }, proposal, enactment_moment: { type: "After", value: 10 } };
+      let tx;
       try {
-        const tx = un.tx.Referenda.submit({ proposal_origin: { type: "Origins", value: { type: variant, value: undefined } }, proposal, enactment_moment: { type: "After", value: 10 } });
+        tx = un.tx.Referenda.submit(args);
         await enc(tx);
-        console.log(`Submitting on track ${name} (origin ${variant})…`);
-        const res = await submitAndWatch(tx, alice.signer, { waitFor: "finalized" });
-        if (!res.ok) fail("Referenda.submit failed: " + json(res.error));
-        if (!res.value.ok) fail("Referenda.submit dispatch failed: " + formatDispatchError(res.value.dispatchError));
-        console.log(`Submitted in block ${res.value.block?.number} (${res.value.block?.hash}).`);
-        sent = true;
-        break;
-      } catch (e) { console.log(`origin ${variant}: ${String(e?.message ?? e).slice(0, 200)}`); }
+      } catch (e) {
+        console.log(`origin ${variant} (unsafe api): ${String(e?.message ?? e).slice(0, 160)}`);
+        try {
+          const c = await runtimeCodec("Referenda", "submit");
+          const bytes = new Uint8Array([...c.location, ...c.codec.enc(args)]);
+          tx = await un.txFromCallData(toHex(bytes));
+          console.log(`Referenda.submit built with the runtime codec: ${toHex(bytes)}`);
+        } catch (e2) {
+          console.log(`origin ${variant} (runtime codec): ${String(e2?.message ?? e2).slice(0, 300)}`);
+          try { const c = await runtimeCodec("Referenda", "submit"); for (const [k, t] of Object.entries(c.fields)) console.log(`  ${k}: ${shape(t).slice(0, 1200)}`); } catch (e3) { console.log("shape: " + e3?.message); }
+          continue;
+        }
+      }
+      console.log(`Submitting on track ${name} (origin ${variant})…`);
+      const res = await submitAndWatch(tx, alice.signer, { waitFor: "finalized" });
+      if (!res.ok) fail("Referenda.submit failed: " + json(res.error));
+      if (!res.value.ok) fail("Referenda.submit dispatch failed: " + formatDispatchError(res.value.dispatchError));
+      console.log(`Submitted in block ${res.value.block?.number} (${res.value.block?.hash}).`);
+      sent = true;
+      break;
     }
     if (!sent) fail("Referenda.submit could not be sent on any spender track.");
     found = await findExisting();
