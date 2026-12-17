@@ -1,0 +1,16 @@
+{
+  "network": "paseo-next-v2",
+  "rpc": "wss://paseo-asset-hub-next-rpc.polkadot.io",
+  "contracts": {
+    "OpenBooks": {
+      "address": "0x4ceac36f136faa35f1b346dfc8c15efdd2121651",
+      "block": 4545151,
+      "blockHash": "0xd8140692f0aaf2e1439787aad21cd26b825d5b0c0e4da7d02ec39823b3a63db6",
+      "txHash": "0x69b199318d8985f05fec70f75da4c9e18b83c5082df6190a4dc7bdbb9a47bc5c",
+      "deployer": "0x9621dde636de098b43efb0fa9b61facfe328f99d",
+      "salt": "0x369a08b10f61a7c6f2a32fe33db00a424abd8ef70ed01eb33d4ccf2f563d55f1",
+      "solc": "0.8.28+commit.7893614a.Emscripten.clang",
+      "deployedAt": "2026-12-17T16:59:02.961Z"
+    }
+  }
+}
