@@ -6,7 +6,7 @@ export default {
   description: "Spend a fund that OpenGov voted for the way voters were promised: budget lines fixed before the vote, two different real people sign every payout from Chats, and anyone can see every line drain.",
   icon: { path: "./icon.png", format: "png" },
   executables: [
-    { kind: "app", path: "./dist", appVersion: [1, 0, 0] },
-    { kind: "worker", path: "./dist-worker", appVersion: [1, 0, 0], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
+    { kind: "app", path: "./dist", appVersion: [1, 0, 1] },
+    { kind: "worker", path: "./dist-worker", appVersion: [1, 0, 1], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
   ],
 };
