@@ -52,6 +52,8 @@ export interface RefProposal {
   afterFund: boolean | null;
   amount: bigint | null; // from a decoded Treasury.spend, when it could be decoded
   call: string | null; // "Treasury.spend", "Utility.batch_all", ...
+  /** An ongoing referendum has had its decision deposit placed and is in its voting period; null when not ongoing. */
+  deciding?: boolean | null;
 }
 
 export interface TreasurySpend { index: number; amount: bigint | null; status: string }

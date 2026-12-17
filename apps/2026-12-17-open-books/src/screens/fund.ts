@@ -184,10 +184,13 @@ export class FundScreen {
     if (r && r.namesFund) {
       const amount = r.amount !== null ? `${dollars(r.amount)} for this fund's account` : "money for this fund's account";
       const order = r.afterFund === true ? "It was submitted after these budget lines were fixed, so voters saw these lines." : r.afterFund === false ? "It was submitted before this fund existed, so it can't have shown these lines." : "";
+      const waiting = r.status === "ongoing" && r.deciding === false;
+      const noVotes = r.ayes === 0n && (r.nays ?? 0n) === 0n;
       return box(r.status === "approved" ? "ok" : r.status === "ongoing" ? "live" : "warn",
-        `Referendum #${r.index}: ${REF_WORDS[r.status]}`,
+        `Referendum #${r.index}: ${waiting ? "submitted, not yet up for a vote" : REF_WORDS[r.status]}`,
         h("p", `Its proposal pays ${amount}${r.call ? ` (${r.call})` : ""}. ${order}`),
-        r.ayes !== null ? h("p.small", `${r.status === "ongoing" ? "Votes so far" : "Final vote"}: ${r.ayes > (r.nays ?? 0n) ? "more aye than nay" : "more nay than aye"}.`) : null,
+        waiting ? h("p.small", "Voting starts once someone places its decision deposit. Without one, it times out and pays nothing.") : null,
+        r.ayes !== null && !noVotes ? h("p.small", `${r.status === "ongoing" ? "Votes so far" : "Final vote"}: ${r.ayes > (r.nays ?? 0n) ? "more aye than nay" : r.ayes === r.nays ? "aye and nay level" : "more nay than aye"}.`) : r.status === "ongoing" && !waiting ? h("p.small", "No votes yet.") : null,
         spends, looked);
     }
     if (g.noted) {

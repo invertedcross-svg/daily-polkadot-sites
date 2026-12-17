@@ -124,9 +124,10 @@ export async function readReferendum(r: GovReader, index: number, h160: string, 
     base.ended = Array.isArray(v) ? Number(v[0]) : typeof v === "number" ? v : null;
     return base;
   }
-  const o = info.value as { track: number; proposal: { type: string; value: unknown }; submitted: number; tally?: { ayes: bigint; nays: bigint } };
+  const o = info.value as { track: number; proposal: { type: string; value: unknown }; submitted: number; tally?: { ayes: bigint; nays: bigint }; deciding?: unknown; decision_deposit?: unknown };
   base.track = Number(o.track);
   base.submitted = Number(o.submitted);
+  base.deciding = o.deciding != null;
   base.ayes = o.tally ? BigInt(o.tally.ayes) : null;
   base.nays = o.tally ? BigInt(o.tally.nays) : null;
   base.afterFund = clock ? submittedAfter(base.submitted, clock) : createdBlock > 0 ? base.submitted >= createdBlock : null;
