@@ -4,6 +4,162 @@ The builder's evidence for each bar, then the independent reviewer's verdicts. T
 
 ## Independent review
 
+### Round 3, Thu 17 Dec 2026 (fresh reviewer, the last round allowed, on the live build from 1aed37e with the source at e7aaf2f; headings demoted to fit this file, words as written)
+
+#### Open Books: final review (17 Dec 2026, round 3)
+
+What I looked at: the six screenshots in `/mnt/project-files/open-books-review/` (phone at 500×900 inside dot.li, light scheme only; desktop at 1280×900), the README with its three hero images, then PRODUCT.md, REVIEW.md, DESIGN.md, `docs/review-prompt.md` and RECIPE.md's toy tests. I checked some claims against `src/` and `contracts/`.
+
+What I could not check:
+- **The live site.** It is blocked from my network, so the screenshots are my only view of it.
+- **Dark mode.** I saw no dark screenshots, so nothing below covers it.
+- **The in-app proof.** `proof/` is an empty folder.
+- **The newest build.** The screenshots seem to be of build 1.0.4. The source is 1.0.5, which adds the sentence "Curators also get it in the fund's room in Chats" to each waiting request. That sentence appears in no screenshot.
+
+##### Step 1: first impression (before reading the builder's notes)
+
+**What it's for:** a public ledger for a program that Polkadot OpenGov paid for. The budget lines are fixed before the vote. Someone who did the work asks for money from one line, two of three curators sign, and anyone can watch the lines go down.
+
+**Who would use it:**
+- the curators of a small OpenGov-funded program;
+- the people those curators pay;
+- the voters who want to check on them.
+
+**Would I use it?** As a curator, yes: it replaces a multisig tool, a Telegram thread of "can you sign?" and a spreadsheet. As a voter I'd open it before a renewal vote. Anyone outside Polkadot governance will never meet it, which is fine because it isn't for them.
+
+**The first thing that looks worse than the reference apps** is the **"Ask to be paid" sheet** (`ask-sheet-phone.png`):
+- **The line picker is a column of five bordered boxes,** each about 57px tall, each with its own full-width progress bar. That is five cards inside a sheet.
+- **"What it's for" is a required field, and it is below the fold.** Its text box is cut in half behind the pinned Ask bar, so the field you still have to fill is the one you can't see.
+- **The "held" preview looks broken.** On the selected Workshops row, the amount being asked shows as a dashed rectangle drawn over the bar. On the fund screen the same idea is an amber hatch.
+- **The comparison:** Monzo's "Pay" and YNAB's "Assign" each put one amount, one compact picker and one field on a single screen. This sheet reads as a long web form.
+
+Other things that look wrong straight away:
+- **Sample fund on a phone (`sample-fund-phone.png`): two primary "Sign" buttons are on screen at once.** The request card has a filled green "Sign" and a "Say no", and the sticky bar has a filled green "Sign Kemi's $400" and "Ask to be paid". That is four actions and two identical primaries in one view.
+- **The request card repeats itself:**
+  - "0 of 2 signed, 2 more to pay" says one fact twice.
+  - "2 of 3 curators sign" repeats the rule printed three lines above it.
+  - The link text is literally "What it's for (link)".
+- **The header still says "Open the fund" on the sample fund page,** and on desktop too. You are already looking at a fund, and the button really goes to a different one, the Paseo fund. `src/app.ts` hides it on `#fund` routes but not on `#demo`.
+- **Home (`home-phone.png`):**
+  - It has three calls to action for two places: "Open the fund" in the header, "Open the Paseo fund" and "See a sample fund".
+  - The hero is a screenshot of the phone inside the phone. Its text is about 10px, it repeats the header with its own "Open the fund" pill, and the fold cuts it off mid-card.
+  - The main button sits at about y=510 of 900, mid-screen, with no sticky bar.
+- **The real Paseo fund (`paseo-fund-phone.png`):**
+  - The first screen is mostly disclaimers: three "(test account)" chips taking two rows, a four-line paragraph that ends "signing doesn't require a verified person", and an amber box saying the fund holds $0.50.
+  - Nothing is waiting, and nothing on screen shows a payout happening.
+  - It reads as a test harness, not a fund.
+- **Desktop sample (`sample-fund-desktop.png`):** the request card's "Sign" button is half hidden under the sticky bottom bar. Faint budget-sheet content also shows through the bar. To the right of the fund's title and rule, about 500px is empty.
+
+##### Step 3: gates, the owner's points and the toy tests
+
+**Gate 4, phone first: fail.** It is clearly better than round 2, but it still doesn't sit comfortably next to YNAB, Monzo or Splitwise.
+
+What is better:
+- On Ana's fund screen, the waiting request now comes before the budget.
+- The sample bar is no longer pinned.
+- The sticky action bar is in thumb reach.
+
+What still fails:
+- **Two primary actions on one screen:** the card's "Sign" and the bar's "Sign Kemi's $400" (see Step 1).
+- **The ask sheet is still a column of bordered cards in a sheet,** and its required field is off screen.
+- **Budget lines are still heavy blocks:** about 80px each (name, figure, bar, then a row of figures under it), all inside one big rounded card. YNAB's category rows are about half that height.
+- **The home hero is decoration that is too small to read.**
+- **On the real fund, the first screen is disclaimers rather than the product.**
+- **The `.tag` "curator pay" label is 0.72rem (about 11.5px).** That is under the 14px floor the builder says was applied.
+
+**Gate 5, chat in the app: fail.**
+- No capture exists; `proof/` is empty, and the README says "A capture from inside the Polkadot app is still to come."
+- REVIEW.md's "Untested" section lists the worker, room registration, signing from the room and the app's approval prompt as never run in the app.
+- `src/worker/main.ts` tries several "shapes" of `registerRoom`, which suggests the builder is guessing at the host API.
+- Even in code, the room covers only half the core flow. Curators can sign or say no there, but the person asking (Kemi) cannot ask from the chat; asking needs the page.
+- On the page, the chat is a sentence ("Curators also get it in the fund's room in Chats"), not a way to get there.
+
+**Gate 6, explained: pass, narrowly.**
+- The home screen's "For programs paid by Polkadot OpenGov / Public money, on an open budget sheet" and its three bullets tell a Polkadot person what this is in ten seconds.
+- The README's "Why it's useful" is concrete and sourced.
+- The heroes are real captures of the live sample.
+
+Weaknesses:
+- The main phone hero (`public/hero/fund-phone.png`) is a mid-scroll crop. Its first line is "2 of 3 curators sign each payout…", there is no fund name or title, and the header shows the confusing "Open the fund".
+- No hero shows the chat. Yet the README's headline line says "two different real people sign every payout from the Polkadot app's Chats".
+- "Curators", "CASH" and "Paseo" go unexplained for a stranger.
+
+**The owner's points on Fair Shake:**
+
+| Her point | Fixed? | Why |
+|---|---|---|
+| UI on mobile | Not yet | It is no longer a squeezed desktop layout, but it has duplicate primaries, a ask sheet built like a long form, heavy line blocks and a home hero that is a phone in a phone. |
+| Real purpose | Fixed | Curators paying themselves, reports months late and nobody able to check spending against the budget. The forum quotes are dated and specific, and the contract enforces the rules rather than describing them. |
+| Chat integration | Not fixed | Nothing shows the room. The page can't take anyone there, and payees can't use it at all. |
+| Hero screenshots | Partly | They are real, but none shows the chat or a real payout, and the lead phone image has no title on screen. |
+| Why it's useful | Fixed | The README and the home bullets make the case plainly. |
+| Creativity | Mostly fixed | It is a new shape (civic). The budget sheet with a held slice, and personhood used to stop someone signing their own pay from a second account, are real ideas. The interface itself is still a conventional list-and-form web page. |
+
+**Toy tests that fail:**
+- **4, the demo is the product: fail.** On the real Paseo fund:
+  - the curators are Alice, Bob and Charlie, dev accounts that no visitor holds, so a stranger can ask but nobody real can sign;
+  - personhood is off for the fund;
+  - no referendum names the fund;
+  - it holds $0.50;
+  - its two settled payouts came from the deploy's smoke script;
+  - signing through the Polkadot app has never been tried.
+
+  The only place to see "two people sign and the line goes down" is `#demo`.
+- **8, it ignores the app: fail on evidence.** The room, reminders, host storage and `navigateTo` are written, but nothing shows any of them working inside the app. From the screenshots, the browser tab and the app can't be told apart.
+- **3, the Polkadot part is a token: passes in code, but is at risk on the live site.**
+  - In code it is real: the contract calls the personhood precompile on `ask` and `sign`, with `SelfSign`, `SameHuman` and `NotAPerson`; `governance.ts` decodes referenda, preimages and treasury spends.
+  - Live, personhood is switched off, and the governance read finds nothing ("No referendum names this fund yet"). A visitor sees both only as text.
+
+**Toy tests that pass:**
+- 1: the contract holds CASH and enforces line limits, holds, expiry and self-payment.
+- 2: the core moment needs a payee and two curators.
+- 5: there is a fuzz test and fast-check properties that no line is ever overspent.
+- 6: requests arrive weekly, with a reminder three days before one expires.
+- 7: it has its own type and palette, and desktop is a real two-column layout.
+
+##### Step 4: scores
+
+| Criterion | Score | Evidence |
+|---|---|---|
+| Product clarity | 3 | The home headline and README are clear. But the sample fund's header says "Open the fund" while you're in one, the lead hero has no title on screen, and the real fund's first screen is mostly "(test account)" chips and disclaimers. |
+| Visual craft | 3 | The look is distinct and calm: Newsreader with Plex, bottle green, an amber hatch. But it uses two different visuals for held money (a hatch on the fund screen, a dashed box in the sheet), heavy 80px line blocks inside a big card, five boxed rows in the ask sheet, and a phone-in-a-phone hero cut off by the fold. |
+| Interaction quality | 3 | The sticky bar's primary is role-aware, and sheets name the outcome. But two "Sign" primaries show at once, the ask sheet's required field is hidden behind its pinned button, and there is no path from the page into the chat where the README says signing happens. |
+| Accessibility | 3 | It uses `<dialog>` sheets, tabs that work with arrow keys, labelled bars and a 14px text floor. But the `.tag` is about 11.5px, I couldn't see dark mode, and the axe pass is claimed in CI but not shown to me. |
+| Performance | 3 | There is no framework and the chain client loads after first paint, but nothing was measured. Two web fonts load on first view. |
+| Robustness | 3 | It keeps stale figures with the time they were read, has a broken-link page, and chat options can't act on a stale request. It has 20 Foundry tests and a smoke round on Paseo. But every path through the real app (signer, room, notifications, a real verified person) is untested, and the worker guesses at the host API's shape. |
+| Depth of Polkadot use | 3 | The code is deep: a contract holding CASH, personhood deciding who may sign, and referenda and treasury spends read and matched to the fund. Live, personhood is off, no referendum exists and $0.50 is held, so none of it can be seen working. |
+| App integration | 2 | A room per fund, numbered options, reminders and host storage are written, but none has been seen in the app. Payees can't use the room, and the page only mentions Chats in a sentence. |
+
+##### Step 5: the three changes that would help most, in order
+
+1. **Prove the room and make it the main path.**
+   - Open the test fund's room in the Polkadot app. Show a request arriving with what's left on its line, two people replying 1, and the app's approval prompt. Save it as `proof/app-chat.*`.
+   - Lead the README and the home screen with that capture, instead of the phone-in-a-phone.
+   - Let a payee ask from the room as well, for example "ask 400 workshops Lagos workshop".
+   - If `navigateTo` can't open a room, say in the toast exactly where the room is in Chats.
+
+   Until this exists, gate 5, toy test 8 and app integration cannot pass.
+
+2. **Make the Paseo fund a real fund.**
+   - Use curators who are real people verified in the app, with personhood switched on.
+   - Put enough CASH in it to pay a realistic request.
+   - With the owner's yes, submit a Paseo referendum whose treasury spend names the fund, so the governance panel reads something real.
+   - Run one real request through to "paid", signed in the app.
+
+   Then the real fund, not `#demo`, can show the core moment, which clears toy test 4 and lifts depth and robustness.
+
+3. **Finish the phone screens to reference-app standard.**
+   - **Fund screen:** keep one primary per screen. When the sticky bar carries "Sign Kemi's $400", make the card's Sign and Say no quiet, or drop them. Cut the repeated rule line and "(link)". Turn budget lines into YNAB-density rows of about 48px: name, bold figure left, thin bar, with paid and approved shown on tap.
+   - **Ask sheet:** make the line picker a plain radio list with no bars, except on the chosen line. Move "What it's for" above it, or collapse the list after a pick, so the required field is visible.
+   - **Held money:** use one visual for it everywhere.
+   - **Home:** keep one call to action. Replace the nested-phone hero with a legible crop of a request and its line.
+   - **Header:** remove "Open the fund" from the sample, or rename it to "Open the real fund".
+   - **Desktop:** pad above the sticky bar so it never covers a card's buttons.
+
+Verdict: not yet: gate 4 (phone first) and gate 5 (no in-app chat proof) fail; toy tests 4 (the demo is the product) and 8 (ignores the app, unproven) fail; every score is under 4 (product clarity 3, visual craft 3, interaction quality 3, accessibility 3, performance 3, robustness 3, depth of Polkadot use 3, app integration 2).
+
+After round 3, the last round allowed, the builder changed: when the sticky bar carries a curator's "Sign Kemi's $400", the same request's Sign button on the card is quiet, so there is one primary on screen; the card's link reads "Read what it's for"; "Open the fund" is gone from the header on the sample too; the "curator pay" tag is 14px; in the ask sheet "What it's for" now comes before the line picker, so the required field is on the first screen. Not changed, because each needs the owner: the in-app capture of the room; real verified curators, more CASH and a Paseo referendum for the test fund. Not attempted today: asking from the room, denser budget rows and a new home hero.
+
 ### Round 2, Thu 17 Dec 2026 (fresh reviewer, on the live build from 3f385ce; headings demoted to fit this file, words as written)
 
 #### Open Books: final review (17 Dec 2026)

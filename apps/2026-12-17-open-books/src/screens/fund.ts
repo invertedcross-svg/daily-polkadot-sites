@@ -262,7 +262,8 @@ export class FundScreen {
     const can = this.me ? curatorCan(f, r, this.me, now) : null;
     const acts: HTMLElement[] = [];
     const isOpen = r.state === "open" && now <= r.expiresAt;
-    if (isOpen && can?.sign) acts.push(h("button.btn.primary.small", { type: "button", "data-focus": `sign-${r.id}`, onclick: () => void this.sign(r) }, r.signatures + 1 >= r.needed ? `Sign and pay ${dollars(r.amount)}` : "Sign"));
+    const inBar = !!this.me && openRequests(f, now).find((x) => curatorCan(f, x, this.me!, now)?.sign)?.id === r.id;
+    if (isOpen && can?.sign) acts.push(h(inBar ? "button.btn.quiet.small" : "button.btn.primary.small", { type: "button", "data-focus": `sign-${r.id}`, onclick: () => void this.sign(r) }, r.signatures + 1 >= r.needed ? `Sign and pay ${dollars(r.amount)}` : "Sign"));
     if (isOpen && can?.refuse) acts.push(h("button.btn.quiet.small", { type: "button", "data-focus": `refuse-${r.id}`, onclick: () => void this.refuse(r) }, "Say no"));
     if (isOpen && this.me === r.payee) acts.push(h("button.btn.quiet.small", { type: "button", onclick: () => void this.simple({ fn: "withdraw", id: r.id }, "Withdraw your request?", `Your request for ${dollars(r.amount)} closes, and the amount goes back on ${line?.name}.`, "Withdraw") }, "Withdraw"));
     if (r.state === "open" && now > r.expiresAt) acts.push(h("button.btn.quiet.small", { type: "button", onclick: () => void this.simple({ fn: "expire", id: r.id }, "Close this expired request?", `It ran out unsigned. Closing it puts ${dollars(r.amount)} back on ${line?.name}. Anyone can close it.`, "Close it") }, "Close it"));
@@ -275,7 +276,7 @@ export class FundScreen {
       ),
       h("p.req-who", h("b", who), " asked from ", h("b", line?.name ?? "a line"), ` · ${when(r.askedAt, now)}`),
       h("p.req-purpose", r.purpose),
-      r.link ? h("p.req-link", h("a", { href: r.link, target: "_blank", rel: "noopener noreferrer" }, "What it's for (link)")) : null,
+      r.link ? h("p.req-link", h("a", { href: r.link, target: "_blank", rel: "noopener noreferrer" }, "Read what it's for")) : null,
       h("ul.marks", { "aria-label": "Curators' marks" },
         f.info.curators.map((c, i) => h("li.mark", { class: ms[i] }, h("span.dot", { "aria-hidden": "true" }), `${this.first(c)}: ${ms[i] === "signed" ? "signed" : ms[i] === "refused" ? "said no" : c === r.payee ? "can't sign (it's theirs)" : "not yet"}`))),
       isOpen ? h("p.need", this.needWords(f, r), r.expiresAt > now ? ` Closes ${when(r.expiresAt, now)} if unsigned.` : "", " Curators also get it in the fund's room in Chats, in the Polkadot app.") : null,
@@ -398,8 +399,8 @@ export class FundScreen {
     draw();
     const body = h("div.ask-form",
       h("div.field", h("label", { for: "ask-amount" }, "How much, in dollars (CASH)"), h("div.money-input", h("span", { "aria-hidden": "true" }, "$"), amount), hint),
-      h("fieldset.field", h("legend", "From which line"), sheetHost),
       h("div.field", h("label", { for: "ask-purpose" }, "What it's for ", count), purpose, purposeHint),
+      h("fieldset.field", h("legend", "From which line"), sheetHost),
       h("div.field", h("label", { for: "ask-link" }, "A link voters can read (optional)"), link),
       signers,
     );
