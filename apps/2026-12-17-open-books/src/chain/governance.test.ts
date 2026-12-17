@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { accountForms, fundAccount, scanGovernance, spendAmount, type GovReader } from "./governance.ts";
+import { accountForms, fundAccount, scanGovernance, spendAmount, submittedAfter, type GovReader } from "./governance.ts";
 
 const FUND = "0x1234567890abcdef1234567890abcdef12345678";
 const OTHER = "0x9999999999999999999999999999999999999999";
@@ -83,4 +83,11 @@ test("spendAmount looks inside batches", () => {
   const inner = { type: "Treasury", value: { type: "spend", value: { amount: 3n, beneficiary: { id: Buffer.from(fundAccount(FUND)).toString("hex") } } } };
   const batch = { type: "Utility", value: { type: "batch_all", value: { calls: [{ type: "System", value: { type: "remark", value: {} } }, inner] } } };
   assert.equal(spendAmount(batch, accountForms(FUND)), 3n);
+});
+
+test("a referendum is placed before or after the fund by time, since Referenda counts relay blocks", () => {
+  const clock = { relayNow: 2_416_300, nowSec: 1_800_000_000, createdAt: 1_800_000_000 - 7_200 };
+  assert.equal(submittedAfter(2_416_268, clock), true); // about 3 minutes ago, fund made 2 hours ago
+  assert.equal(submittedAfter(2_416_300 - 3_600, clock), false); // 6 hours ago
+  assert.equal(submittedAfter(2_416_300 - 1_200, clock), null); // within a minute of the fund
 });

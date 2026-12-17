@@ -169,7 +169,7 @@ export class PaseoChain implements Backend {
   async governance(f: Fund): Promise<Governance> {
     const q = this.chain.assetHub.query as unknown as GovReader["query"];
     const reader: GovReader = { query: q, decode: (bytes) => this.decodeCall(bytes) };
-    return scanGovernance(reader, f.info.address, f.info.createdBlock, f.info.referendum);
+    return scanGovernance(reader, f.info.address, f.info.createdBlock, f.info.referendum, f.info.createdAt);
   }
 
   private async decodeCall(bytes: Uint8Array): Promise<unknown> {

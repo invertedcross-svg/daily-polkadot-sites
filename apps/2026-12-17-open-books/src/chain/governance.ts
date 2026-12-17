@@ -17,12 +17,24 @@ export interface GovReader {
     };
     Preimage?: { PreimageFor: { getValue(key: [unknown, number], o?: object): Promise<unknown> } };
     Treasury?: { Spends: { getEntries(o?: object): Promise<{ keyArgs: [number]; value: unknown }[]> } };
+    ParachainSystem?: { LastRelayChainBlockNumber: { getValue(o?: object): Promise<number> } };
   };
   /** Decodes a call's bytes to its pallet and arguments, or null when it can't. */
   decode(bytes: Uint8Array): Promise<unknown>;
 }
 
 const LOOK = 40; // newest referenda to scan
+const RELAY_BLOCK_SECONDS = 6;
+
+/** On Asset Hub, Referenda counts relay chain blocks, not Asset Hub blocks: compare by time instead. */
+export interface RelayClock { relayNow: number; nowSec: number; createdAt: number }
+
+/** Whether a referendum submitted at a relay block came after the fund was made; null when too close to call. */
+export function submittedAfter(submitted: number, c: RelayClock): boolean | null {
+  const at = c.nowSec - (c.relayNow - submitted) * RELAY_BLOCK_SECONDS;
+  if (Math.abs(at - c.createdAt) < 60) return null;
+  return at > c.createdAt;
+}
 
 export function fundAccount(h160: string): Uint8Array {
   const hex = h160.replace(/^0x/, "").toLowerCase();
@@ -60,6 +72,8 @@ export const mentions = (v: unknown, forms: string[]) => {
 
 function bytesOf(v: unknown): Uint8Array | null {
   if (v instanceof Uint8Array) return v;
+  // polkadot-api 3 hands back byte fields as hex text.
+  if (typeof v === "string" && /^0x([0-9a-f]{2})*$/i.test(v)) return Uint8Array.from(v.slice(2).match(/../g) ?? [], (x) => parseInt(x, 16));
   if (v && typeof v === "object" && typeof (v as { asBytes?: unknown }).asBytes === "function") return (v as { asBytes(): Uint8Array }).asBytes();
   return null;
 }
@@ -98,7 +112,7 @@ const STATUS: Record<string, RefProposal["status"]> = {
 };
 
 /** Reads one referendum and works out whether it proposes money for the fund. */
-export async function readReferendum(r: GovReader, index: number, h160: string, createdBlock: number): Promise<RefProposal | null> {
+export async function readReferendum(r: GovReader, index: number, h160: string, createdBlock: number, clock?: RelayClock): Promise<RefProposal | null> {
   const info = (await r.query.Referenda.ReferendumInfoFor.getValue(index, { at: "best" })) as { type: string; value: unknown } | undefined;
   if (!info) return null;
   const forms = accountForms(h160);
@@ -115,7 +129,7 @@ export async function readReferendum(r: GovReader, index: number, h160: string, 
   base.submitted = Number(o.submitted);
   base.ayes = o.tally ? BigInt(o.tally.ayes) : null;
   base.nays = o.tally ? BigInt(o.tally.nays) : null;
-  base.afterFund = createdBlock > 0 ? base.submitted >= createdBlock : null;
+  base.afterFund = clock ? submittedAfter(base.submitted, clock) : createdBlock > 0 ? base.submitted >= createdBlock : null;
   let bytes: Uint8Array | null = null;
   if (o.proposal.type === "Inline") bytes = bytesOf(o.proposal.value);
   if (o.proposal.type === "Lookup" && r.query.Preimage) {
@@ -136,16 +150,23 @@ export async function readReferendum(r: GovReader, index: number, h160: string, 
   return base;
 }
 
-export async function scanGovernance(r: GovReader, h160: string, createdBlock: number, noted: number | null): Promise<Governance> {
+export async function scanGovernance(r: GovReader, h160: string, createdBlock: number, noted: number | null, createdAt?: number): Promise<Governance> {
   const out: Governance = { looked: 0, total: 0, proposals: [], spends: [], noted: null, notedIndex: noted };
+  let clock: RelayClock | undefined;
+  if (createdAt && r.query.ParachainSystem) {
+    try {
+      const relayNow = Number(await r.query.ParachainSystem.LastRelayChainBlockNumber.getValue({ at: "best" }));
+      if (relayNow > 0) clock = { relayNow, nowSec: Math.floor(Date.now() / 1000), createdAt };
+    } catch { /* fall back to blocks */ }
+  }
   try {
     out.total = Number(await r.query.Referenda.ReferendumCount.getValue({ at: "best" }));
     const from = Math.max(0, out.total - LOOK);
     const idx = Array.from({ length: out.total - from }, (_, k) => out.total - 1 - k);
-    const seen = await Promise.all(idx.map((i) => readReferendum(r, i, h160, createdBlock).catch(() => null)));
+    const seen = await Promise.all(idx.map((i) => readReferendum(r, i, h160, createdBlock, clock).catch(() => null)));
     out.looked = idx.length;
     out.proposals = seen.filter((p): p is RefProposal => !!p && p.namesFund);
-    if (noted !== null) out.noted = seen.find((p) => p?.index === noted) ?? (await readReferendum(r, noted, h160, createdBlock).catch(() => null));
+    if (noted !== null) out.noted = seen.find((p) => p?.index === noted) ?? (await readReferendum(r, noted, h160, createdBlock, clock).catch(() => null));
   } catch {
     out.error = "Paseo's referenda couldn't be read just now.";
   }

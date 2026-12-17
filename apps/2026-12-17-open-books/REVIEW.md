@@ -158,7 +158,7 @@ Weaknesses:
 
 Verdict: not yet: gate 4 (phone first) and gate 5 (no in-app chat proof) fail; toy tests 4 (the demo is the product) and 8 (ignores the app, unproven) fail; every score is under 4 (product clarity 3, visual craft 3, interaction quality 3, accessibility 3, performance 3, robustness 3, depth of Polkadot use 3, app integration 2).
 
-After round 3, the last round allowed, the builder changed: when the sticky bar carries a curator's "Sign Kemi's $400", the same request's Sign button on the card is quiet, so there is one primary on screen; the card's link reads "Read what it's for"; "Open the fund" is gone from the header on the sample too; the "curator pay" tag is 14px; in the ask sheet "What it's for" now comes before the line picker, so the required field is on the first screen. Not changed, because each needs the owner: the in-app capture of the room; real verified curators, more CASH and a Paseo referendum for the test fund. Not attempted today: asking from the room, denser budget rows and a new home hero.
+After round 3, the last round allowed, the builder changed: when the sticky bar carries a curator's "Sign Kemi's $400", the same request's Sign button on the card is quiet, so there is one primary on screen; the card's link reads "Read what it's for"; "Open the fund" is gone from the header on the sample too; the "curator pay" tag is 14px; in the ask sheet "What it's for" now comes before the line picker, so the required field is on the first screen. Not changed, because each needs the owner: the in-app capture of the room; real verified curators, more CASH and a Paseo referendum for the test fund. Not attempted today: asking from the room, denser budget rows and a new home hero. After the review, with the owner's yes, referendum #3 on Paseo proposes a Treasury spend of 2,000 test CASH to the test fund and is noted on it, so the governance panel reads a real referendum; and because Referenda on Asset Hub counts relay chain blocks, the page now compares a referendum with the fund by time, not by block number.
 
 ### Round 2, Thu 17 Dec 2026 (fresh reviewer, on the live build from 3f385ce; headings demoted to fit this file, words as written)
 
@@ -510,6 +510,6 @@ Everything that needs the real Polkadot app has only run against the fake and th
 - the personhood precompile with a real verified person (the test fund's curators are Paseo dev accounts, which count as unverified);
 - notifications three days before a request runs out;
 - host storage of followed funds, the username lookup, the theme and `navigateTo`;
-- a real OpenGov referendum and treasury spend paying the test fund (submitting one on Paseo waits for the owner's yes).
+- a referendum being decided and its treasury spend paying the test fund. With the owner's yes, referendum #3 on Paseo Asset Hub (small spender track, submitted 17 Dec 2026) proposes a Treasury spend of 2,000 test CASH to the fund, and a curator noted it on the fund; it has no decision deposit, so it won't be voted on or pay out. An earlier try the same evening, #2, went in with a garbled proposal that names nothing and will time out.
 
 The contract itself is tested on Paseo Asset Hub by the deploy's smoke round.
