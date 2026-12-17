@@ -1,0 +1,30 @@
+name: Submit a test referendum on Paseo
+
+# Submits a test OpenGov referendum on Paseo (Next) Asset Hub proposing a Treasury spend of test
+# CASH to the fund named in tools/contracts/referendum-request.json, signed by the public dev
+# account Alice, and notes its index on the fund. Testnet only. Runs when that file changes.
+on:
+  push:
+    paths: ["tools/contracts/referendum-request.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paseo-contracts
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install tools
+        working-directory: tools/contracts
+        run: npm ci --no-audit --no-fund
+      - name: Submit and note
+        run: node tools/contracts/referendum.mjs

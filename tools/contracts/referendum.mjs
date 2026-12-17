@@ -1,0 +1,147 @@
+// Submit a test OpenGov referendum on Paseo (Next) Asset Hub that proposes a Treasury spend of
+// test CASH to a deployed fund contract, then (optionally) note its index on the fund as a curator.
+// Testnet only: it signs as the public dev account Alice, and the deposit is test PAS.
+// Reads tools/contracts/referendum-request.json:
+//   { "dir": "apps/<app>", "contract": "OpenBooks", "cash": 2000, "note": true }
+// Re-running is safe: if a live referendum already names the fund, it submits nothing new.
+import fs from "node:fs";
+import path from "node:path";
+import { Binary } from "polkadot-api";
+import { connect, deployer, submitAndWatch, formatDispatchError, json, fromHex, toHex } from "./lib.mjs";
+import { execFileSync } from "node:child_process";
+
+const CASH_ID = 50000413n; // pUSD, 6 decimals, in pallet-assets
+const req = JSON.parse(fs.readFileSync(new URL("./referendum-request.json", import.meta.url), "utf8"));
+if (!/^apps\/[a-z0-9-]+$/.test(req.dir)) throw new Error("Bad dir: " + req.dir);
+if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(req.contract)) throw new Error("Bad contract: " + req.contract);
+const cash = BigInt(req.cash ?? 0);
+if (cash <= 0n || cash > 100000n) throw new Error("cash must be 1 to 100000");
+const amount = cash * 10n ** 6n;
+const { address } = JSON.parse(fs.readFileSync(path.join(req.dir, "contracts", "deployments.json"), "utf8")).contracts[req.contract];
+
+// A revive contract's Substrate account: its H160 then twelve 0xEE bytes.
+const acc = new Uint8Array(32).fill(0xee);
+acc.set(fromHex(address), 0);
+console.log(`Fund ${req.contract} at ${address}, account ${toHex(acc)}; proposing ${cash} CASH.`);
+
+const { client } = connect();
+const un = client.getUnsafeApi();
+const alice = deployer("Alice");
+const fail = (m) => { console.error(m); client.destroy(); process.exit(1); };
+
+const has = (hay, needle) => {
+  outer: for (let i = 0; i + needle.length <= hay.length; i++) {
+    for (let j = 0; j < needle.length; j++) if (hay[i + j] !== needle[j]) continue outer;
+    return true;
+  }
+  return false;
+};
+const bytesOf = (v) => (v instanceof Uint8Array ? v : v?.asBytes ? v.asBytes() : null);
+
+async function proposalBytes(p) {
+  if (p.type === "Inline") return bytesOf(p.value);
+  if (p.type === "Lookup") {
+    try { return bytesOf(await un.query.Preimage.PreimageFor.getValue([p.value.hash, p.value.len])); } catch { return null; }
+  }
+  return null;
+}
+
+async function findExisting() {
+  const n = Number(await un.query.Referenda.ReferendumCount.getValue());
+  for (let i = n - 1; i >= Math.max(0, n - 30); i--) {
+    const r = await un.query.Referenda.ReferendumInfoFor.getValue(i);
+    if (r?.type !== "Ongoing") continue;
+    const b = await proposalBytes(r.value.proposal);
+    if (b && has(b, acc)) return { index: i, info: r };
+  }
+  return null;
+}
+
+try {
+  console.log(`Alice ${alice.ss58}: free ${json((await un.query.System.Account.getValue(alice.ss58)).data.free)} planck PAS`);
+  console.log(`Referenda.SubmissionDeposit ${json(await un.constants.Referenda.SubmissionDeposit())}`);
+  const tracks = await un.constants.Referenda.Tracks();
+  console.log("Tracks: " + tracks.map(([id, t]) => `${id}:${t.name}`).join(", "));
+
+  // Where pallet-assets sits in this runtime, from the first byte of an encoded Assets call.
+  const assetsIndex = (await un.tx.Assets.transfer_keep_alive({ id: Number(CASH_ID), target: { type: "Id", value: alice.ss58 }, amount: 1n }).getEncodedData()).asBytes()[0];
+  console.log(`pallet-assets index ${assetsIndex}`);
+
+  let found = await findExisting();
+  if (found) {
+    console.log(`A live referendum already names the fund: #${found.index}. Submitting nothing new.`);
+  } else {
+    // Build Treasury.spend(asset_kind, amount, beneficiary, valid_from) in the first XCM version that encodes.
+    const here = { parents: 0, interior: { type: "Here", value: undefined } };
+    const assetLoc = { parents: 0, interior: { type: "X2", value: [{ type: "PalletInstance", value: assetsIndex }, { type: "GeneralIndex", value: CASH_ID }] } };
+    const junction = { type: "AccountId32", value: { network: undefined, id: Binary.fromBytes(acc) } };
+    const shapes = [
+      ["V5", { location: here, asset_id: assetLoc }, { parents: 0, interior: { type: "X1", value: [junction] } }],
+      ["V4", { location: here, asset_id: assetLoc }, { parents: 0, interior: { type: "X1", value: [junction] } }],
+      ["V3", { location: here, asset_id: { type: "Concrete", value: assetLoc } }, { parents: 0, interior: { type: "X1", value: junction } }],
+    ];
+    let call = null;
+    for (const [v, asset, ben] of shapes) {
+      try {
+        const tx = un.tx.Treasury.spend({ asset_kind: { type: v, value: asset }, amount, beneficiary: { type: v, value: ben }, valid_from: undefined });
+        call = { tx, bytes: (await tx.getEncodedData()).asBytes(), v };
+        break;
+      } catch (e) { console.log(`Treasury.spend in XCM ${v}: ${String(e?.message ?? e).slice(0, 200)}`); }
+    }
+    if (!call) fail("Could not encode Treasury.spend in any XCM version.");
+    console.log(`Treasury.spend (XCM ${call.v}) is ${call.bytes.length} bytes: ${toHex(call.bytes)}`);
+    if (!has(call.bytes, acc)) fail("The encoded call does not carry the fund's account; stopping.");
+
+    // Proposal: inline when it fits, otherwise note a preimage first.
+    let proposal;
+    if (call.bytes.length <= 128) {
+      proposal = { type: "Inline", value: Binary.fromBytes(call.bytes) };
+    } else {
+      const note = await submitAndWatch(un.tx.Preimage.note_preimage({ bytes: Binary.fromBytes(call.bytes) }), alice.signer, { waitFor: "finalized" });
+      if (!note.ok) fail("note_preimage submit failed: " + json(note.error));
+      if (!note.value.ok) fail("note_preimage failed: " + formatDispatchError(note.value.dispatchError));
+      const { blake2b } = await import("@noble/hashes/blake2.js");
+      proposal = { type: "Lookup", value: { hash: Binary.fromBytes(blake2b(call.bytes, { dkLen: 32 })), len: call.bytes.length } };
+    }
+
+    // Origin: the smallest spender track this runtime has.
+    const names = tracks.map(([, t]) => String(t.name));
+    const order = ["small_spender", "medium_spender", "big_spender", "treasurer"].filter((n) => names.includes(n));
+    if (!order.length) fail("No spender track on this chain.");
+    let sent = false;
+    for (const name of order) {
+      const variant = name.split("_").map((w) => w[0].toUpperCase() + w.slice(1)).join("");
+      try {
+        const tx = un.tx.Referenda.submit({ proposal_origin: { type: "Origins", value: { type: variant, value: undefined } }, proposal, enactment_moment: { type: "After", value: 10 } });
+        await tx.getEncodedData();
+        console.log(`Submitting on track ${name} (origin ${variant})…`);
+        const res = await submitAndWatch(tx, alice.signer, { waitFor: "finalized" });
+        if (!res.ok) fail("Referenda.submit failed: " + json(res.error));
+        if (!res.value.ok) fail("Referenda.submit dispatch failed: " + formatDispatchError(res.value.dispatchError));
+        console.log(`Submitted in block ${res.value.block?.number} (${res.value.block?.hash}).`);
+        sent = true;
+        break;
+      } catch (e) { console.log(`origin ${variant}: ${String(e?.message ?? e).slice(0, 200)}`); }
+    }
+    if (!sent) fail("Referenda.submit could not be sent on any spender track.");
+    found = await findExisting();
+    if (!found) fail("Submitted, but no live referendum names the fund yet.");
+  }
+
+  const v = found.info.value;
+  console.log(`REFERENDUM #${found.index} track ${v.track} submitted@${v.submitted} deciding=${json(v.deciding)} decision_deposit=${json(v.decision_deposit)}`);
+  console.log(`REFERENDUM_INDEX=${found.index}`);
+  client.destroy();
+
+  if (req.note) {
+    const run = (args) => execFileSync("node", ["tools/contracts/call.mjs", req.dir, req.contract, ...args], { stdio: "pipe" }).toString();
+    const noted = run(["referendumNoted", "[]"]);
+    console.log(noted.trim());
+    if (/returns true/.test(noted)) console.log("The fund already has a referendum noted; leaving it.");
+    else console.log(run(["noteReferendum", `[${found.index}]`, "--send"]).trim());
+    console.log(run(["referendum", "[]"]).trim());
+  }
+} catch (e) {
+  fail(`Failed: ${e?.stack || e}`);
+}
+process.exit(0);
