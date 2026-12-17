@@ -117,6 +117,11 @@ export function openSheet(o: SheetOptions): Promise<boolean> {
 
     document.body.append(dlg);
     dlg.showModal();
-    go.focus();
+    // A sheet with fields opens at its top, on its title; a receipt opens on the button that acts.
+    const title = dlg.querySelector<HTMLElement>("h2");
+    if (title && dlg.querySelector("input, textarea, select")) {
+      title.tabIndex = -1;
+      title.focus();
+    } else go.focus();
   });
 }

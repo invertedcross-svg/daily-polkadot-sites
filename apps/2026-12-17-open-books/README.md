@@ -8,7 +8,11 @@ Live on Paseo: [open-books-dec17.paseo.li](https://open-books-dec17.paseo.li) ·
 |---|---|
 | ![The Polkadot education fund's budget sheet: five lines, each a bar of what's been paid, what's waiting for signatures and what's left](public/hero/fund-phone.png) | ![The ask sheet: Workshops chosen, $400 typed, and a dashed slice on the Workshops bar showing $4,400 left after this](public/hero/ask-phone.png) |
 
-Both are the [sample fund](https://open-books-dec17.paseo.li/#demo) on the live site. A capture from inside the Polkadot app is still to come.
+| On a desktop, Ana about to sign Kemi's request |
+|---|
+| ![The sample fund on a desktop: the budget sheet beside the waiting $400 request, with Sign and Say no](public/hero/fund-desktop.png) |
+
+All three are the [sample fund](https://open-books-dec17.paseo.li/#demo) on the live site. A capture from inside the Polkadot app is still to come.
 
 ## Why it's useful
 

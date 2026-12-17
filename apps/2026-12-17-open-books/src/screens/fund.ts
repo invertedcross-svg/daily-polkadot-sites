@@ -177,7 +177,7 @@ export class FundScreen {
       return box(r.status === "approved" ? "ok" : r.status === "ongoing" ? "live" : "warn",
         `Referendum #${r.index}: ${REF_WORDS[r.status]}`,
         h("p", `Its proposal pays ${amount}${r.call ? ` (${r.call})` : ""}. ${order}`),
-        r.ayes !== null ? h("p.small", `Votes so far: ${r.ayes > (r.nays ?? 0n) ? "more aye than nay" : "more nay than aye"}.`) : null,
+        r.ayes !== null ? h("p.small", `${r.status === "ongoing" ? "Votes so far" : "Final vote"}: ${r.ayes > (r.nays ?? 0n) ? "more aye than nay" : "more nay than aye"}.`) : null,
         spends, looked);
     }
     if (g.noted) {
@@ -270,7 +270,7 @@ export class FundScreen {
     return h("section.how-fund", { "aria-labelledby": "how-h" },
       h("h2#how-h", "How this fund works"),
       h("ol.steps",
-        h("li", "Voters approved these budget lines in a referendum. The lines can't be changed afterwards."),
+        h("li", "The budget lines were fixed when the fund was made, before its referendum, and nobody can change them."),
         h("li", "Anyone doing the work asks for money from one line, with what it's for. The amount is held on the line at once, so two requests can't spend the same dollars."),
         h("li", `${f.info.threshold} of the ${f.info.curators.length} curators sign. The last signature pays the CASH straight to the person who asked.`),
         h("li", "If the Polkadot app hasn't verified the person asking, every curator has to sign. A curator never signs their own payout, from any of their accounts."),

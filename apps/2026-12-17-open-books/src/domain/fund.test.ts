@@ -59,6 +59,8 @@ test("the bars add up to the whole line", () => {
 test("times read naturally", () => {
   assert.equal(when(1_000 + 86_400 * 29, 1_000), "in 29 days");
   assert.equal(when(1_000 - 7_200, 1_000), "2 hours ago");
+  assert.equal(when(1_030, 1_000), "just now");
+  assert.equal(when(1_000 - 40, 1_000), "just now");
 });
 
 test("random asks, signatures and refusals never overspend a line or the fund", async () => {

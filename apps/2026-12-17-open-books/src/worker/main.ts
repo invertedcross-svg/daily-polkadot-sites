@@ -92,8 +92,9 @@ async function main() {
     home = (await chat.registerRoom({ roomIdSource: HOME, name: "Open Books", icon: __ROOM_ICON__, config: { productSource: false, reactionDetails: false, reportSeen: false } })).roomId;
     errors.length = 0;
   } catch {
-    const n = await timeout(getNotificationManager(), 2500, null);
-    if (n) await timeout(n.push({ title: "Open Books", text: `The Open Books bot is running, but the app turned down its chat room. ${errors.join("; ")}`.slice(0, 200), deeplink: APP_URL, scheduledAt: BigInt(Date.now() + 2000) }), 6000, null).catch(() => null);
+    // No chat here (dot.li in a browser runs the worker too). Stay quiet: a notification now would
+    // ask for permission the moment someone opens the page, before anything needs it.
+    note(`home room: ${errors.join("; ") || "refused"}`);
   }
   const say = async (text: string) => {
     if (!home) return;

@@ -126,10 +126,12 @@ export function fromTreasury(info: FundInfo): bigint {
 
 export function shortAddr(a: string) { return a.length > 12 ? `${a.slice(0, 6)}…${a.slice(-4)}` : a; }
 
-/** "in 29 days", "in 5 hours", "2 days ago". */
+/** "in 29 days", "in 5 hours", "2 days ago", "just now". */
 export function when(at: number, now: number): string {
   const d = at - now;
   const abs = Math.abs(d);
+  // Block times and the device clock drift by seconds, so a request made a moment ago can look a little in the future.
+  if (abs < 90) return "just now";
   const unit = abs >= 86_400 ? [Math.round(abs / 86_400), "day"] as const : abs >= 3600 ? [Math.round(abs / 3600), "hour"] as const : [Math.max(1, Math.round(abs / 60)), "minute"] as const;
   const s = `${unit[0]} ${unit[1]}${unit[0] === 1 ? "" : "s"}`;
   return d >= 0 ? `in ${s}` : `${s} ago`;
