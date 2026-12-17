@@ -68,7 +68,7 @@ for (const c of CHAINS) {
       // OpenGov on Asset Hub: are referenda and treasury spends really happening here?
       // Does the personhood precompile answer a contract-style call? personhoodStatus(address, bytes32)
       await check("personhood precompile dry run", async () => {
-        const { keccak_256 } = await import("@noble/hashes/sha3");
+        const { keccak_256 } = await import("@noble/hashes/sha3.js");
         const sel = keccak_256(new TextEncoder().encode("personhoodStatus(address,bytes32)")).slice(0, 4);
         const who = new Uint8Array(32); who.set(Array.from({ length: 20 }, (_, i) => i + 1), 12);
         const ctx = keccak_256(new TextEncoder().encode("open-books-probe"));
