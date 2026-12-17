@@ -4,7 +4,139 @@ The builder's evidence for each bar, then the independent reviewer's verdicts. T
 
 ## Independent review
 
-(Pending: the final review is pasted here word for word, newest first.)
+### Round 1, Thu 17 Dec 2026 (fresh reviewer, on the live build from 0f34777; headings demoted to fit this file, words as written)
+
+#### Open Books: final review (17 Dec 2026)
+
+I opened the live site in the 500px dot.li phone frame. I used the sample fund through moments 1 and 2 as Kemi and as Ana. I opened the ask sheet and the sign sheet, typed an amount over the line's limit and sent the form empty. I also opened the real Paseo fund and pressed Ask while signed out. Everything I did on the live site was in the sample, or ended at the sign-in prompt. I edited no files.
+
+##### Step 1: first impression (before reading the builder's notes)
+
+**What it's for and who would use it.** It is a ledger for a pot of money that Polkadot OpenGov voted for. Voters fixed the budget lines before the vote. Someone who did the work asks for money from one line, and two of three curators sign before it pays. Anyone can see each line go down as money is paid. The users are curators of small OpenGov-funded programs, the people they pay, and voters checking up on them. The home headline, "Public money, on an open budget sheet", and the README's "Why it's useful" make the purpose clear within ten seconds to anyone who knows what OpenGov is.
+
+**Would I use it?** As a voter I would open the page for a fund I voted for. As a curator I'd want the chat room, which is the part I can't see.
+
+**The first thing that looks worse than YNAB, Monzo or Splitwise: the fund screen on a phone is a stack of text, and the action the person came for isn't on it.**
+- On the sample fund, the first screen is:
+  - the sample banner (about a quarter of the height);
+  - an H1 that wraps to two lines;
+  - a description;
+  - curator chips;
+  - a grey sentence of rules;
+  - the top of a "Referendum #2318" card of four paragraphs.
+- The budget sheet, which is the signature interaction, starts below the fold.
+- At moment 2 ("Ana is about to sign"), Ana's **Sign** button is about three screens down, under the budget sheet. The sticky bar offers her "Ask to be paid" and "Add CASH" instead.
+- YNAB opens on the categories and Monzo on the balance. This page opens on preamble.
+
+##### Step 3: gates, the owner's points and the toy tests
+
+**Gate 4, phone first: fail.**
+- **The main action isn't in thumb reach for the person who needs it.** The sticky bar ignores the viewer's role: for a curator with a request waiting, it still leads with "Ask to be paid".
+- **The fund screen is a column of heavy cards.** In order: the referendum card (a bordered card of four paragraphs), the budget-sheet card, the requests and the "How this fund works" prose.
+- **The ask sheet ("Ask to be paid") is five full-width cards before you reach the amount field.** On a 900px-tall phone, "How much" is the last line visible, so you can't see the amount you're typing next to the line it comes from. The README hero has the same problem: its caption says "$400 typed", but the amount box isn't in the picture.
+- **The ruled-paper background is decoration that carries no information.** The rules run behind every paragraph and the H1, so the page looks busy.
+- **The sample screen is visibly broken in places:**
+  - On phone, when you scroll, a sliver of the card underneath shows below the sticky sample banner (the "<(" fragment in `sample-fund-phone.png`). That fragment is also inside the home page's hero image.
+  - On desktop, the banner cuts off a green card edge at y≈155.
+- It is clearly better than Fair Shake, but it would not sit comfortably next to Monzo.
+
+**Gate 5, chat in the app: fail.**
+- There is no `proof/app-chat.*`. REVIEW.md says "Not yet proven… Nobody has yet opened it inside the Polkadot app."
+- The README's main claim, "Ana replies 1 to sign", has no screenshot behind it.
+
+**Gate 6, explained: pass, narrowly.**
+- The README's opening line, the five "Why it's useful" bullets with sourced forum quotes, and the home screen headline explain the product fast.
+- The hero screenshots are of the real live site, but all of them show the sample fund.
+- Weaknesses:
+  - None of them shows the chat, although the README leads with it.
+  - The ask-sheet hero leaves out the amount it says was typed.
+  - The home screen's hero image is a phone frame holding the cropped, scrolled sample screen, glitch included.
+
+**The owner's Fair Shake verdict, point by point:**
+
+| Her point | Fixed? | Why |
+|---|---|---|
+| UI on mobile | **Partly** | It has a distinct look (Newsreader, bottle green and amber), but the layout is prose-first, actions sit below the fold, and the sheets are made of heavy cards. |
+| Real purpose | **Yes** | A real, researched problem, backed by dated forum quotes and an audit. |
+| Chat integration | **No** | The code exists but there is no proof; her exact complaint ("I don't see integration with the polkadot app chat") still holds. |
+| Hero screenshots | **Partly** | They exist and are real, but none shows the chat, and one caption is wrong. |
+| Why it's useful | **Yes** | The README's "Why it's useful" is strong. |
+| Creativity | **Yes** | A civic shape, a real OpenGov read and a budget-sheet interaction are new for this series. |
+
+**Toy tests that fail:**
+- **4, "The demo is the product": fail.**
+  - Every core moment is visible only in the sample: a budget funded by a referendum, a request waiting for signatures, a signature, a payout.
+  - The real Paseo fund shows:
+    - "No referendum names this fund yet";
+    - "Waiting (0)";
+    - **"In the fund now $0.50"** against "Budget sheet **$1,998.50 left** of $2,000".
+  - Any real request over 50 cents would be accepted and held, and then the last signature would fail with `NotFunded`. Nothing on the page warns about this.
+  - Signing from the page or the app is listed as untested.
+  - The pitch review's second condition, a real Paseo referendum naming the fund, wasn't met.
+- **8, "It ignores the app": fail, on the evidence available.**
+  - Outside the app it behaves the same as inside, as far as anyone has seen.
+  - The room, notifications, host storage and `navigateTo` are all listed under "Untested".
+- **3, "The Polkadot part is a token": borderline, not failed.**
+  - The contract truly enforces the lines and the signatures, and the smoke round ran on Paseo.
+  - But:
+    - the personhood check has never run with a verified person;
+    - the test fund is set to not need one;
+    - the governance read only ever reports "nothing found" on real data.
+- Tests 1, 2, 5, 6 and 7 pass.
+
+**Bugs I found on the live site:**
+1. **Ask sheet, over the limit:** with $5,000 typed on Workshops ($4,800 left), the Workshops row reads **"$0 over the line"** in red. The help text below says "That's $200 more than Workshops has left". The cause is `src/ui/budget.ts:40`, which clamps `after` to 0 before printing it next to "over the line". The bar's screen-reader label says "$0 left".
+2. **Ask isn't disabled when over the limit,** although DESIGN.md says it is. Pressing it shows only the first error ("Say what the money is for"). That error appears in a red box styled like a failed send, the button turns into **"Try again"** even though nothing was tried, and the label stays "Try again" while sending.
+3. **The send button's accessible name doesn't match its label:** screen readers hear "Demo: no signature needed…", while the button shows "Try again" or "Sign". This fails WCAG 2.5.3.
+4. **After Kemi asks, the screen doesn't follow the request:**
+   - The page jumps to the top, and her new request is three screens down.
+   - The sample banner still says "Kemi is about to ask…".
+   - The stepper still shows moment 1.
+   - The "Signed" toast follows you onto the next page.
+5. **The signed-out Ask message points the wrong way:** it says "Use 'Sign in with Polkadot' at the top right". In the dot.li phone frame that button is at the bottom right.
+6. **Labels:**
+   - The stepper links are named only "1" to "4", so nothing says what each moment is.
+   - Ana's curator chip shows the avatar letter "Y" (from "You").
+   - The sign sheet says "Workshops, which has $4,400 left besides open requests", which reads as if open requests weren't already taken out.
+
+##### Step 4: scores
+
+| Criterion | Score | Evidence |
+|---|---|---|
+| Product clarity | 3 | The home headline and README are clear. On the real fund, the first screen is disclaimers and "(test account)" chips. The budget headline "$1,998.50 left" sits above "$0.50 in the fund", which misleads the voters the product exists for. |
+| Visual craft | 3 | The type and palette are distinct and the budget bars read well. Against that: ruled-paper noise behind body text, stacked bordered cards, a slice of a card showing under the sticky banner on phone and desktop, and that glitch inside the home hero image. |
+| Interaction quality | 2 | "$0 over the line"; Ask enabled when invalid; one error at a time shown as a failed send; "Try again" before anything was tried; the jump to the top after asking; the stale stepper; a curator's Sign three screens down while the sticky bar offers Ask; the amount field below five cards. |
+| Accessibility | 3 | Good: each bar has a sentence label, real `<dialog>` sheets and tabs that work with the arrow keys. Bad: a button's spoken name differs from its visible text, stepper links named "1" to "4", and the "Y" avatar. |
+| Performance | 3 | After the host's download, the shell paints fast and the fund loads in about 1 to 2 seconds behind a plain spinner and text. Nothing measured beyond that. |
+| Robustness | 3 | There are stale-data and broken-link states, and the contract has fuzz tests. But the page lets people ask against money the fund doesn't hold, and every in-app flow is untested. |
+| Depth of Polkadot use | 3 | The contract enforces real rules and has run on Paseo, and there is real OpenGov decoding. Personhood has never run with a verified person, and no real referendum names the fund. |
+| App integration | 1 | No proof at all; room, notifications, storage and `navigateTo` are all "Untested". |
+
+##### Step 5: the three changes that would help most, in order
+
+1. **Prove the chat in the Polkadot app, and make it the first image.**
+   - Capture the test fund's room in Chats: a request posted with what's left on its line, "1 Sign" replied, the confirmation, and the payout message.
+   - Save it as `proof/app-chat.png`, and make it the first hero image in the README and on the home screen.
+   - Until this exists, gate 5, toy test 8 and the app-integration score fail.
+2. **Make the real Paseo fund honest and alive, so the product isn't only the demo.**
+   - Top up the fund to cover its $2,000 of lines.
+   - Otherwise:
+     - lead the budget sheet with "Funded $0.50 of $2,000";
+     - have the ask sheet warn when the fund can't pay the amount.
+   - Submit the Paseo referendum naming the fund, as the pitch review asked.
+   - Run one real request through two real signatures, so the Paseo fund shows a waiting request and a paid one.
+3. **Rebuild the phone fund screen around what each person came to do.**
+   - **Sticky bar:** make it depend on the viewer's role. A curator should see "Sign Kemi's $400 (1 of 2)"; a payee should see Ask.
+   - **Fund screen:** put the budget sheet on the first screen. Shrink the referendum card and the rules to one-line status rows that open on tap. Remove the ruled lines behind body text.
+   - **Ask sheet:**
+     - put the amount first, with a compact line picker;
+     - show every validation reason inline and keep Ask disabled until the form is valid;
+     - fix "$0 over the line" and the "Try again" label.
+   - **After asking:** scroll to the new request and move the stepper to the next moment.
+
+Verdict: not yet: gate 4 (phone first), gate 5 (no in-app chat proof), toy tests 4 (demo is the product) and 8 (ignores the app, unproven), and scores of 2 for interaction quality and 1 for app integration.
+
+After round 1 the builder changed: the budget sheet now comes straight after the fund's name, with the referendum below the requests; a curator with a request to sign gets "Sign Kemi's $400" in the sticky bar; the budget sheet says when the fund holds less than the lines have left; the ask sheet puts the amount first, keeps Ask off until the form is valid, shows the reasons inline and warns when the fund can't pay; "$0 over the line" now shows the real overage; a form error no longer turns the button into "Try again" or changes its spoken name; after asking or signing in the sample the page goes to the request and the banner says what you did; the stepper links say what each moment is; the avatar letter comes from the name; the ruled lines behind the text are gone.
 
 ## In-app proof
 

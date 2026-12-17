@@ -10,7 +10,7 @@ import { cash, dollars, parseDollars } from "../domain/money.ts";
 import { firstName, nameOf, type Names } from "../domain/names.ts";
 import { ChainError, ERROR_WORDS, type Backend, type Call, type Governance } from "../chain/types.ts";
 import type { Ctx } from "../app.ts";
-import { STAGES, STAGE_WORDS, VIEWERS, type Demo, type Viewer } from "../demo.ts";
+import { STAGES, STAGE_NAMES, STAGE_WORDS, VIEWERS, type Demo, type Viewer } from "../demo.ts";
 
 export interface FundOpts { demo?: Demo; address?: string; focus?: number | null }
 
@@ -100,6 +100,7 @@ export class FundScreen {
 
   private name(a: string, cap = false) { return nameOf(a, this.me, this.names, cap); }
   private first(a: string) { return firstName(a, this.me, this.names); }
+  private viewerName() { return VIEWERS.find((v) => v.id === this.o.demo?.viewer)?.name ?? "them"; }
   private isCurator() { return !!this.me && !!this.f && this.f.info.curators.includes(this.me); }
 
   // ------------------------------------------------------------------ render
@@ -114,7 +115,6 @@ export class FundScreen {
       this.o.demo ? this.demoBar() : null,
       h("article.page.fund",
         this.head(f),
-        this.vote(f),
         h("section.sheet-card", { "aria-labelledby": "budget-h" },
           h("header.section-head",
             h("h2#budget-h", "Budget sheet"),
@@ -123,11 +123,13 @@ export class FundScreen {
           this.stale ? h("p.stale", { role: "status" },
             `Couldn't reach Paseo just now. These figures are from ${new Date(this.readAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}. `,
             h("button.linkish", { type: "button", onclick: () => void this.refresh() }, "Try again")) : null,
+          this.funded(f),
           legend(),
           budgetSheet(f.lines, { curatorLine: f.info.curatorLine }),
           this.money(f),
         ),
         this.requests(f, open, now),
+        this.vote(f),
         this.how(f),
       ),
       this.actionBar(f),
@@ -138,13 +140,13 @@ export class FundScreen {
   private demoBar() {
     const d = this.o.demo!;
     return h("aside.demo-bar", { "aria-label": "Sample controls" },
-      h("p.demo-words", h("b", "Sample fund. "), STAGE_WORDS[d.stage], " Nothing here touches Paseo."),
+      h("p.demo-words", h("b", "Sample fund. "), d.note ?? STAGE_WORDS[d.stage], " Nothing here touches Paseo."),
       h("div.demo-row",
         h("label.viewer", h("span", "Viewing as"),
-          h("select", { onchange: (e: Event) => { d.view((e.target as HTMLSelectElement).value as Viewer); this.person = 255; void this.refresh(); } },
+          h("select", { onchange: (e: Event) => { d.view((e.target as HTMLSelectElement).value as Viewer); if (d.note) d.note = "You're trying it yourself."; this.person = 255; void this.refresh(); } },
             VIEWERS.map((v) => h("option", { value: v.id, selected: v.id === d.viewer }, `${v.name} (${v.role})`)))),
         h("nav.stages", { "aria-label": "Moments in the sample" },
-          STAGES.map((s, i) => h("a.stage", { href: s === "start" ? "#demo" : `#demo=${s}`, "aria-current": s === d.stage ? "step" : undefined }, `${i + 1}`))),
+          STAGES.map((s, i) => h("a.stage", { href: s === "start" ? "#demo" : `#demo=${s}`, "aria-label": `Moment ${i + 1}: ${STAGE_NAMES[s]}`, title: STAGE_NAMES[s], "aria-current": s === d.stage && !d.note ? "step" : undefined }, `${i + 1}`))),
       ),
     );
   }
@@ -157,7 +159,7 @@ export class FundScreen {
       h("h1", f.info.name),
       h("p.purpose", f.info.purpose),
       h("ul.curators", { "aria-label": "Curators" },
-        f.info.curators.map((c) => h("li.curator", { class: c === this.me ? "me" : undefined }, h("span.avatar", { "aria-hidden": "true" }, this.first(c).slice(0, 1)), this.name(c, true)))),
+        f.info.curators.map((c) => h("li.curator", { class: c === this.me ? "me" : undefined }, h("span.avatar", { "aria-hidden": "true" }, firstName(c, null, this.names).slice(0, 1)), this.name(c, true)))),
       h("p.rule", `${rule}. Nobody signs their own payout. `,
         f.info.curatorLine !== NO_LINE ? `Curators are paid only from ${f.lines[f.info.curatorLine]?.name ?? "their line"}. ` : "",
         f.info.peopleOnly ? "Only verified people can sign." : "Test fund: its curators are Paseo test accounts, so signing doesn't require a verified person."),
@@ -190,6 +192,21 @@ export class FundScreen {
         ? `The fund holds money that didn't come from a curator's top-up, but no open referendum on Paseo proposes it.`
         : `Every dollar in it was added by a curator as a top-up, and the page says so below. When a referendum proposes a Treasury spend to this fund, it shows here.`),
       g.error ? h("p.small", g.error) : null, spends, looked);
+  }
+
+  /** What the fund can still pay, when that's less than the lines have left: voters should see it before the bars. */
+  private available(f: Fund) {
+    const held = f.lines.reduce((a, l) => a + l.held, 0n);
+    return f.info.balance > held ? f.info.balance - held : 0n;
+  }
+
+  private funded(f: Fund) {
+    const unspent = f.lines.reduce((a, l) => a + left(l), 0n);
+    const can = this.available(f);
+    if (can >= unspent) return null;
+    return h("p.funded", h("b", `The fund holds ${dollars(f.info.balance)} right now. `),
+      can === 0n ? "Curators can't pay any new request until money arrives from OpenGov or a top-up."
+        : `New payouts can total ${dollars(can)} until money arrives from OpenGov or a top-up.`);
   }
 
   private money(f: Fund) {
@@ -282,6 +299,16 @@ export class FundScreen {
 
   private actionBar(f: Fund) {
     const btns: HTMLElement[] = [];
+    // A curator with a request to sign gets that first, in thumb reach; asking moves second.
+    const now = this.b.now();
+    const toSign = this.me ? openRequests(f, now).find((r) => curatorCan(f, r, this.me!, now)?.sign) : undefined;
+    if (toSign) {
+      const last = toSign.signatures + 1 >= toSign.needed;
+      btns.push(h("button.btn.primary", { type: "button", "data-focus": "sign-bar", onclick: () => void this.sign(toSign) },
+        last ? `Sign and pay ${this.first(toSign.payee)} ${dollars(toSign.amount)}` : `Sign ${this.first(toSign.payee)}'s ${dollars(toSign.amount)}`));
+      btns.push(h("button.btn.ghost", { type: "button", "data-focus": "ask", onclick: () => void this.ask() }, "Ask to be paid"));
+      return h("div.actionbar", btns);
+    }
     btns.push(h("button.btn.primary", { type: "button", "data-focus": "ask", onclick: () => void this.ask() }, "Ask to be paid"));
     if (this.isCurator()) {
       btns.push(h("button.btn.ghost", { type: "button", onclick: () => void this.topUp() }, "Add CASH"));
@@ -306,7 +333,7 @@ export class FundScreen {
       });
       return true;
     }
-    toast("Use \"Sign in with Polkadot\" at the top right, then try again.", "info", 5000);
+    toast("Sign in with the Polkadot app button in the browser bar, then try again.", "info", 5000);
     return true;
   }
 
@@ -328,6 +355,9 @@ export class FundScreen {
     const purpose = h("textarea#ask-purpose", { rows: 2, maxlength: 160, placeholder: "Two validator workshops in Lagos, 24 and 31 January" }) as HTMLTextAreaElement;
     const link = h("input#ask-link", { type: "url", inputmode: "url", autocomplete: "off", placeholder: "https://…  (optional)" }) as HTMLInputElement;
     const hint = h("p#ask-hint.hint");
+    const purposeHint = h("p#purpose-hint.hint");
+    let setReady: (ok: boolean) => void = () => undefined;
+    const can = this.available(f);
     const count = h("span.count", "0/160");
     const needs = neededFor(f.info.threshold, f.info.curators.length, this.person, isCurator);
     const signers = h("p.signers",
@@ -342,23 +372,34 @@ export class FundScreen {
       hint.textContent = !amount.value.trim() ? `Up to ${dollars(left(l))} is left on ${l.name}.`
         : units === null ? "Type an amount in dollars, like 400 or 1,250.50."
           : units > left(l) ? `That's ${dollars(units - left(l))} more than ${l.name} has left.`
-            : `${l.name} would have ${dollars(left(l) - units)} left.`;
+            : units > can ? `${l.name} would have ${dollars(left(l) - units)} left, but the fund holds only ${dollars(can)} it can pay right now, so curators can't pay this until more arrives.`
+              : `${l.name} would have ${dollars(left(l) - units)} left.`;
       hint.classList.toggle("bad", units !== null && units > left(l) || (!!amount.value.trim() && units === null));
+      check();
+    };
+    const check = () => {
+      const units = parseDollars(amount.value);
+      const text = purpose.value.trim();
+      const why = units === null || units === 0n ? "amount" : askProblem(f, preview.line, units, text, link.value.trim(), isCurator);
+      purposeHint.textContent = !text && units ? "Say what it's for, in a line voters can read." : "";
+      setReady(!why);
     };
     amount.addEventListener("input", () => { preview = { ...preview, amount: parseDollars(amount.value) ?? 0n }; draw(); });
-    purpose.addEventListener("input", () => { count.textContent = `${new TextEncoder().encode(purpose.value).length}/160`; });
+    purpose.addEventListener("input", () => { count.textContent = `${new TextEncoder().encode(purpose.value).length}/160`; check(); });
+    link.addEventListener("input", check);
     draw();
     const body = h("div.ask-form",
-      h("fieldset.field", h("legend", "From which line"), sheetHost),
       h("div.field", h("label", { for: "ask-amount" }, "How much, in dollars (CASH)"), h("div.money-input", h("span", { "aria-hidden": "true" }, "$"), amount), hint),
-      h("div.field", h("label", { for: "ask-purpose" }, "What it's for ", count), purpose),
+      h("fieldset.field", h("legend", "From which line"), sheetHost),
+      h("div.field", h("label", { for: "ask-purpose" }, "What it's for ", count), purpose, purposeHint),
       h("div.field", h("label", { for: "ask-link" }, "A link voters can read (optional)"), link),
       signers,
     );
-    await openSheet({
+    const sent = await openSheet({
       title: "Ask to be paid",
       lede: "Curators see your request in the Polkadot app and sign it there or here. The amount is held on the line until they do, or for 30 days.",
       body, confirm: "Ask", demo: !!this.o.demo,
+      ready: (set) => { setReady = set; check(); },
       run: async (status) => {
         const units = parseDollars(amount.value);
         if (units === null) throw new ChainError("Type the amount in dollars, like 400.", "BadRequest");
@@ -370,6 +411,11 @@ export class FundScreen {
     });
     this.tab = "open";
     this.render();
+    if (!sent) return;
+    if (this.o.demo) this.o.demo.note = `You asked as ${this.viewerName()}. Pick a curator under "Viewing as" to sign it.`;
+    this.render();
+    const mine = this.f!.requests.filter((r) => r.payee === me).at(-1);
+    if (mine) requestAnimationFrame(() => document.getElementById(`req-${mine.id}`)?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   }
 
   private async sign(r: Request) {
@@ -379,11 +425,12 @@ export class FundScreen {
     const last = r.signatures + 1 >= r.needed;
     const rows: SheetRow[] = [
       { label: last ? "Pays" : "For", value: `${dollars(r.amount)} to ${this.name(r.payee, true)}`, strong: true },
-      { label: "From", value: `${l.name}, which has ${dollars(left(l))} left besides open requests` },
+      { label: "From", value: `${l.name}, which has ${dollars(left(l))} left after the requests waiting` },
       { label: "What for", value: r.purpose },
       { label: "Signatures", value: last ? `${r.signatures + 1} of ${r.needed}, with yours: this pays it` : `${r.signatures + 1} of ${r.needed}, with yours` },
     ];
     if (last) rows.push({ label: "Moves", value: `${cash(r.amount)} from the fund to ${this.first(r.payee)}` });
+    if (last && f.info.balance < r.amount) rows.push({ label: "Not yet", value: `The fund holds ${dollars(f.info.balance)}, so this signature would be refused until more money arrives. Nothing would be sent.`, strong: true });
     await openSheet({
       title: last ? `Sign and pay ${dollars(r.amount)}?` : `Sign ${this.first(r.payee)}'s request?`,
       lede: last ? "Yours is the last signature needed, so the money moves as soon as Paseo confirms it. It can't be undone." : `After yours, ${r.needed - r.signatures - 1} more signature${r.needed - r.signatures - 1 === 1 ? "" : "s"} will pay it.`,
@@ -393,6 +440,10 @@ export class FundScreen {
         toast(last ? `Paid ${dollars(r.amount)} to ${this.first(r.payee)}` : "Signed", "ok");
         announce(last ? "Paid." : "Signed.");
       },
+    }).then((done) => {
+      if (!done || !this.o.demo) return;
+      this.o.demo.note = last ? `You signed as ${this.viewerName()}, and it paid ${this.first(r.payee)}.` : `You signed as ${this.viewerName()}. Pick another curator under "Viewing as" to add the signature that pays.`;
+      this.render();
     });
   }
 

@@ -17,7 +17,7 @@ export function lineSentence(l: Line, pending = 0n): string {
   if (l.held > 0n) parts.push(`${dollars(l.held)} waiting for signatures`);
   if (pending > 0n) parts.push(`${dollars(pending)} in the request you're writing`);
   const rest = left(l) - pending;
-  parts.push(`${dollars(rest < 0n ? 0n : rest)} left`);
+  parts.push(rest < 0n ? `${dollars(-rest)} more than the line has left` : `${dollars(rest)} left`);
   return `${l.name}: ${parts.join(", ")}, of ${dollars(l.approved)} approved.`;
 }
 
@@ -37,7 +37,7 @@ export function lineRow(l: Line, i: number, opts: { preview?: Preview | null; cu
   const head = h("div.line-head",
     h("span.line-name", l.name, opts.curatorLine === i ? h("span.tag", "curator pay") : null),
     h("span.line-left", { class: over ? "over" : undefined },
-      h("b.num", dollars(pending ? (after < 0n ? 0n : after) : left(l))),
+      h("b.num", dollars(pending ? (after < 0n ? -after : after) : left(l))),
       pending ? (over ? " over the line" : " left after this") : " left"),
   );
   const foot = h("p.line-foot",

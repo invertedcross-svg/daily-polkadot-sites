@@ -18,6 +18,8 @@ export interface SheetOptions {
   /** Demo: say plainly that nothing is signed or sent. */
   demo?: boolean;
   tone?: "primary" | "danger";
+  /** For a form: the sheet hands over a switch, and the button stays off until the form says it's ready. */
+  ready?: (set: (ok: boolean) => void) => void;
   /** Do the work. Report progress through status. Throw to show an error. */
   run: (status: (s: SendStatus | string) => void) => Promise<void>;
 }
@@ -65,6 +67,9 @@ export function openSheet(o: SheetOptions): Promise<boolean> {
       ),
     );
 
+    let ok = true;
+    o.ready?.((v) => { ok = v; if (!busy) go.disabled = !v; });
+
     const finish = (ok: boolean) => {
       if (finished) return;
       finished = true;
@@ -90,7 +95,6 @@ export function openSheet(o: SheetOptions): Promise<boolean> {
       const set = (s: string) => {
         const words = (o.demo ? DEMO_WORDS[s] : STATUS_WORDS[s]) ?? s;
         status.textContent = words;
-        go.setAttribute("aria-label", words);
       };
       set("Checking with Paseo…");
       try {
@@ -102,13 +106,12 @@ export function openSheet(o: SheetOptions): Promise<boolean> {
         const err = e instanceof ChainError ? e : new ChainError(e instanceof Error && e.message ? e.message : "Something went wrong.", "unknown");
         const what = err.nothingSent ? "Nothing was sent, and nothing changed." : "It may still go through. Wait a moment, then reload the fund before trying again.";
         replace(error, h("strong", err.message), h("span", ` ${what}`));
+        error.classList.toggle("soft", err.nothingSent);
         error.hidden = false;
         status.textContent = "";
-        go.removeAttribute("aria-label");
-        go.textContent = "Try again";
       } finally {
         busy = false;
-        go.disabled = false;
+        go.disabled = !ok;
         cancel.disabled = false;
         close.disabled = false;
         go.classList.remove("loading");

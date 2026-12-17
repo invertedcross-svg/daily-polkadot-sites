@@ -32,6 +32,8 @@ export const STAGE_WORDS: Record<Stage, string> = {
   signed: "Ana signed. Tomasz's signature will pay it.",
   paid: "Paid. This is what any voter sees.",
 };
+/** What each numbered moment is, for its link's name. */
+export const STAGE_NAMES: Record<Stage, string> = { start: "Kemi asks", asked: "Ana signs", signed: "Tomasz signs and pays", paid: "What voters see" };
 
 const $ = (n: number) => BigInt(n) * UNIT;
 const DAY = 86_400;
@@ -39,6 +41,8 @@ export const KEMI_ASK = { line: 1, amount: $(400), purpose: "Two validator works
 
 export class Demo {
   readonly names = NAMES;
+  /** Set once the person tries something themselves, so the banner stops describing the preset moment. */
+  note: string | null = null;
   private constructor(readonly chain: FakeChain, public viewer: Viewer, readonly stage: Stage) {}
 
   static async start(stage: Stage): Promise<Demo> {
