@@ -74,7 +74,7 @@ try {
     // Build Treasury.spend(asset_kind, amount, beneficiary, valid_from) in the first XCM version that encodes.
     const here = { parents: 0, interior: { type: "Here", value: undefined } };
     const assetLoc = { parents: 0, interior: { type: "X2", value: [{ type: "PalletInstance", value: assetsIndex }, { type: "GeneralIndex", value: CASH_ID }] } };
-    const junction = { type: "AccountId32", value: { network: undefined, id: acc } };
+    const junction = { type: "AccountId32", value: { network: undefined, id: toHex(acc) } };
     const x1 = (j, arr) => ({ type: "X1", value: arr ? [j] : j });
     const shapes = [];
     for (const v of ["V5", "V4"]) for (const arr of [false, true]) {
@@ -130,13 +130,13 @@ try {
     // Proposal: inline when it fits, otherwise note a preimage first.
     let proposal;
     if (call.bytes.length <= 128) {
-      proposal = { type: "Inline", value: call.bytes };
+      proposal = { type: "Inline", value: toHex(call.bytes) };
     } else {
-      const note = await submitAndWatch(un.tx.Preimage.note_preimage({ bytes: call.bytes }), alice.signer, { waitFor: "finalized" });
+      const note = await submitAndWatch(un.tx.Preimage.note_preimage({ bytes: toHex(call.bytes) }), alice.signer, { waitFor: "finalized" });
       if (!note.ok) fail("note_preimage submit failed: " + json(note.error));
       if (!note.value.ok) fail("note_preimage failed: " + formatDispatchError(note.value.dispatchError));
       const { blake2b } = await import("@noble/hashes/blake2.js");
-      proposal = { type: "Lookup", value: { hash: blake2b(call.bytes, { dkLen: 32 }), len: call.bytes.length } };
+      proposal = { type: "Lookup", value: { hash: toHex(blake2b(call.bytes, { dkLen: 32 })), len: call.bytes.length } };
     }
 
     // Origin: the smallest spender track this runtime has.
