@@ -175,8 +175,8 @@ export class PaseoChain implements Backend {
   private async decodeCall(bytes: Uint8Array): Promise<unknown> {
     const api = this.chain.assetHub as unknown as { txFromCallData?(b: unknown): Promise<{ decodedCall: unknown }> };
     if (!api.txFromCallData) return null;
-    const { Binary } = await import("polkadot-api");
-    const tx = await api.txFromCallData(Binary.fromBytes(bytes));
+    // polkadot-api 3 takes call data as plain bytes.
+    const tx = await api.txFromCallData(bytes);
     return tx.decodedCall;
   }
 
