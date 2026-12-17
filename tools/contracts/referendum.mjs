@@ -91,38 +91,38 @@ try {
       } catch (e) { console.log(`Treasury.spend in XCM ${label}: ${String(e?.message ?? e).slice(0, 200)}`); }
     }
     if (!call) {
-      // Print what this runtime wants for Treasury.spend, so the next run can build it.
-      try {
-        const { decAnyMetadata, unifyMetadata } = await import("@polkadot-api/substrate-bindings");
-        const { getLookupFn } = await import("@polkadot-api/metadata-builders");
-        const raw = await client._request("state_getMetadata", []);
-        const md = unifyMetadata(decAnyMetadata(fromHex(raw)));
-        const lookup = getLookupFn(md);
-        const show = (t, d = 0, seen = new Set()) => {
-          if (d > 9) return "…";
-          const e = typeof t === "number" ? lookup(t) : t;
-          if (!e) return "?";
-          if (seen.has(e.id) && e.type !== "primitive") return `#${e.id}`;
-          const s2 = new Set(seen); if (e.id !== undefined) s2.add(e.id);
-          switch (e.type) {
-            case "primitive": return e.value;
-            case "compact": return "Compact";
-            case "AccountId32": case "AccountId20": return e.type;
-            case "option": return `Option<${show(e.value, d + 1, s2)}>`;
-            case "array": return `[${show(e.value, d + 1, s2)}; ${e.len}]`;
-            case "sequence": return `Vec<${show(e.value, d + 1, s2)}>`;
-            case "tuple": return `(${e.value.map((x) => show(x, d + 1, s2)).join(", ")})`;
-            case "struct": return `{ ${Object.entries(e.value).map(([k, v]) => `${k}: ${show(v, d + 1, s2)}`).join(", ")} }`;
-            case "enum": return `enum{ ${Object.entries(e.value).filter(([k]) => d < 3 || !/^V[0-3]$/.test(k)).map(([k, v]) => `${k}${v.type === "lookupEntry" ? `(${show(v.value, d + 1, s2)})` : v.type === "void" ? "" : `(${show(v, d + 1, s2)})`}`).join(" | ")} }`;
-            case "lookupEntry": return show(e.value, d, s2);
-            default: return e.type;
-          }
-        };
-        const pallet = md.pallets.find((p) => p.name === "Treasury");
-        const callEnum = lookup(pallet.calls.type);
-        const sp = lookup(callEnum.value.spend.value ?? callEnum.value.spend); console.log("Treasury.spend fields: " + Object.keys(sp.value ?? {}).join(", ")); for (const [k, t] of Object.entries(sp.value ?? {})) console.log(`  ${k}: ` + show(t, 4).slice(0, 1500));
-      } catch (e) { console.log("Could not read the call's type: " + (e?.message ?? e)); }
-      fail("Could not encode Treasury.spend in any XCM version.");
+      // Encode it with the runtime's own codec instead, which also says exactly what it rejects.
+      const { decAnyMetadata, unifyMetadata } = await import("@polkadot-api/substrate-bindings");
+      const { getLookupFn, getDynamicBuilder } = await import("@polkadot-api/metadata-builders");
+      const raw = await client._request("state_getMetadata", []);
+      const md = unifyMetadata(decAnyMetadata(fromHex(raw)));
+      const lookup = getLookupFn(md);
+      const builder = getDynamicBuilder(lookup);
+      const built = builder.buildCall("Treasury", "spend");
+      const names = (e, d) => {
+        if (!e || d > 5) return "…";
+        if (e.type === "lookupEntry") return names(e.value, d);
+        if (e.type === "struct") return `{ ${Object.entries(e.value).map(([k, v]) => `${k}: ${names(v, d + 1)}`).join(", ")} }`;
+        if (e.type === "enum") return `enum{ ${Object.entries(e.value).map(([k, v]) => k + (v.type === "void" ? "" : `(${names(v, d + 1)})`)).join(" | ").slice(0, 400)} }`;
+        if (e.type === "array") return `[${names(e.value, d + 1)}; ${e.len}]`;
+        if (e.type === "sequence") return `Vec<${names(e.value, d + 1)}>`;
+        if (e.type === "option") return `Option<${names(e.value, d + 1)}>`;
+        if (e.type === "tuple") return `(${e.value.map((x) => names(x, d + 1)).join(", ")})`;
+        return e.value ?? e.type;
+      };
+      console.log(`Treasury.spend at [${built.location}]`);
+      const pallet = md.pallets.find((p) => p.name === "Treasury");
+      const spendEntry = lookup(pallet.calls.type ?? pallet.calls).value.spend;
+      for (const [k, t] of Object.entries(spendEntry.value ?? {})) console.log(`  ${k}: ${names(t, 0).slice(0, 1500)}`);
+      for (const [label, v, asset, ben] of shapes) {
+        try {
+          const args = built.codec.enc({ asset_kind: { type: v, value: asset }, amount, beneficiary: { type: v, value: ben }, valid_from: undefined });
+          const bytes = new Uint8Array([...built.location, ...args]);
+          call = { tx: null, bytes, v: label + " (runtime codec)" };
+          break;
+        } catch (e) { console.log(`codec ${label}: ${String(e?.message ?? e).slice(0, 300)}`); }
+      }
+      if (!call) fail("Could not encode Treasury.spend in any XCM version.");
     }
     console.log(`Treasury.spend (XCM ${call.v}) is ${call.bytes.length} bytes: ${toHex(call.bytes)}`);
     if (!has(call.bytes, acc)) fail("The encoded call does not carry the fund's account; stopping.");
