@@ -64,6 +64,32 @@ for (const c of CHAINS) {
         return `success=${r.result.success}`;
       });
     }
+    if (c.name === "Asset Hub") {
+      // OpenGov on Asset Hub: are referenda and treasury spends really happening here?
+      await check("Referenda.ReferendumCount", async () => String(await un.query.Referenda.ReferendumCount.getValue()));
+      await check("Referenda tracks", async () => (await un.constants.Referenda.Tracks()).map(([id, t]) => `${id}:${t.name}`).join(", "));
+      await check("latest referenda", async () => {
+        const n = Number(await un.query.Referenda.ReferendumCount.getValue());
+        const rows = [];
+        for (let i = Math.max(0, n - 6); i < n; i++) {
+          const r = await un.query.Referenda.ReferendumInfoFor.getValue(i);
+          const v = r?.value;
+          const head = Array.isArray(v) ? `ended@${v[0]}` : v ? `track ${v.track} submitted@${v.submitted} deciding=${j(v.deciding)} tally=${j(v.tally)} proposal=${j(v.proposal).slice(0, 120)}` : "none";
+          rows.push(`#${i} ${r?.type} ${head}`);
+        }
+        return "\n  - " + rows.join("\n  - ");
+      });
+      await check("Treasury.SpendCount", async () => String(await un.query.Treasury.SpendCount.getValue()));
+      await check("latest treasury spends", async () => {
+        const all = await un.query.Treasury.Spends.getEntries();
+        return `${all.length} live; ` + all.slice(-4).map((e) => j({ i: e.keyArgs, v: e.value }).slice(0, 400)).join(" | ");
+      });
+      await check("Treasury constants", async () => j({ period: await un.constants.Treasury.SpendPeriod(), payoutPeriod: await un.constants.Treasury.PayoutPeriod() }));
+      await check("ChildBounties count", async () => String(await un.query.ChildBounties.ChildBountyCount?.getValue?.() ?? "n/a"));
+      await check("MultiAssetBounties pallet", async () => (un.query.MultiAssetBounties ? Object.keys(un.query.MultiAssetBounties).join(", ") : "no"));
+      await check("tx Treasury.spend present", async () => (un.tx.Treasury?.spend ? "yes" : "no"));
+      await check("tx Referenda.submit present", async () => (un.tx.Referenda?.submit ? "yes" : "no"));
+    }
     if (c.name.startsWith("People")) {
       for (const [p, k] of [["Resources", "UsernameOwnerOf"], ["Resources", "Consumers"], ["Resources", "StatementStoreAllowances"], ["Honour", null], ["People", null], ["Identity", null]]) {
         await check(`pallet ${p}${k ? "." + k : ""}`, async () => (k ? (un.query[p]?.[k] ? "storage present" : "no") : (un.query[p] || un.tx[p] ? "present" : "no")));
