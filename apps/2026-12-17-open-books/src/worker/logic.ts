@@ -77,9 +77,9 @@ export function optionsFor(f: Fund, r: Request, me: string | null, now: number):
   if (me) {
     const can = curatorCan(f, r, me, now);
     if (can.sign) out.push({ actionId: `sign:${r.id}:${stampOf(r)}`, title: r.signatures + 1 >= r.needed ? `Sign and pay ${dollars(r.amount)}` : "Sign" });
-    if (can.refuse) out.push({ actionId: `refuse:${r.id}:${stampOf(r)}`, title: "Say no" });
   }
-  out.push({ actionId: `page:${r.id}`, title: "Open it on the page" });
+  out.push({ actionId: `page:${r.id}`, title: "Read it on the page" });
+  if (me && curatorCan(f, r, me, now).refuse) out.push({ actionId: `refuse:${r.id}:${stampOf(r)}`, title: "Say no" });
   return out;
 }
 

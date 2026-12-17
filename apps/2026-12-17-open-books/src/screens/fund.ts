@@ -28,6 +28,8 @@ export class FundScreen {
   private stop = false;
   private timer = 0;
   private tab: "open" | "settled" = "open";
+  private readAt = 0;
+  private stale = false;
 
   constructor(private main: HTMLElement, private ctx: Ctx, private o: FundOpts) {}
 
@@ -74,6 +76,8 @@ export class FundScreen {
       const f = await this.b.load();
       if (this.stop) return;
       this.f = f;
+      this.readAt = Date.now();
+      this.stale = false;
       this.me = this.b.me();
       this.render();
       if (this.me && !this.o.demo) void this.b.personOf(this.me).then((p) => { this.person = p; if (!this.stop) this.render(); });
@@ -88,7 +92,9 @@ export class FundScreen {
         requestAnimationFrame(() => document.getElementById(`req-${id}`)?.scrollIntoView({ block: "center" }));
       }
     } catch (e) {
-      if (!quiet && !this.f) this.failed(e);
+      if (!this.f) { if (!quiet) this.failed(e); return; }
+      // Keep the last figures, and say they may be out of date.
+      if (!this.stale) { this.stale = true; this.render(); }
     }
   }
 
@@ -114,6 +120,9 @@ export class FundScreen {
             h("h2#budget-h", "Budget sheet"),
             h("p.totals", h("b.num", dollars(f.lines.reduce((a, l) => a + left(l), 0n))), ` left of ${dollars(f.info.approvedTotal)}`),
           ),
+          this.stale ? h("p.stale", { role: "status" },
+            `Couldn't reach Paseo just now. These figures are from ${new Date(this.readAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}. `,
+            h("button.linkish", { type: "button", onclick: () => void this.refresh() }, "Try again")) : null,
           legend(),
           budgetSheet(f.lines, { curatorLine: f.info.curatorLine }),
           this.money(f),
@@ -196,17 +205,29 @@ export class FundScreen {
   private requests(f: Fund, open: Request[], now: number) {
     const settled = f.requests.filter((r) => !(r.state === "open" && now <= r.expiresAt)).slice().reverse();
     const list = this.tab === "open" ? open : settled;
+    const pickTab = (t: "open" | "settled", focus = false) => {
+      this.tab = t;
+      this.render();
+      if (focus) (document.querySelector(`[data-focus="tab-${t}"]`) as HTMLElement | null)?.focus();
+    };
     const tabs = h("div.tabs", { role: "tablist", "aria-label": "Requests" },
       (["open", "settled"] as const).map((t) => h("button.tab", {
-        type: "button", role: "tab", "aria-selected": String(this.tab === t), "data-focus": `tab-${t}`,
-        onclick: () => { this.tab = t; this.render(); },
+        type: "button", role: "tab", id: `tab-${t}`, "aria-controls": "req-panel",
+        "aria-selected": String(this.tab === t), tabindex: this.tab === t ? "0" : "-1", "data-focus": `tab-${t}`,
+        onclick: () => pickTab(t),
+        onkeydown: (e: KeyboardEvent) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); pickTab(t === "open" ? "settled" : "open", true); }
+          else if (e.key === "Home") { e.preventDefault(); pickTab("open", true); }
+          else if (e.key === "End") { e.preventDefault(); pickTab("settled", true); }
+        },
       }, t === "open" ? `Waiting (${open.length})` : `Settled (${settled.length})`)));
     return h("section.requests", { "aria-labelledby": "req-h" },
       h("header.section-head", h("h2#req-h", "Requests")),
       tabs,
-      list.length
-        ? h("ol.req-list", list.map((r) => this.card(f, r, now)))
-        : h("p.empty", this.tab === "open" ? "Nothing is waiting for a signature." : "Nothing has been settled yet."),
+      h("div#req-panel", { role: "tabpanel", "aria-labelledby": `tab-${this.tab}` },
+        list.length
+          ? h("ol.req-list", list.map((r) => this.card(f, r, now)))
+          : h("p.empty", this.tab === "open" ? "Nothing is waiting for a signature." : "Nothing has been settled yet.")),
     );
   }
 
@@ -261,7 +282,7 @@ export class FundScreen {
 
   private actionBar(f: Fund) {
     const btns: HTMLElement[] = [];
-    btns.push(h("button.btn.primary", { type: "button", "data-focus": "ask", onclick: () => void this.ask() }, "Ask for money"));
+    btns.push(h("button.btn.primary", { type: "button", "data-focus": "ask", onclick: () => void this.ask() }, "Ask to be paid"));
     if (this.isCurator()) {
       btns.push(h("button.btn.ghost", { type: "button", onclick: () => void this.topUp() }, "Add CASH"));
       if (f.info.referendum === null) btns.push(h("button.btn.ghost", { type: "button", onclick: () => void this.noteRef() }, "Note the referendum"));
@@ -335,7 +356,7 @@ export class FundScreen {
       signers,
     );
     await openSheet({
-      title: "Ask for money",
+      title: "Ask to be paid",
       lede: "Curators see your request in the Polkadot app and sign it there or here. The amount is held on the line until they do, or for 30 days.",
       body, confirm: "Ask", demo: !!this.o.demo,
       run: async (status) => {

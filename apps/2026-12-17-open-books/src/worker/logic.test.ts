@@ -73,7 +73,7 @@ test("a curator's room hears about a new request once, with what's left on the l
   const post = chat.last();
   assert.match(post.text, /Kemi asks for \$400 from Workshops \(\$5,600 of \$6,000 left after this\)/);
   assert.match(post.text, /2 of 3 curators have to sign/);
-  assert.deepEqual(post.actions, ["sign:0:0", "refuse:0:0", "page:0"]);
+  assert.deepEqual(post.actions, ["sign:0:0", "page:0", "refuse:0:0"]);
   const before = chat.sent.length;
   await b.tick();
   assert.equal(chat.sent.length, before, "nothing new, nothing said");
@@ -151,7 +151,7 @@ test("a typed message gets the fund's state and the oldest request waiting", asy
   await b.tick();
   await type(b, chat.last().roomId, "what's waiting?");
   assert.match(chat.last().text, /One request needs your signature/);
-  assert.deepEqual(chat.last().actions, ["sign:0:0", "refuse:0:0", "page:0"]);
+  assert.deepEqual(chat.last().actions, ["sign:0:0", "page:0", "refuse:0:0"]);
   const f = await c.load();
   const quiet = answer(f, PEOPLE.rafael, c.now());
   assert.match(quiet.text, /none needs your signature/);

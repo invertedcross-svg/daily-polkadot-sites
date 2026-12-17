@@ -2,7 +2,7 @@
 // contract (the same rules as OpenBooks.sol). Every number is fixed, so it plays the same way
 // every time. Nothing here touches Paseo.
 //
-//   Ana (Lisbon), Tomasz (Warsaw) and Joy (Manila): the three curators; 2 of 3 sign a payout
+//   Ana (Lisbon), Tomasz (Kraków) and Joy (Manila): the three curators; 2 of 3 sign a payout
 //   Kemi (Lagos): runs the workshops; verified as a person in the Polkadot app
 //   Rafael (São Paulo): translates; not verified, so all three curators sign his payouts
 

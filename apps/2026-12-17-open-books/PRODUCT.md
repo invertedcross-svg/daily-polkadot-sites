@@ -212,3 +212,80 @@ Verdict: rework.
 Place and currency didn't match, no money flowed in or out for members, personhood wasn't justified for a known three-person committee, and it was too close to Sign Off's "a signature releases money".
 
 Verdict: rework.
+
+## Job stories
+1. **When** someone who did the work asks to be paid, **I want** to see which budget line it comes from and what that line has left, and sign from the chat I already read, **so I can** pay them the same day without opening a multisig tool.
+2. **When** I've done a workshop or a translation for the program, **I want** to ask for the money in one minute and see when each curator has signed, **so I can** stop chasing curators in Telegram.
+3. **When** I voted for a program, **I want** to see each approved line drain as money is paid, with who signed and what for, **so I can** tell whether it kept its promise without waiting for a quarterly report.
+4. **When** I'm a curator, **I want** the rules to stop any of us paying ourselves or overspending a line, **so I can** sign quickly without fearing I'm part of the next forum scandal.
+
+## Complaint mining
+Every line is a person's own words, with where and when. Grouped by what hurts.
+
+**Curators paying themselves, or paying without the community seeing why**
+1. "effectively turns them into both judge and beneficiary of their own work" ([UX bounty case study, forum, 14 Dec 2025](https://forum.polkadot.network/t/a-case-study-in-misaligned-incentives-the-polkadot-ux-bounty/16275))
+2. "Why did Coinstudio receive $2,000 in 2024 as curator and is now being paid $3,400 per month?" ([forum, 22 Dec 2025](https://forum.polkadot.network/t/coinstudio-paid-3400-per-month-as-curator-excuse-me/16442))
+3. "there have been last minute payments a few days ago exceeding 10,000 DOT for curators" ([Legal bounty, forum, 29 Dec 2025](https://forum.polkadot.network/t/legal-bounty-shady-last-minute-payments-when-shutting-down/16518))
+4. "just before the bounty was closed, one of its members paid themselves over 100K DOT" ([Bounty 22, forum, 24 Jul 2026](https://forum.polkadot.network/t/last-minute-100k-dot-payout-before-bounty-22-pal-closure/18237))
+5. "how was this approved by the curators?" (same thread)
+
+**Reports that come late, or can't show what was promised**
+6. "Quarterly reports describe what was spent. They cannot establish what was promised." ([forum, 26 Jul 2026](https://forum.polkadot.network/t/bounty-22-was-close-to-the-good-case-we-still-cant-verify-it/18253))
+7. "Reports have been delayed for months, and the quality is weak." ([Bounty Compliance Audit, 4 Sep 2025](https://forum.polkadot.network/t/bounty-compliance-audit-september-2025/14755))
+8. "65% of bounties lack monthly reports." and "60% have no live tracking systems" ([Bounty Reform, forum, 10 Oct 2025](https://forum.polkadot.network/t/bounty-reform-building-accountable-mission-driven-systems/15380))
+9. "Transparency should be a basic requirement for treasury-funded initiatives." ([Bounty 22, forum, 24 Jul 2026](https://forum.polkadot.network/t/last-minute-100k-dot-payout-before-bounty-22-pal-closure/18237))
+10. "Right now that visibility does not exist in public" ([request for an accounting of community funds, forum, 30 Jun 2026](https://forum.polkadot.network/t/request-to-the-pcf-a-public-roadmap-and-a-full-accounting-of-community-funds-for-the-polkadot-app/17982))
+
+**Voters approving money and never checking what came of it**
+11. "voted Aye on a promise that was never delivered." ([PixelProof, forum, 7 Feb 2026](https://forum.polkadot.network/t/pixelproof-and-the-cost-of-a-careless-aye/16974))
+12. "It requires voters who check the code, ask what already exists, and hold proposers to what they promised." (same thread)
+
+**The tools curators sign with come and go**
+13. "Multix will stop working on January 1, 2026" ([PAPI team, forum, 23 Dec 2025](https://forum.polkadot.network/t/multix-sunset-announcement-jan-1-2026/16454/2))
+
+What it adds up to: the money is already on chain, but the promise (the budget) and the decisions (who signed what, and why) are not. Open Books puts both on chain, next to the money.
+
+## Alternatives
+Teardown of what curators and voters use today, on the job "pay Kemi $400 from Workshops, and let voters see it".
+
+| Alternative | Steps to pay Kemi | What it makes easy | Where it fails this job |
+|---|---|---|---|
+| Bounty or child bounty, signed in [Polkadot.js](https://polkadot.js.org/apps/) | Curator proposes a child bounty, a second curator signs the multisig call, then the claim delay, then Kemi claims | It's the official route, and payouts are public | No budget lines, so nobody can see what a payout draws on or what's left; nothing stops self-payment; signing is a developer tool on a computer |
+| [Mimir](https://mimir.global/) or Signet multisig wallets | One curator builds the call; others open the app, find it, sign | Pending approvals are listed, call data is stored | Only someone who opens it sees anything; it knows nothing of the budget or of who the payee is |
+| A Telegram or Element group plus a spreadsheet | "Can someone sign the Kemi payout?", then a row in a sheet | Everyone is already there | None of it is on chain or tied to the money; it's the record that goes missing in every complaint above |
+| [Subsquare](https://polkadot.subsquare.io/) and Polkassembly pages for bounties | Read only | Lists bounties, child bounties and payouts | A list of transfers, not a budget; no "what's left on Workshops" |
+| Milestone tools such as Treasury Guardian ([referendum 1794](https://polkadot.polkassembly.io/referenda/1794)) | Proposer reports a milestone; payout follows review | Ties money to milestones for one proposal | A proposal's milestones, not a program's running budget with many payees and curators |
+
+**Positioning against them:** Open Books doesn't replace OpenGov or the treasury: the referendum still decides, and its treasury spend still pays out. It replaces the multisig plus the chat group plus the spreadsheet, for the months after the vote.
+
+## Positioning
+For curators of a program OpenGov funded, and the voters who approved it, Open Books is the fund's public budget sheet: people ask to be paid from a line, two curators sign in the Polkadot app's chat, and the line drains in public. Unlike a bounty multisig and a quarterly report, the lines voters saw are the lines that are spent against, and nobody can sign money to themselves.
+
+## Why this needs Polkadot
+- **OpenGov and the treasury are on Asset Hub,** so the page reads the referendum that funded the fund, checks its treasury spend names the fund's address, and shows that next to the lines.
+- **Proof of personhood** in the Polkadot app gives each human one alias per product, so the contract can refuse a signature from the payee's other account and one person holding two curator seats. No other chain has this for an ordinary app user.
+- **CASH and the app's Chats:** payouts in a dollar coin, signed from the chat the curators already read, by people who've never met in three countries.
+
+## Scenario
+The demo plays this story with these names and amounts, the same way every time.
+
+The **Polkadot education fund 2027** was approved by referendum for $60,000 in five lines: Guides $18,000, Workshops $6,000, Translations $9,000, Events $21,000 and Curators $6,000. Its curators are **Ana** in Lisbon, **Tomasz** in Kraków and **Joy** in Manila; two of three sign each payout.
+
+In its first weeks: **Kemi** in Lagos was paid $1,200 from Workshops for three workshops in Accra (Ana and Joy signed). **Rafael** in São Paulo, who isn't verified in the Polkadot app, was paid $2,400 from Translations, so all three curators signed. Ana's January pay of $1,500 came from Curators, signed by Tomasz and Joy, never by her. A $5,000 conference deposit Kemi asked for from Events was turned down by Tomasz and Joy.
+
+Then the moment the demo shows, in four steps:
+1. Kemi asks for $400 from Workshops for two validator workshops in Lagos. As she types, the Workshops bar shows a dashed slice and "$4,400 left after this".
+2. Ana gets it in the fund's room and signs: one of two.
+3. Tomasz signs: it pays Kemi $400 in CASH there and then, and Workshops runs down to $4,400.
+4. Any voter opens the fund and sees the line, the payout, what it was for and who signed.
+
+## Scope
+**In:** one fund contract per program with fixed lines, a curator list and a threshold; asking, signing, saying no, withdrawing, expiring after 30 days; personhood checks on asking and signing; curators' pay only from their line; top-ups labelled apart from OpenGov money; noting and reading the referendum; the fund page; the chat bot with one room per fund; the sample fund.
+
+**Out, on purpose:** creating a fund from the page (a fund is deployed once per program, before its referendum; the test fund was deployed by CI); changing lines or curators after creation (that's the point); paying in anything but CASH; multi-currency budgets; reports as PDFs (the page is the report).
+
+## Stack
+- **Contract:** `contracts/OpenBooks.sol` on pallet-revive (Paseo Asset Hub), with a Foundry test suite and a fuzz test that a line never overspends. CASH through the pUSD asset's ERC20 address: approve then `topUp`, payouts with `transfer`.
+- **Identity:** the personhood precompile (`personhoodStatus`, at `0x…0a010000`), as Parity's prototypes call it (`docs/research/prototypes.md`), read by the contract on `ask` and `sign`, and by the page to say how many signatures a request will need.
+- **Governance:** the page reads `Referenda.ReferendumInfoFor`, `Preimage.PreimageFor` and `Treasury.Spends` on Asset Hub (`src/chain/governance.ts`).
+- **App:** the page in the Polkadot app with its signer, host storage and theme; a product chat worker (`src/worker`) with one room per fund and numbered text options, following Mandate's worker and the room rules of Shawntabrizi/polkadot-chat-agents (MIT), plus a status room as RECIPE.md section 4c asks; notifications three days before a request runs out unsigned; the person's username from the app.

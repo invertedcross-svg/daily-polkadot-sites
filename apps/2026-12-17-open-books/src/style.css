@@ -240,3 +240,8 @@ main { display: block; outline: none; }
 #toast[data-kind="err"] { background: var(--err); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/* Figures kept from the last read when a refresh fails. */
+.stale { margin: 0; padding: var(--s2) var(--s3); border-radius: var(--radius-s); background: var(--amber-wash); color: var(--ink-2); font-size: var(--t-s); }
+.linkish { border: 0; padding: 0; min-height: var(--tap); background: none; color: var(--blue-ink); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.linkish:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }

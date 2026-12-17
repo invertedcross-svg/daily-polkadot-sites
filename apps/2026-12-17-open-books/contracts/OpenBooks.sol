@@ -157,25 +157,12 @@ contract OpenBooks {
         uint8 threshold_,
         bool peopleOnly_
     ) {
-        uint256 nl = lineNames.length;
-        uint256 nc = curators_.length;
         if (address(cash_) == address(0) || bytes(name_).length == 0 || bytes(name_).length > 80) revert BadFund();
         if (bytes(purpose_).length > 280) revert BadFund();
-        if (nl == 0 || nl > 12 || lineAmounts.length != nl) revert BadFund();
-        if (curatorLine_ != NO_LINE && curatorLine_ >= nl) revert BadFund();
-        if (nc < 2 || nc > 7 || threshold_ < 2 || threshold_ > nc) revert BadFund();
-        uint256 total;
-        for (uint256 i; i < nl; i++) {
-            if (lineAmounts[i] == 0 || bytes(lineNames[i]).length == 0 || bytes(lineNames[i]).length > 40) revert BadFund();
-            lineList.push(Line(lineNames[i], lineAmounts[i], 0, 0));
-            total += lineAmounts[i];
-        }
-        for (uint256 i; i < nc; i++) {
-            address c = curators_[i];
-            if (c == address(0) || curatorSlot[c] != 0) revert BadFund();
-            curatorList.push(c);
-            curatorSlot[c] = i + 1;
-        }
+        if (curatorLine_ != NO_LINE && curatorLine_ >= lineNames.length) revert BadFund();
+        if (curators_.length < 2 || curators_.length > 7 || threshold_ < 2 || threshold_ > curators_.length) revert BadFund();
+        approvedTotal = _setLines(lineNames, lineAmounts);
+        _setCurators(curators_);
         cash = cash_;
         personhoodContext = context;
         name = name_;
@@ -185,8 +172,26 @@ contract OpenBooks {
         peopleOnly = peopleOnly_;
         createdAt = uint64(block.timestamp);
         createdBlock = uint64(block.number);
-        approvedTotal = total;
-        emit Created(name_, total, threshold_, uint8(nc));
+        emit Created(name_, approvedTotal, threshold_, uint8(curators_.length));
+    }
+
+    function _setLines(string[] memory lineNames, uint256[] memory lineAmounts) internal returns (uint256 total) {
+        uint256 nl = lineNames.length;
+        if (nl == 0 || nl > 12 || lineAmounts.length != nl) revert BadFund();
+        for (uint256 i; i < nl; i++) {
+            if (lineAmounts[i] == 0 || bytes(lineNames[i]).length == 0 || bytes(lineNames[i]).length > 40) revert BadFund();
+            lineList.push(Line(lineNames[i], lineAmounts[i], 0, 0));
+            total += lineAmounts[i];
+        }
+    }
+
+    function _setCurators(address[] memory curators_) internal {
+        for (uint256 i; i < curators_.length; i++) {
+            address c = curators_[i];
+            if (c == address(0) || curatorSlot[c] != 0) revert BadFund();
+            curatorList.push(c);
+            curatorSlot[c] = i + 1;
+        }
     }
 
     // ------------------------------------------------------------------ money in
@@ -212,6 +217,16 @@ contract OpenBooks {
         if (amount == 0 || bytes(purpose_).length == 0 || bytes(purpose_).length > 160 || bytes(link).length > 200) {
             revert BadRequest();
         }
+        id = _newRequest(line, amount);
+        Request storage r = requests[id];
+        r.purpose = purpose_;
+        r.link = link;
+        emit Asked(id, line, msg.sender, amount, r.needed);
+    }
+
+    /// Holds `amount` on `line` for the caller and records who asked and how many signatures it needs.
+    /// Split out of `ask` to keep the compiler's stack small.
+    function _newRequest(uint32 line, uint256 amount) internal returns (uint256 id) {
         Line storage l = lineList[line];
         if (amount > l.approved - l.spent - l.held) revert OverLine();
         (uint8 person, bytes32 alias_) = _person(msg.sender);
@@ -234,15 +249,12 @@ contract OpenBooks {
         r.line = line;
         r.payee = msg.sender;
         r.amount = amount;
-        r.purpose = purpose_;
-        r.link = link;
         r.askedAt = uint64(block.timestamp);
         r.expiresAt = uint64(block.timestamp + REQUEST_DAYS * 1 days);
         r.payeePerson = person;
         r.payeeAlias = alias_;
         r.payeeIsCurator = isCurator;
         r.needed = needed;
-        emit Asked(id, line, msg.sender, amount, needed);
     }
 
     /// A curator signs. The signature that reaches the number needed pays the payee.
@@ -252,35 +264,41 @@ contract OpenBooks {
         uint32 bit = uint32(1) << uint32(i);
         if ((r.signedMask | r.refusedMask) & bit != 0) revert AlreadyVoted();
         if (msg.sender == r.payee) revert SelfSign();
-        (uint8 person, bytes32 alias_) = _person(msg.sender);
-        bool verified = person == 1 || person == 2;
-        if (peopleOnly && !verified) revert NotAPerson();
-        if (alias_ != bytes32(0)) {
-            if (alias_ == r.payeeAlias) revert SelfSign();
-            uint256 nc = curatorList.length;
-            for (uint256 j; j < nc; j++) {
-                if (r.signedMask & (uint32(1) << uint32(j)) != 0 && signerAlias[id][j] == alias_) revert SameHuman();
-            }
-        }
+        (uint8 person, bytes32 alias_) = _checkSigner(id, r);
         if (r.signatures + 1 >= r.needed && cash.balanceOf(address(this)) < r.amount) revert NotFunded();
         signerAlias[id][i] = alias_;
         signerPerson[id][i] = person;
         r.signedMask |= bit;
         r.signatures += 1;
         emit Signed(id, msg.sender, r.signatures, r.needed, person);
-        if (r.signatures >= r.needed) {
-            Line storage l = lineList[r.line];
-            l.held -= r.amount;
-            l.spent += r.amount;
-            heldTotal -= r.amount;
-            spentTotal += r.amount;
-            r.state = State.Paid;
-            r.settledAt = uint64(block.timestamp);
-            (bool ok, bytes memory out) =
-                address(cash).call(abi.encodeWithSelector(ICash.transfer.selector, r.payee, r.amount));
-            if (!ok || (out.length > 0 && !abi.decode(out, (bool)))) revert TransferFailed();
-            emit Paid(id, r.line, r.payee, r.amount);
+        if (r.signatures >= r.needed) _payOut(id, r);
+    }
+
+    /// The signer's personhood: verified when the fund needs it, and never the payee's or another
+    /// signer's alias.
+    function _checkSigner(uint256 id, Request storage r) internal view returns (uint8 person, bytes32 alias_) {
+        (person, alias_) = _person(msg.sender);
+        if (peopleOnly && !(person == 1 || person == 2)) revert NotAPerson();
+        if (alias_ == bytes32(0)) return (person, alias_);
+        if (alias_ == r.payeeAlias) revert SelfSign();
+        uint256 nc = curatorList.length;
+        for (uint256 j; j < nc; j++) {
+            if (r.signedMask & (uint32(1) << uint32(j)) != 0 && signerAlias[id][j] == alias_) revert SameHuman();
         }
+    }
+
+    function _payOut(uint256 id, Request storage r) internal {
+        Line storage l = lineList[r.line];
+        l.held -= r.amount;
+        l.spent += r.amount;
+        heldTotal -= r.amount;
+        spentTotal += r.amount;
+        r.state = State.Paid;
+        r.settledAt = uint64(block.timestamp);
+        (bool ok, bytes memory out) =
+            address(cash).call(abi.encodeWithSelector(ICash.transfer.selector, r.payee, r.amount));
+        if (!ok || (out.length > 0 && !abi.decode(out, (bool)))) revert TransferFailed();
+        emit Paid(id, r.line, r.payee, r.amount);
     }
 
     /// A curator says no. Once too few curators are left to reach the number needed, it closes.
@@ -325,25 +343,24 @@ contract OpenBooks {
 
     // ------------------------------------------------------------------ reads
 
-    function info() external view returns (Info memory) {
-        return Info({
-            name: name,
-            purpose: purpose,
-            threshold: threshold,
-            curatorCount: uint8(curatorList.length),
-            curatorLine: curatorLine,
-            peopleOnly: peopleOnly,
-            createdAt: createdAt,
-            createdBlock: createdBlock,
-            referendum: referendum,
-            referendumNoted: referendumNoted,
-            approvedTotal: approvedTotal,
-            spentTotal: spentTotal,
-            heldTotal: heldTotal,
-            toppedUp: toppedUp,
-            balance: cash.balanceOf(address(this)),
-            requestCount: requests.length
-        });
+    function info() external view returns (Info memory o) {
+        // Field by field: a 16-field struct literal is too deep for the compiler's stack.
+        o.name = name;
+        o.purpose = purpose;
+        o.threshold = threshold;
+        o.curatorCount = uint8(curatorList.length);
+        o.curatorLine = curatorLine;
+        o.peopleOnly = peopleOnly;
+        o.createdAt = createdAt;
+        o.createdBlock = createdBlock;
+        o.referendum = referendum;
+        o.referendumNoted = referendumNoted;
+        o.approvedTotal = approvedTotal;
+        o.spentTotal = spentTotal;
+        o.heldTotal = heldTotal;
+        o.toppedUp = toppedUp;
+        o.balance = cash.balanceOf(address(this));
+        o.requestCount = requests.length;
     }
 
     function lines() external view returns (Line[] memory) {
