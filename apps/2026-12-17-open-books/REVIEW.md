@@ -211,7 +211,7 @@ Not yet proven. The fund's room runs from the same code (`src/worker/bot.ts`, `s
 - `quality.json`: eight states including the demo stages, the ask and sign sheets and a broken link. Done; all 32 screenshots (phone and desktop, light and dark) had no overflow, console error or serious axe issue.
 - Interaction: in-page sheets that name the outcome, no `window.confirm`, transform and opacity motion only, reduced motion honoured, 44px targets. Done.
 - Transaction UX: review sheets with what the call does, the line, the amount, what becomes public and that it can't be undone; status words through approval, sending and confirming; plain-words errors that say whether anything was sent. Done.
-- Space: one column on phones with a sticky action bar; on desktop the budget sheet beside the requests. Done.
+- Space: one column on phones with a sticky action bar that carries the curator's Sign when one is waiting; on desktop the budget sheet beside the requests. Done.
 - Accessibility: landmarks, `<dialog>` sheets with focus in and back, labelled controls, tabs with arrow keys, each bar with a text label. Done.
 - Contract: no owner or admin, custom errors mapped to words, events for every change, bounded loops, views for other sites listed in `ECOSYSTEM.md`. Done; deployed with a smoke round.
 - Product chat: posts each change once, numbered options for every next step, a confirm before the signature that pays, typed messages answered, "Open the fund" to the page. Done in code; unproven in the app.
@@ -223,12 +223,12 @@ Not yet proven. The fund's room runs from the same code (`src/worker/bot.ts`, `s
 
 Checked live on Paseo (open-books-dec17.paseo.li) through the dot.li browser bar, signed out, in a 500px phone window and a 1280px desktop window, light theme. The Quality checks run adds 390px and desktop shots in light and dark with overflow, console and axe checks.
 
-- **First screen:** "Public money, on an open budget sheet" with "Open the Paseo fund" and "See a sample fund" on a phone, the real budget sheet as the hero, and "Open the fund" in the header; checked again after redeploying (see below).
+- **First screen:** "Public money, on an open budget sheet" with "Open the Paseo fund" and "See a sample fund" on a phone, the sample fund page as the hero, and "Open the fund" in the header. On the fund page the budget sheet comes straight after the fund's name, and a curator with a request to sign sees "Sign Kemi's $400" in the sticky bar (checked live on 1.0.2 at 500px and 1280px).
 - **Real content everywhere:** the sample is the PRODUCT.md fund (Ana, Tomasz, Joy, Kemi, Rafael; Lagos workshops, translations); empty states say what will appear ("Nothing is waiting for a signature.", "No referendum names this fund yet").
 - **Numbers:** dollars with grouping ("$54,900 left of $60,000"), relative times ("Closes in 30 days if unsigned", "just now"), plural forms ("2 of 3 curators sign", "Waiting (1)").
-- **Motion:** the dashed slice appears as an amount is typed in the ask sheet, and the bars change width over 260ms after a payout; reduced motion is honoured in CSS. Not checked frame by frame.
+- **Motion:** the dashed slice appears as an amount is typed in the ask sheet (amount first, then the line; Ask stays off until the request is complete), and the bars change width over 260ms after a payout; reduced motion is honoured in CSS. Not checked frame by frame.
 - **Craft details:** a drawn ledger icon and favicon, title and description, designed focus rings, the amber hatch for held money, tabular figures.
-- **Copy:** buttons say what happens ("Ask to be paid", "Sign", "Say no"); the sheet says how many curators will sign and why; marks read "Bob: can't sign (it's theirs)".
+- **Copy:** buttons say what happens ("Ask to be paid", "Sign Kemi's $400", "Say no"); the real fund says "The fund holds $0.50 right now. New payouts can total $0.50 until money arrives from OpenGov or a top-up."; the sheet says how many curators will sign and why; marks read "Bob: can't sign (it's theirs)".
 - **Dark mode:** its own palette in `src/tokens.css`; seen only in the CI screenshots.
 - **Edges:** a broken fund link has its own page; Paseo out of reach keeps the last figures with "Couldn't reach Paseo just now. These figures are from HH:MM." and Try again; the test fund with no referendum says so; outside the Polkadot app the page reads from Paseo and an action says to use "Sign in with Polkadot" first.
 
