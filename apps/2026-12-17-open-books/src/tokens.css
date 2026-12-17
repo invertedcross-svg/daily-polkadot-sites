@@ -33,7 +33,7 @@
 
   --display: "Newsreader", Georgia, "Times New Roman", serif;
   --text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --t-xs: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
+  --t-xs: clamp(0.875rem, 0.86rem + 0.08vw, 0.9rem);
   --t-s: clamp(0.9rem, 0.88rem + 0.12vw, 0.96rem);
   --t-m: clamp(1.02rem, 0.99rem + 0.15vw, 1.1rem);
   --t-l: clamp(1.3rem, 1.18rem + 0.55vw, 1.6rem);

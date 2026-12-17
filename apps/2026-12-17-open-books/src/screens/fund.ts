@@ -111,14 +111,21 @@ export class FundScreen {
     const now = this.b.now();
     const open = openRequests(f, now);
     const keepScroll = window.scrollY;
+    // On a phone, a request this person can act on comes straight after the fund's name (CSS order), before the budget.
+    const mine = !!this.me && open.some((r) => r.payee === this.me || !!curatorCan(f, r, this.me!, now)?.sign);
+    const unspent = f.lines.reduce((a, l) => a + left(l), 0n);
+    const can = this.available(f);
     replace(this.main,
       this.o.demo ? this.demoBar() : null,
-      h("article.page.fund",
+      h("article.page.fund", { class: mine && this.tab === "open" ? "has-mine" : undefined },
         this.head(f),
         h("section.sheet-card", { "aria-labelledby": "budget-h" },
           h("header.section-head",
             h("h2#budget-h", "Budget sheet"),
-            h("p.totals", h("b.num", dollars(f.lines.reduce((a, l) => a + left(l), 0n))), ` left of ${dollars(f.info.approvedTotal)}`),
+            // The headline is money that exists: when the fund holds less than the lines have left, lead with what it can pay.
+            can < unspent
+              ? h("p.totals", h("b.num", dollars(can)), " can be paid now", h("span.totals-sub", `${dollars(unspent)} of ${dollars(f.info.approvedTotal)} not yet spent`))
+              : h("p.totals", h("b.num", dollars(unspent)), ` left of ${dollars(f.info.approvedTotal)}`),
           ),
           this.stale ? h("p.stale", { role: "status" },
             `Couldn't reach Paseo just now. These figures are from ${new Date(this.readAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}. `,
@@ -140,14 +147,15 @@ export class FundScreen {
   private demoBar() {
     const d = this.o.demo!;
     return h("aside.demo-bar", { "aria-label": "Sample controls" },
-      h("p.demo-words", h("b", "Sample fund. "), d.note ?? STAGE_WORDS[d.stage], " Nothing here touches Paseo."),
       h("div.demo-row",
+        h("p.demo-words", h("b", "Sample. "), d.note ?? STAGE_WORDS[d.stage], " Nothing here touches Paseo."),
         h("label.viewer", h("span", "Viewing as"),
           h("select", { onchange: (e: Event) => { d.view((e.target as HTMLSelectElement).value as Viewer); if (d.note) d.note = "You're trying it yourself."; this.person = 255; void this.refresh(); } },
             VIEWERS.map((v) => h("option", { value: v.id, selected: v.id === d.viewer }, `${v.name} (${v.role})`)))),
-        h("nav.stages", { "aria-label": "Moments in the sample" },
-          STAGES.map((s, i) => h("a.stage", { href: s === "start" ? "#demo" : `#demo=${s}`, "aria-label": `Moment ${i + 1}: ${STAGE_NAMES[s]}`, title: STAGE_NAMES[s], "aria-current": s === d.stage && !d.note ? "step" : undefined }, `${i + 1}`))),
       ),
+      h("nav.stages", { "aria-label": "Moments in the sample" },
+        STAGES.map((s, i) => h("a.stage", { href: s === "start" ? "#demo" : `#demo=${s}`, "aria-current": s === d.stage && !d.note ? "step" : undefined },
+          h("span.stage-n", { "aria-hidden": "true" }, `${i + 1}`), STAGE_NAMES[s]))),
     );
   }
 

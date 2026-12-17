@@ -97,6 +97,8 @@ export async function boot(root: HTMLElement) {
     current?.destroy();
     current = null;
     if (!hash.startsWith("#demo")) { demo = null; demoHash = null; }
+    // The header's "Open the fund" is a way in; on the fund itself it would point at the page you're on.
+    document.body.dataset.route = hash.startsWith("#demo") ? "demo" : (hash === "#fund" || hash.startsWith("#f=") || hash.startsWith("#f%3D")) ? "fund" : "home";
     if (hash !== "#how") window.scrollTo({ top: 0 });
     main.setAttribute("aria-busy", "true");
     try {
