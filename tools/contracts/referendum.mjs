@@ -94,6 +94,14 @@ try {
   const assetsIndex = (await enc(un.tx.Assets.transfer_keep_alive({ id: Number(CASH_ID), target: { type: "Id", value: alice.ss58 }, amount: 1n })))[0];
   console.log(`pallet-assets index ${assetsIndex}`);
 
+  {
+    const n = Number(await un.query.Referenda.ReferendumCount.getValue());
+    for (let i = Math.max(0, n - 4); i < n; i++) {
+      const r = await un.query.Referenda.ReferendumInfoFor.getValue(i);
+      const b = r?.type === "Ongoing" ? await proposalBytes(r.value.proposal) : null;
+      console.log(`#${i} ${r?.type} ${r?.type === "Ongoing" ? `track ${r.value.track} submitted@${r.value.submitted} proposal ${b ? toHex(b).slice(0, 140) : json(r.value.proposal).slice(0, 140)}` : ""}`);
+    }
+  }
   let found = await findExisting();
   if (found) {
     console.log(`A live referendum already names the fund: #${found.index}. Submitting nothing new.`);
@@ -157,7 +165,7 @@ try {
     // Proposal: inline when it fits, otherwise note a preimage first.
     let proposal;
     if (call.bytes.length <= 128) {
-      proposal = { type: "Inline", value: toHex(call.bytes) };
+      proposal = { type: "Inline", value: call.bytes };
     } else {
       const note = await submitAndWatch(un.tx.Preimage.note_preimage({ bytes: toHex(call.bytes) }), alice.signer, { waitFor: "finalized" });
       if (!note.ok) fail("note_preimage submit failed: " + json(note.error));
@@ -177,14 +185,16 @@ try {
       let tx;
       try {
         tx = un.tx.Referenda.submit(args);
-        await enc(tx);
+        if (!has(await enc(tx), call.bytes)) throw new Error("the encoded submit does not carry the spend's bytes");
       } catch (e) {
         console.log(`origin ${variant} (unsafe api): ${String(e?.message ?? e).slice(0, 160)}`);
         try {
           const c = await runtimeCodec("Referenda", "submit");
           const bytes = new Uint8Array([...c.location, ...c.codec.enc(args)]);
-          tx = await un.txFromCallData(toHex(bytes));
           console.log(`Referenda.submit built with the runtime codec: ${toHex(bytes)}`);
+          // Never send a proposal that isn't the spend: the encoded submit must carry the spend's exact bytes.
+          if (!has(bytes, call.bytes)) { console.log("The encoded submit does not carry the spend's bytes; not sending."); try { console.log(json(c.codec.dec(bytes.slice(2)))); } catch {} continue; }
+          tx = await un.txFromCallData(toHex(bytes));
         } catch (e2) {
           console.log(`origin ${variant} (runtime codec): ${String(e2?.message ?? e2).slice(0, 300)}`);
           try { const c = await runtimeCodec("Referenda", "submit"); for (const [k, t] of Object.entries(c.fields)) console.log(`  ${k}: ${shape(t).slice(0, 1200)}`); } catch (e3) { console.log("shape: " + e3?.message); }
