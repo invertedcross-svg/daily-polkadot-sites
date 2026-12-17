@@ -1,0 +1,11 @@
+{
+  "name": "open-books-dec17.paseo",
+  "displayName": "Open Books",
+  "description": "Spend a fund that OpenGov voted for the way voters were promised: budget lines fixed before the vote, two different real people sign every payout from Chats, and anyone can see every line drain.",
+  "bar": {
+    "depth": ["multiparty", "identity", "algorithm"],
+    "stack": ["contracts", "identity", "governance", "app"],
+    "capabilities": ["contract", "signer", "personhood", "chat", "notifications", "username", "host-storage", "theme", "open-site"]
+  },
+  "originality": { "shape": "civic", "nearest": ["show-of-hands-dec08", "sign-off-dec16", "settle-tab-dec06"] }
+}

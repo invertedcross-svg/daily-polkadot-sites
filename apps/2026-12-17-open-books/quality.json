@@ -1,0 +1,12 @@
+{
+  "states": [
+    { "name": "home", "hash": "" },
+    { "name": "demo-start", "hash": "#demo", "wait": 1200 },
+    { "name": "demo-ask-sheet", "hash": "#demo", "wait": 1200, "clicks": ["[data-focus=ask]", "[data-line='1'] button"] },
+    { "name": "demo-asked", "hash": "#demo=asked", "wait": 1500 },
+    { "name": "demo-sign-sheet", "hash": "#demo=signed", "wait": 1500, "clicks": ["[data-focus=sign-4]"] },
+    { "name": "demo-paid", "hash": "#demo=paid", "wait": 1500 },
+    { "name": "demo-settled", "hash": "#demo=paid", "wait": 1500, "clicks": ["[data-focus=tab-settled]"] },
+    { "name": "broken-link", "hash": "#f=0x12" }
+  ]
+}
