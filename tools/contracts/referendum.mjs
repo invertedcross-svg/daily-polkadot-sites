@@ -75,18 +75,20 @@ try {
     const here = { parents: 0, interior: { type: "Here", value: undefined } };
     const assetLoc = { parents: 0, interior: { type: "X2", value: [{ type: "PalletInstance", value: assetsIndex }, { type: "GeneralIndex", value: CASH_ID }] } };
     const junction = { type: "AccountId32", value: { network: undefined, id: acc } };
-    const shapes = [
-      ["V5", { location: here, asset_id: assetLoc }, { parents: 0, interior: { type: "X1", value: [junction] } }],
-      ["V4", { location: here, asset_id: assetLoc }, { parents: 0, interior: { type: "X1", value: [junction] } }],
-      ["V3", { location: here, asset_id: { type: "Concrete", value: assetLoc } }, { parents: 0, interior: { type: "X1", value: junction } }],
-    ];
+    const x1 = (j, arr) => ({ type: "X1", value: arr ? [j] : j });
+    const shapes = [];
+    for (const v of ["V5", "V4"]) for (const arr of [false, true]) {
+      const accLoc = { parents: 0, interior: x1(junction, arr) };
+      shapes.push([`${v}${arr ? " X1-array" : ""}`, v, { location: here, asset_id: assetLoc }, { location: here, account_id: accLoc }]);
+      shapes.push([`${v}${arr ? " X1-array" : ""} plain beneficiary`, v, { location: here, asset_id: assetLoc }, accLoc]);
+    }
     let call = null;
-    for (const [v, asset, ben] of shapes) {
+    for (const [label, v, asset, ben] of shapes) {
       try {
         const tx = un.tx.Treasury.spend({ asset_kind: { type: v, value: asset }, amount, beneficiary: { type: v, value: ben }, valid_from: undefined });
-        call = { tx, bytes: await enc(tx), v };
+        call = { tx, bytes: await enc(tx), v: label };
         break;
-      } catch (e) { console.log(`Treasury.spend in XCM ${v}: ${String(e?.message ?? e).slice(0, 200)}`); }
+      } catch (e) { console.log(`Treasury.spend in XCM ${label}: ${String(e?.message ?? e).slice(0, 200)}`); }
     }
     if (!call) {
       // Print what this runtime wants for Treasury.spend, so the next run can build it.
@@ -118,7 +120,7 @@ try {
         };
         const pallet = md.pallets.find((p) => p.name === "Treasury");
         const callEnum = lookup(pallet.calls.type);
-        console.log("Treasury.spend wants: " + show(callEnum.value.spend, 0));
+        const sp = lookup(callEnum.value.spend.value ?? callEnum.value.spend); console.log("Treasury.spend fields: " + Object.keys(sp.value ?? {}).join(", ")); for (const [k, t] of Object.entries(sp.value ?? {})) console.log(`  ${k}: ` + show(t, 4).slice(0, 1500));
       } catch (e) { console.log("Could not read the call's type: " + (e?.message ?? e)); }
       fail("Could not encode Treasury.spend in any XCM version.");
     }
