@@ -95,7 +95,9 @@ export function curatorCan(f: Fund, r: Request, who: string, now: number): { sig
 export function barOf(l: Line, pending = 0n) {
   const a = l.approved > 0n ? l.approved : 1n;
   const frac = (x: bigint) => Math.max(0, Math.min(1, Number((x * 10_000n) / a) / 10_000));
-  return { spent: frac(l.spent), held: frac(l.held), pending: frac(pending), left: frac(left(l)) };
+  const spent = frac(l.spent), held = frac(l.held);
+  // What's left is the rest of the bar, so the three always fill it exactly.
+  return { spent, held, pending: frac(pending), left: Math.max(0, 1 - spent - held) };
 }
 
 /** Plain words for a request's state, from the payee's side. */
