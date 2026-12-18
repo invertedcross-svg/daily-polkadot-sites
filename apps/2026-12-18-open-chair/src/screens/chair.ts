@@ -183,6 +183,8 @@ export class ChairScreen {
     const offers = this.openOffers(this.v, now);
     const myOffers = this.me ? offers.filter((o) => myTurn(o, this.me!, now)) : [];
     const live = this.mine.filter((b) => isLive(b) && slotEnd(b) + 3600 > now).sort((a, b) => a.start - b.start);
+    // A refresh redraws the page: put keyboard focus back on the same control if it is still there.
+    const had = document.activeElement instanceof HTMLElement && this.main.contains(document.activeElement) ? focusKey(document.activeElement) : null;
     replace(this.main,
       this.o.demo ? this.demoBar() : null,
       h("article.page.chair", { class: this.isBarber() ? "is-barber" : undefined },
@@ -199,6 +201,7 @@ export class ChairScreen {
         this.rules(c),
       ),
     );
+    if (had) refocus(this.main, had);
     this.updateClocks();
   }
 
@@ -314,12 +317,22 @@ export class ChairScreen {
     if (this.day && !days.includes(this.day)) days.unshift(this.day);
     const marked = new Set(this.mine.filter((b) => isLive(b)).map((b) => dayKey(b.start, c.timeZone)));
     const offered = new Set(this.openOffers(this.v!, now).filter((o) => this.me && myTurn(o, this.me, now)).map((o) => dayKey(o.start, c.timeZone)));
-    return h("div.days", { role: "tablist", "aria-label": "Days" },
+    const pickDay = (k: string) => { this.day = k; this.dayChosen = true; void this.refresh(); };
+    const onKey = (e: KeyboardEvent) => {
+      const at = days.indexOf(this.day!);
+      const to = e.key === "ArrowRight" ? at + 1 : e.key === "ArrowLeft" ? at - 1 : e.key === "Home" ? 0 : e.key === "End" ? days.length - 1 : -2;
+      if (to === -2) return;
+      e.preventDefault();
+      const k = days[Math.max(0, Math.min(days.length - 1, to))];
+      (this.main.querySelector(`[data-day="${k}"]`) as HTMLElement | null)?.focus();
+      if (k !== this.day) pickDay(k);
+    };
+    return h("div.days", { role: "tablist", "aria-label": "Days", onkeydown: onKey },
       days.map((k) => {
         const [wd, num, mon] = dayLabel(k).split(" ");
         return h("button.day", {
-          type: "button", role: "tab", "aria-selected": String(k === this.day), "data-day": k,
-          onclick: () => { this.day = k; this.dayChosen = true; void this.refresh(); },
+          type: "button", role: "tab", "aria-selected": String(k === this.day), "data-day": k, tabindex: k === this.day ? "0" : "-1",
+          onclick: () => pickDay(k),
         },
         h("span.day-wd", wd), h("span.day-n.num", num), h("span.sr-only", ` ${mon}`),
         offered.has(k) ? h("span.day-dot.offer-dot", { title: "A time opened up for you" }) : marked.has(k) ? h("span.day-dot", { title: "You're booked" }) : null);
@@ -706,4 +719,16 @@ function clientLine(r: ClientRecord) {
 
 async function copy(text: string) {
   try { await navigator.clipboard.writeText(text); toast("Link copied", "ok"); } catch { toast(text, "info", 8000); }
+}
+
+/** A stable name for a control, so focus can find it again after the page is redrawn. */
+function focusKey(el: HTMLElement): string {
+  const f = el.dataset.focus ?? (el.dataset.day ? `day:${el.dataset.day}` : el.id ? `#${el.id}` : null);
+  return f ?? `${el.tagName}:${(el.textContent ?? "").trim().slice(0, 60)}`;
+}
+
+function refocus(root: HTMLElement, key: string) {
+  for (const el of root.querySelectorAll<HTMLElement>("button, a, input, select, textarea, [tabindex]")) {
+    if (focusKey(el) === key) { el.focus({ preventScroll: true }); return; }
+  }
 }
