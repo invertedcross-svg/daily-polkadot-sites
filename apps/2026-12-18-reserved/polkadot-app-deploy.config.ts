@@ -7,7 +7,7 @@ export default {
   description: "Table bookings for any restaurant. Guests book in a few taps, and each booking gets its own chat in the Polkadot app to change it, say they're running late or ask a question.",
   icon: { path: "./icon.png", format: "png" },
   executables: [
-    { kind: "app", path: "./dist", appVersion: [1, 0, 0] },
-    { kind: "worker", path: "./dist-worker", appVersion: [1, 0, 0], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
+    { kind: "app", path: "./dist", appVersion: [1, 1, 0] },
+    { kind: "worker", path: "./dist-worker", appVersion: [1, 1, 0], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
   ],
 };

@@ -7,7 +7,7 @@
 
 import { getChatManager, getNotificationManager } from "@parity/product-sdk-host";
 import { APP_URL, askToSend, connect, openInApp, openStore, sealSeed, timeout, topUpFees } from "../chain/host.ts";
-import { PaseoChain } from "../chain/paseo.ts";
+import { CONTRACT, PaseoChain } from "../chain/paseo.ts";
 import { keyPair, type KeyPair } from "../domain/seal.ts";
 import { Bot, type ChatLike, type Payload, type Received } from "./bot.ts";
 import { cleanAlt, optionsText, pickReply, type Option } from "./logic.ts";
@@ -144,7 +144,7 @@ async function main() {
   session?.onChange(() => { if (chain) void watching(chain).catch(() => undefined); });
 
   const bot = new Bot({
-    chat, store, icon: __ROOM_ICON__, backend, opened, keys: myKeys, random,
+    chat, store, memoryKey: `chat-memory:${CONTRACT}`, icon: __ROOM_ICON__, backend, opened, keys: myKeys, random,
     canSign: () => !!session?.signing(),
     openPage: async (id) => { await openInApp(`${APP_URL}#r=${id}`); },
     notify: async ({ text, at, restaurant }) => {

@@ -41,6 +41,8 @@ export interface Deps {
   chat: ChatLike;
   backend(): Promise<Backend>;
   store: KV;
+  /** Where the bot keeps what it has said. Keyed by contract, since a new contract numbers bookings from 1 again. */
+  memoryKey?: string;
   icon: string;
   /** This person's key for sealed messages (the same one the page uses), or null when there is none. */
   keys(): Promise<KeyPair | null>;
@@ -67,13 +69,13 @@ export class Bot {
   constructor(private d: Deps) {}
 
   async start() {
-    const saved = await this.d.store.get<Memory>("chat-memory");
+    const saved = await this.d.store.get<Memory>(this.d.memoryKey ?? "chat-memory");
     if (saved && typeof saved === "object" && saved.said && saved.rooms) this.mem = { ...emptyMemory(), ...saved };
   }
 
   private save() {
     const snap = JSON.parse(JSON.stringify(this.mem)) as Memory;
-    this.saving = this.saving.then(() => this.d.store.set("chat-memory", snap)).catch(() => undefined);
+    this.saving = this.saving.then(() => this.d.store.set(this.d.memoryKey ?? "chat-memory", snap)).catch(() => undefined);
     return this.saving;
   }
 
