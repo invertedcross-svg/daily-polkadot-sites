@@ -2,7 +2,7 @@
 // rules every screen and the chat agree on: when a table is free again, when a guest can still
 // cancel for free, when a no-show can be marked, what deposit a party pays. Pure: no DOM, no clock.
 
-import type { Week } from "./schedule.ts";
+import { slotsOn, type Week } from "./schedule.ts";
 
 export type State = "booked" | "arrived" | "cancelled" | "late-cancel" | "restaurant-cancelled" | "no-show" | "claimed";
 /** The contract's State enum, in order. */
@@ -111,3 +111,17 @@ export const covers = (list: Booking[]) => list.filter(holdsTable).reduce((n, b)
 export function emptyRules(): Rules {
   return { slotMins: 30, tableMins: 120, cutoffMins: 180, maxParty: 8, depositFrom: 0, depositPerGuest: 0n, peopleOnly: false, paused: false };
 }
+
+/**
+ * The arrival times of one local day (UTC seconds): every slot from opening until an hour before
+ * closing, so the last table still gets an hour before the kitchen shuts.
+ */
+export function seatingsOn(r: Pick<Restaurant, "week" | "timeZone" | "rules">, key: string): number[] {
+  const slot = r.rules.slotMins;
+  const week = r.week.map(([open, close]): [number, number] => (close > open ? [open, Math.max(open + slot, close - 60 + slot)] : [0, 0]));
+  return slotsOn(key, week, r.timeZone, slot);
+}
+
+/** The stays that hold tables, as the table fitter wants them. */
+export const staysOf = (list: Booking[], except = 0) =>
+  list.filter((b) => holdsTable(b) && b.id !== except).map((b) => ({ table: b.table, start: b.start, end: endOf(b) }));

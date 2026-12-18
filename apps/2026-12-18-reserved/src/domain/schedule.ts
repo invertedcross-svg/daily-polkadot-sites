@@ -1,9 +1,9 @@
-// The chair's week and its slots. A chair keeps its opening hours in the barber's own local time
-// (Andre opens at 10:00 in Oakland, summer or winter) and its time zone by IANA name. The contract
-// only checks that a slot starts on its grid in UTC (a multiple of the slot length) and in the
-// future, so this file is where "which slots exist on Thursday" is decided: the UTC grid, kept to
-// the local opening hours of that local day, through daylight-saving changes and odd offsets
-// (India's +5:30 with hourly slots starts on the half hour). Pure: no DOM, no clock.
+// The restaurant's week and its times. A restaurant keeps its opening hours in its own local time
+// (Cevichería Marisol opens at 5:30 PM in Miami, summer or winter) and its time zone by IANA name.
+// The contract only checks that a booking starts on its grid in UTC (a multiple of the slot
+// length) and in the future, so this file is where "which times exist on Saturday" is decided:
+// the UTC grid, kept to the local hours of that local day, through daylight-saving changes and odd
+// offsets (India's +5:30 with hourly slots starts on the half hour). Pure: no DOM, no clock.
 
 export const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
 export const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
@@ -56,7 +56,7 @@ export function validZone(tz: string): boolean {
   try { fmt(tz); return true; } catch { return false; }
 }
 
-/** Where a UTC second falls on the chair's local calendar and clock. */
+/** Where a UTC second falls on the restaurant's local calendar and clock. */
 export function local(ts: number, tz: string): Local {
   const parts: Record<string, string> = {};
   for (const p of fmt(tz).formatToParts(new Date(ts * 1000))) parts[p.type] = p.value;
@@ -85,7 +85,7 @@ export function addDays(key: DayKey, n: number): DayKey {
  * The slot starts (UTC seconds) of one local day: every multiple of the slot length whose local
  * time on that day is at or after opening and leaves the whole slot before closing. On a
  * daylight-saving day a repeated hour gives both of its slots and a skipped hour gives none, which
- * is what the barber's clock on the wall does.
+ * is what the clock on the restaurant's wall does.
  */
 export function slotsOn(key: DayKey, week: Week, tz: string, slotMins: number): number[] {
   const [open, close] = week[weekdayOf(key)];
@@ -106,7 +106,7 @@ export function slotsOn(key: DayKey, week: Week, tz: string, slotMins: number): 
   return out;
 }
 
-/** "10:30" or "10:30 AM", in the chair's time zone. */
+/** "10:30" or "10:30 AM", in the restaurant's time zone. */
 export function clock(ts: number, tz: string, h12 = true): string {
   const { minute } = local(ts, tz);
   return minuteLabel(minute, h12);
@@ -140,7 +140,7 @@ export function hoursText(week: Week, h12 = true): string {
   return runs.map((r) => `${r.from === r.to ? DAYS[r.from] : `${DAYS[r.from]} to ${DAYS[r.to]}`}, ${minuteLabel(r.open, h12)} to ${minuteLabel(r.close, h12)}`).join("; ");
 }
 
-/** "in 3 hours", "in 12 min", "2 days" for countdowns and cut-offs. */
+/** "in 3 hours", "in 12 min", "2 days" for countdowns and cutoffs. */
 export function span(secs: number): string {
   const s = Math.max(0, Math.round(secs));
   if (s < 60) return `${s} sec`;

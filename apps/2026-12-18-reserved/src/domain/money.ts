@@ -1,5 +1,5 @@
 // Money. Open Chair takes deposits in CASH, the coin the Polkadot app shows: on Paseo Asset Hub it is the
-// pUSD asset (id 50000413, 6 decimals), which the chair contract holds through the asset's ERC20 address.
+// pUSD asset (id 50000413, 6 decimals), which the Reserved contract holds through the asset's ERC20 address.
 // Amounts stay in CASH base units (1 CASH = 1,000,000 units), exactly as the contract keeps them,
 // and are shown in dollars, since CASH is a dollar coin. Exact integer arithmetic throughout.
 

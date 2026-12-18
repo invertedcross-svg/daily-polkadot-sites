@@ -16,13 +16,13 @@ if (png.length > 48 * 1024) throw new Error("build-worker: public/icon.png is to
 const ICON = "data:image/png;base64," + png.toString("base64");
 
 const OLD = "export const HostChatCreateRoomRequest = S.lazy(() => S.Struct({ roomIdSource: S.str, name: S.str, icon: S.str, config: ChatRoomConfig }));";
-// Both shapes go in, and the worker picks one at run time (globalThis.__openChairRoomCodec), because a
+// Both shapes go in, and the worker picks one at run time (globalThis.__reservedRoomCodec), because a
 // newer app build may want the SDK's shape back. `S.lazy` caches its first answer, so the switch is a
 // hand-made codec: scale-ts reads a codec as [enc, dec] and as { enc, dec }.
 const NEW = [
   "const __roomAndroid = S.Struct({ roomIdSource: S.str, name: S.str, icon: S.Option(S.str), config: S.Struct({ productSource: S.bool, reactionDetails: S.bool }) });",
   "let __roomSdk;",
-  "const __roomPick = () => (globalThis.__openChairRoomCodec === 'sdk' ? (__roomSdk ??= S.Struct({ roomIdSource: S.str, name: S.str, icon: S.str, config: ChatRoomConfig })) : __roomAndroid);",
+  "const __roomPick = () => (globalThis.__reservedRoomCodec === 'sdk' ? (__roomSdk ??= S.Struct({ roomIdSource: S.str, name: S.str, icon: S.str, config: ChatRoomConfig })) : __roomAndroid);",
   "const __roomEnc = (v) => __roomPick().enc(v);",
   "const __roomDec = (b) => __roomPick().dec(b);",
   "export const HostChatCreateRoomRequest = Object.assign([__roomEnc, __roomDec], { enc: __roomEnc, dec: __roomDec });",
