@@ -1,0 +1,85 @@
+/* Reserved design tokens: "linen and wine". A warm limestone page like a tablecloth, charcoal ink
+   like the booking book, one wine red for what you act on (Book, a booking bar on tonight's plan),
+   olive for a table that's seated or money that came back, and amber for a guest running late.
+   Dark mode is the dining room after nine. Colours in OKLCH. */
+
+:root {
+  color-scheme: light;
+
+  --paper: oklch(96.8% 0.012 75);
+  --paper-2: oklch(93.2% 0.016 72);
+  --page: oklch(99.4% 0.004 75);
+  --ink: oklch(24% 0.012 50);
+  --ink-2: oklch(37% 0.014 50);
+  --ink-3: oklch(46% 0.014 50);
+  --rule: oklch(24% 0.012 50 / 0.13);
+  --rule-strong: oklch(24% 0.012 50 / 0.7);
+
+  --wine: oklch(42% 0.13 15);
+  --wine-deep: oklch(36% 0.12 15);
+  --wine-ink: oklch(42% 0.13 15);
+  --wine-wash: oklch(94.2% 0.025 15);
+  --on-wine: oklch(98.5% 0.006 75);
+  --olive: oklch(50% 0.08 125);
+  --olive-ink: oklch(41% 0.07 125);
+  --olive-wash: oklch(94% 0.03 120);
+  --amber: oklch(72% 0.13 72);
+  --amber-ink: oklch(46% 0.09 65);
+  --amber-wash: oklch(94.5% 0.045 85);
+  --slot: oklch(91% 0.012 72);
+  --blue: oklch(52% 0.12 255);
+  --blue-ink: oklch(44% 0.12 258);
+  --err: oklch(50% 0.17 27);
+  --err-wash: oklch(94.5% 0.03 27);
+
+  --display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --text: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --t-xs: clamp(0.86rem, 0.85rem + 0.08vw, 0.9rem);
+  --t-s: clamp(0.93rem, 0.91rem + 0.12vw, 0.98rem);
+  --t-m: clamp(1.02rem, 0.99rem + 0.15vw, 1.1rem);
+  --t-l: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem);
+  --t-xl: clamp(2.1rem, 1.6rem + 2.2vw, 3.6rem);
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px;
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --pill: 999px;
+  --tap: 44px;
+
+  --shadow-1: 0 1px 0 oklch(24% 0.012 50 / 0.05), 0 1px 3px oklch(24% 0.012 50 / 0.08);
+  --shadow-2: 0 2px 0 oklch(24% 0.012 50 / 0.04), 0 22px 44px -20px oklch(24% 0.012 50 / 0.38);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 150ms;
+  --base: 260ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: oklch(19% 0.01 40);
+  --paper-2: oklch(23% 0.012 40);
+  --page: oklch(22% 0.011 40);
+  --ink: oklch(95% 0.01 75);
+  --ink-2: oklch(86% 0.012 75);
+  --ink-3: oklch(77% 0.012 75);
+  --rule: oklch(95% 0.01 75 / 0.14);
+  --rule-strong: oklch(95% 0.01 75 / 0.7);
+  --wine: oklch(72% 0.12 15);
+  --wine-deep: oklch(76% 0.11 15);
+  --wine-ink: oklch(80% 0.1 15);
+  --wine-wash: oklch(30% 0.06 15);
+  --on-wine: oklch(18% 0.02 15);
+  --olive: oklch(74% 0.09 125);
+  --olive-ink: oklch(82% 0.08 125);
+  --olive-wash: oklch(29% 0.04 125);
+  --amber: oklch(78% 0.13 75);
+  --amber-ink: oklch(85% 0.11 80);
+  --amber-wash: oklch(31% 0.05 75);
+  --slot: oklch(28% 0.012 40);
+  --blue: oklch(76% 0.11 245);
+  --blue-ink: oklch(81% 0.1 245);
+  --err: oklch(74% 0.15 27);
+  --err-wash: oklch(30% 0.06 27);
+  --shadow-2: 0 22px 44px -20px oklch(0% 0 0 / 0.6);
+}

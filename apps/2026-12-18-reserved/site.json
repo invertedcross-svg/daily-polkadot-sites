@@ -1,0 +1,11 @@
+{
+  "name": "reserved-dec18.paseo",
+  "displayName": "Reserved",
+  "description": "Table bookings for any restaurant. Guests book in a few taps, and each booking gets its own chat in the Polkadot app to change it, say they're running late or ask a question.",
+  "bar": {
+    "depth": ["algorithm", "crypto", "multiparty"],
+    "stack": ["contracts", "assets", "identity", "app"],
+    "capabilities": ["contract", "signer", "personhood", "chat", "notifications", "username", "host-storage", "theme", "open-site", "assets"]
+  },
+  "originality": { "shape": "place", "nearest": ["sign-off-dec16", "settle-tab-dec06", "arrivals-board-dec12"] }
+}

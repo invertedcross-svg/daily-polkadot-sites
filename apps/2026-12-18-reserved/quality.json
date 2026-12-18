@@ -1,0 +1,13 @@
+{
+  "states": [
+    { "name": "home", "hash": "" },
+    { "name": "demo-guest", "hash": "#demo", "wait": 1500 },
+    { "name": "demo-book-sheet", "hash": "#demo", "wait": 1500, "clicks": ["[data-focus=book]"] },
+    { "name": "demo-booked", "hash": "#demo=booked", "wait": 1500 },
+    { "name": "demo-plan", "hash": "#demo=plan", "wait": 1500 },
+    { "name": "demo-plan-detail", "hash": "#demo=plan", "wait": 1500, "clicks": [".plan-item"] },
+    { "name": "demo-phone", "hash": "#demo=phone", "wait": 1500 },
+    { "name": "join-form", "hash": "#join", "wait": 800 },
+    { "name": "broken-link", "hash": "#r=x1" }
+  ]
+}

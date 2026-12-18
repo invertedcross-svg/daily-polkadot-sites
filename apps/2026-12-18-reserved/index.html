@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Table bookings for any restaurant. Guests book in a few taps, and each booking gets its own chat in the Polkadot app for changes, late notices and questions. On Paseo." />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:image" content="./hero/plan-desktop.png" />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <title>Reserved</title>
+  </head>
+  <body>
+    <div id="app">
+      <a class="skip" href="#main">Skip to content</a>
+      <header class="top">
+        <a class="brand" href="#" aria-label="Reserved, home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13h22v3a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" /><path d="M9 20v8M23 20v8M16 13V5" /><circle class="dot" cx="16" cy="5" r="2.2" /></svg>
+          <span>Reserved</span>
+        </a>
+        <span id="mode" class="mode" hidden></span>
+        <nav class="top-nav" aria-label="Main">
+          <a href="#how" class="nav-link">How it works</a>
+          <a href="#mine" class="nav-link">Your bookings</a>
+          <a href="#join" class="btn primary small top-cta">For restaurants</a>
+        </nav>
+      </header>
+      <main id="main" tabindex="-1"></main>
+      <div id="live" class="sr-only" aria-live="polite"></div>
+      <div id="toast" aria-hidden="true"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
