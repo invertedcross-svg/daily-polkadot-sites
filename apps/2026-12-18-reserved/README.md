@@ -6,7 +6,7 @@ Live on Paseo: [reserved-dec18.paseo.li](https://reserved-dec18.paseo.li) · in 
 
 | Booking a table on a phone | Tonight's plan for the restaurant |
 |---|---|
-| ![Cevichería Marisol's booking page on a phone: party of 4, Saturday, the 8:00 PM chip chosen, and a Book 8:00 PM for 4 button at the bottom](public/hero/book-phone.png) | ![Tonight's plan on a phone: one lane per table, bookings as bars, one guest running late with an amber stretch showing how long the table is held](public/hero/plan-phone.png) |
+| ![Cevichería Marisol's booking page on a phone: party of 4, Saturday, the 8:00 PM chip chosen, and a Book 8:00 PM for 4 button at the bottom](public/hero/book-phone.png) | ![Saturday night on Marisol's phone: 11 bookings, 38 guests, then the list by time, each booking with its party size, table and a Seated tag](public/hero/plan-phone.png) |
 
 | On a desktop, the restaurant's whole evening |
 |---|
