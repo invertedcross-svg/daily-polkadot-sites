@@ -83,7 +83,7 @@ export class ChairScreen {
     ));
   }
 
-  private async refresh(quiet = false) {
+  private async refresh(quiet = false): Promise<void> {
     if (this.stop) return;
     try {
       const chair = await this.b.chair(this.o.id);

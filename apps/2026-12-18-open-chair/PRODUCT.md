@@ -223,3 +223,110 @@ It can't fairly be described as "like Sign Off, but for haircuts": there is no d
 > - None of these kill it. All of them are fixable before code.
 >
 > Verdict: rework: settle who decides a no-show (a barber no-show, or no check-in at the slot, must refund the client automatically), drop the "can't give the slot to a friend" claim, put the person in a dollar market or say plainly that it's euro-priced CASH, count app install and funding honestly in the first-minute comparison, and make the waitlist handoff (not the deposit) the headline.
+
+## Job stories
+1. **When** a client cancels an hour I could have filled, **I want** the time offered to the next regular who wanted it, without me texting around, **so I can** cut someone in that chair instead of losing the hour.
+2. **When** someone books and doesn't come, **I want** the deposit they agreed to to reach me without chasing or a card that bounces, **so I can** stop being "a debt collector" and stop taking no-shows personally.
+3. **When** my shift changes and I can't make my cut, **I want** to cancel in two taps and see my deposit come back by itself, **so I can** cancel early instead of just not turning up.
+4. **When** I'd take any earlier time, **I want** to be told the moment one opens and have a few minutes that are mine to take it, **so I can** get in sooner without refreshing a booking page.
+5. **When** I'm choosing a barber, **I want** to see how often they cancel on clients and whether deposits come back, **so I can** trust a deposit to someone I found on Instagram.
+
+## Complaint mining
+Every quote is a person's own words, read on 18 Dec 2026, with where and when. Reddit was blocked to the research tool, so none come from Reddit. The working file with every source is in the task notes; the quotes are here in full.
+
+**No-shows and late cancels: the hour can't be refilled**
+1. "three to four no-shows per week" (newer barber, Vancouver, Aug 2023, [Daily Hive](https://dailyhive.com/vancouver/regal-grooming-lounge-no-show-appointments-vancouver))
+2. "So if I have five to 10 no-shows a month, that would bring down my hourly wage." (same)
+3. "I have one client who cancelled his appointment five times in one month." (same)
+4. "It's a huge financial impact." / "we don't have the opportunity to refill that time." (salon owner, 23 Mar 2024, [Queen City News via Yahoo](https://www.yahoo.com/news/time-money-salon-no-shows-024945921.html))
+5. "Recently, I had a 7:30 a.m. no-show!" / "She comes every two weeks, so I can't lose her" (nail tech, Sep 2016, [NAILS Magazine](https://www.nailsmag.com/598610/should-i-start-requiring-a-nonrefundable-deposit-for-special-time-appointments))
+
+**Deposits and fees that have to be chased**
+6. "Square no show protection is a joke." / "Then they blocked the credit card. We can't even charge it." (Square seller, 30 Nov 2023, [Square Community](https://community.squareup.com/t5/Square-Appointments/Square-no-show-protection-is-a-joke/td-p/696948))
+7. "I've started charging a deposit for services." / "If they no show I keep it as a no show fee." (reply, 1 Dec 2023, same thread)
+8. "DO you refund the client, or does the deposit/prepayment roll over?" (Square seller, 14 Sep 2023, [Square Community](https://community.squareup.com/t5/Square-Appointments/Does-anyone-require-prepayments-if-so-What-to-you-do-when-a/m-p/682499))
+9. "Clients should be able to cancel their own appointments online, even when a deposit has been taken." (Square feature request, 15 May 2026, [Square Community](https://community.squareup.com/t5/Feature-Requests/Allow-clients-to-cancel-online-when-a-deposit-is-required-with/m-p/842771))
+10. "It teaches you and encourages you to chase your money AFTER the work is complete." (hairstylist, [Medium](https://medium.com/hairstylist-tribe-online-collaborative-blog/one-thing-every-hairstylist-wants-to-say-to-their-clients-804e9cd64b04))
+11. Deposits and cards on file are "failing as a marketing strategy" (Thriving Stylist podcast #433, 13 Apr 2026, [episode](https://thrivingstylist.com/podcast/episode-433-the-failed-payment-trend-and-how-to-fix-it/))
+12. "You are not a debt collector." (nail-tech academy, 26 May 2026, [Katie Barnes Academy](https://www.katiebarnesacademy.com/blogs/business-blogs/why-every-nail-tech-needs-a-deposit-policy-and-how-to-actually-stick-to-it))
+13. Clients DM "at all hours"; DM booking is "NOT easier than booking you online. Period." (StyleSeat blog, a vendor's voice, Aug 2026, [StyleSeat](https://www.styleseat.com/blog/get-salon-clients-to-stop-dming-you/))
+
+**Clients whose deposit never came back**
+14. A $100 deposit by Cash App to a braider who overslept; the refund never came; won back in small claims (Nov 2023, [Distractify](https://www.distractify.com/p/hairstylist-small-claims-court))
+15. Scammers posing as stylists "ask for a deposit to secure an appointment, and then block the person after the payment is received" (29 Mar 2024, [Illinois Public Media](https://will.illinois.edu/studentnewsroom/story/facebook-hairstylist-scams-edge-out-legitimate-community-stylists))
+16. "I'm not confident that any further appointment won't be cancelled again." (tattoo client, €75 kept after two studio cancellations, 19 Feb 2026, [CCPC Ireland](https://www.ccpc.ie/news-and-media/news/article/2026/02/19/consumer-rights-explained--a-tattoo-studio-cancelled-my-booking-twice-can-i-get-my-deposit-back))
+17. "I paid a deposit through a Booksy booking. Received no service nor my money back" (client, 6 Sep 2026, [Trustpilot](https://www.trustpilot.com/review/booksy.com?page=1))
+18. "I have been waiting for a refund of a deposit since May." (client, 12 Aug 2025, [Trustpilot UK](https://uk.trustpilot.com/review/booksy.com?page=9))
+19. "The barber wasn't available, but Booksy still charged my card." (client, 30 Aug 2025, same page)
+
+**Booking platforms: fees on clients the barber brought**
+20. "claiming they were boost clients when they weren't." (business, 15 Oct 2026, [Trustpilot](https://www.trustpilot.com/review/booksy.com?page=1))
+21. "Booksy takes all bookings and claims they're from Boost, which is false!" (business, 17 Aug 2025, [Trustpilot UK](https://uk.trustpilot.com/review/booksy.com?page=9))
+22. "The boost fee gets charged even when you do not check a client out meaning most likely that client did not show" (loctician, 6 Nov 2025, [Capterra](https://www.capterra.com/p/142741/Booksy/reviews/))
+23. "Boost features, feel like 30% of the service is way too much." (barber, 27 Oct 2025, same)
+24. "One con that I have is the monthly fee and on top of the fee that comes out when someone books online !" (salon owner, 28 Oct 2025, same)
+25. "Clients have to download the app to book their appointments and sometimes that is not desirable" (spray-tan artist, 26 Jan 2026, same)
+26. "People are allowed to put invalid credit cards or bank cards on file without a verification process." (barber, 24 Oct 2025, same)
+27. "I've spent over an hour on hold trying to speak to someone" (business, 19 Oct 2026, [Trustpilot](https://www.trustpilot.com/review/booksy.com?page=1))
+28. "I feel their policy regarding 'new client fees' is unfair." (massage therapist, 14 Oct 2025, [Capterra, Fresha](https://www.capterra.com/p/142138/Shedul-com/reviews/?page=2))
+29. "i was charged 20% of their appointment fee, even if they don't end up spending that amount." (nail tech, 25 Nov 2025, same)
+30. "support refuses to refund the fees, citing rigid policy and technicalities." (therapist, 21 Jul 2025, same)
+31. "You can't cancel your own client appointments without them charging you." (aesthetician, 4 Feb 2026, same)
+32. "The extra fees for text messages & taking payment details." (nail technician, 3 Mar 2025, [Capterra, Fresha](https://www.capterra.com/p/142138/Shedul-com/reviews/))
+33. "Over £500 was deducted from my salon's revenue in Marketplace fees." (salon owner, 7 Dec 2026, [Trustpilot, Vagaro](https://www.trustpilot.com/review/vagaro.com/location/us))
+34. "was billed anyway and never could get a refund" (free-trial user, 19 Nov 2026, same)
+
+**Waitlists that don't refill the time**
+35. "This is frustrating, as I pay for the PLUS subscription mainly for this feature." / "not everyone is being notified when an appt becomes available." (hair salon, 15 Aug 2024, [Square Community](https://community.squareup.com/t5/Square-Appointments/Square-Appointments-Waitlist-issues/m-p/746898))
+36. "it only sends if the exact same service was cancelled in that same time frame" (14 Oct 2026, [Square Community](https://community.squareup.com/t5/Appointments-Bookings/Waitlist-not-sending-notifications/m-p/850971))
+37. "I only receive notifications for waitlist maybe 1 in every 5 waitlist additions, so I check it daily now." (Square Champion, 16 Jul 2025, [Square Community](https://community.squareup.com/t5/Appointments-Bookings/Issue-with-Waitlist/m-p/798144))
+38. "The Calendly meeting was successfully scheduled but we were unable to collect payment via Stripe." (15 Feb 2024, [Calendly Community](https://community.calendly.com/how-do-i-40/the-calendly-meeting-was-successfully-scheduled-but-we-were-unable-to-collect-payment-via-stripe-879))
+
+What it adds up to: the barber wants the hour paid for or refilled, the client wants the deposit to come back without asking, and neither trusts the other's word or the platform in the middle. Open Chair makes the rule the thing that holds the money, and gives a freed hour to the waitlist in turn.
+
+## Alternatives
+Teardown on the job "Marcus can't make Friday 2:00 PM; give him his $10 back and fill the hour", read from each vendor's own pages on 18 Dec 2026.
+
+| Alternative | Cost to Andre | Deposit back when Marcus cancels in time | Refilling Friday 2:00 PM | Where it fails this job |
+|---|---|---|---|---|
+| DMs, texts and an Instagram story | Free | Andre sends it back by hand, if he remembers | A story, seen by whoever is looking | Every step is Andre's work at all hours, and the client has only his word |
+| Cash App, Venmo or Zelle for deposits | Free | By hand, at Andre's discretion | Not at all | The money is in Andre's account, so a refund is a favour; scammers use the same rails |
+| [Booksy](https://biz.booksy.com/pricing) | $34.99 a month from 15 Dec 2026, plus Boost: 30% of a new client's first visit, up to $100 | Andre presses Refund; [a fee applies and it takes 2 to 5 business days](https://support.booksy.com/hc/en-ie/articles/29381179959314-How-can-I-issue-a-full-or-partial-refund) | [Waitlist text link, first come first served, no hold](https://support.booksy.com/hc/en-gb/articles/16463469277714-How-does-the-waitlist-work) | Fees on clients he brought, disputed attribution, and the refund is still manual |
+| [Fresha](https://www.fresha.com/pricing) | $19.95 a month, plus 20% of a new marketplace client's first visit | ["Deposits are non-refundable and can be kept if the appointment is cancelled"](https://www.fresha.com/help-center/knowledge-base/payments/613-payment-policy-overview) | [Notifies the waitlist; the next one is offered it if the first doesn't book](https://www.fresha.com/help-center/knowledge-base/calendar/169-send-waitlist-updates), message charges apply | The client has no rule that gives the deposit back by itself |
+| [Square Appointments](https://squareup.com/us/en/appointments/pricing) | Free plan with prepayment; waitlist only on Plus at $49 a month | [Clients who prepaid can't cancel online; the seller refunds by hand](https://squareup.com/help/us/en/article/5493-manage-booking-cancellations-and-prepayment-policies) | [Alerts, one per client per 6 hours, no auto-booking](https://squareup.com/help/us/en/article/7923-waitlist-with-square-appointments); quotes 35 to 37 | The waitlist Andre would pay for is the part people say doesn't fire |
+
+**What Open Chair does differently on this job:** Marcus cancels before the cut-off and the contract returns his $10 in the same transaction. The hour is offered to Sam first, with 15 minutes that are his, then to Dee; the Polkadot app's chat tells each of them when it's their turn. Nobody presses Refund and nobody takes a cut.
+
+## Positioning
+For a barber who works one chair and books regulars by DM, Open Chair is a booking link whose deposits keep their own rules: a client gets the deposit back by cancelling in time or checking in at the chair, the barber gets it on a no-show, and a cancelled hour goes to the waitlist in turn. Unlike Booksy or Fresha, there's no monthly fee and no cut of clients he brought, and unlike a Cash App deposit, the client doesn't have to trust him to send it back.
+
+## Why this needs Polkadot
+- **CASH in the Polkadot app:** a dollar deposit held by a contract and returned in the same transaction as the cancel or check-in, and the cut paid in the same approval as the check-in. The client sees dollars, not tokens.
+- **Product chat in the Polkadot app:** the waitlist turn needs to reach a person within minutes without SMS fees. The chair's room in Chats tells the barber about each booking and each client when it's their turn, and they can book or take a time by replying.
+- **Proof of personhood:** a barber can take bookings only from people the app has verified, so one person can't hold five Saturday times with five accounts, or jump the waitlist with a second one. Each booking stores the person's alias for this product, so a blocked person stays blocked whatever account they use.
+- **Pallet-revive on Asset Hub:** the rules (cut-off, check-in window, the order of turns) run where nobody can change them for one client, and the chair's record (bookings kept, cancels by the barber, deposits returned) is public for the next client to read.
+
+## Scenario
+The demo plays this story with these names and amounts, the same way every time.
+
+**Andre** rents a chair in **Fruitvale, Oakland**. **Andre's Chair** is open Tuesday to Friday 10:00 AM to 7:00 PM and Saturday 9:00 AM to 5:00 PM, Pacific time, in 30-minute times. A cut is $40 and the deposit is $10, free to cancel until 24 hours before. Since March the chair has had 306 bookings, 4 cancelled by Andre and 1 no-show.
+
+Friday 18 Dec is booked: **Keisha** at 10:30 AM, **Luis** at noon, **Marcus** at 2:00 PM and **Tomas** at 4:30 PM. **Sam** is booked for Saturday 11:00 AM and joined the waitlist for anything earlier, moving his Saturday booking. **Dee** joined the waitlist too, for any time before Sunday.
+
+1. On Wednesday at 3:04 PM Marcus's shifts change and he cancels Friday 2:00 PM, two days ahead, so his $10 comes back in the same transaction. The time is offered to Sam first, from 3:04 to 3:19 PM, then to Dee. Sam's room in Chats tells him.
+2. At 3:11 PM Sam takes Friday 2:00 PM. His $10 deposit moves with him, and his Saturday 11:00 AM goes back to the waitlist, so Dee is offered it and takes it at 3:19 PM.
+3. On Friday at 1:52 PM Sam is at the chair. Check-in is open: he checks in and pays $40 for the cut in one approval, and his $10 comes back.
+4. Andre's view of Friday: Keisha and Luis came in, Sam came in from the waitlist, Tomas is still coming, and nobody is waiting.
+
+## Scope
+**In:** one contract for every chair; opening a chair with hours, slot length, deposit, price, cut-off and a verified-people-only switch; booking with a CASH deposit; cancelling with the deposit going by the cut-off; the waitlist with turns of 15 minutes for up to 8 people per freed time, moving an existing booking; check-in with the deposit back and the cut paid in the same approval; settling a no-show; the barber cancelling a booking (deposit back), marking a false check-in within two days, blocking a person, pausing bookings and changing terms; the chair's public record; the page; the chat bot with one room per chair for the barber and per chair for each client; Andre's sample chair.
+
+**Out, on purpose:** services and prices per service (one chair, one price); several barbers per shop (each opens a chair); paying for the cut in anything but CASH; reviews (the record is the review); a marketplace to find barbers (Andre brings his own clients); reminders by SMS (the chat and notifications do it); walk-ins (they still walk in).
+
+**Honest limits:** the contract checks that a time is on the chair's grid, not inside its opening hours, so a client with their own tools could book at 3:00 AM; the barber can close it with a cancel, which returns the deposit. Check-in is the client's own word inside the time window; the barber's "Wasn't here" mark is the answer to a false one, and it costs the client their record, not money.
+
+## Stack
+- **Contract:** `contracts/OpenChair.sol` on pallet-revive (Paseo Asset Hub), with a Foundry test suite and a fuzz test. CASH through the pUSD asset's ERC20 address: approve then `book` or `take`; refunds and payouts with `transfer`, with a withdraw fallback if a transfer fails.
+- **Identity:** the personhood precompile (`personhoodStatus`, at `0x…0a010000`), as Parity's prototypes call it (`docs/research/prototypes.md`), read by the contract on `book`, `take` and `joinWaitlist` when the chair asks for verified people, and the person's alias kept with each booking so a block holds across accounts.
+- **Assets:** check-in and paying for the cut are one approval: a `Utility.batch_all` of the contract call and `Assets.transfer_keep_alive` to the barber's own account (`src/chain/paseo.ts`). The page reads the person's CASH from `Assets.Account` before asking for a deposit.
+- **App:** the page in the Polkadot app with its signer, host storage and theme; a product chat worker (`src/worker`) with a room per chair for the barber and one for each client, numbered text options and replies to book or take a time, following Mandate's worker and the room rules of Shawntabrizi/polkadot-chat-agents (MIT), plus a home room as RECIPE.md section 4c asks; notifications when a waitlist turn starts and 15 minutes before a booking; the person's username from the app.
