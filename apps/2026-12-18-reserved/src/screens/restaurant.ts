@@ -458,9 +458,8 @@ export class RestaurantScreen {
         h("p.section-sub", this.rows.length ? planCount(this.rows) : "No bookings yet"),
       ),
       due.length ? h("p.note.warn", `${due.map((x) => x.name).join(", ")} ${due.length === 1 ? "isn't" : "aren't"} marked as seated yet. Tap to mark them seated or a no-show.`) : null,
-      span && this.rows.length ? timeline(r, this.rows, span, now, pick) : null,
-      h("h3.list-h", "By time"),
-      planList(r, this.rows, now, pick),
+      span && this.rows.length ? h("div.by-table", h("h3.list-h.table-h", "By table"), timeline(r, this.rows, span, now, pick)) : null,
+      h("div.by-time", h("h3.list-h", "By time"), planList(r, this.rows, now, pick)),
       h("p.hint", "New bookings also come into your bookings chat in the Polkadot app, with a summary each morning."),
     );
   }

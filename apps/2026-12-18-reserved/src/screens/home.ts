@@ -33,7 +33,7 @@ export class HomeScreen {
               : h("p.small", "Guests book, and restaurants sign up, in the Polkadot app on their phone. In a web browser you can look around but not book."),
           ),
           h("figure.landing-shot",
-            h("img", { src: "./hero/book-phone.png", width: "485", height: "900", alt: "Booking a table at the sample restaurant on a phone: party of 4, Saturday, 8:00 PM chosen, and a Book 8:00 PM for 4 button at the bottom" }),
+            h("img", { src: "./hero/book-phone.png", width: "486", height: "756", alt: "Booking a table at the sample restaurant on a phone: party of 4, Saturday, 8:00 PM chosen, and a Book 8:00 PM for 4 button at the bottom" }),
             h("figcaption", "Booking at the sample restaurant")),
         ),
         h("ul.why",

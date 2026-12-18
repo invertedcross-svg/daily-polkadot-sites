@@ -360,3 +360,7 @@ main { display: block; outline: none; }
 .demo-bar .stage-n { width: 22px; height: 22px; }
 html { scroll-padding-bottom: 6rem; }
 @media (min-width: 960px) { html { scroll-padding-bottom: 0; } }
+.plan-tab { display: flex; flex-direction: column; gap: var(--s4); }
+.plan-tab > .hint { order: 3; }
+.by-table .table-h { display: none; }
+@media (max-width: 719px) { .by-time { order: 1; } .by-table { order: 2; } .by-table .table-h { display: block; margin-bottom: var(--s2); } }
