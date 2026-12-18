@@ -182,6 +182,11 @@ main { display: block; outline: none; }
 .booking-acts { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .msgs { display: grid; gap: var(--s1); font-size: var(--t-s); color: var(--ink-2); padding: var(--s2) var(--s3); border-radius: var(--radius-m); background: var(--paper); }
 .chat-peek summary { cursor: pointer; font-size: var(--t-s); font-weight: 600; color: var(--ink-2); min-height: var(--tap); display: flex; align-items: center; }
+.chat-peek summary, .mine-past summary { list-style: none; gap: var(--s2); }
+.chat-peek summary::-webkit-details-marker, .mine-past summary::-webkit-details-marker { display: none; }
+.chat-peek summary::before, .mine-past summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform var(--fast) var(--ease-out); }
+.chat-peek[open] summary::before, .mine-past[open] summary::before { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .chat-peek summary::before, .mine-past summary::before { transition: none; } }
 .bubble { display: grid; gap: var(--s2); max-width: 92%; padding: var(--s3); border-radius: 18px 18px 18px 6px; background: var(--paper-2); font-size: var(--t-s); line-height: 1.4; }
 .bubble-from { font-weight: 600; color: var(--wine-ink); font-size: var(--t-xs); }
 .bubble-opts { display: grid; gap: 2px; font-weight: 600; color: var(--ink-2); }

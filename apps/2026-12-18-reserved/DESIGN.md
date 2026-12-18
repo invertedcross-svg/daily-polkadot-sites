@@ -48,7 +48,7 @@ States of a bar:
 - **Reduced motion:** the now line jumps instead of sliding; sheets appear without rising.
 - **Loading / stale:** "Opening the restaurant…" while the first read runs; if a later refresh fails, the plan keeps the last read and says "Couldn't reach Paseo just now, so this may be out of date", with Try again.
 
-The phone bookings tab uses the same plan as a preview: as Marisol types "Mrs Álvarez, 4, 8:30 PM", her entry appears on the lane the book will give it, before she saves.
+The phone bookings tab fits entries into the same book as she types: as Marisol puts in "8:30 PM, 4, Mrs Álvarez", the row says "Goes to table 7 (4 seats)", or why it doesn't fit, before she saves them all in one approval ("Save 2 bookings").
 
 ## Layouts
 

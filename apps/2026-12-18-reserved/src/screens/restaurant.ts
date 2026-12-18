@@ -44,7 +44,8 @@ export class RestaurantScreen {
   private timer = 0;
   private tick = 0;
   private stale = false;
-  private planX: number | null = null; // where the owner left tonight's plan scrolled sideways
+  private planX: number | null = null;
+  private peek = new Set<number>(); // bookings whose "What the chat sent you" is open, kept across refreshes // where the owner left tonight's plan scrolled sideways
   // The booking form.
   private party = 2;
   private day: DayKey | null = null;
@@ -100,6 +101,7 @@ export class RestaurantScreen {
         this.entries[1].start = seat.find((t) => clock(t, r.timeZone) === "7:30 PM") ?? seat[0];
         this.render();
       }
+      if (d.stage === "booked" && this.mine.length) { this.peek.add(this.mine[this.mine.length - 1].id); this.render(); }
       this.tick = window.setInterval(() => { d.chain.advance(1); }, 1000);
       this.timer = window.setInterval(() => { if (!document.hidden) void this.refresh(true); }, 15_000);
     } else {
@@ -382,7 +384,10 @@ export class RestaurantScreen {
       ),
       msgs.length ? h("ul.msgs", { "aria-label": "Messages" }, msgs.slice(-4).map((m) => h("li", m))) : null,
       acts.length ? h("div.booking-acts", acts.map((a) => h("button.btn.small", { type: "button", class: a.tone ?? "ghost", "data-focus": `${a.id}-${b.id}`, onclick: a.run }, a.label))) : null,
-      chat ? h("details.chat-peek",
+      chat ? h("details.chat-peek", {
+        open: this.peek.has(b.id),
+        ontoggle: (e: Event) => { const d = e.currentTarget as HTMLDetailsElement; if (d.open) this.peek.add(b.id); else this.peek.delete(b.id); },
+      },
         h("summary", "What the chat sent you"),
         h("div.bubble", { "aria-label": "Message from Reserved" },
           h("p.bubble-from", r.name),
