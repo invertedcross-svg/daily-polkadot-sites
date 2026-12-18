@@ -435,6 +435,23 @@ contract ReservedTest is Test {
         r.change(b, S + 3 hours + 30 minutes, 4, 2); // overlaps only itself
     }
 
+    function test_OwnerWhoBookedTheirOwnPlaceActsAsTheGuest() public {
+        cash.mint(marisol, 1_000 * D);
+        vm.prank(marisol);
+        cash.approve(address(r), type(uint256).max);
+        uint256 b = _book(marisol, S, 2, 0);
+        vm.prank(marisol);
+        r.change(b, S, 4, 2); // a party change, which the restaurant side may not make
+        assertEq(r.booking(b).party, 4);
+        vm.prank(marisol);
+        r.note(b, false, hex"01");
+        vm.prank(marisol);
+        r.note(b, true, hex"02");
+        Reserved.Note[] memory n = r.notes(b);
+        assertFalse(n[0].fromRestaurant);
+        assertTrue(n[1].fromRestaurant);
+    }
+
     function test_OnlyTheGuestOrTheRestaurantChanges() public {
         uint256 b = _book(daniel, S, 4, 2);
         vm.prank(stranger);
@@ -494,9 +511,9 @@ contract ReservedTest is Test {
         r.coming(b);
         assertTrue(r.booking(b).coming);
         vm.prank(sofia);
-        r.note(b, hex"0102");
+        r.note(b, false, hex"0102");
         vm.prank(marisol);
-        r.note(b, hex"0304");
+        r.note(b, true, hex"0304");
         Reserved.Note[] memory n = r.notes(b);
         assertEq(n.length, 2);
         assertFalse(n[0].fromRestaurant);
@@ -504,24 +521,30 @@ contract ReservedTest is Test {
         assertEq(n[1].body, hex"0304");
         vm.prank(stranger);
         vm.expectRevert(Reserved.NotGuest.selector);
-        r.note(b, hex"01");
+        r.note(b, false, hex"01");
+        vm.prank(stranger);
+        vm.expectRevert(Reserved.NotGuest.selector);
+        r.note(b, true, hex"01");
+        vm.prank(sofia);
+        vm.expectRevert(Reserved.NotGuest.selector);
+        r.note(b, true, hex"01");
         vm.prank(sofia);
         vm.expectRevert(Reserved.TooLong.selector);
-        r.note(b, new bytes(601));
+        r.note(b, false, new bytes(601));
         vm.prank(sofia);
         vm.expectRevert(Reserved.TooLong.selector);
-        r.note(b, "");
+        r.note(b, false, "");
     }
 
     function test_NotesAreCapped() public {
         uint256 b = _book(sofia, S, 2, 0);
         for (uint256 i; i < 40; i++) {
             vm.prank(i % 2 == 0 ? sofia : marisol);
-            r.note(b, hex"01");
+            r.note(b, i % 2 == 1, hex"01");
         }
         vm.prank(sofia);
         vm.expectRevert(Reserved.TooMany.selector);
-        r.note(b, hex"01");
+        r.note(b, false, hex"01");
     }
 
     // ------------------------------------------------------------------ cancelling, arriving, no-shows

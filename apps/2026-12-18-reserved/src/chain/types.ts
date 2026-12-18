@@ -17,7 +17,7 @@ export type Call =
   | { fn: "change"; id: number; start: number; party: number; table: number; extra: bigint } // extra: more deposit to pull
   | { fn: "late"; id: number; mins: number }
   | { fn: "coming"; id: number }
-  | { fn: "note"; id: number; body: Hex }
+  | { fn: "note"; id: number; fromRestaurant: boolean; body: Hex } // which side writes: an owner may also be the guest
   | { fn: "cancel" | "restaurantCancel" | "arrived" | "noShow" | "claim"; id: number }
   | { fn: "setBlocked"; id: number; on: boolean }
   | { fn: "withdraw" };

@@ -105,9 +105,9 @@ export class Demo {
       if (stage === "plan" || stage === "phone") {
         // Friday: Sofía asked for a candle and Marisol answered; Kevin and Daniel said they're coming.
         c.clock = et(18, 14);
-        c.as(PEOPLE.sofia).apply({ fn: "note", id: sofia, body: "0x01" as Hex });
+        c.as(PEOPLE.sofia).apply({ fn: "note", id: sofia, fromRestaurant: false, body: "0x01" as Hex });
         c.clock = et(18, 16, 40);
-        c.as(PEOPLE.marisol).apply({ fn: "note", id: sofia, body: "0x01" as Hex });
+        c.as(PEOPLE.marisol).apply({ fn: "note", id: sofia, fromRestaurant: true, body: "0x01" as Hex });
         notes.set(sofia, [{ text: "It's my mum's birthday, could you bring a candle with dessert?" }, { text: "Of course. We'll bring it out with the tres leches." }]);
         c.clock = et(18, 17);
         c.as(PEOPLE.kevin).apply({ fn: "coming", id: kevin });

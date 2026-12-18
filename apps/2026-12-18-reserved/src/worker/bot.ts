@@ -474,7 +474,7 @@ export class Bot {
     let body = text.trim().slice(0, 500);
     while (sealedSize(body) > MAX_NOTE) body = body.slice(0, -10);
     const sealed = toHex(seal(threadKey(keys.secret, fromHex(theirKey), bookingTopic(k.id)), body, this.d.random(24))) as Hex;
-    return this.run(roomId, b, kind, r.id, { fn: "note", id: k.id, body: sealed }, t(lang, `Sent to ${name}.`, `Enviado a ${name}.`));
+    return this.run(roomId, b, kind, r.id, { fn: "note", id: k.id, fromRestaurant: kind === "owner", body: sealed }, t(lang, `Sent to ${name}.`, `Enviado a ${name}.`));
   }
 
   private async ownerText(roomId: string, b: Backend, r: Restaurant, text: string): Promise<void> {

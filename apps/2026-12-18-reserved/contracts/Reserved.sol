@@ -306,7 +306,8 @@ contract Reserved {
     function change(uint256 b, uint64 start, uint8 party, uint8 table) external {
         Booking storage k = _live(b);
         Restaurant storage x = restaurants[k.restaurant];
-        bool owner = x.owner == msg.sender;
+        // A restaurant owner who booked their own place as a guest changes it as that guest.
+        bool owner = x.owner == msg.sender && k.guest != msg.sender;
         if (!owner && (k.guest != msg.sender || k.guest == address(0))) revert NotGuest();
         if (block.timestamp >= k.start) revert TooLate();
         if (party == 0 || party > (owner ? 40 : x.rules.maxParty)) revert BadParty();
@@ -349,11 +350,12 @@ contract Reserved {
     }
 
     /// A sealed message on a booking, from its guest or its restaurant.
-    function note(uint256 b, bytes calldata body) external {
+    /// `fromRestaurant` says which side is writing, so an owner who booked their own place as a
+    /// guest can write as either.
+    function note(uint256 b, bool fromRestaurant, bytes calldata body) external {
         if (b == 0 || b >= bookingList.length) revert NotFound();
         Booking storage k = bookingList[b];
-        bool fromRestaurant = restaurants[k.restaurant].owner == msg.sender;
-        if (!fromRestaurant && (k.guest != msg.sender || k.guest == address(0))) revert NotGuest();
+        if (fromRestaurant ? restaurants[k.restaurant].owner != msg.sender : (k.guest != msg.sender || k.guest == address(0))) revert NotGuest();
         if (body.length == 0 || body.length > MAX_NOTE) revert TooLong();
         if (block.timestamp > k.start + CLAIM_AFTER) revert TooLate();
         Note[] storage list = notesOf[b];

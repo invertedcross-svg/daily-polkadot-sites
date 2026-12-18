@@ -136,7 +136,7 @@ export class FakeChain implements Backend {
       case "change": {
         const b = this.live(call.id);
         const r = this.at(b.restaurant);
-        const owner = r.owner === me;
+        const owner = r.owner === me && b.guest !== me; // an owner who booked as a guest changes it as the guest
         if (!owner && (b.guest !== me || !b.guest)) fail("NotGuest");
         if (this.clock >= b.start) fail("TooLate");
         if (call.party < 1 || call.party > (owner ? 40 : r.rules.maxParty)) fail("BadParty");
@@ -169,8 +169,8 @@ export class FakeChain implements Backend {
       }
       case "note": {
         const b = this.get(call.id);
-        const fromRestaurant = this.at(b.restaurant).owner === me;
-        if (!fromRestaurant && (b.guest !== me || !b.guest)) fail("NotGuest");
+        const fromRestaurant = call.fromRestaurant;
+        if (fromRestaurant ? this.at(b.restaurant).owner !== me : b.guest !== me || !b.guest) fail("NotGuest");
         const len = (call.body.length - 2) / 2;
         if (len < 1 || len > 600) fail("TooLong");
         if (this.clock > b.start + CLAIM_AFTER) fail("TooLate");

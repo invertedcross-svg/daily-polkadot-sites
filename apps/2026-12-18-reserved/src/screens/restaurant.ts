@@ -727,7 +727,7 @@ export class RestaurantScreen {
         const text = (area as HTMLTextAreaElement).value.trim();
         const body = this.opener.sealNote(r, b, text);
         if (body === "0x") throw new ChainError("Messages aren't on for this booking.", "NoKey");
-        await this.send({ fn: "note", id: b.id, body }, status);
+        await this.send({ fn: "note", id: b.id, fromRestaurant: who !== undefined, body }, status);
         this.o.demo?.keepNote();
       },
     });

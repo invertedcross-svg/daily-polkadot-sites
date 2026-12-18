@@ -66,7 +66,7 @@ export function argsOf(c: Call): [string, unknown[]] {
     case "change": return ["change", [BigInt(c.id), BigInt(c.start), c.party, c.table]];
     case "late": return ["late", [BigInt(c.id), c.mins]];
     case "coming": return ["coming", [BigInt(c.id)]];
-    case "note": return ["note", [BigInt(c.id), c.body]];
+    case "note": return ["note", [BigInt(c.id), c.fromRestaurant, c.body]];
     case "cancel": case "restaurantCancel": case "arrived": case "noShow": case "claim": return [c.fn, [BigInt(c.id)]];
     case "setBlocked": return ["setBlocked", [BigInt(c.id), c.on]];
     case "withdraw": return ["withdraw", []];
