@@ -10,7 +10,7 @@ Live on Paseo: [reserved-dec18.paseo.li](https://reserved-dec18.paseo.li) · in 
 
 | On a desktop, the restaurant's whole evening |
 |---|
-| ![Tonight's plan on a desktop: eleven tables across the evening, seated tables in olive, one guest running late, and the list of bookings underneath](public/hero/plan-desktop.png) |
+| ![Tonight's plan on a desktop: one lane per table from 5 PM to midnight, seated parties in green, parties still to come in pink, and one guest running late with an amber stretch](public/hero/plan-desktop.png) |
 
 All three are the [sample restaurant](https://reserved-dec18.paseo.li/#demo) on the live site. Inside the Polkadot app, each booking also has a room in Chats ([screenshot](proof/app-chat.png)).
 

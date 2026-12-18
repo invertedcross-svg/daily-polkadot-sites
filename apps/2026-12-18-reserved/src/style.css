@@ -75,7 +75,7 @@ select:disabled { opacity: 0.45; }
 .money-input span { color: var(--ink-3); }
 .money-input input { border: 0; box-shadow: none; background: transparent; }
 .check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s3); align-items: start; font-size: var(--t-s); color: var(--ink-2); cursor: pointer; min-height: var(--tap); }
-.check input { width: 22px; height: 22px; min-height: 0; margin: 2px 0 0; accent-color: var(--wine); }
+.check input { width: 22px; height: 22px; min-width: 22px; min-height: 0; margin: 2px 0 0; accent-color: var(--wine); }
 .hint { font-size: var(--t-xs); color: var(--ink-3); }
 .hint.bad { color: var(--err); font-weight: 600; }
 .hint:empty { display: none; }
@@ -203,7 +203,9 @@ main { display: block; outline: none; }
 .plan { border-radius: var(--radius-l); background: var(--page); border: 1px solid var(--rule); overflow: hidden; }
 .plan-scroll { overflow-x: auto; }
 .plan-inner { position: relative; min-width: 760px; padding: var(--s2) var(--s3) var(--s3); --label: 64px; }
-.plan-hours { position: relative; height: 22px; margin-left: var(--label); font-size: var(--t-xs); color: var(--ink-3); }
+.plan-head { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); }
+.plan-corner { position: sticky; left: 0; z-index: 3; margin-left: calc(-1 * var(--s3)); margin-top: calc(-1 * var(--s2)); background: var(--page); }
+.plan-hours { position: relative; height: 22px; font-size: var(--t-xs); color: var(--ink-3); }
 .plan-hours span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
 .plan-hours span:first-child { transform: none; }
 .plan-hours span:last-child { transform: translateX(-100%); }
@@ -265,7 +267,7 @@ main { display: block; outline: none; }
 .form-part { display: grid; gap: var(--s4); padding: var(--s5) var(--s4); border-radius: var(--radius-l); background: var(--page); border: 1px solid var(--rule); }
 .form-part h2 { font-size: var(--t-l); }
 .hours-set { gap: var(--s1); }
-.hours-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--s2); align-items: center; }
+.hours-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--s2); align-items: center; }
 .hours-row.off select { opacity: 0.4; }
 .hours-row .check { align-items: center; }
 .to { color: var(--ink-3); font-size: var(--t-s); }

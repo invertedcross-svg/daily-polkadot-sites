@@ -47,7 +47,7 @@ export class JoinScreen {
     const keep = select("j-keep", [[90, "1½ hours"], [120, "2 hours"], [150, "2½ hours"], [180, "3 hours"]], 120);
     const slot = select("j-slot", [[15, "Every 15 minutes"], [30, "Every 30 minutes"]], 15);
     const cutoff = select("j-cut", [[60, "1 hour before"], [120, "2 hours before"], [180, "3 hours before"], [360, "6 hours before"], [1440, "A day before"]], 180);
-    const maxParty = select("j-max", Array.from({ length: 20 }, (_, i): [number, string] => [i + 1, `${i + 1} people`]), 8);
+    const maxParty = select("j-max", Array.from({ length: 20 }, (_, i): [number, string] => [i + 1, i === 0 ? "1 person" : `${i + 1} people`]), 8);
     const depOn = h("input#j-dep", { type: "checkbox" });
     const depFrom = select("j-dep-from", [[2, "2 or more"], [4, "4 or more"], [6, "6 or more"], [8, "8 or more"]], 6);
     const depPer = h("input#j-dep-per", { inputMode: "decimal", value: "10", autocomplete: "off" });
@@ -58,6 +58,7 @@ export class JoinScreen {
     const err = h("p.hint.bad", { role: "alert" });
     const go = h("button.btn.primary.big", { type: "submit", "data-focus": "join-submit" }, "Add my restaurant");
 
+    let tried = false;
     const read = () => {
       const week: Week = days.map((d) => (d.on.checked ? [Number(d.from.value), Number(d.to.value)] : [0, 0]) as [number, number]);
       const per = depOn.checked ? parseDollars(depPer.value) : 0n;
@@ -86,12 +87,12 @@ export class JoinScreen {
     const update = () => {
       const r = read();
       depBox.hidden = !depOn.checked;
-      err.textContent = r.problem;
+      err.textContent = tried || name.value.trim() ? r.problem : "";
       const seats = r.tables.reduce((a, b) => a + b, 0);
       summary.textContent = r.problem ? "" : `${hoursText(r.week)}. ${r.tables.length} tables, ${seats} seats. Guests can cancel for free until ${cutoff.selectedOptions[0].text.toLowerCase()}${depOn.checked ? `, and leave a ${dollars(r.per)} a guest deposit for ${depFrom.value} or more` : ""}.`;
     };
 
-    const form = h("form.join-form", { novalidate: true, onsubmit: (e: Event) => { e.preventDefault(); void this.submit(read, { name, place, zone, keep, slot, cutoff, maxParty, depFrom }); } },
+    const form = h("form.join-form", { novalidate: true, onsubmit: (e: Event) => { e.preventDefault(); tried = true; update(); void this.submit(read, { name, place, zone, keep, slot, cutoff, maxParty, depFrom }); } },
       h("section.form-part",
         h("h2", "Your restaurant"),
         h("div.field", h("label", { for: "j-name" }, "Name"), name),
