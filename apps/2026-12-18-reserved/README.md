@@ -36,7 +36,7 @@ Marisol runs Cevichería Marisol, 40 seats in Miami, with one server. With Reser
 
 ## Why Polkadot
 
-- **The book is a contract on Paseo Asset Hub** (`contracts/Reserved.sol`, at `0xbaa348319b3fcffd22d54c9695a7fe3c955469d6`), so it's free to use and belongs to no company. It refuses a double booking or six people at a table for four, whoever adds it, and holds any deposit in CASH under rules both sides read before booking.
+- **The book is a contract on Paseo Asset Hub** (`contracts/Reserved.sol`, at `0xf4e8e9f18639884dd01b8350a9e090562e8d06d9`), so it's free to use and belongs to no company. It refuses a double booking or six people at a table for four, whoever adds it, and holds any deposit in CASH under rules both sides read before booking.
 - **The Polkadot app is where guests and restaurants talk.** Each booking's chat runs in the app's Chats on the guest's and the restaurant's own phones, with the app's sign-in, notifications for reminders, and links that open a restaurant inside the app.
 - **Private by design.** Guests' names, phone numbers and messages are sealed so only the guest's and the restaurant's apps can open them; a restaurant that gets bots holding its tables can ask for verified people only (proof of personhood), two upcoming bookings each.
 

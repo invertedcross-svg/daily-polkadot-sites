@@ -84,7 +84,7 @@ Toasts enter from below in 260ms and leave faster; sheets rise from the bottom o
 
 ## Contract
 
-`Reserved.sol` on Paseo Asset Hub (pallet-revive), one contract for every restaurant, at `0xbaa348319b3fcffd22d54c9695a7fe3c955469d6`. No owner of the contract, no admin, no fee, no upgrade. Each restaurant belongs to the account that opened it.
+`Reserved.sol` on Paseo Asset Hub (pallet-revive), one contract for every restaurant, at `0xf4e8e9f18639884dd01b8350a9e090562e8d06d9`. No owner of the contract, no admin, no fee, no upgrade. Each restaurant belongs to the account that opened it.
 
 | Function | Who can call | What it changes |
 |---|---|---|
