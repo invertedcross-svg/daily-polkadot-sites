@@ -399,7 +399,11 @@ After round 1 the builder changed: the budget sheet now comes straight after the
 
 ## In-app proof
 
-Not yet proven. The fund's room runs from the same code (`src/worker/bot.ts`, `src/worker/logic.ts`) as the tests, and the worker is published with the site (`polkadot-app-deploy.config.ts`, `worker.js` with `includes: { chat: true }`) at `worker.open-books-dec17.paseo`. Nobody has yet opened it inside the Polkadot app. Asked of the owner: one screenshot from the Polkadot app of the test fund's room in Chats, saved as `proof/app-chat.png`, with the device, app build and time.
+Proven on the owner's Android phone on 18 Dec 2026 at 17:23 (Malta time), with the worker added by hand under Settings → Debug menu → Product bots (`https://worker.open-books-dec17.paseo/worker.js`), running build 12-17 18:54 (version 1.0.8):
+- `proof/app-chat.png`: the fund's own room, "Open Books test fund", in Chats. It shows the owner's $10 request from Guides with what's left on the line after it ("$589 of $600 left after this"), the reason, and "It's waiting for 3 more signatures. I'll tell you when it's paid." Three, because the person asking isn't verified, so every curator signs.
+- `proof/app-chat-bot.png`: the Open Books room with the welcome, the "Bot updated (build 12-17 18:54)" line and the status line "signed in", one fund, one fund room open.
+
+So room registration, posting into a fund's room and the product account inside the worker work in the app. Still unproven in the app: a curator's view of a request, picking a numbered option or typing an answer, signing from the room, and the paid message.
 
 ## Gates
 
@@ -409,7 +413,7 @@ Not yet proven. The fund's room runs from the same code (`src/worker/bot.ts`, `s
 2. Beats the obvious alternative: `PRODUCT.md` "Beats the obvious alternative" and "Alternatives" (bounties signed in Polkadot.js, Mimir and Signet multisigs, Telegram plus a spreadsheet, Subsquare and Polkassembly reports, Treasury Guardian).
 3. Original: `site.json` `originality` (shape `civic`, nearest `show-of-hands-dec08`, `sign-off-dec16`, `settle-tab-dec06`), `PRODUCT.md` "Originality", the `docs/ideas.md` row.
 4. Phone first: `DESIGN.md` "Phone references" (YNAB, Monzo, Splitwise), `public/hero/fund-phone.png` and `public/hero/ask-phone.png` from the live site at 500px, the 390px screenshots in the Quality checks run.
-5. Chat in the Polkadot app: the worker and room code above; `proof/app-chat.*` not yet captured (see "In-app proof").
+5. Chat in the Polkadot app: `proof/app-chat.png` and `proof/app-chat-bot.png`, from the owner's Android phone on 18 Dec 2026 (see "In-app proof").
 6. README and hero screenshots: `README.md` ("Why it's useful", "How it works", "Why Polkadot", "For developers"), `public/hero/fund-phone.png`, `public/hero/ask-phone.png`, `public/hero/fund-desktop.png`, the home screen's hero, the repo README row.
 7. Independently reviewed: "Pitch review" in `PRODUCT.md` (fourth review: Verdict: build) and "Independent review" above.
 
@@ -419,7 +423,7 @@ Not yet proven. The fund's room runs from the same code (`src/worker/bot.ts`, `s
 - **Deep:** `multiparty` (asks held on a line, signatures from different curators, refusals that close a request once it can't pass, 30-day expiry and withdrawal, enforced in `contracts/OpenBooks.sol` with 18 custom errors), `identity` (the personhood precompile sets how many signatures a request needs and stops one person signing twice through two seats or signing their own payout from another account), `algorithm` (hold accounting that keeps paid plus held under approved on every line; a fuzz test and a fast-check property check it).
 - **Stack-deep:** `contracts`, `identity`, `governance`, `app`; see "Stack depth".
 - **Technical:** 26 unit and property tests (`npm test`, passing in Quality checks run 50109340469), with fast-check properties in `src/domain/fund.test.ts` and `src/domain/money.test.ts`; 20 Foundry tests including `testFuzz_LinesNeverOverspend` (`contracts/test/OpenBooks.t.sol`); adapters with timeouts and an in-memory fake in `src/chain/`. The contract's smoke round ran on Paseo Asset Hub in the deploy workflow: a top-up, Dave's request needing all three curators, Bob's curator pay needing the other two, and the refusals `AlreadyVoted`, `CuratorPayWrongLine` and `SelfSign`.
-- **Native:** the product chat (`src/worker/`, `getChatManager` and `registerRoom`), one room per fund where curators get each new request with what's left on the line and sign or say no by number, and the person who asked hears when it's paid; plus notifications three days before a request runs out unsigned, the username (`getUserId`), host storage of the funds a person follows, the app's theme and `navigateTo` for "Open the fund". Not yet proven inside the app.
+- **Native:** the product chat (`src/worker/`, `getChatManager` and `registerRoom`), one room per fund where curators get each new request with what's left on the line and sign or say no by number, and the person who asked hears when it's paid; plus notifications three days before a request runs out unsigned, the username (`getUserId`), host storage of the funds a person follows, the app's theme and `navigateTo` for "Open the fund". The rooms and a request's post are proven inside the app (see "In-app proof"); the rest is not yet.
 - **Polished:** see "Polish".
 
 ## Stack depth
@@ -505,7 +509,7 @@ Checked live on Paseo (open-books-dec17.paseo.li) through the dot.li browser bar
 ## Untested
 
 Everything that needs the real Polkadot app has only run against the fake and the tests:
-- the chat worker inside the app: room registration, posts, numbered options, typed answers, restart;
+- in the app's chat, beyond what "In-app proof" shows: a curator's view of a request, numbered options, typed answers, the paid message and a restart;
 - signing `ask`, `sign`, `refuse`, `withdraw` and `topUp` from the page and from the room, and the app's approval prompt;
 - the personhood precompile with a real verified person (the test fund's curators are Paseo dev accounts, which count as unverified);
 - notifications three days before a request runs out;

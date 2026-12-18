@@ -580,6 +580,7 @@ Never call a site done while a gate fails; say which gates fail and what would f
   - An unhandled promise rejection appears to end the worker silently, and the Debug menu shows no logs (section 4c, step 10).
   - Inside the worker, the product account (`getProductAccount("<label>.paseo", 0)`) is available: Sign Off's bot reported "signed in" and found its owner's job.
   - Not yet tried: "Proceed in chat" on the page, a signature or payment started from the room.
+  - A worker can open more than one room: Open Books (18 Dec 2026) showed its own room plus one room per fund, named after the fund, with a request posted into the fund's room.
 - The dot.li host (`<label>.paseo.li`) runs the worker in the browser as well as the page (Open Books, 17 Dec 2026). A worker that pushes a notification while it starts, for example to say its room failed to register, opens a "Show in-app and system notifications" permission sheet over the page on every visit. Report start-up problems with `note()` (section 4c, step 11) and send notifications only for something the person asked to hear about.
 - Contracts (Open Books, 17 Dec 2026): with the recipe's compile settings (optimizer, no viaIR) a function with many locals and a long event fails with "Stack too deep". Split it into small internal helpers (validate, build the record, emit) rather than turning on viaIR, so the Foundry tests and the CI compile stay the same.
 

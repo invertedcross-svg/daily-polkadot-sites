@@ -12,7 +12,7 @@ Live on Paseo: [open-books-dec17.paseo.li](https://open-books-dec17.paseo.li) ·
 |---|
 | ![The sample fund on a desktop: the budget sheet beside Kemi's waiting $400 request, with Sign Kemi's $400 in the action bar](public/hero/fund-desktop.png) |
 
-All three are the [sample fund](https://open-books-dec17.paseo.li/#demo) on the live site. A capture from inside the Polkadot app is still to come.
+All three are the [sample fund](https://open-books-dec17.paseo.li/#demo) on the live site. Inside the Polkadot app, the fund has its own room in Chats, where a request arrives with what's left on its line ([screenshot](proof/app-chat.png)).
 
 ## Why it's useful
 
