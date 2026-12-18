@@ -17,7 +17,7 @@ import {
 } from "../domain/seal.ts";
 import { bestTable, openStarts } from "../domain/tables.ts";
 import {
-  OWNER_HELP, OWNER_HELP_ACTIONS, cancelQuestion, daySummary, depositLine, emptyMemory, guestHelp, guestPosts, ownerPosts, parseAction, prune,
+  OWNER_HELP, OWNER_HELP_ACTIONS, cancelQuestion, cleanAlt, daySummary, depositLine, emptyMemory, guestHelp, guestPosts, ownerPosts, parseAction, prune,
   partyText, roomName, roomOf, roomSource, t, timeOf, when, type Ask, type Memory, type Option, type Post, type ReadNote, type RoomKind,
 } from "./logic.ts";
 
@@ -99,7 +99,7 @@ export class Bot {
     const payload: Payload = p.actions.length
       ? { tag: "Actions", value: { text: p.text, actions: p.actions, layout: "Column" } }
       : { tag: "Text", value: { text: p.text } };
-    await this.d.chat.sendMessage(roomId, payload, { alt: p.alt.slice(0, 80) });
+    await this.d.chat.sendMessage(roomId, payload, { alt: cleanAlt(p.alt) });
   }
 
   private say(roomId: string, text: string) {

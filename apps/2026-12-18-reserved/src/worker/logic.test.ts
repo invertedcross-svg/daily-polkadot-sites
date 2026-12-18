@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { emptyRules, type Booking, type Restaurant } from "../domain/booking.ts";
 import { encodeWeek, decodeWeek } from "../domain/schedule.ts";
-import { cancelQuestion, daySummary, emptyMemory, guestPosts, ownerPosts, parseAction, pickReply, roomOf, roomSource, when, type Memory, type ReadNote } from "./logic.ts";
+import { cancelQuestion, cleanAlt, daySummary, emptyMemory, guestPosts, ownerPosts, parseAction, pickReply, roomOf, roomSource, when, type Memory, type ReadNote } from "./logic.ts";
 
 // Friday 18 Dec 2026, 3:00 PM in Miami (20:00 UTC).
 const NOW = Date.UTC(2026, 11, 18, 20, 0) / 1000;
@@ -161,4 +161,11 @@ test("action ids and room sources round-trip, and junk is refused", () => {
   assert.deepEqual(roomOf(roomSource("owner", 3)), { kind: "owner", restaurant: 3 });
   assert.equal(roomOf("open-chair/at/3"), null);
   assert.equal(when(tonight8 + 2 * 86_400, R.timeZone, NOW), "Sun 20 Dec at 8:00 PM");
+});
+
+test("previews are one plain line, as the app requires", () => {
+  assert.equal(cleanAlt("You're booked.\n\nTue 22 Dec, 7:30 PM"), "You're booked. Tue 22 Dec, 7:30 PM");
+  assert.equal(cleanAlt("A\u202eB\u2066C\tD"), "A B C D");
+  assert.equal(cleanAlt("x".repeat(200)).length, 80);
+  assert.equal(cleanAlt("Mesa para 4 el sábado"), "Mesa para 4 el sábado");
 });

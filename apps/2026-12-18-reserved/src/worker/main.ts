@@ -10,7 +10,7 @@ import { APP_URL, askToSend, connect, openInApp, openStore, sealSeed, timeout, t
 import { PaseoChain } from "../chain/paseo.ts";
 import { keyPair, type KeyPair } from "../domain/seal.ts";
 import { Bot, type ChatLike, type Payload, type Received } from "./bot.ts";
-import { optionsText, pickReply, type Option } from "./logic.ts";
+import { cleanAlt, optionsText, pickReply, type Option } from "./logic.ts";
 
 declare const __ROOM_ICON__: string; // set by build-worker.mjs: public/icon.png as a data: URL
 declare const __BUILD__: string; // set by build-worker.mjs: when this bundle was built (UTC)
@@ -78,7 +78,7 @@ async function main() {
     async sendMessage(roomId, payload, options) {
       const lang = payload.tag === "Actions" && payload.value.actions.some((a) => /^(Reservar|S\u00ed|Cancelar|Mantenerla|Dejarla|Recuperar)/.test(a.title)) ? "es" : "en";
       const words = payload.tag === "Actions" ? optionsText(payload.value.text ?? "", payload.value.actions, lang) : payload.value.text;
-      const alt = (options?.alt || words).slice(0, 120);
+      const alt = cleanAlt(options?.alt || words, 120);
       const r = await within(rawChat.sendMessage(roomId, { tag: "Text", value: { text: words } }, { alt }), 10_000, "a text message");
       count.texts++;
       // A plain message closes the options above it: a bare number then answers its question.
@@ -101,7 +101,7 @@ async function main() {
   }
   const say = async (text: string) => {
     if (!home) return;
-    await within(rawChat.sendMessage(home, { tag: "Text", value: { text } }, { alt: text.slice(0, 80) }), 8000, "a message").catch((e) => note(`message: ${short(e)}`));
+    await within(rawChat.sendMessage(home, { tag: "Text", value: { text } }, { alt: cleanAlt(text) }), 8000, "a message").catch((e) => note(`message: ${short(e)}`));
   };
   let lastSaid = (await store.get<string>("home-said")) ?? "";
   const tell = async (text: string) => {
@@ -177,7 +177,7 @@ async function main() {
   for (;;) {
     try { await bot.tick(); tries = 0; } catch (e) {
       note(`check: ${short(e)}`);
-      if (++tries === 2) await tell(`I can't reach Paseo yet (${short(e)}). I'll keep trying.`);
+      if (++tries === 2) await tell(`Something went wrong (${short(e)}). I'll keep trying.`);
     }
     const signed = !!session?.signing();
     const anyWatch = !!chain?.watching;

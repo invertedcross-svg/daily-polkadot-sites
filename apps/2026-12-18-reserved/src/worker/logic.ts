@@ -34,6 +34,11 @@ export interface Memory {
 }
 export interface Ask { restaurant: number; party: number | null; day: string | null; minute: number | null; need: "party" | "name" | null; at: number }
 
+// The app refuses a message whose preview text (alt) holds a line break or any other control or
+// direction-changing character, so every preview is flattened to one plain line here.
+export const cleanAlt = (s: string, n = 80) =>
+  s.replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+
 export const emptyMemory = (): Memory => ({ said: {}, rooms: {}, lang: {}, ask: {} });
 
 export const roomSource = (kind: RoomKind, r: number) => `reserved/${kind}/${r}`;
