@@ -41,20 +41,27 @@ export function timeline(r: Restaurant, rows: PlanRow[], span: [number, number],
             type: "button",
             class: `s-${b.state}${late ? " late" : ""}`,
             style: `left:${pct(b.start)};width:calc(${pct(endOf(b))} - ${pct(b.start)})`,
-            "aria-label": `${clock(b.start, tz)}, ${x.name}, ${b.party} people, ${tableName(b.table)}, ${STATE_WORDS[b.state]}${late ? `, running ${b.late} minutes late` : ""}`,
             onclick: () => pick(x),
           },
+          // The name read aloud is the visible name with the rest in words around it, so a voice
+          // user can say what they see ("click Daniel Ruiz") and a screen reader hears it all.
           late ? h("span.held", { style: `width:${(((lateEnd - b.start) / (endOf(b) - b.start)) * 100).toFixed(2)}%`, "aria-hidden": "true" }) : null,
+          h("span.sr-only", `${clock(b.start, tz)}, `),
           h("span.bar-name", x.name),
-          h("span.bar-meta", `${b.party}${late ? ` · late ${b.late}` : ""}${x.messages ? " · ✉" : ""}`));
+          h("span.sr-only", `, ${b.party} people, ${tableName(b.table)}, ${STATE_WORDS[b.state]}${late ? `, running ${b.late} minutes late` : ""}${x.messages ? ", has a message" : ""}`),
+          h("span.bar-meta", { "aria-hidden": "true" }, `${b.party}${late ? ` · late ${b.late}` : ""}${x.messages ? " · ✉" : ""}`));
           return bar;
         }),
       ),
     );
   });
   const nowLine = now >= from && now <= to ? h("div.now", { style: `left:${pct(now)}`, "aria-hidden": "true" }, h("span", clock(now, tz))) : null;
+  // Where a phone's narrow view should start: an hour before now if the evening is under way,
+  // otherwise just before the first booking. The page scrolls there once and then leaves it alone.
+  const first = rows.length ? Math.min(...rows.map((x) => x.b.start)) : from;
+  const focus = (now >= from && now <= to ? now - HOUR : first - HOUR / 2) - from;
   return h("div.plan", { role: "region", "aria-label": "Tonight's plan by table" },
-    h("div.plan-scroll",
+    h("div.plan-scroll", { "data-focus-x": String(Math.max(0, focus / width)) },
       h("div.plan-inner", { style: `--hours:${Math.max(1, hours.length - 1)}` },
         h("div.plan-hours", { "aria-hidden": "true" }, hours.map((t) => h("span", { style: `left:${pct(t)}` }, clock(t, tz).replace(":00", "")))),
         h("div.lanes", { role: "list" }, lanes),

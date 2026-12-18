@@ -120,6 +120,10 @@ main { display: block; outline: none; }
 .lede { font-size: var(--t-m); color: var(--ink-2); max-width: 34em; }
 .cta { display: flex; flex-wrap: wrap; gap: var(--s3); }
 
+.landing-shot { justify-self: center; width: min(100%, 300px); display: grid; gap: var(--s2); }
+.landing-shot img { width: 100%; height: auto; border-radius: 28px; border: 1px solid var(--rule); box-shadow: var(--shadow-2); background: var(--page); }
+.landing-shot figcaption { text-align: center; font-size: var(--t-xs); color: var(--ink-3); }
+.how-cols .chat-mock { margin: var(--s6) auto 0; }
 .chat-mock { justify-self: center; width: min(100%, 360px); border-radius: 28px; overflow: hidden; border: 1px solid var(--rule); box-shadow: var(--shadow-2); background: var(--page); }
 .chat-head { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--rule); background: var(--paper-2); }
 .chat-head span:last-child { display: grid; line-height: 1.25; }
@@ -200,7 +204,7 @@ main { display: block; outline: none; }
 .plan-hours span:last-child { transform: translateX(-100%); }
 .lanes { display: grid; gap: 4px; }
 .lane { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; }
-.lane-label { display: grid; line-height: 1.1; }
+.lane-label { display: grid; line-height: 1.1; position: sticky; left: 0; z-index: 3; align-self: stretch; align-content: center; margin-left: calc(-1 * var(--s3)); padding-left: var(--s3); background: var(--page); }
 .lane-label strong { font-family: var(--display); font-weight: 400; font-size: 1.15rem; }
 .lane-label span { font-size: 0.72rem; color: var(--ink-3); }
 .lane-track { position: relative; height: 42px; border-radius: var(--radius-s); background: repeating-linear-gradient(90deg, var(--slot) 0 1px, transparent 1px 100%) 0 0 / calc(100% / var(--hours, 6)) 100%, var(--paper); }
@@ -211,7 +215,7 @@ main { display: block; outline: none; }
 .bar .held { position: absolute; inset: 0 auto 0 0; background: repeating-linear-gradient(135deg, color-mix(in oklch, var(--amber) 55%, transparent) 0 5px, transparent 5px 10px); border-right: 2px solid var(--amber-ink); pointer-events: none; }
 .bar-name, .bar-meta { position: relative; overflow: hidden; text-overflow: ellipsis; }
 .bar-meta { font-weight: 400; color: var(--ink-2); }
-.plan-overlay { position: absolute; top: var(--s2); bottom: var(--s3); left: calc(var(--s3) + var(--label)); right: var(--s3); pointer-events: none; }
+.plan-overlay { position: absolute; z-index: 2; top: var(--s2); bottom: var(--s3); left: calc(var(--s3) + var(--label)); right: var(--s3); pointer-events: none; }
 .now { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--err); }
 .now span { position: absolute; top: -2px; left: 4px; padding: 0 4px; border-radius: 4px; background: var(--err); color: var(--page); font: 600 0.7rem/1.5 var(--text); white-space: nowrap; }
 
@@ -328,3 +332,7 @@ main { display: block; outline: none; }
 #toast[data-kind="err"] { background: var(--err); color: var(--page); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+
+/* The Book button stays in thumb reach while the booking form is on screen. */
+.book-bar { position: sticky; bottom: 0; z-index: 2; margin: 0 calc(-1 * var(--s4)); padding: var(--s3) var(--s4); padding-bottom: max(var(--s3), env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--page) 78%, transparent); }
+.book-bar .btn { width: 100%; }

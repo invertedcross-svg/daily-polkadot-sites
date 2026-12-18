@@ -1,4 +1,4 @@
-// The start page: what Reserved is in a sentence, a picture of the booking chat, why a restaurant
+// The start page: what Reserved is in a sentence, a real screenshot of booking a table, the booking chat, why a restaurant
 // would use it, how it works for guests and for restaurants, and the restaurants already on it.
 // Nothing here asks the Polkadot app for anything.
 
@@ -32,7 +32,9 @@ export class HomeScreen {
             inApp ? h("p.small", "Booking a table? Use the link the restaurant gave you, or ", h("a", { href: "#mine" }, "see your bookings"), ".")
               : h("p.small", "Booking and signing up happen in the Polkadot app. Here you can look around."),
           ),
-          chatMock(),
+          h("figure.landing-shot",
+            h("img", { src: "./hero/book-phone.png", width: "390", height: "844", alt: "Booking a table at the sample restaurant on a phone: party of 4, Saturday, 8:00 PM chosen, and a Book 8:00 PM for 4 button at the bottom" }),
+            h("figcaption", "Booking at the sample restaurant")),
         ),
         h("ul.why",
           h("li", h("b", "Every booking in one list. "), "Online and phone bookings go in the same book, so you're never double-booked, and each party gets the smallest table that fits."),
@@ -50,6 +52,7 @@ export class HomeScreen {
                 h("li", "Pick a time and leave a name. That's the booking."),
                 h("li", "Use the chat to change it, cancel, say you're running late, or ask about the menu."),
               ),
+              chatMock(),
             ),
             h("div",
               h("h3", "For restaurants"),

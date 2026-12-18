@@ -44,6 +44,7 @@ export class RestaurantScreen {
   private timer = 0;
   private tick = 0;
   private stale = false;
+  private planX: number | null = null; // where the owner left tonight's plan scrolled sideways
   // The booking form.
   private party = 2;
   private day: DayKey | null = null;
@@ -218,6 +219,8 @@ export class RestaurantScreen {
   private render() {
     if (!this.r) return;
     const had = document.activeElement instanceof HTMLElement && this.main.contains(document.activeElement) ? focusKey(document.activeElement) : null;
+    const scroller = this.main.querySelector<HTMLElement>(".plan-scroll");
+    if (scroller) this.planX = scroller.scrollLeft;
     const now = this.b.now();
     const owner = this.isOwner();
     replace(this.main,
@@ -231,6 +234,8 @@ export class RestaurantScreen {
       ),
     );
     if (had) refocus(this.main, had);
+    const plan = this.main.querySelector<HTMLElement>(".plan-scroll");
+    if (plan) plan.scrollLeft = this.planX ?? Number(plan.dataset.focusX ?? 0) * plan.scrollWidth;
   }
 
   private demoBar() {
@@ -347,7 +352,7 @@ export class RestaurantScreen {
           : "Only you and the restaurant can read your name, phone and note. They're sealed before they leave your phone."),
       ),
       deposit > 0n ? h("p.deposit", `A ${dollars(deposit)} deposit is held while you're booked. It comes back when you arrive, or if you cancel at least ${hours(r.rules.cutoffMins)} before.`) : null,
-      go,
+      h("div.book-bar", go),
       h("p.hint", "After you book, a chat with the restaurant opens in the Polkadot app. Use it to change the time, say you're running late, or ask them anything."),
     );
   }
