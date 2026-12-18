@@ -13,7 +13,7 @@ export class HomeScreen {
 
   async start() {
     const hero = h("figure.hero-shot",
-      h("img", { src: "./hero/chair-phone.png", alt: "Open Chair on a phone, as Sam: Friday 2:00 PM at Andre's chair just opened up, with a red bar counting down Sam's 15 minutes to take it and a Take Friday 2:00 PM button.", width: 485, height: 840, decoding: "async", onerror: (e: Event) => { ((e.target as HTMLElement).closest("figure") as HTMLElement).hidden = true; } }),
+      h("img", { src: "./hero/chair-phone.png", alt: "Open Chair on a phone, as Sam: Friday 2:00 PM at Andre's chair just opened up, with a red bar counting down Sam's 15 minutes to take it and a Take Friday 2:00 PM button.", width: 486, height: 800, decoding: "async", onerror: (e: Event) => { ((e.target as HTMLElement).closest("figure") as HTMLElement).hidden = true; } }),
     );
     const yours = h("section.yours", { hidden: true, "aria-labelledby": "yours-h" });
     replace(this.main,

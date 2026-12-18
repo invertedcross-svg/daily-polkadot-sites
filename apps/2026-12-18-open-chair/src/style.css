@@ -110,6 +110,9 @@ main { display: block; outline: none; }
 /* ---------------------------------------------------------------- the chair */
 .chair { grid-template-columns: minmax(0, 1fr); align-items: start; }
 .chair > section, .chair > header { min-width: 0; }
+/* Phone: one column in this order; the two desktop columns dissolve. */
+.chair-a, .chair-b { display: contents; }
+.chair-a > *, .chair-b > * { min-width: 0; }
 .chair-head { display: grid; gap: var(--s3); }
 .chair-head h1 { font-size: var(--t-xl); line-height: 1.05; overflow-wrap: anywhere; }
 .terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--rule); }
@@ -155,6 +158,7 @@ main { display: block; outline: none; }
 .booking { display: grid; gap: var(--s3); padding: var(--s4); border-radius: var(--radius-l); background: var(--page); border: 1px solid var(--rule); border-left: 5px solid var(--navy); }
 .booking.phase-late { border-left-color: var(--amber-deep); }
 .booking.phase-check-in { border-left-color: var(--teal); background: color-mix(in oklch, var(--teal-wash) 55%, var(--page)); }
+.booking.phase-in { border-left-color: var(--teal); }
 .booking.phase-ended { border-left-color: var(--err); }
 .booking-main { display: grid; gap: 4px; }
 .booking-when { font-family: var(--display); font-size: var(--t-l); line-height: 1.2; }
@@ -208,12 +212,11 @@ main { display: block; outline: none; }
 .rules li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 2px; background: var(--red); }
 
 @media (min-width: 960px) {
-  .chair { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); column-gap: var(--s10); }
-  .chair > * { grid-column: 1; }
-  .chair > .chair-head, .chair > .waitlist, .chair > .rules, .chair > .barber { grid-column: 2; }
-  .chair > .offer { grid-column: 1 / -1; }
-  .chair-head { grid-row: 2 / span 2; position: sticky; top: 76px; }
-  .chair > .offer ~ .chair-head { grid-row: 2 / span 2; }
+  .chair { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); column-gap: var(--s10); grid-auto-flow: row dense; }
+  .chair-a, .chair-b { display: grid; gap: var(--s6); align-content: start; min-width: 0; }
+  .chair-a { grid-column: 1; }
+  .chair-b { grid-column: 2; }
+  .chair > .offer, .chair > .stale { grid-column: 1 / -1; }
   .chair .days { margin: 0; padding: 2px 0 var(--s2); }
 }
 

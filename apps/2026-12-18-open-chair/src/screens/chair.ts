@@ -4,6 +4,7 @@
 // the day at the chair. Every change goes through the review sheet.
 
 import { h, replace, toast, announce } from "../ui/dom.ts";
+import deployments from "../../contracts/deployments.json";
 import { openSheet, type SheetRow } from "../ui/sheet.ts";
 import {
   CHECK_IN_EARLY, MAX_HELD, STATE_WORDS, barberActions, clientActions, cutoffAt, isLive, myTurn, phase, recordLine, slotEnd, turnAt,
@@ -19,6 +20,8 @@ import { NAMES, STAGES, STAGE_NAMES, STAGE_WORDS, type Demo } from "../demo.ts";
 export interface ChairOpts { id: number; demo?: Demo }
 
 const DAYS_AHEAD = 14;
+/** A booking this close is not worth moving: no "earlier time" offer for it. */
+const MOVE_LEAD = 3600;
 
 export class ChairScreen {
   private b!: Backend;
@@ -183,22 +186,29 @@ export class ChairScreen {
     const offers = this.openOffers(this.v, now);
     const myOffers = this.me ? offers.filter((o) => myTurn(o, this.me!, now)) : [];
     const live = this.mine.filter((b) => isLive(b) && slotEnd(b) + 3600 > now).sort((a, b) => a.start - b.start);
+    const justIn = this.mine.filter((b) => b.state === "checked-in" && slotEnd(b) + 3600 > now);
     // A refresh redraws the page: put keyboard focus back on the same control if it is still there.
     const had = document.activeElement instanceof HTMLElement && this.main.contains(document.activeElement) ? focusKey(document.activeElement) : null;
     replace(this.main,
       this.o.demo ? this.demoBar() : null,
       h("article.page.chair", { class: this.isBarber() ? "is-barber" : undefined },
+        // The DOM is the phone's one column. On a desktop the two wrappers become columns: the
+        // chair and your own bookings on the right, the day and the waitlist on the left.
         myOffers.map((o) => this.offerCard(o, now)),
-        this.head(c),
         this.stale ? h("p.stale", { role: "status" },
           `Couldn't reach Paseo just now. This is the chair as of ${new Date(this.readAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}. `,
           h("button.linkish", { type: "button", onclick: () => void this.refresh() }, "Try again")) : null,
-        this.owed > 0n ? this.owedCard() : null,
-        this.isBarber() ? this.barberPanel(now) : null,
-        live.length ? this.myBookings(live, now) : null,
-        this.daySection(now),
-        this.isBarber() ? null : this.waitlistSection(now, live),
-        this.rules(c),
+        h("div.chair-b",
+          this.head(c),
+          this.owed > 0n ? this.owedCard() : null,
+          this.isBarber() ? this.barberPanel(now) : null,
+          live.length || justIn.length ? this.myBookings([...live, ...justIn].sort((a, b) => a.start - b.start), now) : null,
+        ),
+        h("div.chair-a",
+          this.daySection(now),
+          this.isBarber() ? null : this.waitlistSection(now, live),
+          this.rules(c),
+        ),
       ),
     );
     if (had) refocus(this.main, had);
@@ -282,6 +292,13 @@ export class ChairScreen {
   }
 
   private bookingCard(b: Booking, now: number) {
+    if (b.state === "checked-in") {
+      return h("li.booking.phase-in", { id: `b-${b.id}` },
+        h("div.booking-main",
+          h("p.booking-when", this.when(b.start, true)),
+          h("p.booking-sub", `${b.slotMins} min · checked in${b.viaWaitlist ? " · from the waitlist" : ""}`),
+          h("p.booking-words", `You're checked in, and your ${dollars(b.deposit)} deposit is back with you.`)));
+    }
     const p = phase(b, now);
     const acts = this.canAct() ? clientActions(b, now) : [];
     const barber = this.barberName();
@@ -407,8 +424,8 @@ export class ChairScreen {
         const acts = barberActions(b, now);
         return h("li.slot.taken.barber-row", { class: `state-${b.state}` }, time,
           h("span.slot-what",
-            h("b", firstName(b.client, this.me, this.names)), ` · ${isLive(b) ? (now >= slotEnd(b) ? "Didn't check in" : now + CHECK_IN_EARLY >= b.start ? "Check-in open" : "Booked") : STATE_WORDS[b.state]}`,
-            b.viaWaitlist ? " · from the waitlist" : "",
+            h("span", h("b", firstName(b.client, this.me, this.names)), ` · ${isLive(b) ? (now >= slotEnd(b) ? "Didn't check in" : now + CHECK_IN_EARLY >= b.start ? "Check-in open" : "Booked") : STATE_WORDS[b.state]}`,
+            b.viaWaitlist ? " · from the waitlist" : ""),
             rec ? h("span.client-rec", clientLine(rec)) : null),
           this.canAct() && acts.length ? h("span.slot-acts",
             acts.includes("settle") ? h("button.btn.small.primary", { type: "button", onclick: () => void this.simple({ fn: "settleNoShow", id: b.id }, `${firstName(b.client, null, this.names)} didn't come`, `The ${dollars(b.deposit)} deposit comes to you, and it counts as a no-show on their record here.`, `Take the ${dollars(b.deposit)}`) }, `Take ${dollars(b.deposit)}`) : null,
@@ -435,7 +452,7 @@ export class ChairScreen {
         this.canAct() ? h("button.btn.quiet", { type: "button", onclick: () => void this.simple({ fn: "leaveWaitlist", chair: c.id }, "Leave the waitlist", "You won't be offered times that open up at this chair.", "Leave") }, "Leave the waitlist") : null,
       );
     }
-    const later = live.filter((b) => b.start > now).sort((a, b) => b.start - a.start)[0];
+    const later = live.filter((b) => b.start > now + MOVE_LEAD).sort((a, b) => b.start - a.start)[0];
     return h("section.waitlist", { "aria-labelledby": "wait-h" },
       h("h2#wait-h", later ? "Want an earlier time?" : "Nothing that suits you?"),
       h("p", later
@@ -471,16 +488,28 @@ export class ChairScreen {
 
   private rules(c: Chair) {
     const b = this.barberName();
+    const cut = c.terms.cutoffMins >= 60 ? `${c.terms.cutoffMins / 60} hour${c.terms.cutoffMins === 60 ? "" : "s"}` : `${c.terms.cutoffMins} minutes`;
     return h("section.rules", { "aria-labelledby": "rules-h" },
       h("h2#rules-h", "The chair's rules"),
-      h("ul",
-        h("li", `Booking holds a ${dollars(c.terms.deposit)} deposit in the chair's contract, not with ${b}.`),
-        h("li", `Check in at the chair, from 15 minutes before your time until it ends, and the deposit comes back. You can pay for the cut in the same approval.`),
-        h("li", `Don't come, or cancel later than ${c.terms.cutoffMins >= 60 ? `${c.terms.cutoffMins / 60} hours` : `${c.terms.cutoffMins} minutes`} before, and the deposit goes to ${b}. If ${b} cancels, it always comes back.`),
-        h("li", "A time someone gives up goes to the waitlist first: 15 minutes for each person, in the order they joined. Then anyone can book it."),
-        h("li", `You can hold ${MAX_HELD} bookings here at once. If you check in and weren't really there, ${b} has two days to mark it, and that goes on your record here.`),
+      h("ul", this.isBarber()
+        ? [
+          h("li", `A booking holds a ${dollars(c.terms.deposit)} deposit in the chair's contract, not with you.`),
+          h("li", "Clients check in at the chair, from 15 minutes before their time until it ends, and get the deposit back. They can pay you for the cut in the same approval."),
+          h("li", `A client who doesn't come, or cancels later than ${cut} before, gives you the deposit. If you cancel, it always goes back to them.`),
+          h("li", "A time someone gives up goes to the waitlist first: 15 minutes for each person, in the order they joined. Then anyone can book it."),
+          h("li", `Each client can hold ${MAX_HELD} bookings here at once. If someone checks in and wasn't really there, you have two days to mark it, and it goes on their record here.`),
+        ]
+        : [
+          h("li", `Booking holds a ${dollars(c.terms.deposit)} deposit in the chair's contract, not with ${b}.`),
+          h("li", "Check in at the chair, from 15 minutes before your time until it ends, and the deposit comes back. You can pay for the cut in the same approval."),
+          h("li", `Don't come, or cancel later than ${cut} before, and the deposit goes to ${b}. If ${b} cancels, it always comes back.`),
+          h("li", "A time someone gives up goes to the waitlist first: 15 minutes for each person, in the order they joined. Then anyone can book it."),
+          h("li", `You can hold ${MAX_HELD} bookings here at once. If you check in and weren't really there, ${b} has two days to mark it, and that goes on your record here.`),
+        ]),
       ),
-      h("p.small", "Paseo test network. The contract is ", h("a", { href: `https://blockscout-passet-hub.parity-testnet.parity.io/address/${this.b.contract()}`, target: "_blank", rel: "noopener" }, "public"), ", so anyone can check a chair's record."),
+      this.o.demo
+        ? h("p.small", "This sample runs on a pretend chain. Real chairs live in a ", h("a", { href: `https://blockscout-passet-hub.parity-testnet.parity.io/address/${deployments.contracts.OpenChair.address}`, target: "_blank", rel: "noopener" }, "public contract"), " on the Paseo test network, so anyone can check a chair's record.")
+        : h("p.small", "Paseo test network. The contract is ", h("a", { href: `https://blockscout-passet-hub.parity-testnet.parity.io/address/${this.b.contract()}`, target: "_blank", rel: "noopener" }, "public"), ", so anyone can check a chair's record."),
     );
   }
 
