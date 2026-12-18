@@ -163,7 +163,8 @@ main { display: block; outline: none; }
 .r-hours { font-weight: 600; }
 .r-rules { color: var(--ink-2); font-size: var(--t-s); max-width: 44em; }
 .guest-cols { display: grid; gap: var(--s8); align-items: start; }
-@media (min-width: 960px) { .guest-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .guest-cols .book { grid-column: 1; grid-row: 1; } .guest-cols .mine { grid-column: 2; } .guest-cols .days { margin: 0; padding: 2px 0 var(--s2); } }
+.after-book { display: none; }
+@media (min-width: 960px) { .guest-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .guest-cols .book { grid-column: 1; grid-row: 1; } .guest-cols .mine, .guest-cols .after-book { grid-column: 2; } .after-book { display: grid; gap: var(--s4); padding: var(--s5); border-radius: var(--radius-l); background: var(--wine-wash); position: sticky; top: calc(var(--s8) + 3rem); } .after-book h2 { font-size: var(--t-l); } .guest-cols:has(.after-book) .book > .hint:last-child { display: none; } .guest-cols .days { margin: 0; padding: 2px 0 var(--s2); } }
 
 .book { display: grid; gap: var(--s5); padding: var(--s5) var(--s4); border-radius: var(--radius-l); background: var(--page); border: 1px solid var(--rule); }
 .book h2, .mine h2 { font-size: var(--t-l); }
@@ -342,4 +343,5 @@ main { display: block; outline: none; }
 
 /* The Book button stays in thumb reach while the booking form is on screen. */
 .book-bar { position: sticky; bottom: 0; z-index: 2; margin: 0 calc(-1 * var(--s4)); padding: var(--s3) var(--s4); padding-bottom: max(var(--s3), env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--page) 78%, transparent); }
+.book-bar:has(button:disabled) { position: static; background: none; }
 .book-bar .btn { width: 100%; }

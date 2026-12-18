@@ -18,7 +18,7 @@ All three are the [sample restaurant](https://reserved-dec18.paseo.li/#demo) on 
 
 Most small restaurants take bookings by WhatsApp, Instagram and phone, and write them in a paper book. Nothing answers the guest until the owner looks up from the stove, the chat and the book drift apart, and confirming tomorrow means messaging everyone by hand. Booking platforms fix that for a monthly fee plus a dollar or more for every guest, including guests who searched for the restaurant by name (sources in [PRODUCT.md](PRODUCT.md#complaint-mining)).
 
-Marisol runs Cevichería Marisol, 38 seats in Miami, with one server. With Reserved:
+Marisol runs Cevichería Marisol, 40 seats in Miami, with one server. With Reserved:
 
 - **Guests get an answer straight away, even at 11 pm.** Daniel writes "table for 4 Saturday at 8" in her chat, or picks it on her page, and is booked at a real table in under a minute.
 - **One book for every booking.** Phone and walk-in bookings go in the same list, so a table can't be given twice, and each party gets the smallest table that fits.

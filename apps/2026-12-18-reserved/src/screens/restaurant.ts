@@ -238,6 +238,9 @@ export class RestaurantScreen {
     if (had) refocus(this.main, had);
     const plan = this.main.querySelector<HTMLElement>(".plan-scroll");
     if (plan) plan.scrollLeft = this.planX ?? Number(plan.dataset.focusX ?? 0) * plan.scrollWidth;
+    const stage = this.main.querySelector<HTMLElement>(".stage[aria-current]");
+    const strip = stage?.parentElement;
+    if (stage && strip && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = Math.max(0, stage.offsetLeft - strip.offsetLeft - 16);
   }
 
   private demoBar() {
@@ -284,8 +287,22 @@ export class RestaurantScreen {
       live.length || ended.length ? h("section.mine", { "aria-labelledby": "mine-h" },
         h("h2#mine-h", live.length + ended.length === 1 ? "Your booking" : "Your bookings"),
         h("ul.booking-list", [...live, ...ended].map((b) => this.bookingCard(b, now))),
-      ) : null,
+      ) : this.afterBook(),
       this.bookForm(now),
+    );
+  }
+
+  /** Beside the form on wide screens, before the guest has a booking: what happens once they book. */
+  private afterBook() {
+    const r = this.r!;
+    return h("aside.after-book", { "aria-labelledby": "after-h" },
+      h("h2#after-h", "After you book"),
+      h("ol.steps",
+        h("li", `A chat with ${r.name} opens in the Polkadot app, starting with your booking.`),
+        h("li", "Write there to change the time or the number of people. It checks for a free table first."),
+        h("li", "Running late? Say so and they'll hold your table a little longer."),
+        h("li", `Plans change? Cancel in the chat. It's free until ${hours(r.rules.cutoffMins)} before.`),
+      ),
     );
   }
 
