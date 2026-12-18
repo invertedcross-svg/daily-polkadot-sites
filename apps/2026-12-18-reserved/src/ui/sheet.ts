@@ -1,4 +1,4 @@
-// From Room Draw and Fair Shake (this repo), with Open Chair's words. A bottom sheet on phones.
+// From Room Draw and Fair Shake (this repo), with Reserved's words. A bottom sheet on phones.
 // The review sheet every write to Paseo goes through: what will happen, what it costs, then
 // one button. While it runs, the button shows where the transaction is; if it fails, the
 // sheet stays open with what went wrong and what to do.
@@ -32,9 +32,9 @@ const DEMO_WORDS: Record<string, string> = {
 };
 
 const STATUS_WORDS: Record<string, string> = {
-  permission: "Allow Open Chair to send in the Polkadot app…",
-  approving: "Step 1 of 2: approve the deposit (lets the chair contract take it), in the Polkadot app…",
-  approved: "Step 2 of 2: approve the booking in the Polkadot app…",
+  permission: "Allow Reserved to send in the Polkadot app…",
+  approving: "Approve the deposit and the booking in the Polkadot app…",
+  approved: "Approved. Sending…",
   signing: "Waiting for your approval in the Polkadot app…",
   broadcasting: "Sending to Paseo…",
   "in-block": "In a block. Confirming…",
@@ -104,7 +104,7 @@ export function openSheet(o: SheetOptions): Promise<boolean> {
         setTimeout(() => finish(true), 260);
       } catch (e) {
         const err = e instanceof ChainError ? e : new ChainError(e instanceof Error && e.message ? e.message : "Something went wrong.", "unknown");
-        const what = err.nothingSent ? "Nothing was sent, and nothing changed." : "It may still go through. Wait a moment, then reload the chair before trying again.";
+        const what = err.nothingSent ? "Nothing was sent, and nothing changed." : "It may still go through. Wait a moment, then reload the page before trying again.";
         replace(error, h("strong", err.message), h("span", ` ${what}`));
         error.classList.toggle("soft", err.nothingSent);
         error.hidden = false;
@@ -126,5 +126,42 @@ export function openSheet(o: SheetOptions): Promise<boolean> {
       title.tabIndex = -1;
       title.focus();
     } else go.focus();
+  });
+}
+
+export interface PanelAction { id: string; label: string; tone?: "primary" | "danger" | "ghost" }
+
+/** A sheet that shows something and offers a few actions; resolves with the one picked, or null. */
+export function openPanel(o: { title: string; lede?: string; rows?: SheetRow[]; body?: Node; actions: PanelAction[] }): Promise<string | null> {
+  return new Promise((resolve) => {
+    const opener = document.activeElement as HTMLElement | null;
+    const close = h("button.icon-btn.sheet-close", { type: "button", "aria-label": "Close" }, "×");
+    const buttons = o.actions.map((a) => h("button.btn", { type: "button", class: a.tone ?? "ghost", "data-act": a.id }, a.label));
+    const dlg = h("dialog.sheet", { "aria-labelledby": "panel-title" },
+      h("div.sheet-inner",
+        h("span.sheet-grab", { "aria-hidden": "true" }),
+        h("header.sheet-head", h("h2#panel-title", o.title), close),
+        o.lede ? h("p.sheet-lede", o.lede) : null,
+        o.rows?.length ? h("dl.sheet-rows", o.rows.map((r) => h("div.sheet-row", { class: r.strong ? "strong" : undefined }, h("dt", r.label), h("dd", r.value)))) : null,
+        o.body ?? null,
+        buttons.length ? h("div.sheet-actions.stack", buttons) : null,
+      ),
+    );
+    let done = false;
+    const finish = (v: string | null) => {
+      if (done) return;
+      done = true;
+      dlg.close();
+      dlg.remove();
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+      resolve(v);
+    };
+    close.addEventListener("click", () => finish(null));
+    dlg.addEventListener("cancel", (e) => { e.preventDefault(); finish(null); });
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) finish(null); });
+    buttons.forEach((b, i) => b.addEventListener("click", () => finish(o.actions[i].id)));
+    document.body.append(dlg);
+    dlg.showModal();
+    (buttons[0] ?? close).focus();
   });
 }

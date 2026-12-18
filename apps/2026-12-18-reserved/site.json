@@ -1,11 +1,11 @@
 {
-  "name": "open-chair-dec18.paseo",
-  "displayName": "Open Chair",
-  "description": "A barber's chair booked from Chats with a show-up deposit: back the moment you cancel in time or check in at the chair, and a freed slot passes down the waitlist, 15 minutes each.",
+  "name": "reserved-dec18.paseo",
+  "displayName": "Reserved",
+  "description": "Table bookings for any restaurant. Guests book in a few taps, and each booking gets its own chat in the Polkadot app to change it, say they're running late or ask a question.",
   "bar": {
-    "depth": ["multiparty", "algorithm", "identity"],
+    "depth": ["algorithm", "crypto", "multiparty"],
     "stack": ["contracts", "assets", "identity", "app"],
     "capabilities": ["contract", "signer", "personhood", "chat", "notifications", "username", "host-storage", "theme", "open-site", "assets"]
   },
-  "originality": { "shape": "chat-first", "nearest": ["sign-off-dec16", "fair-shake-dec16", "arrivals-board-dec12"] }
+  "originality": { "shape": "place", "nearest": ["sign-off-dec16", "settle-tab-dec06", "arrivals-board-dec12"] }
 }

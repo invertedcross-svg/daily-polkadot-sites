@@ -1,9 +1,10 @@
 // Product manifest for the Polkadot app. Read by polkadot-app-deploy at deploy time.
-// The worker is the product chat (src/worker): a room per chair in Chats, built by `npm run build:worker`.
+// The worker is the booking chat (src/worker): a room per restaurant for guests and a bookings
+// room for each restaurant's owner, built by `npm run build:worker`.
 export default {
-  domain: "open-chair-dec18.paseo",
-  displayName: "Open Chair",
-  description: "A barber's chair booked from Chats with a show-up deposit: back the moment you cancel in time or check in at the chair, and a freed slot passes down the waitlist, 15 minutes each.",
+  domain: "reserved-dec18.paseo",
+  displayName: "Reserved",
+  description: "Table bookings for any restaurant. Guests book in a few taps, and each booking gets its own chat in the Polkadot app to change it, say they're running late or ask a question.",
   icon: { path: "./icon.png", format: "png" },
   executables: [
     { kind: "app", path: "./dist", appVersion: [1, 0, 0] },
