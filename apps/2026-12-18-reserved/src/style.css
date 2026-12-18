@@ -229,13 +229,13 @@ main { display: block; outline: none; }
 .now span { position: absolute; top: -2px; left: 4px; padding: 0 4px; border-radius: 4px; background: var(--err); color: var(--page); font: 600 0.7rem/1.5 var(--text); white-space: nowrap; }
 
 .plan-list { display: grid; gap: 0; border-top: 1px solid var(--rule); }
-.plan-item { width: 100%; display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 2px var(--s3); min-height: var(--tap); padding: var(--s2) var(--s1); border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: var(--page); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.plan-item { width: 100%; display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) auto; gap: 2px var(--s3); min-height: var(--tap); padding: var(--s2) var(--s1); border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: var(--page); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .plan-item:hover { background: var(--paper-2); }
 .pi-time { font-weight: 600; }
 .pi-main { display: grid; gap: 2px; min-width: 0; }
 .pi-sub { font-size: var(--t-s); color: var(--ink-3); }
 .pi-note { font-size: var(--t-s); color: var(--ink-2); font-style: italic; }
-.pi-tags { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--s1); }
+.pi-tags { grid-column: 3; grid-row: 1; display: flex; flex-direction: column; align-items: flex-end; gap: var(--s1); max-width: 9.5rem; text-align: right; }
 .pi-tags:empty { display: none; }
 .tag { font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: var(--pill); background: var(--paper-2); color: var(--ink-2); }
 .tag.amber { background: var(--amber-wash); color: var(--amber-ink); }
@@ -360,7 +360,8 @@ main { display: block; outline: none; }
 .demo-bar .stage-n { width: 22px; height: 22px; }
 html { scroll-padding-bottom: 6rem; }
 @media (min-width: 960px) { html { scroll-padding-bottom: 0; } }
-.plan-tab { display: flex; flex-direction: column; gap: var(--s4); }
+.plan-tab { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+.plan-tab > * { min-width: 0; max-width: 100%; }
 .plan-tab > .hint { order: 3; }
 .by-table .table-h { display: none; }
 @media (max-width: 719px) { .by-time { order: 1; } .by-table { order: 2; } .by-table .table-h { display: block; margin-bottom: var(--s2); } }

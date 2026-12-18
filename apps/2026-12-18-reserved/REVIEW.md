@@ -173,6 +173,17 @@ Verdict: not yet: gates 4, 5 and 6 fail; toy tests 4 and 8 fail; robustness 2 an
 
 None yet. The owner is asked for a screenshot of the room in the Polkadot app's Chats, with the worker added by hand under Settings → Debug menu → Product bots → Add product (`https://worker.reserved-dec18.paseo/worker.js`). Until then, everything in the chat has run only against the in-memory fake and the tests (see "Untested").
 
+## Changes since round 1
+
+- **Restaurant's chat:** each new booking comes with "Message guest" and "Cancel" buttons, a guest's message with "Reply", the help post with "Today's bookings"; after "Message guest" or "Reply", the owner's next words go to that guest (`src/worker/bot.ts`, `src/worker/logic.ts`). Typed commands still work but are no longer the way in.
+- **Copy:** the headline is "Table bookings, with a chat for every guest" (one chat per guest and restaurant, as built); the sample bar's lines are plain ("The restaurant is closed, but he can still book."); "late 15" became "15 min late"; "Share and rules" became "Link and settings"; "What the chat sent you" became "Your chat with Cevichería Marisol"; a browser visitor on a restaurant link reads "Booking happens in the Polkadot app. Open this same link there on your phone to book a table at …", and the home page says guests book in the Polkadot app and a web browser can only look around.
+- **Chat preview:** the home mock and the booking's chat preview show the options as buttons, not "1. …" with a typed "1"; the preview is no longer a bubble inside the booking card.
+- **Tonight's plan:** a colour key under the table view; the now line runs behind the bars so labels aren't cut; on phones the list by time comes first and the table view second; the list is one line per booking, not cards.
+- **Booking detail:** "Cancel booking" is a quiet text button under Seated and Message.
+- **Book bar:** stays in place on wide screens, so it never sits on the chosen time; on phones the page scrolls the chosen time clear of it.
+- **Sample bar:** about half its old height.
+- **Hero:** a clean crop of the booking page with nothing sliced; the README no longer links a capture that doesn't exist.
+
 ## Gates
 
 (Results come from the newest independent review; this section lists where each gate's evidence lives.)
@@ -191,7 +202,7 @@ None yet. The owner is asked for a screenshot of the room in the Polkadot app's 
 - **Deep:** `algorithm` (fitting parties to tables over time: the smallest free table that fits, best fit in time, and a valid plan for several phone bookings saved together whenever one exists, including one that needs a swap; property-tested in `src/domain/tables.test.ts`), `crypto` (names, phones and messages sealed between the guest's and the restaurant's keys with X25519 and XChaCha20-Poly1305, `src/domain/seal.ts`), `multiparty` (book, change, late, coming, cancel, arrived and no-show between a guest and a restaurant, with deadlines both ways, a deposit that comes back by default if the restaurant marks nothing, and refunds that wait in `owed` if a transfer is refused).
 - **Stack-deep:** `contracts`, `assets`, `identity`, `app`; see "Stack depth".
 - **Technical:** 47 unit and property tests (`npm test`, passing in Quality checks run 50369092123), with fast-check properties for the table fitting, the time grid across daylight saving, the sealing and the chat parser; 38 Foundry tests including `testFuzz_CashAndTablesStayConsistent` (`contracts/test/Reserved.t.sol`, 38 passed in the same run); adapters with timeouts and an in-memory fake in `src/chain/`. The contract's smoke round ran on Paseo Asset Hub in the "Deploy contract to Paseo" run 50360877284: the Test Kitchen restaurant with 8 tables, a booking for 2, the same table and time refused for a second party, a cancel that frees the table, and a personhood read.
-- **Native:** the product chat (`src/worker/`): a home room, a room per restaurant for each guest and a bookings room for each owner; booking by text in English and Spanish ("table for 4 saturday at 8", "mesa para 4 el sábado a las 8") with numbered times, changes ("make it 6"), "late 15", messages both ways, the reminder the day before with "Yes, we're coming" or "Cancel booking", the owner's new-booking, late, cancel and message posts, the day's list from 10 AM, and arrived or no-show from the owner's room. Plus notifications, the username, host storage, the app's theme and links that open a restaurant inside the app. All unproven inside the app (see "In-app proof").
+- **Native:** the product chat (`src/worker/`): a home room, a room per restaurant for each guest and a bookings room for each owner; booking by text in English and Spanish ("table for 4 saturday at 8", "mesa para 4 el sábado a las 8") with numbered times, changes ("make it 6"), "late 15", messages both ways, the reminder the day before with "Yes, we're coming" or "Cancel booking", the owner's new-booking, late, cancel and message posts, the day's list from 10 AM, and arrived or no-show from the owner's room, with buttons on each booking to message the guest, cancel, mark seated or no-show. Plus notifications, the username, host storage, the app's theme and links that open a restaurant inside the app. All unproven inside the app (see "In-app proof").
 - **Polished:** see "Polish".
 
 ## Stack depth
@@ -256,7 +267,7 @@ None yet. The owner is asked for a screenshot of the room in the Polkadot app's 
 
 Checked live on Paseo (reserved-dec18.paseo.li) through the dot.li browser bar, signed out, in a 500px phone window and a 1280px desktop window, light theme. The Quality checks run adds 390px and desktop shots in light and dark with overflow, console and axe checks.
 
-- **First screen:** "Bookings, with a chat for every table", with "Add your restaurant" and "See a sample restaurant", a line for guests ("Use the link the restaurant gave you, or see your bookings"), and a real screenshot of booking at the sample restaurant. The restaurant page leads with the name, hours and rules, then "Book a table" with the Book button pinned in thumb reach.
+- **First screen:** "Table bookings, with a chat for every guest", with "Add your restaurant" and "See a sample restaurant", a line for guests ("Use the link the restaurant gave you, or see your bookings"), and a real screenshot of booking at the sample restaurant. The restaurant page leads with the name, hours and rules, then "Book a table" with the Book button pinned in thumb reach.
 - **Real content everywhere:** the sample is the PRODUCT.md Saturday (Marisol, Daniel, Sofía, Hannah, Kevin, the Bakers); empty states say what will appear.
 - **Numbers and times:** times in the restaurant's own zone with the zone named ("Time (EST)"), "Today, Sat 19 Dec", "held to 8:15 PM", "11 bookings · 38 guests · 7 seated · 1 running late", plural forms, "1 person".
 - **Tonight's plan:** one lane per table, seated parties in green, parties to come in pink, a late party's held time hatched in amber, a red line at the time now, table numbers pinned while the evening scrolls sideways, and the same evening as a list by time underneath.
