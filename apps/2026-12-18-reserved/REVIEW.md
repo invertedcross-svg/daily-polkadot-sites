@@ -171,8 +171,16 @@ Verdict: not yet: gates 4, 5 and 6 fail; toy tests 4 and 8 fail; robustness 2 an
 
 ## In-app proof
 
-None yet. The owner is asked for a screenshot of the room in the Polkadot app's Chats, with the worker added by hand under Settings → Debug menu → Product bots → Add product (`https://worker.reserved-dec18.paseo/worker.js`). Until then, everything in the chat has run only against the in-memory fake and the tests (see "Untested").
+`proof/app-chat.png`: the owner's capture from the Polkadot app on Android, 18 Dec 2026 at 21:16 Malta time (20:16 UTC), with the worker added under Settings → Debug menu → Product bots. The owner had added their own restaurant, The Pub, and booked it by text in its chat: "table for 1 Monday 7pm" got "The Pub isn't open for bookings on Mon 21 Dec" with its hours; "table for 2 Tuesday 7:30pm" got "7:30 PM Tue 22 Dec is free for 2" with four numbered times; "1" got "Approve it in the Polkadot app", and the booking went through the app's approval.
 
+What that run found, and what was fixed after it:
+- The "you're booked" message never arrived. The app refused it because its preview text (`alt`) held blank lines ("alt must not contain control or bidirectional characters", shown in the Reserved room). Every preview is now one plain line (`cleanAlt` in `src/worker/logic.ts`, with a test).
+- The owner then said the guest side looked good, but changing the number of people didn't reach the restaurant's bookings chat. The owner had booked their own restaurant, and the contract took any call from the owner's account as the restaurant's, so the party change was refused, and the guest's messages would have been filed as the restaurant's. `change()` now treats the guest as the guest, and `note()` takes which side is writing; a forge test covers it, and the deploy's smoke round now changes the owner's own booking's party on Paseo. The contract was redeployed (new address, empty state) with the owner's yes, and the bot's memory is now kept per contract.
+- After both fixes the owner checked again in the app and wrote "looks good to me, no screenshot needed". There is no capture from after the fixes.
+
+## Changes since round 1
+
+- **In the app:** the two fixes above (preview text, and an owner who books their own restaurant), plus version 1.1.0.
 ## Changes since round 1
 
 - **Restaurant's chat:** each new booking comes with "Message guest" and "Cancel" buttons, a guest's message with "Reply", the help post with "Today's bookings"; after "Message guest" or "Reply", the owner's next words go to that guest (`src/worker/bot.ts`, `src/worker/logic.ts`). Typed commands still work but are no longer the way in.
@@ -192,7 +200,7 @@ None yet. The owner is asked for a screenshot of the room in the Polkadot app's 
 2. Beats the obvious alternative: `PRODUCT.md` "Beats the obvious alternative" and "Alternatives" (WhatsApp Business plus a paper book, OpenTable, Resy, SevenRooms, TheFork, Tablein, Eat App).
 3. Original: `site.json` `originality` (shape `place`, nearest `sign-off-dec16`, `settle-tab-dec06`, `arrivals-board-dec12`), `PRODUCT.md` "Originality", the `docs/ideas.md` row.
 4. Phone first: `DESIGN.md` "Phone references" (WhatsApp Business, OpenTable for Restaurants, OpenTable for diners), `public/hero/book-phone.png` and `public/hero/plan-phone.png` from the live site at 500px, the 390px screenshots in the Quality checks run.
-5. Chat in the Polkadot app: not yet proven (see "In-app proof").
+5. Chat in the Polkadot app: `proof/app-chat.png`, the owner booking their own restaurant by text in the app (see "In-app proof", including what it found and what was fixed).
 6. README and hero screenshots: `README.md` ("Why it's useful", "How it works", "Why Polkadot", "For developers"), `public/hero/book-phone.png`, `public/hero/plan-phone.png`, `public/hero/plan-desktop.png`, the home screen's hero picture, the repo README row.
 7. Independently reviewed: "Pitch review" in `PRODUCT.md` (round 2: Verdict: build) and "Independent review" above.
 
@@ -289,9 +297,12 @@ Checked live on Paseo (reserved-dec18.paseo.li) through the dot.li browser bar, 
 
 ## Untested
 
-Everything that needs the real Polkadot app has only run against the fake and the tests:
-- the rooms in the app's Chats: booking by text, numbered times, changes, "late 15", messages both ways, the reminder the day before, the owner's posts and the day's list;
-- signing `openRestaurant`, `book`, `addBookings`, `change`, `late`, `cancel`, `arrived` and `noShow` from the page and from the chat, and the app's approval prompt;
+Run in the app by the owner, on one account that both owns the restaurant and books it: adding a restaurant, booking by text with numbered times and the app's approval (captured in `proof/app-chat.png`), and, after the fixes, the booked message and a party change reaching the bookings chat (the owner's word, no capture).
+
+Not yet run in the app:
+- a guest and a restaurant on two different accounts and phones;
+- "late 15", messages both ways, the reminder the day before, the owner's buttons and the day's list;
+- signing `addBookings`, `late`, `cancel`, `arrived` and `noShow`;
 - a CASH deposit end to end (approve, book, arrive, refund), and sealing between two real accounts' keys from `deriveEntropy`;
 - the personhood precompile with a real verified person (the smoke round's account reads as unverified);
 - notifications, host storage, the username lookup, the theme and opening a restaurant inside the app.
