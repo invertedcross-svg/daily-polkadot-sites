@@ -60,6 +60,6 @@ if (swapped === 0) throw new Error("build-worker: the truapi types file wasn't b
 
 const out = readFileSync("dist-worker/worker.js");
 const bad = out.findIndex((b) => b > 127);
-if (bad >= 0) throw new Error(`build-worker: non-ASCII byte at ${bad}`);
+if (bad >= 0) throw new Error(`build-worker: non-ASCII byte at ${bad}: ${JSON.stringify(out.subarray(Math.max(0, bad - 80), bad + 40).toString("utf8"))}`);
 writeFileSync("dist-worker/worker.js", out);
 console.log(`worker.js: ${(out.length / 1024).toFixed(1)} KiB, ASCII, room codec switchable`);

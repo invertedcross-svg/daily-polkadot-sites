@@ -309,7 +309,7 @@ export const optionsText = (text: string, actions: Option[], lang: Lang = "en") 
 
 /** Which offered option a typed reply picks: "2", "2.", an option's words, or "yes"/"no". */
 export function pickReply(typed: string, actions: Option[]): Option | null {
-  const s = typed.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[.)!¡¿?]+/g, "").trim();
+  const s = typed.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[.)!\u00a1\u00bf?]+/g, "").trim();
   if (/^\d{1,2}$/.test(s)) return actions[Number(s) - 1] ?? null;
   if (s.length < 2) return null;
   const plain = (a: Option) => a.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");

@@ -41,7 +41,7 @@ const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "o
 /** Lower case, accents off, punctuation to spaces (keeping ":" inside times). */
 export function normalize(text: string): string {
   return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-    .replace(/[¿¡!?,;"“”()]/g, " ").replace(/(\d)\.(\d\d)/g, "$1:$2").replace(/\s+/g, " ").trim();
+    .replace(/[\u00bf\u00a1!?,;"\u201c\u201d()]/g, " ").replace(/(\d)\.(\d\d)/g, "$1:$2").replace(/\s+/g, " ").trim();
 }
 
 const ES_HINTS = /\b(mesa|para|personas|somos|seremos|manana|hoy|esta noche|sabado|domingo|lunes|martes|miercoles|jueves|viernes|las|tarde|cancelar|cancela|reserva|reservar|hola|gracias|llegamos|llego|vamos|quiero|podemos|ahora|si)\b/;
