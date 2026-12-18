@@ -19,10 +19,10 @@ export const STAGE_NAMES: Record<Stage, string> = {
 };
 
 export const STAGE_WORDS: Record<Stage, string> = {
-  guest: "Thursday, 11:04 PM. Daniel wants a table for four on Saturday at 8. Marisol is asleep; the book answers for her.",
-  booked: "Daniel is booked. Marisol will see it in her bookings chat when she wakes up.",
-  plan: "Saturday, 8:10 PM, on Marisol's phone by the till. Hannah said she's running 15 minutes late, so her table is held longer.",
-  phone: "Saturday, 4:00 PM. Two people phoned. Marisol adds them to the same book, and it picks the tables.",
+  guest: "Thursday, 11:04 PM. Daniel wants a table for four on Saturday at 8. The restaurant is closed, but he can still book.",
+  booked: "Daniel is booked. Marisol sees it in her chat in the morning.",
+  plan: "Saturday, 8:10 PM, on Marisol's phone. Hannah is 15 minutes late, so her table is held longer.",
+  phone: "Saturday, 4:00 PM. Two people phoned. Marisol adds them, and Reserved picks the tables.",
 };
 
 export const PEOPLE = {

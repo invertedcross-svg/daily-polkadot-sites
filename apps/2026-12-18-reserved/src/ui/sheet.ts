@@ -129,7 +129,7 @@ export function openSheet(o: SheetOptions): Promise<boolean> {
   });
 }
 
-export interface PanelAction { id: string; label: string; tone?: "primary" | "danger" | "ghost" }
+export interface PanelAction { id: string; label: string; tone?: "primary" | "danger" | "ghost" | "quiet" }
 
 /** A sheet that shows something and offers a few actions; resolves with the one picked, or null. */
 export function openPanel(o: { title: string; lede?: string; rows?: SheetRow[]; body?: Node; actions: PanelAction[] }): Promise<string | null> {

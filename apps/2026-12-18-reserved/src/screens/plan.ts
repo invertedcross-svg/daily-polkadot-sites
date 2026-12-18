@@ -49,7 +49,7 @@ export function timeline(r: Restaurant, rows: PlanRow[], span: [number, number],
           h("span.sr-only", `${clock(b.start, tz)}, `),
           h("span.bar-name", x.name),
           h("span.sr-only", `, ${b.party} people, ${tableName(b.table)}, ${b.coming && b.state === "booked" ? "Confirmed" : STATE_WORDS[b.state]}${late ? `, running ${b.late} minutes late` : ""}${x.messages ? ", has a message" : ""}`),
-          h("span.bar-meta", { "aria-hidden": "true" }, `${b.party}${late ? ` · late ${b.late}` : ""}${x.messages ? " · ✉" : ""}`));
+          h("span.bar-meta", { "aria-hidden": "true" }, `${b.party}${late ? ` · ${b.late} min late` : ""}${x.messages ? " · ✉" : ""}`));
           return bar;
         }),
       ),
@@ -69,6 +69,12 @@ export function timeline(r: Restaurant, rows: PlanRow[], span: [number, number],
         h("div.lanes", { role: "list" }, lanes),
         h("div.plan-overlay", nowLine),
       ),
+    ),
+    h("ul.plan-key", { "aria-label": "What the colours mean" },
+      h("li", h("i.k-booked", { "aria-hidden": "true" }), "Still to come"),
+      h("li", h("i.k-arrived", { "aria-hidden": "true" }), "Seated"),
+      h("li", h("i.k-late", { "aria-hidden": "true" }), "Running late, table held"),
+      nowLine ? h("li", h("i.k-now", { "aria-hidden": "true" }), "Now") : null,
     ),
   );
 }

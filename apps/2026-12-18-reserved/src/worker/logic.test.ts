@@ -102,7 +102,8 @@ test("the owner hears of a new booking, a late notice, a cancel and a message, e
   mark(mem, late[0].keys);
   const notes = new Map<number, ReadNote[]>([[12, [{ fromRestaurant: false, at: NOW, text: "Can we sit outside?" }]]]);
   const msg = ownerPosts(mem, R, [{ ...b, late: 20 }], notes, names, new Map(), NOW).posts;
-  assert.match(msg[0].text, /^#12 Daniel \(tonight at 8:00 PM\): Can we sit outside\?\n\nTo answer, write: reply 12/);
+  assert.match(msg[0].text, /^#12 Daniel \(tonight at 8:00 PM\): Can we sit outside\?$/);
+  assert.deepEqual(msg[0].actions.map((a) => a.actionId), ["msg:12"]);
   mark(mem, msg[0].keys);
   const cancelled = ownerPosts(mem, R, [{ ...b, late: 20, state: "cancelled", settledAt: NOW }], notes, names, new Map(), NOW).posts;
   assert.deepEqual(cancelled.map((p) => p.text), ["#12 Daniel cancelled tonight at 8:00 PM (4 people). Table 3 is free again."]);

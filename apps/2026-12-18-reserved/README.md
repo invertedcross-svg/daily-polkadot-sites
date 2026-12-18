@@ -1,6 +1,6 @@
 # Reserved
 
-**Table bookings for any restaurant, with a chat for every booking.** A restaurant signs up and shares one link; guests pick a party, a day and a time and book; then each booking has its own chat in the Polkadot app, where the guest changes it, says they're running late or asks a question, the way they'd text the restaurant on WhatsApp.
+**Table bookings for any restaurant, with a chat for every guest.** A restaurant signs up and shares one link; guests pick a party, a day and a time and book in the Polkadot app; then each guest has a chat with the restaurant there, where the guest changes it, says they're running late or asks a question, the way they'd text the restaurant on WhatsApp.
 
 Live on Paseo: [reserved-dec18.paseo.li](https://reserved-dec18.paseo.li) · in the Polkadot app: `reserved-dec18.paseo` · try the [sample restaurant](https://reserved-dec18.paseo.li/#demo)
 
@@ -12,7 +12,7 @@ Live on Paseo: [reserved-dec18.paseo.li](https://reserved-dec18.paseo.li) · in 
 |---|
 | ![Tonight's plan on a desktop: one lane per table from 5 PM to midnight, seated parties in green, parties still to come in pink, and one guest running late with an amber stretch](public/hero/plan-desktop.png) |
 
-All three are the [sample restaurant](https://reserved-dec18.paseo.li/#demo) on the live site. Inside the Polkadot app, each booking also has a room in Chats ([screenshot](proof/app-chat.png)).
+All three are the [sample restaurant](https://reserved-dec18.paseo.li/#demo) on the live site. Inside the Polkadot app, each guest also has a chat with the restaurant in Chats, and the restaurant has one bookings chat with buttons on every booking.
 
 ## Why it's useful
 
@@ -44,7 +44,7 @@ Marisol runs Cevichería Marisol, 40 seats in Miami, with one server. With Reser
 
 - `src/domain`: booking rules mirrored from the contract (`booking.ts`), choosing the smallest free table (`tables.ts`, property-tested), reading "table for 4 sat 8pm" and its Spanish (`parse.ts`), opening hours (`schedule.ts`) and sealed messages (`seal.ts`).
 - `src/chain`: Paseo (`paseo.ts`), the Polkadot app (`host.ts`) and an in-memory chain for the demo and tests (`fake.ts`).
-- `src/worker`: the chat. `bot.ts` runs the rooms; `logic.ts` decides what each room says and which numbered options it offers.
+- `src/worker`: the chat. `bot.ts` runs the rooms; `logic.ts` decides what each room says and which buttons it offers (sent as numbered lines too, for app builds that show only text).
 - `src/screens`: the home page, a restaurant's page for guests and owners, tonight's plan, sign-up and your bookings.
 - `contracts`: `Reserved.sol` with Foundry tests and a smoke test that runs after deploy.
 - Tests run in CI (`.github/workflows/quality.yml`): `npm test`, `tsc`, the build, Foundry, Playwright screenshots on phone and desktop in light and dark, and axe.

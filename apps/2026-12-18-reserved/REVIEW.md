@@ -4,7 +4,170 @@ The builder's evidence for each bar, then the independent reviewer's verdicts. T
 
 ## Independent review
 
-(The reviewer's rounds go here, newest first, words as written.)
+### Round 1, 18 Dec 2026 (fresh reviewer, general-purpose subagent with the final review prompt; headings demoted to fit this file, words as written)
+
+#### Reserved: independent final review (18 Dec 2026)
+
+The live site (reserved-dec18.paseo.li) was blocked by this environment's network, so this review is based on the 13 screenshots, the README and hero images, PRODUCT.md, REVIEW.md and the source code.
+
+##### Step 1: first impression (before reading the builder's notes)
+
+**What it is for.** A free booking page and table book for small restaurants. Guests pick a party size, day and time, then manage the booking in a chat in the Polkadot app. The restaurant runs the evening from a timeline of tables.
+
+**Who would use it.** An independent restaurant owner who takes bookings by phone, WhatsApp and a paper book, and that restaurant's guests.
+
+**Would I use it?** As a restaurant, I'd use the phone-bookings book and the evening plan. As a guest, only if I already had the Polkadot app. A browser visitor on the restaurant's shared link gets "You're looking at this in a browser. To book, open … in the Polkadot app and pick restaurant 1". In practice, almost every guest who follows the link from Instagram hits a dead end.
+
+**First thing that looks worse than the reference apps.** The restaurant's phone view. The plan screen (phone-5) is a desktop Gantt chart squeezed into a sideways scroller:
+- Tables 1, 5 and 7 show unnamed slivers of bars.
+- Hannah's label "Hannah 2 · late 15" is cut by the red "now" line.
+- Green and pink have no legend.
+
+Below it, phone-7 repeats the same evening as a column of heavy cards about 110px tall. OpenTable GuestCenter uses dense rows. WhatsApp Business would never make you type `arrived 12` (more on that below).
+
+##### Screen-by-screen problems
+
+**phone-1, home**
+- The hero picture is a cropped PNG of the booking form, with "How many people" sliced in half at the top of the phone frame. The desktop hero has the same crop.
+- The picture shows the least distinctive part of the product (a form) instead of the chat or the plan.
+- The primary button "Add your restaurant" sits at about 40% of screen height, not in the bottom third. The guest path is a small text link, "see your bookings".
+
+**Headline vs. the product**
+- The headline "Bookings, with a chat for every table" doesn't match what was built. The README says "a chat for every booking". The code (`bot.ts`) runs one room per restaurant per guest.
+
+**phone-2, home chat**
+- The chat is an HTML mock, `chatMock()` in `home.ts`, not a capture from the app.
+- It shows options as numbered text ("1. Book 8:00 PM … ") with the guest typing "1". That reads like a phone menu ("press 1"), not WhatsApp, even though the worker actually sends `Actions` buttons.
+
+**phone-3, desktop-2, guest booking**
+- The sample banner (amber box plus four step pills) takes about 20% of every phone screen. Its copy is stilted and full of jargon: "Marisol is asleep; the book answers for her. Nothing here touches Paseo."
+- The pinned "Book Sat 19 Dec, 8:00 PM for 4" bar covers the time grid. On desktop it hides the selected 8:00 chip, so the time you picked is under the button that names it.
+- On desktop, the day chip "7" has a stray dark ring.
+- On desktop, the pink "After you book" panel takes half the width to repeat steps already on the home page.
+
+**phone-4, booked**
+- The booking card (with a red left border) contains a "What the chat sent you" bubble, which is a card inside a card.
+- The bubble ends with "1. Cancel booking" as plain text.
+- At the bottom, the pinned button is a half-transparent red pill sitting on top of the "Book another table" heading. It looks broken.
+
+**phone-6, booking detail sheet**
+- "Cancel booking" is a full-width saturated red button with as much weight as the primary "Seated", stacked under it. A destructive action is shown as loudly as the main one.
+
+**phone-8 and phone-9/10, phone bookings and sign-up**
+- These are fine, sensible forms. "Goes to table 7 (4 seats)" is a genuinely good touch.
+- The pill-shaped table preview chips in the sign-up only repeat the counters above them.
+
+**Owner's chat**
+- The owner's side of the chat is a command line. `OWNER_HELP` in `logic.ts` reads: "arrived 12: mark booking 12 as seated / no-show 12 / cancel 12 / reply 12 and your message".
+- That is the opposite of "like people do today on WhatsApp".
+
+**Hero screenshots**
+- They are of the real product (the sample on the live site), but none shows the chat.
+- `plan-desktop.png` shows the sample banner's pills ghosting through the see-through header.
+- `plan-phone.png` has a blurred ghost shape in the header and unnamed bars cut off at the left.
+- The README's only chat image, `proof/app-chat.png`, is a dead link: there is no `proof/` folder.
+
+##### Against the owner's own request
+
+She asked for "a restaurant table reservation platform for any restaurant which wants to sign up and can also send people info/management for their bookings like people do today on WhatsApp".
+
+- **Sign-up for any restaurant:** delivered.
+- **Booking page:** delivered.
+- **Management:** delivered (the plan and phone bookings).
+- **"Send people info/management … like on WhatsApp":** not delivered.
+  - The chat has never been run in the app (REVIEW.md "In-app proof: None yet").
+  - Today it only appears after adding the worker by hand under Settings → Debug menu.
+  - The restaurant's side is typed commands in one shared room.
+  - The restaurant has no way to message tonight's guests, send a menu or post "kitchen closes early".
+
+**Copy.** Much better than the rejected idea, but strange lines remain:
+- "the book answers for her"
+- "Nothing here touches Paseo"
+- "Sample: nothing goes on chain"
+- "What the chat sent you"
+- "pick restaurant 1"
+- "late 15"
+- the tab "Share and rules"
+
+##### Step 3: gates and checks
+
+**Gate 4, phone first: FAIL.**
+- The guest booking page could sit next to OpenTable's diner app.
+- The restaurant side couldn't:
+  - a squeezed desktop Gantt with clipped, unlabelled bars;
+  - a column of heavy cards (phone-7);
+  - a card inside a card (phone-4);
+  - a sample banner eating a fifth of every screen;
+  - a pinned bar overlapping content (phone-3, phone-4, desktop-2).
+- The home screen's main action is not in thumb reach.
+
+**Gate 5, chat in the app: FAIL.**
+- No proof. REVIEW.md says the chat ran only against the in-memory fake.
+- The only chat on the site is an HTML mock with numbered text instead of buttons.
+- The owner's room is a command interface.
+
+**Gate 6, explained: FAIL (narrowly).**
+- The README's first line and the home headline are clear within ten seconds, and the hero shots are of the real product.
+- But:
+  - the headline selling point, the chat, has no real screenshot anywhere, and its README link is dead;
+  - the crops show clipped labels and ghost artifacts;
+  - the first screen never says that guests without the Polkadot app can't book. PRODUCT.md promised the honest limits "on the site's first screen".
+
+**The owner's Fair Shake points**
+
+| Point | Fixed? | Why |
+|---|---|---|
+| UI on mobile | Partly | The guest page is good; the restaurant phone views are not. |
+| Real purpose | Partly | The purpose is real (it is her idea), but the shared link dead-ends for any guest without the Polkadot app, which is nearly all of them. |
+| Chat integration | No | Unproven, and the owner's side is a CLI. |
+| Hero screenshots | Partly | Real, but no chat, cropped, and one dead link. |
+| Why it's useful | Yes | The README's "Why it's useful" is concrete and sourced. |
+| Creativity | Modest | A literal OpenTable-lite. The evening plan with the hatched late hold is the one original visual idea. |
+
+**Toy tests (RECIPE.md, "The bar, made concrete")**
+
+- **Pass:**
+  - 1: the contract enforces no double booking and no table too small.
+  - 2: a guest and a restaurant both act.
+  - 5: table fitting is property-tested.
+  - 6: nightly service and day-before reminders bring people back.
+  - 7: the desktop has its own layout, though the four-card feature row on desktop-1 is template-like.
+- **Fail:**
+  - **4, the demo is the product.** The core moment (a guest books, says "late 15", the owner sees the table held) has only ever been seen in the sample on the fake chain. Signing `book`, `change`, `late` and `arrived` from the page or the chat is listed under "Untested".
+  - **8, it ignores the app.** It fails on evidence: nothing shows it behaving any differently inside the app.
+- **At risk:**
+  - **3, the Polkadot part is a token, for identity.** Personhood is off by default and has never been read for a verified person. The CASH deposit has never run end to end.
+
+##### Step 4: scores
+
+| Criterion | Score | Evidence |
+|---|---|---|
+| Product clarity | 3 | The headline and lede are clear, but "a chat for every table" is wrong (it is a room per restaurant), the sample banner talks about Paseo, and the first screen hides that guests need the Polkadot app. |
+| Visual craft | 3 | A coherent serif-and-burgundy system and a good booking page, but a clipped hero mock, a pinned bar ghosting over content, a clipped Gantt on phone, heavy card lists and ghosting in the hero images. |
+| Interaction quality | 3 | A Book button that names the booking, a detail sheet, and auto table assignment for phone bookings are good. But the selected time hides under the pinned bar, Cancel is as loud as Seated, the guest chat is shown as "reply 1" and the owner chat is `arrived 12`. |
+| Accessibility | 3 | Axe is clean per CI and the dialogs and labels are sound. But table labels and bar text are about 11–12px, plan bars are about 32px tall (under 44px), and status relies on green vs pink with no legend. |
+| Performance | 3 | Unverified: the live site was out of reach. Hero PNGs are 70–100KB and the chain client is said to load after first paint. Nothing measured. |
+| Robustness | 2 | The contract has 38 Foundry tests and a smoke run on Paseo. But no real guest booking, change, late notice, deposit or seal between two real accounts has ever run in the app. |
+| Depth of Polkadot use | 3 | The contract genuinely enforces the book. CASH deposits are optional and unrun. Personhood is off by default and never read for a real person. Sealing via `deriveEntropy` is untested. |
+| App integration | 2 | A real worker exists with `Actions` buttons and notifications, but there is no proof, it needs the Debug menu to install, and the owner's room is a command line. |
+
+##### Step 5: the three changes that matter most
+
+1. **Make the chat real and make it the hero.**
+   - Get the worker installable without the Debug menu, and capture the guest room in the Polkadot app with real buttons ("Book 8:00 PM", "Running late", "Cancel"), not typed "1".
+   - Replace the owner's `arrived 12` / `reply 12 …` commands with a card per booking (Seated · No-show · Reply) and a "Message tonight's guests" action. That is the WhatsApp-style "send people info" the owner asked for.
+   - Put those captures in `proof/`, the README and the home hero, replacing the cropped form.
+2. **Run the core flow end to end on Paseo inside the app and record it.** Book with a CASH deposit for six, change the party, send late 15, mark seated and get the refund, with sealed names between two real accounts. That clears toy tests 4 and 8 and the robustness score. In the same pass, give browser visitors on a restaurant's link something useful (the restaurant's phone or WhatsApp, and how to get the app) instead of "pick restaurant 1", and state that limit on the home screen.
+3. **Rework the restaurant's phone screens and the copy.**
+   - Plan: on phone, lead with dense rows grouped as Late / Arriving next / Seated, with the timeline as a second view with a legend.
+   - Sample banner: shrink it to a slim pill.
+   - Pinned bar: stop it covering the selected time and the "Book another table" card.
+   - Booked screen: remove the card inside a card.
+   - Detail sheet: tone Cancel down to a text button.
+   - Hero images: recrop them cleanly.
+   - Copy: rewrite the stilted lines ("the book answers for her", "Nothing here touches Paseo", "What the chat sent you", "late 15", "Share and rules", "a chat for every table").
+
+Verdict: not yet: gates 4, 5 and 6 fail; toy tests 4 and 8 fail; robustness 2 and app integration 2; no score reaches 4.
 
 ## In-app proof
 

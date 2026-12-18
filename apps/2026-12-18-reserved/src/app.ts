@@ -109,7 +109,7 @@ export async function boot(root: HTMLElement) {
         const m = await import("./demo.ts");
         demo = await m.Demo.start(m.STAGES.includes(stage) ? stage : "guest");
         demoHash = hash;
-        ctx.setMode("Sample: nothing goes on chain", "demo");
+        ctx.setMode("Sample: nothing is saved", "demo");
         const { RestaurantScreen } = await import("./screens/restaurant.ts");
         const s = new RestaurantScreen(main, ctx, { demo, id: 0 });
         current = s;

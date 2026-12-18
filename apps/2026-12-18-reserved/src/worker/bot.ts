@@ -17,7 +17,7 @@ import {
 } from "../domain/seal.ts";
 import { bestTable, openStarts } from "../domain/tables.ts";
 import {
-  OWNER_HELP, cancelQuestion, daySummary, depositLine, emptyMemory, guestHelp, guestPosts, ownerPosts, parseAction, prune,
+  OWNER_HELP, OWNER_HELP_ACTIONS, cancelQuestion, daySummary, depositLine, emptyMemory, guestHelp, guestPosts, ownerPosts, parseAction, prune,
   partyText, roomName, roomOf, roomSource, t, timeOf, when, type Ask, type Memory, type Option, type Post, type ReadNote, type RoomKind,
 } from "./logic.ts";
 
@@ -201,7 +201,7 @@ export class Bot {
       if (!isEntry(k) && k.state === "booked" && k.start > now - 86_400 && k.start < now + 14 * 86_400) notes.set(k.id, await this.notesOf(b, k, keys, k.guestKey));
     }
     const hello = `o:hello:${r.id}`;
-    const pre: Post[] = hello in this.mem.said ? [] : [{ room: "owner", text: `This is where bookings at ${r.name} come in. ${OWNER_HELP}`, alt: `Bookings at ${r.name}`, actions: [], keys: [hello] }];
+    const pre: Post[] = hello in this.mem.said ? [] : [{ room: "owner", text: `This is your bookings chat for ${r.name}. ${OWNER_HELP}`, alt: `Bookings at ${r.name}`, actions: OWNER_HELP_ACTIONS, keys: [hello] }];
     const { posts, quiet } = ownerPosts(this.mem, r, list, notes, names, extra, now);
     return this.send("owner", r, [...pre, ...posts], quiet, now);
   }
@@ -242,9 +242,16 @@ export class Bot {
     const lang = this.langOf(a.roomId);
     const me = b.me();
     const now = b.now();
-    if (p.kind === "no") return this.say(a.roomId, t(lang, "OK, nothing changed.", "Vale, no cambia nada."));
+    if (p.kind === "no") {
+      if (this.mem.reply?.[src]) { delete this.mem.reply[src]; await this.save(); }
+      return this.say(a.roomId, t(lang, "OK, nothing changed.", "Vale, no cambia nada."));
+    }
     if (p.kind === "page") { await this.say(a.roomId, `Opening ${r.name}.`); return this.d.openPage(r.id); }
     if (!me) return this.say(a.roomId, t(lang, "Open Reserved once and sign in, then try again.", "Abre Reserved una vez e inicia sesión, y vuelve a intentarlo."));
+    if (p.kind === "today") {
+      if (where.kind !== "owner" || r.owner !== me) return;
+      return this.ownerText(a.roomId, b, r, "today");
+    }
     if (p.kind === "book") {
       if (p.restaurant !== r.id) return;
       return this.book(a.roomId, b, r, p.start, p.party);
@@ -263,6 +270,15 @@ export class Bot {
       return;
     }
     if (r.owner !== me) return;
+    if (p.kind === "msg") {
+      if (k.state !== "booked") return this.say(a.roomId, gone);
+      if (isEntry(k)) return this.say(a.roomId, `#${k.id} is one you added yourself, so the guest isn't on Reserved. Call them on the number you saved.`);
+      const keys = await this.d.keys().catch(() => null);
+      const name = this.details(r, k, keys)?.name || "the guest";
+      (this.mem.reply ??= {})[src] = { id: k.id, at: now };
+      await this.save();
+      return this.post(a.roomId, { text: `Write your message to ${name} (#${k.id}) and I'll send it.`, alt: `Message to ${name}`, actions: [{ actionId: "no", title: "Never mind" }] });
+    }
     if (p.kind === "arrived") return k.state === "booked" ? this.run(a.roomId, b, "owner", r.id, { fn: "arrived", id: k.id }, `#${k.id} marked as seated.`) : this.say(a.roomId, gone);
     if (p.kind === "noshow") {
       if (k.state !== "booked") return this.say(a.roomId, gone);
@@ -466,6 +482,19 @@ export class Bot {
     if (!me || r.owner !== me) return this.say(roomId, "Only the restaurant's own account can use this room.");
     const intent = parse(text, true);
     const now = b.now();
+    const src = roomSource("owner", r.id);
+    const pending = this.mem.reply?.[src];
+    if (pending && this.mem.reply) {
+      delete this.mem.reply[src];
+      await this.save();
+      const command = intent.kind === "today" || intent.kind === "arrived" || intent.kind === "no-show" || intent.kind === "restaurant-cancel" || intent.kind === "reply";
+      if (!command && now - pending.at < 1800) {
+        if (/^\s*(never ?mind|stop|no)\s*[.!]?\s*$/i.test(text)) return this.say(roomId, "OK, nothing sent.");
+        const k = await b.booking(pending.id).catch(() => null);
+        if (!k || k.restaurant !== r.id || k.state !== "booked") return this.say(roomId, "That booking is already closed, so nothing was sent.");
+        return this.note(roomId, b, "owner", r, k, text.trim(), k.guestKey, "en");
+      }
+    }
     if (intent.kind === "today") {
       const keys = await this.d.keys().catch(() => null);
       const list = await b.restaurantBookings(r.id, 40);
@@ -483,7 +512,7 @@ export class Bot {
       if (isEntry(k)) return this.say(roomId, `#${k.id} is one you added yourself, so the guest isn't on Reserved. Call them on the number you saved.`);
       return this.note(roomId, b, "owner", r, k, intent.text, k.guestKey, "en");
     }
-    return this.say(roomId, OWNER_HELP);
+    return this.post(roomId, { text: OWNER_HELP, alt: OWNER_HELP.slice(0, 80), actions: OWNER_HELP_ACTIONS });
   }
 
   private async run(roomId: string, b: Backend, kind: RoomKind, restaurant: number, call: Call, extra?: string) {

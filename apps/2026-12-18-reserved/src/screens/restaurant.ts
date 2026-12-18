@@ -246,7 +246,7 @@ export class RestaurantScreen {
   private demoBar() {
     const d = this.o.demo!;
     return h("aside.demo-bar", { "aria-label": "Sample controls" },
-      h("p.demo-words", h("b", "Sample. "), STAGE_WORDS[d.stage], " Nothing here touches Paseo."),
+      h("p.demo-words", h("b", "Sample: "), STAGE_WORDS[d.stage]),
       h("nav.stages", { "aria-label": "Moments in the sample" },
         STAGES.map((s, i) => h("a.stage", { href: s === "guest" ? "#demo" : `#demo=${s}`, "aria-current": s === d.stage ? "step" : undefined },
           h("span.stage-n", { "aria-hidden": "true" }, `${i + 1}`), STAGE_NAMES[s]))),
@@ -265,7 +265,7 @@ export class RestaurantScreen {
       h("p.r-hours", open ? `${open}${this.zone()}` : "No opening hours set yet"),
       h("p.r-rules", `${facts.join(", ")}.`),
       rules.paused ? h("p.note.warn", this.isOwner() ? "You've paused online bookings. Bookings already made still stand." : "Online bookings are paused right now. Bookings already made still stand.") : null,
-      !this.canAct() ? h("p.note", "You're looking at this in a browser. To book, open ", h("b", `${this.ctx.appUrl.replace(/^https:\/\//, "").replace(/\/$/, "")}`), ` in the Polkadot app and pick restaurant ${r.id}, or open this link on your phone.`) : null,
+      !this.canAct() ? h("p.note", `Booking happens in the Polkadot app. Open this same link there on your phone to book a table at ${r.name}. Here you can see their hours and free times.`) : null,
       this.canAct() && !this.me && !this.o.demo ? h("p.note", "Waiting for the Polkadot app to sign you in. If it shows an approval prompt, approve it. ",
         h("button.linkish", { type: "button", onclick: () => void this.ctx.session?.retry().then(() => this.refresh()) }, "Ask again")) : null,
     );
@@ -405,11 +405,11 @@ export class RestaurantScreen {
         open: this.peek.has(b.id),
         ontoggle: (e: Event) => { const d = e.currentTarget as HTMLDetailsElement; if (d.open) this.peek.add(b.id); else this.peek.delete(b.id); },
       },
-        h("summary", "What the chat sent you"),
+        h("summary", `Your chat with ${r.name}`),
         h("div.bubble", { "aria-label": "Message from Reserved" },
           h("p.bubble-from", r.name),
           chat.text.split("\n\n").map((p) => h("p", p)),
-          chat.actions.length ? h("div.bubble-opts", chat.actions.map((a, i) => h("span", `${i + 1}. ${a.title}`))) : null),
+          chat.actions.length ? h("div.opts", chat.actions.map((a) => h("span.opt", a.title))) : null),
       ) : null,
     );
   }
@@ -417,7 +417,7 @@ export class RestaurantScreen {
   // ------------------------------------------------------------------ owner
 
   private ownerSide(now: number) {
-    const tabs: [Tab, string][] = [["plan", "Bookings"], ["add", "Add phone bookings"], ["share", "Share and rules"]];
+    const tabs: [Tab, string][] = [["plan", "Bookings"], ["add", "Add phone bookings"], ["share", "Link and settings"]];
     const onKey = (e: KeyboardEvent) => {
       const at = tabs.findIndex(([t]) => t === this.tab);
       const to = e.key === "ArrowRight" ? at + 1 : e.key === "ArrowLeft" ? at - 1 : -2;
@@ -484,7 +484,7 @@ export class RestaurantScreen {
     if (canArrive(b, now)) actions.push({ id: "arrived", label: "Seated", tone: "primary" });
     if (canNoShow(b, now)) actions.push({ id: "noshow", label: "No-show", tone: "ghost" });
     if (!isEntry(b) && isLive(b) && !isZero(b.guestKey) && !isZero(r.sealKey)) actions.push({ id: "msg", label: "Message", tone: "ghost" });
-    if (isLive(b) && now < endOf(b)) actions.push({ id: "cancel", label: "Cancel booking", tone: "danger" });
+    if (isLive(b) && now < endOf(b)) actions.push({ id: "cancel", label: "Cancel booking", tone: "quiet" });
     const body = msgs.length ? h("div.panel-msgs", h("h3", "Messages"), h("ul.msgs", msgs.map((m) => h("li", m)))) : undefined;
     const pick = await openPanel({
       title: `${x.name}, ${clock(b.start, r.timeZone)}`,

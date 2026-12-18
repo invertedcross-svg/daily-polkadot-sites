@@ -29,6 +29,8 @@ export interface Memory {
   lang: Record<string, Lang>;
   /** A booking being put together in a room: what's known so far and what was just asked. */
   ask: Record<string, Ask>;
+  /** The restaurant tapped "Message guest" or "Reply" in its room: its next words go to this booking. */
+  reply?: Record<string, { id: number; at: number }>;
 }
 export interface Ask { restaurant: number; party: number | null; day: string | null; minute: number | null; need: "party" | "name" | null; at: number }
 
@@ -175,7 +177,10 @@ export function ownerPosts(mem: Memory, r: Restaurant, list: Booking[], notes: M
           dep ? `${dep} deposit held.` : "",
           extra.get(b.id) ? `They wrote: "${extra.get(b.id)}"` : "",
         ];
-        post(lines.filter(Boolean).join(" "), [`${k}:new`, at]);
+        post(lines.filter(Boolean).join(" "), [`${k}:new`, at], [
+          ...(isEntry(b) ? [] : [{ actionId: `msg:${b.id}`, title: "Message guest" }]),
+          { actionId: `rcancel:${b.id}`, title: "Cancel" },
+        ]);
       } else quiet.push(`${k}:new`, at);
       continue;
     }
@@ -205,7 +210,7 @@ export function ownerPosts(mem: Memory, r: Restaurant, list: Booking[], notes: M
       if (said(nk)) return;
       if (!n.fromRestaurant && now - n.at < 3 * 86_400) {
         const text = n.text ?? "(a message this phone can't open)";
-        post(`${head} (${when(b.start, tz, now)}): ${text}\n\nTo answer, write: reply ${b.id} and your message.`, [nk], [], { text: `${who}: ${text}`.slice(0, 120), at: null });
+        post(`${head} (${when(b.start, tz, now)}): ${text}`, [nk], [{ actionId: `msg:${b.id}`, title: "Reply" }], { text: `${who}: ${text}`.slice(0, 120), at: null });
       } else quiet.push(nk);
     });
     const due = `${k}:due`;
@@ -245,7 +250,8 @@ export function guestHelp(r: Restaurant, lang: Lang): string {
     `Este es tu chat con ${r.name}. Escribe lo que necesites, como si les mandaras un mensaje:\n\n"Mesa para 4 el sábado a las 8"\n"Somos 6"\n"¿Mejor a las 9?"\n"Llegamos 15 min tarde"\n"Cancelar"\n\nTodo lo demás le llega al restaurante como mensaje.`);
 }
 
-export const OWNER_HELP = "Your bookings come in here as they happen. You can write:\n\ntoday: today's bookings\narrived 12: mark booking 12 as seated\nno-show 12: mark a no-show\ncancel 12: cancel a booking\nreply 12 and your message: answer a guest";
+export const OWNER_HELP = "New bookings, changes, late guests and guests' messages come in here as they happen. Each one has buttons to message the guest, mark them seated or cancel. Write \"today\" any time for today's list.";
+export const OWNER_HELP_ACTIONS: Option[] = [{ actionId: "today", title: "Today's bookings" }];
 
 /** The deposit line under a set of times, for a party that pays one. */
 export function depositLine(r: Restaurant, party: number, lang: Lang): string {
@@ -271,7 +277,8 @@ export function cancelQuestion(r: Restaurant, b: Booking, now: number, lang: Lan
 export type Action =
   | { kind: "book"; restaurant: number; start: number; party: number }
   | { kind: "change"; id: number; start: number; party: number }
-  | { kind: "cancel" | "cancelok" | "coming" | "claim" | "arrived" | "noshow" | "rcancel" | "rcancelok"; id: number }
+  | { kind: "cancel" | "cancelok" | "coming" | "claim" | "arrived" | "noshow" | "rcancel" | "rcancelok" | "msg"; id: number }
+  | { kind: "today" }
   | { kind: "late"; id: number; mins: number }
   | { kind: "page"; restaurant: number }
   | { kind: "no" };
@@ -288,7 +295,8 @@ export function parseAction(id: string): Action | null {
     case "late": return p.length === 3 ? { kind: "late", id: nums[0], mins: nums[1] } : null;
     case "page": return p.length === 2 ? { kind: "page", restaurant: nums[0] } : null;
     case "no": return p.length === 1 ? { kind: "no" } : null;
-    case "cancel": case "cancelok": case "coming": case "claim": case "arrived": case "noshow": case "rcancel": case "rcancelok":
+    case "today": return p.length === 1 ? { kind: "today" } : null;
+    case "cancel": case "cancelok": case "coming": case "claim": case "arrived": case "noshow": case "rcancel": case "rcancelok": case "msg":
       return p.length === 2 ? { kind: p[0], id: nums[0] } : null;
     default: return null;
   }
