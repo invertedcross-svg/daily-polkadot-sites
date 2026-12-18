@@ -1,0 +1,11 @@
+{
+  "name": "open-chair-dec18.paseo",
+  "displayName": "Open Chair",
+  "description": "A barber's chair booked from Chats with a show-up deposit: back the moment you cancel in time or check in at the chair, and a freed slot passes down the waitlist, 15 minutes each.",
+  "bar": {
+    "depth": ["multiparty", "algorithm", "identity"],
+    "stack": ["contracts", "assets", "identity", "app"],
+    "capabilities": ["contract", "signer", "personhood", "chat", "notifications", "username", "host-storage", "theme", "open-site", "assets"]
+  },
+  "originality": { "shape": "chat-first", "nearest": ["sign-off-dec16", "fair-shake-dec16", "arrivals-board-dec12"] }
+}
