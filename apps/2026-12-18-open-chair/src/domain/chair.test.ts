@@ -41,7 +41,7 @@ test("a freed slot's turns pass down the queue every 15 minutes, then open to al
 });
 
 test("at any moment at most one person holds a freed slot, and each holds it for exactly 15 minutes", () => {
-  fc.assert(fc.property(fc.uniqueArray(fc.hexaString({ minLength: 4, maxLength: 4 }), { minLength: 1, maxLength: 8 }), fc.integer({ min: 0, max: 3 * 3600 }), (who, dt) => {
+  fc.assert(fc.property(fc.uniqueArray(fc.integer({ min: 0, max: 0xffff }).map((n) => `0x${n.toString(16)}`), { minLength: 1, maxLength: 8 }), fc.integer({ min: 0, max: 3 * 3600 }), (who, dt) => {
     const o = { start: T + 86400, freedAt: T, who };
     const holders = who.filter((w) => { const m = myTurn(o, w, T + dt); return m && m.opens <= T + dt; });
     assert.ok(holders.length <= 1);
@@ -61,6 +61,7 @@ test("the queue keeps join order and skips who freed it, who wants other times, 
   ];
   const at = (id: number) => (id === 7 ? sat : undefined);
   assert.deepEqual(queueFor(waiting, T + 2 * 86400, "0xmarcus", at), ["0xsam", "0xdee"]);
-  assert.deepEqual(queueFor(waiting, T + 5 * 86400, "0xmarcus", at), ["0xdee"]);
+  assert.deepEqual(queueFor(waiting, T + 5 * 86400, "0xmarcus", at), ["0xli", "0xdee"]);
+  assert.deepEqual(queueFor(waiting, T + 7 * 86400, "0xmarcus", at), ["0xdee"]);
   assert.deepEqual(queueFor(waiting, T + 2 * 86400, "0xmarcus", at, (w) => w === "0xdee"), ["0xsam"]);
 });
