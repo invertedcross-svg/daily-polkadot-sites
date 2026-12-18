@@ -505,7 +505,7 @@ export class Bot {
       else if (!n) await this.say(roomId, t(lang, "Done.", "Hecho."));
     } catch (e) {
       const why = e instanceof ChainError ? e.message : t(lang, "Something went wrong, so nothing changed.", "Algo salió mal, así que no cambió nada.");
-      const sent = e instanceof ChainError && !e.nothingSent ? "" : /nothing (was sent|changed)|no cambió/i.test(why) ? "" : t(lang, " Nothing was sent.", " No se envió nada.");
+      const sent = e instanceof ChainError && !e.nothingSent ? "" : /nothing (was sent|changed)|no cambi\u00f3/i.test(why) ? "" : t(lang, " Nothing was sent.", " No se envió nada.");
       await this.say(roomId, `${why}${sent}`);
     } finally {
       this.busy.delete(busyKey);

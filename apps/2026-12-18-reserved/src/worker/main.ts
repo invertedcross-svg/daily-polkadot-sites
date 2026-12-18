@@ -76,7 +76,7 @@ async function main() {
   const withOptions: ChatLike = {
     registerRoom: (req) => rawChat.registerRoom(req),
     async sendMessage(roomId, payload, options) {
-      const lang = payload.tag === "Actions" && payload.value.actions.some((a) => /^(Reservar|Sí|Cancelar|Mantenerla|Dejarla|Recuperar)/.test(a.title)) ? "es" : "en";
+      const lang = payload.tag === "Actions" && payload.value.actions.some((a) => /^(Reservar|S\u00ed|Cancelar|Mantenerla|Dejarla|Recuperar)/.test(a.title)) ? "es" : "en";
       const words = payload.tag === "Actions" ? optionsText(payload.value.text ?? "", payload.value.actions, lang) : payload.value.text;
       const alt = (options?.alt || words).slice(0, 120);
       const r = await within(rawChat.sendMessage(roomId, { tag: "Text", value: { text: words } }, { alt }), 10_000, "a text message");
