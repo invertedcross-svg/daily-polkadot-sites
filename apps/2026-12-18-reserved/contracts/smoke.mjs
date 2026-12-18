@@ -31,7 +31,12 @@ export default async function smoke({ read, send, deployer, assetAt }) {
   if (!taken) throw new Error("a second party could take the same table at the same time");
   console.log("  a second booking at the same table and time is refused");
 
-  await send("note", [BigInt(id), "0x01"], alice);
+  // Alice owns Test Kitchen and booked it as a guest: she changes the party and writes as the guest.
+  await send("change", [BigInt(id), start, 1, table], alice);
+  if ((await read("booking", [BigInt(id)])).party !== 1) throw new Error("the owner couldn't change their own booking's party as its guest");
+  console.log("  the owner, booking as a guest, changed the party to 1");
+  await send("note", [BigInt(id), false, "0x01"], alice);
+  if ((await read("notes", [BigInt(id)]))[0].fromRestaurant) throw new Error("the guest's message was filed as the restaurant's");
   if ((await read("noteCount", [BigInt(id)])) !== 1n) throw new Error("the note wasn't kept");
   await send("cancel", [BigInt(id)], alice);
   const after = await read("booking", [BigInt(id)]);
