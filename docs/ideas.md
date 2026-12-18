@@ -9,6 +9,8 @@ Every daily site, with the person it serves, the problem, and its **shape**: the
 | `group-link` | Start a [thing], share the link, a closed group of friends each does one action from the Polkadot app, and the chain keeps the record | **Retired** on 16 Dec 2026: 11 of the first 12 sites have it |
 | `solo-proof` | One person proves or keeps something for themselves, others only check it | Used once (Witness Mark) |
 | `market` | Two sides who don't know each other trade, swap, hire or lend, and the chain holds what neither side would trust the other with | Used once (Sign Off) |
+| `civic` | Reads and acts on real public data or decisions | Used once (Open Books) |
+| `chat-first` | Lives in the Polkadot app's Chats; the page only opens for detail | Used once (Open Chair) |
 
 Shapes not tried yet, as a start (name your own when none fits):
 
@@ -20,8 +22,6 @@ Shapes not tried yet, as a start (name your own when none fits):
 | `agent` | Software acts for the person inside limits they set, and leaves receipts (`lovelaced/mandate`) |
 | `live-game` | Real-time play, with strangers or friends, where the moment itself is the product |
 | `place` | Tied to a physical place or an in-person moment: a door, a stall, a venue, a QR code on a wall |
-| `civic` | Reads and acts on real public data or decisions, such as OpenGov referenda or treasury spends |
-| `chat-first` | Lives in the Polkadot app's Chats; the page only opens for detail |
 
 ## Sites
 
@@ -40,3 +40,4 @@ Shapes not tried yet, as a start (name your own when none fits):
 | 2026-12-16 | `fair-shake-dec16` (test, not merged) | A weekly drop-in sports group | Racing for the last spot | `group-link` | A draw on a court |
 | 2026-12-16 | `sign-off-dec16` | A freelance illustrator and her small-business clients abroad | Getting paid for finished work without chasing or fees, and clients not losing deposits to strangers | `market` | The review clock: the job's money held in view, counting down to a sign-off or an automatic payment |
 | 2026-12-17 | `open-books-dec17` | A curator of a small OpenGov-funded program, its co-curators abroad and the voters who approved it | Paying people from public money through a multisig signed in developer tools, with reports months late that can't show what was promised | `civic` | The budget sheet: each approved line drains as payouts are signed; a request waits as a dashed slice until its second signature |
+| 2026-12-18 | `open-chair-dec18` | A barber who works alone on a rented chair and books every client by DM, and his regular clients | No-shows and late cancellations with no deposit, deposits refunded only by hand, and freed slots that stay empty | `chat-first` | The freed slot: when someone cancels, the slot passes down the waitlist, each person's reply window counting down in their own room |
