@@ -1,0 +1,54 @@
+[
+  {
+    "name": "terrace-night",
+    "source": "pexels",
+    "id": 11794317,
+    "page": "https://www.pexels.com/photo/tables-in-an-empty-restaurant-11794317/",
+    "photographer": "Hernán Santarelli",
+    "profile": "https://www.pexels.com/@hernan-santarelli-4166599/",
+    "licence": "https://www.pexels.com/license/",
+    "alt": "Empty tables set for dinner on a restaurant terrace at night, glasses catching warm light from the street",
+    "use": "Home page hero: the moment before service, tables waiting for guests. Graded dark under the headline.",
+    "focus": "62% 58%",
+    "widths": [640, 1024, 1600, 2400]
+  },
+  {
+    "name": "table-candle",
+    "source": "pexels",
+    "id": 37968303,
+    "page": "https://www.pexels.com/photo/elegant-fine-dining-table-setting-at-night-37968303/",
+    "photographer": "leonardomartin pagano",
+    "profile": "https://www.pexels.com/@leonardomartin-pagano-2162078659/",
+    "licence": "https://www.pexels.com/license/",
+    "alt": "A laid table by candlelight: wine glasses, folded napkins and a paper menu",
+    "use": "Home page 'For restaurants' band, and the soft cover behind any restaurant on Paseo that has no photo of its own.",
+    "focus": "50% 45%",
+    "widths": [640, 1024, 1600, 2400]
+  },
+  {
+    "name": "marisol-ceviche",
+    "source": "pexels",
+    "id": 29168412,
+    "page": "https://www.pexels.com/photo/vibrant-ceviche-bowl-with-fresh-microgreens-29168412/",
+    "photographer": "Nano Erdozain",
+    "profile": "https://www.pexels.com/@nano-erdozain-120534369/",
+    "licence": "https://www.pexels.com/license/",
+    "alt": "Ceviche in a glazed bowl, topped with red onion, microgreens and edible flowers",
+    "use": "Cover of the sample restaurant, Cevichería Marisol, on wide screens.",
+    "focus": "52% 55%",
+    "widths": [640, 1024, 1600, 2400]
+  },
+  {
+    "name": "marisol-ceviche-tall",
+    "source": "pexels",
+    "id": 29168410,
+    "page": "https://www.pexels.com/photo/gourmet-ceviche-dish-with-fresh-garnishes-29168410/",
+    "photographer": "Nano Erdozain",
+    "profile": "https://www.pexels.com/@nano-erdozain-120534369/",
+    "licence": "https://www.pexels.com/license/",
+    "alt": "Ceviche in a glazed bowl seen close up, a red flower on top",
+    "use": "Cover of the sample restaurant on phones, where a tall crop fills the top of the screen.",
+    "focus": "50% 52%",
+    "widths": [640, 1024, 1600]
+  }
+]

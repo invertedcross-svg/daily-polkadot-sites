@@ -1,0 +1,9 @@
+{
+  "name": "daily-sites-photos",
+  "private": true,
+  "type": "module",
+  "description": "Downloads the licensed stock photos an app lists in photos.json and encodes them for the web. Runs in GitHub Actions, because the cloud computer can't reach the stock sites.",
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}
