@@ -6,7 +6,8 @@
 // A state may also list "clicks": CSS selectors pressed in order after load, and "motion": true
 // for a filmstrip of its entrance with motion on (motion-<state>-<ms>.png), and "hero": true for
 // a 2x phone screenshot of its first screen (hero-<state>.png), with "heroScroll": a selector to
-// scroll to first.
+// scroll to first, "heroHide": selectors to hide for the shot, and "heroSchemes": ["light", "dark"]
+// for a dark version too (hero-<state>-dark.png).
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -126,21 +127,27 @@ if (motionStates.length) {
 }
 
 // Hero shots (RECIPE.md gate 6): for each state marked "hero": true, the phone's first screen at
-// twice the pixels, light theme, settled, ready to copy into public/hero/.
+// twice the pixels, settled, ready to copy into public/hero/. Light by default; "heroSchemes":
+// ["light", "dark"] adds hero-<state>-dark.png for a <picture> that follows the reader's theme.
+// "heroHide" lists selectors hidden for the shot only (a sample's instruction strip, the top bar),
+// so a product shot shows the product rather than the demo's scaffolding.
 const heroStates = cfg.states.filter((s) => s.hero);
-if (heroStates.length) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: "light", reducedMotion: "reduce", deviceScaleFactor: 2 });
-  for (const st of heroStates) {
+for (const scheme of ["light", "dark"]) {
+  const wanted = heroStates.filter((s) => (s.heroSchemes ?? ["light"]).includes(scheme));
+  if (!wanted.length) continue;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: scheme, reducedMotion: "reduce", deviceScaleFactor: 2 });
+  for (const st of wanted) {
     const page = await ctx.newPage();
     await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "networkidle" });
     for (const sel of st.clicks ?? []) { await page.locator(sel).first().click({ timeout: 5000 }).catch(() => undefined); await page.waitForTimeout(250); }
     await page.waitForTimeout((st.wait ?? 400) + 600);
+    if (st.heroHide?.length) await page.addStyleTag({ content: st.heroHide.map((sel) => `${sel} { display: none !important; }`).join("\n") });
     if (st.heroScroll) {
       // scroll the element to just under the sticky top bar, not behind it
-      await page.evaluate((sel) => { const el = document.querySelector(sel); if (!el) return; const bar = document.querySelector("header.top, .top"); const off = (bar?.getBoundingClientRect().height ?? 0) + 12; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - off); }, st.heroScroll);
+      await page.evaluate((sel) => { const el = document.querySelector(sel); if (!el) return; const bar = document.querySelector("header.top, .top"); const off = (bar && getComputedStyle(bar).display !== "none" ? bar.getBoundingClientRect().height : 0) + 12; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - off); }, st.heroScroll);
       await page.waitForTimeout(400);
     }
-    await page.screenshot({ path: path.join(outDir, `hero-${st.name}.png`) });
+    await page.screenshot({ path: path.join(outDir, `hero-${st.name}${scheme === "dark" ? "-dark" : ""}.png`) });
     await page.close();
   }
   await ctx.close();

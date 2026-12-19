@@ -26,7 +26,6 @@ export class HomeScreen {
         h("header.hero",
           photo("terrace-night", { eager: true, decorative: true, sizes: "100vw", className: "hero-photo" }),
           h("div.hero-inner",
-            h("p.kicker.hero-in", { style: "--i:0" }, "Table bookings for restaurants"),
             h("h1.hero-title",
               h("span.line.hero-in", { style: "--i:1" }, "Every table,"),
               h("span.line.hero-in", { style: "--i:2" }, h("em", "its own conversation."))),
@@ -34,25 +33,23 @@ export class HomeScreen {
             h("div.hero-cta.hero-in", { style: "--i:4" },
               inApp
                 ? h("a.btn.light.big", { href: "#join", "data-focus": "join" }, "Add your restaurant")
-                : h("a.btn.light.big", { href: "#demo", "data-focus": "demo" }, "See a sample restaurant"),
-              inApp
-                ? h("a.text-link.on-night.hero-second", { href: "#demo" }, "See a sample", h("span.arrow", { "aria-hidden": "true" }, "→"))
-                : h("a.text-link.on-night.hero-second", { href: "#r=0", "data-focus": "test" }, "The test restaurant", h("span.arrow", { "aria-hidden": "true" }, "→")),
-            ),
+                : h("a.btn.light.big", { href: "#demo", "data-focus": "demo" }, "See a sample restaurant")),
           ),
-          h("p.hero-scroll", { "aria-hidden": "true" }, h("span"), "Scroll"),
+          // On a wide screen the product stands in the photograph, to the right of the line,
+          // its foot running off the bottom edge. On a phone it rises over the edge below instead.
+          shot("book", BOOK_ALT, "shot.hero-shot.shot-in", true),
         ),
 
-        // 2. The product, rising over the photograph's edge.
+        // 2. The product, rising over the photograph's edge (phone); the ticket beside the words (wide).
         h("section.showcase", { "aria-label": "The product" },
-          h("figure.shot.shot-book.shot-in",
-            h("img", { src: "./hero/book-phone.webp", width: "780", height: "1688", loading: "eager", alt: "Booking a table at the sample restaurant on a phone: Cevichería Marisol's photo at the top, party of 4, Saturday 19 December, 8:00 PM, and a Book button at the bottom" })),
+          shot("book", BOOK_ALT, "shot.shot-book.shot-in", true),
+          shot("booked", BOOKED_ALT, "shot.shot-booked", false, r(0)),
           h("div.showcase-words", r(1),
             h("p.kicker", "For guests"),
             h("h2.display-2", "Pick a time. ", h("em", "That's the booking.")),
             h("p.lede", "No account to make, no app to download. A guest opens the restaurant's link in the Polkadot app, chooses how many, which day and what time, and leaves a name."),
             inApp ? h("p.small", "Booking a table? Use the link the restaurant gave you, or ", h("a", { href: "#mine" }, "see your bookings"), ".")
-              : h("p.small", "Guests book, and restaurants sign up, in the Polkadot app on their phone. In a web browser you can look around."),
+              : h("p.small", "Guests book, and restaurants sign up, in the Polkadot app on their phone. In a web browser you can look around, or open ", h("a", { href: "#r=0" }, "the test restaurant"), "."),
           ),
         ),
 
@@ -101,7 +98,7 @@ export class HomeScreen {
 
         h("footer.foot",
           h("p", "Reserved runs on Paseo, Polkadot's test network, and deposits use test CASH. The booking contract, this page and the chat are open source."),
-          h("p", credits(["terrace-night", "table-candle", "marisol-ceviche"])),
+          h("p", credits(["terrace-night", "table-candle", "marisol-ceviche", "kitchen-pass"])),
         ),
       ),
     );
@@ -124,6 +121,18 @@ export class HomeScreen {
       reveal(el);
     } catch { /* nothing to show */ }
   }
+}
+
+const BOOK_ALT = "Booking a table at the sample restaurant on a phone: Cevichería Marisol's name over a photograph of its ceviche, and the booking card rising over it with party of 4, Saturday 19 December and 8:00 PM chosen";
+const BOOKED_ALT = "The booking on a phone: a dark ticket reading Saturday 19 Dec, 8:00 PM, table for 4, with a round brass seal that says Held for you";
+
+/** A product screenshot as a phone, in the reader's theme: CI shoots each in light and dark
+ *  (quality.json "heroSchemes"), and the <picture> picks the one that matches. */
+function shot(name: "book" | "booked", alt: string, cls: string, eager: boolean, attrs: Record<string, string> = {}) {
+  return h(`figure.${cls}`, attrs,
+    h("picture",
+      h("source", { srcset: `./hero/${name}-phone-dark.webp`, media: "(prefers-color-scheme: dark)" }),
+      h("img", { src: `./hero/${name}-phone.webp`, width: "780", height: "1688", loading: eager ? "eager" : "lazy", decoding: "async", alt })));
 }
 
 function point(n: number, title: string, words: string) {

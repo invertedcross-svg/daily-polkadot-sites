@@ -10,7 +10,15 @@
       "hash": "#demo",
       "wait": 1500,
       "motion": true,
-      "hero": true
+      "hero": true,
+      "heroHide": [
+        ".demo-bar",
+        "header.top"
+      ],
+      "heroSchemes": [
+        "light",
+        "dark"
+      ]
     },
     {
       "name": "demo-book-sheet",
@@ -25,7 +33,15 @@
       "hash": "#demo=booked",
       "wait": 1500,
       "motion": true,
-      "hero": true
+      "hero": true,
+      "heroHide": [
+        ".demo-bar",
+        "header.top"
+      ],
+      "heroSchemes": [
+        "light",
+        "dark"
+      ]
     },
     {
       "name": "demo-plan",
@@ -33,7 +49,13 @@
       "wait": 1500,
       "motion": true,
       "hero": true,
-      "heroScroll": ".by-table"
+      "heroScroll": ".by-table",
+      "heroHide": [
+        ".demo-bar"
+      ],
+      "heroSchemes": [
+        "light"
+      ]
     },
     {
       "name": "demo-plan-detail",

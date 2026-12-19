@@ -73,9 +73,9 @@ export function timeline(r: Restaurant, rows: PlanRow[], span: [number, number],
       ),
     ),
     h("ul.plan-key", { "aria-label": "What the colours mean" },
-      h("li", h("i.k-booked", { "aria-hidden": "true" }), "Still to come"),
+      h("li", h("i.k-booked", { "aria-hidden": "true" }), "To come"),
       h("li", h("i.k-arrived", { "aria-hidden": "true" }), "Seated"),
-      h("li", h("i.k-late", { "aria-hidden": "true" }), "Running late, table held"),
+      h("li", h("i.k-late", { "aria-hidden": "true" }), "Late, held"),
       nowLine ? h("li", h("i.k-now", { "aria-hidden": "true" }), "Now") : null,
     ),
   );
@@ -90,17 +90,16 @@ export function planList(r: Restaurant, rows: PlanRow[], now: number, pick: (row
     const b = x.b;
     const due = b.state === "booked" && now >= noShowFrom(b);
     const tag = b.state === "booked"
-      ? b.late ? h("span.tag.amber", `Late ${b.late} min, held to ${clock(noShowFrom(b), tz)}`) : due ? h("span.tag.wine", "Not seated yet") : b.coming ? h("span.tag", "Confirmed") : null
+      ? b.late ? h("span.tag.amber", `Late ${b.late} · held ${clock(noShowFrom(b), tz)}`) : due ? h("span.tag.wine", "Not seated yet") : b.coming ? h("span.tag", "Confirmed") : null
       : h("span.tag", { class: b.state === "arrived" ? "olive" : "" }, STATE_WORDS[b.state]);
     return h("li",
       h("button.plan-item", { type: "button", onclick: () => pick(x) },
         h("span.pi-time.num", clock(b.start, tz)),
         h("span.pi-main",
-          h("strong", x.name),
+          h("span.pi-line", h("strong", x.name), h("span.pi-tags", tag, x.messages ? h("span.tag", `${x.messages} message${x.messages === 1 ? "" : "s"}`) : null)),
           h("span.pi-sub", `${b.party} ${b.party === 1 ? "person" : "people"} · ${tableName(b.table)}${b.deposit > 0n ? ` · ${dollars(b.deposit)} deposit` : ""}${b.guest ? "" : " · added by you"}`),
           x.note ? h("span.pi-note", `"${x.note}"`) : null,
         ),
-        h("span.pi-tags", tag, x.messages ? h("span.tag", `${x.messages} message${x.messages === 1 ? "" : "s"}`) : null),
       ),
     );
   }));

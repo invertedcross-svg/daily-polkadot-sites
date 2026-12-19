@@ -27,6 +27,7 @@ export interface RestaurantOpts { id: number; demo?: Demo }
 
 type Tab = "plan" | "add" | "share";
 const DAYS_AHEAD = 14;
+const ENTRANCE_MS = 1800; // the longest entrance: the last plan bar finishing its wipe
 const DAY = 86_400;
 
 interface EntryRow { start: number; party: number; name: string; phone: string }
@@ -48,7 +49,10 @@ export class RestaurantScreen {
   private stale = false;
   private planX: number | null = null;
   private cover: HTMLElement | null = null; // built once, so the photo never reloads on a re-render
-  private entered = false; // the entrance plays on the first render only
+  private entered = false; // the entrance plays from the first render
+  private enterAt = 0;
+  private passPhoto: HTMLElement | null = null;
+  private another = false; // once booked, the form for another table opens only when asked // when it started: a render inside the entrance carries it on where it was
   private freshId: number | null = null; // the booking just made: it lands as a reservation card
   private tapped: string | null = null; // the chip just pressed, for a small pop after the re-render
   private peek = new Set<number>(); // bookings whose "What the chat sent you" is open, kept across refreshes // where the owner left tonight's plan scrolled sideways
@@ -234,7 +238,7 @@ export class RestaurantScreen {
     replace(this.main,
       this.o.demo ? this.demoBar() : null,
       this.coverBlock(owner),
-      h("article.page.restaurant", { class: [owner ? "is-owner" : "", this.entered ? "" : "enter"].join(" ").trim() || undefined },
+      h("article.page.restaurant", { class: [owner ? "is-owner" : "", this.entering() ? "enter" : ""].join(" ").trim() || undefined, style: this.entering() ? `--elapsed:${Math.round(performance.now() - (this.enterAt || performance.now()))}ms` : undefined },
         this.stale ? h("p.stale", { role: "status" }, "Couldn't reach Paseo just now, so this may be out of date. ",
           h("button.linkish", { type: "button", onclick: () => void this.refresh() }, "Try again")) : null,
         this.head(),
@@ -252,13 +256,22 @@ export class RestaurantScreen {
     document.body.classList.toggle("night", owner);
   }
 
+  /** The entrance runs for ENTRANCE_MS from the first render. The page re-renders on every change
+   *  (a clock tick, data arriving), so a render inside that window keeps the class and sets
+   *  --elapsed, which style.css subtracts from each delay: the animation carries on, not restarts. */
+  private entering() { return !this.entered || performance.now() - this.enterAt < ENTRANCE_MS; }
+
   /** Motion after each render: selections glide, the Book label rolls, a new booking lands. */
   private afterRender() {
     for (const g of this.main.querySelectorAll<HTMLElement>("[data-glide-key]")) glide(g);
     const label = this.main.querySelector<HTMLElement>(".book-bar .btn-label");
     if (label) roll(label, "book", label.dataset.text ?? "");
     if (this.tapped) { pop(this.main.querySelector(`[data-focus="${CSS.escape(this.tapped)}"], [data-day="${CSS.escape(this.tapped)}"]`)); this.tapped = null; }
-    if (!this.entered) { this.entered = true; window.setTimeout(() => this.main.querySelector(".restaurant.enter")?.classList.remove("enter"), 1600); }
+    if (!this.entered) {
+      this.entered = true;
+      this.enterAt = performance.now();
+      window.setTimeout(() => this.main.querySelector(".restaurant.enter")?.classList.remove("enter"), ENTRANCE_MS);
+    }
     const fresh = this.freshId !== null ? this.main.querySelector<HTMLElement>(`#b-${this.freshId}`) : null;
     if (fresh) {
       // After a real booking the card may be below the fold: bring it up. In the sample it's already in view.
@@ -293,9 +306,12 @@ export class RestaurantScreen {
     const r = this.r!;
     const open = hoursText(r.week);
     if (owner) {
-      // The restaurant's own side is the room after nine: no food photo, the name and the night in brass.
+      // The restaurant's own side is the room after nine, seen from the kitchen: the pass under its
+      // heat lamps, dimmed behind the name and the night's count in brass.
       const now = this.b.now();
+      this.passPhoto ??= photo("kitchen-pass", { eager: true, decorative: true, sizes: "100vw", className: "cover-photo pass" });
       return h("header.r-cover.owner-bar",
+        this.passPhoto,
         h("div.r-title",
           h("p.kicker", r.place || "Your restaurant"),
           h("h1", r.name),
@@ -339,12 +355,15 @@ export class RestaurantScreen {
   private guestSide(now: number) {
     const live = this.mine.filter((b) => holdsTable(b) && endOf(b) + 3600 > now).sort((a, b) => a.start - b.start);
     const ended = this.mine.filter((b) => canClaim(b, now));
-    return h("div.guest-cols",
+    // Once booked, the ticket owns the screen; booking a second table is one tap away.
+    const closed = live.length > 0 && !this.another;
+    return h("div.guest-cols", { class: closed ? "ticket-only" : undefined },
       live.length || ended.length ? h("section.mine", { "aria-labelledby": "mine-h" },
         h("h2#mine-h", live.length + ended.length === 1 ? "Your booking" : "Your bookings"),
         h("ul.booking-list", [...live, ...ended].map((b) => this.bookingCard(b, now))),
+        closed ? h("p.book-another", h("button.text-link", { type: "button", "data-focus": "another", onclick: () => { this.another = true; this.render(); } }, "Book another table", h("span.arrow", { "aria-hidden": "true" }, "→"))) : null,
       ) : this.afterBook(),
-      this.bookForm(now),
+      closed ? null : this.bookForm(now),
     );
   }
 
@@ -438,7 +457,7 @@ export class RestaurantScreen {
     const acts: { id: string; label: string; tone?: string; run: () => void }[] = [];
     if (this.canAct()) {
       if (canSayLate(b, now)) acts.push({ id: "late", label: "I'm running late", run: () => void this.late(b) });
-      if (isLive(b) && now < b.start) acts.push({ id: "change", label: "Change", run: () => void this.change(b) });
+      if (isLive(b) && now < b.start) acts.push({ id: "change", label: "Change", tone: "fill", run: () => void this.change(b) });
       if (isLive(b) && !isZero(r.sealKey) && !isZero(b.guestKey)) acts.push({ id: "msg", label: "Message", run: () => void this.message(b) });
       if (isLive(b) && now < b.start + 15 * 60) acts.push({ id: "cancel", label: "Cancel", tone: "quiet", run: () => void this.cancel(b) });
       if (canClaim(b, now)) acts.push({ id: "claim", label: `Get my ${dollars(b.deposit)} back`, run: () => void this.claim(b) });
@@ -465,10 +484,13 @@ export class RestaurantScreen {
         ontoggle: (e: Event) => { const d = e.currentTarget as HTMLDetailsElement; if (d.open) this.peek.add(b.id); else this.peek.delete(b.id); },
       },
         h("summary", `Your chat with ${r.name}`),
-        h("div.bubble", { "aria-label": "Message from Reserved" },
-          h("p.bubble-from", r.name),
-          chat.text.split("\n\n").map((p) => h("p", p)),
-          chat.actions.length ? h("p.bubble-note", `In the chat this comes with: ${chat.actions.map((a) => a.title).join(", ")}.`) : null),
+        // The chat as the Polkadot app shows it: the room's messages as bubbles arriving one after
+        // another, and its buttons as chips under the last one (here they only show what's there).
+        h("ol.chat-thread", { "aria-label": `Messages from ${r.name}` },
+          chat.text.split("\n\n").map((p, i) => h("li.bubble", { style: `--i:${i}` }, i === 0 ? h("span.bubble-from", r.name) : null, h("p", p))),
+          chat.actions.length ? h("li.chat-actions", { style: `--i:${chat.text.split("\n\n").length}` },
+            h("span.sr-only", "Buttons in the chat: "),
+            chat.actions.map((a) => h("span.chat-chip", a.title))) : null),
       ) : null,
     );
   }
@@ -705,6 +727,7 @@ export class RestaurantScreen {
     }
     await this.refresh();
     this.freshId = this.mine.find((b) => !before.has(b.id))?.id ?? null;
+    this.another = false;
     if (this.freshId !== null) this.render();
     await this.after(true, `Booked: ${this.when(start)} for ${party}. Your confirmation is in the chat.`);
   }

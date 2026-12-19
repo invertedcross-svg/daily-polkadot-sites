@@ -784,3 +784,162 @@ input[type="checkbox"]:checked::after { opacity: 1; transform: rotate(-45deg) sc
 .plan-tab .section-sub { display: none; } /* the night bar above already counts the night */
 .owner-now { font-variant-numeric: proportional-nums lining-nums; }
 .field .hours-row label.check { display: flex; align-items: center; justify-content: flex-start; gap: var(--s3); text-transform: none; letter-spacing: 0; font: 500 var(--t-s)/1.2 var(--text); color: var(--fg); }
+
+/* =====================================================================================
+   Round 2 fixes (REVIEW.md, design review round 2)
+   ===================================================================================== */
+
+/* the entrance carries on through re-renders: --elapsed is how far into it this render is */
+.restaurant.enter .r-head, .restaurant.enter .guest-cols > *, .restaurant.enter .owner { animation-delay: calc(120ms + var(--i, 0) * 90ms - var(--elapsed, 0ms)); }
+.restaurant.enter .bar { animation: bar-in 760ms var(--ease-out) both; animation-delay: calc(420ms + var(--i, 0) * 55ms - var(--elapsed, 0ms)); }
+.restaurant.enter .now { animation: now-in 1100ms var(--ease-in-out) both; animation-delay: calc(300ms - var(--elapsed, 0ms)); }
+.restaurant.enter .now span { animation: rise 500ms var(--ease-out) both; animation-delay: calc(1250ms - var(--elapsed, 0ms)); }
+@keyframes now-in { from { left: 0; opacity: 0; } 12% { opacity: 1; } }
+
+/* the owner's side: the pass under its heat lamps, behind the name and the night */
+body.night .top { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.r-cover.owner-bar { background: var(--night); }
+.owner-bar::after { display: block; background: linear-gradient(90deg, oklch(12% 0.012 55 / 0.92) 0%, oklch(12% 0.012 55 / 0.7) 55%, oklch(12% 0.012 55 / 0.35) 100%), linear-gradient(180deg, transparent 50%, var(--bg) 100%); }
+.cover-photo.pass img { filter: saturate(0.9); }
+.r-cover.owner-bar .r-title { padding: var(--s16) var(--gutter) var(--s8); }
+@media (min-width: 960px) { .r-cover.owner-bar .r-title { padding-block: var(--s20) var(--s10); } }
+
+/* plan lanes: names stay readable, nothing sits under the table column */
+.lane-label::after { display: none; }
+.lane-label { box-shadow: 1px 0 0 var(--line); }
+.bar { overflow: clip; }
+.bar-name { position: sticky; left: calc(var(--label) + var(--s3) + 10px); }
+.bar-meta { flex: none; }
+/* running late: an amber outline and a hatched ribbon along the top for the held stretch; the name stays clear */
+.bar.late { border-color: var(--warning); box-shadow: inset 4px 0 0 var(--warning); }
+.bar .held { inset: 0 auto auto 0; height: 5px; border-right: 0; background: repeating-linear-gradient(135deg, var(--warning) 0 4px, transparent 4px 8px); opacity: 0.9; }
+.plan-key { flex-wrap: nowrap; gap: var(--s4); overflow-x: auto; scrollbar-width: none; }
+.plan-key .k-late { background: var(--surface); border-color: var(--warning); box-shadow: inset 3px 0 0 var(--warning); }
+.plan-key .k-late::before { content: none; }
+
+/* the night's list: one-line tags set beside the name */
+.pi-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s2); min-width: 0; }
+.pi-line strong { min-width: 0; }
+.pi-tags { grid-column: auto; grid-row: auto; display: inline-flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; max-width: none; text-align: left; gap: var(--s1); }
+.tag { white-space: nowrap; }
+.plan-item { grid-template-columns: 4.2rem minmax(0, 1fr); }
+@media (min-width: 720px) { .plan-item { grid-template-columns: 5rem minmax(0, 1fr); } .pi-tags { grid-column: auto; } }
+main:focus-visible { outline: none; }
+
+/* the sample's one strip says it's a sample; the header pill would say it twice */
+.mode[data-kind="demo"] { display: none; }
+
+/* home: one photograph, one line, one action, and the product */
+.hero-shot { display: none; }
+.shot-booked { display: none; }
+.shot picture { display: block; }
+@media (min-width: 960px) {
+  .hero-inner { padding-right: calc(var(--gutter) + clamp(320px, 30vw, 430px) + 64px); }
+  .hero-title { max-width: 11ch; }
+  .hero-shot { display: block; position: absolute; z-index: 1; right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); bottom: -14%; width: clamp(320px, 28vw, 410px); }
+  .hero-shot img { transform: rotate(2deg); box-shadow: 0 40px 80px -20px oklch(8% 0.01 55 / 0.7), 0 0 0 1px oklch(100% 0 0 / 0.08); }
+  .hero-scroll { display: none !important; }
+  .showcase { margin-top: 0; padding-block: clamp(96px, 12vw, 160px) 0; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; }
+  .shot-book { display: none; }
+  .shot-booked { display: block; grid-column: 2; grid-row: 1; width: 360px; justify-self: center; }
+  .shot-booked img { transform: rotate(-2deg); }
+  .showcase-words { grid-column: 1; grid-row: 1; padding-bottom: 0; }
+}
+
+/* the ticket: one filled action, the rest as words; once booked it owns the screen */
+.booking-acts { align-items: center; gap: var(--s1) var(--s2); }
+.booking-acts .btn.fill { --b: var(--fg); --f: var(--bg); --bd: var(--fg); padding-inline: var(--s6); }
+.booking-acts .btn.ghost, .booking-acts .btn.quiet { --b: transparent; --bd: transparent; color: var(--fg); padding-inline: var(--s3); text-decoration: underline; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent); text-underline-offset: 4px; box-shadow: none; }
+.booking-acts .btn.quiet { color: var(--fg-2); }
+.book-another { margin-top: var(--s4); }
+.guest-cols.ticket-only { max-width: 640px; margin-inline: auto; }
+@media (min-width: 960px) {
+  .guest-cols.ticket-only { grid-template-columns: minmax(0, 1fr); }
+  .guest-cols.ticket-only > .mine { grid-column: 1; }
+}
+
+/* the booking chat, as the Polkadot app shows it */
+.chat-thread { display: grid; gap: var(--s2); margin: var(--s3) 0 var(--s1); padding: 0; list-style: none; }
+.chat-thread .bubble { justify-self: start; max-width: 88%; display: grid; gap: 4px; padding: var(--s3) var(--s4); border-radius: 18px 18px 18px 6px; background: var(--surface-2); font-size: var(--t-s); line-height: 1.45; }
+.chat-thread .bubble-from { font: 600 0.6875rem/1.2 var(--text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); }
+.chat-actions { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.chat-chip { display: inline-flex; align-items: center; min-height: 34px; padding: 0 var(--s3); border-radius: var(--pill); border: 1px solid var(--line-strong); font: 600 var(--t-xs)/1 var(--text); color: var(--fg); }
+.chat-peek[open] .chat-thread > * { animation: rise 420ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+/* the sample restaurant's cover: the dish in its night shot, the name on the dark side */
+.cover-photo:not(.generic):not(.pass) img { filter: saturate(0.92); }
+@media (min-width: 960px) {
+  .r-cover:not(.owner-bar)::after { background: linear-gradient(90deg, oklch(10% 0.01 55 / 0.82) 0%, oklch(10% 0.01 55 / 0.45) 40%, transparent 70%), linear-gradient(180deg, transparent 55%, oklch(10% 0.01 55 / 0.55) 100%); }
+  .guest-cols .days { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+}
+.sheet-row.strong dd { text-wrap: balance; }
+
+/* the restaurant sign-up: four chapters on the night ground, hairlines not cards */
+.join { max-width: 980px; }
+.join-head { min-height: clamp(340px, 52svh, 520px); align-content: end; }
+.join-head h1 { font-size: clamp(2.8rem, 1.6rem + 5vw, 5rem); line-height: 0.95; letter-spacing: -0.035em; max-width: 12ch; }
+.join-head h1 em { color: var(--brass-200); font-weight: 500; }
+.join-head::after { background: linear-gradient(180deg, oklch(10% 0.01 55 / 0.25) 0%, oklch(10% 0.01 55 / 0.88) 100%); }
+.join-rail { position: sticky; top: calc(56px + env(safe-area-inset-top)); z-index: 5; height: 2px; margin-top: var(--s6); background: var(--line); }
+.join-rail span { display: block; height: 100%; background: var(--brass-400); transform-origin: 0 50%; transform: scaleX(0.04); }
+@supports (animation-timeline: scroll()) {
+  .join-rail span { animation: rail linear both; animation-timeline: scroll(root); }
+  @keyframes rail { to { transform: scaleX(1); } }
+}
+.join-form { gap: 0; }
+.chapter { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); padding: var(--s10) 0; border-bottom: 1px solid var(--line); }
+.chapter-n { font: 500 2.75rem/1 var(--display); color: var(--brass-400); font-variant-numeric: lining-nums; }
+.chapter-body { display: grid; gap: var(--s5); min-width: 0; }
+.chapter h2 { font-size: var(--t-xl); letter-spacing: -0.025em; line-height: 1; }
+.chapter-lede { margin-top: calc(-1 * var(--s2)); color: var(--fg-2); max-width: 36em; }
+@media (min-width: 800px) {
+  .chapter { grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s8); padding: var(--s16) 0; }
+  .chapter-n { font-size: 4rem; position: sticky; top: 96px; align-self: start; }
+}
+.join input:not([type="checkbox"]), .join select, .join textarea { background: transparent; border: 0; border-bottom: 1px solid var(--line-control); border-radius: 0; padding-inline: 0; font-size: 1.125rem; }
+.join input:focus-visible, .join select:focus-visible { outline: none; border-bottom-color: var(--brass-400); box-shadow: 0 1px 0 var(--brass-400); }
+.join .field label, .join .field legend { color: var(--fg-2); }
+.join select { padding-right: 2rem; background-position: right 4px center; }
+
+/* hours: seven day pills and one range */
+.week { border: 0; padding: 0; margin: 0; }
+.day-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: var(--s2); }
+.day-toggle { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-height: var(--tap); border-radius: 50%; border: 1px solid var(--line-control); font: 600 var(--t-s)/1 var(--text); color: var(--fg-2); cursor: pointer; transition: background-color var(--dur-2), color var(--dur-2), border-color var(--dur-2), transform var(--dur-2) var(--ease-spring); }
+.day-toggle input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; border: 0; }
+.day-toggle:has(input:checked) { background: var(--brass-400); border-color: var(--brass-400); color: var(--esp-950); }
+.day-toggle:has(input:focus-visible) { outline: 2px solid var(--brass-200); outline-offset: 3px; }
+.day-toggle:active { transform: scale(0.92); }
+.range { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--s4); align-items: end; }
+.range-to { padding-bottom: 12px; color: var(--fg-muted); font-size: 1.25rem; }
+.by-day summary { cursor: pointer; font-weight: 600; color: var(--accent-text); min-height: var(--tap); display: flex; align-items: center; list-style: none; }
+.by-day summary::-webkit-details-marker { display: none; }
+.by-day .hours-set { display: grid; gap: var(--s1); padding-top: var(--s2); }
+.hours-row { grid-template-columns: 7rem minmax(0, 1fr) auto minmax(0, 1fr); }
+.hours-day { font-weight: 600; font-size: var(--t-s); }
+.hours-row.off { opacity: 0.4; }
+.zone-pick { display: grid; gap: 2px; }
+.zone-now { font-size: var(--t-xs); color: var(--fg-muted); }
+
+/* tables: the room from above */
+.floor { padding: var(--s5); border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+.floor-pic { width: 100%; max-width: 460px; height: auto; display: block; margin-inline: auto; overflow: visible; }
+.floor-pic .top { fill: var(--surface-2); stroke: var(--fg-2); stroke-width: 1.2; }
+.floor-pic .chair { fill: var(--brass-400); }
+.floor-pic .tbl.new { animation: tbl-in 520ms var(--ease-spring) both; }
+@keyframes tbl-in { from { transform: scale(0.2); opacity: 0; } }
+.steppers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) var(--s4); }
+@media (min-width: 800px) { .steppers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stepper { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px; padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+.stepper-label { font-size: var(--t-s); color: var(--fg-2); white-space: nowrap; }
+.stepper-label b { font: 500 1.6rem/1 var(--display); color: var(--fg); margin-right: 4px; }
+.stepper .icon-btn { border: 1px solid var(--line-control); color: var(--fg); width: 40px; height: 40px; min-height: 40px; }
+.dep-box { padding-left: 0; }
+
+/* the end of the form: a summary and one confident button */
+.join-end { display: grid; gap: var(--s5); padding: var(--s10) 0 var(--s16); }
+.join .summary { font: 500 var(--t-l)/1.3 var(--display); color: var(--fg); max-width: 32em; }
+.field-err { color: var(--danger-text, var(--err)); font-weight: 600; font-size: var(--t-s); }
+.field-err:empty { display: none; }
+.field-err.soft { color: var(--fg-2); font-weight: 500; }
+@media (max-width: 440px) { .hours-row { grid-template-columns: 4.5rem minmax(0, 1fr) auto minmax(0, 1fr); } .range { gap: var(--s2); } }
+@media (prefers-reduced-motion: reduce) { .floor-pic .tbl.new, .chat-peek[open] .chat-thread > * { animation: none; } .day-toggle { transition: none; } }
