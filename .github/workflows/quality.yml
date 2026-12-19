@@ -114,7 +114,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           echo "Screenshots of apps/$APP from $GITHUB_SHA ($GITHUB_REF_NAME), run $GITHUB_RUN_ID" > README.md
           git add -A && git commit -qm "Screenshots of $APP at ${GITHUB_SHA::7}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/shots/$APP" || echo "::warning::couldn't push the shots branch"
+          for i in 1 2 3; do
+            timeout 120 git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/shots/$APP" && exit 0
+            echo "Push attempt $i failed; retrying"; sleep 10
+          done
+          echo "::warning::couldn't push the shots branch"
       - name: Fail on the bar check
         if: env.BAR_FAILED == '1'
         run: echo "The site doesn't meet the bar in RECIPE.md; see the bar check table above" && exit 1
