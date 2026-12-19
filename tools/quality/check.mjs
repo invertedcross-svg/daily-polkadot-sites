@@ -135,7 +135,11 @@ if (heroStates.length) {
     await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "networkidle" });
     for (const sel of st.clicks ?? []) { await page.locator(sel).first().click({ timeout: 5000 }).catch(() => undefined); await page.waitForTimeout(250); }
     await page.waitForTimeout((st.wait ?? 400) + 600);
-    if (st.heroScroll) { await page.evaluate((sel) => document.querySelector(sel)?.scrollIntoView({ block: "start" }), st.heroScroll); await page.waitForTimeout(400); }
+    if (st.heroScroll) {
+      // scroll the element to just under the sticky top bar, not behind it
+      await page.evaluate((sel) => { const el = document.querySelector(sel); if (!el) return; const bar = document.querySelector("header.top, .top"); const off = (bar?.getBoundingClientRect().height ?? 0) + 12; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - off); }, st.heroScroll);
+      await page.waitForTimeout(400);
+    }
     await page.screenshot({ path: path.join(outDir, `hero-${st.name}.png`) });
     await page.close();
   }

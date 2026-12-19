@@ -260,7 +260,8 @@ export class RestaurantScreen {
     if (!this.entered) { this.entered = true; window.setTimeout(() => this.main.querySelector(".restaurant.enter")?.classList.remove("enter"), 1600); }
     const fresh = this.freshId !== null ? this.main.querySelector<HTMLElement>(`#b-${this.freshId}`) : null;
     if (fresh) {
-      fresh.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" });
+      // After a real booking the card may be below the fold: bring it up. In the sample it's already in view.
+      if (fresh.getBoundingClientRect().top > window.innerHeight * 0.85) fresh.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" });
       window.setTimeout(() => { this.freshId = null; }, 2400);
     }
   }
