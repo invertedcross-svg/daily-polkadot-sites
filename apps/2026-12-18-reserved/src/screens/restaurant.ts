@@ -248,7 +248,8 @@ export class RestaurantScreen {
     if (plan) plan.scrollLeft = this.planX ?? Number(plan.dataset.focusX ?? 0) * plan.scrollWidth;
     const stage = this.main.querySelector<HTMLElement>(".stage[aria-current]");
     const strip = stage?.parentElement;
-    if (stage && strip && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = Math.max(0, stage.offsetLeft - strip.offsetLeft - 16);
+    if (stage && strip && strip.scrollWidth > strip.clientWidth) strip.scrollLeft += stage.getBoundingClientRect().left - strip.getBoundingClientRect().left - 16;
+    document.body.classList.toggle("night", owner);
   }
 
   /** Motion after each render: selections glide, the Book label rolls, a new booking lands. */
@@ -291,8 +292,17 @@ export class RestaurantScreen {
   private coverBlock(owner: boolean) {
     const r = this.r!;
     const open = hoursText(r.week);
+    if (owner) {
+      // The restaurant's own side is the room after nine: no food photo, the name and the night in brass.
+      const now = this.b.now();
+      return h("header.r-cover.owner-bar",
+        h("div.r-title",
+          h("p.kicker", r.place || "Your restaurant"),
+          h("h1", r.name),
+          h("p.owner-now.num", `${clock(now, r.timeZone)} · ${this.rows.length ? planCount(this.rows) : "No bookings yet"}`)));
+    }
     this.cover ??= this.coverPhoto();
-    return h("header.r-cover", { class: owner ? "short" : undefined },
+    return h("header.r-cover",
       this.cover,
       h("div.r-title",
         h("p.kicker", r.place || "Restaurant"),
@@ -440,7 +450,7 @@ export class RestaurantScreen {
       : "";
     const chat = isLive(b) && b.start > now ? guestPosts(emptyMemory(), r, [{ ...b, bookedAt: now }], new Map(), now, "en").posts[0] : undefined;
     const msgs = this.notes.get(b.id) ?? [];
-    return h("li.booking", { id: `b-${b.id}`, class: `s-${b.state}${b.id === this.freshId ? " fresh" : ""}` },
+    return h("li.booking.night-scope", { id: `b-${b.id}`, class: `s-${b.state}${b.id === this.freshId ? " fresh" : ""}` },
       isLive(b) ? seal(b.state === "arrived" ? "Seated" : "Held for you", `seal-${b.id}`) : null,
       h("div.booking-main",
         h("p.booking-kicker", r.name),
@@ -458,7 +468,7 @@ export class RestaurantScreen {
         h("div.bubble", { "aria-label": "Message from Reserved" },
           h("p.bubble-from", r.name),
           chat.text.split("\n\n").map((p) => h("p", p)),
-          chat.actions.length ? h("div.opts", chat.actions.map((a) => h("span.opt", a.title))) : null),
+          chat.actions.length ? h("p.bubble-note", `In the chat this comes with: ${chat.actions.map((a) => a.title).join(", ")}.`) : null),
       ) : null,
     );
   }
@@ -490,9 +500,14 @@ export class RestaurantScreen {
     let d = dayKey(now, r.timeZone);
     for (let i = 0; i < DAYS_AHEAD; i++, d = addDays(d, 1)) if (seatingsOn(r, d).length) days.push(d);
     if (this.day && !days.includes(this.day)) days.unshift(this.day);
-    const pick = h("select#day-pick", { "aria-label": "Day", onchange: (e: Event) => { this.day = (e.target as HTMLSelectElement).value; void this.refresh(); } },
+    const go = (k: string | undefined) => { if (!k || k === this.day) return; this.day = k; void this.refresh(); };
+    const pick = h("select#day-pick", { "aria-label": "Day", onchange: (e: Event) => go((e.target as HTMLSelectElement).value) },
       days.map((k) => h("option", { value: k, selected: k === this.day }, k === dayKey(now, r.timeZone) ? `Today, ${dayLabel(k)}` : dayLabel(k, true))));
-    return pick;
+    const at = days.indexOf(this.day!);
+    return h("div.day-step",
+      h("button.icon-btn.step-btn", { type: "button", "aria-label": "Day before", disabled: at <= 0, onclick: () => go(days[at - 1]) }, "‹"),
+      pick,
+      h("button.icon-btn.step-btn", { type: "button", "aria-label": "Next day", disabled: at < 0 || at >= days.length - 1, onclick: () => go(days[at + 1]) }, "›"));
   }
 
   private planTab(now: number) {

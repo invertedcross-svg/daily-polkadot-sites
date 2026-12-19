@@ -9,6 +9,7 @@
 // Shape follows Sign Off and other sites in this repo.
 
 import { h, replace, toast } from "./ui/dom.ts";
+import { photo } from "./ui/photo.ts";
 import { APP_URL, insideHost, openStore, connect, askToSend, topUpFees, followHostTheme, type Store, type Session } from "./chain/host.ts";
 import type { PaseoChain } from "./chain/paseo.ts";
 import type { Demo, Stage } from "./demo.ts";
@@ -98,6 +99,7 @@ export async function boot(root: HTMLElement) {
     current = null;
     if (!hash.startsWith("#demo")) { demo = null; demoHash = null; }
     const rid = parseRestaurantHash(hash);
+    document.body.classList.remove("night");
     document.body.dataset.route = hash.startsWith("#demo") ? "demo" : rid !== null ? "restaurant" : hash === "#join" ? "join" : hash === "#mine" ? "mine" : "home";
     if (hash !== "#how") window.scrollTo({ top: 0 });
     main.setAttribute("aria-busy", "true");
@@ -182,7 +184,8 @@ export async function rememberChat(ctx: Ctx, id: number) {
 
 function brokenLink(main: HTMLElement) {
   replace(main,
-    h("section.page.error-page",
+    h("section.page.error-page.with-photo",
+      photo("table-candle", { decorative: true, sizes: "100vw", className: "error-photo" }),
       h("p.eyebrow", "Restaurant link"),
       h("h1", "This link is missing part of its number"),
       h("p", "The restaurant's number is missing or has extra characters, so the page can't open. This often happens when a link is copied across two lines."),

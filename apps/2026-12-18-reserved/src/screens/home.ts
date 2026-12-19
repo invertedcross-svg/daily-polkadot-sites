@@ -30,14 +30,14 @@ export class HomeScreen {
             h("h1.hero-title",
               h("span.line.hero-in", { style: "--i:1" }, "Every table,"),
               h("span.line.hero-in", { style: "--i:2" }, h("em", "its own conversation."))),
-            h("p.hero-sub.hero-in", { style: "--i:3" }, "Guests book in seconds, then change it or say they're late in a chat with you."),
+            h("p.hero-sub.hero-in", { style: "--i:3" }, "Book in seconds. Change plans in the chat."),
             h("div.hero-cta.hero-in", { style: "--i:4" },
               inApp
                 ? h("a.btn.light.big", { href: "#join", "data-focus": "join" }, "Add your restaurant")
                 : h("a.btn.light.big", { href: "#demo", "data-focus": "demo" }, "See a sample restaurant"),
               inApp
-                ? h("a.text-link.on-night", { href: "#demo" }, "See a sample", h("span.arrow", { "aria-hidden": "true" }, "→"))
-                : h("a.text-link.on-night", { href: "#r=0", "data-focus": "test" }, "The test restaurant", h("span.arrow", { "aria-hidden": "true" }, "→")),
+                ? h("a.text-link.on-night.hero-second", { href: "#demo" }, "See a sample", h("span.arrow", { "aria-hidden": "true" }, "→"))
+                : h("a.text-link.on-night.hero-second", { href: "#r=0", "data-focus": "test" }, "The test restaurant", h("span.arrow", { "aria-hidden": "true" }, "→")),
             ),
           ),
           h("p.hero-scroll", { "aria-hidden": "true" }, h("span"), "Scroll"),
@@ -45,7 +45,7 @@ export class HomeScreen {
 
         // 2. The product, rising over the photograph's edge.
         h("section.showcase", { "aria-label": "The product" },
-          h("figure.shot.shot-book", r(0),
+          h("figure.shot.shot-book.shot-in",
             h("img", { src: "./hero/book-phone.webp", width: "780", height: "1688", loading: "eager", alt: "Booking a table at the sample restaurant on a phone: Cevichería Marisol's photo at the top, party of 4, Saturday 19 December, 8:00 PM, and a Book button at the bottom" })),
           h("div.showcase-words", r(1),
             h("p.kicker", "For guests"),
@@ -58,9 +58,9 @@ export class HomeScreen {
 
         // 3. Four promises, as an editorial list rather than four boxes.
         h("section#how.promises", { "aria-labelledby": "how-title" },
-          h("h2#how-title.display-2", r(0), "One book for the whole night, ", h("em", "and a chat for every guest.")),
+          h("h2#how-title.display-2", r(0), "One book for the whole night, and a chat for every guest."),
           h("ol.points",
-            point(1, "Never double-booked.", "Online and phone bookings go in the same book, and each party gets the smallest table that fits."),
+            point(1, "Never double‑booked.", "Online and phone bookings go in the same book, and each party gets the smallest table that fits."),
             point(2, "Guests sort out their own changes.", "Moving the time, adding a chair or running late happens in their chat. You see it in yours."),
             point(3, "Names stay between you and them.", "Guests' names, phone numbers and messages are sealed so only the guest and the restaurant can read them."),
             point(4, "Deposits only when you want them.", "Off by default. Turn them on for big tables, and guests get them back when they arrive."),

@@ -169,6 +169,133 @@ She asked for "a restaurant table reservation platform for any restaurant which 
 
 Verdict: not yet: gates 4, 5 and 6 fail; toy tests 4 and 8 fail; robustness 2 and app integration 2; no score reaches 4.
 
+## Design review
+
+Gate 8 (docs/design-standard.md). Each round is a fresh general-purpose subagent given the "Design review prompt" in docs/review-prompt.md, the CI screenshots and motion filmstrips, and DESIGN.md. Its words are pasted as written, newest first; headings demoted to fit this file.
+
+Builder's note on round 1 (not the reviewer's words): the screenshots it was given came from CI run 50420620056 (commit 6e3d823), whose `public/hero/` still held the 1.1 "linen and wine" product shots; the new shots of the redesign landed in 4c2ae2a, after it was started. Everything else it judged is the redesign as built.
+
+### Round 1, 19 Dec 2026 (fresh reviewer, failed)
+
+#### Design review: Reserved (2026-12-18-reserved), rebuild of 19 Dec 2026
+
+##### Step 1: First impression (before reading the team's notes)
+
+**The idea in one sentence:** a restaurant booking tool dressed as a restaurant's own website. There's a warm photograph at the top, Cormorant in big italic turns, bone paper below, and the booking card raised over the photo's lower edge.
+
+**Would I mistake it for a template, or for another product?** Partly. The guest booking page (`demo-guest`) reads as a competent Resy or Airbnb cousin: the name sits large over the food, and a raised card overlaps the cover. The home page reads as a premium Squarespace restaurant template wrapped around the old daily-site stack:
+- the phone hero is still eyebrow, serif headline, sentence, pill button, text link, then a tilted screenshot, now over a photograph;
+- the desktop middle sections ("One book for the whole night", "Plans change") are a serif statement on the left beside a hairline grid or a white card on the right, with large empty columns.
+
+**Single weakest screen: the owner's "Saturday night" plan on a phone** (`demo-plan-phone-*`, `hero-demo-plan.png`). This screen is meant to show the restaurant's night at a glance, and it doesn't.
+- **Wrong first screen.** At 8:10 PM, mid-service, the first screen is the guest-facing ceviche cover again. On the phone it is a 250px crop of petals with no plate.
+- **Defaults and clipping.** A native `<select>` with the browser's chevron. The tabs clip off the right edge ("Link and setti…").
+- **Wrong order.** A plain time list comes before the plan. The lanes chart, the screen's whole idea, starts about two screens down.
+- **Defects in the chart:**
+  - Cormorant's old-style figures 3, 5, 7 and 9 hang into the "2 seats" line beneath them.
+  - The 8:10 PM pill covers the "8 PM" axis label.
+  - Bar labels are cut mid-word ("amila's group", "Méndez") with no fade.
+  - The legend's "Now" drops onto a line of its own with a clipped marker.
+  - The 2x capture shows list text bleeding through the translucent header.
+
+The join form (native black checkboxes, browser selects, a stack of white cards and no image) is a close second.
+
+**Other things I noticed before reading the notes:**
+- **The home page's product shots are out of date.** The tilted cards in the hero and the night band show an older UI: burgundy selections, a heavier didone display face, pill time chips five across, a list view where the copy promises "lanes". The live product is ink and brass, Cormorant, and a three-column time grid. I confirmed it: `public/hero/*.webp` are leftover captures from the 1.1 "linen and wine" build. The page's most important product image contradicts the product.
+- **On the phone, the sticky Book bar covers the Day row on first load** (`demo-guest-phone-*`, `hero-demo-guest.png`). The selected day (Sat 19) isn't visible: grey slivers of tiles peek out above and below the bar.
+- **Edges and clipping:**
+  - The day strip bleeds past the card's 40px padding, so "Fri 18" is cut on the left.
+  - The step chips in the sample bar are scrolled so the active chip ("2 Booked") is cut by the screen edge.
+  - In the home night band, the tilted card's content spills past its rounded corner: a "Seated" badge and "Ana" stick out at the bottom right.
+- **Desktop dead space:**
+  - In the "Plans change" band, the left column is empty for about 450px under three lines of copy.
+  - On the desktop guest page, the right column is empty for about 800px under "After you book".
+  - On desktop after booking, the reservation, the signature moment, sits in the secondary right column. "Book another table" takes the primary left column.
+  - The booked card has both a "Cancel" link and a "Cancel booking" button.
+- **Typography slips.** On desktop, "Never double- / booked." is hyphen-broken across lines. In the 2x2 promise grid, body copy starts at different heights in neighbouring columns.
+- **The book sheet** (`demo-book-sheet`) is a plain Inter key-value receipt. The bold first value ("Saturday 19 Dec, 8:00 PM (EST)") sits beside regular weights in the other rows. There is no photograph and no sense of an object.
+- **The broken-link page** is a text box closed off by a brass rule that ends in mid-air at the bottom edge, with nothing visual on it.
+
+**What works:**
+- The desktop home hero headline: Cormorant at about 100px, with the italic turn on "its own conversation."
+- The ceviche cover on the guest page.
+- The seal ("Held for you · Reserved"). In the booked filmstrip its ring draws and the check lands between 600 and 1200ms, and it is the one ownable detail in the product.
+- Dark mode is genuinely lit: espresso surfaces step up, and the photographs keep their grade.
+
+##### Step 2: Do they deliver what DESIGN.md says?
+
+| Claim | Delivered? |
+|---|---|
+| Concept "Before service": the restaurant at its best moment, waiting | **Half.** It shows on the home hero (a terrace at night) and on the guest cover. It is absent from the owner's plan, the join form, the book sheet and the broken-link page, which are plain forms on bone. |
+| "The card over the picture" as the ownable move | **Yes on the guest page, undermined on home.** The home card is an out-of-date picture, not the product. On the owner's plan the photo has no reason to be there. |
+| Home first screen "24 words above the fold" | **No.** The eyebrow (4), headline (5) and sentence (16, not the 14 claimed) come to 25. The button (4) and text link (3) bring it to 32, and the nav makes 35. About 30 more words are legible on the tilted card above the 844px fold. |
+| Avoid the template (eyebrow, serif headline, paragraph, two pills, screenshot in a frame) | **No.** That is exactly the phone hero's structure, with the paragraph shortened and a photograph behind it. |
+| "Not one accent on cream" | **No.** The tokens say "brass is the only accent". Everything below the photographs is bone plus ink plus brass kickers and numerals. |
+| Hero assembly 560 to 900ms, 95ms apart | **Over time and in the wrong order.** In `motion-home`, the product card is already up at 150ms, before the eyebrow (300ms) and the headline (about 600ms). The buttons only land by 1200ms. The standard asks for under 900ms in total, with the primary element first. |
+| Photo settle, page entrance, seal stamp | **Yes.** The photo settles out of its blur. The seal stamps and draws its ring and check in `motion-demo-booked` (600 to 1200ms). |
+| Plan bars draw in from the left | **Unseen on a phone.** The bars sit below the time list, so the filmstrip shows only a cross-fade of the list. |
+| Selection glide and Book label roll | **Can't be verified from the stills.** The code is there (`src/ui/motion.ts`). DESIGN.md admits "the guest's screen re-renders on every tap" and replays the motion from remembered positions. That is the pattern the standard calls out by name (Reserved 1.1), patched with a FLIP rather than fixed. |
+| Imagery: night, warm, no people, one shoot per restaurant | **Mostly.** The terrace is a generic, soft bokeh restaurant shot. The ceviche is strong but brighter and cooler (white bowl, grey-teal glaze) than the night terrace. The candle table is used only as a dimmed band. |
+| Type details: tabular figures, small caps, italic second lines | **Mostly.** Tabular figures and spaced caps are there. The old-style Cormorant figures on the plan collide, and the italic turn becomes a tic (every heading does it). |
+
+##### Step 3: Hard fails (standard section 6)
+
+1. **Banned first screen, or 30+ words above the fold on a phone: yes.** The phone hero is the banned structure (eyebrow, serif headline, sentence, pill plus link, tilted screenshot) over a photo. It carries 32 words of copy excluding the nav, 35 with it, plus about 30 readable words on the screenshot card.
+2. **No photography or illustration: no.** There are four Pexels photographs, credited.
+3. **Nothing animates on load or on the main interaction: no.** There is an entrance, a photo settle and a seal stamp. Caveat: the guest screen still rebuilds on every tap and replays motion afterwards.
+4. **A value section of equal bordered cards: no, narrowly.** It is a numbered list with hairline rules. On desktop it becomes a 2x2 grid of equal blocks, which is close.
+5. **One accent on cream: yes.** Below every photograph and night band, the guest form, booked view, plan, join form, sheet and broken-link page are bone and ink with a single brass accent (the tokens say so). The out-of-date home screenshots add a burgundy the system doesn't have.
+6. **Stock that doesn't belong together, or a phone crop that's a sliver: no, narrowly.** The terrace and the ceviche aren't one shoot, but they hold together as warm and low-lit. On the owner's plan, the phone cover is a petal fragment.
+7. **A screen I'd call a template: yes.** The join form is native checkboxes and selects in stacked white cards with no image. The broken-link page is a text box. The desktop home middle sections read as a generic restaurant template.
+
+##### Step 4: Scores
+
+| Design criterion | Score | Evidence |
+|---|---|---|
+| Concept and art direction | 3 | "Before service" lives on the home hero and the guest cover. The owner's plan, sheet, join form and error page show no trace of it, and on the owner side the ceviche is filler. |
+| Composition and layout | 3 | The guest page's card over the cover works. The phone hero is the old stack. Desktop has empty columns (the "Plans change" left column, the guest page's right column). The booked desktop view puts "Book another table" ahead of the reservation. The sticky bar covers the Day row. |
+| Typography | 3 | The desktop hero at about 100px Cormorant is good. Old-style figures collide on the plan, "double-/booked" breaks, notes run at 12 to 13px Inter, and the product shots use a different typeface from the site. |
+| Colour and tone | 3 | Dark mode is lit, not inverted, and there are photos and one night band. Every working surface is bone plus ink plus one brass accent, and the home screenshots add an off-system burgundy. |
+| Imagery | 3 | The ceviche is art-directed and cropped tall for the phone. The terrace is generic soft bokeh. The cover is pasted onto the owner's screen with no purpose, and the home "product photography" is out of date. |
+| Motion | 3 | The photo settle and the seal stamp (ring and check drawing between 600 and 1200ms) are real. The home entrance is out of order and runs to about 1.2s. The plan's lane draw happens off-screen on a phone. Selections are replayed after a full re-render. |
+| Craft and polish | 2 | Out-of-date hero screenshots; the sticky bar over the Day row; the clipped day strip, step chip and tabs; a badge spilling from the tilted card; native selects and checkboxes; colliding numerals; the orphaned "Now" in the legend; two cancel actions. |
+| Distinctiveness | 3 | The seal is ownable. Everything else could swap logos with a Squarespace restaurant theme or a weaker Resy. |
+
+##### Step 5: The five changes that would help most, in order
+
+1. **Replace the home page's product shots with the real, current product.**
+   - Delete `public/hero/book-phone.webp` and `plan-desktop.webp`, and capture fresh 2x shots of the current ink-and-brass UI cropped to the moment: the party row with 4 selected, the time grid with 8:00 selected, and the Book bar reading "Book Sat 19 Dec, 8:00 PM for 4".
+   - Better still, render a live, non-interactive DOM fragment of the real card so it can never go stale again.
+   - Clip its contents to the card's radius so nothing spills.
+   - In the night band, show the lanes chart with the brass now line, which the copy ("every table is a lane") promises, not the list.
+   - Why: the hero's proof currently contradicts the product's colour, type and layout.
+2. **Recompose the phone home hero to 20 words or fewer, and re-choreograph it.**
+   - Remove the eyebrow and the "The test restaurant" link, and cut the sentence to 8 words or fewer.
+   - Set the headline larger, with the display at 3x body or more on the phone.
+   - Keep one bone button, and let the product card enter last.
+   - Order: photo settle, then headline line 1 and line 2 at a 60ms stagger, then the button, then the card rising from 40px. Everything lands by 900ms.
+   - Why: hard fail 1. The hero should lead with the photograph and one line, not a stack.
+3. **Make the owner's "Saturday night" a night screen.**
+   - Drop the ceviche cover on the restaurant's side and replace it with a 64px espresso bar showing the name and "8:10 PM · 7 seated · 1 late" in tabular brass.
+   - Put the lanes chart first on the phone, full width, with a sticky table column and horizontal scroll that opens at "now".
+   - Set table numbers with `font-variant-numeric: lining-nums`, so they don't collide.
+   - Move the 8:10 pill so it doesn't hide the "8 PM" axis label, and fade truncated bar labels.
+   - Replace the native day `<select>` with a designed ‹ Today, Sat 19 Dec › stepper, and put the time list under it.
+   - Render this screen dark in both themes, the "dining room after nine", which also breaks the cream-plus-one-accent pattern.
+4. **Fix the guest page's layout and give the booked state its weight.**
+   - Hide the sticky Book bar until a time is chosen, or reserve its height so the Day row is never covered.
+   - Give the day strip `scroll-padding-inline` and matching inset so the first tile sits on the card's padding.
+   - Scroll the step chips so the active one is fully in view.
+   - On desktop after booking, put the reservation card, with its seal, in the primary left column at display size. Reduce "Book another table" to a link, and keep one Cancel.
+   - Make the book sheet a ticket: the time in Cormorant at `--t-xl`, a perforated edge, and a thumbnail of the cover.
+5. **Design the leftover default screens and controls.**
+   - Join form: replace the native checkboxes and selects with a Mon to Sun strip of day tiles, using the same sliding ink fill as the guest chips, and paired time steppers.
+   - Put the terrace photo behind the join form's header.
+   - Give the broken-link page an image (the candle-table photo, dimmed) and remove its stray bottom rule.
+   - Why: these are the screens I'd call templates (hard fail 7), and they are where "nothing default" (craft) is lost.
+
+Verdict: fail: hard fails 1 (30+ words and the banned stack on the phone hero), 5 (one accent on cream on every working screen) and 7 (join form and broken-link page read as a template); concept, composition, typography, colour, imagery, motion and distinctiveness score 3 and craft and polish 2, all under 4.
+
 ## In-app proof
 
 `proof/app-chat.png`: the owner's capture from the Polkadot app on Android, 18 Dec 2026 at 21:16 Malta time (20:16 UTC), with the worker added under Settings → Debug menu → Product bots. The owner had added their own restaurant, The Pub, and booked it by text in its chat: "table for 1 Monday 7pm" got "The Pub isn't open for bookings on Mon 21 Dec" with its hours; "table for 2 Tuesday 7:30pm" got "7:30 PM Tue 22 Dec is free for 2" with four numbered times; "1" got "Approve it in the Polkadot app", and the booking went through the app's approval.

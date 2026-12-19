@@ -373,7 +373,7 @@ html { scroll-padding-bottom: 6rem; }
    ===================================================================================== */
 
 :root { --line-control: oklch(60% 0.012 60); --gutter: clamp(20px, 4vw, 40px); --wrap: 1240px; }
-:root[data-theme="dark"] { --line-control: oklch(58% 0.012 70); }
+:root[data-theme="dark"], body.night, .night-scope { --line-control: oklch(58% 0.012 70); }
 body { background: var(--bg); color: var(--fg); font-family: var(--text); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.02; text-wrap: balance; }
 h1 em, h2 em, .display-2 em { font-weight: 500; font-style: italic; letter-spacing: -0.015em; }
@@ -481,8 +481,9 @@ main.page-in > :not(.home) { animation: page-in var(--dur-4) var(--ease-out) bot
 .hero-title em { color: var(--brass-200); font-weight: 500; }
 .hero-sub { font-size: 1.0625rem; line-height: 1.55; color: var(--on-night-2); max-width: 27em; }
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s6); margin-top: var(--s2); }
-.hero-in { opacity: 0; animation: rise var(--dur-4) var(--ease-out) forwards; animation-delay: calc(260ms + var(--i, 0) * 95ms); }
-.hero-title .hero-in { animation-duration: 900ms; }
+.hero-in { opacity: 0; animation: rise 520ms var(--ease-out) forwards; animation-delay: calc(120ms + var(--i, 0) * 60ms); }
+.shot-in { opacity: 0; animation: rise-far 440ms var(--ease-out) 460ms forwards; }
+@keyframes rise-far { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 .hero-scroll { display: none; }
 @media (min-width: 960px) {
   .hero { min-height: max(680px, 100svh); }
@@ -693,3 +694,90 @@ main.page-in > :not(.home) { animation: page-in var(--dur-4) var(--ease-out) bot
 .chips.party .chip { flex: none; }
 @media (min-width: 960px) { .chips.party { margin: 0; padding: 2px 0; flex-wrap: wrap; overflow: visible; } }
 .guest-cols .mine > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* =====================================================================================
+   Design review round 1 fixes (19 Dec 2026). REVIEW.md, "Design review".
+   ===================================================================================== */
+
+/* the phone hero: one line, one sentence, one button; the product card arrives last */
+@media (max-width: 719px) {
+  .hero .kicker, .hero-second { display: none; }
+  .hero-title { font-size: clamp(3.4rem, 2.4rem + 4vw, 4rem); }
+  .hero-inner { gap: var(--s4); }
+}
+.shot img { clip-path: inset(0 round 30px); }
+
+/* the restaurant's own side: the room after nine, in both themes */
+body.night { background: var(--bg); color: var(--fg); }
+body.night .top { background: color-mix(in oklch, var(--bg) 86%, transparent); }
+.owner-bar { min-height: 0; background: linear-gradient(180deg, var(--night) 0%, var(--bg) 100%); }
+.owner-bar::after { display: none; }
+.owner-bar .r-title { padding: var(--s10) var(--gutter) var(--s6); gap: 6px; }
+.owner-bar h1 { font-size: var(--t-xl); }
+.owner-now { font: 600 var(--t-s)/1.3 var(--text); color: var(--brass-400); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+body.night .plan { background: var(--surface); border-color: var(--line); }
+body.night .bar { background: var(--surface-2); border-color: var(--fg-2); }
+body.night .bar.s-arrived { background: var(--success-wash); border-color: var(--success); }
+@media (max-width: 719px) { .by-table { order: 1; } .by-time { order: 2; } }
+.lane-label strong, .pi-time, .day-n, .booking-when, .num { font-variant-numeric: lining-nums tabular-nums; }
+.lane-label { line-height: 1.15; gap: 2px; }
+.lane-label::after { content: ""; position: absolute; top: 0; bottom: 0; right: -14px; width: 14px; background: linear-gradient(90deg, var(--surface), transparent); pointer-events: none; }
+.plan-key li { white-space: nowrap; }
+.plan-key .k-now { width: 10px; height: 10px; border-radius: 50%; }
+.day-step { display: inline-flex; align-items: center; gap: 4px; }
+.step-btn { border: 1px solid var(--line-control); font-size: 22px; color: var(--fg); }
+.tabs { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+@media (min-width: 720px) { .tabs { -webkit-mask-image: none; mask-image: none; } }
+
+/* selects and checkboxes, designed rather than the browser's */
+select { appearance: none; -webkit-appearance: none; padding-right: 2.4rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23887766' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; font-weight: 500; }
+input[type="checkbox"] { appearance: none; -webkit-appearance: none; display: inline-grid; place-items: center; width: 22px; height: 22px; min-width: 22px; min-height: 0; padding: 0; border: 1.5px solid var(--line-control); border-radius: 7px; background: var(--surface); transition: background-color var(--dur-2), border-color var(--dur-2); cursor: pointer; }
+input[type="checkbox"]::after { content: ""; width: 10px; height: 6px; margin-top: -3px; border-left: 2px solid var(--on-accent); border-bottom: 2px solid var(--on-accent); transform: rotate(-45deg) scale(0.4); opacity: 0; transition: transform var(--dur-2) var(--ease-spring), opacity var(--dur-1); }
+input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+input[type="checkbox"]:checked::after { opacity: 1; transform: rotate(-45deg) scale(1); }
+
+/* the join form and the broken link get the room's photographs */
+.join-head { position: relative; isolation: isolate; margin: calc(-1 * var(--s5)) calc(-1 * var(--gutter)) 0; padding: var(--s24) var(--gutter) var(--s10); color: var(--on-night); border-radius: 0 0 28px 28px; overflow: hidden; }
+.join-photo { position: absolute; inset: 0; z-index: -2; }
+.join-head::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--scrim); }
+.join-head .eyebrow { color: var(--brass-200); }
+.join-head .lede { color: var(--on-night-2); }
+@media (min-width: 800px) { .join-head { margin-inline: 0; border-radius: 28px; } }
+.error-page.with-photo { position: relative; isolation: isolate; min-height: 72svh; margin-top: var(--s4); padding: var(--s16) var(--gutter); border-radius: 28px; overflow: hidden; color: var(--on-night); }
+.error-photo { position: absolute; inset: 0; z-index: -2; }
+.error-photo img { filter: blur(6px) brightness(0.7); transform: scale(1.06); }
+.error-page.with-photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, oklch(11% 0.01 55 / 0.55), oklch(11% 0.01 55 / 0.85)); }
+.error-page.with-photo .eyebrow { color: var(--brass-200); }
+.error-page.with-photo p { color: var(--on-night-2); max-width: 34em; }
+.error-page.with-photo .btn.primary { --b: var(--on-night); --f: var(--esp-950); --bd: var(--on-night); }
+.error-page.with-photo .btn.quiet { color: var(--on-night); }
+
+/* the guest page: a shorter cover on phones so the day row sits above the Book bar; the bar reads as a dock */
+@media (max-width: 719px) { .r-cover { min-height: clamp(300px, 42svh, 420px); } .r-title { padding-bottom: calc(var(--s12) + var(--s4)); } }
+.book-bar { background: var(--surface); box-shadow: 0 -1px 0 var(--line), 0 -16px 24px -12px oklch(18% 0.01 55 / 0.18); }
+@media (min-width: 960px) { .book-bar { box-shadow: none; } }
+.book .days { scroll-padding-inline: var(--s5); }
+
+/* a reservation is a dark ticket with a brass seal, in both themes */
+.booking.night-scope { background: var(--surface); color: var(--fg); box-shadow: var(--shadow-3); }
+.booking.night-scope .seal { color: var(--brass-400); }
+.booking.night-scope.s-arrived .seal { color: var(--success-text); }
+.booking.night-scope .booking-acts { border-top-color: oklch(100% 0 0 / 0.25); }
+.bubble-note { font-size: var(--t-xs); color: var(--fg-muted); }
+
+/* on desktop, once booked, the reservation takes the main column */
+@media (min-width: 960px) {
+  .guest-cols:has(> .mine) > .mine { grid-column: 1; grid-row: 1; }
+  .guest-cols:has(> .mine) > .book { grid-column: 2; grid-row: 1; }
+  .guest-cols:has(> .mine) .booking-when { font-size: var(--t-xl); }
+}
+
+/* the review sheet before booking reads as a ticket */
+.sheet-row.strong { display: block; padding: var(--s3) 0 var(--s4); border-bottom: 1px dashed var(--line-strong); }
+.sheet-row.strong dt { font: 600 0.6875rem/1.2 var(--text); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
+.sheet-row.strong dd { font: 600 var(--t-xl)/1.02 var(--display); letter-spacing: -0.025em; font-variant-numeric: lining-nums; margin-top: 6px; }
+
+/* promises on desktop: titles take two lines so the words line up */
+@media (min-width: 840px) { .point h3 { min-height: 2.2em; } }
+
+@media (prefers-reduced-motion: reduce) { .shot-in { opacity: 1 !important; animation: none !important; } input[type="checkbox"]::after { transition: none; } }

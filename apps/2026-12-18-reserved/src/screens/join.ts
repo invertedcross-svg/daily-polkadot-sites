@@ -2,6 +2,7 @@
 // It opens with the account you're signed in with, which owns it, can see its bookings and gets
 // any deposits kept. Deposits are off unless you turn them on.
 
+import { photo } from "../ui/photo.ts";
 import { h, replace, toast } from "../ui/dom.ts";
 import { openSheet } from "../ui/sheet.ts";
 import { DAY_NAMES, encodeWeek, hoursText, minuteLabel, validZone, type Week } from "../domain/schedule.ts";
@@ -137,6 +138,7 @@ export class JoinScreen {
     replace(this.main,
       h("section.page.join",
         h("header.join-head",
+          photo("terrace-night", { eager: true, decorative: true, sizes: "100vw", className: "join-photo" }),
           h("p.eyebrow", "For restaurants"),
           h("h1", "Take bookings in a few minutes"),
           h("p.lede", "Fill this in once. You get a booking link to share, one list of every booking, and a chat that tells you as they come in. No monthly fee, no fee per guest."),

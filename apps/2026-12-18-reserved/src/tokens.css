@@ -124,7 +124,9 @@
   --base: var(--dur-3);
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+/* the room after nine, in both themes: the restaurant's own screens and a reservation card */
+body.night, .night-scope {
   color-scheme: dark;
   --bg: var(--esp-950);
   --surface: oklch(19% 0.012 55);
