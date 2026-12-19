@@ -175,6 +175,64 @@ Gate 8 (docs/design-standard.md). Each round is a fresh general-purpose subagent
 
 Builder's note on round 1 (not the reviewer's words): the screenshots it was given came from CI run 50420620056 (commit 6e3d823), whose `public/hero/` still held the 1.1 "linen and wine" product shots; the new shots of the redesign landed in 4c2ae2a, after it was started. Everything else it judged is the redesign as built.
 
+### Round 4, 19 Dec 2026 (fresh reviewer, failed; a round past the recipe's three, at the owner's request)
+
+Screenshots from CI on commit dca23fb, after the round 3 fixes: craft (link styling, edge fades, label style, full-bleed photos), night from the first frame on owner routes, one photo grade with grain, phone bookings as dashed bars in the lanes, the home page's middle alternating bone, night and brass, the desktop ticket spread into booking and chat. Craft rose from 2 to 3; a new hard fail 7 names the home page's middle. The reviewer's words are as written; some of its bullet lists are run together into sentences to fit.
+
+#### Design review: Reserved (2026-12-18), the "Before service" rebuild
+
+#### Step 1: First impression (before reading the team's notes)
+
+**What the idea is, in one sentence:** a restaurant at night in warm, shallow-focus photographs, with the booking shown as a small ink-on-bone card raised over the picture, and a brass seal to say the table is held.
+
+**Would I mistake it for a template or for another product?** Not for an earlier daily site. The night photography, the lane plan and the seal put real distance between them. But I could easily mistake it for a Framer or Squarespace "premium hospitality" theme, or for a Resy marketing page. The pieces are the most common ones in luxury restaurant web design: Cormorant italics over Inter, a warm bokeh photo, a tilted device shot on the right, and brass eyebrows in spaced capitals. The desktop first screen is the SaaS hero (headline and one button on the left, a tilted product shot on the right) with a restaurant photo behind it. Below the hero, the home page runs one formula four times: an eyebrow in spaced brass capitals; a Cormorant headline whose second half turns italic; two or three lines of Inter; a product picture. The sections are "For guests / Pick a time. *That's the booking.*", "One book for the whole night, *and a chat…*", "In the Polkadot app's chats / Plans change. *Just say so.*" and "For restaurants / Tonight, *at a glance.*". It's a well-dressed kit, not a composition.
+
+**Weakest screen: demo-phone (the owner adding phone bookings, on a phone).** This screen exists to show the new bookings landing in the plan as dashed brass bars. On a phone the grid opens on 5 PM to 7 PM, so both new bookings (7:30 and 8:30) fall off the right edge: the dashed bar reads "Jorg"; the others are cut to "Ana", "Sofía Ménde" and "Camila's"; the 12 lanes are almost empty and take about 700px of the screen; the form below is hairline rows numbered with Cormorant oldstyle figures, so "01" reads as "O1". The one thing the screen is for can't be seen. A close second is the desktop home section "Pick a time". It is a soft, resampled, tilted PNG of the ticket whose bottom third is empty bone. The cover photo is cut off at its top, and the left column is half empty.
+
+#### Step 2: The team's intent against what shipped
+
+- **Card over the picture: delivered on the restaurant page.** On the phone guest page the booking card rises 48px over the ceviche cover, and that is the best screen in the product. On desktop it is muddled. The ceviche hero is cut by the band edge, and a second photo (glasses by candlelight) sits right under it in a different light. The left edges don't agree: logo at 44px, sample strip at 96, name at 96, card at 120.
+- **"Before service" is not what the pictures say.** The home hero is a terrace with people blurred in the background, not a room waiting for guests. More importantly, the headline's idea, "Every table, *its own conversation*", never becomes a visual idea: on the home page the chat is a beautiful serif transcript on a brass band; in the product (demo-booked) the same chat is grey Inter bubbles in rounded rectangles that could come from any chat kit. The two halves disagree about what the product looks like.
+- **Alternating bands: delivered in light mode only.** In dark mode, "Pick a time" and the promises section merge into one unbroken black stretch, and the brass tone band turns a muddy brown.
+- **Imagery "in one grade": partly.** The terrace, the candle table and the kitchen pass share tungsten light. The ceviche is a flash-lit studio product shot: hard light, a cool blue plate, black seamless. Warming it in CSS doesn't make it the same night. On the desktop guest page the two shoots touch.
+- **Motion: mostly delivered.** The seal stamps and draws its ring and check, and the home and guest pages assemble by 600ms. The plan breaks the team's own budget: bars arrive at about 1200ms and the now pill at about 2000ms, against the standard's 900ms total. The guest's screen re-renders on every tap, and the glide is rebuilt after each render; the standard's rule says to update in place. The glide also animates `width` and `height`, not transform only.
+- **Hidden debt.** `style.css` is the old "linen and wine" layer (about lines 1 to 376) with the new art direction layered over it. The old tokens are still referenced, which is how small defaults leak through.
+
+#### Step 3: Hard fails (standard, section 6)
+
+| # | Hard fail | Applies? | Evidence |
+|---|---|---|---|
+| 1 | Banned first screen, or 30+ words above the fold on a phone | No | The phone home has about 20 words, no eyebrow and no second pill. |
+| 2 | No photography or illustration | No | Five Pexels photos, credited, plus a drawn table illustration on the join form. |
+| 3 | Nothing animates on load or on the main interaction, or it rebuilds without a transition | No | The home hero assembles, the guest card rises, the seal lands; a glide, label roll and pop run after each re-render. |
+| 4 | A value section of equal bordered cards | No | The promises are a numbered list with hairlines; on desktop a 2×2 grid without borders. |
+| 5 | One accent on cream, again | No | Night photography, a night band, a brass tone band and the dark owner side give real tonal range. |
+| 6 | Stock that doesn't belong together, or a sliver crop on the phone | No (borderline) | Phone crops are tall and readable. The flash-lit ceviche is a different shoot, and it shows on the desktop guest page. |
+| 7 | A screen I'd call a template | Yes | The home page middle on desktop and phone: four sections from one kit (brass eyebrow, Cormorant headline with an italic second half, 2 to 3 lines of Inter, a product picture), each in a two-column split whose text column is half empty. |
+
+#### Step 4: Scores
+
+| Design criterion | Score | Evidence |
+|---|---|---|
+| Concept and art direction | 3 | "Before service" is a mood, not an idea about the subject. The headline's idea exists only in the home page's serif transcript; inside the product the chat is generic grey Inter bubbles. The seal and the lane plan are the only ownable ideas. |
+| Composition and layout | 3 | The phone home hero and the phone guest page are strong. Desktop sections have large voids. Product shots are tilted in the stock SaaS way. Left edges disagree (44, 96 and 120px). The desktop plan's "By time" list is one 1040px column packed to the left. |
+| Typography | 4 | The desktop hero, the ticket's time in large Cormorant, spaced small capitals and Cormorant numerals on the plan are well made. Against it: the italic turn on every headline is a tic; the plan header breaks "· 1 / running late"; "01" reads as "O1" in the phone bookings form; the product screens are mostly flat 13 to 15px Inter. |
+| Colour and tone | 3 | There are ramps and night moments, but dark mode is not lit: home sections 2 and 3 fuse into one black, the brass band goes to mud brown, and the owner side is the same in both themes. The sage "seated" green is dull against espresso. |
+| Imagery | 3 | Good choices for the terrace, candle table and kitchen pass. The ceviche is studio flash and reads as a different shoot, and on desktop it is cut by the band and stacked against the candle photo. The book sheet, the booked screen below its cover, and the plan below its header carry no imagery. |
+| Motion | 4 | Choreographed entrances that settle by 600ms, a photo settle from a blurred placeholder, and a seal that stamps and draws are real and on spec. The plan holds back its data: bars at 1200ms, now pill at 2000ms, past the 900ms budget. |
+| Craft and polish | 3 | The step strip clips the active "2 Booked" pill; the owner tabs are cut to "Link and setti"; phone bookings bars are clipped; the home product shots are soft from rotation; the ticket shot has a dead empty foot; the footer rule is inset 20px against 60px content; two CSS layers are stacked; the glide animates width and height. |
+| Distinctiveness | 3 | Unlike earlier daily sites, but interchangeable with a Resy marketing page or a Framer restaurant theme. Only the seal and the lane plan are its own. |
+
+#### Step 5: The five changes that would do most for the design, in order
+
+1. **Rebuild the home page middle as compositions, not four copies of the same kit.** "Pick a time": a full-bleed photo with the live booking card raised over its lower edge at 1:1, no eyebrow, the headline over the photo. Promises: one large statement across the full width, then a single horizontal numbered row with the kitchen pass as a full-bleed band behind it. "Plans change": the transcript itself as the section, full width and large, with the paragraph as a caption. At most one eyebrow on the page, and the italic second half only in the hero.
+2. **Make "its own conversation" the visual signature inside the product.** Redesign the chat on the booked screen in the language of the home transcript: guest lines in Cormorant italic, right-aligned, no bubble; the restaurant's lines in ink on bone behind a hairline with the brass label; choices as the same pill chips; date dividers as rules. Keep the staggered arrival. Join the ticket and the chat as one torn-stub object, with the seal at the join.
+3. **Fix the owner's phone screens so the data is there at once and in view.** Open the lanes with "now" a third of the way in, a 6 to 10 PM window at about 64px an hour, scroll-snap and edge fades; bars in 150 to 600ms, now pill by 500ms. Split the plan header into a large "8:10 PM" plus one nowrap row of metrics. In phone bookings, scroll the grid to each new dashed bar as it is typed; lining figures for the row numbers.
+4. **Get the photography to one shoot.** Replace the ceviche with a shot in ambient tungsten light on wood. One photo per screen on desktop. Give the book sheet and the booked screen a photographic moment. Check every crop on desktop.
+5. **A craft and dark-mode pass.** Re-tune the dark bands so the rhythm survives; give the owner side a lit variant in the light theme; inset the active step pill and fade the tabs; one column line for logo, sample strip, name and card on desktop; product shots unrotated or rendered at 2x before rotating; delete the dead "linen and wine" layer; update the guest screen in place so the glide is transform-only.
+
+Verdict: fail: hard fail 7 (the home page middle is one eyebrow, italic-turn headline, paragraph and screenshot kit repeated four times); criteria under 4: concept and art direction 3, composition and layout 3, colour and tone 3, imagery 3, craft and polish 3, distinctiveness 3.
+
 ### Round 3, 19 Dec 2026 (fresh reviewer, failed; the last round the recipe allows)
 
 Screenshots from CI on commit 7c6f95d, after the round 2 fixes: night-shot ceviche and the kitchen pass, the plan's sticky names, late ribbon and now sweep, the entrance carried across re-renders, the desktop hero with the product in the photograph, the ticket owning the screen, the chat as bubbles, and the sign-up as four chapters. No hard fail applies any more; motion rose to 4.
