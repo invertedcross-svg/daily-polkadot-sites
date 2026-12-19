@@ -10,7 +10,12 @@
     "alt": "Empty tables set for dinner on a restaurant terrace at night, glasses catching warm light from the street",
     "use": "Home page hero: the moment before service, tables waiting for guests. Graded dark under the headline.",
     "focus": "62% 58%",
-    "widths": [640, 1024, 1600, 2400]
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "og": true
   },
   {
     "name": "table-candle",
@@ -23,7 +28,11 @@
     "alt": "A laid table by candlelight: wine glasses, folded napkins and a paper menu",
     "use": "Home page 'For restaurants' band, and the soft cover behind any restaurant on Paseo that has no photo of its own.",
     "focus": "50% 45%",
-    "widths": [640, 1024, 1600, 2400]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   {
     "name": "marisol-ceviche",
@@ -36,7 +45,11 @@
     "alt": "Ceviche in a glazed bowl, topped with red onion, microgreens and edible flowers",
     "use": "Cover of the sample restaurant, Cevichería Marisol, on wide screens.",
     "focus": "52% 55%",
-    "widths": [640, 1024, 1600, 2400]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   {
     "name": "marisol-ceviche-tall",
@@ -49,6 +62,10 @@
     "alt": "Ceviche in a glazed bowl seen close up, a red flower on top",
     "use": "Cover of the sample restaurant on phones, where a tall crop fills the top of the screen.",
     "focus": "50% 52%",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   }
 ]

@@ -1,5 +1,5 @@
 // Tonight's plan: one lane per table, a bar per booking, from opening to closing, and a line for
-// now. A seated table is olive, one still to come is wine, and a guest who said they're running
+// now. A seated table is sage, one still to come is ink, and a guest who said they're running
 // late gets an amber stretch at the front of the bar: how much longer the table is held for them.
 // The same bookings come as a list under it (the way a phone reads them, and a screen reader).
 
@@ -40,7 +40,8 @@ export function timeline(r: Restaurant, rows: PlanRow[], span: [number, number],
           const bar = h("button.bar", {
             type: "button",
             class: `s-${b.state}${late ? " late" : ""}`,
-            style: `left:${pct(b.start)};width:calc(${pct(endOf(b))} - ${pct(b.start)})`,
+            // --i staggers the bars' entrance across the evening, earliest first (style.css, "plan").
+            style: `left:${pct(b.start)};width:calc(${pct(endOf(b))} - ${pct(b.start)});--i:${Math.max(0, Math.round((b.start - from) / 1800))}`,
             onclick: () => pick(x),
           },
           // The name read aloud is the visible name with the rest in words around it, so a voice

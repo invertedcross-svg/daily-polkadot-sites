@@ -145,11 +145,20 @@ export async function boot(root: HTMLElement) {
       console.warn(e);
       replace(main, h("section.page.error-page", h("h1", "Something went wrong"), h("p", "This page didn't load. Reload to try again."), h("a.btn.primary", { href: "#" }, "Go to the start")));
     } finally {
+      // The new page eases in (style.css, "page"); not on refreshes inside a page.
+      main.classList.remove("page-in");
+      void main.offsetWidth;
+      main.classList.add("page-in");
+      window.setTimeout(() => main.classList.remove("page-in"), 700);
       main.removeAttribute("aria-busy");
       main.focus({ preventScroll: true });
     }
   }
 
+  // Over the home page's photograph the top bar is clear; once the page scrolls it gets a ground.
+  const onScroll = () => document.body.classList.toggle("scrolled", window.scrollY > 24);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
   window.addEventListener("hashchange", () => void route());
   await route();
   document.documentElement.classList.add("ready");

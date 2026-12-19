@@ -1,85 +1,158 @@
-/* Reserved design tokens: "linen and wine". A warm limestone page like a tablecloth, charcoal ink
-   like the booking book, one wine red for what you act on (Book, a booking bar on tonight's plan),
-   olive for a table that's seated or money that came back, and amber for a guest running late.
-   Dark mode is the dining room after nine. Colours in OKLCH. */
+/* Reserved design tokens: "Before service" (DESIGN.md, "Art direction").
+   The hour before the doors open: tables laid, candles lit, the book open by the till.
+   Bone paper and espresso ink carry the page; candlelight brass is the one accent and is used
+   sparingly (the now line, a selected detail, the seal on a held table); the night bands and
+   every photograph are graded warm and dark. Primary actions are ink on bone, bone on night.
+   Status colours are muted, never neon: sage for seated, amber for running late, ember for
+   trouble. Colours in OKLCH; each hue is a ramp. Dark mode is the dining room after nine:
+   surfaces step up in lightness, the photographs keep their grade, brass glows a little more. */
 
 :root {
   color-scheme: light;
 
-  --paper: oklch(96.8% 0.012 75);
-  --paper-2: oklch(93.2% 0.016 72);
-  --page: oklch(99.4% 0.004 75);
-  --ink: oklch(24% 0.012 50);
-  --ink-2: oklch(37% 0.014 50);
-  --ink-3: oklch(46% 0.014 50);
-  --rule: oklch(24% 0.012 50 / 0.13);
-  --rule-strong: oklch(24% 0.012 50 / 0.7);
+  /* neutrals: bone to espresso */
+  --bone-50: oklch(99.2% 0.004 80);
+  --bone-100: oklch(97.2% 0.008 80);
+  --bone-200: oklch(94.4% 0.011 78);
+  --bone-300: oklch(89.5% 0.014 76);
+  --esp-500: oklch(52% 0.014 60);
+  --esp-600: oklch(43% 0.014 58);
+  --esp-700: oklch(33% 0.014 56);
+  --esp-800: oklch(24% 0.013 55);
+  --esp-900: oklch(18.5% 0.012 55);
+  --esp-950: oklch(14.5% 0.01 55);
 
-  --wine: oklch(42% 0.13 15);
-  --wine-deep: oklch(36% 0.12 15);
-  --wine-ink: oklch(42% 0.13 15);
-  --wine-wash: oklch(94.2% 0.025 15);
-  --on-wine: oklch(98.5% 0.006 75);
-  --olive: oklch(50% 0.08 125);
-  --olive-ink: oklch(41% 0.07 125);
-  --olive-wash: oklch(94% 0.03 120);
-  --amber: oklch(72% 0.13 72);
-  --amber-ink: oklch(46% 0.09 65);
-  --amber-wash: oklch(94.5% 0.045 85);
-  --slot: oklch(91% 0.012 72);
-  --blue: oklch(52% 0.12 255);
-  --blue-ink: oklch(44% 0.12 258);
-  --err: oklch(50% 0.17 27);
-  --err-wash: oklch(94.5% 0.03 27);
+  /* candlelight brass */
+  --brass-200: oklch(92% 0.05 85);
+  --brass-400: oklch(80% 0.12 78);
+  --brass-500: oklch(72% 0.135 70);
+  --brass-600: oklch(58% 0.12 62);
+  --brass-700: oklch(47% 0.1 58);
 
-  --display: "DM Serif Display", Georgia, "Times New Roman", serif;
-  --text: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --t-xs: clamp(0.86rem, 0.85rem + 0.08vw, 0.9rem);
-  --t-s: clamp(0.93rem, 0.91rem + 0.12vw, 0.98rem);
-  --t-m: clamp(1.02rem, 0.99rem + 0.15vw, 1.1rem);
-  --t-l: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem);
-  --t-xl: clamp(2.1rem, 1.6rem + 2.2vw, 3.6rem);
+  /* the semantic tokens every site shares (RECIPE.md section 3) */
+  --bg: var(--bone-100);
+  --surface: var(--bone-50);
+  --surface-2: var(--bone-200);
+  --fg: var(--esp-900);
+  --fg-2: var(--esp-700);
+  --fg-muted: var(--esp-600);
+  --line: oklch(18.5% 0.012 55 / 0.12);
+  --line-strong: oklch(18.5% 0.012 55 / 0.5);
+  --accent: var(--esp-900);
+  --on-accent: var(--bone-50);
+  --accent-text: var(--brass-700);
+  --accent-wash: oklch(92.5% 0.02 75);
+  --brass: var(--brass-500);
+  --danger: oklch(55% 0.17 32);
+  --danger-text: oklch(47% 0.16 30);
+  --danger-wash: oklch(94.5% 0.03 32);
+  --success: oklch(56% 0.075 145);
+  --success-text: oklch(41% 0.07 145);
+  --success-wash: oklch(93.5% 0.03 140);
+  --warning: oklch(74% 0.14 72);
+  --warning-text: oklch(45% 0.1 62);
+  --warning-wash: oklch(94.5% 0.05 85);
+  --focus: oklch(52% 0.13 58);
 
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px;
-  --radius-s: 8px;
-  --radius-m: 14px;
-  --radius-l: 22px;
+  /* night bands, the cover and the footer stay dark in both themes */
+  --night: var(--esp-950);
+  --night-2: oklch(20% 0.012 55);
+  --on-night: oklch(96% 0.01 80);
+  --on-night-2: oklch(83% 0.012 78);
+  --scrim: linear-gradient(180deg, oklch(12% 0.01 55 / 0.15) 0%, oklch(12% 0.01 55 / 0.05) 35%, oklch(12% 0.01 55 / 0.72) 78%, oklch(12% 0.01 55 / 0.92) 100%);
+
+  /* older names used across the stylesheet, mapped onto the new palette */
+  --paper: var(--bg);
+  --paper-2: var(--surface-2);
+  --page: var(--surface);
+  --ink: var(--fg);
+  --ink-2: var(--fg-2);
+  --ink-3: var(--fg-muted);
+  --rule: var(--line);
+  --rule-strong: var(--line-strong);
+  --wine: var(--accent);
+  --wine-deep: var(--esp-800);
+  --wine-ink: var(--accent-text);
+  --wine-wash: var(--accent-wash);
+  --on-wine: var(--on-accent);
+  --olive: var(--success);
+  --olive-ink: var(--success-text);
+  --olive-wash: var(--success-wash);
+  --amber: var(--warning);
+  --amber-ink: var(--warning-text);
+  --amber-wash: var(--warning-wash);
+  --slot: var(--bone-300);
+  --blue: var(--focus);
+  --blue-ink: var(--accent-text);
+  --err: var(--danger);
+  --err-wash: var(--danger-wash);
+
+  /* type: Cormorant for the voice of the room, Inter Tight for everything you read and tap.
+     A 1.333 scale; the display size is 2.75x body on a phone and 6x on desktop. */
+  --display: "Cormorant", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --text: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --t-xs: 0.8125rem;
+  --t-s: 0.9375rem;
+  --t-m: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --t-l: clamp(1.45rem, 1.25rem + 0.8vw, 1.95rem);
+  --t-xl: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem);
+  --t-2xl: clamp(2.85rem, 1.2rem + 7vw, 6.4rem);
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px; --s24: 96px; --s32: 128px;
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 20px;
   --pill: 999px;
   --tap: 44px;
 
-  --shadow-1: 0 1px 0 oklch(24% 0.012 50 / 0.05), 0 1px 3px oklch(24% 0.012 50 / 0.08);
-  --shadow-2: 0 2px 0 oklch(24% 0.012 50 / 0.04), 0 22px 44px -20px oklch(24% 0.012 50 / 0.38);
+  --shadow-1: 0 1px 2px oklch(18.5% 0.012 55 / 0.08);
+  --shadow-2: 0 1px 2px oklch(18.5% 0.012 55 / 0.06), 0 18px 40px -18px oklch(18.5% 0.012 55 / 0.35);
+  --shadow-3: 0 2px 4px oklch(10% 0.01 55 / 0.12), 0 40px 80px -30px oklch(10% 0.01 55 / 0.55);
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --fast: 150ms;
-  --base: 260ms;
+  /* motion (docs/design-standard.md, section 3) */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur-4: 560ms;
+  --dur-5: 1400ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.088 24.8%, 1.084 27.5%, 1.051 32.8%, 0.995 43.8%, 0.991 50.3%, 1.002 66.8%, 1);
+  --stagger: 70ms;
+  --fast: var(--dur-1);
+  --base: var(--dur-3);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: oklch(19% 0.01 40);
-  --paper-2: oklch(23% 0.012 40);
-  --page: oklch(22% 0.011 40);
-  --ink: oklch(95% 0.01 75);
-  --ink-2: oklch(86% 0.012 75);
-  --ink-3: oklch(77% 0.012 75);
-  --rule: oklch(95% 0.01 75 / 0.14);
-  --rule-strong: oklch(95% 0.01 75 / 0.7);
-  --wine: oklch(72% 0.12 15);
-  --wine-deep: oklch(76% 0.11 15);
-  --wine-ink: oklch(80% 0.1 15);
-  --wine-wash: oklch(30% 0.06 15);
-  --on-wine: oklch(18% 0.02 15);
-  --olive: oklch(74% 0.09 125);
-  --olive-ink: oklch(82% 0.08 125);
-  --olive-wash: oklch(29% 0.04 125);
-  --amber: oklch(78% 0.13 75);
-  --amber-ink: oklch(85% 0.11 80);
-  --amber-wash: oklch(31% 0.05 75);
-  --slot: oklch(28% 0.012 40);
-  --blue: oklch(76% 0.11 245);
-  --blue-ink: oklch(81% 0.1 245);
-  --err: oklch(74% 0.15 27);
-  --err-wash: oklch(30% 0.06 27);
-  --shadow-2: 0 22px 44px -20px oklch(0% 0 0 / 0.6);
+  --bg: var(--esp-950);
+  --surface: oklch(19% 0.012 55);
+  --surface-2: oklch(23.5% 0.013 55);
+  --fg: oklch(95.5% 0.01 80);
+  --fg-2: oklch(87% 0.012 78);
+  --fg-muted: oklch(77% 0.012 76);
+  --line: oklch(95% 0.01 80 / 0.13);
+  --line-strong: oklch(95% 0.01 80 / 0.55);
+  --accent: oklch(94% 0.012 80);
+  --on-accent: var(--esp-950);
+  --accent-text: var(--brass-400);
+  --accent-wash: oklch(27% 0.025 65);
+  --brass: var(--brass-400);
+  --danger: oklch(70% 0.15 32);
+  --danger-text: oklch(78% 0.13 32);
+  --danger-wash: oklch(28% 0.05 32);
+  --success: oklch(74% 0.08 145);
+  --success-text: oklch(82% 0.08 145);
+  --success-wash: oklch(27% 0.035 145);
+  --warning: oklch(80% 0.13 75);
+  --warning-text: oklch(86% 0.11 80);
+  --warning-wash: oklch(29% 0.05 75);
+  --focus: var(--brass-400);
+  --slot: oklch(27% 0.012 55);
+  --night: oklch(11.5% 0.008 55);
+  --night-2: oklch(17% 0.01 55);
+  --shadow-1: 0 1px 2px oklch(0% 0 0 / 0.4);
+  --shadow-2: 0 1px 2px oklch(0% 0 0 / 0.3), 0 18px 40px -18px oklch(0% 0 0 / 0.7);
+  --shadow-3: 0 2px 4px oklch(0% 0 0 / 0.3), 0 40px 80px -30px oklch(0% 0 0 / 0.85);
 }

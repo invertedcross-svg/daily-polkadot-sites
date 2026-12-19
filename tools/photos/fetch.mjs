@@ -1,13 +1,13 @@
 // Fetches the photos an app lists in apps/<dir>/photos.json and writes web-ready files:
 //   public/photos/<name>-<width>.avif and .webp for each width, never wider than the original,
-//   public/photos/<name>-full.jpg (the largest width, for og:image and fallbacks),
+//   public/photos/<name>-full.jpg for the one photo marked "og": true (the share image),
 //   src/photos.gen.json: per photo, its widths, aspect ratio, a 24px blurred placeholder (data URL)
 //   and the dominant colour, so the page can paint a placeholder before the photo arrives.
 // Each entry in photos.json (RECIPE.md section 3c):
 //   { "name": "hero-terrace", "source": "pexels", "id": 11794317,
 //     "page": "https://www.pexels.com/photo/...", "photographer": "...", "profile": "https://...",
 //     "licence": "https://www.pexels.com/license/", "alt": "...", "use": "where and why",
-//     "focus": "50% 60%", "widths": [640, 1024, 1600, 2400] }
+//     "focus": "50% 60%", "widths": [640, 1024, 1600], "og": false }
 // Only Pexels and Unsplash are allowed sources; the download URL is built from the id, never taken
 // from the file, so a photos.json can't point the workflow at another host.
 // Usage (in CI): node tools/photos/fetch.mjs apps/<dir>
@@ -39,15 +39,15 @@ for (const p of list) {
   const img = sharp(buf).rotate();
   const meta = await img.metadata();
   const w0 = meta.width, h0 = meta.height;
-  const widths = (p.widths ?? [640, 1024, 1600, 2400]).filter((w) => w <= w0);
+  const widths = (p.widths ?? [640, 1024, 1600]).filter((w) => w <= w0);
   if (!widths.length) widths.push(w0);
   for (const w of widths) {
     const r = sharp(buf).rotate().resize({ width: w, withoutEnlargement: true });
     await r.clone().avif({ quality: 52, effort: 6 }).toFile(join(outDir, `${p.name}-${w}.avif`));
     await r.clone().webp({ quality: 74, effort: 6 }).toFile(join(outDir, `${p.name}-${w}.webp`));
   }
-  const max = widths[widths.length - 1];
-  await sharp(buf).rotate().resize({ width: Math.min(max, 1600) }).jpeg({ quality: 78, mozjpeg: true }).toFile(join(outDir, `${p.name}-full.jpg`));
+  // A JPEG only for the photo used as the share image (og:image), which some apps can't read as AVIF.
+  if (p.og) await sharp(buf).rotate().resize({ width: 1600, withoutEnlargement: true }).jpeg({ quality: 78, mozjpeg: true }).toFile(join(outDir, `${p.name}-full.jpg`));
   const tiny = await sharp(buf).rotate().resize({ width: 24 }).blur(1.2).webp({ quality: 40 }).toBuffer();
   const { dominant } = await sharp(buf).stats();
   gen[p.name] = {

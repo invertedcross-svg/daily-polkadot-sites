@@ -4,7 +4,9 @@
 // three tabs instead: tonight's plan, adding bookings that came by phone, and sharing and rules.
 // Every write goes through the review sheet.
 
-import { h, replace, toast, announce } from "../ui/dom.ts";
+import { h, replace, toast, announce, reduceMotion } from "../ui/dom.ts";
+import { photo, type PhotoName } from "../ui/photo.ts";
+import { glide, pop, roll } from "../ui/motion.ts";
 import { openPanel, openSheet, type PanelAction, type SheetRow } from "../ui/sheet.ts";
 import {
   MAX_ENTRIES, MAX_LATE, STATE_WORDS, canArrive, canClaim, canNoShow, canSayLate, depositFor, endOf, freeCancel, holdsTable, isEntry, isLive,
@@ -45,6 +47,10 @@ export class RestaurantScreen {
   private tick = 0;
   private stale = false;
   private planX: number | null = null;
+  private cover: HTMLElement | null = null; // built once, so the photo never reloads on a re-render
+  private entered = false; // the entrance plays on the first render only
+  private freshId: number | null = null; // the booking just made: it lands as a reservation card
+  private tapped: string | null = null; // the chip just pressed, for a small pop after the re-render
   private peek = new Set<number>(); // bookings whose "What the chat sent you" is open, kept across refreshes // where the owner left tonight's plan scrolled sideways
   // The booking form.
   private party = 2;
@@ -101,7 +107,7 @@ export class RestaurantScreen {
         this.entries[1].start = seat.find((t) => clock(t, r.timeZone) === "7:30 PM") ?? seat[0];
         this.render();
       }
-      if (d.stage === "booked" && this.mine.length) { this.peek.add(this.mine[this.mine.length - 1].id); this.render(); }
+      if (d.stage === "booked" && this.mine.length) { const last = this.mine[this.mine.length - 1].id; this.peek.add(last); this.freshId = last; this.render(); }
       this.tick = window.setInterval(() => { d.chain.advance(1); }, 1000);
       this.timer = window.setInterval(() => { if (!document.hidden) void this.refresh(true); }, 15_000);
     } else {
@@ -227,7 +233,8 @@ export class RestaurantScreen {
     const owner = this.isOwner();
     replace(this.main,
       this.o.demo ? this.demoBar() : null,
-      h("article.page.restaurant", { class: owner ? "is-owner" : undefined },
+      this.coverBlock(owner),
+      h("article.page.restaurant", { class: [owner ? "is-owner" : "", this.entered ? "" : "enter"].join(" ").trim() || undefined },
         this.stale ? h("p.stale", { role: "status" }, "Couldn't reach Paseo just now, so this may be out of date. ",
           h("button.linkish", { type: "button", onclick: () => void this.refresh() }, "Try again")) : null,
         this.head(),
@@ -236,11 +243,26 @@ export class RestaurantScreen {
       ),
     );
     if (had) refocus(this.main, had);
+    this.afterRender();
     const plan = this.main.querySelector<HTMLElement>(".plan-scroll");
     if (plan) plan.scrollLeft = this.planX ?? Number(plan.dataset.focusX ?? 0) * plan.scrollWidth;
     const stage = this.main.querySelector<HTMLElement>(".stage[aria-current]");
     const strip = stage?.parentElement;
     if (stage && strip && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = Math.max(0, stage.offsetLeft - strip.offsetLeft - 16);
+  }
+
+  /** Motion after each render: selections glide, the Book label rolls, a new booking lands. */
+  private afterRender() {
+    for (const g of this.main.querySelectorAll<HTMLElement>("[data-glide-key]")) glide(g);
+    const label = this.main.querySelector<HTMLElement>(".book-bar .btn-label");
+    if (label) roll(label, "book", label.dataset.text ?? "");
+    if (this.tapped) { pop(this.main.querySelector(`[data-focus="${CSS.escape(this.tapped)}"], [data-day="${CSS.escape(this.tapped)}"]`)); this.tapped = null; }
+    if (!this.entered) { this.entered = true; window.setTimeout(() => this.main.querySelector(".restaurant.enter")?.classList.remove("enter"), 1600); }
+    const fresh = this.freshId !== null ? this.main.querySelector<HTMLElement>(`#b-${this.freshId}`) : null;
+    if (fresh) {
+      fresh.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" });
+      window.setTimeout(() => { this.freshId = null; }, 2400);
+    }
   }
 
   private demoBar() {
@@ -256,19 +278,42 @@ export class RestaurantScreen {
   private head() {
     const r = this.r!;
     const rules = r.rules;
-    const facts: string[] = [`Tables are kept ${hours(rules.tableMins)}`, `free to cancel until ${hours(rules.cutoffMins)} before`];
-    if (rules.depositFrom) facts.push(`${dollars(rules.depositPerGuest)} a guest deposit for ${rules.depositFrom} or more, returned when you arrive`);
-    const open = hoursText(r.week);
-    return h("header.r-head",
-      h("p.eyebrow", r.place || "Restaurant"),
-      h("h1", r.name),
-      h("p.r-hours", open ? `${open}${this.zone()}` : "No opening hours set yet"),
-      h("p.r-rules", `${facts.join(", ")}.`),
+    return h("div.r-head",
       rules.paused ? h("p.note.warn", this.isOwner() ? "You've paused online bookings. Bookings already made still stand." : "Online bookings are paused right now. Bookings already made still stand.") : null,
       !this.canAct() ? h("p.note", `Booking happens in the Polkadot app. Open this same link there on your phone to book a table at ${r.name}. Here you can see their hours and free times.`) : null,
       this.canAct() && !this.me && !this.o.demo ? h("p.note", "Waiting for the Polkadot app to sign you in. If it shows an approval prompt, approve it. ",
         h("button.linkish", { type: "button", onclick: () => void this.ctx.session?.retry().then(() => this.refresh()) }, "Ask again")) : null,
     );
+  }
+
+  /** The restaurant's name over its photograph, full width, above the page. */
+  private coverBlock(owner: boolean) {
+    const r = this.r!;
+    const open = hoursText(r.week);
+    this.cover ??= this.coverPhoto();
+    return h("header.r-cover", { class: owner ? "short" : undefined },
+      this.cover,
+      h("div.r-title",
+        h("p.kicker", r.place || "Restaurant"),
+        h("h1", r.name),
+        h("p.r-hours", open ? `${open}${this.zone()}` : "No opening hours set yet")));
+  }
+
+  /** The house rules in one line: how long a table is kept, when cancelling stops being free, any deposit. */
+  private rulesLine() {
+    const rules = this.r!.rules;
+    const facts: string[] = [`Tables are kept ${hours(rules.tableMins)}`, `free to cancel until ${hours(rules.cutoffMins)} before`];
+    if (rules.depositFrom) facts.push(`${dollars(rules.depositPerGuest)} a guest deposit for ${rules.depositFrom} or more, returned when you arrive`);
+    return `${facts.join(", ")}.`;
+  }
+
+  /** The sample restaurant has its own photographs; a restaurant on Paseo has none yet, so it
+   *  gets a candlelit table, softened and dimmed, as a ground for its name rather than a picture
+   *  pretending to be its food. */
+  private coverPhoto(): HTMLElement {
+    if (this.o.demo) return photo("marisol-ceviche", { eager: true, narrow: "marisol-ceviche-tall", sizes: "100vw", className: "cover-photo" });
+    const name: PhotoName = "table-candle";
+    return photo(name, { eager: true, decorative: true, sizes: "100vw", className: "cover-photo generic" });
   }
 
   private owedCard() {
@@ -334,18 +379,18 @@ export class RestaurantScreen {
     const reqIn = h("textarea#g-req", { rows: "2", maxlength: "160", placeholder: "Optional. A birthday, a high chair, an allergy…" }, this.request);
     reqIn.addEventListener("input", () => { this.request = reqIn.value; });
     const label = this.chosen ? `Book ${this.when(this.chosen)} for ${this.party}` : "Pick a time";
-    const go = h("button.btn.primary.big", { type: "button", "data-focus": "book", disabled: !ready, onclick: () => void this.book() }, label);
+    const go = h("button.btn.primary.big", { type: "button", "data-focus": "book", "aria-label": label, disabled: !ready, onclick: () => void this.book() }, h("span.btn-label", { "data-text": label }, label));
     return h("section.book", { "aria-labelledby": "book-h" },
       h("h2#book-h", this.mine.some(isLive) ? "Book another table" : "Book a table"),
       h("fieldset.field",
         h("legend", "How many people"),
-        h("div.chips.party", maxParty > 0 ? Array.from({ length: maxParty }, (_, i) => i + 1).map((n) =>
-          h("button.chip", { type: "button", "aria-pressed": String(n === this.party), "data-focus": `party-${n}`, onclick: () => { this.party = n; this.render(); } }, `${n}`)) : null),
+        h("div.chips.party", { "data-glide-key": "party" }, maxParty > 0 ? Array.from({ length: maxParty }, (_, i) => i + 1).map((n) =>
+          h("button.chip", { type: "button", "aria-pressed": String(n === this.party), "data-focus": `party-${n}`, onclick: () => { this.party = n; this.tapped = `party-${n}`; this.render(); } }, `${n}`)) : null),
         rules.maxParty < 40 ? h("p.hint", `For more than ${rules.maxParty}, call the restaurant.`) : null,
       ),
       h("fieldset.field",
         h("legend", "Day"),
-        days.length ? h("div.days", { role: "radiogroup", "aria-label": "Day", onkeydown: dayKeys },
+        days.length ? h("div.days", { role: "radiogroup", "aria-label": "Day", onkeydown: dayKeys, "data-glide-key": "day" },
           days.map((k) => {
             const [wd, num, mon] = dayLabel(k).split(" ");
             return h("button.day", { type: "button", role: "radio", "aria-checked": String(k === this.day), "data-day": k, tabindex: k === this.day ? "0" : "-1", onclick: () => pickDay(k) },
@@ -356,10 +401,10 @@ export class RestaurantScreen {
         h("legend", `Time${this.zone()}`),
         !seat.length ? h("p.empty", "No more times this day.")
           : !free.size ? h("p.empty", `No table for ${this.party} left this day. Try another day, or fewer people.`)
-          : h("div.chips.times", seat.map((t) => h("button.chip.time", {
+          : h("div.chips.times", { "data-glide-key": "time" }, seat.map((t) => h("button.chip.time", {
             type: "button", "aria-pressed": String(t === this.chosen), disabled: !free.has(t), "data-focus": `t-${t}`,
             "aria-label": `${clock(t, r.timeZone)}${free.has(t) ? "" : ", full"}`,
-            onclick: () => { this.chosen = t; this.render(); },
+            onclick: () => { this.chosen = t; this.tapped = `t-${t}`; this.render(); },
           }, clock(t, r.timeZone).replace(" PM", "").replace(" AM", " am")))),
       ),
       h("div.form",
@@ -373,6 +418,7 @@ export class RestaurantScreen {
       deposit > 0n ? h("p.deposit", `A ${dollars(deposit)} deposit is held while you're booked. It comes back when you arrive, or if you cancel at least ${hours(r.rules.cutoffMins)} before.`) : null,
       h("div.book-bar", go),
       h("p.hint", "After you book, a chat with the restaurant opens in the Polkadot app. Use it to change the time, say you're running late, or ask them anything."),
+      h("p.house", h("span.kicker", "House rules"), this.rulesLine()),
     );
   }
 
@@ -393,8 +439,10 @@ export class RestaurantScreen {
       : "";
     const chat = isLive(b) && b.start > now ? guestPosts(emptyMemory(), r, [{ ...b, bookedAt: now }], new Map(), now, "en").posts[0] : undefined;
     const msgs = this.notes.get(b.id) ?? [];
-    return h("li.booking", { id: `b-${b.id}`, class: `s-${b.state}` },
+    return h("li.booking", { id: `b-${b.id}`, class: `s-${b.state}${b.id === this.freshId ? " fresh" : ""}` },
+      isLive(b) ? seal(b.state === "arrived" ? "Seated" : "Held for you", `seal-${b.id}`) : null,
       h("div.booking-main",
+        h("p.booking-kicker", r.name),
         h("p.booking-when", this.when(b.start, true)),
         h("p.booking-sub", `${this.people(b.party)} · ${tableName(b.table)}${b.state !== "booked" ? ` · ${STATE_WORDS[b.state]}` : b.coming ? " · confirmed" : ""}`),
         state ? h("p.booking-words", state) : null,
@@ -632,12 +680,16 @@ export class RestaurantScreen {
       },
     });
     if (!ok) { await this.refresh(); return; }
+    const before = new Set(this.mine.map((b) => b.id));
     this.chosen = null;
     this.request = "";
     if (!this.o.demo) {
       await rememberChat(this.ctx, r.id);
       void this.ctx.store.set("guest-name", details.name).catch(() => undefined);
     }
+    await this.refresh();
+    this.freshId = this.mine.find((b) => !before.has(b.id))?.id ?? null;
+    if (this.freshId !== null) this.render();
     await this.after(true, `Booked: ${this.when(start)} for ${party}. Your confirmation is in the chat.`);
   }
 
@@ -836,3 +888,19 @@ function refocus(root: HTMLElement, key: string) {
   }
 }
 
+
+/** The round seal on a booking that holds a table: a ring of text that draws itself in when the
+ *  booking is new. Purely decorative; the state is in the words beside it. */
+function seal(word: string, id: string) {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 100 100");
+  svg.setAttribute("class", "seal");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = `<defs><path id="${id}" d="M50 50 m-34 0 a34 34 0 1 1 68 0 a34 34 0 1 1 -68 0"/></defs>`
+    + `<circle class="seal-ring" cx="50" cy="50" r="46" pathLength="1"/>`
+    + `<circle class="seal-inner" cx="50" cy="50" r="24" pathLength="1"/>`
+    + `<text class="seal-text"><textPath href="#${id}" startOffset="0">${word.toUpperCase()} · RESERVED · ${word.toUpperCase()} · </textPath></text>`
+    + `<path class="seal-check" d="M40 50.5 l7 7 l13 -15" pathLength="1"/>`;
+  return svg;
+}
