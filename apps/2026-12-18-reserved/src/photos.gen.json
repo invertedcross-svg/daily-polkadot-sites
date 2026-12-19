@@ -42,14 +42,14 @@
       1600
     ],
     "ratio": 1.5002,
-    "focus": "52% 55%",
-    "alt": "Ceviche in a glazed bowl, topped with red onion, microgreens and edible flowers",
-    "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JaACdMoAC/M7xQhimidFjhgAA/vLcgiJOHQ92V8A8i7VdaA819vrZhhUkDz+YQ3FSV9rAmEq5H7fP1G7hN0CEfNdgCeQKf51vAFaVyVDeP1CdbaunZKFrj6AAAA==",
+    "focus": "58% 50%",
+    "alt": "Ceviche in a stemmed glass on a dark blue plate with fried fish and toasted corn, on a worn wooden table against black",
+    "placeholder": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoYABAAPu1krU6ppaSiMAgBMB2JYwDImCHgUYlFIhpcanoAAP70I4YotEeXQf3eZcV/lBPqKNFkxbNYVrhs/ptkp4x75lzR1NZiFEVGnr+lyoAA",
     "colour": "rgb(8 8 8)",
     "credit": {
       "photographer": "Nano Erdozain",
       "profile": "https://www.pexels.com/@nano-erdozain-120534369/",
-      "page": "https://www.pexels.com/photo/vibrant-ceviche-bowl-with-fresh-microgreens-29168412/",
+      "page": "https://www.pexels.com/photo/gourmet-ceviche-with-traditional-sides-28490844/",
       "source": "pexels"
     }
   },
@@ -60,14 +60,32 @@
       1600
     ],
     "ratio": 0.6667,
-    "focus": "50% 52%",
-    "alt": "Ceviche in a glazed bowl seen close up, a red flower on top",
-    "placeholder": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACQBgCdASoYACQAPt1ao02opSMiNVv8ARAbiWYAuzMcgCjrQmEPi/75n9AQ80D123y9OZfOqepWoSBul0+AAP7yqEC67iANtfu77+Fdx5M46c3pvVrSFKEyxzkvtg03nVhdGGHg3uAEDoXGrDqsSGmnS4/A9u92TCnOJ08MLJGVXx78SzBLXzXYZq0d+d9HTKsJe5TOQrRdTLrjOFx4zDgWYadsWDX+P1NzZgjLrcUYAAAA",
+    "focus": "50% 62%",
+    "alt": "Ceviche in a stemmed glass lit against black, a dark blue plate of fried fish and corn below",
+    "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwBQCdASoYACQAPu1uqk+ppqOiKrgMATAdiWQAwzR1bWXfCoAPLC8r231xX2OslumNfnsAd8d2DAD+/dkaBUYpJRmkewavJaT79ndfMlAIX5rCSgoPeY5f79EnQ3uFnRAbqAEZYInUmMUs3y2e4cjgGexP0RU1VR3IHE1ka+IWABNyHadnS1Z1WHtR2+g9wAA=",
     "colour": "rgb(8 8 8)",
     "credit": {
       "photographer": "Nano Erdozain",
       "profile": "https://www.pexels.com/@nano-erdozain-120534369/",
-      "page": "https://www.pexels.com/photo/gourmet-ceviche-dish-with-fresh-garnishes-29168410/",
+      "page": "https://www.pexels.com/photo/gourmet-peruvian-ceviche-served-with-sides-28490843/",
+      "source": "pexels"
+    }
+  },
+  "kitchen-pass": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ratio": 1.5002,
+    "focus": "45% 62%",
+    "alt": "The pass after dark: two copper heat lamps over the counter and the night's tickets pinned to a cork board",
+    "placeholder": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAwCdASoYABAAPu1mqk2ppaQiMAgBMB2JQBibBDv5zn6qTcZ0oTAA/vKaZp6AgSldXHtEcLByTtda2ZNmgAAA",
+    "colour": "rgb(8 8 8)",
+    "credit": {
+      "photographer": "Vladyslav Dukhin",
+      "profile": "https://www.pexels.com/@vladyslav/",
+      "page": "https://www.pexels.com/photo/lamps-over-counter-in-food-bar-19445084/",
       "source": "pexels"
     }
   }
