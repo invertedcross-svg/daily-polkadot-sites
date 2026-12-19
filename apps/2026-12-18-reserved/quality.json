@@ -41,7 +41,8 @@
       "heroSchemes": [
         "light",
         "dark"
-      ]
+      ],
+      "heroScroll": ".booking"
     },
     {
       "name": "demo-plan",

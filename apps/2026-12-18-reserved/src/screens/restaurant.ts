@@ -371,6 +371,7 @@ export class RestaurantScreen {
   private afterBook() {
     const r = this.r!;
     return h("aside.after-book", { "aria-labelledby": "after-h" },
+      photo("table-candle", { decorative: true, sizes: "40vw", className: "after-photo" }),
       h("h2#after-h", "After you book"),
       h("ol.steps",
         h("li", `A chat with ${r.name} opens in the Polkadot app, starting with your booking.`),
@@ -604,19 +605,32 @@ export class RestaurantScreen {
       phone.addEventListener("change", () => { e.phone = phone.value; });
       const t = tableFor(e);
       return h("li.entry", { class: e === stuck ? "stuck" : undefined },
+        h("span.entry-n", { "aria-hidden": "true" }, String(i + 1).padStart(2, "0")),
         h("div.entry-fields", time, party, name, phone),
         h("p.entry-fit", e === stuck ? "No table free for this one at that time" : t !== null ? `Goes to ${tableName(t)} (${r.tables[t]} seats)` : "Add a name to place it"),
         this.entries.length > 1 ? h("button.icon-btn", { type: "button", "aria-label": `Remove booking ${i + 1}`, onclick: () => { this.entries.splice(i, 1); this.render(); } }, "×") : null,
       );
     };
     const canSave = !!fit?.ok && ok.length > 0;
+    // The new bookings appear in the lanes as dashed brass bars on the table each would get, so
+    // the owner sees where they land before saving: the plan's own picture, not a separate form.
+    const ghosts: PlanRow[] = ok.flatMap((e, i) => {
+      const t = fit?.ok ? fit.tables[i] : null;
+      if (t === null || t === undefined) return [];
+      const b: Booking = { id: -1 - i, restaurant: r.id, guest: "", start: e.start, party: e.party, table: t, state: "booked", late: 0, coming: false, tableMins: r.rules.tableMins, cutoffMins: 0, deposit: 0n, bookedAt: now, settledAt: 0, alias: "", guestKey: "", details: "0x" };
+      return [{ b, name: e.name.trim(), messages: 0, ghost: true }];
+    });
+    const all = [...this.rows, ...ghosts];
+    const span = spanOf(r, seatingsOn(r, key), all);
+    const addOne = () => { this.entries.push({ start: this.entries[this.entries.length - 1]?.start ?? seat[0], party: 2, name: "", phone: "" }); this.render(); };
     return h("section.add-tab",
       h("header.section-head",
         h("div.field.inline", h("label", { for: "day-pick" }, "Day"), this.ownerDays(now)),
         h("p.section-sub", "For bookings that come by phone, text or in person. They go in the same book, so nobody gets double-booked."),
       ),
+      span ? h("div.by-table.add-lanes", timeline(r, all, span, now, () => undefined, "Where the new bookings go")) : null,
       !seat.length ? h("p.empty", "No more times this day.") : h("ol.entries", this.entries.map(row)),
-      this.entries.length < MAX_ENTRIES && seat.length ? h("button.btn.ghost.small", { type: "button", onclick: () => { this.entries.push({ start: this.entries[this.entries.length - 1]?.start ?? seat[0], party: 2, name: "", phone: "" }); this.render(); } }, "Add another") : null,
+      this.entries.length < MAX_ENTRIES && seat.length ? h("button.text-link.add-one", { type: "button", onclick: addOne }, h("span.plus", { "aria-hidden": "true" }, "+"), "Add another booking") : null,
       stuck ? h("p.note.warn", `There's no table free for ${stuck.name} (${stuck.party}) at ${clock(stuck.start, r.timeZone)}. Pick another time, or save the others first.`) : null,
       h("button.btn.primary.big", { type: "button", disabled: !canSave || !this.canAct(), "data-focus": "save-entries", onclick: () => void this.saveEntries(ok, fit?.ok ? fit.tables : []) },
         ok.length ? `Save ${ok.length} booking${ok.length === 1 ? "" : "s"}` : "Save"),

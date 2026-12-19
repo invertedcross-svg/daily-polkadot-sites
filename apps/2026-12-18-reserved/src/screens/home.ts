@@ -53,26 +53,30 @@ export class HomeScreen {
           ),
         ),
 
-        // 3. Four promises, as an editorial list rather than four boxes.
-        h("section#how.promises", { "aria-labelledby": "how-title" },
-          h("h2#how-title.display-2", r(0), "One book for the whole night, and a chat for every guest."),
-          h("ol.points",
-            point(1, "Never double‑booked.", "Online and phone bookings go in the same book, and each party gets the smallest table that fits."),
-            point(2, "Guests sort out their own changes.", "Moving the time, adding a chair or running late happens in their chat. You see it in yours."),
-            point(3, "Names stay between you and them.", "Guests' names, phone numbers and messages are sealed so only the guest and the restaurant can read them."),
-            point(4, "Deposits only when you want them.", "Off by default. Turn them on for big tables, and guests get them back when they arrive."),
+        // 3. Four promises, as an editorial list on the night ground, beside the pass at service.
+        h("section#how.promises-band.night-scope", { "aria-labelledby": "how-title" },
+          h("div.promises",
+            h("div.promises-head",
+              h("h2#how-title.display-2", r(0), "One book for the whole night, ", h("em", "and a chat for every guest.")),
+              photo("kitchen-pass", { decorative: true, sizes: "(min-width: 840px) 40vw, 100vw", className: "promises-photo" })),
+            h("ol.points",
+              point(1, "Never double‑booked.", "Online and phone bookings go in the same book, and each party gets the smallest table that fits."),
+              point(2, "Guests sort out their own changes.", "Moving the time, adding a chair or running late happens in their chat. You see it in yours."),
+              point(3, "Names stay between you and them.", "Guests' names, phone numbers and messages are sealed so only the guest and the restaurant can read them."),
+              point(4, "Deposits only when you want them.", "Off by default. Turn them on for big tables, and guests get them back when they arrive."),
+            ),
           ),
         ),
 
         // 4. The chat, as a transcript (not a drawing of the app).
-        h("section.conversation", { "aria-labelledby": "talk-h" },
+        h("div.conversation-band", h("section.conversation", { "aria-labelledby": "talk-h" },
           h("div.conv-words", r(0),
             h("p.kicker", "In the Polkadot app's Chats"),
             h("h2#talk-h.display-2", "Plans change. ", h("em", "Just say so.")),
             h("p.lede", "Every booking gets a room with the restaurant. Guests write the way they'd text, and the room answers with the next step as a choice."),
           ),
           transcript(),
-        ),
+        )),
 
         // 5. The restaurant's side, in a night band.
         h("section.service", { "aria-labelledby": "service-h" },

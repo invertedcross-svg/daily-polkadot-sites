@@ -99,7 +99,8 @@ export async function boot(root: HTMLElement) {
     current = null;
     if (!hash.startsWith("#demo")) { demo = null; demoHash = null; }
     const rid = parseRestaurantHash(hash);
-    document.body.classList.remove("night");
+    // The owner's side is night from the first frame, so it never flashes the light top bar.
+    document.body.classList.toggle("night", /^#demo=(plan|phone)\b/.test(hash) || hash === "#join");
     document.body.dataset.route = hash.startsWith("#demo") ? "demo" : rid !== null ? "restaurant" : hash === "#join" ? "join" : hash === "#mine" ? "mine" : "home";
     if (hash !== "#how") window.scrollTo({ top: 0 });
     main.setAttribute("aria-busy", "true");

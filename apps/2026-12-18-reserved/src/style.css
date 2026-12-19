@@ -956,3 +956,102 @@ main:focus-visible { outline: none; }
   .showcase { padding-top: clamp(80px, 9vw, 128px); }
   .shot-booked { width: 330px; }
 }
+
+/* =====================================================================================
+   Round 3 fixes (REVIEW.md, design review round 3): defaults, clipped edges, first frames
+   ===================================================================================== */
+
+/* one figure style everywhere: lining numerals, as the plan and the ticket already set */
+:root { font-variant-numeric: lining-nums; }
+
+/* a text link that happens to be a button looks like the link it is */
+button.text-link { appearance: none; -webkit-appearance: none; border: 0; border-radius: 0; padding: 0; background-color: transparent; font: 600 var(--t-s)/1.2 var(--text); color: var(--fg); cursor: pointer; }
+
+/* the weekday pills centre their letters (form labels are flex rows elsewhere) */
+.field .day-toggle, .day-toggle { display: grid; place-items: center; justify-content: center; text-transform: none; letter-spacing: 0.02em; color: var(--fg-2); }
+.field .day-toggle:has(input:checked) { color: var(--esp-950); }
+
+/* rows that scroll sideways fade at their edges instead of cutting an item in half */
+.stages, .tabs, .chips.party, .book .days {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  scroll-padding-inline: 22px;
+}
+.stages { padding-inline: 22px; }
+.chips.party { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--s5)); padding: 2px var(--s5); }
+@media (min-width: 720px) { .tabs { -webkit-mask-image: none; mask-image: none; } }
+@media (min-width: 960px) { .chips.party { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; -webkit-mask-image: none; mask-image: none; } }
+
+/* section labels match every other label */
+.list-h { font: 600 0.75rem/1.3 var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-2); }
+
+/* no browser furniture */
+textarea { resize: none; field-sizing: content; min-height: 3.2em; }
+
+/* full-bleed on phones: no rounded corners against the screen edge */
+@media (max-width: 799px) {
+  .join-head { border-radius: 0; }
+  .error-page.with-photo { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; }
+}
+
+/* restaurant pages open on their cover, not through a fade over cream */
+body[data-route="restaurant"] main.page-in, body[data-route="demo"] main.page-in { animation: none; }
+
+/* the owner's night bar is a picture on desktop too, never a sliver */
+@media (min-width: 960px) { .r-cover.owner-bar { min-height: 260px; } .r-cover.owner-bar .r-title { padding-block: var(--s16) var(--s8); } }
+.r-cover.owner-bar .kicker { margin-top: var(--s2); }
+
+/* phone bookings, in the plan's own language */
+.add-lanes { margin-bottom: var(--s2); }
+.bar.ghost { border: 1.5px dashed var(--brass-400); background: color-mix(in oklch, var(--brass-400) 14%, var(--surface)); color: var(--fg); animation: tbl-in 480ms var(--ease-spring) both; }
+.plan-key .k-ghost { border: 1.5px dashed var(--brass-400); background: transparent; }
+.entries { gap: 0; border-top: 1px solid var(--line); }
+.entry, .share-card .entry { grid-template-columns: 2.25rem minmax(0, 1fr) auto; align-items: start; gap: var(--s1) var(--s3); padding: var(--s4) 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
+.entry.stuck { border-color: var(--line); box-shadow: inset 3px 0 0 var(--danger); padding-left: var(--s2); }
+.entry-n { font: 500 1.5rem/1.2 var(--display); color: var(--brass-400); }
+.entry-fields { grid-column: 2; }
+.entry-fields input, .entry-fields select { background: transparent; border: 0; border-bottom: 1px solid var(--line-control); border-radius: 0; padding-inline: 0; }
+.entry-fields input:focus, .entry-fields select:focus { box-shadow: 0 1px 0 var(--brass-400); border-bottom-color: var(--brass-400); }
+.entry-fit { grid-column: 2; color: var(--accent-text); }
+.entry .icon-btn { grid-column: 3; grid-row: 1; }
+.add-one { gap: var(--s2); align-self: start; }
+.add-one .plus { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-control); font-size: 18px; line-height: 1; }
+.add-tab { display: grid; gap: var(--s5); }
+@media (prefers-reduced-motion: reduce) { .bar.ghost { animation: none; } }
+
+/* one grade for every photograph: a warm cast and a fine grain, so five frames read as one night */
+.photo::before, .photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.photo::before { background: oklch(58% 0.1 62); mix-blend-mode: soft-light; opacity: 0.38; }
+.photo::after { opacity: 0.14; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.cover-photo:not(.generic):not(.pass) img { filter: sepia(0.28) saturate(0.86) brightness(0.96); }
+.hero-photo img { filter: contrast(1.06) saturate(1.04); }
+.hero::after { background: linear-gradient(180deg, oklch(12% 0.01 55 / 0.1) 0%, transparent 30%, oklch(12% 0.01 55 / 0.55) 72%, oklch(12% 0.01 55 / 0.9) 100%); }
+@media (min-width: 960px) { .hero::after { background: linear-gradient(90deg, oklch(12% 0.01 55 / 0.7) 0%, oklch(12% 0.01 55 / 0.25) 50%, transparent 75%), linear-gradient(180deg, transparent 60%, oklch(12% 0.01 55 / 0.6) 100%); } }
+
+/* home: the middle alternates light, night and a brass tone instead of running cream */
+.promises-band { background: var(--bg); color: var(--fg); }
+.promises-band .promises { padding-block: clamp(88px, 12vw, 160px); }
+.promises-head { display: grid; gap: var(--s8); align-content: start; }
+.promises-head h2 { max-width: 15ch; }
+.promises-head h2 em { color: var(--accent-text); }
+.promises-photo { aspect-ratio: 4 / 3; border-radius: 22px; }
+.promises-band .point { border-top-color: var(--line); }
+@media (min-width: 840px) {
+  .promises-head { position: sticky; top: 110px; }
+  .promises-photo { aspect-ratio: 4 / 5; max-width: 420px; }
+}
+.conversation-band { background: color-mix(in oklch, var(--brass-200) 34%, var(--bg)); }
+:root[data-theme="dark"] .conversation-band { background: color-mix(in oklch, var(--brass-700) 22%, var(--bg)); }
+
+/* desktop guest page: the right column carries a picture of the table that's waiting */
+.after-photo { display: none; }
+@media (min-width: 960px) {
+  .after-book { overflow: hidden; padding-top: 0 !important; }
+  .after-photo { display: block; aspect-ratio: 16 / 11; margin: 0 calc(-1 * var(--s5)) var(--s2); }
+  /* once booked, the ticket spreads across: the booking on the left, the chat on the right */
+  .guest-cols.ticket-only { max-width: 1040px; }
+  .ticket-only .booking { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: var(--s10); padding: var(--s10); }
+  .ticket-only .booking > * { grid-column: 1; }
+  .ticket-only .booking > .chat-peek { grid-column: 2; grid-row: 1 / span 5; align-self: start; border-top: 0; border-left: 1px solid var(--line); padding-left: var(--s8); }
+  .ticket-only .booking .seal { right: auto; left: calc(52% - 150px); }
+}

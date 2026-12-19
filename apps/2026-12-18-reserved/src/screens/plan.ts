@@ -8,7 +8,7 @@ import { GRACE, STATE_WORDS, endOf, noShowFrom, tableName, type Booking, type Re
 import { clock, local } from "../domain/schedule.ts";
 import { dollars } from "../domain/money.ts";
 
-export interface PlanRow { b: Booking; name: string; note?: string; messages: number }
+export interface PlanRow { b: Booking; name: string; note?: string; messages: number; ghost?: boolean }
 
 const HOUR = 3600;
 
@@ -21,7 +21,7 @@ export function spanOf(r: Restaurant, seatings: number[], rows: PlanRow[]): [num
   return [from - (from % HOUR), to + ((HOUR - (to % HOUR)) % HOUR)];
 }
 
-export function timeline(r: Restaurant, rows: PlanRow[], span: [number, number], now: number, pick: (row: PlanRow) => void): HTMLElement {
+export function timeline(r: Restaurant, rows: PlanRow[], span: [number, number], now: number, pick: (row: PlanRow) => void, label = "Tonight's plan by table"): HTMLElement {
   const [from, to] = span;
   const width = to - from;
   const pct = (t: number) => `${(((Math.min(Math.max(t, from), to) - from) / width) * 100).toFixed(3)}%`;
@@ -39,7 +39,7 @@ export function timeline(r: Restaurant, rows: PlanRow[], span: [number, number],
           const lateEnd = noShowFrom(b);
           const bar = h("button.bar", {
             type: "button",
-            class: `s-${b.state}${late ? " late" : ""}`,
+            class: `s-${b.state}${late ? " late" : ""}${x.ghost ? " ghost" : ""}`,
             // --i staggers the bars' entrance across the evening, earliest first (style.css, "plan").
             style: `left:${pct(b.start)};width:calc(${pct(endOf(b))} - ${pct(b.start)});--i:${Math.max(0, Math.round((b.start - from) / 1800))}`,
             onclick: () => pick(x),
@@ -49,7 +49,7 @@ export function timeline(r: Restaurant, rows: PlanRow[], span: [number, number],
           late ? h("span.held", { style: `width:${(((lateEnd - b.start) / (endOf(b) - b.start)) * 100).toFixed(2)}%`, "aria-hidden": "true" }) : null,
           h("span.sr-only", `${clock(b.start, tz)}, `),
           h("span.bar-name", x.name),
-          h("span.sr-only", `, ${b.party} people, ${tableName(b.table)}, ${b.coming && b.state === "booked" ? "Confirmed" : STATE_WORDS[b.state]}${late ? `, running ${b.late} minutes late` : ""}${x.messages ? ", has a message" : ""}`),
+          h("span.sr-only", `, ${b.party} people, ${tableName(b.table)}, ${x.ghost ? "not saved yet" : b.coming && b.state === "booked" ? "Confirmed" : STATE_WORDS[b.state]}${late ? `, running ${b.late} minutes late` : ""}${x.messages ? ", has a message" : ""}`),
           h("span.bar-meta", { "aria-hidden": "true" }, `${b.party}${late ? ` · ${b.late} min late` : ""}${x.messages ? " · ✉" : ""}`));
           return bar;
         }),
@@ -61,7 +61,7 @@ export function timeline(r: Restaurant, rows: PlanRow[], span: [number, number],
   // otherwise just before the first booking. The page scrolls there once and then leaves it alone.
   const first = rows.length ? Math.min(...rows.map((x) => x.b.start)) : from;
   const focus = (now >= from && now <= to ? now - HOUR : first - HOUR / 2) - from;
-  return h("div.plan", { role: "region", "aria-label": "Tonight's plan by table" },
+  return h("div.plan", { role: "region", "aria-label": label },
     h("div.plan-scroll", { "data-focus-x": String(Math.max(0, focus / width)) },
       h("div.plan-inner", { style: `--hours:${Math.max(1, hours.length - 1)}` },
         h("div.plan-head", { "aria-hidden": "true" },
@@ -76,6 +76,7 @@ export function timeline(r: Restaurant, rows: PlanRow[], span: [number, number],
       h("li", h("i.k-booked", { "aria-hidden": "true" }), "To come"),
       h("li", h("i.k-arrived", { "aria-hidden": "true" }), "Seated"),
       h("li", h("i.k-late", { "aria-hidden": "true" }), "Late, held"),
+      rows.some((x) => x.ghost) ? h("li", h("i.k-ghost", { "aria-hidden": "true" }), "New") : null,
       nowLine ? h("li", h("i.k-now", { "aria-hidden": "true" }), "Now") : null,
     ),
   );
