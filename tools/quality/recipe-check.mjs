@@ -311,6 +311,22 @@ if (designed) {
   g8(/prefers-reduced-motion/.test(src), "src/ handles prefers-reduced-motion");
   g8(/@keyframes/.test(src) && /(IntersectionObserver|animation-timeline|\.animate\()/.test(src), "src/ has entrance animation and scroll or state motion");
   g8(states.some((s) => s.motion), 'quality.json marks a state "motion": true for the filmstrip');
+  // Stock AI design habits (design-standard.md 2.5) that a script can see; the reviewer checks the rest.
+  const tsSrc = srcFiles.filter((f) => f.endsWith(".ts")).map((f) => read(f) ?? "").join("\n");
+  const emHeads = [];
+  for (const m of tsSrc.matchAll(/h\("(h[1-3])[^"]*"/g)) {
+    const rest = tsSrc.slice(m.index + m[0].length, m.index + 400);
+    const end = rest.search(/h\("(p|div|ol|ul|section|figure|h[1-3])\b/);
+    const head = end >= 0 ? rest.slice(0, end) : rest;
+    if (/h\("(em|i)\b/.test(head)) emHeads.push(head.replace(/\s+/g, " ").slice(0, 60));
+  }
+  g8(emHeads.length === 0, "no italic emphasis inside a headline (design-standard.md 2.5)", emHeads.slice(0, 3).join(" | "));
+  const eyebrows = [...tsSrc.matchAll(/h\("[a-z0-9]*\.(eyebrow|kicker)\b/g)].length;
+  g8(eyebrows === 0, "no eyebrow or kicker labels over headings (design-standard.md 2.5)", eyebrows ? `${eyebrows} found` : "");
+  const bold = section(design, /art direction/) ?? "";
+  g8(/the bold move/i.test(bold), 'DESIGN.md "Art direction" names "The bold move" (design-standard.md 2.6)');
+  const dashLines = tsSrc.split("\n").filter((l) => !l.trim().startsWith("//") && !l.trim().startsWith("*") && /["'`][^"'`]*—/.test(l));
+  g8(dashLines.length === 0, "no em dashes in the page's words (design-standard.md 2.5)", dashLines.slice(0, 2).map((l) => l.trim().slice(0, 60)).join(" | "));
   const dr = section(review, /design review/);
   g8(dr, 'REVIEW.md has "Design review"');
   const dv = firstVerdict(dr);

@@ -20,6 +20,10 @@ The owner on design (19 Dec 2026), the calibration for gate 8:
 
 > We're super lacking in design here. The agents are not producing anything nearly like what I would expect good design to be. We should think like pro designers here - use motion design, stock images, professional design philosophy at all turns.
 
+And on the Reserved redesign (19 Dec 2026), after it went through four design reviews:
+
+> The site actually looks quite good to me, waaaaay better than before [...] We should still continue to raise the bar though, all of this stock ai randomly italicized text is not jt
+
 Fair Shake had passed every automated check and its builder had scored it 4 or 5 on everything. Assume the site in front of you is in the same danger, and look for the reasons the owner would say no.
 
 ## Pitch review prompt (gates 1 to 3, before any code)
@@ -109,7 +113,9 @@ Step 1, first impression, before reading any of the team's notes:
 - Motion filmstrips (frames from 0 to 2000ms after load, motion on): <paths to motion-*.png>.
 - The live site if you can open it: <https://<label>.paseo.li>.
 Write down: what is the idea behind this design, in one sentence? Would you mistake it for a
-template, or for another product? What is the single weakest screen, and why?
+template, or for another product? What is the single weakest screen, and why? What, if anything,
+would a designer screenshot and send to a friend? If nothing, say so: safe is a fail
+(the standard's section 2.6).
 
 Step 2, read the team's intent: <path to DESIGN.md>, the sections "Design brief", "References",
 "Art direction", "Key screens", "Motion" and "Imagery". Does the product deliver what they say?
@@ -118,7 +124,12 @@ Step 3, check each hard fail from the standard's section 6, one line each, "yes"
 evidence: the banned first screen or 30+ words above the fold on a phone; no photography or
 illustration; nothing animates on load or on the main interaction (or it rebuilds without a
 transition); a value section of equal bordered cards; one accent on cream; stock photos that
-don't belong together or a phone crop that shows a sliver; any screen you would call a template.
+don't belong together or a phone crop that shows a sliver; any screen you would call a template;
+any stock AI design habit from the standard's section 2.5 (italic or coloured emphasis inside a
+headline, the two-beat headline, any small label above a heading or label in tiny spaced capitals, the repeated section kit,
+decorative numbering, the tilted device, the default "premium" serif pairing used as the idea,
+glow and glass, copy tells such as em dashes and "seamless", filler furniture). For hard fail 8,
+quote each habit you find with the screen it is on.
 
 Step 4, scores from 1 to 5 with one line of evidence each, as a table
 | Design criterion | Score | Evidence |

@@ -1057,3 +1057,58 @@ body[data-route="restaurant"] main.page-in, body[data-route="demo"] main.page-in
   .ticket-only .booking > .chat-peek { grid-column: 2; grid-row: 1 / span 5; align-self: start; border-top: 0; border-left: 1px solid var(--line); padding-left: var(--s8); }
   .ticket-only .booking .seal { right: auto; left: calc(52% - 150px); }
 }
+
+/* =====================================================================================
+   No stock AI habits (design-standard.md 2.5): no italic turns, no eyebrows, no tilt,
+   no decorative numbers; the chat in the product speaks like the transcript on the home page
+   ===================================================================================== */
+.hero-title em, .display-2 em, .join-head h1 em { font-style: normal; color: inherit; }
+.shot img, .shot-book img, .shot-plan img, .shot-booked img, .hero-shot img { transform: none !important; }
+.point { grid-template-columns: minmax(0, 1fr); }
+.chat-thread .bubble { justify-self: stretch; max-width: none; padding: var(--s1) 0 var(--s1) var(--s4); border-radius: 0; background: transparent; border-left: 2px solid var(--brass-400); font: 500 1.125rem/1.35 var(--display); color: var(--fg); }
+.chat-thread .bubble-from { font: 600 0.6875rem/1.2 var(--text); letter-spacing: 0.12em; }
+.chat-thread .bubble p { text-wrap: pretty; }
+
+/* no small labels over headings (the owner, 19 Dec: "same with mini eyebrows"): labels are
+   sentence case, set as words, not as spaced capitals */
+.kicker, .eyebrow { display: none; }
+.field label, .field legend, .list-h { font: 600 0.9375rem/1.3 var(--text); letter-spacing: 0; text-transform: none; color: var(--fg); }
+.list-h { font: 500 var(--t-l)/1.1 var(--display); }
+.t-who, .t-day, .chat-thread .bubble-from, .sheet-row.strong dt { letter-spacing: 0; text-transform: none; font-size: 0.8125rem; }
+.house strong { color: var(--fg); }
+.booking-sub { color: var(--fg-2); }
+
+/* the bold move: the night as a poster, full width, on the night ground */
+.night-poster { position: relative; background: var(--bg); color: var(--fg); padding: clamp(80px, 11vw, 150px) 0 clamp(80px, 10vw, 140px); overflow: hidden; }
+.poster-head { width: 100%; max-width: var(--wrap); margin: 0 auto; padding-inline: var(--gutter); display: grid; gap: var(--s5); }
+.poster-title { font: 500 clamp(3rem, 1.2rem + 8.4vw, 9.5rem)/0.88 var(--display); letter-spacing: -0.045em; max-width: 9ch; text-wrap: balance; }
+.poster-now { max-width: 30em; color: var(--fg-2); font-size: 1.0625rem; }
+.poster-now .num { color: var(--brass-400); font: 600 1.25rem/1 var(--display); margin-right: 6px; }
+.poster { margin: clamp(40px, 6vw, 80px) 0 0; padding: 0 var(--gutter); }
+.poster-field { position: relative; margin-left: 44px; padding-top: 30px; }
+.poster-hours { position: absolute; top: 0; left: 0; right: 0; height: 20px; font: 500 0.8125rem/1 var(--text); color: var(--fg-muted); }
+.poster-hours span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.poster-hours span:first-child { transform: none; }
+.poster-hours span:last-child { transform: translateX(-100%); }
+.poster-lanes { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.poster-lane { position: relative; display: block; }
+.poster-table { position: absolute; left: -44px; top: 0; bottom: 0; width: 36px; display: flex; align-items: center; gap: 3px; font: 500 1.05rem/1 var(--display); color: var(--fg-2); }
+.poster-table small { font: 500 0.625rem/1 var(--text); color: var(--fg-muted); }
+.poster-track { position: relative; height: clamp(26px, 3.1vw, 46px); border-radius: 6px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 100%) 0 0 / calc(100% / 6) 100%, color-mix(in oklch, var(--fg) 4%, transparent); }
+.pbar { position: absolute; top: 3px; bottom: 3px; display: flex; align-items: center; padding: 0 10px; border-radius: 5px; overflow: hidden; white-space: nowrap; font: 600 clamp(0.6875rem, 0.55rem + 0.45vw, 0.9375rem)/1 var(--text); color: var(--fg); background: var(--surface-2); border: 1px solid var(--line-strong); }
+.pbar.seated { background: var(--success-wash); border-color: color-mix(in oklch, var(--success) 70%, transparent); }
+.pbar.late { border-color: var(--warning); box-shadow: inset 4px 0 0 var(--warning); }
+.pbar span { overflow: hidden; text-overflow: ellipsis; }
+.poster-now-line { position: absolute; top: 24px; bottom: -8px; width: 2px; margin-left: -1px; background: var(--brass-400); box-shadow: 0 0 18px 2px color-mix(in oklch, var(--brass-400) 55%, transparent); }
+.poster-now-line span { position: absolute; top: -26px; left: 50%; transform: translateX(-50%); padding: 3px 8px; border-radius: 999px; background: var(--brass-400); color: var(--esp-950); font: 700 0.75rem/1.2 var(--text); white-space: nowrap; }
+/* entrance: bars wipe in across the night, then the now line sweeps to 8:10 */
+.poster[data-reveal] { opacity: 1; transform: none; }
+.poster .pbar { clip-path: inset(0 100% 0 0 round 5px); }
+.poster.in .pbar { animation: bar-in 640ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 45ms); }
+.poster .poster-now-line { opacity: 0; }
+.poster.in .poster-now-line { animation: poster-now 1100ms var(--ease-in-out) 500ms both; }
+@keyframes poster-now { from { opacity: 0; left: 0; } 15% { opacity: 1; } }
+.promises-row { width: 100%; max-width: var(--wrap); margin: clamp(64px, 8vw, 112px) auto 0; padding: 0 var(--gutter); list-style: none; display: grid; gap: var(--s8); }
+.promises-row .point { padding: var(--s5) 0 0; border-top: 1px solid var(--line); gap: var(--s2); }
+@media (min-width: 900px) { .promises-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s8); } }
+@media (prefers-reduced-motion: reduce) { .poster .pbar { clip-path: none; } .poster.in .pbar, .poster.in .poster-now-line { animation: none; } .poster .poster-now-line { opacity: 1; } }

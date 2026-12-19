@@ -83,6 +83,27 @@ These are the floor, not the target. A site that meets every rule can still fail
 - Cards are the exception: separation by space, rules and tone first. Never a card inside a card.
 - Icons drawn in one style at one stroke weight, or none. No emoji as UI.
 
+### 2.5 Stock AI design habits (banned)
+
+The owner, 19 Dec 2026: "all of this stock ai randomly italicized text is not it", and "same with mini eyebrows and all of those ai tells, we need to be innovative and bold". These are the moves a generator reaches for when it has no idea of its own. Each one makes a page read as machine-made at a glance, however well it's built. None may appear unless the art direction names it and gives a reason that comes from the subject, not from taste.
+
+- **Italic or coloured emphasis inside a headline.** The roman line that turns italic halfway ("Every table, *its own conversation.*"), or one word set in the accent colour. Italic is for what italic means in writing: a title, a quoted line, a foreign word, a voice (a guest's lines in a transcript). Never for decoration.
+- **The two-beat headline.** "Pick a time. That's the booking." "Plans change. Just say so." "X, without the Y." "Not X. Y." Write a headline that says one thing plainly.
+- **Eyebrows.** No small label above a heading, ever: not "FOR GUESTS" over a section, not the area over a restaurant's name, not the brand over a ticket (the owner, 19 Dec: "same with mini eyebrows"). If the reader needs the fact, it goes in a sentence under the heading. Labels set in tiny spaced capitals anywhere are the same habit: form labels and section labels are sentence case.
+- **The section kit.** Eyebrow, headline, two or three lines of text and a picture in a two-column split, repeated down the page. Every section is composed for what it shows; no two in a row share a structure.
+- **Decorative numbering.** "01 02 03 04" in front of items whose order doesn't matter. Number steps, never promises.
+- **The tilted device.** A product screenshot rotated a few degrees with a big soft shadow. Show the product flat, live where possible, or as an object in a real scene.
+- **The default "premium" pairing used as the idea.** A high-contrast serif display (Cormorant, Playfair, Fraunces) over a neutral grotesk, chosen because it reads as "luxury". A pairing has to come from the references and the subject.
+- **Glow and glass.** Gradient text, blurred colour blobs, glassmorphism panels, purple-to-blue gradients, sparkle or emoji icons.
+- **Copy tells.** Em dashes as rhythm; "seamless", "effortless", "elevate", "unlock", "experience"; three adjectives in a row; a closing line that restates the headline.
+- **Filler furniture.** A vertical "Scroll" hint, stat rows with invented numbers, "Trusted by" logo rows, a pill badge saying "New".
+
+The design reviewer checks this list screen by screen (hard fail 8).
+
+### 2.6 Be bold
+
+Removing habits only gets a site to neutral. Each site also needs **one bold move**: a thing a designer would screenshot and send to a friend, that only this product could make, drawn from its subject rather than from a trend. Reserved's is the night's book drawn as a poster across the whole page; others might be a live object you play with on the first screen, a scale shift no template would dare, type used as the picture, or a transition that tells the product's story. Write it in DESIGN.md "Art direction" as **"The bold move:"** with why it comes from the subject, and build it before anything else on the page. Safe is a fail: the reviewer scores distinctiveness by whether the bold move exists and lands.
+
 ---
 
 ## 3. Motion
@@ -161,6 +182,7 @@ A **separate design reviewer**, a fresh general-purpose subagent that has not se
 5. One accent on cream, again.
 6. Stock photos that don't belong together, or a crop that shows a sliver on the phone.
 7. A screen the reviewer would call "a template" or "generic".
+8. Any stock AI design habit from 2.5, on any screen, without the art direction's stated reason.
 
 The design reviewer can fail a site on design alone, even when every other gate passes. Fix what it names and review again, up to three rounds; the verdicts go in `REVIEW.md` under "Design review", newest first, never edited.
 

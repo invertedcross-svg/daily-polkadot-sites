@@ -28,7 +28,7 @@ export class HomeScreen {
           h("div.hero-inner",
             h("h1.hero-title",
               h("span.line.hero-in", { style: "--i:1" }, "Every table,"),
-              h("span.line.hero-in", { style: "--i:2" }, h("em", "its own conversation."))),
+              h("span.line.hero-in", { style: "--i:2" }, "its own conversation.")),
             h("p.hero-sub.hero-in", { style: "--i:3" }, "Book in seconds. Change plans in the chat."),
             h("div.hero-cta.hero-in", { style: "--i:4" },
               inApp
@@ -45,34 +45,34 @@ export class HomeScreen {
           shot("book", BOOK_ALT, "shot.shot-book.shot-in", true),
           shot("booked", BOOKED_ALT, "shot.shot-booked", false, r(0)),
           h("div.showcase-words", r(1),
-            h("p.kicker", "For guests"),
-            h("h2.display-2", "Pick a time. ", h("em", "That's the booking.")),
-            h("p.lede", "No account to make, no app to download. A guest opens the restaurant's link in the Polkadot app, chooses how many, which day and what time, and leaves a name."),
+            h("h2.display-2", "Guests book a table without making an account."),
+            h("p.lede", "A guest opens the restaurant's link in the Polkadot app, chooses how many, which day and what time, and leaves a name."),
             inApp ? h("p.small", "Booking a table? Use the link the restaurant gave you, or ", h("a", { href: "#mine" }, "see your bookings"), ".")
               : h("p.small", "Guests book, and restaurants sign up, in the Polkadot app on their phone. In a web browser you can look around, or open ", h("a", { href: "#r=0" }, "the test restaurant"), "."),
           ),
         ),
 
-        // 3. Four promises, as an editorial list on the night ground, beside the pass at service.
-        h("section#how.promises-band.night-scope", { "aria-labelledby": "how-title" },
-          h("div.promises",
-            h("div.promises-head",
-              h("h2#how-title.display-2", r(0), "One book for the whole night, ", h("em", "and a chat for every guest.")),
-              photo("kitchen-pass", { decorative: true, sizes: "(min-width: 840px) 40vw, 100vw", className: "promises-photo" })),
-            h("ol.points",
-              point(1, "Never double‑booked.", "Online and phone bookings go in the same book, and each party gets the smallest table that fits."),
-              point(2, "Guests sort out their own changes.", "Moving the time, adding a chair or running late happens in their chat. You see it in yours."),
-              point(3, "Names stay between you and them.", "Guests' names, phone numbers and messages are sealed so only the guest and the restaurant can read them."),
-              point(4, "Deposits only when you want them.", "Off by default. Turn them on for big tables, and guests get them back when they arrive."),
-            ),
+        // 3. The night itself, at poster scale: Saturday at Marisol as twelve lanes across the
+        // whole width, the bars wiping in and the now line sweeping to 8:10 PM as it scrolls into
+        // view. The product's one picture nobody else has, shown as big as the page allows. The
+        // four promises follow as one row of plain statements.
+        h("section#how.night-poster.night-scope", { "aria-labelledby": "how-title" },
+          h("div.poster-head",
+            h("h2#how-title.poster-title", r(0), "One book for the whole night."),
+            h("p.poster-now", r(1), h("span.num", "8:10 PM"), " Saturday at Cevichería Marisol. 11 bookings, 38 guests, one running late.")),
+          poster(),
+          h("ul.promises-row",
+            point(1, "Never double‑booked.", "Online and phone bookings go in the same book, and each party gets the smallest table that fits."),
+            point(2, "Guests sort out their own changes.", "Moving the time, adding a chair or running late happens in their chat. You see it in yours."),
+            point(3, "Names stay between you and them.", "Guests' names, phone numbers and messages are sealed so only the guest and the restaurant can read them."),
+            point(4, "Deposits only when you want them.", "Off by default. Turn them on for big tables, and guests get them back when they arrive."),
           ),
         ),
 
         // 4. The chat, as a transcript (not a drawing of the app).
         h("div.conversation-band", h("section.conversation", { "aria-labelledby": "talk-h" },
           h("div.conv-words", r(0),
-            h("p.kicker", "In the Polkadot app's Chats"),
-            h("h2#talk-h.display-2", "Plans change. ", h("em", "Just say so.")),
+            h("h2#talk-h.display-2", "Guests change plans in the chat."),
             h("p.lede", "Every booking gets a room with the restaurant. Guests write the way they'd text, and the room answers with the next step as a choice."),
           ),
           transcript(),
@@ -83,9 +83,8 @@ export class HomeScreen {
           photo("table-candle", { decorative: true, sizes: "100vw", className: "service-photo" }),
           h("div.service-inner",
             h("div.service-words", r(0),
-              h("p.kicker", "For restaurants"),
-              h("h2#service-h.display-2", "Tonight, ", h("em", "at a glance.")),
-              h("p.lede", "Every table is a lane across the evening. See who's seated, who's running late and how long their table is held, and what's still to come."),
+              h("h2#service-h.display-2", "A restaurant is set up in minutes."),
+              h("p.lede", "Everything happens on the phone by the till, in three steps."),
               h("ol.service-steps",
                 h("li", h("b", "Set up in minutes. "), "Your hours, your tables and how long a table is kept."),
                 h("li", h("b", "Share one link. "), "Add phone bookings to the same book as they come in."),
@@ -139,9 +138,32 @@ function shot(name: "book" | "booked", alt: string, cls: string, eager: boolean,
       h("img", { src: `./hero/${name}-phone.webp`, width: "780", height: "1688", loading: eager ? "eager" : "lazy", decoding: "async", alt })));
 }
 
+/** Saturday night at the sample restaurant, drawn large: 12 tables from 5 to 11 PM. The same
+ *  evening the plan in the sample shows, set as a poster rather than a working screen. */
+function poster() {
+  const FROM = 17, TO = 23, NOW = 20 + 10 / 60;
+  const pct = (h: number) => `${(((h - FROM) / (TO - FROM)) * 100).toFixed(3)}%`;
+  type Bar = [number, number, string, "seated" | "coming" | "late"];
+  const bars: Bar[][] = [
+    [[18, 2, "Rosa", "seated"]], [[19, 2, "Ana", "seated"]], [[20.5, 2, "Tom", "coming"]], [[19.75, 2, "Hannah, 15 min late", "late"]],
+    [[17.5, 2, "Luis", "seated"], [20.75, 2, "Priya", "coming"]], [[21, 1.75, "Mei", "coming"]],
+    [[18.25, 2, "The Bakers", "seated"]], [[20.75, 2, "Mr Herrera", "coming"]], [[18.5, 2, "Sofía Méndez", "seated"]],
+    [[20, 2, "Daniel Ruiz", "coming"]], [[18.5, 2, "Camila's group", "seated"]], [[20.5, 2, "Kevin", "coming"]],
+  ];
+  const seats = [2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 6, 6];
+  let k = 0;
+  return h("figure.poster", { "data-reveal": "", "aria-label": "Saturday night at the sample restaurant: twelve tables as lanes from 5 to 11 PM, seven parties seated, Hannah running 15 minutes late, and the time now, 8:10 PM" },
+    h("div.poster-field", { "aria-hidden": "true" },
+      h("div.poster-hours", [17, 18, 19, 20, 21, 22, 23].map((t) => h("span.num", { style: `left:${pct(t)}` }, `${t - 12} PM`))),
+      h("ol.poster-lanes", bars.map((lane, i) => h("li.poster-lane",
+        h("span.poster-table.num", `${i + 1}`, h("small", `${seats[i]}`)),
+        h("div.poster-track", lane.map(([start, dur, name, state]) => h("span.pbar", { class: state, style: `left:${pct(start)};width:${pct(FROM + dur)};--i:${k++}` }, h("span", name))))))),
+      h("div.poster-now-line", { style: `left:${pct(NOW)}` }, h("span.num", "8:10 PM"))),
+  );
+}
+
 function point(n: number, title: string, words: string) {
-  return h("li.point", { "data-reveal": "", style: `--i:${n - 1}` },
-    h("span.point-n", { "aria-hidden": "true" }, String(n).padStart(2, "0")),
+  return h("li.point", { "data-reveal": "", style: `--i:${n}` },
     h("h3", title),
     h("p", words));
 }

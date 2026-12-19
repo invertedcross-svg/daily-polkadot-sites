@@ -123,7 +123,6 @@ export class RestaurantScreen {
     const missing = e instanceof ChainError && e.code === "NotFound";
     const msg = e instanceof ChainError ? (ERROR_WORDS[e.code] ?? e.message) : "Paseo didn't answer. Check your connection and try again.";
     replace(this.main, h("section.page.error-page",
-      h("p.eyebrow", "Restaurant link"),
       h("h1", missing ? "There's no restaurant with that number" : "This restaurant didn't open"),
       h("p", missing ? "The link may be from another site, or the number was typed wrong. Ask the restaurant to send it again." : msg),
       h("div.row",
@@ -313,7 +312,6 @@ export class RestaurantScreen {
       return h("header.r-cover.owner-bar",
         this.passPhoto,
         h("div.r-title",
-          h("p.kicker", r.place || "Your restaurant"),
           h("h1", r.name),
           h("p.owner-now", `${clock(now, r.timeZone)} · ${this.rows.length ? planCount(this.rows) : "No bookings yet"}`)));
     }
@@ -321,9 +319,8 @@ export class RestaurantScreen {
     return h("header.r-cover",
       this.cover,
       h("div.r-title",
-        h("p.kicker", r.place || "Restaurant"),
         h("h1", r.name),
-        h("p.r-hours", open ? `${open}${this.zone()}` : "No opening hours set yet")));
+        h("p.r-hours", [r.place, open ? `${open}${this.zone()}` : "No opening hours set yet"].filter(Boolean).join(" · "))));
   }
 
   /** The house rules in one line: how long a table is kept, when cancelling stops being free, any deposit. */
@@ -449,7 +446,7 @@ export class RestaurantScreen {
       deposit > 0n ? h("p.deposit", `A ${dollars(deposit)} deposit is held while you're booked. It comes back when you arrive, or if you cancel at least ${hours(r.rules.cutoffMins)} before.`) : null,
       h("div.book-bar", go),
       h("p.hint", "After you book, a chat with the restaurant opens in the Polkadot app. Use it to change the time, say you're running late, or ask them anything."),
-      h("p.house", h("span.kicker", "House rules"), this.rulesLine()),
+      h("p.house", h("strong", "House rules. "), this.rulesLine()),
     );
   }
 
@@ -473,9 +470,8 @@ export class RestaurantScreen {
     return h("li.booking.night-scope", { id: `b-${b.id}`, class: `s-${b.state}${b.id === this.freshId ? " fresh" : ""}` },
       isLive(b) ? seal(b.state === "arrived" ? "Seated" : "Held for you", `seal-${b.id}`) : null,
       h("div.booking-main",
-        h("p.booking-kicker", r.name),
         h("p.booking-when", this.when(b.start, true)),
-        h("p.booking-sub", `${this.people(b.party)} · ${tableName(b.table)}${b.state !== "booked" ? ` · ${STATE_WORDS[b.state]}` : b.coming ? " · confirmed" : ""}`),
+        h("p.booking-sub", `${r.name} · ${this.people(b.party)} · ${tableName(b.table)}${b.state !== "booked" ? ` · ${STATE_WORDS[b.state]}` : b.coming ? " · confirmed" : ""}`),
         state ? h("p.booking-words", state) : null,
       ),
       msgs.length ? h("ul.msgs", { "aria-label": "Messages" }, msgs.slice(-4).map((m) => h("li", m))) : null,
