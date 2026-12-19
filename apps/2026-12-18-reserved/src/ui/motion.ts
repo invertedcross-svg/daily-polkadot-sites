@@ -24,24 +24,26 @@ export function reveal(root: ParentNode) {
 
 const last = new Map<string, { x: number; w: number; y: number; h: number }>();
 
-/** Slide the group's indicator ([data-glide-key] container, .glider child) under its selected item. */
+/** Slide the group's indicator ([data-glide-key] container, .glider child) from the item chosen
+ *  before to the one chosen now. The chosen item keeps its own solid fill at rest (so contrast never
+ *  depends on the indicator); while the indicator travels, the item waits for it, then takes over. */
 export function glide(group: HTMLElement | null) {
   if (!group) return;
   const key = group.dataset.glideKey ?? "";
   const sel = group.querySelector<HTMLElement>('[aria-pressed="true"], [aria-checked="true"]');
   let g = group.querySelector<HTMLElement>(":scope > .glider");
   if (!g) { g = document.createElement("span"); g.className = "glider"; g.setAttribute("aria-hidden", "true"); group.prepend(g); }
-  if (!sel) { g.style.opacity = "0"; last.delete(key); return; }
+  if (!sel) { last.delete(key); return; }
   const to = { x: sel.offsetLeft, y: sel.offsetTop, w: sel.offsetWidth, h: sel.offsetHeight };
   const from = last.get(key);
-  Object.assign(g.style, { opacity: "1", width: `${to.w}px`, height: `${to.h}px`, transform: `translate(${to.x}px, ${to.y}px)` });
-  if (from && !reduceMotion() && (from.x !== to.x || from.y !== to.y || from.w !== to.w)) {
-    g.animate([
-      { transform: `translate(${from.x}px, ${from.y}px)`, width: `${from.w}px`, height: `${from.h}px` },
-      { transform: `translate(${to.x}px, ${to.y}px)`, width: `${to.w}px`, height: `${to.h}px` },
-    ], { duration: 340, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
-  }
   last.set(key, to);
+  if (!from || reduceMotion() || (from.x === to.x && from.y === to.y && from.w === to.w)) return;
+  sel.classList.add("gliding");
+  const frame = (r: typeof to) => ({ transform: `translate(${r.x}px, ${r.y}px)`, width: `${r.w}px`, height: `${r.h}px`, opacity: 1 });
+  const a = g.animate([frame(from), frame(to)], { duration: 340, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+  const land = () => sel.classList.remove("gliding");
+  a.onfinish = land;
+  a.oncancel = land;
 }
 
 const shown = new Map<string, string>();

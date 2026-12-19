@@ -3,7 +3,8 @@
 // screen edge), console errors.
 // Usage: node tools/quality/check.mjs <base-url> <app-dir> <out-dir>
 // States come from <app-dir>/quality.json: { "states": [{ "name": "empty", "hash": "" }, ...] }
-// A state may also list "clicks": CSS selectors pressed in order after load.
+// A state may also list "clicks": CSS selectors pressed in order after load, and "motion": true
+// for a filmstrip of its entrance with motion on (motion-<state>-<ms>.png).
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -90,6 +91,29 @@ for (const size of sizes) {
     await ctx.close();
   }
 }
+// Motion filmstrips (docs/design-standard.md, section 3): for each state marked "motion": true,
+// frames of the phone view in light mode with motion on, from the moment the page loads, so the
+// design reviewer can judge the entrance choreography from stills.
+const FRAMES = [0, 150, 300, 600, 1200, 2000];
+const motionStates = cfg.states.filter((s) => s.motion);
+if (motionStates.length) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: "light", reducedMotion: "no-preference", deviceScaleFactor: 1 });
+  for (const st of motionStates) {
+    const page = await ctx.newPage();
+    await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "load" });
+    // the app routes after load; wait for its first painted screen, then start the clock
+    await page.waitForFunction(() => document.documentElement.classList.contains("ready"), null, { timeout: 4000 }).catch(() => undefined);
+    const t0 = Date.now();
+    for (const t of FRAMES) {
+      const wait = t - (Date.now() - t0);
+      if (wait > 0) await page.waitForTimeout(wait);
+      await page.screenshot({ path: path.join(outDir, `motion-${st.name}-${String(t).padStart(4, "0")}ms.png`) });
+    }
+    await page.close();
+  }
+  await ctx.close();
+}
+
 await browser.close();
 fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(report, null, 2));
 const lines = ["| State | Size | Scheme | Overflow px | Errors (console or past the edge) | Axe (serious+) |", "|---|---|---|---|---|---|"];

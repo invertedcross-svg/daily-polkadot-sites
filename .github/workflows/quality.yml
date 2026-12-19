@@ -15,7 +15,7 @@ on:
         required: true
 
 permissions:
-  contents: read
+  contents: write  # only to push the screenshots to their own shots/<app> branch (below)
 
 jobs:
   pick:
@@ -99,6 +99,22 @@ jobs:
         with:
           name: quality-${{ needs.pick.outputs.app }}
           path: quality-out
+      # The cloud computer can't download workflow artifacts, so the screenshots and motion
+      # filmstrips also go to an orphan branch, shots/<app>, replaced on every run. A session
+      # fetches it with: git fetch origin shots/<app> && git archive FETCH_HEAD | tar x -C <dir>
+      - name: Publish screenshots to the shots branch
+        if: always()
+        run: |
+          [ -d quality-out ] || exit 0
+          tmp=$(mktemp -d)
+          cp -r quality-out/. "$tmp/"
+          cd "$tmp"
+          git init -q -b "shots/$APP"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "Screenshots of apps/$APP from $GITHUB_SHA ($GITHUB_REF_NAME), run $GITHUB_RUN_ID" > README.md
+          git add -A && git commit -qm "Screenshots of $APP at ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/shots/$APP" || echo "::warning::couldn't push the shots branch"
       - name: Fail on the bar check
         if: env.BAR_FAILED == '1'
         run: echo "The site doesn't meet the bar in RECIPE.md; see the bar check table above" && exit 1

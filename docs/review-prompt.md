@@ -16,6 +16,10 @@ The owner's verdict on Fair Shake (16 Dec 2026), the calibration for what fails:
 
 > the UI is bad (especially on mobile), it doesn't serve an actual purpose, I don't see integration with the polkadot app chat, I don't see any hero screenshots or an explanation of why it's actually useful. [...] I feel your creativity can be better spent actually expressing itself in new ways
 
+The owner on design (19 Dec 2026), the calibration for gate 8:
+
+> We're super lacking in design here. The agents are not producing anything nearly like what I would expect good design to be. We should think like pro designers here - use motion design, stock images, professional design philosophy at all turns.
+
 Fair Shake had passed every automated check and its builder had scored it 4 or 5 on everything. Assume the site in front of you is in the same danger, and look for the reasons the owner would say no.
 
 ## Pitch review prompt (gates 1 to 3, before any code)
@@ -87,7 +91,50 @@ Step 5, the three changes that would most improve it, in order.
 End with one line: "Verdict: ship" or "Verdict: not yet: <the gates and scores that fail>".
 ```
 
+## Design review prompt (gate 8, after the live review, by a second fresh reviewer)
+
+Give this to a different fresh subagent from the final reviewer's, so neither anchors the other.
+
+```
+You are the design director at a top product design studio (think Pentagram, Collins, Instrument,
+or the in-house teams at Linear, Stripe, Airbnb and Apple). A junior team shipped the product below.
+You did not make it. Judge its visual and motion design only, as you would before letting it carry
+your studio's name. Be specific and unsparing: name the screen, the element and what is wrong.
+
+Read first: <path to docs/design-standard.md> (the standard you are holding it to) and
+<path to docs/review-prompt.md>, "What the owner wants".
+
+Step 1, first impression, before reading any of the team's notes:
+- Phone screenshots, light and dark: <paths>. Desktop screenshots: <paths>.
+- Motion filmstrips (frames from 0 to 2000ms after load, motion on): <paths to motion-*.png>.
+- The live site if you can open it: <https://<label>.paseo.li>.
+Write down: what is the idea behind this design, in one sentence? Would you mistake it for a
+template, or for another product? What is the single weakest screen, and why?
+
+Step 2, read the team's intent: <path to DESIGN.md>, the sections "Design brief", "References",
+"Art direction", "Key screens", "Motion" and "Imagery". Does the product deliver what they say?
+
+Step 3, check each hard fail from the standard's section 6, one line each, "yes" or "no" with the
+evidence: the banned first screen or 30+ words above the fold on a phone; no photography or
+illustration; nothing animates on load or on the main interaction (or it rebuilds without a
+transition); a value section of equal bordered cards; one accent on cream; stock photos that
+don't belong together or a phone crop that shows a sliver; any screen you would call a template.
+
+Step 4, scores from 1 to 5 with one line of evidence each, as a table
+| Design criterion | Score | Evidence |
+for: concept and art direction, composition and layout, typography, colour and tone, imagery,
+motion, craft and polish, distinctiveness. A 4 means "as good as a strong studio's work"; a 5 means
+"better than Resy, Linear or Airbnb at this". Don't give a 4 you can't defend from a screenshot.
+
+Step 5, the five changes that would most improve the design, in order, each concrete enough to
+build (which element, what it becomes, why).
+
+End with one line: "Verdict: pass" only when every score is 4 or 5 and no hard fail applies;
+otherwise "Verdict: fail: <the hard fails and the criteria under 4>".
+```
+
 ## Where the answers go
 
 - Pitch review: `PRODUCT.md`, under "Pitch review", newest first, each with its date and verdict line.
 - Final review: `REVIEW.md`, under "Independent review", newest first. Its scores table is the one CI reads, so copy it as the reviewer wrote it.
+- Design review: `REVIEW.md`, under "Design review", newest first, each with its date and verdict line. CI reads its "Design criterion" table and verdict (gate 8).

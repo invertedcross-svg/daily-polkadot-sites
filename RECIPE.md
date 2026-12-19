@@ -4,6 +4,8 @@ Every day one new product ships to the Paseo testnet and is announced with its l
 
 **The bar: products, not toys.** Each site is a researched answer to a real problem for a named kind of person, built with the care of a design-led product studio, and it uses the Polkadot stack the way only this stack allows: contracts, People chain identity, the statement store, Bulletin, native assets, XCM, governance and the Polkadot app's own chat, payments and notifications, several of them working together in the core flow. Someone who has never heard of Polkadot should want to use it next week; someone who builds on Polkadot should want to read its source. "The bar, made concrete" below turns this into tests a site passes or fails.
 
+**It must look and move like a professional design studio made it.** From 19 Dec 2026 every site follows the design standard in [`docs/design-standard.md`](docs/design-standard.md): a real design process (brief, references, art direction, design system, key screens first), art-directed photography or illustration from licensed sources, purposeful motion, and a separate design review that can fail a site on design alone (gate 8). [`docs/design-audit-2026-12-19.md`](docs/design-audit-2026-12-19.md) explains why: fourteen sites were one template in different fonts.
+
 Quality beats speed. A build may take the whole day, or carry over into a second session, as long as nothing ships before the review gate in section 7 passes. If scope must shrink, cut features, never craft or tests.
 
 Follow the sections in order, starting with the gates below: they decide whether the product is worth having, and the rest of the recipe decides whether it is built well. Each section ends with checks; do not move on until every check passes. "Must" means no judgement call. Research gathered on 15 Dec 2026 lives in [`docs/research/`](docs/research/): read it before your own research, then extend it, never repeat it.
@@ -14,7 +16,7 @@ Reference implementation: `apps/2026-12-15-room-draw` (the first site built to t
 
 ## The gates: judged from evidence, never ticked
 
-Fair Shake, a test site built to this recipe on 15 Dec 2026, passed all 68 automated bar checks and was still a failure in the owner's eyes: weak on a phone, no real purpose, no visible chat in the Polkadot app, no screenshots and no reason to care. Its builder had marked every toy test "passes" and scored it 4 or 5 everywhere. Checklists and self-scores can't find those problems, so from 16 Dec 2026 seven gates come first, and two rules decide them:
+Fair Shake, a test site built to this recipe on 15 Dec 2026, passed all 68 automated bar checks and was still a failure in the owner's eyes: weak on a phone, no real purpose, no visible chat in the Polkadot app, no screenshots and no reason to care. Its builder had marked every toy test "passes" and scored it 4 or 5 everywhere. Checklists and self-scores can't find those problems, so from 16 Dec 2026 seven gates come first (eight from 19 Dec 2026, when the design gate was added), and two rules decide them:
 
 1. **Evidence, not claims.** A gate passes only on the evidence it names: a screenshot, a recording, a reviewer's words. A sentence saying it passes is not evidence.
 2. **The builder never grades their own work.** An independent reviewer (gate 7) judges the pitch before any code, and the finished site before it is reported. CI only checks that the evidence exists; passing CI never means a gate passed.
@@ -30,6 +32,7 @@ A site that fails a gate is not done. It may still be deployed for review, but t
 | 5 | Chat in the Polkadot app, visible and central | The core action can be done in the site's room in the app's Chats, and a capture from inside the app shows it | `proof/app-chat.*`, `REVIEW.md` "In-app proof" | Final review |
 | 6 | Explained, with hero screenshots | A stranger can tell in ten seconds what it's for and why they'd want it | `apps/<dir>/README.md`, `public/hero/`, the site's first screen | Final review |
 | 7 | Independently reviewed | A fresh reviewer's verdicts are pasted unedited, and every gate and score passes in the latest one | `PRODUCT.md` "Pitch review", `REVIEW.md` "Independent review" | — |
+| 8 | Designed like a studio made it | A separate design reviewer scores all eight design criteria 4 or more and finds no hard fail: a concept, real imagery, choreographed motion, a first screen that isn't the template | `DESIGN.md` "Design brief" to "Imagery", `photos.json`, the motion filmstrips, `REVIEW.md` "Design review" | Design review |
 
 ### Gate 1: a real person with a real, recurring problem
 Write the pitch first, at the top of `PRODUCT.md` under "Pitch", before any other research write-up:
@@ -85,6 +88,14 @@ The prompts and the owner's own words for the reviewer are in [`docs/review-prom
 - **Pitch review** (gates 1 to 3) before any code; its verdict goes word for word under "Pitch review" in `PRODUCT.md`.
 - **Final review** (gates 4 to 6, the owner's points on Fair Shake, the toy tests and the eight scores) after the live review; its verdict goes word for word under "Independent review" in `REVIEW.md`. Its scores are the site's scores.
 - Never edit a verdict. Fix the site and run a new review, keeping the older verdicts below the newest. A gate the reviewer fails, a score under 4, or one of the owner's points it says the site misses means fix and review again, up to three rounds; then report the site as not done, and say which gates fail.
+
+### Gate 8: designed like a studio made it
+Follow [`docs/design-standard.md`](docs/design-standard.md) from the first hour, not after the build:
+- **Process, in order, each leaving its section in `DESIGN.md`:** Design brief; References (six or more visual references beyond gate 4's phone apps, with what you take from each); Art direction (a concept about the subject, the composition idea, type, colour story, imagery direction, motion personality); Design system; Key screens (the first screen on phone and desktop and the signature moment, built and critiqued before the rest); Motion (every motion, with trigger, duration, curve and reduced-motion fallback); Imagery.
+- **Imagery:** art-directed photographs from Pexels or Unsplash only, listed in `photos.json` and fetched by the "Fetch photos" workflow (section 3c), credited in `public/photos/CREDITS.md` and the footer; or commission-quality illustration where the subject has no visual world.
+- **Motion:** entrance choreography, scroll reveals, state transitions and one signature moment (section 3b); no full re-render without a transition on the main interaction; reduced motion respected.
+- **The banned first screen:** an eyebrow, a headline, a 40-word paragraph, two pill buttons and a framed screenshot. At most 30 words above the fold on a phone.
+- **The design review** (gate 7's reviewer is not enough): a separate fresh reviewer with the "Design review prompt" in [`docs/review-prompt.md`](docs/review-prompt.md), judging the live screenshots, the motion filmstrips and `DESIGN.md`. Its verdict goes word for word under "Design review" in `REVIEW.md`, newest first. **It can fail the site on design alone**: a score under 4 on any of its eight criteria, or any of its seven hard fails, means fix and review again, up to three rounds, and the site is reported as not done.
 
 ### Worked example: Fair Shake (16 Dec 2026) against the gates
 | Gate | Result | Why |
@@ -179,7 +190,8 @@ Not required. When a tie makes the product better for the person, use this ladde
 - **First screen:** the landing section (gate 6) says who it is for, why they'd want it and what to do in one look on a 390px phone, with a hero screenshot of the real product and the main action in thumb reach without scrolling.
 - **Real content everywhere:** no lorem ipsum, no "Item 1"; empty states say what will appear and offer the first action.
 - **Numbers:** tabular figures, a real currency format with the right symbol and grouping, relative times ("in 2 hours") with the exact time on hover or long-press, plural forms right ("1 person", "2 people").
-- **Motion:** the signature interaction animates in the live review; every sheet and toast enters and leaves; nothing jumps when data loads.
+- **Motion:** the entrance choreography, scroll reveals, state transitions and signature moment from section 3b all play in the live review and in the CI filmstrips; every sheet and toast enters and leaves; nothing jumps when data loads; reduced motion leaves only short fades.
+- **Imagery:** every photograph art-directed and cropped for the phone, painted over its placeholder without a layout shift, credited.
 - **Craft details:** a drawn icon and favicon in the look, a `<title>` and description, focus rings designed in the look (not the browser default), designed hover and pressed states, a skeleton that matches the real layout.
 - **Copy:** read every string aloud once; no jargon outside the review sheet; buttons say what will happen.
 - **Dark mode:** designed rather than inverted; images and tints still read.
@@ -208,7 +220,8 @@ Room Draw shows the engineering depth to aim for (four depth items and a real al
 3. "Known facts" and "Lessons" at the end of this file.
 4. The previous site's `REVIEW.md`, for mistakes not to repeat and for the ties it hoped someone would build.
 5. [`docs/ideas.md`](docs/ideas.md): every earlier site's person, problem and shape, the retired shapes and the ones nobody has tried (gate 3).
-6. [`docs/review-prompt.md`](docs/review-prompt.md): the owner's own words on what she wants and why Fair Shake failed, and the prompts for the independent reviews (gate 7).
+6. [`docs/review-prompt.md`](docs/review-prompt.md): the owner's own words on what she wants and why Fair Shake failed, and the prompts for the independent reviews (gate 7) and the design review (gate 8).
+6b. [`docs/design-standard.md`](docs/design-standard.md) and [`docs/design-audit-2026-12-19.md`](docs/design-audit-2026-12-19.md): how every site is designed now, and why. Reserved (`apps/2026-12-18-reserved`, rebuilt 19 Dec 2026) is its worked example: copy its process and tooling (`src/ui/photo.ts`, `src/ui/motion.ts`, `photos.json`), never its look.
 7. [`docs/research/prototypes.md`](docs/research/prototypes.md): working code from Parity's own app prototypes, `lovelaced/mandate` and `Shawntabrizi/polkadot-chat-agents`. Pick at least one pattern from it you could use, and name it in `PRODUCT.md` under "Stack" (used, or considered and why not).
 8. The latest "Probe Paseo" run (`.github/workflows/probe.yml`, runs on any push to `tools/probe/**`): what is live on the Paseo chains today.
 
@@ -280,13 +293,15 @@ Rules:
 
 Checks: four or more stack areas used deeply, with the three questions answered for each; a product chat planned (section 4c) with the core action in it; two or more depth items; a pattern from the prototypes named; each capability with a fallback; `ECOSYSTEM.md` row added with what this site offers others.
 
-## 3. Design research and design system (in `DESIGN.md` and `src/tokens.css`)
+## 3. Design: process, research and system (in `DESIGN.md` and `src/tokens.css`)
+
+Design comes before the build and follows [`docs/design-standard.md`](docs/design-standard.md) section 1, in order: Design brief, References, Art direction, Design system, Key screens, Motion, Imagery (gate 8). The research below feeds it.
 
 ### Research (at least eight sources, each with link and the decision it drives)
 1. **Phone references (gate 4):** three named best-in-class phone apps for this kind of job, with two or three phone screenshots of each saved in the session's working folder, listed in `DESIGN.md` under "Phone references" with a link and what you take from each: what they make effortless, their layout on a phone, their microcopy, their empty and error states.
 2. Platform guidance: Apple HIG and Material 3 for the controls you will use.
 3. Signing and money (whenever anything is signed): Ledger clear-signing guidelines and good wallet review sheets.
-4. At least three visual references for the look (type specimens, studios, editorial, print, posters) and what you take from each.
+4. At least six visual references for the look, beyond the phone apps (product sites, studios, editorial, print, type specimens; the design standard lists where to look), each with what you take from it, under "References".
 5. The WAI-ARIA pattern for every non-standard control.
 6. The rules in `docs/research/product-design.md`, applied to this product.
 
@@ -312,13 +327,20 @@ Checks: four or more stack areas used deeply, with the three questions answered 
     Product-specific colours (a team colour, a room tint) get their own names after these, with a `-text` partner when they colour text. axe checks contrast in CI in both themes.
   - Type: one display face with character plus one workhorse (or a mono for numbers), self-hosted with `@fontsource/*`, only weights used. A fluid scale of at most six steps with `clamp()`. Body at least 16px. Tabular figures for amounts.
   - Space on a 4px scale; at most four radii, concentric; at most three elevations.
-  - Motion tokens: durations (100, 160, 200, 300, 400ms), an ease-out curve (`cubic-bezier(0.23, 1, 0.32, 1)`), and a reduced-motion override.
+  - Motion tokens: `--dur-1` to `--dur-5` (120, 200, 320, 560 and 900ms or more), `--ease-out`, `--ease-in-out`, `--ease-in` and a `linear()` spring, and a reduced-motion override (design standard, section 3).
+  - Type scale: a ratio of 1.25 or more; the display size at least 4 times body on desktop and 2.5 times on a phone; colour as ramps of five or more steps per hue, not single swatches (design standard, section 2).
 - **Components** with every state written out: rest, hover (fine pointers only), pressed, focus-visible, disabled, loading, selected, error. Data views also need empty, sparse, dense and error.
 - **Layouts** for phone (360 to 500px) first, then desktop (1280px) as an adaptation of the phone design (section 4, "Use of space"; gate 4).
 - **Landing section** (gate 6): the first screen before someone starts or signs in, with the one-sentence pitch, a hero screenshot of the real product, three lines of why it's useful and the main action.
 - **Name the look.** It must differ from every README row in font families, primary colour and layout idea. **Never use the Unbounded font**, for any role, in any site (the owner's rule; `grep -ri unbounded apps/<dir> --exclude-dir=node_modules` must find nothing).
 
-Checks: three phone reference apps saved and listed; eight or more sources tied to decisions; tokens file complete for light and dark with the names above; signature interaction described; landing section planned; look unique; no Unbounded.
+### 3b. Motion (must)
+Every site has the four layers of the design standard's section 3: an entrance that assembles the first screen in a considered order, scroll reveals, transitions for every state change on the main flow, and a signature moment of about 600ms that people remember. Write each in `DESIGN.md` under "Motion" (trigger, what moves, duration and curve, reduced-motion fallback). A screen that rebuilds its DOM on every tap must still animate: keep elements that persist (photos), and run selection and list motion after each render from remembered positions (Reserved's `src/ui/motion.ts`). Mark the states whose entrance matters `"motion": true` in `quality.json`; CI saves a filmstrip of each (frames from 0 to 2000ms) for the design reviewer.
+
+### 3c. Imagery (must)
+Pick photographs in the session browser on [Pexels](https://www.pexels.com/) (Unsplash refuses the cloud browser), to the art direction: one light, one grade, crops that work on a phone, no recognisable faces, logos or signs. List each in `apps/<dir>/photos.json` (name, source, id, page, photographer, profile, licence, alt, use, focus, widths) and push: the **"Fetch photos"** workflow downloads each by id from the source's own host, encodes AVIF and WebP at 640, 1024 and 1600px with a blurred placeholder and the dominant colour into `public/photos/` and `src/photos.gen.json`, and commits them to the branch (`git pull` before pushing again). Show them with `<picture>`, `srcset` and `sizes` (Reserved's `src/ui/photo.ts`), the placeholder first, the LCP photo eager and the rest lazy; credit them in `public/photos/CREDITS.md` and the footer. Photos are under the Pexels or Unsplash licence, not the repository's MIT licence. Budget: 180 KiB for the LCP photo on a phone, 350 KiB for all images on the first screen.
+
+Checks: the design standard's seven `DESIGN.md` sections written in order; three phone reference apps and six visual references listed; eight or more sources tied to decisions; tokens file complete for light and dark with the names above, ramps, type scale and motion tokens; photos fetched and credited; signature interaction and moment described; landing section planned; look unique; no Unbounded.
 
 ## 4. Build
 
@@ -513,6 +535,7 @@ Checks: a product chat on every site, with the core action in it and proof from 
 Every site has an `apps/<dir>/REVIEW.md` with these sections, in this order (CI checks the headings and the scores). The builder writes the evidence; the judgement comes from the reviewer.
 
 1. **Independent review:** the final reviewer's verdicts (gate 7), word for word, newest first, each with its date. The newest one's scores table (`| Criterion | Score | Evidence |`, eight criteria) is the site's score, and CI reads it.
+1b. **Design review:** the design reviewer's verdicts (gate 8), word for word, newest first, each with its date and its "Verdict: pass" or "Verdict: fail: <why>" line. CI reads its scores table (`| Design criterion | Score | Evidence |`).
 2. **In-app proof:** what `proof/app-chat.*` shows, who captured it, on which device and app build, and when; or "Not yet proven", with what was asked of whom.
 3. **Gates:** one line per gate with its result from the newest review and the evidence's path.
 4. **Minimums:** each of the six bars, with its evidence (file, test name, screenshot state).
@@ -533,6 +556,7 @@ There is no section where the builder scores the site or answers the toy tests: 
 4. **Adversarial pass:** list what a hostile participant could do (contract attacker list, spam, abandoning a flow halfway) and what a confused one could do (back button, two tabs, refresh mid-sign, slow network). Fix or explain each.
 5. **Untested list:** write down in `REVIEW.md` every capability and flow that could not be exercised from inside the Polkadot app itself.
 6. **Final review** (gate 7): a fresh reviewer with the prompt in `docs/review-prompt.md`, given the live phone screenshots, the reference screenshots, the app README and the in-app proof if there is one. Paste its verdict. Fix what it fails and review again, up to three rounds.
+6b. **Design review** (gate 8): a second, separate fresh reviewer with the "Design review prompt" in `docs/review-prompt.md`, given the live phone and desktop screenshots in light and dark, the motion filmstrips from CI, `DESIGN.md`'s brief, references and art direction, and the phone reference screenshots. Paste its verdict under "Design review". It can fail the site on design alone: fix what it names and review again, up to three rounds.
 7. **In-app proof** (gate 5): with no proof yet, the report asks the owner for it, and the site is reported as failing that gate until it arrives.
 
 ## 8. Ship
@@ -545,9 +569,9 @@ There is no section where the builder scores the site or answers the toy tests: 
 
 ## 9. Report
 
-One short message that opens with the hero: attach the two best phone screenshots from `public/hero/` (copy them to `/mnt/project-files/` so they can be attached) and say in one sentence who it's for and why they'd want it. Then:
+One short message that opens with the hero (they should be the strongest design in the report, not a test screenshot): attach the two best phone screenshots from `public/hero/` (copy them to `/mnt/project-files/` so they can be attached) and say in one sentence who it's for and why they'd want it. Then:
 - the link, and the app README's link;
-- each gate with its result from the newest independent review, failing gates first, in plain words;
+- each gate with its result from the newest independent and design reviews, failing gates first, in plain words;
 - the in-app proof: what it shows, or the ask, in one line: "Can you open <link> in the Polkadot app, go to its room in Chats, and send me a screenshot or a short screen recording?", with the Debug-menu path from gate 5 for a nightly build;
 - the stack areas that work together and the app surfaces, in a line each;
 - what could not be tested inside the Polkadot app.
@@ -584,6 +608,9 @@ Never call a site done while a gate fails; say which gates fail and what would f
 - The dot.li host (`<label>.paseo.li`) runs the worker in the browser as well as the page (Open Books, 17 Dec 2026). A worker that pushes a notification while it starts, for example to say its room failed to register, opens a "Show in-app and system notifications" permission sheet over the page on every visit. Report start-up problems with `note()` (section 4c, step 11) and send notifications only for something the person asked to hear about.
 - Contracts (Open Books, 17 Dec 2026): with the recipe's compile settings (optimizer, no viaIR) a function with many locals and a long event fails with "Stack too deep". Split it into small internal helpers (validate, build the record, emit) rather than turning on viaIR, so the Foundry tests and the CI compile stay the same.
 
+- Stock photos (19 Dec 2026): the cloud computer can't reach Pexels or Unsplash, and the session browser is refused by Unsplash but can browse Pexels, including its image host (`images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?w=1200` opens a photo alone, a quick way to judge it). The "Fetch photos" workflow runs on a push that changes `apps/*/photos.json`.
+- Preview deploys (19 Dec 2026): "Deploy site to Paseo" takes an optional `name` input that publishes the branch's app under another name (`-f 'inputs[name]=<label>.paseo'`), so a redesign can be compared with the live site before it replaces it. The preview's product account and chat room differ from the live site's.
+
 ### Lessons from live reviews (apply every day)
 - Add `[hidden] { display: none !important; }` to the stylesheet.
 - Give every grid column `minmax(0, 1fr)` and every input `width: 100%; min-width: 0`.
@@ -593,4 +620,5 @@ Never call a site done while a gate fails; say which gates fail and what would f
 - After a redeploy, paseo.li first shows the cached old version with a "New version available" banner. Press its Reload before judging.
 - Never use `window.confirm`, `window.alert` or `window.prompt`: the paseo.li host frame blocks them silently.
 - CI screenshots run with reduced motion; check animations in the live review.
+- Never rebuild the whole screen on a tap without a transition: in Reserved 1.1 every choice re-created the page, so nothing could animate and photos would reload. Keep persistent nodes (photos, covers) and animate from remembered positions after each render (19 Dec 2026).
 - Load nothing that signs on the home page. Keep a read-only chain client for reads (your own contract, other sites' contracts) and connect the signer only when a screen needs it (2026-12-15: Room Draw 1.0.0 asked for the send permission as soon as the home page opened).

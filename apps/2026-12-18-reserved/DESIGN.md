@@ -1,8 +1,97 @@
 # Reserved: design
 
-The look is **"linen and wine"**: the booking book by the till of a small restaurant. A warm limestone page like a tablecloth, charcoal ink, and one **wine red** for whatever you act on (Book, a booking on tonight's plan). **Olive** means a table that's seated or money that came back; **amber** means a guest who said they're running late, and how long their table is held. Headlines are set in **DM Serif Display**, a menu serif; everything you read, every time and every party size is in **DM Sans** with tabular figures. Dark mode is the dining room after nine: deep brown-black, cream ink, the same wine, olive and amber. It differs from every earlier site in fonts (no earlier site pairs DM Serif Display with DM Sans), primary colour (wine on linen) and layout idea (a timeline of tables, one lane per table, rather than a single bar, list or clock).
+Rebuilt on 19 Dec 2026 to the design standard ([docs/design-standard.md](../../docs/design-standard.md)) as its worked example. The first version, "linen and wine" (18 Dec), is kept in git history; [the audit](../../docs/design-audit-2026-12-19.md) says why it fell short: a restaurant product with no restaurant in it, the shared template first screen, and nothing that moved.
 
-The words are plain and short, the way a restaurant would say them to a regular: "Book 8:00 PM for 4", "Running late?", "Held until 8:30 PM". No crypto words on the guest's side; the restaurant's side says "approve in the app" only where something is actually signed.
+The words stay plain and short, the way a restaurant would say them to a regular: "Book 8:00 PM for 4", "Running late?", "Held until 8:30 PM". No crypto words on the guest's side; the restaurant's side says "approve in the app" only where something is actually signed.
+
+## Design brief
+
+- **Audience and moment.** A guest on their sofa on Thursday night, phone in one hand, deciding where to eat on Saturday; and the person running a small restaurant, at the till at 8 PM with a full room. The guest has thirty seconds of attention; the owner has five.
+- **The job of the first screen.** Home: make a restaurant owner feel "this is for a place like mine" before reading a word, and give them one thing to tap. A restaurant's page: make a guest hungry and confident, then put the booking within reach of the thumb.
+- **Three brand words.** *Hospitable*, not cosy-twee: warm light and real food, no clip art. *Assured*, not corporate: a confident serif and ink, no blue SaaS gradients. *Quiet*, not empty: generous space, one accent, the photograph does the talking.
+- **Anti-goals.** Not the template every earlier daily site used (eyebrow, serif headline, paragraph, two pills, a screenshot in a phone frame, four bordered cards). Not "one accent on cream". Not OpenTable's dense red discovery app. Not a crypto product.
+- **Success test.** It sits beside Resy's and Tock's restaurant pages, and a restaurant's own Squarespace site, without looking like the cheaper option.
+
+## References
+
+Visual references beyond the phone apps (section "Phone references"), chosen on 19 Dec 2026 for what each is known for. No screenshots were saved for this rebuild; the next daily site keeps them in its working folder, as the standard asks.
+
+| # | Reference | What we take |
+|---|---|---|
+| 1 | [Resy](https://resy.com/) restaurant pages | Photography first and full-bleed; the venue's name set large over its own picture; booking sits under it as a compact panel. Our cover and the booking card raised over it. |
+| 2 | [Tock](https://www.exploretock.com/) | Calm, editorial restraint around a time picker; times as a grid of equal tiles rather than a ragged row of pills. Our time grid. |
+| 3 | [Airbnb](https://www.airbnb.com/) listing page | The booking card that overlaps the cover and follows you; one primary action in ink. Our raised card and sticky Book bar. |
+| 4 | [Linear](https://linear.app/) home page | Entrance choreography: content assembles in a fast stagger, nothing waits on it; scroll reveals that never get in the way. Our hero sequence and reveals. |
+| 5 | [Apple iPhone product pages](https://www.apple.com/iphone/) | One idea per section, huge type against photography, alternating dark and light bands. Our night band for the restaurant's side. |
+| 6 | [Kinfolk](https://www.kinfolk.com/) magazine | Editorial serif headlines with italic turns of phrase, numbered features with hairline rules, generous margins. Our promises list and the italic second line in every headline. |
+| 7 | [Noma](https://noma.dk/) and [Septime](https://www.septime-charonne.fr/) restaurant sites | How the best restaurants present themselves: food photographed in low warm light on dark ground, almost no interface. Our photo direction. |
+| 8 | [Cormorant](https://fonts.google.com/specimen/Cormorant) and [Inter Tight](https://fonts.google.com/specimen/Inter+Tight) specimens | A display serif with real italics and high contrast at large sizes; a narrow, neutral sans that keeps times and party sizes compact. |
+| 9 | Restaurant reservation cards and wax seals | A reservation as an object you are handed: a card with the time set large and a round seal that says it's held. Our booking card and its seal. |
+
+What they agree on: the photograph is the brand, the interface is ink on paper, and the booking is a small, calm object placed over the picture.
+
+## Art direction
+
+**Concept: "Before service".** The hour before the doors open: tables laid, candles lit, the book open by the till. Everything Reserved shows is the restaurant at its best moment, waiting for you, and the booking is the thing that makes the table yours.
+
+- **Composition idea.** A full-bleed photograph owns the top of every page, with the name or the promise set over it in a big serif; the working surface (the booking card, the plan) rises over the photograph's lower edge on a raised bone panel. Below, the page alternates open editorial sections with one night band. The ownable move: *the card over the picture*, on the home page (the product shot rising over the terrace) and on every restaurant (the booking card rising over the food).
+- **Type.** Cormorant (600 and 500 italic) for the voice of the room: headlines, the restaurant's name, numerals on the plan and the time on a reservation. Inter Tight (400 to 600) for everything you read and tap, with tabular figures for times and money. Details: every headline turns to italic for its second half ("Every table, *its own conversation.*"); labels in spaced small capitals; large italic numerals for lists.
+- **Colour story.** Bone to espresso neutrals (seven steps) carry the page; candlelight brass (five steps) is the only accent and appears in small doses: the now line, a seal, a kicker, an italic word on the night bands. Primary actions are ink on bone, and bone on night. Status colours are muted: sage seated, amber running late, ember for trouble. The dark moments are the photographs and one night band per page.
+- **Imagery direction.** Night and low warm light only; empty tables and plated food; no faces, no logos, no signage; shallow depth of field. Graded dark at the bottom by a scrim so white type always reads.
+- **Motion personality.** Unhurried, assured, warm: things settle rather than bounce. Long ease-out curves (`cubic-bezier(0.16, 1, 0.3, 1)`), a slow photo settle, one spring reserved for the seal landing.
+- **Texture and detail.** Hairline rules instead of borders, soft long shadows for raised panels, a dashed perforation on the reservation card, the brand mark's candle flame in brass.
+
+## Design system
+
+Tokens are in `src/tokens.css` (the shared names from RECIPE.md section 3, plus ramps and the night band) and the art direction layer at the end of `src/style.css`.
+
+- **Colour:** ramps `--bone-50..300`, `--esp-500..950`, `--brass-200..700`; semantic `--bg`, `--surface`, `--surface-2`, `--fg`, `--fg-2`, `--fg-muted`, `--line`, `--line-control` (3:1 for a field's only edge), `--accent` (ink in light, bone in dark), `--accent-text` (brass for text, 4.5:1), status pairs with `-text` and `-wash`, `--night` and `--on-night` for the photographic bands, and `--focus` in brass.
+- **Type scale:** 1.333 ratio, fluid: 13, 15, 16 to 17 (body), 23 to 31, 35 to 54, 46 to 102px. The display size is 2.85 times body on a phone and 6 times on desktop. Display tracking −0.03 to −0.04em, line-height 0.9 to 1.02; body 1.5 to 1.6; labels +0.12 to +0.16em in capitals.
+- **Space:** a 4px scale up to 128px; section padding 96 to 168px on open sections; gutters 20 to 40px; content to 1240px.
+- **Radii:** 6, 12, 20 to 28px for raised panels, and pills only for chips and buttons.
+- **Elevation:** three shadows: a hairline, a raised panel (the booking card, a reservation), and a lifted object (product shots, sheets).
+- **Motion tokens:** `--dur-1` 120ms to `--dur-5` 1400ms; `--ease-out`, `--ease-in-out`, `--ease-in` and `--ease-spring` (a `linear()` spring); `--stagger` 70ms.
+
+## Key screens
+
+The four screens the rest of the product follows, and the reason for each against the references. The live review and the design review judge them.
+
+1. **Home, first screen (phone and desktop).** The terrace at night, full-bleed, graded dark at the foot; over it a small-caps kicker, the two-line headline "Every table, *its own conversation.*", one sentence (14 words) and one light button. 24 words above the fold. On desktop a vertical "Scroll" hint draws itself in the corner. *Why, against Resy and Apple:* the product shot sits below the headline, rising over the photo's edge, rather than beside it, so the first screen has one dominant element and the photograph isn't halved.
+2. **A restaurant's page (phone).** The restaurant's photograph (a tall crop on phones) with its name over it; the booking card rises 48px over the photo's foot; party as a row of chips with a sliding ink indicator, days as tiles, times as an even grid; the Book bar sticks to the thumb and its label rolls as the choice changes. *Why, against Airbnb and Tock:* in 1.1 the sample banner and three lines of rules sat between the name and the form; now the sample bar is a slim night strip above the photo and the rules sit under the form as "House rules", so the card meets the photograph.
+3. **The signature moment.** After booking, the reservation card lands: it rises and settles, and a round brass seal ("Held for you · Reserved") stamps down and draws its ring and check.
+4. **Tonight's plan (owner).** The lanes draw in from the left across the evening, earliest bookings first; the now line is brass with a slow glow at its foot.
+
+## Motion
+
+| Motion | Trigger | What moves | Duration and curve | Reduced motion |
+|---|---|---|---|---|
+| Hero assembly | Home loads | Kicker, two headline lines, sentence, actions rise 26px and fade in, 95ms apart | 560 to 900ms, `--ease-out`, starts at 260ms | Shown at once |
+| Photo settle | A cover or hero photo finishes loading | Scales from 1.12 to 1.02 while it fades in over its blurred placeholder | 2.2s (hero), 1.8s (cover), `--ease-out` | Fade only, 120ms |
+| Hero drift | Scrolling the home page | The terrace photo moves down 16% over the first screen's height (parallax) | Scroll-driven | None |
+| Scroll reveals | A section reaches the viewport | Rises 24px and fades in, items 70ms apart, once | 760ms, `--ease-out` | Shown at once |
+| Page entrance | A new route | The page rises 14px and fades in | 560ms, `--ease-out` | Fade |
+| Selection glide | Party, day or time chosen | The ink indicator slides and resizes from the old choice to the new | 340ms, `--ease-out` | Jumps |
+| Press pop | The chip just pressed | Scales 0.94 to 1.03 to 1 | 300ms | None |
+| Book label roll | The Book label changes ("Book 8:15 PM for 4") | New words roll up from below | 280ms, `--ease-out` | Swaps |
+| Reservation lands | A booking is made | Card rises 48px from 96%; the seal stamps from 1.9x and −24°, its ring and check draw | 760ms; seal 560ms spring from 480ms; draw 760ms from 700ms | Shown at once |
+| Plan bars | Tonight's plan opens | Each bar is revealed left to right (clip-path), 45ms per half hour of start time | 700ms, `--ease-out` | Shown at once |
+| Now glow | Always, on the plan | A ring pulses out from the now line's foot | 2.6s loop | None |
+| Sheets | A review sheet opens | Rises 48px and fades; backdrop fades and blurs | 320ms, `--ease-out` | Fade |
+| Buttons | Press | Scale to 0.97 | 120ms | None |
+
+The guest's screen re-renders on every tap, so motion that must survive a re-render (the glide, the label roll, the pop) is run after each render by `src/ui/motion.ts` from remembered positions; entrance motion plays on the first render only.
+
+## Imagery
+
+Four photographs from Pexels, all night-time, warm and empty of people, listed with their photographers and licence in `photos.json` and `public/photos/CREDITS.md`, fetched and encoded by the "Fetch photos" workflow (AVIF and WebP at 640, 1024 and 1600px, a blurred placeholder and the dominant colour).
+
+| Photo | Where | Why |
+|---|---|---|
+| `terrace-night` (Hernán Santarelli) | Home hero | Tables laid and waiting on a terrace at night: the moment before service, the concept itself |
+| `table-candle` (leonardomartin pagano) | Home night band; the soft cover behind any restaurant on Paseo without photos | A laid table by candlelight; blurred and dimmed when it stands in for a restaurant, so it reads as a ground for the name, never as that restaurant's room |
+| `marisol-ceviche` and `marisol-ceviche-tall` (Nano Erdozain) | The sample restaurant's cover, wide and tall | One shoot of one dish, so the phone and desktop crops match: the restaurant's own food, as Resy would show it |
+
+All are licensed under the Pexels License: free use and changes, no attribution required (we credit anyway, in the footer). No faces, logos or signs, so nobody appears to endorse Reserved. A restaurant on Paseo can't upload its own photo yet; storing one on Bulletin with its pointer in the contract is the next step.
 
 ## Research
 

@@ -9,6 +9,10 @@ on:
       app:
         description: "Folder under apps/ to deploy"
         required: true
+      name:
+        description: "Optional: deploy under another name as a preview, e.g. reserved-redesign-dec19.paseo (the site's own name stays live and unchanged)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -25,6 +29,7 @@ jobs:
       PAD_UPDATE_CHECK: "0"
       DO_NOT_TRACK: "1"
       INPUT_APP: ${{ inputs.app }}
+      INPUT_NAME: ${{ inputs.name }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,6 +51,16 @@ jobs:
           case "$APP" in *[!a-z0-9-]*|"") echo "Bad app folder: $APP"; exit 1;; esac
           [ -f "apps/$APP/site.json" ] || { echo "apps/$APP/site.json missing"; exit 1; }
           NAME=$(jq -r .name "apps/$APP/site.json")
+          if [ -n "$INPUT_NAME" ]; then
+            # A preview: same app, another name, so the live site stays as it is for comparison.
+            case "$INPUT_NAME" in *[!a-z0-9.-]*|*..*) echo "Bad preview name: $INPUT_NAME"; exit 1;; esac
+            case "$INPUT_NAME" in *.paseo) ;; *) echo "A preview name ends in .paseo"; exit 1;; esac
+            echo "Preview of apps/$APP ($NAME) as $INPUT_NAME"
+            jq --arg n "$INPUT_NAME" '.name = $n' "apps/$APP/site.json" > /tmp/site.json && mv /tmp/site.json "apps/$APP/site.json"
+            sed -i "s/domain: \"$NAME\"/domain: \"$INPUT_NAME\"/" "apps/$APP/polkadot-app-deploy.config.ts"
+            grep -q "domain: \"$INPUT_NAME\"" "apps/$APP/polkadot-app-deploy.config.ts" || { echo "Couldn't set the preview domain in polkadot-app-deploy.config.ts"; exit 1; }
+            NAME="$INPUT_NAME"
+          fi
           LABEL="${NAME%.paseo}"
           echo "app=$APP" >> "$GITHUB_OUTPUT"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"

@@ -24,6 +24,9 @@ const NEW_BAR = "2026-12-16";
 // The gates (person, alternative, originality, phone, chat proof, explained, independent review)
 // apply to sites from this day on.
 const GATES = "2026-12-16";
+// Gate 8, the design standard (docs/design-standard.md), applies to sites from this day on, and to
+// any older site being rebuilt to it (its DESIGN.md has a "Design brief").
+const DESIGN_BAR = "2026-12-19";
 
 const read = (p) => (existsSync(p) ? readFileSync(p, "utf8") : null);
 function walk(p, acc = []) {
@@ -280,6 +283,44 @@ const states = quality.states ?? [];
 check(states.length >= 5, "quality.json lists five or more states", `${states.length}`);
 check(states.some((s) => /demo/.test(`${s.name} ${s.hash}`)), "quality.json includes a demo state");
 check(states.some((s) => /error|broken|missing|fail|offline|not-found/.test(s.name)), "quality.json includes an error state");
+// Gate 8: designed like a studio made it (docs/design-standard.md). CI finds the evidence; the
+// separate design reviewer decides, and can fail the site on design alone.
+const designed = date >= DESIGN_BAR || hasHeading(design, /design brief/);
+if (designed) {
+  const g8 = (cond, what, detail = "") => check(cond, `Gate 8: ${what}`, detail);
+  for (const [re, name] of [[/design brief/, "Design brief"], [/^references/, "References"], [/art direction/, "Art direction"], [/design system/, "Design system"], [/key screens/, "Key screens"], [/^motion/, "Motion"], [/^imagery/, "Imagery"]]) {
+    g8(hasHeading(design, re), `DESIGN.md has "${name}"`);
+  }
+  const refLinks = links(section(design, /^references/));
+  g8(refLinks.length >= 6, 'DESIGN.md "References" links six or more visual references', `${refLinks.length} links`);
+  let photos = [];
+  try { photos = JSON.parse(read(join(dir, "photos.json")) ?? "[]"); } catch { photos = null; }
+  const illustrated = /illustration/i.test(section(design, /^imagery/) ?? "") && !photos?.length;
+  if (illustrated) warn("Gate 8: no photos.json; DESIGN.md \"Imagery\" says the site is illustrated, which the design reviewer must accept");
+  else {
+    g8(Array.isArray(photos) && photos.length >= 2, "photos.json lists two or more licensed photos", Array.isArray(photos) ? `${photos.length}` : "missing or not JSON");
+    const bad = (photos ?? []).filter((p) => !["pexels", "unsplash"].includes(p.source) || !p.photographer || !p.page || !p.licence || !p.alt).map((p) => p.name ?? "?");
+    g8(Array.isArray(photos) && bad.length === 0, "every photo is from Pexels or Unsplash with its photographer, page, licence and alt text", bad.join(", "));
+    g8(existsSync(join(dir, "public", "photos", "CREDITS.md")), "public/photos/CREDITS.md credits the photographers");
+    const fetched = (photos ?? []).filter((p) => existsSync(join(dir, "public", "photos")) && readdirSync(join(dir, "public", "photos")).some((f) => f.startsWith(`${p.name}-`) && /\.(avif|webp)$/.test(f)));
+    g8(photos?.length && fetched.length === photos.length, 'the photos are fetched and encoded (run "Fetch photos")', `${fetched.length} of ${photos?.length ?? 0}`);
+    g8((photos ?? []).some((p) => src.includes(`"${p.name}"`)), "the photos are used in src/");
+  }
+  const tokens = read(join(dir, "src", "tokens.css")) ?? "";
+  g8(/--dur-/.test(tokens) && /--ease-/.test(tokens), "src/tokens.css has motion tokens (--dur-*, --ease-*)");
+  g8(/prefers-reduced-motion/.test(src), "src/ handles prefers-reduced-motion");
+  g8(/@keyframes/.test(src) && /(IntersectionObserver|animation-timeline|\.animate\()/.test(src), "src/ has entrance animation and scroll or state motion");
+  g8(states.some((s) => s.motion), 'quality.json marks a state "motion": true for the filmstrip');
+  const dr = section(review, /design review/);
+  g8(dr, 'REVIEW.md has "Design review"');
+  const dv = firstVerdict(dr);
+  g8(dv?.startsWith("pass"), 'the newest design review says "Verdict: pass"', dv ? `verdict: ${dv}` : "no design review yet");
+  for (const c of ["concept and art direction", "composition and layout", "typography", "colour and tone", "imagery", "motion", "craft and polish", "distinctiveness"]) {
+    const line = (dr ?? "").split("\n").find((l) => l.toLowerCase().startsWith(`| ${c}`));
+    const score = line ? Number(line.split("|")[2]?.trim()) : NaN;
+    g8(score >= 4 && score <= 5, `Design score for ${c} is 4 or 5`, Number.isNaN(score) ? "missing" : `scored ${score}`);
+  }
+}
 if (contracts.length) {
   check(walk(join(dir, "contracts", "test")).some((f) => f.endsWith(".t.sol")), "Contract has Foundry tests");
   check(!/onlyOwner|selfdestruct|Ownable/.test(contractSrc), "Contract has no owner powers");
