@@ -943,3 +943,16 @@ main:focus-visible { outline: none; }
 .field-err.soft { color: var(--fg-2); font-weight: 500; }
 @media (max-width: 440px) { .hours-row { grid-template-columns: 4.5rem minmax(0, 1fr) auto minmax(0, 1fr); } .range { gap: var(--s2); } }
 @media (prefers-reduced-motion: reduce) { .floor-pic .tbl.new, .chat-peek[open] .chat-thread > * { animation: none; } .day-toggle { transition: none; } }
+
+/* round 3 polish from the first screenshots */
+.booking .booking-acts .btn.fill { background: var(--on-night); color: var(--esp-950); border-color: var(--on-night); }
+.bar-name { background: inherit; padding-right: 6px; z-index: 1; }
+.owner-bar::after { background: linear-gradient(90deg, oklch(12% 0.012 55 / 0.86) 0%, oklch(12% 0.012 55 / 0.55) 55%, oklch(12% 0.012 55 / 0.2) 100%), linear-gradient(180deg, transparent 50%, var(--bg) 100%); }
+@media (min-width: 960px) {
+  /* the sample's cover as an editorial split: the name on the night at left, the dish at right */
+  .r-cover:not(.owner-bar):not(.short) .cover-photo:not(.generic) { left: 36%; }
+  .r-cover:not(.owner-bar):not(.short)::after { background: linear-gradient(90deg, var(--night) 0%, var(--night) 36%, oklch(10% 0.01 55 / 0.55) 46%, transparent 64%), linear-gradient(180deg, transparent 60%, oklch(10% 0.01 55 / 0.5) 100%); }
+  .r-cover:not(.owner-bar):not(.short) .r-title h1 { font-size: clamp(3.4rem, 1.6rem + 3.6vw, 5.2rem); max-width: 9ch; }
+  .showcase { padding-top: clamp(80px, 9vw, 128px); }
+  .shot-booked { width: 330px; }
+}

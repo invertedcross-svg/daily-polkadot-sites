@@ -35,8 +35,8 @@ export class JoinScreen {
     const name = h("input#j-name", { maxLength: 48, required: true, placeholder: "Cevichería Marisol", autocomplete: "organization" });
     const place = h("input#j-place", { maxLength: 80, placeholder: "Little Havana, Miami", autocomplete: "off" });
     const zone = h("select#j-zone", zones.map((z) => h("option", { value: z, selected: z === here }, zoneLabel(z))));
-    const zoneNow = h("span.zone-now", zoneLabel(here));
-    zone.addEventListener("change", () => { zoneNow.textContent = zoneLabel(zone.value); });
+    const zoneNow = h("span.zone-now", "Read from this phone");
+    zone.addEventListener("change", () => { zoneNow.textContent = zone.value === here ? "Read from this phone" : "Set by you"; });
 
     // Hours: one range for the week and a strip of seven days to switch on and off. Days that
     // differ are set one by one under "Different hours on some days".
