@@ -1,0 +1,77 @@
+{
+  "terrace-night": {
+    "widths": [
+      640,
+      1024,
+      1600,
+      2400
+    ],
+    "ratio": 1.5002,
+    "focus": "62% 58%",
+    "alt": "Empty tables set for dinner on a restaurant terrace at night, glasses catching warm light from the street",
+    "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoYABAAPu1kq04ppaQiMAgBMB2JQBOgA3SXzMK4+8t5wgAA/uy+mYbkRxKgU6USM/TmDzwvYQ4rP1PcAqeUVxZr1YECF/AaS+II2UZi0WAAAA==",
+    "colour": "rgb(8 8 8)",
+    "credit": {
+      "photographer": "Hernán Santarelli",
+      "profile": "https://www.pexels.com/@hernan-santarelli-4166599/",
+      "page": "https://www.pexels.com/photo/tables-in-an-empty-restaurant-11794317/",
+      "source": "pexels"
+    }
+  },
+  "table-candle": {
+    "widths": [
+      640,
+      1024,
+      1600,
+      2400
+    ],
+    "ratio": 1.4981,
+    "focus": "50% 45%",
+    "alt": "A laid table by candlelight: wine glasses, folded napkins and a paper menu",
+    "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoYABAAPu1kqk4ppaQiMAgBMB2JQBOmUABWaj21WGE3x8rFAAD+6da3xz7TtdRuM4syfsoUaYzZt/GE3eGzYl498BlQO5YP6Z3xNPeQ4MaAAA==",
+    "colour": "rgb(40 24 24)",
+    "credit": {
+      "photographer": "leonardomartin pagano",
+      "profile": "https://www.pexels.com/@leonardomartin-pagano-2162078659/",
+      "page": "https://www.pexels.com/photo/elegant-fine-dining-table-setting-at-night-37968303/",
+      "source": "pexels"
+    }
+  },
+  "marisol-ceviche": {
+    "widths": [
+      640,
+      1024,
+      1600,
+      2400
+    ],
+    "ratio": 1.5002,
+    "focus": "52% 55%",
+    "alt": "Ceviche in a glazed bowl, topped with red onion, microgreens and edible flowers",
+    "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JaACdMoAC/M7xQhimidFjhgAA/vLcgiJOHQ92V8A8i7VdaA819vrZhhUkDz+YQ3FSV9rAmEq5H7fP1G7hN0CEfNdgCeQKf51vAFaVyVDeP1CdbaunZKFrj6AAAA==",
+    "colour": "rgb(8 8 8)",
+    "credit": {
+      "photographer": "Nano Erdozain",
+      "profile": "https://www.pexels.com/@nano-erdozain-120534369/",
+      "page": "https://www.pexels.com/photo/vibrant-ceviche-bowl-with-fresh-microgreens-29168412/",
+      "source": "pexels"
+    }
+  },
+  "marisol-ceviche-tall": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ratio": 0.6667,
+    "focus": "50% 52%",
+    "alt": "Ceviche in a glazed bowl seen close up, a red flower on top",
+    "placeholder": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACQBgCdASoYACQAPt1ao02opSMiNVv8ARAbiWYAuzMcgCjrQmEPi/75n9AQ80D123y9OZfOqepWoSBul0+AAP7yqEC67iANtfu77+Fdx5M46c3pvVrSFKEyxzkvtg03nVhdGGHg3uAEDoXGrDqsSGmnS4/A9u92TCnOJ08MLJGVXx78SzBLXzXYZq0d+d9HTKsJe5TOQrRdTLrjOFx4zDgWYadsWDX+P1NzZgjLrcUYAAAA",
+    "colour": "rgb(8 8 8)",
+    "credit": {
+      "photographer": "Nano Erdozain",
+      "profile": "https://www.pexels.com/@nano-erdozain-120534369/",
+      "page": "https://www.pexels.com/photo/gourmet-ceviche-dish-with-fresh-garnishes-29168410/",
+      "source": "pexels"
+    }
+  }
+}
