@@ -6,5 +6,6 @@ These photos come from Pexels under the [Pexels License](https://www.pexels.com/
 |---|---|---|
 | `terrace-night-*` | [Tables in an empty restaurant](https://www.pexels.com/photo/tables-in-an-empty-restaurant-11794317/) | [Hernán Santarelli](https://www.pexels.com/@hernan-santarelli-4166599/) |
 | `table-candle-*` | [Elegant fine dining table setting at night](https://www.pexels.com/photo/elegant-fine-dining-table-setting-at-night-37968303/) | [leonardomartin pagano](https://www.pexels.com/@leonardomartin-pagano-2162078659/) |
-| `marisol-ceviche-*` | [Vibrant ceviche bowl with fresh microgreens](https://www.pexels.com/photo/vibrant-ceviche-bowl-with-fresh-microgreens-29168412/) | [Nano Erdozain](https://www.pexels.com/@nano-erdozain-120534369/) |
-| `marisol-ceviche-tall-*` | [Gourmet ceviche dish with fresh garnishes](https://www.pexels.com/photo/gourmet-ceviche-dish-with-fresh-garnishes-29168410/) | [Nano Erdozain](https://www.pexels.com/@nano-erdozain-120534369/) |
+| `marisol-ceviche-*` | [Gourmet ceviche with traditional sides](https://www.pexels.com/photo/gourmet-ceviche-with-traditional-sides-28490844/) | [Nano Erdozain](https://www.pexels.com/@nano-erdozain-120534369/) |
+| `marisol-ceviche-tall-*` | [Gourmet Peruvian ceviche served with sides](https://www.pexels.com/photo/gourmet-peruvian-ceviche-served-with-sides-28490843/) | [Nano Erdozain](https://www.pexels.com/@nano-erdozain-120534369/) |
+| `kitchen-pass-*` | [Lamps over counter in food bar](https://www.pexels.com/photo/lamps-over-counter-in-food-bar-19445084/) | [Vladyslav Dukhin](https://www.pexels.com/@vladyslav/) |
