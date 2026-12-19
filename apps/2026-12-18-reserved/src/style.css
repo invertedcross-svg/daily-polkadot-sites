@@ -1117,3 +1117,5 @@ body[data-route="restaurant"] main.page-in, body[data-route="demo"] main.page-in
 .poster-hours span:first-child { transform: none; }
 @media (max-width: 719px) { .poster-hours small { display: none; } }
 .night-poster { background: var(--esp-950); border-top: 1px solid color-mix(in oklch, var(--brass-400) 30%, transparent); }
+/* labels keep the line height the form was laid out with, so nothing shifts under the Book bar */
+.field label, .field legend { font: 600 0.8125rem/1.2 var(--text); }
