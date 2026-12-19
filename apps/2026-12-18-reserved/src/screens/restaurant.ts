@@ -628,7 +628,7 @@ export class RestaurantScreen {
         h("div.field.inline", h("label", { for: "day-pick" }, "Day"), this.ownerDays(now)),
         h("p.section-sub", "For bookings that come by phone, text or in person. They go in the same book, so nobody gets double-booked."),
       ),
-      span ? h("div.by-table.add-lanes", timeline(r, all, span, now, () => undefined, "Where the new bookings go")) : null,
+      span ? h("div.add-lanes", timeline(r, all, span, now, () => undefined, "Where the new bookings go")) : null,
       !seat.length ? h("p.empty", "No more times this day.") : h("ol.entries", this.entries.map(row)),
       this.entries.length < MAX_ENTRIES && seat.length ? h("button.text-link.add-one", { type: "button", onclick: addOne }, h("span.plus", { "aria-hidden": "true" }, "+"), "Add another booking") : null,
       stuck ? h("p.note.warn", `There's no table free for ${stuck.name} (${stuck.party}) at ${clock(stuck.start, r.timeZone)}. Pick another time, or save the others first.`) : null,

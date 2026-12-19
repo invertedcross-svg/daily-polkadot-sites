@@ -963,6 +963,7 @@ main:focus-visible { outline: none; }
 
 /* one figure style everywhere: lining numerals, as the plan and the ticket already set */
 :root { font-variant-numeric: lining-nums; }
+* { font-feature-settings: "lnum" 1; } /* the font shorthand resets font-variant, not this */
 
 /* a text link that happens to be a button looks like the link it is */
 button.text-link { appearance: none; -webkit-appearance: none; border: 0; border-radius: 0; padding: 0; background-color: transparent; font: 600 var(--t-s)/1.2 var(--text); color: var(--fg); cursor: pointer; }
@@ -991,7 +992,7 @@ textarea { resize: none; field-sizing: content; min-height: 3.2em; }
 /* full-bleed on phones: no rounded corners against the screen edge */
 @media (max-width: 799px) {
   .join-head { border-radius: 0; }
-  .error-page.with-photo { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; }
+  .error-page.with-photo { border-radius: 0; }
 }
 
 /* restaurant pages open on their cover, not through a fade over cream */
@@ -1016,7 +1017,8 @@ body[data-route="restaurant"] main.page-in, body[data-route="demo"] main.page-in
 .entry .icon-btn { grid-column: 3; grid-row: 1; }
 .add-one { gap: var(--s2); align-self: start; }
 .add-one .plus { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-control); font-size: 18px; line-height: 1; }
-.add-tab { display: grid; gap: var(--s5); }
+.add-tab { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); min-width: 0; }
+.add-tab > * { min-width: 0; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .bar.ghost { animation: none; } }
 
 /* one grade for every photograph: a warm cast and a fine grain, so five frames read as one night */
