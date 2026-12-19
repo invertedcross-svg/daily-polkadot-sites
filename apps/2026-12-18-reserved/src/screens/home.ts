@@ -93,7 +93,7 @@ export class HomeScreen {
               h("a.text-link.on-night", { href: "#demo=plan" }, "See Saturday night at Marisol", h("span.arrow", { "aria-hidden": "true" }, "→")),
             ),
             h("figure.shot.shot-plan", r(1),
-              h("img", { src: "./hero/plan-phone.png", width: "486", height: "756", loading: "lazy", alt: "Saturday night at the sample restaurant on a phone: one lane per table, bookings as bars, a candle-coloured line marking 8:10 PM, and one guest running 15 minutes late" })),
+              h("img", { src: "./hero/plan-phone.png", width: "486", height: "756", loading: "eager", decoding: "async", alt: "Saturday night at the sample restaurant on a phone: one lane per table, bookings as bars, a candle-coloured line marking 8:10 PM, and one guest running 15 minutes late" })),
           ),
         ),
 

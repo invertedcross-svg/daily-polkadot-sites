@@ -4,7 +4,9 @@
 // Usage: node tools/quality/check.mjs <base-url> <app-dir> <out-dir>
 // States come from <app-dir>/quality.json: { "states": [{ "name": "empty", "hash": "" }, ...] }
 // A state may also list "clicks": CSS selectors pressed in order after load, and "motion": true
-// for a filmstrip of its entrance with motion on (motion-<state>-<ms>.png).
+// for a filmstrip of its entrance with motion on (motion-<state>-<ms>.png), and "hero": true for
+// a 2x phone screenshot of its first screen (hero-<state>.png), with "heroScroll": a selector to
+// scroll to first.
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -39,6 +41,15 @@ for (const size of sizes) {
         await page.waitForTimeout(250);
       }
       await page.waitForTimeout(st.wait ?? 400);
+      // Scroll through the page once so lazy images and scroll reveals load before the full-page
+      // screenshot, then come back to the top (photographs are lazy below the first screen).
+      await page.evaluate(async () => {
+        const step = Math.max(200, window.innerHeight * 0.8);
+        for (let y = 0; y < document.documentElement.scrollHeight; y += step) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForLoadState("networkidle").catch(() => undefined);
+      await page.waitForTimeout(250);
       const loadMs = Date.now() - t0;
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       // The page width alone misses an element that pokes past the screen edge when an ancestor
@@ -109,6 +120,23 @@ if (motionStates.length) {
       if (wait > 0) await page.waitForTimeout(wait);
       await page.screenshot({ path: path.join(outDir, `motion-${st.name}-${String(t).padStart(4, "0")}ms.png`) });
     }
+    await page.close();
+  }
+  await ctx.close();
+}
+
+// Hero shots (RECIPE.md gate 6): for each state marked "hero": true, the phone's first screen at
+// twice the pixels, light theme, settled, ready to copy into public/hero/.
+const heroStates = cfg.states.filter((s) => s.hero);
+if (heroStates.length) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: "light", reducedMotion: "reduce", deviceScaleFactor: 2 });
+  for (const st of heroStates) {
+    const page = await ctx.newPage();
+    await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "networkidle" });
+    for (const sel of st.clicks ?? []) { await page.locator(sel).first().click({ timeout: 5000 }).catch(() => undefined); await page.waitForTimeout(250); }
+    await page.waitForTimeout((st.wait ?? 400) + 600);
+    if (st.heroScroll) { await page.evaluate((sel) => document.querySelector(sel)?.scrollIntoView({ block: "start" }), st.heroScroll); await page.waitForTimeout(400); }
+    await page.screenshot({ path: path.join(outDir, `hero-${st.name}.png`) });
     await page.close();
   }
   await ctx.close();

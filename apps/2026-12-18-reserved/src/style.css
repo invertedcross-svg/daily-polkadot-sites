@@ -400,10 +400,10 @@ a { color: var(--accent-text); }
 .mode { border: 0; background: var(--surface-2); color: var(--fg-2); font-weight: 600; letter-spacing: 0.02em; }
 .mode[data-kind="demo"] { background: var(--warning-wash); color: var(--warning-text); }
 .mode[data-kind="live"] { background: var(--success-wash); color: var(--success-text); }
-body[data-route="home"] .top { position: fixed; inset: 0 0 auto 0; background: linear-gradient(180deg, oklch(11% 0.01 55 / 0.62), oklch(11% 0.01 55 / 0)); padding-bottom: var(--s6); border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--on-night); }
+body[data-route="home"] .top { position: fixed; inset: 0 0 auto 0; background: linear-gradient(180deg, oklch(11% 0.01 55 / 0.62), oklch(11% 0.01 55 / 0)); padding-bottom: var(--s6); border-bottom: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--on-night); }
 body[data-route="home"] .brand, body[data-route="home"] .nav-link { color: var(--on-night); }
-body[data-route="home"] .top-cta { --b: var(--on-night); --f: var(--esp-950); --bd: var(--on-night); }
-body[data-route="home"].scrolled .top { background: color-mix(in oklch, var(--night) 82%, transparent); backdrop-filter: saturate(1.3) blur(16px); -webkit-backdrop-filter: saturate(1.3) blur(16px); border-bottom-color: oklch(100% 0 0 / 0.08); }
+body[data-route="home"] .top .top-cta { --b: var(--on-night); --f: var(--esp-950); --bd: var(--on-night); background: var(--on-night); color: var(--esp-950); border-color: var(--on-night); box-shadow: none; }
+body[data-route="home"].scrolled .top { padding-bottom: var(--s2); background: color-mix(in oklch, var(--night) 82%, transparent); backdrop-filter: saturate(1.3) blur(16px); -webkit-backdrop-filter: saturate(1.3) blur(16px); border-bottom-color: oklch(100% 0 0 / 0.08); }
 
 /* ---------------------------------------------------------------- buttons, fields, chips */
 .btn { border-width: 1px; font: 600 var(--t-s)/1 var(--text); letter-spacing: 0.005em; overflow: hidden; transition: transform var(--dur-1) var(--ease-out), background-color var(--dur-2), border-color var(--dur-2), color var(--dur-2), box-shadow var(--dur-2); }
@@ -501,7 +501,7 @@ main.page-in > :not(.home) { animation: page-in var(--dur-4) var(--ease-out) bot
 .shot-book img { transform: rotate(-2.5deg); }
 .showcase-words { display: grid; gap: var(--s4); }
 @media (min-width: 960px) {
-  .showcase { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: end; gap: clamp(40px, 7vw, 120px); margin-top: -200px; }
+  .showcase { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: end; gap: clamp(40px, 7vw, 120px); margin-top: -150px; }
   .shot-book { width: 380px; justify-self: end; }
   .showcase-words { padding-bottom: var(--s10); }
 }
@@ -684,3 +684,12 @@ main.page-in > :not(.home) { animation: page-in var(--dur-4) var(--ease-out) bot
   .now::after, .hero-scroll span { animation: none !important; }
   .photo img { transition: opacity 120ms linear; }
 }
+
+/* 19 Dec, after the first CI screenshots: the party row scrolls rather than wrapping to two lines
+   on a phone, and "Your booking" is read out but not drawn, because the reservation card carries
+   it and the heading would sit over the photograph. */
+.chips.party { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--s5)); padding: 2px var(--s5); }
+.chips.party::-webkit-scrollbar { display: none; }
+.chips.party .chip { flex: none; }
+@media (min-width: 960px) { .chips.party { margin: 0; padding: 2px 0; flex-wrap: wrap; overflow: visible; } }
+.guest-cols .mine > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

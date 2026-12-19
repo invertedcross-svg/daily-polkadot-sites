@@ -9,7 +9,8 @@
       "name": "demo-guest",
       "hash": "#demo",
       "wait": 1500,
-      "motion": true
+      "motion": true,
+      "hero": true
     },
     {
       "name": "demo-book-sheet",
@@ -23,13 +24,16 @@
       "name": "demo-booked",
       "hash": "#demo=booked",
       "wait": 1500,
-      "motion": true
+      "motion": true,
+      "hero": true
     },
     {
       "name": "demo-plan",
       "hash": "#demo=plan",
       "wait": 1500,
-      "motion": true
+      "motion": true,
+      "hero": true,
+      "heroScroll": ".by-table"
     },
     {
       "name": "demo-plan-detail",
