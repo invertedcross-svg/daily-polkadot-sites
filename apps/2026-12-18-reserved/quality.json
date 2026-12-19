@@ -42,7 +42,7 @@
         "light",
         "dark"
       ],
-      "heroScroll": ".booking"
+      "heroScroll": ".r-title"
     },
     {
       "name": "demo-plan",
