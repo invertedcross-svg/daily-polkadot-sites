@@ -1112,3 +1112,8 @@ body[data-route="restaurant"] main.page-in, body[data-route="demo"] main.page-in
 .promises-row .point { padding: var(--s5) 0 0; border-top: 1px solid var(--line); gap: var(--s2); }
 @media (min-width: 900px) { .promises-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s8); } }
 @media (prefers-reduced-motion: reduce) { .poster .pbar { clip-path: none; } .poster.in .pbar, .poster.in .poster-now-line { animation: none; } .poster .poster-now-line { opacity: 1; } }
+.poster-title { max-width: 15ch; }
+.poster-hours span:first-child, .poster-hours span:last-child { transform: translateX(-50%); }
+.poster-hours span:first-child { transform: none; }
+@media (max-width: 719px) { .poster-hours small { display: none; } }
+.night-poster { background: var(--esp-950); border-top: 1px solid color-mix(in oklch, var(--brass-400) 30%, transparent); }

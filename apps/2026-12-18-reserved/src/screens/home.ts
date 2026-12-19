@@ -150,13 +150,12 @@ function poster() {
     [[18.25, 2, "The Bakers", "seated"]], [[20.75, 2, "Mr Herrera", "coming"]], [[18.5, 2, "Sofía Méndez", "seated"]],
     [[20, 2, "Daniel Ruiz", "coming"]], [[18.5, 2, "Camila's group", "seated"]], [[20.5, 2, "Kevin", "coming"]],
   ];
-  const seats = [2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 6, 6];
   let k = 0;
   return h("figure.poster", { "data-reveal": "", "aria-label": "Saturday night at the sample restaurant: twelve tables as lanes from 5 to 11 PM, seven parties seated, Hannah running 15 minutes late, and the time now, 8:10 PM" },
     h("div.poster-field", { "aria-hidden": "true" },
-      h("div.poster-hours", [17, 18, 19, 20, 21, 22, 23].map((t) => h("span.num", { style: `left:${pct(t)}` }, `${t - 12} PM`))),
+      h("div.poster-hours", [17, 18, 19, 21, 22].map((t) => h("span.num", { style: `left:${pct(t)}` }, `${t - 12}`, h("small", " PM")))),
       h("ol.poster-lanes", bars.map((lane, i) => h("li.poster-lane",
-        h("span.poster-table.num", `${i + 1}`, h("small", `${seats[i]}`)),
+        h("span.poster-table.num", `${i + 1}`),
         h("div.poster-track", lane.map(([start, dur, name, state]) => h("span.pbar", { class: state, style: `left:${pct(start)};width:${pct(FROM + dur)};--i:${k++}` }, h("span", name))))))),
       h("div.poster-now-line", { style: `left:${pct(NOW)}` }, h("span.num", "8:10 PM"))),
   );
