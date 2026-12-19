@@ -6,11 +6,11 @@ Live on Paseo: [reserved-dec18.paseo.li](https://reserved-dec18.paseo.li) · in 
 
 | Booking a table on a phone | Booked: the reservation and its seal | Tonight's plan for the restaurant |
 |---|---|---|
-| ![Cevichería Marisol's page on a phone: the restaurant's ceviche photographed full width with its name over it, and the booking card rising over the photo with party of 4 chosen and a Book Sat 19 Dec, 8:00 PM for 4 button](public/hero/book-phone.webp) | ![Daniel's reservation on a phone: Saturday 19 Dec, 8:00 PM set large over the restaurant's photo, a round brass seal reading Held for you, and Change, Message and Cancel](public/hero/booked-phone.webp) | ![Saturday night on Marisol's phone: one lane per table across the evening, seated parties in sage, parties still to come in ink outline, Hannah running 15 minutes late with an amber stretch, and a brass line at 8:10 PM](public/hero/plan-phone.webp) |
+| ![Cevichería Marisol's page on a phone: the restaurant's ceviche photographed full width with its name over it, and the booking card rising over the photo with party of 4 chosen and a Book Sat 19 Dec, 8:00 PM for 4 button](public/hero/book-phone.webp) | ![Daniel's reservation on a phone, a dark ticket raised over the restaurant's photo: Saturday 19 Dec, 8:00 PM set large, a round brass seal reading Held for you, and Change, Message and Cancel](public/hero/booked-phone.webp) | ![Saturday night on Marisol's phone, in the restaurant's dark night view: the time and the night's count in brass, then one lane per table across the evening, seated parties in sage, Hannah running 15 minutes late with an amber stretch, and a brass line at 8:10 PM](public/hero/plan-phone.webp) |
 
 | On a desktop, the restaurant's whole evening |
 |---|
-| ![Tonight's plan on a desktop under the restaurant's photograph: one lane per table from 5 PM to midnight, with the 8:10 PM now line in brass](public/hero/plan-desktop.webp) |
+| ![Tonight's plan on a desktop in the restaurant's dark night view: one lane per table from 5 PM to midnight, with the 8:10 PM now line in brass](public/hero/plan-desktop.webp) |
 
 All four are the [sample restaurant](https://reserved-dec18.paseo.li/#demo) on the live site. Inside the Polkadot app, each guest also has a chat with the restaurant in Chats, and the restaurant has one bookings chat with buttons on every booking.
 

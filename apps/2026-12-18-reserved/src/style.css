@@ -782,3 +782,5 @@ input[type="checkbox"]:checked::after { opacity: 1; transform: rotate(-45deg) sc
 
 @media (prefers-reduced-motion: reduce) { .shot-in { opacity: 1 !important; animation: none !important; } input[type="checkbox"]::after { transition: none; } }
 .plan-tab .section-sub { display: none; } /* the night bar above already counts the night */
+.owner-now { font-variant-numeric: proportional-nums lining-nums; }
+.field .hours-row label.check { display: flex; align-items: center; justify-content: flex-start; gap: var(--s3); text-transform: none; letter-spacing: 0; font: 500 var(--t-s)/1.2 var(--text); color: var(--fg); }

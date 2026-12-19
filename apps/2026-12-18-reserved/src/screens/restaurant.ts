@@ -299,7 +299,7 @@ export class RestaurantScreen {
         h("div.r-title",
           h("p.kicker", r.place || "Your restaurant"),
           h("h1", r.name),
-          h("p.owner-now.num", `${clock(now, r.timeZone)} · ${this.rows.length ? planCount(this.rows) : "No bookings yet"}`)));
+          h("p.owner-now", `${clock(now, r.timeZone)} · ${this.rows.length ? planCount(this.rows) : "No bookings yet"}`)));
     }
     this.cover ??= this.coverPhoto();
     return h("header.r-cover",
