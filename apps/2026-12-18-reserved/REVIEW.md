@@ -175,6 +175,110 @@ Gate 8 (docs/design-standard.md). Each round is a fresh general-purpose subagent
 
 Builder's note on round 1 (not the reviewer's words): the screenshots it was given came from CI run 50420620056 (commit 6e3d823), whose `public/hero/` still held the 1.1 "linen and wine" product shots; the new shots of the redesign landed in 4c2ae2a, after it was started. Everything else it judged is the redesign as built.
 
+### Round 3, 19 Dec 2026 (fresh reviewer, failed; the last round the recipe allows)
+
+Screenshots from CI on commit 7c6f95d, after the round 2 fixes: night-shot ceviche and the kitchen pass, the plan's sticky names, late ribbon and now sweep, the entrance carried across re-renders, the desktop hero with the product in the photograph, the ticket owning the screen, the chat as bubbles, and the sign-up as four chapters. No hard fail applies any more; motion rose to 4.
+
+#### Design review: Reserved (2026-12-18-reserved), 19 Dec 2026
+
+#### Step 1: First impression (before reading the team's notes)
+
+**The idea in one sentence:** a restaurant's night, told through candlelit photography, with the booking shown as a small calm object raised over the picture, and the restaurant's own side as a dark "after nine" room.
+
+**Would I mistake it for a template or another product?** Partly. The home first screen is a good, confident composition. But the restaurant page is close to a straight Resy or Airbnb listing: a photo, the name set over it, a white card that overlaps the photo, a grid of equal time tiles and a sticky ink button. The palette (bone, espresso and brass) with Cormorant and Inter Tight is the default "upscale restaurant" look that a hundred Squarespace and Framer themes ship. Two things are its own: the owner's lane plan (the brass now line, the hatched "late, held" ribbon) and the brass seal on the booking ticket. Everything between those two moments reads as competent stock.
+
+**Weakest screen: "Add phone bookings" (demo-phone).**
+- It is a stack of rounded dark boxes with stock select fields.
+- The name and phone fields stop about 60px short of the row's right edge, under a floating ×.
+- "Add another" is a full-width outlined pill, which is exactly the default secondary the standard bans.
+- Above it, the kitchen-pass photo is graded down to a brown band where you can't make anything out.
+- An owner at the till uses this screen every night. It looks like a wireframe.
+
+**Worst single defect, close behind: demo-booked.** The product's signature moment (the reservation lands and the seal stamps) is followed directly by "Book another table →", rendered as an unstyled browser button on phone and desktop. It has a grey bevelled 2px border and the browser's default sans, with the text-link underline cutting through it.
+
+#### Step 2: Does it deliver DESIGN.md?
+
+**Delivered:**
+- **Home hero.** The terrace photo, about 16 words, and the tilted product card rising over the photo's edge on the phone and standing in the right-hand columns on desktop. This is the best screen in the product.
+- **Night band and plan.** The night band on home and the plan's lanes on desktop are genuinely good.
+- **Sign-up form.** The chapter numerals, hairline fields and the tables drawn from above are a real idea.
+- **Motion on the filmstrips:**
+  - home: the headline rises at 150 to 600ms, the button arrives, then the card;
+  - booked: the card rises at 150 to 300ms, the seal ring appears at 600ms and the check is drawn by 1200ms;
+  - plan: the bars wipe in and the now pill lands by 2000ms.
+
+**Not delivered:**
+- **"The photograph is the brand."** The hero terrace is a soft, out-of-focus frame under a heavy scrim. It reads as a blurred background, not a photograph.
+- **"One shoot, one grade."** The ceviche is lit by a hard, cool flash on black with a blue plate, which is a different night from the warm candle bokeh.
+- **The same dish photo, everywhere.** The one martini-glass ceviche carries the home hero card, the home "For guests" section and the cover of every guest state.
+- **The kitchen-pass cover is a sliver on desktop.** On the desktop plan it is cut to about 95px between the sample strip and the name. "LITTLE HAVANA, MIAMI" touches the strip.
+- **"Book another table is a link under it."** It is a default button.
+- **"Hairline rules instead of borders."** The phone-bookings tab is bordered boxes and bordered fields.
+- **"Nothing re-renders without a transition."** The team says plainly that the guest screen still re-renders its whole DOM on every tap, and that the glide, pop and roll are run afterwards from remembered positions (`src/ui/motion.ts`). The standard names Reserved 1.1 as exactly this problem. It is patched, not fixed.
+- **Two stylesheets.** `style.css` is the old 1.1 rules (lines 1 to about 370) with the new art-direction layer stacked on top. The default-button leak comes from that layering.
+
+#### Step 3: Hard fails (section 6)
+
+1. **Banned first screen, or 30+ words above the fold on a phone: no.** The phone home fold has about 21 words, including the nav and the card's kicker. There is no eyebrow and one button, and the photo dominates.
+2. **No photography or illustration: no.** There are four Pexels photos (five files) and an SVG table illustration in the sign-up.
+3. **Nothing animates on load or on the main interaction, or the main interaction rebuilds without a transition: no.**
+   - The hero assembles, the booking card lands, the seal stamps and draws, and the plan bars wipe in (filmstrips).
+   - Selection glides via a FLIP of the indicator.
+   - Caveat: the screen still rebuilds on every tap, and the motion is retrofitted on top.
+4. **A value section of equal bordered cards: no.** "One book for the whole night" is a numbered list with hairlines, set two by two on desktop.
+5. **One accent on cream: no, narrowly.**
+   - The photo hero, the night band and the dark ticket break it.
+   - But the light home's middle, from "One book" through the chat card (about 2,000px on the phone), is literally cream plus brass numerals.
+6. **Stock that doesn't belong together, or a phone crop that shows a sliver: no on the phone.**
+   - The photos are all night-time and broadly compatible, though the grades differ.
+   - The desktop plan cover is a sliver (about 95px), which the standard's own logic condemns.
+7. **A screen I'd call a template: no, borderline.** The phone-bookings tab and the guest form's time-tile grid are the closest to generic.
+
+#### Step 4: Scores
+
+| Design criterion | Score | Evidence |
+|---|---|---|
+| Concept and art direction | 3 | "Before service" in practice is a card over a photo, the Resy and Airbnb listing pattern. Only the seal and the lane plan express an idea of their own, and the guest form, phone bookings and footer carry none of it. |
+| Composition and layout | 3 | Home hero (phone and desktop) and the desktop plan are strong. But the desktop guest page leaves the right column dead under a half-height "After you book" card, desktop booked is a 640px column floating in cream, and the desktop plan cover is a sliver. |
+| Typography | 4 | The display type is studio-grade: hero Cormorant at about 100px on desktop against a 16px body, italic second lines, oldstyle numerals in the sign-up. It is let down by an unstyled default-font button on the booked screen, "BY TIME" and "BY TABLE" set as untracked bold caps unlike every other label, and lining-figure times in the plan list beside oldstyle numerals elsewhere. |
+| Colour and tone | 3 | Bone, espresso and brass is a safe, stock restaurant palette. The light home's middle is cream plus one brass accent. Dark mode is the same page on near-black with barely stepped surfaces; the night bands are what earn the 3. |
+| Imagery | 3 | The hero terrace is soft-focus and muddy under its scrim, and the flash-lit ceviche doesn't share its warm light. One dish photo repeats on five surfaces. The kitchen pass is crushed to brown on phone and a sliver on desktop. |
+| Motion | 4 | The hero assembles in a clean stagger, the ticket lands, the seal stamps and its ring and check draw (a real signature moment), and the plan bars wipe in behind a sweeping now line. Restaurant pages start as a milky grey wash (dark content fading in over cream at 0 to 150ms), and the plan's top bar flashes light before turning night. |
+| Craft and polish | 2 | Defaults and clipping show on several screens: the unstyled "Book another table" button; weekday letters sitting left of centre in the sign-up's gold day discs; items clipped at screen and card edges with no fade ("2 Booked" at x=0 in the step strip, "Link and setti" in the tabs, the "7" party chip, a lone sliver bar on plan table 5); the stock textarea resize grip; the broken-link card's rounded corners flush against both screen edges, and the sign-up header rounded only at the bottom. |
+| Distinctiveness | 3 | Put the restaurant page beside Resy and you could swap logos. The lane plan and the seal are the only parts nobody else has. |
+
+#### Step 5: The five changes that would most improve it, in order
+
+1. **Kill every default and every clip, and remove the 1.1 stylesheet.**
+   - Give `button.text-link` `appearance: none; background: none; border: 0; font: inherit; padding: 0`, so "Book another table →" is the underlined link the art direction describes.
+   - Centre the labels in the sign-up's weekday discs (`display: grid; place-items: center`).
+   - Give the step strip, the owner tabs and the party chips `scroll-padding-inline` plus a 24px edge mask (`mask-image` gradient), so nothing is cut at x=0 or at the card edge.
+   - Delete the legacy top half of `style.css` so nothing else leaks.
+   - Why: craft is the lowest score, and each of these is visible in a screenshot a stranger sees.
+2. **Re-art-direct the photographs as one shoot.**
+   - Replace the soft terrace hero with a sharp, low-key frame: tables laid, one candle in focus. Give it a tall companion for the phone.
+   - Put every photo through one CSS grade (a warm cast, lifted blacks, fine grain overlay) so the cool flash-lit ceviche sits in the same night.
+   - Give the sample restaurant a second and third image (the room, a hand pouring) so the cover, the home card and the "For guests" section stop repeating one cocktail glass.
+   - On the desktop plan, give the kitchen-pass cover at least 200px with the name inside it below the sample strip, or drop the photo there and make it a deliberate night band.
+   - Why: imagery is the brand by the team's own references, and right now it reads as stock.
+3. **Rebuild "Add phone bookings" in the plan's own language.**
+   - Each new booking becomes a ghost bar dropped into the lanes on the table it will get ("Goes to table 7" shown as a dashed brass outline on lane 7).
+   - The entry fields become one hairline row (time, party, name) like the sign-up chapters.
+   - "Add another" becomes a text action with a +, not an outlined pill.
+   - Why: it is the weakest screen and the one the owner uses most. Tying it to the lanes spreads the product's one ownable visual instead of leaving it on a single tab.
+4. **Fix the first 300ms of every product route.**
+   - Set `body.night` (and the dark `--bg`) before first paint on owner routes, so the plan never flashes a light bar.
+   - On restaurant pages, run the `page-in` fade on a ground that matches the cover's dominant colour, not cream, so frame 0 isn't a grey veil.
+   - Hold the cover's own dominant colour as the placeholder instead of mid-grey.
+   - Stop the guest screen from re-rendering on every tap: patch the chips, tiles and Book label in place, so the cover `<img>` and the card never rebuild.
+   - Why: the filmstrips show the restaurant page assembling out of a grey wash, which undoes an otherwise good entrance.
+5. **Break the cream middle of the home page with a second composed moment.**
+   - Replace the stack "Pick a time" → "One book" → "Plans change" (three cream sections in a row, two with a text column beside an empty column on desktop) with an alternation: "Pick a time" stays light; "One book for the whole night" becomes a full-bleed bone-to-espresso split, with the lane plan set flat and full-width as its image and the four promises numbered down its side; the chat card sits on a brass-washed tone band, not on cream.
+   - Use the desktop's empty left column under each section heading for the photo of the dish or room that the section is about.
+   - Why: this lifts colour, composition and concept together. "Before service" needs more than one picture and one dark band to read as an idea.
+
+Verdict: fail: no hard fail applies; criteria under 4: concept and art direction 3, composition and layout 3, colour and tone 3, imagery 3, craft and polish 2, distinctiveness 3.
+
 ### Round 2, 19 Dec 2026 (fresh reviewer, failed)
 
 Screenshots from CI run on commit 5b01807, after the round 1 fixes.
