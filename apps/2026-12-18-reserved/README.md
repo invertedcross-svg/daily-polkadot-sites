@@ -4,15 +4,15 @@
 
 Live on Paseo: [reserved-dec18.paseo.li](https://reserved-dec18.paseo.li) · in the Polkadot app: `reserved-dec18.paseo` · try the [sample restaurant](https://reserved-dec18.paseo.li/#demo)
 
-| Booking a table on a phone | Tonight's plan for the restaurant |
-|---|---|
-| ![Cevichería Marisol's booking page on a phone: party of 4, Saturday, the 8:00 PM chip chosen, and a Book 8:00 PM for 4 button at the bottom](public/hero/book-phone.png) | ![Saturday night on Marisol's phone: 11 bookings, 38 guests, then the list by time, each booking with its party size, table and a Seated tag](public/hero/plan-phone.png) |
+| Booking a table on a phone | Booked: the reservation and its seal | Tonight's plan for the restaurant |
+|---|---|---|
+| ![Cevichería Marisol's page on a phone: the restaurant's ceviche photographed full width with its name over it, and the booking card rising over the photo with party of 4 chosen and a Book Sat 19 Dec, 8:00 PM for 4 button](public/hero/book-phone.webp) | ![Daniel's reservation on a phone: Saturday 19 Dec, 8:00 PM set large over the restaurant's photo, a round brass seal reading Held for you, and Change, Message and Cancel](public/hero/booked-phone.webp) | ![Saturday night on Marisol's phone: one lane per table across the evening, seated parties in sage, parties still to come in ink outline, Hannah running 15 minutes late with an amber stretch, and a brass line at 8:10 PM](public/hero/plan-phone.webp) |
 
 | On a desktop, the restaurant's whole evening |
 |---|
-| ![Tonight's plan on a desktop: one lane per table from 5 PM to midnight, seated parties in green, parties still to come in pink, and one guest running late with an amber stretch](public/hero/plan-desktop.png) |
+| ![Tonight's plan on a desktop under the restaurant's photograph: one lane per table from 5 PM to midnight, with the 8:10 PM now line in brass](public/hero/plan-desktop.webp) |
 
-All three are the [sample restaurant](https://reserved-dec18.paseo.li/#demo) on the live site. Inside the Polkadot app, each guest also has a chat with the restaurant in Chats, and the restaurant has one bookings chat with buttons on every booking.
+All four are the [sample restaurant](https://reserved-dec18.paseo.li/#demo) on the live site. Inside the Polkadot app, each guest also has a chat with the restaurant in Chats, and the restaurant has one bookings chat with buttons on every booking.
 
 ## Why it's useful
 

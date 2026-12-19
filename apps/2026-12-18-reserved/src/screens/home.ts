@@ -46,7 +46,7 @@ export class HomeScreen {
         // 2. The product, rising over the photograph's edge.
         h("section.showcase", { "aria-label": "The product" },
           h("figure.shot.shot-book", r(0),
-            h("img", { src: "./hero/book-phone.png", width: "780", height: "1688", loading: "eager", alt: "Booking a table at the sample restaurant on a phone: Cevichería Marisol's photo at the top, party of 4, Saturday 19 December, 8:00 PM, and a Book button at the bottom" })),
+            h("img", { src: "./hero/book-phone.webp", width: "780", height: "1688", loading: "eager", alt: "Booking a table at the sample restaurant on a phone: Cevichería Marisol's photo at the top, party of 4, Saturday 19 December, 8:00 PM, and a Book button at the bottom" })),
           h("div.showcase-words", r(1),
             h("p.kicker", "For guests"),
             h("h2.display-2", "Pick a time. ", h("em", "That's the booking.")),
@@ -93,7 +93,7 @@ export class HomeScreen {
               h("a.text-link.on-night", { href: "#demo=plan" }, "See Saturday night at Marisol", h("span.arrow", { "aria-hidden": "true" }, "→")),
             ),
             h("figure.shot.shot-plan", r(1),
-              h("img", { src: "./hero/plan-phone.png", width: "780", height: "1688", loading: "eager", decoding: "async", alt: "Saturday night at the sample restaurant on a phone: one lane per table, bookings as bars across the evening, a brass line marking 8:10 PM, and one guest running 15 minutes late" })),
+              h("img", { src: "./hero/plan-phone.webp", width: "780", height: "1688", loading: "eager", decoding: "async", alt: "Saturday night at the sample restaurant on a phone: one lane per table, bookings as bars across the evening, a brass line marking 8:10 PM, and one guest running 15 minutes late" })),
           ),
         ),
 
