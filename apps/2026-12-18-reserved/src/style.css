@@ -710,9 +710,9 @@ main.page-in > :not(.home) { animation: page-in var(--dur-4) var(--ease-out) bot
 /* the restaurant's own side: the room after nine, in both themes */
 body.night { background: var(--bg); color: var(--fg); }
 body.night .top { background: color-mix(in oklch, var(--bg) 86%, transparent); }
-.owner-bar { min-height: 0; background: linear-gradient(180deg, var(--night) 0%, var(--bg) 100%); }
+.r-cover.owner-bar { min-height: 0; background: linear-gradient(180deg, var(--night) 0%, var(--bg) 100%); }
 .owner-bar::after { display: none; }
-.owner-bar .r-title { padding: var(--s10) var(--gutter) var(--s6); gap: 6px; }
+.r-cover.owner-bar .r-title { padding: var(--s10) var(--gutter) var(--s6); gap: 6px; }
 .owner-bar h1 { font-size: var(--t-xl); }
 .owner-now { font: 600 var(--t-s)/1.3 var(--text); color: var(--brass-400); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
 body.night .plan { background: var(--surface); border-color: var(--line); }
@@ -745,7 +745,7 @@ input[type="checkbox"]:checked::after { opacity: 1; transform: rotate(-45deg) sc
 @media (min-width: 800px) { .join-head { margin-inline: 0; border-radius: 28px; } }
 .error-page.with-photo { position: relative; isolation: isolate; min-height: 72svh; margin-top: var(--s4); padding: var(--s16) var(--gutter); border-radius: 28px; overflow: hidden; color: var(--on-night); }
 .error-photo { position: absolute; inset: 0; z-index: -2; }
-.error-photo img { filter: blur(6px) brightness(0.7); transform: scale(1.06); }
+.error-photo img { filter: blur(6px) brightness(0.7); }
 .error-page.with-photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, oklch(11% 0.01 55 / 0.55), oklch(11% 0.01 55 / 0.85)); }
 .error-page.with-photo .eyebrow { color: var(--brass-200); }
 .error-page.with-photo p { color: var(--on-night-2); max-width: 34em; }
@@ -781,3 +781,4 @@ input[type="checkbox"]:checked::after { opacity: 1; transform: rotate(-45deg) sc
 @media (min-width: 840px) { .point h3 { min-height: 2.2em; } }
 
 @media (prefers-reduced-motion: reduce) { .shot-in { opacity: 1 !important; animation: none !important; } input[type="checkbox"]::after { transition: none; } }
+.plan-tab .section-sub { display: none; } /* the night bar above already counts the night */

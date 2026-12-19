@@ -61,32 +61,6 @@
   --on-night-2: oklch(83% 0.012 78);
   --scrim: linear-gradient(180deg, oklch(12% 0.01 55 / 0.15) 0%, oklch(12% 0.01 55 / 0.05) 35%, oklch(12% 0.01 55 / 0.72) 78%, oklch(12% 0.01 55 / 0.92) 100%);
 
-  /* older names used across the stylesheet, mapped onto the new palette */
-  --paper: var(--bg);
-  --paper-2: var(--surface-2);
-  --page: var(--surface);
-  --ink: var(--fg);
-  --ink-2: var(--fg-2);
-  --ink-3: var(--fg-muted);
-  --rule: var(--line);
-  --rule-strong: var(--line-strong);
-  --wine: var(--accent);
-  --wine-deep: var(--esp-800);
-  --wine-ink: var(--accent-text);
-  --wine-wash: var(--accent-wash);
-  --on-wine: var(--on-accent);
-  --olive: var(--success);
-  --olive-ink: var(--success-text);
-  --olive-wash: var(--success-wash);
-  --amber: var(--warning);
-  --amber-ink: var(--warning-text);
-  --amber-wash: var(--warning-wash);
-  --slot: var(--bone-300);
-  --blue: var(--focus);
-  --blue-ink: var(--accent-text);
-  --err: var(--danger);
-  --err-wash: var(--danger-wash);
-
   /* type: Cormorant for the voice of the room, Inter Tight for everything you read and tap.
      A 1.333 scale; the display size is 2.75x body on a phone and 6x on desktop. */
   --display: "Cormorant", "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -157,4 +131,34 @@ body.night, .night-scope {
   --shadow-1: 0 1px 2px oklch(0% 0 0 / 0.4);
   --shadow-2: 0 1px 2px oklch(0% 0 0 / 0.3), 0 18px 40px -18px oklch(0% 0 0 / 0.7);
   --shadow-3: 0 2px 4px oklch(0% 0 0 / 0.3), 0 40px 80px -30px oklch(0% 0 0 / 0.85);
+}
+
+/* Older names used across the stylesheet, mapped onto the new palette. Declared again on every
+   scope that redefines the palette, because a custom property resolves its var() where it is
+   declared: an alias set only on :root would keep the light values inside a night scope. */
+:root, :root[data-theme="dark"], body.night, .night-scope {
+  --paper: var(--bg);
+  --paper-2: var(--surface-2);
+  --page: var(--surface);
+  --ink: var(--fg);
+  --ink-2: var(--fg-2);
+  --ink-3: var(--fg-muted);
+  --rule: var(--line);
+  --rule-strong: var(--line-strong);
+  --wine: var(--accent);
+  --wine-deep: var(--esp-800);
+  --wine-ink: var(--accent-text);
+  --wine-wash: var(--accent-wash);
+  --on-wine: var(--on-accent);
+  --olive: var(--success);
+  --olive-ink: var(--success-text);
+  --olive-wash: var(--success-wash);
+  --amber: var(--warning);
+  --amber-ink: var(--warning-text);
+  --amber-wash: var(--warning-wash);
+  --slot: var(--bone-300);
+  --blue: var(--focus);
+  --blue-ink: var(--accent-text);
+  --err: var(--danger);
+  --err-wash: var(--danger-wash);
 }
