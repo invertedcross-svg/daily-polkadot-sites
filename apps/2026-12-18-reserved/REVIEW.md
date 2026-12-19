@@ -175,6 +175,118 @@ Gate 8 (docs/design-standard.md). Each round is a fresh general-purpose subagent
 
 Builder's note on round 1 (not the reviewer's words): the screenshots it was given came from CI run 50420620056 (commit 6e3d823), whose `public/hero/` still held the 1.1 "linen and wine" product shots; the new shots of the redesign landed in 4c2ae2a, after it was started. Everything else it judged is the redesign as built.
 
+### Round 2, 19 Dec 2026 (fresh reviewer, failed)
+
+Screenshots from CI run on commit 5b01807, after the round 1 fixes.
+
+#### Design review: Reserved (2026-12-18-reserved), rebuild of 19 Dec 2026
+
+Reviewer: design director, fresh eyes. I worked from the CI screenshots in `/tmp/review-shots/` (crops in `/tmp/review-crops2/`), the motion filmstrips, `DESIGN.md`, and spot checks of `src/style.css` and `src/screens/restaurant.ts`. I did not open the live site.
+
+#### Step 1: First impression (before reading the team's notes)
+
+**The idea in one sentence:** the restaurant's own night-time photograph fills the top of the page, and a calm ink-on-bone booking card rises over its lower edge; the booking ends as a dark ticket with a brass wax-seal stamp.
+
+**Would I mistake it for a template or another product?** Yes, for Resy's venue page, or a premium Squarespace restaurant theme. Cormorant italics on bone with a brass accent over moody food photography is the house style of a thousand "upscale bistro" templates. It is far better than the fourteen template sites before it: there is photography, a real dark band, a real product surface and a seal. But nothing here is a move I haven't seen on Resy, Tock or Airbnb. The "card over the picture" layout is Airbnb's listing page, and the team's own references say so.
+
+**What works:**
+- **Home on the phone.** The terrace at night with "Every table, *its own conversation.*" set large. The roman-to-italic turn is well judged and the copy is short.
+- **The reservation ticket.** "Saturday 19 Dec, 8:00 PM" in Cormorant on espresso, with the brass "Held for you · Reserved" seal (`hero-demo-booked.png`). This is the one object in the product with personality.
+- **The home chat transcript.** It is typeset like a play script: guest in italic, restaurant in roman, small-caps speaker names. That is an editorial idea.
+
+**The single weakest screen: the restaurant sign-up (`join-form-phone-light.png`, `join-form-desktop-light.png`).**
+- It is 2,891px of stacked white cards on cream.
+- Seven rows of checkbox plus two native selects, with the time zone defaulting to "UTC" for a Miami restaurant.
+- A "tables" preview made of twelve tiny numbered squares that looks like a debug readout.
+- A grey disabled "Add my restaurant" button at the end.
+- On desktop it is a 680px column of the same cards, with 300px of empty cream on each side.
+
+This is the screen where a restaurant owner decides whether to trust Reserved with their night, and it is a generic settings form. Nothing of "Before service" survives past its photo header.
+
+#### Step 2: Does it deliver what DESIGN.md says?
+
+| Claim | Delivered? |
+|---|---|
+| **"Before service" concept, photography first** | **Partly.** It holds on home and on the restaurant cover. It disappears on the owner's side (plan, phone bookings) and on the join form, which are bare UI. "The restaurant's side is the room after nine" amounts to a black background, not an art-directed moment. |
+| **Ownable move: "the card over the picture"** | **Delivered, but not ownable.** It is literally Airbnb's listing layout, reference #3. |
+| **Home first screen: "one dominant element", product card rising over the photo** | **Phone: yes.** **Desktop: no.** The device sits bottom-left, half below the fold, at a slight tilt. It competes with the headline instead of completing it, and the right two-thirds of the screen has no focal point but the photo. The shot is a raster `webp` (`public/hero/book-phone.webp`) whose text is visibly soft at 1x. Its visible part is the demo's instruction strip ("Sample: Thursday, 11:04 PM. Daniel wants a table…") and the step chips, not the product. In dark mode the device is still the light-theme screenshot. |
+| **Key screen 2: booking card meets the photograph** | **Yes on the phone** (`hero-demo-guest.png`), and it is the best product screen. **On desktop:** "Cevichería Marisol" in white is set over the pale interior of the white bowl ("Marisol" loses contrast). The left card runs 1,500px while the right "After you book" card stops at 850px, leaving a dead right column. The day strip is cut mid-tile ("FR 2 DE") with no edge fade. |
+| **Signature moment: card lands, seal stamps and draws** | **Delivered.** The filmstrip shows the ring text arriving at 600ms and the ring and check drawn by 1200ms. This is the best motion in the product. |
+| **Plan: "lanes drawing in from the left", "now line with a slow glow"** | **Not in the evidence.** In `motion-demo-plan-0000ms` and `-0150ms` the bars are already full length; only the whole page fades. The code has `bar-in` on `.restaurant.enter .bar`, but on the phone the timeline opens scrolled to the now line, so any wipe happens out of view or before first paint. |
+| **"Hairline rules instead of borders"** | **Not on forms.** The join form and the phone-bookings form use bordered inputs inside bordered or raised cards. |
+| **"Imagery: night and low warm light only"** | **Broken by the main restaurant photo.** The ceviche is a high-key, softly lit food shot in a pale bowl. It is not candlelit and does not match the terrace or candle frames (see hard fail 6). |
+| **Motion table** | The hero assembly is real and well staged (headline lines at about 300ms, button by 600ms, device last). Selection glide, label roll and press pop are interaction-only, so I can't verify them. There are no route transitions beyond a 14px page fade. The team says the guest screen re-renders on every tap and replays motion from remembered positions. |
+
+#### Step 3: Hard fails (standard, section 6)
+
+1. **Banned first screen, or 30+ words above the fold on a phone: no, by the letter.**
+   - Page copy in the phone fold is about 19 words, and the screen leads with a full-bleed photo.
+   - Two caveats. The product shot pushes another ~30 legible words of demo instructions into the same fold (`home-phone-light.png`, y≈700–780).
+   - The desktop hero is the banned skeleton (uppercase eyebrow, serif headline, one line, a pill plus a second link, a phone-frame screenshot) laid over a photograph.
+2. **No photography or illustration: no.** Four Pexels photos, credited.
+3. **Nothing animates on load or on the main interaction: no.**
+   - The hero assembles, and the reservation card and seal land.
+   - The plan's claimed bar draw-in is not visible.
+   - The rebuild-on-tap is mitigated by FLIP replay according to `DESIGN.md`; I can't verify that from stills.
+4. **A value section of equal bordered cards: no.** "One book for the whole night" is a numbered editorial list with hairline rules.
+5. **One accent on cream: no, narrowly.**
+   - Brass is the only accent on bone, but there is a planned night band, a dark ticket and a dark owner side.
+   - The guest booking screen on its own is exactly cream, ink and brass.
+6. **Stock photos that don't belong together, or a sliver crop on the phone: yes, partly.**
+   - The ceviche (bright, pale bowl, saturated pink and yellow flowers, studio-soft light) does not sit in the same shoot as the amber terrace and red candle frames.
+   - They appear together on the home first screen (dish inside the device over the terrace).
+   - The desktop cover crops so tight that the bowl's white interior sits behind the restaurant's name.
+   - Phone crops are fine (a tall companion image is used).
+7. **A screen I'd call a template: yes.** The restaurant sign-up form (phone and desktop), as described in Step 1.
+
+#### Step 4: Scores
+
+| Design criterion | Score | Evidence |
+|---|---|---|
+| Concept and art direction | 3 | "Before service" reads on the home hero and the restaurant cover. It vanishes on the plan, phone bookings and join form. The ownable move is Airbnb's listing layout by the team's own reference. |
+| Composition and layout | 3 | The phone home has good rhythm: photo, product, open list, chat, night band. The desktop hero puts a half-visible tilted device bottom-left. The desktop guest page has a dead right column under a short card. The join form is a card stack. |
+| Typography | 4 | Cormorant display at about 100px on desktop with real italics, tight tracking and roman-to-italic turns. The ticket's "Saturday 19 Dec, 8:00 PM" and the plan's Cormorant numerals are studio-grade. Lapses: "(EST)" orphaned on its own line in the book sheet; status pills wrapping to two right-aligned lines. |
+| Colour and tone | 3 | Bone, espresso and brass ramps exist and the dark band is planned. But dark mode on home is the same page on near-black with a light-theme product shot pasted in. The plan is forced dark in light mode. Brass on bone is the whole guest palette. |
+| Imagery | 3 | Real, credited, well chosen for the terrace. The ceviche breaks the stated night, warm-light grade. The desktop crop puts white type on a white bowl. The owner's side has no imagery at all. |
+| Motion | 3 | The hero stagger and the seal stamp-and-draw are genuinely good (filmstrips). The plan's draw-in, the second signature, is not visible. There are no designed route transitions, the chat messages have no motion, and the book sheet to ticket hand-off is a cut. |
+| Craft and polish | 2 | Ghost text behind the logo on the plan (`hero-demo-plan.png`, top bar). Guest names clipped by the sticky table column ("Méndez", "amila's group"). "Hannah" set over the late hatch. The "Now" legend item orphaned. A two-line status pill. A brass focus ring bleeding off-screen around the broken-link card. The "2 Booked" step chip cut at the left edge. Grey disabled CTAs. Native selects. UTC default. "In the chat this comes with: Cancel booking." Home chat says the table is held "until 8:30" while the plan says "held to 8:15". |
+| Distinctiveness | 3 | Clearly not one of the earlier daily sites. But it could swap logos with a Resy venue page or a Squarespace restaurant theme without anyone noticing. |
+
+#### Step 5: The five changes that would most improve it, in order
+
+1. **Rebuild the owner's plan as the second signature screen and fix its craft** (`src/screens/plan.ts`, the `.bar` and lane styles). This is the restaurant's actual product, and today it is the least finished.
+   - Make each bar's label `position: sticky; left: <column width>` inside the bar, so names never slide under the table column. Drop the dark fade that eats them.
+   - Draw "running late" as a 6px hatched leading edge plus an amber outline, not hatch under the text.
+   - Put the legend on one row with "Now" inline.
+   - Make status pills single-line and short ("Late 15 · held 8:15"), aligned to the name's baseline rather than floated to the far right on desktop.
+   - Remove the ghost element behind the header.
+   - Start `bar-in` after the scroll-to-now settles, so the visible window wipes in left to right. Have the now line sweep from 5 PM to 8:10 PM over 600ms on open.
+   - Make "held until" one fact across home and plan.
+2. **Replace the home hero product shot and re-compose the desktop first screen.**
+   - Use a live-rendered or 2x crop that starts at the ceviche cover and booking card: no "Sample:" strip, no step chips, a dark-theme version for dark mode.
+   - On desktop, put it in the right five columns at full height, upright or with a 2–3° tilt, its foot over the photo's edge. Headline and one CTA go left on the dark side of the terrace.
+   - Drop the eyebrow and the duplicate "The test restaurant" link. The first screen then has one photograph, one line of type and one object, instead of the banned skeleton over a photo.
+3. **Make the imagery one shoot.**
+   - Replace `marisol-ceviche` with a low-key, candlelit plated dish on dark ground (ideally from the same photographer or set as `table-candle`).
+   - Failing that, grade it in CSS: warm multiply at about 20%, −0.15 exposure via `filter: brightness(.82) sepia(.12)`, and a radial vignette, so the pale bowl falls off.
+   - Set `object-position` per breakpoint so the restaurant's name sits on dark ground left and the dish sits right on desktop.
+   - Give the owner's side one photograph too (the pass, a till by candlelight) behind the night bar, so "the room after nine" is a picture and not just black.
+4. **Turn the sign-up into designed onboarding.**
+   - Make it three short steps (Your room → Your hours → Your tables) on the night ground with `table-candle` behind the step title, and a progress rail that fills.
+   - Hours: a seven-day strip of toggles with one shared range control (exceptions per day on tap), not seven rows of native selects.
+   - Tables: a top-down floor of drawn round and square tables that add and remove with a spring and seat dots.
+   - Detect the time zone.
+   - The primary CTA is always ink and confident, with inline errors instead of a grey disabled button.
+   - This removes the template screen (hard fail 7) and carries the concept to the owner.
+5. **Make the booking-to-ticket-to-chat sequence one continuous signature.**
+   - Use a View Transition so the book sheet's "Saturday 19 Dec, 8:00 PM" morphs into the ticket's time as the seal lands.
+   - Render "Your chat with Cevichería Marisol" as the Polkadot app chat (bubbles, the action as a chip), with messages arriving 120ms apart, instead of plain paragraphs and "In the chat this comes with: Cancel booking."
+   - Replace the outlined Change/Message pills with one filled secondary plus text links.
+   - Collapse "Book another table" behind a link, so the ticket owns the screen.
+   - Merge the "Sample: nothing is saved" header pill and the "Sample:" strip into one slim strip.
+
+Verdict: fail: hard fails 6 (the ceviche photo doesn't belong to the night shoot) and 7 (the restaurant sign-up form is a template screen); criteria under 4: concept and art direction 3, composition and layout 3, colour and tone 3, imagery 3, motion 3, craft and polish 2, distinctiveness 3.
+
 ### Round 1, 19 Dec 2026 (fresh reviewer, failed)
 
 #### Design review: Reserved (2026-12-18-reserved), rebuild of 19 Dec 2026
