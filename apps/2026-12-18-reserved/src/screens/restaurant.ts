@@ -251,6 +251,20 @@ export class RestaurantScreen {
     this.afterRender();
     const plan = this.main.querySelector<HTMLElement>(".plan-scroll");
     if (plan) plan.scrollLeft = this.planX ?? Number(plan.dataset.focusX ?? 0) * plan.scrollWidth;
+    // Names stay readable: a bar that starts under the sticky table column shifts its name to the
+    // first visible pixel of the bar, as the page scrolls sideways.
+    if (plan) {
+      const pin = () => {
+        const label = plan.querySelector<HTMLElement>(".lane-label");
+        const edge = (label?.getBoundingClientRect().right ?? plan.getBoundingClientRect().left) + 8;
+        for (const bar of plan.querySelectorAll<HTMLElement>(".bar")) {
+          const r = bar.getBoundingClientRect();
+          bar.style.setProperty("--pin", `${Math.max(0, Math.min(edge - r.left, r.width - 72))}px`);
+        }
+      };
+      plan.addEventListener("scroll", pin, { passive: true });
+      requestAnimationFrame(pin);
+    }
     // On phone bookings, keep the newest booking being typed in view as it lands in the lanes.
     const ghosts = plan?.querySelectorAll<HTMLElement>(".bar.ghost");
     const g = ghosts?.[ghosts.length - 1];
@@ -403,7 +417,9 @@ export class RestaurantScreen {
       const key = `${hm.split(":")[0]} ${ap ?? ""}`.trim();
       byHour.set(key, [...(byHour.get(key) ?? []), t]);
     }
-    const ticks = seat.filter((t) => clock(t, tz).includes(":00"));
+    const ticks: number[] = [];
+    const firstHour = seat.find((t) => clock(t, tz).includes(":00"));
+    if (firstHour !== undefined) for (let t = firstHour; t < end; t += 3600) ticks.push(t);
     const c = this.chosen;
     return h("div.evening",
       h("div.ev-lane", { "aria-hidden": "true" },
@@ -984,10 +1000,12 @@ function tableSketch(party: number, max: number, fresh = false) {
   const seats = Math.max(2, Math.min(max, 8));
   const n = Math.min(party, 12);
   const count = Math.max(seats, Math.min(n, 8));
+  const on = new Set(Array.from({ length: Math.min(n, count) }, (_, k) => Math.round((k * count) / Math.max(1, Math.min(n, count))) % count));
+  const last = Math.round(((Math.min(n, count) - 1) * count) / Math.max(1, Math.min(n, count))) % count;
   const chairs = Array.from({ length: count }, (_, i): SVGRectElement => {
     const a = (i / count) * Math.PI * 2 - Math.PI / 2;
     const x = 40 + Math.cos(a) * 29, y = 40 + Math.sin(a) * 29;
-    return s("rect", { class: i < n ? (fresh && i === n - 1 ? "chair on new" : "chair on") : "chair", x: (x - 6).toFixed(1), y: (y - 6).toFixed(1), width: "12", height: "12", rx: "4",
+    return s("rect", { class: on.has(i) ? (fresh && i === last ? "chair on new" : "chair on") : "chair", x: (x - 6).toFixed(1), y: (y - 6).toFixed(1), width: "12", height: "12", rx: "4",
       transform: `rotate(${((a * 180) / Math.PI + 90).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})`, style: `--i:${i}` });
   });
   return s("svg", { class: "table-sketch", viewBox: "0 0 80 80", width: "80", height: "80", "aria-hidden": "true" },
