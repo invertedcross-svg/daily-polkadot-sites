@@ -97,7 +97,7 @@ export function punchCard(o: CardOpts): { el: HTMLElement; punched: number | nul
 
   const svg = s("svg", { class: "punch-paper", viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true", focusable: "false" },
     s("defs", {}, mask),
-    s("rect", { class: "paper", x: 0, y: 0, width: W, height: H, rx: 14, mask: `url(#${id}-m)` }),
+    s("rect", { class: "paper", x: 0, y: 0, width: W, height: H, mask: `url(#${id}-m)` }),
     s("rect", { class: "paper-rule", x: 10, y: 10, width: W - 20, height: H - 20, rx: 8 }),
     s("text", { class: "card-name", x: 24, y: 46 }, o.bakery),
     s("text", { class: "card-line", x: 24, y: 70 }, o.line),
