@@ -76,6 +76,44 @@ It can't fairly be called "like Show of Hands, but for quizzes": the core is mar
 
 ## Pitch review
 
+### Round 2, Sun 20 Dec 2026 (fresh reviewer, on the reworked pitch: marking first, paper teams share the pot, private rooms, one approval per hand-in; words as written)
+
+I'd build Pens Down. I read the Pitch and Originality sections of `/home/user/daily-polkadot-sites/apps/2026-12-19-pens-down/PRODUCT.md`, then `/home/user/daily-polkadot-sites/docs/ideas.md` and the "What the owner wants" section of `/home/user/daily-polkadot-sites/docs/review-prompt.md`. I changed no files. The file already holds a Round 1 review, so I read this draft as the revised pitch and checked it against that review's four fixes.
+
+**1. The person.** Yes. Dev, a freelance host running a weekly pub quiz, is real and specific. He can't avoid the problem: marking comes six or seven times a night, every week he works. The marking pain is real: 5 to 10 minutes a round, totals added wrong, handwriting nobody can read, and rulings on close answers like "Amphibious" and "Amphicar".
+- **The evidence is thinner than it looks.** The two strongest marking quotes come from a quiz company's guide, which has something to sell, not from a host complaining. The player complaints are mostly about cheating with phones and about judging calls. Pens Down doesn't solve either: the host still makes the call, with a better record.
+- **The pot has no complaint behind it.** The pitch now says so on its first screen, which is the honest choice. But it means the part where Polkadot is felt most is the part with the least pain behind it.
+
+**2. The obvious alternative.** That is paper sheets, a pen per team and cash in a pint glass, or a free Google Form behind a QR code for a host who likes tech. The pitch walks through both fairly.
+- **Dev's first minute is a real win he'd notice.** After pens down, the round is already grouped into piles. Marking takes about 20 taps instead of reading 100 handwritten answers, and scores reach every table on its own. A Google Form doesn't fold "Ulan Bator" into "Ulaanbaatar", doesn't lock at a deadline, and doesn't add the scores.
+- **The win depends on how many teams have the app.** On the first night at a typical pub, most teams won't. They become paper teams: Dev takes their cash, pays their entry in from his phone, and still marks their sheets by hand, one at a time, outside the grouped piles. Night one could be mostly the old way plus a phone. The paper-team plan fixes the exclusion Round 1 flagged, but not this.
+- **A team's first minute can still be worse than paper:** installing the app at the bar, getting CASH (test CASH on Paseo, which a stranger in a pub doesn't have), then joining. The demo needs a way to give testers funds.
+- **The approval per team per round is still there.** Round 1 asked for it to go. The pitch argues for it instead: teams can hand in early and hand in again, and they get a nudge before pens down. That softens it. But it still means about seven wallet approvals per team per night, where paper needs none. I'd accept it only if a team's latest typed sheet is saved without an approval while they work, and only the final hand-in needs one.
+- **The claim that each team's room is private needs checking before any code.** The pitch says the room "is drawn by the bot running inside that team's own Polkadot app, so it's private to that phone". That is an assertion about how the Polkadot app's Chats works, and nothing in the pitch shows it. If a product chat is shared, typing "4 Ulaanbaatar" there shows answers to every table, and the design breaks. This was Round 1's first fix, and it's answered by assumption, not by proof.
+- **Why Polkadot.** Part of it is a difference people feel: the pot moving inside the app, the winners collecting it before they leave, and the quiz living in Chats. The rest mostly matters to crypto fans: sheets nobody can change after pens down, answers sealed to Dev's key, a fingerprint on chain. Nobody in a pub has asked for any of that. The pitch now leads with marking, which was Round 1's fourth fix. But its "Why Polkadot is the reason" paragraph still rests mainly on the chain locking the sheets.
+- **Watching a team's phone.** The "phone was away 40 s" alert is easy to get round with a second phone, and it may read as creepy to players. It should be a side feature, not a selling point.
+
+**3. Originality.** It is a new kind of product. `live-game` is a new shape; ideas.md already lists Pens Down as its only use. The last three sites used `market`, `civic` and `place`, so the shape is neither retired nor recent. It isn't "Show of Hands for quizzes": typed answers, marking by groups, one shared deadline and a pot paid by rank are a different core. The only overlap is the topic: a night out at a venue, one day after Reserved. Outside this repo it is "SpeedQuizzing or Kahoot with typed answers and a pot", but that gap is real and the pitch documents it.
+
+**4. Would the owner be excited?** Probably yes.
+- **Why yes:**
+  - It is researched and specific, with a real person and a weekly job, so it isn't a toy.
+  - The chat bot sits in the main flow: "Round 3 is open", answering by reply, and a nudge before pens down.
+  - Money moves inside the app.
+  - The signature moment (every sheet sealing at once, then answers falling into piles) gives a lot of room for the motion design she asked for.
+- **What could make her say no:**
+  - **The live clock could lag.** Pens down and handing in wait on the chain, and if that feels slow behind a live clock, the demo has the Fair Shake problem.
+  - **The Polkadot use is still modest.** It's a contract, sealed answers, Chats and CASH. She asked for "the entirety of the polkadot deep technical ecosystem". Two options would go deeper and also cut the approvals: an off-chain channel for live answers with one fingerprint on chain per round, and proof of personhood so one team can't enter twice.
+  - **Night one is mostly paper teams.** The live demo needs enough phones with the app to show the piles.
+
+**Must confirm before or at the start of the build:**
+- Each team's chat room is actually private.
+- A team's sheet saves while they type without an approval, and only the hand-in needs one.
+- Pens down feels instant on Paseo.
+- Test players can get CASH to play.
+
+Verdict: build
+
 ### Round 1, Sun 20 Dec 2026 (fresh reviewer, on the first draft; words as written)
 
 Review of the Pens Down pitch (apps/2026-12-19-pens-down/PRODUCT.md, the Pitch and Originality sections only), checked against docs/ideas.md and the "What the owner wants" section of docs/review-prompt.md. I changed no files.
