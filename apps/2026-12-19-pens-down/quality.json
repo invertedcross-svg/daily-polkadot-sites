@@ -1,0 +1,17 @@
+{
+  "timezone": "America/New_York",
+  "states": [
+    { "name": "home", "hash": "", "motion": true, "wait": 1500 },
+    { "name": "demo-sheet", "hash": "#demo=sheet", "wait": 1500, "motion": true, "hero": true, "heroHide": [".demo-bar", "header.top"], "heroSchemes": ["dark", "light"], "heroScroll": ".paper" },
+    { "name": "demo-handin", "hash": "#demo=sheet", "wait": 1500, "clicks": [".dock .btn.primary"] },
+    { "name": "demo-live", "hash": "#demo=live", "wait": 3500, "hero": true, "heroHide": [".demo-bar", "header.top"], "heroSchemes": ["dark"] },
+    { "name": "demo-marking", "hash": "#demo=marking", "wait": 2200, "motion": true, "hero": true, "heroHide": [".demo-bar", "header.top"], "heroSchemes": ["dark", "light"], "heroScroll": ".board" },
+    { "name": "demo-marked", "hash": "#demo=marked", "wait": 1800, "motion": true, "hero": true, "heroHide": [".demo-bar", "header.top"], "heroSchemes": ["dark"] },
+    { "name": "demo-final", "hash": "#demo=final", "wait": 2000, "motion": true },
+    { "name": "demo-join", "hash": "#demo=join", "wait": 1500 },
+    { "name": "demo-start", "hash": "#demo=start", "wait": 1500 },
+    { "name": "host-form", "hash": "#host", "wait": 800 },
+    { "name": "join-number", "hash": "#mine", "wait": 800 },
+    { "name": "broken-link", "hash": "#quiz=x1" }
+  ]
+}

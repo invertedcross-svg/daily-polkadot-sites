@@ -1,0 +1,38 @@
+{
+  "table-round": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ratio": 1.5002,
+    "focus": "55% 60%",
+    "alt": "Seen from above, four people round a barrel-top pub table, each with a drink on a red beer mat",
+    "placeholder": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQBACdASoYABAAPu1qrU8ppiQiMAgBMB2JYwDA3B4YH6lvKG3N8um4ycUwAP7ytIj/FZiHdcaK6/+iFeujgwjNcXGpI/xsUUwgkwtJDuHw0KtybaoF3KlbIxIAAA==",
+    "colour": "rgb(8 8 8)",
+    "credit": {
+      "photographer": "cottonbro studio",
+      "profile": "https://www.pexels.com/@cottonbro/",
+      "page": "https://www.pexels.com/photo/photograph-of-a-group-of-friends-holding-their-drinks-5530168/",
+      "source": "pexels"
+    }
+  },
+  "table-toast": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ratio": 0.6667,
+    "focus": "55% 45%",
+    "alt": "Seen from above, four hands raising glasses together over a barrel-top table",
+    "placeholder": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACQBgCdASoYACQAPu1iq02ppaQiNVgIATAdiWMAw+gQkHdWYUNF2lOzFi7OUcxDspItocEhwz5JsgxjsHNgAP7vbPmqLIHIcCdMl+12xe7Ptfh8yM4CN2tQFHzh5TrFwLt1mOHD3TpcO0Dde+867GAuZ6fjXIrDHdegC3ilRxMZZvJZPDPIuweEpL4eszDKIWA5HVM+ng2XuZSL191Hcs4KwRIh+AAA",
+    "colour": "rgb(8 8 8)",
+    "credit": {
+      "photographer": "cottonbro studio",
+      "profile": "https://www.pexels.com/@cottonbro/",
+      "page": "https://www.pexels.com/photo/overhead-shot-of-people-s-hands-doing-a-toast-5530172/",
+      "source": "pexels"
+    }
+  }
+}

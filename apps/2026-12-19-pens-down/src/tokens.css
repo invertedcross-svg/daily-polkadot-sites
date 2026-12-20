@@ -1,0 +1,169 @@
+/* Pens Down design tokens: "The pile" (DESIGN.md, "Art direction").
+   A pub quiz is two materials: the dark table under the pub's lamps, and paper. Sheets and
+   answer strips are paper; what a team writes on them is biro blue, the one saturated colour on
+   the page and the colour of the cheap pen every quiz hands out. The table is stout: a warm
+   near-black ramp. Type is Archivo Black for the numbers and names you read across a pub, and
+   Archivo for everything you read and tap. OKLCH ramps; the night is the default, and the light
+   theme is the same table under a skylight: paper ground, the photo bands stay dark. */
+
+:root {
+  color-scheme: dark;
+
+  /* stout: the table and the room, near-black to foam */
+  --stout-950: oklch(14% 0.012 52);
+  --stout-900: oklch(18% 0.014 52);
+  --stout-850: oklch(21.5% 0.016 52);
+  --stout-800: oklch(25.5% 0.018 52);
+  --stout-700: oklch(34% 0.02 54);
+  --stout-500: oklch(55% 0.02 60);
+  --stout-300: oklch(77% 0.018 70);
+  --stout-200: oklch(86% 0.016 75);
+
+  /* paper: the sheet, the strips, the light theme's ground */
+  --paper-50: oklch(98.6% 0.006 88);
+  --paper-100: oklch(96.4% 0.01 86);
+  --paper-200: oklch(92.5% 0.014 84);
+  --paper-300: oklch(86% 0.016 82);
+  --rule: oklch(80% 0.05 250); /* the faint blue rule printed on the sheet */
+
+  /* biro: the pen. Written answers, ticks, the one button that does the thing */
+  --biro-200: oklch(88% 0.06 262);
+  --biro-300: oklch(80% 0.1 262);
+  --biro-400: oklch(70% 0.15 262);
+  --biro-500: oklch(56% 0.2 264);
+  --biro-600: oklch(47% 0.21 265);
+  --biro-700: oklch(39% 0.18 266);
+
+  /* tungsten: the lamps. Only in photographs and the pot's figure, never as a second accent */
+  --lamp-300: oklch(86% 0.13 80);
+  --lamp-500: oklch(74% 0.13 70);
+
+  /* the semantic tokens every site shares (RECIPE.md section 3), night by default */
+  --bg: var(--stout-950);
+  --surface: var(--stout-900);
+  --surface-2: var(--stout-850);
+  --fg: oklch(95.5% 0.01 80);
+  --fg-muted: oklch(76% 0.016 72);
+  --line: oklch(95% 0.01 80 / 0.14);
+  --line-strong: oklch(95% 0.01 80 / 0.5);
+  --accent: var(--biro-500);
+  --on-accent: oklch(99% 0.004 260);
+  --accent-text: var(--biro-300);
+  --danger: oklch(66% 0.17 28);
+  --danger-text: oklch(78% 0.12 28);
+  --success: oklch(66% 0.12 150);
+  --success-text: oklch(80% 0.1 150);
+  --warning: var(--lamp-500);
+  --warning-text: var(--lamp-300);
+  --focus: var(--biro-300);
+
+  /* paper, in both themes: what lives on a sheet or a strip */
+  --sheet: var(--paper-50);
+  --sheet-2: var(--paper-100);
+  --on-sheet: var(--stout-900);
+  --on-sheet-muted: oklch(44% 0.018 56);
+  --ink: var(--biro-600); /* a team's handwriting, on paper */
+  --ink-text: var(--biro-600);
+  --sheet-line: oklch(18% 0.014 52 / 0.12);
+  --tick: var(--biro-600);
+  --cross: oklch(50% 0.02 56);
+
+  /* the room: photo bands and the footer stay dark in both themes */
+  --night: var(--stout-950);
+  --on-night: oklch(96% 0.01 80);
+  --on-night-muted: oklch(80% 0.016 72);
+  --scrim: linear-gradient(180deg, oklch(10% 0.01 52 / 0.55) 0%, oklch(10% 0.01 52 / 0.25) 30%, oklch(10% 0.01 52 / 0.55) 62%, oklch(10% 0.01 52 / 0.94) 100%);
+
+  /* type: Archivo Black, wide and heavy, the numbers and names a pub reads from across the room;
+     Archivo for reading and tapping. Ratio 1.333; display 4.5x body on desktop, 2.8x on a phone. */
+  --display: "Archivo Black", "Arial Black", system-ui, sans-serif;
+  --text: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --t-xs: 0.8125rem;
+  --t-s: 0.9375rem;
+  --t-m: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --t-l: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+  --t-xl: clamp(2.1rem, 1.6rem + 2.2vw, 3.4rem);
+  --t-2xl: clamp(2.9rem, 1.4rem + 6vw, 6.4rem);
+  --t-num: clamp(4.5rem, 2rem + 11vw, 11rem); /* the score, the count of a pile */
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px; --s24: 96px; --s32: 128px;
+  --radius-s: 4px; /* paper corners */
+  --radius-m: 10px;
+  --radius-l: 18px;
+  --pill: 999px;
+  --tap: 44px;
+
+  /* elevations: paper on a table */
+  --shadow-1: 0 1px 0 oklch(10% 0.01 52 / 0.25);
+  --shadow-2: 0 1px 1px oklch(10% 0.01 52 / 0.3), 0 10px 24px -10px oklch(8% 0.01 52 / 0.6);
+  --shadow-3: 0 2px 3px oklch(8% 0.01 52 / 0.35), 0 34px 70px -24px oklch(6% 0.01 52 / 0.8);
+
+  /* motion (docs/design-standard.md, section 3) */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur-4: 560ms;
+  --dur-5: 1100ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.088 24.8%, 1.084 27.5%, 1.051 32.8%, 0.995 43.8%, 0.991 50.3%, 1.002 66.8%, 1);
+  --stagger: 60ms;
+}
+
+/* The same table under a skylight: paper ground, stout type; the photo bands stay night. */
+:root[data-theme="light"], .paper-scope {
+  color-scheme: light;
+  --bg: var(--paper-100);
+  --surface: var(--paper-50);
+  --surface-2: var(--paper-200);
+  --fg: var(--stout-900);
+  --fg-muted: oklch(43% 0.018 56);
+  --line: oklch(18% 0.014 52 / 0.13);
+  --line-strong: oklch(18% 0.014 52 / 0.5);
+  --accent: var(--biro-600);
+  --accent-text: var(--biro-600);
+  --danger: oklch(55% 0.19 28);
+  --danger-text: oklch(47% 0.16 28);
+  --success: oklch(52% 0.11 150);
+  --success-text: oklch(42% 0.1 150);
+  --warning: oklch(70% 0.14 70);
+  --warning-text: oklch(46% 0.1 62);
+  --focus: var(--biro-600);
+  --sheet: oklch(99.4% 0.003 88);
+  --shadow-2: 0 1px 1px oklch(18% 0.014 52 / 0.08), 0 12px 26px -14px oklch(18% 0.014 52 / 0.35);
+  --shadow-3: 0 2px 3px oklch(18% 0.014 52 / 0.1), 0 30px 60px -26px oklch(18% 0.014 52 / 0.45);
+}
+
+/* bands that are always the room at night, whatever the theme; a quiz night itself is always on the
+   dark table, because it happens in a dim pub; hosting and joining too, with their forms as paper on it */
+.night-scope, body[data-route="quiz"], body[data-route="demo"], body[data-route="host"], body[data-route="mine"] {
+  color-scheme: dark;
+  --bg: var(--stout-950);
+  --surface: var(--stout-900);
+  --surface-2: var(--stout-850);
+  --fg: oklch(95.5% 0.01 80);
+  --fg-muted: oklch(78% 0.016 72);
+  --line: oklch(95% 0.01 80 / 0.14);
+  --line-strong: oklch(95% 0.01 80 / 0.5);
+  --accent: var(--biro-500);
+  --accent-text: var(--biro-300);
+  --focus: var(--biro-300);
+  --danger: oklch(66% 0.17 28);
+  --danger-text: oklch(78% 0.12 28);
+  --success: oklch(66% 0.12 150);
+  --success-text: oklch(80% 0.1 150);
+  --warning: var(--lamp-500);
+  --warning-text: var(--lamp-300);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 120ms;
+    --dur-4: 160ms;
+    --dur-5: 160ms;
+    --stagger: 0ms;
+  }
+}

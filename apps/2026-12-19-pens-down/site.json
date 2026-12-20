@@ -1,0 +1,39 @@
+{
+  "name": "pens-down-dec19.paseo",
+  "displayName": "Pens Down",
+  "description": "A weekly pub quiz run from one phone per team: answers sealed at pens down, marked in piles of matching answers, and the pot paid to the winners by the rules.",
+  "category": "games",
+  "bar": {
+    "depth": [
+      "algorithm",
+      "crypto",
+      "multiparty",
+      "realtime"
+    ],
+    "stack": [
+      "contracts",
+      "assets",
+      "statements",
+      "app"
+    ],
+    "capabilities": [
+      "contract",
+      "signer",
+      "statement-store",
+      "chat",
+      "notifications",
+      "username",
+      "host-storage",
+      "theme",
+      "assets"
+    ]
+  },
+  "originality": {
+    "shape": "live-game",
+    "nearest": [
+      "show-of-hands-dec08",
+      "square-off-dec10",
+      "reserved-dec18"
+    ]
+  }
+}
