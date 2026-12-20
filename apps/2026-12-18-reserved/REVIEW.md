@@ -175,6 +175,32 @@ Gate 8 (docs/design-standard.md). Each round is a fresh general-purpose subagent
 
 Builder's note on round 1 (not the reviewer's words): the screenshots it was given came from CI run 50420620056 (commit 6e3d823), whose `public/hero/` still held the 1.1 "linen and wine" product shots; the new shots of the redesign landed in 4c2ae2a, after it was started. Everything else it judged is the redesign as built.
 
+### Round 12, 20 Dec 2026 (fresh reviewer, failed with no hard fail)
+
+Screenshots from CI on commit 48eb7b9: the now rule kept after its sweep, one warm grade for every photograph, the terrace's phone crop on its tables, ellipses on clipped names. No hard fail applied; concept, motion and distinctiveness scored 4. Summary of the reviewer's findings, in its words where quoted; its scores table and verdict are as written.
+
+- **First impression:** "The phone first screen isn't" a template: "No booking product opens like this." The desktop poster "reads as project software", the guest page as "a competent Resy/Airbnb restaurant page", and the lime "the standard crypto and fintech palette".
+- **What a designer would screenshot:** "the phone poster, with the vertical name spines and the 8:10 rule", and "the "Held for you · Reserved" seal drawing its ring and check on the ticket".
+- **Weakest screen:** the home page below the poster on desktop (a dead gutter in the guest section, a stretched chat column, the drawn room over the terrace, a two-line footer).
+- **Craft faults it listed:** the top bar's "For restaurants" unreadable in light mode after load (a quiet style added in round 12 left dark text on the night ground); the 8:10 pill on the 8 PM label on the phone poster; clipped names; a "·" ending a line of the plan's count; the desktop poster cut at the viewport edge.
+
+| Design criterion | Score | Evidence |
+|---|---|---|
+| Concept and art direction | 4 | "The book" is a real idea and shows on the poster, the lane plan and the ticket stub. The guest restaurant page carries none of it and is a generic cover-plus-card. |
+| Composition and layout | 3 | The phone first screen is a real composition. Below it on desktop: a 170px dead gutter in the guest section, a chat transcript stretched to 860px with the right third empty, a floor-plan box floating over the terrace, and a two-line footer. The join page's photo panel stops at 800px while the form runs on beside an empty black column. |
+| Typography | 3 | Strong poster scale (desktop headline about 110px over a 16px body), tabular times and nice small "PM" suffixes. But League Gothic does every job (logo, headlines, 14px chart names, sheet titles, times), so nothing has a second register. The names on the phone poster are rotated 90° and read sideways. The sub-headlines break into awkward three-line rags at a narrow measure ("Guests book a / table without / …"). |
+| Colour and tone | 3 | The night and bone grounds are planned, and amber for late is good. The lime-on-espresso reads as crypto, not citrus. Home light and dark are almost identical. In dark mode the ticket, guest section and poster blur into one brown (home-desktop-dark crop 02). |
+| Imagery | 3 | The kitchen pass is excellent and well used. The ceviche is studio stock with a flash look. The only full-bleed photo on home, the terrace, is murky and out of focus on the phone and partly covered by the plan box. The phone home has no photograph until the second screen, and then only inside a product shot. |
+| Motion | 4 | A real choreography in the filmstrips: headline rise, bars drawing in, the now line sweeping to 8:10, plan bars wiping in, and the seal stamping and drawing its check. Held back from 5 by the frame-0 grey wash on demo-guest and demo-booked: a light, washed-out frame flashes before the night ground. The interaction motion can't be judged from stills. |
+| Craft and polish | 2 | Six faults: the invisible "For restaurants" button in light mode; the "8:10" pill on the "8 PM" axis label; clipped names in the lanes; data that disagrees (held until 8:30 PM in the home chat against 8:15 PM on the plan; "Mrs Alvarez" against "Mrs Álvarez"); a dangling "·" at a line end in the plan's stat line; the desktop poster cut at the viewport edge. |
+| Distinctiveness | 4 | The phone poster with vertical spines and the drawn seal could not be swapped onto another daily site. On desktop the poster becomes a generic Gantt, and the guest page is a Resy lookalike, which keeps it off 5. |
+
+Its five changes, in order: (1) fix the broken first impressions (the top bar's pill, the frame-0 wash, the 8:10 pill's place); (2) the poster as a ruled ledger, not a Gantt, fitted or visibly bled at 1280; (3) recompose the home page below the poster on desktop and end on the night closing; (4) the lane plan as crafted as the poster (sticky names, one set of sample data, the count in unbroken groups); (5) a warmer, lower-chroma citrus in place of the lime, grounds stepped further apart in dark mode, the terrace re-cropped with the drawn room off it.
+
+Verdict: fail: no hard fail applies, but four criteria and craft score under 4 (composition and layout 3, typography 3, colour and tone 3, imagery 3, craft and polish 2).
+
+Builder's note on round 12 (not the reviewer's words): the top bar's pill is filled again, the 8 PM label steps aside under the 8:10 pill on a phone, the plan's count is set as two unbroken lines, and the dark ticket is lifted a step, in the commit after this verdict.
+
 ### Round 11, 20 Dec 2026 (fresh reviewer, failed)
 
 Screenshots from CI on commit a54a86b: the poster's payoff on the phone's first screen, names pinned on the owner's lanes, the guest page's form first on desktop, lime kept for fewer jobs, one dark ground across the guest screens' top. Summary of the reviewer's findings, in its words where quoted; its scores table and verdict are as written.

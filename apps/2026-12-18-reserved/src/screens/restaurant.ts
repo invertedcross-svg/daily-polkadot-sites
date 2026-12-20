@@ -225,6 +225,13 @@ export class RestaurantScreen {
     const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
     return here === this.r!.timeZone ? "" : ` (${zoneName(this.r!.timeZone, this.b.now())})`;
   }
+  /** The day's count as two unbroken lines, the first led by the time where it is given. */
+  private countLines(lead: string): (string | HTMLElement)[] {
+    if (!this.rows.length) return [`${lead}No bookings yet`];
+    const [a, b] = planCount(this.rows);
+    return b ? [`${lead}${a}`, h("br"), b] : [`${lead}${a}`];
+  }
+
   private people(n: number) { return `${n} ${n === 1 ? "person" : "people"}`; }
 
   // ------------------------------------------------------------------ render
@@ -343,7 +350,7 @@ export class RestaurantScreen {
         this.passPhoto,
         h("div.r-title",
           h("h1", r.name),
-          h("p.owner-now", `${clock(now, r.timeZone)} · ${this.rows.length ? planCount(this.rows) : "No bookings yet"}`)));
+          h("p.owner-now", ...this.countLines(`${clock(now, r.timeZone)} · `))));
     }
     this.cover ??= this.coverPhoto();
     return h("header.r-cover",
@@ -591,7 +598,7 @@ export class RestaurantScreen {
     return h("section.plan-tab",
       h("header.section-head",
         h("div.field.inline", h("label", { for: "day-pick" }, "Day"), this.ownerDays(now)),
-        h("p.section-sub", this.rows.length ? planCount(this.rows) : "No bookings yet"),
+        h("p.section-sub", ...this.countLines("")),
       ),
       due.length ? h("p.note.warn", `${due.map((x) => x.name).join(", ")} ${due.length === 1 ? "isn’t" : "aren’t"} marked as seated yet. Tap to mark them seated or a no-show.`) : null,
       span && this.rows.length ? h("div.by-table", h("h3.list-h.table-h", "By table"), timeline(r, this.rows, span, now, pick)) : null,

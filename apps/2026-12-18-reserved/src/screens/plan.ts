@@ -106,13 +106,18 @@ export function planList(r: Restaurant, rows: PlanRow[], now: number, pick: (row
   }));
 }
 
-/** A one-line count for the day: "11 bookings · 38 guests · 7 seated · 1 running late". */
-export function planCount(rows: PlanRow[]): string {
+/** The day's count in two groups that never break inside: "11 bookings · 38 guests" and
+ *  "7 seated · 1 running late". Set on two lines, so no dot ever ends or starts a line. */
+export function planCount(rows: PlanRow[]): [string, string] {
   const live = rows.filter((x) => x.b.state === "booked" || x.b.state === "arrived");
   const guests = live.reduce((n, x) => n + x.b.party, 0);
   const seated = live.filter((x) => x.b.state === "arrived").length;
   const late = live.filter((x) => x.b.state === "booked" && x.b.late > 0).length;
-  return [`${live.length} booking${live.length === 1 ? "" : "s"}`, `${guests} guests`, seated ? `${seated} seated` : "", late ? `${late} running late` : ""].filter(Boolean).map((t) => t.replace(/ /g, "\u00a0")).join("\u00a0· ");
+  const nb = (t: string) => t.replace(/ /g, "\u00a0");
+  return [
+    [`${live.length} booking${live.length === 1 ? "" : "s"}`, `${guests} guests`].map(nb).join(" · "),
+    [seated ? `${seated} seated` : "", late ? `${late} running late` : ""].filter(Boolean).map(nb).join(" · "),
+  ];
 }
 
 /** A small picture of a table plan, for the join form’s preview. */
