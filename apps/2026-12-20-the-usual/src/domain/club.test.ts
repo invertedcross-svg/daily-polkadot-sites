@@ -65,13 +65,14 @@ test("every week and every other week", () => {
 });
 
 test("words: orders, plurals, money", () => {
-  assert.equal(orderWords(BAKERY.items, [1, 0, 0, 0]), "1 Country loaf");
-  assert.equal(orderWords(BAKERY.items, [2, 1, 0, 0]), "2 Country loaves and 1 Seeded rye");
-  assert.equal(orderWords(BAKERY.items, [1, 1, 1, 2]), "1 Country loaf, 1 Seeded rye, 1 Olive and rosemary and 2 Bun boxes");
+  assert.equal(orderWords(BAKERY.items, [1, 0, 0, 0]), "1 country loaf");
+  assert.equal(orderWords(BAKERY.items, [2, 1, 0, 0]), "2 country loaves and 1 seeded rye");
+  assert.equal(orderWords(BAKERY.items, [1, 1, 1, 2]), "1 country loaf, 1 seeded rye, 1 olive and rosemary and 2 bun boxes");
   assert.equal(orderWords(BAKERY.items, [0, 0, 0, 0]), "nothing");
   assert.equal(pluralName("Baguette"), "Baguettes");
   assert.equal(pluralName("Morning buns"), "Morning buns");
   assert.equal(pluralName("Seeded rye"), "Seeded rye");
+  assert.equal(pluralName("Olive and rosemary"), "Olive and rosemary");
   assert.equal(costOf(BAKERY.items, [1, 1, 0, 0]), 25n * C);
   assert.equal(weeksCovered(96n * C, 12n * C), 8);
   assert.equal(weeksCovered(11n * C, 12n * C), 0);

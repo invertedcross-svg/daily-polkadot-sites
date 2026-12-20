@@ -101,3 +101,15 @@ export function weightWords(grams: number): string {
 export const COUNTRY: Formula = { grams: 900, parts: [{ name: "Flour", pct: 100 }, { name: "Water", pct: 78 }, { name: "Levain", pct: 20 }, { name: "Salt", pct: 2 }] };
 export const RYE: Formula = { grams: 950, parts: [{ name: "Flour", pct: 100 }, { name: "Water", pct: 85 }, { name: "Levain", pct: 25 }, { name: "Seeds", pct: 30 }, { name: "Salt", pct: 2.2 }] };
 export const OLIVE: Formula = { grams: 900, parts: [{ name: "Flour", pct: 100 }, { name: "Water", pct: 75 }, { name: "Levain", pct: 20 }, { name: "Olives", pct: 25 }, { name: "Salt", pct: 2 }] };
+
+/** A home microbakery's kit: a 16 kg spiral mixer and a deck oven that takes 12 loaves. */
+export const HOME_KIT: Equipment = { mixerGrams: 16_000, ovenSlots: 12, loss: 0.02 };
+
+/** The formula a menu item's name points to, or null for things that aren't a loaf (buns, cookies). */
+export function formulaFor(name: string): Formula | null {
+  const n = name.toLowerCase();
+  if (/\brye\b/.test(n)) return RYE;
+  if (/\bolive/.test(n)) return OLIVE;
+  if (/\b(country|sourdough|loaf|boule|batard|bread|wheat|miche)\b/.test(n)) return COUNTRY;
+  return null;
+}

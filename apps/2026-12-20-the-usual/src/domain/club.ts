@@ -292,17 +292,20 @@ export function windowWords(start: number, end: number, c: Clock) {
   return sameHalf ? `${a.replace(/ (am|pm)$/, "")} to ${z}` : `${a} to ${z}`;
 }
 
-/** "1 Country loaf", "2 Country loaves and 1 Seeded rye", "nothing". */
+/** A menu name inside a sentence: "Country loaf" -> "country loaf" (a name in capitals, like "BLT", stays). */
+export const inSentence = (name: string) => (/^[A-Z][a-z]/.test(name) ? name[0].toLowerCase() + name.slice(1) : name);
+
+/** "1 country loaf", "2 country loaves and 1 seeded rye", "nothing". */
 export function orderWords(items: readonly Item[], qty: readonly number[]): string {
-  const parts = items.map((it, i) => ({ it, n: qty[i] ?? 0 })).filter((x) => x.n > 0).map(({ it, n }) => `${n} ${n === 1 ? it.name : pluralName(it.name)}`);
+  const parts = items.map((it, i) => ({ it, n: qty[i] ?? 0 })).filter((x) => x.n > 0).map(({ it, n }) => `${n} ${inSentence(n === 1 ? it.name : pluralName(it.name))}`);
   if (parts.length === 0) return "nothing";
   return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
 }
 
-/** "Country loaf" -> "Country loaves", "Morning buns" stays, "Seeded rye" stays (a loaf name). */
+/** "Country loaf" -> "Country loaves", "Morning buns" stays, "Seeded rye" and "Olive and rosemary" stay (loaf names). */
 export function pluralName(name: string): string {
   if (/loaf$/i.test(name)) return name.replace(/loaf$/i, (m) => (m[0] === "L" ? "Loaves" : "loaves"));
-  if (/(s|rye|bread|focaccia|sourdough|challah)$/i.test(name)) return name;
+  if (/ (and|with|&) /i.test(name) || /(s|rye|bread|focaccia|sourdough|challah|rosemary)$/i.test(name)) return name;
   if (/(x|ch|sh)$/i.test(name)) return name + "es";
   return /[^aeiou]y$/i.test(name) ? name.slice(0, -1) + "ies" : name + "s";
 }
