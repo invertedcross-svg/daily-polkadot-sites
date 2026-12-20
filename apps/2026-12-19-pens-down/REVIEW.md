@@ -235,6 +235,17 @@ Partly, and only on the first screen.
 Verdict: fail: hard fails 1 (about 45 words above the fold on the phone), 7 (host form, join and join-number read as template, and join-number is broken) and 8 (tilted device, two-beat hero line, section kit, rule-of-three copy, coloured button glow); criteria under 4: concept and art direction 3, composition and layout 2, typography 3, colour and tone 3, imagery 3, motion 3, craft and polish 2, distinctiveness 3.
 
 
+## Changes since round 1
+
+- Ticks and crosses now show on every marked sheet, drawn one line after another (the class bug both reviewers found).
+- Join a quiz has its own page head over the toast photo, a title and a lighter placeholder; no stray focus outline on the page.
+- The wordmark never wraps, the meta line has no orphan bullets, all seven sample stages and all eight question chips fit at 390px, and the selected chip and split read clearly in both themes.
+- Standings and the teams list are hairline rows; your own team is the one paper strip; a payout sits under the team's name, so names no longer break.
+- Piles say each answer once (on the slip), with the count beside the stack; slips are paper with the sheet's margin line and an edge-to-edge rule.
+- The first screen is down to about 27 words: no lede, no "Also written" and no hint text; a faint tick draws itself on the right pile once to show what a tap does.
+- The home page: shorter paragraphs, no three-part copy, the score band leads with its heading then the table and a flat, untilted phone screenshot side by side, the Chats band is the team's room as a conversation in the worker's own words, and its heading no longer says "Or".
+- A night always sits on the dark table; the final is the toast photo with the place in lamp light; "Cancel the night" moved away from "Open round 1"; no coloured glow under buttons; the host form's select and split control are drawn in the site's own style ("All to 1st").
+
 ## In-app proof
 
 Not yet proven. The worker is published at `https://worker.pens-down-dec19.paseo/worker.js`; the owner's capture of the team's room in Chats goes in `proof/app-chat.*`.
