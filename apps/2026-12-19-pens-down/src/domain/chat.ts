@@ -45,7 +45,7 @@ function parseOne(raw: string, questions: number): Command {
   const rest = m[3];
   if (rest === "") return !prefixed && n >= 1 ? { kind: "pick", n } : { kind: "unknown" };
 
-  const r = /^(\s*)([.:)]|[-–—](?=\s|$))?\s*([\s\S]*)$/.exec(rest);
+  const r = /^(\s*)([.:)]|[-\u2013\u2014](?=\s|$))?\s*([\s\S]*)$/.exec(rest);
   if (!r) return { kind: "unknown" };
   const lead = r[1];
   const sep: string | undefined = r[2];

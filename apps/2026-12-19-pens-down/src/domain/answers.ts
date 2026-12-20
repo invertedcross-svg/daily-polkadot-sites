@@ -12,7 +12,7 @@ export const MAX_ANSWER = 48;
 
 /** Letters that NFKD doesn't take apart, folded to what people type instead. */
 const FOLD: Record<string, string> = { "ß": "ss", "æ": "ae", "œ": "oe", "ø": "o", "đ": "d", "ł": "l", "þ": "th", "ð": "d", "ı": "i" };
-const FOLD_RE = /[ßæœøđłþðı]/g;
+const FOLD_RE = /[\u00df\u00e6\u0153\u00f8\u0111\u0142\u00fe\u00f0\u0131]/g;
 const ARTICLE_RE = /^(?:the|an|a) (?=.)/;
 
 /**
