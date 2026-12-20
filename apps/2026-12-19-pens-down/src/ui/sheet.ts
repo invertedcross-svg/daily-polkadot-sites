@@ -1,4 +1,4 @@
-// From Room Draw and Fair Shake (this repo), with Reserved's words. A bottom sheet on phones.
+// From Room Draw, Fair Shake and Reserved (this repo). A bottom sheet on phones.
 // The review sheet every write to Paseo goes through: what will happen, what it costs, then
 // one button. While it runs, the button shows where the transaction is; if it fails, the
 // sheet stays open with what went wrong and what to do.
@@ -32,8 +32,8 @@ const DEMO_WORDS: Record<string, string> = {
 };
 
 const STATUS_WORDS: Record<string, string> = {
-  permission: "Allow Reserved to send in the Polkadot app…",
-  approving: "Approve the deposit and the booking in the Polkadot app…",
+  permission: "Allow Pens Down to send in the Polkadot app…",
+  approving: "Approve the entry and joining in the Polkadot app…",
   approved: "Approved. Sending…",
   signing: "Waiting for your approval in the Polkadot app…",
   broadcasting: "Sending to Paseo…",

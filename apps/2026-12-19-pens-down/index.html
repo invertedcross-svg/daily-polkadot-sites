@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="A weekly pub quiz run from one phone per team: answers sealed at pens down, marked in piles of matching answers, and the pot paid to the winners by the rules. On Paseo." />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#110d0a" />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <title>Pens Down: the pub quiz, marked in a minute</title>
+  </head>
+  <body>
+    <div id="app">
+      <a class="skip" href="#main">Skip to content</a>
+      <header class="top">
+        <a class="brand" href="#" aria-label="Pens Down, home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path class="nib" d="M6 26 22 10l4 4L10 30H6z" /><path class="cap" d="M22 10l3-3a2.8 2.8 0 0 1 4 4l-3 3" /><path class="rule" d="M3 30h26" /></svg>
+          <span>Pens Down</span>
+        </a>
+        <span id="mode" class="mode" hidden></span>
+        <nav class="top-nav" aria-label="Main">
+          <a href="#mine" class="nav-link">Join a quiz</a>
+          <a href="#host" class="btn small top-cta">Host a quiz</a>
+        </nav>
+      </header>
+      <main id="main" tabindex="-1"></main>
+      <div id="live" class="sr-only" aria-live="polite"></div>
+      <div id="toast" aria-hidden="true"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
