@@ -109,6 +109,7 @@ export class NewScreen implements Screen {
         h("p.pv-name", this.name.trim() || "Your bakery"),
         h("p.pv-when", `Pickup ${DAYS[this.s.day]}s from ${hourWords(this.s.hour)} · orders close ${DAYS[this.s.cutDay]} ${hourWords(this.s.cutHour)}`),
         h("ul.pv-items", items.length ? items.map((r) => h("li", h("span", r.name.trim() || "…"), h("span.pv-dots", { "aria-hidden": "true" }), h("span.num", price(r)))) : h("li", h("span", "Your first loaf"), h("span.pv-dots", { "aria-hidden": "true" }), h("span", "$"))),
+        h("div.pv-holes", { "aria-hidden": "true" }, Array.from({ length: 8 }, () => h("span"))),
       );
     }
     if (!sum || !go) return;

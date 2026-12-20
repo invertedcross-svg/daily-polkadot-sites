@@ -315,8 +315,8 @@ export class BakeryScreen implements Screen {
 
   private chats(d: Data): HTMLElement {
     return h("aside.chats-aside", { "data-reveal": "", "aria-labelledby": "chats-h" },
-      h("h2#chats-h.room-name", `Your room in Chats: ${d.b.name}, your usual`),
-      h("p", "In the Polkadot app, each receipt lands in this room. Reply 1 to skip a week, or write spare 1 rye."),
+      h("h2#chats-h.room-name", "Your room in Chats"),
+      h("p", `In the Polkadot app, “${d.b.name}, your usual” is where each receipt lands. Reply 1 to skip a week, or write spare 1 rye.`),
       this.where.demo ? null : h("p.rows-note.on-char", "A room called The Usual says whether the bot is running and what it can see."),
     );
   }

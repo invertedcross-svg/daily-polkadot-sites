@@ -115,7 +115,7 @@ main, main:focus-visible { outline: none; }
 
 /* ---------------------------------------------------------------- home */
 .home { padding-top: var(--sp-5); }
-.hero { grid-template-columns: minmax(0, 1fr); display: grid; gap: var(--sp-5); align-content: start; min-height: calc(100dvh - 120px); }
+.hero { grid-template-columns: minmax(0, 1fr); display: grid; gap: var(--sp-5); align-content: start; }
 .hero-title { font-size: var(--step-4); max-width: 13ch; }
 .hero-card { margin-inline: calc(-1 * var(--gutter)); }
 .hero-card .punch, .bakery .card-block > .punch, .join-intro > .punch { border-radius: 0; box-shadow: none; }
@@ -157,8 +157,8 @@ main, main:focus-visible { outline: none; }
 .card-block { display: grid; gap: var(--sp-5); }
 .bakery .punch { margin-inline: calc(-1 * var(--gutter)); width: calc(100% + 2 * var(--gutter)); }
 .status { display: grid; gap: var(--sp-2); }
-.ticket { position: relative; display: grid; gap: var(--sp-2); margin-top: calc(-1 * var(--sp-5)); padding: var(--sp-6) 0 var(--sp-2); }
-.ticket::before { content: ""; position: absolute; left: 0; right: 0; top: var(--sp-3); border-top: 2px dashed var(--line-strong); }
+.ticket { position: relative; display: grid; gap: var(--sp-2); padding: var(--sp-5) 0 var(--sp-2); }
+.ticket::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 2px dashed var(--line-strong); }
 .ticket.printing { animation: print var(--dur-4) var(--ease-out) both; animation-delay: 380ms; }
 .receipts { display: grid; gap: var(--sp-3); margin-top: var(--sp-6); }
 .receipts h2 { font-size: var(--step-1); }
@@ -272,9 +272,9 @@ dl.rows .warn .row-value { color: var(--warning-text); font-weight: 600; }
 .band-dough { font: 400 var(--step--1) / 1.4 var(--font-type); color: var(--on-char); }
 .pickup { display: grid; gap: var(--sp-4); margin-top: var(--sp-9); padding-top: var(--sp-5); border-top: 2px solid var(--fg); }
 .pickup h2 { font-size: var(--step-2); }
-.roll { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: var(--sp-3); }
+.roll { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: var(--sp-2); }
 .bag { min-width: 0; }
-.bag-btn { position: relative; display: grid; gap: var(--sp-1); align-content: start; width: 100%; min-height: 96px; padding: var(--sp-4) var(--sp-3) var(--sp-3); border: 0; border-radius: var(--r-1) var(--r-1) var(--r-2) var(--r-2); background: var(--card); color: var(--card-ink); text-align: left; cursor: pointer; overflow: hidden; }
+.bag-btn { position: relative; display: grid; gap: var(--sp-1); align-content: start; width: 100%; min-height: 84px; padding: var(--sp-4) var(--sp-3) var(--sp-3); border: 0; border-radius: var(--r-1) var(--r-1) var(--r-2) var(--r-2); background: var(--card); color: var(--card-ink); text-align: left; cursor: pointer; overflow: hidden; }
 .bag-btn::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: repeating-linear-gradient(90deg, var(--card-edge) 0 6px, transparent 6px 10px); }
 button.bag-btn:active { transform: scale(0.98); }
 .bag-who { font: 400 var(--step-1) / 1.2 var(--font-display); }
@@ -299,6 +299,8 @@ button.bag-btn:active { transform: scale(0.98); }
 .pv-items li { display: grid; grid-template-columns: auto minmax(1rem, 1fr) auto; align-items: baseline; gap: var(--sp-2); font: 400 var(--step-1) / 1.2 var(--font-display); }
 .pv-items li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .pv-items .num { font: 400 var(--step-0) / 1 var(--font-type); }
+.pv-holes { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--sp-2); margin-top: var(--sp-4); }
+.pv-holes span { aspect-ratio: 1; border: 2px dashed var(--card-ink); border-radius: 50%; opacity: 0.55; }
 .pv-dots { border-bottom: 2px dotted var(--card-edge); transform: translateY(-4px); }
 .new-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); align-content: start; }
 .price-edit { display: grid; gap: var(--sp-4); }
@@ -363,7 +365,7 @@ select.inline { width: auto; min-height: 44px; padding: 0 var(--sp-2); border: 0
   .page { padding-top: calc(var(--sp-7) + 56px); }
   .top { padding-top: var(--sp-4); }
   .hero { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; column-gap: var(--sp-9); row-gap: var(--sp-6); align-items: start; min-height: 0; padding-bottom: var(--sp-4); }
-  .hero-title { grid-column: 1; grid-row: 1; align-self: end; max-width: 11ch; font-size: clamp(3rem, 2rem + 3vw, 5rem); }
+  .hero-title { grid-column: 1; grid-row: 1; align-self: end; max-width: 12ch; font-size: clamp(2.75rem, 1.5rem + 2.6vw, 4.25rem); }
   .hero-card { grid-column: 2; grid-row: 1 / span 2; }
   .hero-words { grid-column: 1; grid-row: 2; }
   .hero-sub { font-size: var(--step-2); }

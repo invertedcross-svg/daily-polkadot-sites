@@ -245,7 +245,7 @@ export class BakeScreen implements Screen {
         ];
         return h("li.bag", { class: `${picked ? "stamped" : ""}${at && !done ? " at-door" : ""}`.trim() || undefined },
           canTick && !done
-            ? h("button.bag-btn", { type: "button", "aria-pressed": String(picked), "aria-label": `${this.nameOf(x.who)}: ${orderWords(b.items, x.qty)}. Handed over`, onclick: () => { if (this.ticked.has(x.who)) this.ticked.delete(x.who); else this.ticked.add(x.who); this.draw(false); } }, ...body)
+            ? h("button.bag-btn", { type: "button", "aria-pressed": String(picked), onclick: () => { if (this.ticked.has(x.who)) this.ticked.delete(x.who); else this.ticked.add(x.who); this.draw(false); } }, ...body)
             : h("div.bag-btn.static", ...body, done ? h("span.sr-only", ", collected") : null),
         );
       })),
