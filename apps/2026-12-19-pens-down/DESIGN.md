@@ -54,7 +54,13 @@ Built first, then the rest in their language:
 2. **The host marking a question.** The question number large, the piles, the question tabs with a sliding paper indicator, paper teams ticked by hand, and the dock with Back and the next question.
 3. **A team's sheet while a round is open.** The paper sheet overlapping the night's photo band, numbers in the margin, answers in ink, and "Hand in round 3" in the dock.
 
-Critique against the references after the first build (to be filled from the CI screenshots in the next section of work): what is weaker than Connections and Monzo, and what changed.
+Critique against the references after the first build, from the CI screenshots on phone and desktop:
+
+- **Weaker than Monzo on the phone's top bar.** The brand, the sample pill and two nav items fought for 390px, so "Join a quiz" broke one word a line. Now the nav never wraps, Host a quiz leaves the bar below 560px (the hero carries it), and the pill says only "Sample night".
+- **Weaker than FotMob on structure.** A class name shared by the stepper's buttons and the steps of "How a night runs" turned the steps into a one-word column and printed the step numbers on the + and - buttons. Renamed; the steps read as a numbered list again, like FotMob's match timeline.
+- **Weaker than Connections on calm.** The sample's stage bar and the dock both stuck to the bottom of the phone and covered the piles being marked. The stage bar now sits under the night's title, in the page, and in the sample the dock sits after the work; in a real night the dock still stays at the thumb.
+- **Strips too long on desktop.** A pile stretched to 1000px and its count floated away from it. Piles stop at 38rem, so the count sits beside its strips the way Connections keeps a group's tiles together.
+- **Kept:** the first screen is the marking moment itself, the giant question number over the table photo, and ink-blue answers on paper strips. No other screen in the references starts with the product's own core action.
 
 ## Motion
 
