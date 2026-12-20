@@ -17,7 +17,7 @@ export type Command =
 const HELP = new Set(["help", "?", "h", "commands"]);
 const HANDIN = new Set(["hand in", "handin", "hand-in", "hand it in", "submit", "done", "hand in sheet", "hand in our sheet"]);
 const SHEET = new Set(["sheet", "show", "show sheet", "show my sheet", "show our sheet", "my sheet", "our sheet", "my answers", "our answers", "answers"]);
-const CLEAR_MARKS = new Set(["?", "-", "–", "—"]);
+const CLEAR_MARKS = new Set(["?", "-", "\u2013", "\u2014"]);
 
 /** An answer as kept: trimmed and cut to MAX_ANSWER characters (never half a character). */
 export function cutAnswer(text: string): string {
@@ -53,7 +53,7 @@ function parseOne(raw: string, questions: number): Command {
   if (sep === undefined && lead === "") return { kind: "unknown" }; // "4abc", "1990s"
   if (sep === "." && lead === "" && /^\.\d/.test(rest)) return { kind: "unknown" }; // "4.5"
   if (text === "") {
-    if (sep !== undefined && "-–—".includes(sep)) return inRange(n) ? { kind: "clear", q: n } : { kind: "unknown" };
+    if (sep !== undefined && "-\u2013\u2014".includes(sep)) return inRange(n) ? { kind: "clear", q: n } : { kind: "unknown" };
     return !prefixed && n >= 1 ? { kind: "pick", n } : { kind: "unknown" }; // "4." or "4)" picks option 4
   }
   if (!inRange(n)) return { kind: "unknown" };

@@ -123,7 +123,7 @@ export class HomeScreen {
     ];
     return h("section.band.how", { id: "how", "aria-labelledby": "how-title" },
       h("h2#how-title", { "data-reveal": "" }, "How a night runs"),
-      h("ol.steps", steps.map(([t, d], i) => h("li.step", { "data-reveal": "", style: `--i:${i}` }, h("h3", t), h("p", d)))),
+      h("ol.steps", steps.map(([t, d], i) => h("li.night-step", { "data-reveal": "", style: `--i:${i}` }, h("h3", t), h("p", d)))),
       h("div.limits", { "data-reveal": "" },
         h("h3", "What it can't do"),
         h("p", "It can't stop someone Googling on a second phone, any more than paper can. It tells you when a team's sheet was left for another app while a round was open, and you decide what to make of it. Each team needs one phone with the Polkadot app to play on its phone; everyone else plays on paper. On Paseo the pot is test money."),

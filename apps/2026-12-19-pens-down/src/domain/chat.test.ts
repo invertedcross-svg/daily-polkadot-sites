@@ -12,7 +12,7 @@ const one = (text: string, questions = Q): Command => {
 };
 
 test("an answer, written every way people write one", () => {
-  for (const text of ["4 Ulaanbaatar", "4. Ulaanbaatar", "4: Ulaanbaatar", "4) Ulaanbaatar", "4 - Ulaanbaatar", "4 — Ulaanbaatar", "q4 Ulaanbaatar", "Q4: Ulaanbaatar", "Q 4 Ulaanbaatar", "#4 Ulaanbaatar", "# 4 Ulaanbaatar", "question 4: Ulaanbaatar", "  4   Ulaanbaatar  ", "4.Ulaanbaatar", "04 Ulaanbaatar"]) {
+  for (const text of ["4 Ulaanbaatar", "4. Ulaanbaatar", "4: Ulaanbaatar", "4) Ulaanbaatar", "4 - Ulaanbaatar", "4 \u2014 Ulaanbaatar", "q4 Ulaanbaatar", "Q4: Ulaanbaatar", "Q 4 Ulaanbaatar", "#4 Ulaanbaatar", "# 4 Ulaanbaatar", "question 4: Ulaanbaatar", "  4   Ulaanbaatar  ", "4.Ulaanbaatar", "04 Ulaanbaatar"]) {
     assert.deepEqual(one(text), { kind: "answer", q: 4, text: "Ulaanbaatar" }, text);
   }
   assert.deepEqual(one("7 1066"), { kind: "answer", q: 7, text: "1066" });
@@ -35,7 +35,7 @@ test("hand in, show the sheet, help", () => {
 });
 
 test("clearing an answer", () => {
-  for (const t of ["clear 4", "Clear 4", "clear q4", "clear #4", "4 -", "4-", "4 ?", "4 —", "q4 ?"]) assert.deepEqual(one(t), { kind: "clear", q: 4 }, t);
+  for (const t of ["clear 4", "Clear 4", "clear q4", "clear #4", "4 -", "4-", "4 ?", "4 \u2014", "q4 ?"]) assert.deepEqual(one(t), { kind: "clear", q: 4 }, t);
   assert.deepEqual(one("clear 11"), { kind: "unknown" });
   assert.deepEqual(one("clear"), { kind: "unknown" });
 });

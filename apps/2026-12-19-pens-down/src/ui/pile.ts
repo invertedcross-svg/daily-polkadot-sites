@@ -54,7 +54,7 @@ export function pileBoard(o: PileOpts): HTMLElement {
     const words = `${label}: ${count === 1 ? "1 team" : `${count} teams`}${others.length ? `, also written ${others.join(", ")}` : ""}`;
     const item = h("li.pile", { dataset: { group: String(gi) }, class: o.right[gi] ? "right" : undefined });
     if (o.onToggle && !blank) {
-      const btn = h("button.pile-hit", { type: "button", "aria-pressed": o.right[gi] ? "true" : "false", "aria-label": `${words}. ${o.right[gi] ? "Marked right" : "Not marked"}` }, body);
+      const btn = h("button.pile-hit", { type: "button", "aria-pressed": o.right[gi] ? "true" : "false" }, body);
       btn.addEventListener("click", () => o.onToggle?.(gi));
       item.append(btn);
     } else {
@@ -98,8 +98,6 @@ export function markPile(item: HTMLElement | null, right: boolean) {
   item.classList.toggle("right", right);
   const btn = item.querySelector<HTMLElement>(".pile-hit");
   btn?.setAttribute("aria-pressed", right ? "true" : "false");
-  const lab = btn?.getAttribute("aria-label") ?? "";
-  btn?.setAttribute("aria-label", lab.replace(/\. (Marked right|Not marked)$/, right ? ". Marked right" : ". Not marked"));
   if (reduceMotion()) return;
   const path = item.querySelector<SVGPathElement>(".pile-tick path");
   if (right && path) path.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 300, easing: "cubic-bezier(0.65, 0, 0.35, 1)" });

@@ -160,10 +160,10 @@ export class NightScreen {
   private demoBar(): HTMLElement {
     const d = this.o.demo!;
     return h("nav.demo-bar", { "aria-label": "Sample night" },
-      h("p.demo-who", `Sample night. This is ${d.person === "dev" ? "Dev's" : `${d.person[0].toUpperCase()}${d.person.slice(1)}'s`} phone.`),
+      h("p.demo-who", `Nothing here is saved. This is ${d.person === "dev" ? "Dev's" : `${d.person[0].toUpperCase()}${d.person.slice(1)}'s`} phone.`),
       h("div.demo-steps", { "data-glide-key": "demo" },
         (["start", "join", "sheet", "live", "marking", "marked", "final"] as const).map((st) =>
-          h("a.demo-step", { href: `#demo=${st}`, "aria-pressed": st === d.stage ? "true" : "false" }, demoWords[st])),
+          h("a.demo-step", { href: `#demo=${st}`, "aria-current": st === d.stage ? "step" : undefined }, demoWords[st])),
       ),
     );
   }
@@ -238,7 +238,7 @@ export class NightScreen {
       awayNow.length ? h("ul.away", { "aria-label": "Phones that left the sheet" }, awayNow.map((a) => h("li", `${this.teamName(q, a.team)}'s phone left the sheet for ${a.seconds} s.`))) : null,
       this.teamList(q, (i) => {
         const t = q.teams[i];
-        if (t.paper) return h("span.state.paper", "On paper");
+        if (t.paper) return h("span.state.on-paper", "On paper");
         if (got[i]) return h("span.state.in", tickSvg("mini-tick"), "Handed in");
         const w = this.writing.get(t.who);
         return h("span.state.writing", w ? `Writing, ${w.filled} of ${q.questions}` : "Writing");
@@ -280,7 +280,7 @@ export class NightScreen {
     const tabs = h("div.qtabs", { role: "tablist", "aria-label": "Questions", "data-glide-key": `q${round}` },
       Array.from({ length: q.questions }, (_, i) => {
         const done = m.right[i]?.some(Boolean) || [...m.paper.values()].some((s) => s.has(i));
-        return h("button.qtab", { type: "button", role: "tab", "aria-selected": i === qi ? "true" : "false", "aria-pressed": i === qi ? "true" : "false", class: done ? "done" : undefined, onclick: () => { m.q = i; void this.render(false); } }, String(i + 1));
+        return h("button.qtab", { type: "button", role: "tab", "aria-selected": i === qi ? "true" : "false", "aria-label": `Question ${i + 1}${done ? ", marked" : ""}`, class: done ? "done" : undefined, onclick: () => { m.q = i; void this.render(false); } }, String(i + 1));
       }),
     );
     const masks = masksFromMarks(m.groups, m.right, q.teams.length, m.paper);
@@ -571,7 +571,8 @@ export class NightScreen {
     const step = (d: number) => { players = Math.min(10, Math.max(1, players + d)); sync(); };
     const canJoin = this.ctx.inHost || !!this.o.demo;
     return h("section.console.join",
-      h("div.join-intro", h("h2", "Join tonight's quiz"), h("p", `${q.teams.length} ${q.teams.length === 1 ? "team is" : "teams are"} in. One phone per table: you'll write your answers here, and only you and the host can read them.`)),
+      h("div.join-intro", h("h2", "Join tonight's quiz"), h("p", `${q.teams.length} ${q.teams.length === 1 ? "team is" : "teams are"} in. One phone per table: you'll write your answers here, and only you and the host can read them.`),
+        this.ctx.session?.username ? h("p.join-as", `Signed in as ${this.ctx.session.username}. This phone holds your team's sheet.`) : null),
       h("form.join-form", { onsubmit: (e: Event) => { e.preventDefault(); void this.join(q, name.value.trim(), players); } },
         h("label.field", { htmlFor: "team-name" }, h("span", "Team name"), name),
         h("div.field", h("span#players-label", "Players at your table"),
