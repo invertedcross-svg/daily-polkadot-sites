@@ -112,7 +112,7 @@ export function planCount(rows: PlanRow[]): string {
   const guests = live.reduce((n, x) => n + x.b.party, 0);
   const seated = live.filter((x) => x.b.state === "arrived").length;
   const late = live.filter((x) => x.b.state === "booked" && x.b.late > 0).length;
-  return [`${live.length} booking${live.length === 1 ? "" : "s"}`, `${guests} guests`, seated ? `${seated} seated` : "", late ? `${late} running late` : ""].filter(Boolean).join(" · ");
+  return [`${live.length} booking${live.length === 1 ? "" : "s"}`, `${guests} guests`, seated ? `${seated} seated` : "", late ? `${late} running late` : ""].filter(Boolean).map((t) => t.replace(/ /g, "\u00a0")).join(" · ");
 }
 
 /** A small picture of a table plan, for the join form's preview. */

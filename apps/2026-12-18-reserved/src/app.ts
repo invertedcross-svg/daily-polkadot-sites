@@ -187,7 +187,7 @@ function brokenLink(main: HTMLElement) {
   replace(main,
     h("section.page.error-page.with-photo",
       photo("table-candle", { decorative: true, sizes: "100vw", className: "error-photo" }),
-      h("h1", "This link is missing part of its number"),
+      h("h1", "This link is missing part of its number."),
       h("p", "The restaurant's number is missing or has extra characters, so the page can't open. This often happens when a link is copied across two lines."),
       h("p", "Ask the restaurant to send the link again, or try the test restaurant."),
       h("div.row", h("a.btn.primary", { href: "#r=0" }, "Open the test restaurant"), h("a.text-link.on-night", { href: "#demo" }, "See the sample restaurant")),

@@ -1305,7 +1305,6 @@ h1, h2 { line-height: 0.95; }
 .book .chip.time:disabled { color: var(--fg-muted); opacity: 0.6; text-decoration: line-through; text-decoration-thickness: 1.5px; }
 .book .form input, .book .form textarea { border: 0 !important; border-bottom: 1.5px solid var(--line-strong) !important; border-radius: 0 !important; background: transparent !important; padding-inline: 0 !important; box-shadow: none !important; }
 .book .form input:focus-visible, .book .form textarea:focus-visible { border-bottom-color: var(--focus) !important; }
-.book .book-bar .btn.primary { border-radius: 6px; font: 400 1.75rem/1 var(--display); letter-spacing: 0.01em; }
 @media (min-width: 960px) { .book-bar, body.scrolled .book-bar { position: static !important; background: none !important; box-shadow: none !important; animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { .ev-stay.draw, .table-sketch .chair.new { animation: none; } }
 
@@ -1358,3 +1357,75 @@ h1, h2 { line-height: 0.95; }
 .book .glider { opacity: 1; }
 .ledger-row { grid-template-columns: 52px repeat(4, minmax(0, 84px)); }
 .ev-stay { padding: 0 8px; font-size: 0.75rem; }
+
+/* ===== Round 8: the book is the first screen =====
+   The home page opens on the night's sheet itself: one line and one action on the night ground,
+   then Saturday at Marisol drawn under it. On desktop the sheet runs off the right edge, a page
+   larger than the screen. The guest's side pairs the real booking card with the stub they keep;
+   the chat is one column on the book's paper; the restaurant's side is the terrace with the
+   room's tables drawing in. */
+.book-hero { display: block; min-height: 0; padding: clamp(104px, 15vw, 168px) 0 clamp(80px, 10vw, 128px); background: var(--esp-950); color: var(--fg); overflow: hidden; }
+.book-hero::after { content: none; }
+.book-hero-head { width: 100%; max-width: var(--wrap); margin: 0 auto; padding-inline: var(--gutter); display: grid; gap: var(--s5); }
+.book-hero-side { display: grid; gap: var(--s5); }
+.book-hero .hero-title { max-width: 9ch; color: var(--fg); }
+.book-hero .hero-sub { color: var(--fg-2); }
+.book-hero > .poster-now { width: 100%; max-width: var(--wrap); margin: clamp(48px, 7vw, 88px) auto 0; padding-inline: var(--gutter); color: var(--fg-2); }
+.book-hero > .poster-now b { color: var(--fg); font-weight: 600; }
+.book-hero .nb { margin-top: var(--s6); }
+@media (min-width: 960px) {
+  .book-hero-head { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; column-gap: clamp(40px, 6vw, 96px); }
+  .book-hero .hero-title { max-width: none; font-size: clamp(5.5rem, 1rem + 8.6vw, 11rem); }
+  .book-hero-side { padding-bottom: 14px; }
+  .book-hero .nb { max-width: none; padding-left: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))); padding-right: 0; }
+  .book-hero .nb-track { border-radius: 6px 0 0 6px; }
+}
+.promise-big { hyphens: none; }
+@media (min-width: 960px) { .promise-big { white-space: nowrap; } }
+
+.guest-pair { position: relative; display: grid; justify-items: center; }
+.pair-shot { width: min(70vw, 300px); }
+.pair-shot img { display: block; width: 100%; height: auto; border-radius: 28px; }
+.guest-pair .home-ticket { position: relative; z-index: 1; width: min(100%, 520px); margin-top: -96px; }
+@media (min-width: 960px) {
+  .guest-pair { grid-template-columns: 280px minmax(0, 1fr); align-items: end; justify-items: start; }
+  .guest-pair .home-ticket { margin: 0 0 48px -96px; }
+}
+.home-ticket { box-shadow: 0 1px 0 oklch(0% 0 0 / 0.22), 0 14px 28px -16px oklch(10% 0.01 55 / 0.55) !important; }
+.seal-text { display: none; }
+
+.conversation-band { background: var(--bone-200) !important; }
+:root[data-theme="dark"] .conversation-band { background: var(--esp-800) !important; }
+@media (min-width: 960px) {
+  .conversation { grid-template-columns: minmax(0, 1fr) !important; }
+  .conversation > h2, .conversation > .conv-note, .conversation > .transcript { grid-column: 1; grid-row: auto; }
+  .conversation > .transcript { max-width: 860px; }
+  .conversation > h2 { max-width: none; }
+}
+
+.service .service-inner { align-items: end; }
+.service-words { display: grid; gap: var(--s5); max-width: 34em; }
+.service-words .lede { color: var(--on-night-2); }
+.service-room { width: 100%; max-width: 460px; }
+.service-room .floor-pic .top { fill: oklch(100% 0 0 / 0.08); stroke: var(--on-night-2); }
+.service-room .floor-pic .chair { fill: var(--lime-400); }
+.service-room .floor-pic .tbl.new { animation: none; }
+.service-room:not(.in) .floor-pic .tbl { opacity: 0; }
+.service-room.in .floor-pic .tbl.new { animation: tbl-in 520ms var(--ease-spring) both; animation-delay: calc(200ms + var(--i, 0) * 50ms); }
+@media (min-width: 960px) { .service .service-inner { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) !important; column-gap: clamp(48px, 6vw, 112px); } }
+@media (prefers-reduced-motion: reduce) { .service-room:not(.in) .floor-pic .tbl { opacity: 1; } .service-room.in .floor-pic .tbl.new { animation: none; } }
+
+/* ===== Round 8: the owner's plan drawn like the poster =====
+   Seated parties are solid paper, parties to come are outlined, the late party is solid amber,
+   and the names are set in the book's face, so the poster on the home page is the product. */
+.lane-track .bar { border: 0 !important; border-radius: 5px; background: var(--esp-950); color: var(--fg); box-shadow: inset 0 0 0 1.5px color-mix(in oklch, var(--bone-100) 50%, transparent) !important; }
+.lane-track .bar.s-arrived { background: var(--bone-100); color: var(--esp-950); box-shadow: none !important; }
+.lane-track .bar.late { background: var(--warning); color: var(--esp-950); box-shadow: none !important; }
+.lane-track .bar .held { display: none; }
+.lane-track .bar .bar-name { font: 400 1.35rem/1 var(--display); letter-spacing: 0.02em; }
+.lane-track .bar .bar-meta { color: inherit; opacity: 0.75; }
+.lane-track .bar.ghost { background: color-mix(in oklch, var(--lime-400) 16%, var(--esp-950)); box-shadow: none !important; border: 0 !important; outline: 1.5px dashed var(--lime-400); outline-offset: -1.5px; }
+
+/* ===== Round 8: craft ===== */
+@media (min-width: 800px) { .steppers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.error-page.with-photo { width: 100vw; margin-inline: calc(50% - 50vw) !important; max-width: none; }
