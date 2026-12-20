@@ -175,6 +175,134 @@ Gate 8 (docs/design-standard.md). Each round is a fresh general-purpose subagent
 
 Builder's note on round 1 (not the reviewer's words): the screenshots it was given came from CI run 50420620056 (commit 6e3d823), whose `public/hero/` still held the 1.1 "linen and wine" product shots; the new shots of the redesign landed in 4c2ae2a, after it was started. Everything else it judged is the redesign as built.
 
+### Round 7, 20 Dec 2026 (fresh reviewer, failed; after the round 6 fixes)
+
+Screenshots from CI on commit ce28bd5: the night poster upright on a phone, the guest's booking card as a page of the book, one plain hero line, the ticket band on the grid, the chat band ruled as the book's margin, the broken link full bleed. The reviewer's words follow as written, headings demoted.
+
+#### Step 1: First impression (before reading the team's notes)
+
+**The idea in one sentence.** A restaurant's night drawn as a booking sheet: tall condensed type and lime on night ground, with Saturday at Marisol laid out as lanes of parties.
+
+**Would I mistake it for a template or another product?** Below the hero, no. Above it, yes. The phone and desktop first screen is a darkened stock restaurant photo, a giant condensed sans headline ("One book runs the whole night."), one grey line, a cream pill and a product card. That is the stock 2025 Framer hospitality hero. Swap the logo and it could be a wine bar, a supper club or a POS startup. The first screen says nothing about "the book". The idea only shows up one scroll down.
+
+**The single weakest screen.** The home page's restaurant band on desktop ("A restaurant is set up in minutes.", home-desktop-light, around y 4600 to 5080):
+- A headline over a kitchen photo that is graded almost to black.
+- Three equal columns under hairlines, each opening with a bold phrase: "Set the hours and the tables." / "Share one link." / "Run the night from the till."
+- An underlined arrow link.
+
+This is the template value trio with borders swapped for rules. It is also the band that is meant to sell the product to the owner. The error page on desktop comes a close second (broken-link-desktop): a blurred photo panel that stops 160px short of the right edge and leaves a cream strip, a headline with no full stop, a paragraph, a pill and a link.
+
+**What would a designer screenshot and send to a friend?** One thing: the night poster on the phone (home-phone, around y 1690 to 2500). The twelve tables are upright columns, each party is a paper spine with its name set vertically, Hannah's late spine is amber, and a lime 8:10 rule cuts across. That is an object no booking product has. The desktop version of the same poster is a standard Gantt chart with cream rounded bars, and it would not get sent. The guest page's timetable ("5 PM :30 :45 / 6 PM :00 :15 …" set in League Gothic) and the party picker (a table from above that gains a chair) are good details but not screenshot-worthy. So the product is not "safe" overall, but the bold move lands on one breakpoint only.
+
+#### Step 2: Does it deliver the team's intent?
+
+Partly. Where it falls short:
+
+- **The concept ("The book") is strong on paper and visible in three places:** the phone poster, the owner's lane plan and the ticket stub. Three things work against it:
+  - **The first screen doesn't carry it.** Key screen 1 is a terrace photo with a headline and a screenshot. The bold move sits a full scroll below a conventional hero, so the stranger's five seconds go to the generic part.
+  - **The poster and the product's plan don't match.**
+
+    | | Home poster | Owner's plan (demo-plan) |
+    |---|---|---|
+    | Seated parties | Solid paper spines | Dark sage-green fills |
+    | Names | League Gothic | Inter Tight |
+    | Late party | Solid amber | Outlined, with a hazard-striped ribbon |
+
+    The art direction says "the same plan, at working size, is the owner's screen". It isn't the same picture, so the bold move reads as marketing art rather than the product.
+  - **DESIGN.md contradicts the build.** "Composition idea" still says "the name or the promise set over it in a big serif", and Key screen 5 says chat messages are "in the serif". There is no serif; it is League Gothic and Inter Tight. A second designer executing this art direction would build the wrong thing.
+- **Composition.** "The card over the picture" is delivered on the guest page (phone) and the home hero. On desktop, the guest page (demo-guest-desktop) abandons it for a 50/50 split. It then puts an "After you book" paragraph, with a rule over it, *above* "Book a table", so the explanation outranks the form.
+- **The ledger idea** (Key screen 7, "a bone band ruled like a ledger page"): the rules aren't registered to the text.
+  - In home-phone the rules cut through "8:00 PM on Saturday is free for 4." near its baseline.
+  - The date dividers ("Thursday, 11:04 PM") draw a second rule 30px above a ledger rule, so they double up.
+  - The time chips "7:45 PM" and "8:15 PM" knock gaps out of the rules.
+
+  A ledger that doesn't line up reads as a bug, not paper.
+- **Imagery** promises "one grade covers every frame … so five photographers' frames read as one night". They don't:
+  - The ceviche is flash-lit on black with a cool blue plate and napkin.
+  - The terrace is ambient tungsten amber.
+  - The kitchen pass is a dim red-brown.
+  - The kitchen pass carries the whole owner side on four screens (home band, plan, phone bookings, sign-up), always graded close to black, and on the phone plan cover the lamps' heads are cropped off.
+  - The candle photo only appears blurred to nothing on the error page.
+- **Motion** matches the spec where the filmstrips can show it:
+  - Home: the hero photo settles, the headline rises, then the line, button and card follow, settled by about 600ms.
+  - Booked: the card rises and the seal lands by 600ms.
+  - Plan: the bars wipe in and the now line sweeps before its pill appears.
+
+  DESIGN.md admits the guest screen "re-renders on every tap" and patches the glide and roll back in from remembered positions. That is allowed, but fragile.
+
+#### Step 3: Hard fails (section 6)
+
+1. **Banned first screen, or 30+ words above the fold on a phone: no.** About 27 words: wordmark, "For restaurants", the 6-word headline, the 13-word line, the 4-word button and "Cevichería Marisol" at the fold. There is no eyebrow and one button. It is, however, the banned skeleton's close cousin (headline, paragraph, pill, then a product screenshot) laid over a photo.
+2. **No photography or illustration: no.** Four Pexels photos plus drawn tables and the seal.
+3. **Nothing animates on load or on the main interaction: no.** Load entrances are visible in all four filmstrips, and the booked card plus seal landing is visible in motion-demo-booked.
+4. **Value section of equal bordered cards: no** in the strict sense. The kitchen band's three ruled columns with bold lead-ins are the same pattern minus borders (see 7).
+5. **One accent on cream: no**, narrowly. Lime is the only accent, but the night ground, the photos and the amber status carry real tonal weight. The light-mode paper sections are still cream plus lime.
+6. **Stock photos that don't belong together, or a phone crop that shows a sliver: no**, narrowly.
+   - The flash-lit, blue-plated ceviche visibly comes from a different shoot than the tungsten terrace.
+   - The phone crop of the kitchen pass in the home band puts its only subject (the heat lamp) behind the headline, with 300px of near-black above it.
+   - It isn't a sliver, but it fails the spirit of "one shoot, one grade".
+7. **A screen I'd call a template: yes.** The home page's restaurant band on desktop is the template value trio: headline over a darkened photo, three equal columns that each open with a bold sentence, and an underlined arrow link. The error page on desktop is the generic photo/headline/paragraph/pill/link stack, with a broken full-bleed on top.
+8. **Stock AI habits: yes.**
+   - **The section kit**, on home desktop. "Guests book a table without making an account." is a two-column split (object left; headline, paragraph and small print right). It is followed directly by "Guests change plans in the chat.", another two-column split mirrored (headline and paragraph left, object right). The standard says "no two in a row share a structure", and a mirrored split is the same structure.
+   - **Tiny spaced capitals**, on the booked screen and the home ticket band. The seal's ring text "HELD FOR YOU · RESERVED · HELD FOR YOU" is set at 8.2px with 1.1px tracking (style.css `.seal-text`) and is illegible at real size. The art direction does name the seal (reference 9), so I note this rather than count it. It is still ornament text no one can read.
+   - **Leading-zero numbering**, on the join form: "01 Your room / 02 Your hours / 03 Your tables / 04 House rules" in large lime numerals. The art direction gives a reason ("here the order is real"), and the standard allows numbered steps, so not counted. But the zero padding is the decorative tell, and the parts can be filled in any order.
+
+   Not found:
+   - Italic or coloured-word emphasis inside a headline. "Never double-booked." is set wholly in lime, which the art direction names as "the big promise".
+   - Two-beat headlines.
+   - Eyebrows over headings.
+   - Tilted devices.
+   - Glow and glass, apart from an ordinary sheet backdrop blur.
+   - Em dashes and "seamless"-type words.
+   - Filler furniture. Note that dead CSS for `.eyebrow`, `.kicker`, `h1 em` italics and a vertical `.hero-scroll` hint is still in style.css. It doesn't render in these states, but it is the old kit waiting to come back.
+
+#### Step 4: Scores
+
+| Design criterion | Score | Evidence |
+|---|---|---|
+| Concept and art direction | 3 | "The book" is a real idea from the subject, and the phone poster and ticket stub show it. But the first screen is a generic restaurant-photo hero, the product's plan is drawn in a different language from the poster, and DESIGN.md still describes a serif that isn't there. |
+| Composition and layout | 3 | The phone home has real rhythm (photo, then paper card, then full-bleed night poster, then paper, then ledger band, then photo band). Desktop falls back to mirrored splits, a three-column trio, a chat band whose paragraph floats alone mid-column, and a guest page with "After you book" above the form. |
+| Typography | 3 | Dramatic scale (hero about 130px on desktop, about 60px on phone) and lovely timetable numerals. But: primary buttons come in two type systems (League Gothic "Book Sat 19 Dec, 8:00 PM for 4" on a squared slab vs Inter Tight "Book", "Save 2 bookings", "Add my restaurant" on pills); "Never double-booked." breaks as "double-/booked." on desktop; the seal text is unreadable; and condensed gothic over photo plus a neutral grotesk is today's stock "bold" pairing. |
+| Colour and tone | 3 | Night ground, paper and lime, with amber for late, is coherent. But dark mode is nearly identical to light on most screens. "Light" on the demo screens is just a cream header slab sitting on a black narrator strip and a black cover, a visible seam. The plan's dark-green-on-black bars are muddy. |
+| Imagery | 3 | Real, night-time and people-free, but it isn't one shoot: flash-lit cool ceviche vs a tungsten terrace vs a near-black red kitchen. The kitchen pass is reused on four screens and graded until the lamps barely read. The candle photo shows only as blur. |
+| Motion | 3 | The filmstrips show a correct but generic rise-and-fade stagger on every route. The signature moment is an 80px seal landing in a card corner at 600ms: it isn't the most memorable 600ms in the product, and nothing about it tells the story of the book. |
+| Craft and polish | 2 | Visible defects in the shipped screenshots: on join-form desktop the table steppers overlap their labels ("6 for 2" sits under the − button in all four); on broken-link desktop the photo panel ends 160px short of the right edge; the home ledger rules are misregistered and doubled; the home phone product card is guillotined mid-row ("6 :00 :15" half-visible); the plan cover orphans "running late"; the plan lanes show a 6px sliver of Luis's bar at table 5. |
+| Distinctiveness | 3 | The vertical poster on the phone is ownable. Remove it and the rest (dark photo hero, giant condensed sans, lime on black, pill buttons, ruled splits) could swap logos with any 2025 hospitality template. On desktop even the poster becomes a Gantt chart. |
+
+#### Step 5: The five changes that would most improve it
+
+1. **Make the book the first screen.**
+   - Replace the terrace-photo hero on the home page with the night poster itself, full-bleed from the top on a phone: the twelve upright lanes drawing down the screen on load, the lime 8:10 rule landing last.
+   - Set "One book runs the whole night." across the top of the sheet, where the table numbers sit, with the single button pinned at thumb height over the lanes' lower edge.
+   - Move the terrace photo down to the restaurant band, where it can breathe.
+   - On desktop, keep the lanes horizontal but let them run edge to edge and off the right side like a sheet larger than the screen, not a contained chart.
+   - Why: the bold move currently starts a scroll late, and the hero is the most template-like part of the product.
+2. **Draw the owner's plan in the poster's language** (demo-plan, demo-plan-detail, demo-phone):
+   - Seated parties as solid paper bars with names in League Gothic; parties to come as outlined bars; the late party as solid amber with the held stretch as an amber outline extension. Drop the sage-green fills and the hazard ribbon.
+   - On phones, use the poster's upright lanes for "By table" instead of a horizontally clipped chart that shows slivers at the left edge.
+   - Why: the concept claims the poster is the product. Right now they are two different drawings, and the bold move reads as marketing art.
+3. **Fix the craft defects before anything else ships:**
+   - **Join form, desktop:** give the "6 for 2" counts a fixed label column so the −/+ buttons never cover them.
+   - **Error page, desktop:** make the photo truly full-bleed and add the full stop to its headline.
+   - **Home chat band:** put the ledger on a real baseline grid. Set the transcript's line-height to the rule pitch (for example 40px) so every line sits on a rule, make the date dividers replace a rule rather than add one, and stop the chips from knocking gaps out of the rules.
+   - **Desktop typesetting:** set "Never double-booked." with `hyphens: none` and a column wide enough for one or two clean lines.
+   - **Buttons:** pick one primary button (one face, one radius) for "Book Sat 19 Dec…", "Book", "Save 2 bookings" and "Add my restaurant".
+   - **Plan cover:** let the plan cover's stats line wrap at a "·" boundary, not mid-phrase.
+   - **Seal:** cut the seal's ring text or set it at a readable 11px+.
+   - **Ticket shadow:** replace the ticket's grey smudge shadow on cream with a tight contact shadow.
+4. **Recompose the middle of the desktop home page so no two sections share a structure:**
+   - Ticket band: show the ticket alone, centred and at poster scale (the time as large as the poster headline), with one sentence under it.
+   - Chat band: make it a full-width ledger page whose transcript runs the whole measure.
+   - Restaurant band: replace the three-column trio with the product doing the set-up. Show the sign-up's drawn tables appearing one by one (two-tops, four-tops, six-tops springing in) beside a single statement.
+   - Why: the mirrored splits and the ruled trio are the section kit and the template trio, and the bold drawn-table illustration already exists on the join form but is buried there.
+5. **Make the photographs one night, and give the signature moment weight:**
+   - Replace the flash-lit, blue-plated ceviche with a tungsten-lit dish from the same light as the terrace, or apply one shared duotone grade (warm black to amber) across every photo so the blue goes.
+   - Give the owner's side a second kitchen or service frame so the kitchen pass isn't on four screens, and lift its exposure so the heat lamps and tickets read.
+   - On phone, set the kitchen photo's focal point so the lamp sits above the headline.
+   - For the signature moment, let the booked ticket tear off the book along its dashed perforation, as the stub the concept promises, with the seal landing as the last beat. Today's 80px stamp in a corner doesn't carry it.
+
+Verdict: fail: hard fail 7 (the restaurant band on desktop home, and the error page on desktop), hard fail 8 (the two-column split repeated twice in a row on desktop home); concept and art direction 3, composition and layout 3, typography 3, colour and tone 3, imagery 3, motion 3, craft and polish 2, distinctiveness 3.
+
 ### Round 6, 20 Dec 2026 (fresh reviewer, failed; the first round on "The book" rework)
 
 Screenshots from CI on commit 00eb156: League Gothic and Inter Tight with one lime accent, the night drawn as a poster, the ticket as a flat object, no italics or labels over headings. Hard fails 7 and 8 remain; craft fell to 2. The reviewer's words follow as written, headings demoted.
