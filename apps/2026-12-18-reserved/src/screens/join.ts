@@ -113,7 +113,7 @@ export class JoinScreen {
 
     const chapter = (n: number, title: string, lede: string | null, ...body: (Node | null)[]) =>
       h("section.chapter", { "aria-labelledby": `ch-${n}`, "data-reveal": "", style: `--i:${n - 1}` },
-        h("p.chapter-n", { "aria-hidden": "true" }, String(n).padStart(2, "0")),
+        h("p.chapter-n", { "aria-hidden": "true" }, String(n)),
         h("div.chapter-body",
           h(`h2#ch-${n}` as "h2", title),
           lede ? h("p.chapter-lede", lede) : null,

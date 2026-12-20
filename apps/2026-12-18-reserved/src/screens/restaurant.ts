@@ -251,6 +251,13 @@ export class RestaurantScreen {
     this.afterRender();
     const plan = this.main.querySelector<HTMLElement>(".plan-scroll");
     if (plan) plan.scrollLeft = this.planX ?? Number(plan.dataset.focusX ?? 0) * plan.scrollWidth;
+    // On phone bookings, keep the newest booking being typed in view as it lands in the lanes.
+    const ghosts = plan?.querySelectorAll<HTMLElement>(".bar.ghost");
+    const g = ghosts?.[ghosts.length - 1];
+    if (plan && g) {
+      const pr = plan.getBoundingClientRect(), gr = g.getBoundingClientRect();
+      if (gr.right > pr.right - 24 || gr.left < pr.left + 72) plan.scrollLeft += gr.left - pr.left - 96;
+    }
     const stage = this.main.querySelector<HTMLElement>(".stage[aria-current]");
     const strip = stage?.parentElement;
     if (stage && strip && strip.scrollWidth > strip.clientWidth) strip.scrollLeft += stage.getBoundingClientRect().left - strip.getBoundingClientRect().left - 28;
@@ -583,9 +590,8 @@ export class RestaurantScreen {
     const now = this.b.now();
     const msgs = this.notes.get(b.id) ?? [];
     const rows: SheetRow[] = [
-      { label: "When", value: this.when(b.start, true), strong: true },
-      { label: "Party", value: this.people(b.party) },
-      { label: "Table", value: `${tableName(b.table)} (${r.tables[b.table]} seats)` },
+      { label: "When", value: this.when(b.start, true) },
+      { label: "Party", value: `${this.people(b.party)}, at a table for ${r.tables[b.table]}` },
       { label: "Status", value: b.late && isLive(b) ? `Running ${b.late} min late, held to ${clock(noShowFrom(b), r.timeZone)}` : b.coming && isLive(b) ? "Booked, and they confirmed they're coming" : STATE_WORDS[b.state] },
     ];
     if (x.phone) rows.push({ label: "Phone", value: h("a", { href: `tel:${x.phone.replace(/[^+\d]/g, "")}` }, x.phone) });
@@ -599,7 +605,7 @@ export class RestaurantScreen {
     if (isLive(b) && now < endOf(b)) actions.push({ id: "cancel", label: "Cancel booking", tone: "quiet" });
     const body = msgs.length ? h("div.panel-msgs", h("h3", "Messages"), h("ul.msgs", msgs.map((m) => h("li", m)))) : undefined;
     const pick = await openPanel({
-      title: `${x.name}, ${clock(b.start, r.timeZone)}`,
+      title: `${x.name}, ${tableName(b.table)}`,
       lede: !canArrive(b, now) && isLive(b) && now < b.start ? `You can mark them seated from ${clock(b.start - 3600, r.timeZone)}, and a no-show from ${clock(noShowFrom(b), r.timeZone)}.` : undefined,
       rows, body, actions,
     });
@@ -738,8 +744,6 @@ export class RestaurantScreen {
     const deposit = depositFor(r.rules, party);
     const details = { name: this.name.trim(), phone: this.phone.trim() || undefined, note: this.request.trim() || undefined };
     const rows: SheetRow[] = [
-      { label: "When", value: `${this.when(start, true)}${this.zone()}`, strong: true },
-      { label: "Table for", value: this.people(party) },
       { label: "Name", value: details.name },
     ];
     if (details.note) rows.push({ label: "Note", value: details.note });
@@ -748,7 +752,8 @@ export class RestaurantScreen {
     const f = this.funds(deposit);
     if (f) rows.push(f);
     const ok = await openSheet({
-      title: `Book ${r.name}`,
+      title: `${this.when(start, true)}${this.zone()}`,
+      lede: `At ${r.name}, a table for ${party}.`,
       rows,
       confirm: deposit > 0n ? `Book and hold ${dollars(deposit)}` : "Book",
       demo: !!this.o.demo,

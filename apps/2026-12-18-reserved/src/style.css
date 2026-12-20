@@ -1442,3 +1442,23 @@ h1, h2 { line-height: 0.95; }
 .plan-key .k-booked { background: var(--esp-950) !important; border: 1.5px solid color-mix(in oklch, var(--bone-100) 50%, transparent) !important; }
 .plan-key .k-arrived { background: var(--bone-100) !important; border-color: var(--bone-100) !important; }
 .plan-key .k-late { background: var(--warning) !important; border-color: var(--warning) !important; }
+
+/* ===== Round 9 ===== */
+/* the sheet's heading is the fact itself, set in the book's face; no small title above a big date */
+.sheet-head h2 { font: 400 clamp(2.1rem, 1.6rem + 1.6vw, 2.8rem)/0.95 var(--display); letter-spacing: 0.004em; }
+/* the sign-up's chapters are numbered plainly, in ink, not in lime with leading zeros */
+.chapter-n { color: var(--fg-muted) !important; }
+/* the phone poster's names readable at arm's length */
+.nb-bar span { font-size: 1.15rem; }
+@media (min-width: 900px) { .nb-bar span { font-size: clamp(1.6rem, 0.9rem + 1.2vw, 2.25rem); } }
+/* the headline lands first, then the night draws in and the rule drops to now */
+.book-hero .nb.in .nb-bar { animation-duration: 420ms; animation-delay: calc(300ms + var(--i, 0) * 16ms); }
+.book-hero .nb.in .nb-now { animation-duration: 520ms; animation-delay: 420ms; }
+/* the time lane's hours reach the end of the evening, and the gridlines pass behind the stay */
+.ev-tick { z-index: 0; }
+.ev-stay { z-index: 1; }
+.day-toggle:has(input:checked), .field .day-toggle:has(input:checked) { background: var(--bone-100) !important; border-color: var(--bone-100) !important; color: var(--esp-950) !important; }
+:root:not([data-theme="dark"]) .conversation .t-line.guest .t-text { color: var(--fg); }
+@media (max-width: 959px) {
+  .plan-scroll { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+}

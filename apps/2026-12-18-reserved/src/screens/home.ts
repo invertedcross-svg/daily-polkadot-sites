@@ -31,12 +31,12 @@ export class HomeScreen {
           h("div.book-hero-head",
             h("h1#hero-h.hero-title.hero-in", { style: "--i:1" }, "One book runs the whole night."),
             h("div.book-hero-side",
-              h("p.hero-sub.hero-in", { style: "--i:3" }, "Guests book in the Polkadot app. The restaurant works from the same page."),
+              h("p.hero-sub.hero-in", { style: "--i:3" }, "Guests book in the Polkadot app. You run the book."),
               h("div.hero-cta.hero-in", { style: "--i:4" },
                 inApp
                   ? h("a.btn.light.big", { href: "#join", "data-focus": "join" }, "Add your restaurant")
                   : h("a.btn.light.big", { href: "#demo", "data-focus": "demo" }, "See a sample restaurant")))),
-          h("p.poster-now.hero-in", { style: "--i:5" }, h("b", "Saturday at Cevichería Marisol, 8:10 PM."), " Eleven bookings, 38 guests, Hannah running 15 minutes late."),
+          h("p.poster-now.hero-in", { style: "--i:5" }, h("b", "Saturday at Cevichería Marisol, 8:10 PM.")),
           poster(),
           h("div.promise", r(0),
             h("p.promise-big", "Never double-booked."),
