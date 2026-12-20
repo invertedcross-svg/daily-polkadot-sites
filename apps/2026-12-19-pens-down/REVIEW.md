@@ -4,6 +4,127 @@ The builder's evidence for each bar, then the independent reviewers' verdicts. T
 
 ## Independent review
 
+### Round 3, 20 Dec 2026 (fresh reviewer, after the round 2 fixes; the last round the recipe allows; headings demoted to fit this file, words as written)
+
+#### Pens Down: final review (gates 4–6, toy tests, scores)
+
+I could not reach the live site from here: the proxy refused `pens-down-dec19.paseo.li` with a 403. Everything below comes from the CI screenshots (390px, light and dark), the hero webps, the README, the docs and the source.
+
+##### Step 1: first impression, written before reading the builder's notes
+
+**What it's for:** running a pub quiz from phones. Each table writes its answers on one phone. The host calls "pens down", sees every spelling of an answer grouped into one pile and taps the right piles to mark the round. The scores then reach every table, and the entry pot pays out to the winners.
+
+**Who would use it:** the person who runs a weekly pub quiz (Dev at The Wheatsheaf), and one captain per table.
+
+**Would I?** If I hosted a quiz, the marking-by-piles screen is the first thing in any of these daily sites I'd want to try. As a player, I'd balk at needing the Polkadot app at the table. I'd also notice that most pubs ask you to put your phone *away* during a quiz. The site admits this in "What it can't do", but it doesn't solve it.
+
+**First thing that looks worse than the reference apps:** the home page.
+- The first screen puts two white slips over a dimmed, busy photo. The "4" and "1" next to them have no label, so a stranger doesn't know they're team counts or that the slips can be tapped.
+- The giant "1" is jammed right under the top bar.
+- Below that is a 6,228px marketing page with:
+  - a tilted paper sheet;
+  - a framed "phone" whose text is about 10px and whose last row ("Agatha Quiztie") is cut off;
+  - a hand-drawn chat mock;
+  - a beige "What it can't do" box;
+  - two stacked full-width buttons.
+
+NYT Games, FotMob and Monzo show app screens. This shows a landing page about an app.
+
+The night screens are a different story:
+- Sheet, Wait, Mark and Scores are clean.
+- Rows are hairline lists with big numerals.
+- The main button is docked at the bottom.
+
+They are close to FotMob-level.
+
+##### Step 3: gates and checks
+
+**Gate 4, phone first: fail, narrowly.**
+- **What passes:** the night screens (demo-sheet, demo-live, demo-marking, demo-marked, demo-final) would sit comfortably next to FotMob, and their main action is docked in thumb reach. The home page's first-screen buttons are at about y=795, also in reach.
+- **What fails:**
+  - **Card in a card:** the host form (host-form) is a paper card holding bordered stepper boxes and a bordered segmented control.
+  - **Decoration that carries no information:** the tilted paper motif repeats everywhere (the join-number card, the tilted "1" sticker on demo-start, the tilted Round 3 sheet on home).
+  - **The framed phone on home** is a picture of a screen you can't read at phone size.
+  - **Mixed themes:** in light mode the home page is cream, but every night screen is forced dark (the light and dark captures are near-identical). Tapping "Try the sample night" flips the whole app from cream to black.
+  - **The main action dead-ends in a browser:** "Host a quiz night" leads to a form with **no submit button** outside the app. `create.ts` only renders the dock when `inHost` is true, so a stranger fills in six fields for nothing.
+
+**Gate 5, chat in the app: fail.**
+- There is no proof. REVIEW.md "In-app proof" says "Not yet proven", and "Untested" lists the chat, every signed call, sealing between real accounts, statement-store signals and notifications as never run in the app.
+- What a stranger sees of the chat is a CSS mock on the home page. The sample night never shows a room.
+- The worker's rooms are plain text with "Reply with a number" options, not buttons.
+- Joining and paying the entry can't be done in chat; a room only appears after joining on the page.
+- The host is told to "Finish the night on the quiz page to pay out the pot". So the chat is a side channel for answers and collecting winnings, not the main flow.
+
+**Gate 6, explained: pass.**
+- The README's first line and "Why it's useful" make the purpose clear in ten seconds. "Mark a quiz round in a minute." on the first screen does too, for a host.
+- The six hero shots are the real product (the sample night on the live build).
+- Weaknesses:
+  - The heroes are bare element crops with no app frame.
+  - The marking hero slices the question-chip row in half at the top.
+  - None of them shows the chat, which the README leads with.
+
+**The owner's Fair Shake points:**
+
+| Point | Fixed? | Why |
+|---|---|---|
+| UI on mobile | Partly | Night screens yes; home page and host/join forms still read as a marketing site with decorative paper cards. |
+| Real purpose | Yes | Marking piles of answers and paying out the pot are real Tuesday-night chores. Open risks: phones at the quiz table, and every table needing the app (paper teams soften the second). |
+| Chat integration | No | Unproven, text-only, and not where joining, paying or finishing happens. |
+| Hero screenshots | Yes | They exist and are real. |
+| Why it's useful | Yes | Covered in README "Why it's useful" and in PRODUCT.md "Beats the obvious alternative". |
+| Creativity | Yes | Marking by piles is a genuinely new interaction, and the pub/paper art direction is distinctive. |
+
+**Toy tests (RECIPE "The bar, made concrete"):**
+
+| Test | Result | Reason |
+|---|---|---|
+| 1. Contract is a database | Pass | The contract refuses sheets after pens down, fixes the split at `create`, holds the CASH pot, and stops points for app teams with no sheet. |
+| 2. One person alone | Pass | Host, app teams and paper teams all act. |
+| 3. Polkadot part is a token | Pass on design | Statements and the app area are only token-proof once they run for real. |
+| 4. Demo is the product | **Fail on evidence** | See below. |
+| 5. No hard part | Pass | Answer piles (normalising plus bounded Damerau-Levenshtein), payouts to the cent, X25519/XChaCha20 sealing, all property-tested; 73 Foundry tests. |
+| 6. Nobody comes back | Pass | The quiz is weekly. |
+| 7. Looks like a template | Pass | Not a template. |
+| 8. Ignores the app | Pass on code, unproven | Same gap as gate 5. |
+
+On test 4: the only place anyone has seen the core moment (sheets locking, piles marked, scores landing, the pot paid) is the sample night. In a browser, hosting has no submit and joining toasts "Open this page in the Polkadot app". The in-app path has never been run (REVIEW "Untested"). The on-chain smoke round proves the contract, not the product.
+
+##### Step 4: scores
+
+| Criterion | Score | Evidence |
+|---|---|---|
+| Product clarity | 3 | The headline and README are clear, but the first screen's unlabelled "4"/"1" slips and the 6,000px home page bury the point. A browser visitor's main button leads to a form that can't be sent. |
+| Visual craft | 3 | Coherent pub/paper direction, real photography, and good night screens (hairline lists, big numerals). Held back by the tilted-paper habit, card-in-card forms, the 10px framed phone on home, and the cream-to-black theme flip. |
+| Interaction quality | 3 | Docked primary buttons, a hand-in sheet that names blanks/readers/cost, and tappable piles are good. But: the host form dead-ends outside the app; the sample hops between five people's phones (Dev, Ben, Priya, Tom) across seven tiny tabs; chat is numbered text. |
+| Accessibility | 3 | Axe is clean at serious and above, targets are 44px and reduced motion is honoured. Against that: night screens ignore a light-mode preference, the home phone mock's text is about 10px, and a lot of grey caption text sits on near-black (e.g. "Read out by Dev in the sample", the team names under piles). |
+| Performance | 3 | Unmeasured, since the live site is unreachable. The entrance finishes by about 840ms per the filmstrip; the photo-heavy pages are plausible but unproven on a phone. |
+| Robustness | 3 | Strong domain and contract tests plus a broken-link page. But nothing in the real app path (signing, sealing between accounts, statements, chat) has ever run, and sheets are sealed to one host phone's key. |
+| Depth of Polkadot use | 3 | On paper this is four areas on one flow: the contract enforces pens down and the split, the CASH pot, sealed sheets, and statement-store presence. It would be a 4 if the statements and app halves had run once. |
+| App integration | 2 | A worker exists with rooms, notifications and collect. There is no proof, no buttons, and no join/pay or finish in chat; the chat is an illustration on the site. |
+
+##### Step 5: the three changes that would most improve it
+
+1. **Run one real night in the Polkadot app and capture it.** Use two phones, host and team, and record the room through:
+   - the "Round 3 is open" notification;
+   - `4 Ulaanbaatar` and `hand in`;
+   - pens down, the marks arriving and "Collect $30.80".
+
+   Fix whatever breaks. Then replace the home page's drawn chat mock and add a README hero with that capture. This alone moves gate 5, toy test 4, robustness, depth and app integration.
+2. **Make the chat the main flow.**
+   - Let a captain join and pay the entry from the room after typing the quiz number.
+   - Let the host open, pens-down, mark-confirm and finish from the host room.
+   - Use buttons or cards where the host app supports them, keeping numbered text only as the fallback.
+   - In a browser, turn "Host a quiz night" into a clear hand-off: a big "Open in the Polkadot app" button or QR code at the top, instead of a form with no submit.
+3. **Make the outside of the app look like the inside of the app.**
+   - Cut the home page to the first screen plus one live marking moment and the scores.
+   - Drop the illegible framed phone and the "What it can't do" box (put that caveat in the README).
+   - Stop tilting every paper element.
+   - Flatten the host form into one surface (no card-in-card).
+   - Label the pile counts on the first screen ("4 teams").
+   - Either honour light mode on night screens or make the switch to dark a deliberate, animated step into the night.
+
+Verdict: not yet: Gate 4 (card-in-card host form, decorative tilted cards, host action dead-ends outside the app), Gate 5 (no in-app proof; chat not in the main flow), toy test 4 (core moment only ever seen in the sample night), app integration 2.
+
 ### Round 2, 20 Dec 2026 (fresh reviewer, after the round 1 fixes; headings demoted to fit this file, words as written)
 
 #### Pens Down: final review (gates 4–6, toy tests, scores)
@@ -210,6 +331,131 @@ Verdict: not yet: Gate 4 (phone first) and Gate 5 (no in-app chat proof, chat fr
 
 
 ## Design review
+
+### Round 3, 20 Dec 2026 (fresh reviewer, after the round 2 fixes; the last round the recipe allows; headings demoted to fit this file, words as written)
+
+#### Design review: Pens Down (2026-12-19), round judged from CI screenshots
+
+I couldn't open the live site from here (the proxy refused the host), so this review is based on the CI screenshots, the filmstrips, the reference images, DESIGN.md and the CSS.
+
+##### Step 1: First impression
+
+**The idea in one sentence:** a pub quiz's answers are strips of paper on a dark barrel table, seen from above, and they fall into piles that you mark with one tap.
+
+**Template or another product?** The first screen is neither. Nothing in the earlier daily sites or the template opens on the product's core action like this: the giant "1", "Capital of Mongolia?", then the "Ulaanbaatar" pile with its heavy 4 and "Beijing" with its 1. That is real. Inside the product it changes. The night screens (`demo-join`, `demo-live`, `demo-start`, `host-form`) use the same kit throughout:
+- a short photo strip with the night's name;
+- a segmented tab row;
+- hairline list rows;
+- a full-width blue button with a 2px darker bottom bevel.
+
+That kit is any dark Polkadot-app mini-app. Swap the logo and you couldn't tell which site it is.
+
+**Weakest screen: `demo-final` (Paid), the payoff of the whole night.**
+- A team just won $30.80 and the screen gives it a greige "1st" in Archivo Black, so low in contrast it reads as disabled.
+- Under it sits a bold line, a blue "Collect $30.80" bar and a leaderboard with small amber "Wins $6.60" captions.
+- There is no moment, no money and no paper. The filmstrip shows the whole page doing the same 150ms fade-up as every other screen.
+
+Close behind is the "Dev's phone meanwhile" miniature on the home page:
+- It is a shrunk phone screenshot in a dark rounded frame, cut off mid-row at "Agatha Quiztie".
+- On desktop its type renders at about 9px.
+- In dark mode it melts into the ground with no edge.
+
+The standard's section 5 calls this exact thing the template look.
+
+**What a designer would screenshot:** almost something. The hero **in motion** (filmstrip 150 to 2000ms): the strips come in tilted, stack into a pile, the 4 and the 1 land, then the tick draws on Ulaanbaatar. Someone might send that clip. **As a still it doesn't land.** The strips are plain white rectangles with blue sans text, so on a phone screenshot "Ulaanbaatar [4]" reads as two text inputs, not paper. Things the art direction promises are missing in the still:
+- the "single printed blue rule" on each strip;
+- the misspellings visible in the pile;
+- any sense of a stack of different sheets.
+
+So the bold move exists, but it is under-built.
+
+##### Step 2: Intent against delivery
+
+| DESIGN.md says | What ships |
+|---|---|
+| **Concept, "The pile"** | Delivered on the home hero, the marking screen (`demo-marking`) and the answer sheet (home's tilted "Round 3" with hand-drawn biro rules; `demo-sheet`). It thins out everywhere else. The host form, join, live, scores and final screens carry no paper idea beyond a slight rotation of a white card. |
+| **"The phone is the table, seen from above. Paper objects lie on the dark ground"** | True on the hero. Inside the product the table is only a 200px photo strip: at the phone crop of `demo-sheet`, `demo-marking` and `demo-final` it is a dark-red blur where you can't read a glass, a hand or the barrel. The rest is a flat near-black page. |
+| **Type: Archivo Black for numbers read across a room** | Kept, and it works for "1", "4 of 5", "+8", "21" and "$44". It is also used for every heading at the same heavy weight, so nothing changes voice between a score and a section title. |
+| **Colour: stout, paper and biro ramps; tungsten only in photos and the pot** | The ramps exist in tokens.css. On screen, the product is near-black + white + one blue, with amber in 13px captions. |
+| **"The light theme is the same table under a skylight"** | That light theme reaches only the home page. The light and dark captures of `host-form`, `join-number`, `demo-join`, `demo-live`, `demo-final` and `broken-link` are byte-identical (md5 checked). |
+| **"Handing in" signature (a blue rule sweeps down the sheet, then the sheet lifts away)** | Not visible in any capture, so I can't credit it. `demo-handin` shows a standard bottom sheet with a key–value table. |
+| **Imagery: one cottonbro shoot, two frames** | Consistent, warm, no faces: correct. But two frames are stretched over every screen: the hero, the "Dev's phone" header, every night header, the host form, the error page, the pot band, the final header and the join page. |
+
+##### Step 3: Hard fails (section 6)
+
+1. **Banned first screen / 30+ words above the fold:** no. The hero leads with the live pile over a full-bleed photo. About 28 words above 844px with numerals counted ("Pens Down", "Join a quiz", "1 Capital of Mongolia?", "Ulaanbaatar 4", "Beijing 1", "Mark a quiz round in a minute.", "Host a quiz night", "Try the sample night"). Under the limit, but barely.
+2. **No photography or illustration:** no. Two cottonbro / Pexels frames from one shoot.
+3. **Nothing animates on load or on the main interaction:** no.
+   - Home: the photo settles, the strips fall into piles and the tick draws.
+   - `demo-marked`: the ticks draw down the sheet in sequence.
+   - `demo-final` and `demo-sheet` are only a whole-page fade.
+4. **Value section of equal bordered cards:** no. "How a night runs" is a numbered list of real steps: 5 unbordered columns on desktop, a list on the phone.
+5. **One accent on cream:** no, narrowly.
+   - The default theme is dark, with two full-bleed photo bands.
+   - But the light home's cream sections ("Pens down locks every sheet at once", the leaderboard, the chat section, "How a night runs") are cream + black + one biro blue, plus a default-looking lavender "You" row.
+6. **Stock photos that don't belong together, or a phone crop that shows a sliver:** no. Same table, same light. The night-header crops are illegible mush rather than slivers.
+7. **A screen I would call a template or generic: yes.**
+   - **`host-form`:** a white card holding a form, two bordered − / + steppers, a three-way segmented control and plain inputs. It is any SaaS settings form, tilted 0.4°.
+   - **`demo-join` ("Join tonight's quiz"):** heading, input, stepper, full-width blue button.
+   - **`demo-live`:** big number, list rows, blue button.
+
+   None of the three uses the paper / pile / ink language that makes the hero.
+8. **Stock AI habits (2.5):** no habit as listed, with these notes.
+   - No italic or coloured emphasis inside a headline, no two-beat headline, no eyebrows, no spaced-caps labels (no `text-transform` in the CSS), no em dashes, no "seamless"-type words, no glow or glass.
+   - The tilted "Round 3" sheet with its big soft shadow (`.band-sheet .paper { rotate(-1.4deg) }`) is the product shown tilted. The art direction justifies it ("paper objects lie on the table"), so I accept it.
+   - The tilted **forms** are not in that list of objects: `.create-form` at −0.4deg, `.num-form` at −1.2deg. Rotating live inputs and labels is a craft fault, not a concept.
+   - The "Viewing only" pill next to the wordmark on the desktop host form is functional, not filler.
+
+##### Step 4: Scores
+
+| Design criterion | Score | Evidence |
+|---|---|---|
+| Concept and art direction | 4 | "The pile" is a real idea about the subject, and it shows in the hero, the marking piles, the biro-ink answers and ticks on every sheet. It drops out of the join, host, live and final screens. |
+| Composition and layout | 3 | The phone hero is a true composition. Below it on desktop: the leaderboard hugs the left 936px with a dead right third; the chat split's heading floats low and off the mock's top edge; the "Dev's phone" miniature is shrunk and clipped. `demo-start` has a ~150px void before "Cancel the night". |
+| Typography | 3 | The numbers are strong ("1", "4 of 5", "+8"). Everything else is one heavy Archivo Black voice. "$44" and "1st" are set in washed-out greige that reads as disabled, and the mock's type is about 9px on desktop. |
+| Colour and tone | 3 | In practice the product is near-black + white + one blue. The amber "tungsten" appears only as small captions. The light theme stops at the home page (byte-identical light and dark captures elsewhere). In dark mode the mock and chat panels don't step up from the ground. |
+| Imagery | 3 | One shoot, one grade, no faces: right subject. But two frames are reused on about ten screens, and every in-product header crop is an unreadable dark-red blur. |
+| Motion | 3 | The pile fall and the tick cascade are good and on-subject. Every other state is the same whole-page fade-up. The payoff (Paid) has no moment, and the hand-in sweep isn't in evidence. |
+| Craft and polish | 3 | Rotated form inputs. A clipped mock row. A dashed-border "Agatha Quiztie" box that looks like a default. A bevelled blue primary button. The pinned dock covers the Beijing pile's team names on the first view of `demo-marking`. |
+| Distinctiveness | 3 | The hero could only be this product. The night screens could belong to any dark mini-app. The bold move lands in motion but not in a still. |
+
+##### Step 5: The five changes that matter most, in order
+
+1. **Make the hero piles unmistakably paper, as a still.**
+   - **Today:** the strips are white boxes with blue Archivo 500 text and read as text inputs.
+   - **Give each strip** the printed pale-blue rule the art direction promises.
+   - **Each strip gets its own small rotation** (±0.5–2°), so a pile looks like a dealt stack.
+   - **Show the misspellings.** Fan the Ulaanbaatar pile so "Ulan Bator", "ulaanbaatar" and "Ulaanbaatar" each peek out, in ink as written.
+   - **Set the pile counts** at the same display size as the question "1", so they read like a scoreboard.
+   - **On desktop,** scale the piles to fill the left half at strip heights of about 72px rather than 50px.
+
+   This is the bold move; it has to work as the screenshot people send.
+
+2. **Rebuild the payoff (`demo-final`) and the pot band as the second signature moment.**
+   - **Lead with money, not a greige "1st":** make "$30.80" the hero figure in tungsten amber at display size.
+   - **Show the split physically:** the $44 pot figure divides into the winners' amounts, which roll into place.
+   - **Make "Collect $30.80" print** as a paper slip or receipt that drops onto the table, in the same paper language as the strips.
+   - **Give it its own motion spec** instead of the shared page fade.
+
+3. **Carry the paper language into the generic screens, and stop rotating forms.**
+   - **Host form:** make it an answer sheet. Heavy margin numbers (1 Name of the night, 2 Rounds, 3 Questions, 4 Entry, 5 Split), with the inputs as ruled lines where the host's entries appear in biro ink. No card, no bordered steppers inside a card.
+   - **Join a quiz:** the quiz number entered on the dealt number card (`.code-num` already exists).
+   - **`demo-join`:** the team name written onto a strip that lands on the table.
+   - **Remove `rotate` from `.create-form` and `.num-form`.** Objects can tilt; live inputs must not.
+
+4. **Replace the "Dev's phone meanwhile" miniature with a full-size band.**
+   - **The band:** "4 of 5" huge across a crop of the table photo, and the five teams as strips that are handed in or still writing.
+   - **Cut the shrunk screenshot,** the clipped row and the 9px type.
+   - **In the same pass,** step dark-mode surfaces up in lightness so the chat panel and mocks have an edge against the stout ground.
+   - **Fix the light theme's lavender "You" row:** use a biro-100 tint from the ramp.
+
+5. **Fix the desktop rhythm below the hero, and fix the in-product photo strip.**
+   - **Leaderboard section:** heading and copy in 4 of 12 columns, the table in 8, with the FLIP reorder playing once when it scrolls into view. Today it is left-hugging with a dead right third.
+   - **Chat split:** align the heading to the top of the chat mock.
+   - **Night header:** use more frames from the same cottonbro set (pens, sheets, the barrel edge) with a crop that is legible at 200px tall. Or drop the photo from in-product headers in favour of the stout ground with the night's name huge. Right now it is a red blur on every screen.
+   - **Light theme:** either carry it into the product screens or remove it deliberately and say so in DESIGN.md.
+
+Verdict: fail: hard fail 7 (`host-form`, `demo-join` and `demo-live` are generic dark-app template screens); criteria under 4: composition and layout 3, typography 3, colour and tone 3, imagery 3, motion 3, craft and polish 3, distinctiveness 3.
 
 ### Round 2, 20 Dec 2026 (fresh reviewer, after the round 1 fixes; headings demoted to fit this file, words as written)
 
