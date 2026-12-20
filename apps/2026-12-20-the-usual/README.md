@@ -6,7 +6,7 @@ Live on Paseo: [the-usual-dec20.paseo.li](https://the-usual-dec20.paseo.li) · i
 
 | Mira's card on Wednesday | Thursday 8 pm: bought | Ines's bake list |
 |---|---|---|
-| ![Mira's usual at Small Hours Bakery on a phone: a kraft punch card with eight round slots, six punched through to a photograph of a loaf, one stamped skip, the last dashed with Thu 8 pm, and under it "On for Saturday."](public/hero/wednesday-phone.png) | ![After Thursday's cutoff: the eighth slot punched through to the bread, "Bought for Saturday." and the receipt list in typewriter type](public/hero/thursday-phone.png) | ![Ines's bake list on a phone: 57 set enormous over a dark photograph of sourdough crumb, and "to bake for Saturday 26 Dec. The list is final."](public/hero/bake-phone.png) |
+| ![Mira's usual at Small Hours Bakery on a phone: under a photograph of the loaf, a kraft punch card with eight round slots, six cut through to the crust beneath, one stamped skip and the last dashed with Thu 8 pm, and a ticket under it: "On for Saturday."](public/hero/wednesday-phone.png) | ![After Thursday's cutoff, under the dark crumb of the night of the run: the eighth slot cut through to the bread and the ticket "Bought for Saturday."](public/hero/thursday-phone.png) | ![Ines's bake list on a phone: 57 set enormous over a dark photograph of sourdough crumb, and "to bake for Saturday 26 Dec. The list is final."](public/hero/bake-phone.png) |
 
 All three are the [sample week](https://the-usual-dec20.paseo.li/#demo) on the live site. Inside the Polkadot app, each regular also has a room per bakery in Chats, and the baker has one for the bake list.
 
