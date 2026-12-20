@@ -96,6 +96,7 @@ export class BakeScreen implements Screen {
         h("h1.band-name", b.name),
         count,
         h("p.band-line", h("span.sr-only", `${l.items} items `), line),
+        h("p.band-dough.num", (() => { const pl = doughPlan(b.items.map((it, i) => ({ name: it.name, count: l.total[i], formula: formulaFor(it.name) })), HOME_KIT); const g = pl.reduce((a, p) => a + p.grams, 0); return g ? `${weightWords(g)} of dough · ${pl.reduce((a, p) => a + p.mixes.length, 0)} mixes · ${pl.reduce((a, p) => a + p.loads.length, 0)} oven loads` : ""; })()),
         h("p.band-money.num", phase === "open" ? `${formatCash(l.held)} paid so far, ${formatCash(l.expected)} more at the cutoff.` : `${formatCash(l.held)} held for this week.`),
       ),
     );
@@ -106,9 +107,10 @@ export class BakeScreen implements Screen {
         this.where.demo ? this.where.demo.bar() : null,
         band,
         h("div.bake-grid",
-          h("div.bake-main", this.runBlock(b, v, l, phase), this.loaves(b, l), this.pickup(b, v, l, phase)),
-          h("div.bake-side", this.dough(b, l), this.menu(b), this.share(b)),
+          h("div.bake-main", this.runBlock(b, v, l, phase), this.loaves(b, l), this.share(b)),
+          h("div.bake-side", this.dough(b, l), this.menu(b)),
         ),
+        this.pickup(b, v, l, phase),
       ),
     );
     reveal(this.main);
@@ -215,11 +217,10 @@ export class BakeScreen implements Screen {
       h("h2#dough-h", "Dough"),
       plan.length ? h("div.dough-list", plan.map((p) => h("div.dough-item",
         h("p.dough-name", `${p.name}, ${weightWords(p.grams)}`),
-        h("div.dough-scroll", { tabindex: "0", role: "region", "aria-label": `${p.name} mixes` }, h("table.dough-table",
-          h("caption.sr-only", `${p.name}: ${p.mixes.length} mixes`),
-          h("thead", h("tr", h("th", { scope: "col" }, "Mix (loaves)"), ...p.mixes[0].ingredients.map((x) => h("th", { scope: "col" }, x.name)))),
-          h("tbody", p.mixes.map((m, k) => h("tr", h("th", { scope: "row" }, `${k + 1} (${m.loaves})`), ...m.ingredients.map((x) => h("td.num", weightWords(x.grams)))))),
-        )),
+        h("ol.mix-list", p.mixes.map((m, k) => h("li.mix",
+          h("p.mix-head", `Mix ${k + 1} · ${m.loaves} ${m.loaves === 1 ? "loaf" : "loaves"}`),
+          h("p.mix-parts.num", m.ingredients.map((x) => `${x.name} ${weightWords(x.grams)}`).join(" · ")),
+        ))),
       ))) : h("p.rows-note", "No loaves on the list yet."),
       plan.length ? h("p.rows-note", `${loads} oven loads of ${HOME_KIT.ovenSlots}. Mixes stay under ${weightWords(HOME_KIT.mixerGrams)}, with 2% extra for the bowl and bench.`) : null,
     );
@@ -227,21 +228,25 @@ export class BakeScreen implements Screen {
 
   private pickup(b: Bakery, v: WeekView, l: BakeList, phase: string): HTMLElement | null {
     if (!v.week.baked && phase === "open") return null;
-    const lines = [...l.lines].sort((a, z) => (this.here.get(z.who) ?? 0) - (this.here.get(a.who) ?? 0) || Number(a.handedOver) - Number(z.handedOver));
+    // Bagged by kind: the lines sorted by what's in the bag, whoever is at the door first.
+    const lines = [...l.lines].sort((a, z) => (this.here.get(z.who) ?? 0) - (this.here.get(a.who) ?? 0) || Number(a.handedOver) - Number(z.handedOver) || orderWords(b.items, a.qty).localeCompare(orderWords(b.items, z.qty)));
     const toMark = [...this.ticked].filter((w) => !l.lines.find((x) => x.who === w)?.handedOver);
     const canTick = v.week.baked && (phase === "pickup" || phase === "closed");
-    return h("section.rows-block.pickup", { "data-reveal": "", "aria-labelledby": "pickup-h" },
-      h("h2#pickup-h", `Pickup list, ${l.lines.filter((x) => x.handedOver).length} of ${l.lines.length} collected`),
-      h("ul.rows", lines.slice(0, 80).map((x) => {
+    return h("section.pickup", { "data-reveal": "", "aria-labelledby": "pickup-h" },
+      h("h2#pickup-h", canTick || v.week.baked ? `Pickup, ${l.lines.filter((x) => x.handedOver).length} of ${l.lines.length} bags collected` : `${l.lines.length} bags to pack`),
+      h("ul.roll", lines.slice(0, 80).map((x) => {
         const at = this.here.get(x.who);
         const done = x.handedOver;
-        const picked = this.ticked.has(x.who);
-        return h("li.row.pick-row", { class: `${done ? "done" : ""}${at && !done ? " at-door" : ""}${canTick ? " tickable" : ""}`.trim() || undefined },
+        const picked = this.ticked.has(x.who) || done;
+        const body = [
+          h("span.bag-who", this.nameOf(x.who), at && !done ? h("span.door", " · at the door") : null),
+          h("span.bag-what", orderWords(b.items, x.qty)),
+          h("span.bag-stamp", { "aria-hidden": "true" }, done ? "given" : "here"),
+        ];
+        return h("li.bag", { class: `${picked ? "stamped" : ""}${at && !done ? " at-door" : ""}`.trim() || undefined },
           canTick && !done
-            ? h("input.tick", { type: "checkbox", checked: picked, "aria-label": `Handed over to ${this.nameOf(x.who)}`, onchange: (e: Event) => { const t = e.currentTarget as HTMLInputElement; if (t.checked) this.ticked.add(x.who); else this.ticked.delete(x.who); this.draw(false); } })
-            : canTick ? h("span.tick-done", { "aria-hidden": "true" }, "✓") : null,
-          h("span.pick-who", h("span.row-label", this.nameOf(x.who), at && !done ? h("span.door", " at the door") : null), h("span.pick-what", orderWords(b.items, x.qty))),
-          done ? h("span.pick-state", "Collected") : null,
+            ? h("button.bag-btn", { type: "button", "aria-pressed": String(picked), "aria-label": `${this.nameOf(x.who)}: ${orderWords(b.items, x.qty)}. Handed over`, onclick: () => { if (this.ticked.has(x.who)) this.ticked.delete(x.who); else this.ticked.add(x.who); this.draw(false); } }, ...body)
+            : h("div.bag-btn.static", ...body, done ? h("span.sr-only", ", collected") : null),
         );
       })),
       lines.length > 80 ? h("p.rows-note", `And ${lines.length - 80} more.`) : null,

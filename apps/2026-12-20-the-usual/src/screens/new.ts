@@ -63,20 +63,20 @@ export class NewScreen implements Screen {
       h("select.inline", { "aria-label": label, onchange: (e: Event) => { set(Number((e.currentTarget as HTMLSelectElement).value)); this.drawSum(); } },
         opts.map((o) => h("option", { value: String(o.v), selected: o.v === cur }, o.t)));
     const nameIn = h("input", { value: this.name, autocomplete: "off", maxlength: "32", oninput: (e: Event) => { this.name = (e.currentTarget as HTMLInputElement).value; this.drawSum(); } });
-    const menu = h("ol.price-card", this.rows.map((r, i) => h("li.price-row",
+    const menu = h("ol.price-edit", this.rows.map((r, i) => h("li.price-row",
       h("input.p-name", { value: r.name, placeholder: i === 0 ? "Country loaf" : "Another loaf", "aria-label": `Item ${i + 1}, name`, maxlength: "32", oninput: (e: Event) => { r.name = (e.currentTarget as HTMLInputElement).value; this.drawSum(); } }),
-      h("span.p-dollar", { "aria-hidden": "true" }, "$"),
-      h("input.p-price.num", { value: r.price, inputmode: "decimal", placeholder: "12", "aria-label": `Item ${i + 1}, price in dollars`, oninput: (e: Event) => { r.price = (e.currentTarget as HTMLInputElement).value; this.drawSum(); } }),
-      h("input.p-spares.num", { value: r.spares, inputmode: "numeric", "aria-label": `Item ${i + 1}, spares each week`, oninput: (e: Event) => { r.spares = (e.currentTarget as HTMLInputElement).value; this.drawSum(); } }),
+      h("label.p-field", h("span", "Price $"), h("input.p-price.num", { value: r.price, inputmode: "decimal", placeholder: "12", "aria-label": `Item ${i + 1}, price in dollars`, oninput: (e: Event) => { r.price = (e.currentTarget as HTMLInputElement).value; this.drawSum(); } })),
+      h("label.p-field", h("span", "Spares a week"), h("input.p-spares.num", { value: r.spares, inputmode: "numeric", "aria-label": `Item ${i + 1}, spares each week`, oninput: (e: Event) => { r.spares = (e.currentTarget as HTMLInputElement).value; this.drawSum(); } })),
     )));
     replace(this.main,
       h("section.page.new",
-        h("header.b-head", { "data-enter": "1" }, h("h1.b-name", "Set up your bakery"), h("p.b-meta", "Your regulars' usuals buy themselves from this menu at the cutoff.")),
+        h("header.b-head", { "data-enter": "1" }, h("h1.b-name", "Set up your bakery"), h("p.b-meta", "Write the card your regulars will see. Their usuals buy from it at the cutoff.")),
         h("div.new-grid",
-          h("section.rows-block", { "data-enter": "2", "aria-labelledby": "name-h" }, h("h2#name-h", "Name"), field("The bakery's name", nameIn)),
-          h("section.rows-block", { "data-reveal": "", "aria-labelledby": "menu-h" },
-            h("h2#menu-h", "Price card"),
-            h("p.price-head", { "aria-hidden": "true" }, h("span", "Item"), h("span", "Price"), h("span", "Spares a week")),
+          h("figure.price-preview", { "data-enter": "2", "aria-label": "Your price card, as regulars will see it" }, h("div#preview")),
+          h("div.new-fields",
+          h("section.rows-block", { "aria-labelledby": "name-h" }, h("h2#name-h", "Name"), field("The bakery's name", nameIn)),
+          h("section.rows-block", { "aria-labelledby": "menu-h" },
+            h("h2#menu-h", "What you bake"),
             menu,
             this.rows.length < 6 ? h("button.btn.quiet.small", { type: "button", onclick: () => { this.rows.push({ name: "", price: "", spares: "0" }); this.draw(); } }, "Add a line") : null,
             h("p.rows-note", "Spares are sold to anyone each week on top of the usuals, paid when they're bought."),
@@ -89,6 +89,7 @@ export class NewScreen implements Screen {
             h("p.sentence-line", "Orders close ", sel("Orders close on", DAYS.map((t, v) => ({ v, t })), this.s.cutDay, (v) => { this.s.cutDay = v; }),
               " at ", sel("Orders close at", HOURS.map((v) => ({ v, t: hourWords(v) })), this.s.cutHour, (v) => { this.s.cutHour = v; }), "."),
           ),
+          ),
         ),
         h("div.action-bar", h("p.action-sum", { id: "new-sum" }), h("button.btn.primary", { type: "button", id: "new-go", onclick: () => void this.go() }, "Open my bakery")),
       ),
@@ -100,6 +101,16 @@ export class NewScreen implements Screen {
   private drawSum() {
     const sum = this.main.querySelector<HTMLElement>("#new-sum");
     const go = this.main.querySelector<HTMLButtonElement>("#new-go");
+    const pv = this.main.querySelector<HTMLElement>("#preview");
+    if (pv) {
+      const items = this.rows.filter((r) => r.name.trim() || r.price.trim());
+      const price = (r: Row) => { const p = parseDollars(r.price); return p !== null && p > 0n ? formatCash(p) : "$"; };
+      pv.replaceChildren(
+        h("p.pv-name", this.name.trim() || "Your bakery"),
+        h("p.pv-when", `Pickup ${DAYS[this.s.day]}s from ${hourWords(this.s.hour)} · orders close ${DAYS[this.s.cutDay]} ${hourWords(this.s.cutHour)}`),
+        h("ul.pv-items", items.length ? items.map((r) => h("li", h("span", r.name.trim() || "…"), h("span.pv-dots", { "aria-hidden": "true" }), h("span.num", price(r)))) : h("li", h("span", "Your first loaf"), h("span.pv-dots", { "aria-hidden": "true" }), h("span", "$"))),
+      );
+    }
     if (!sum || !go) return;
     const p = this.problems();
     sum.textContent = p.length ? p[0] : `${this.rows.filter((r) => r.name.trim()).length} on the menu, pickup ${DAYS[this.s.day]}s`;

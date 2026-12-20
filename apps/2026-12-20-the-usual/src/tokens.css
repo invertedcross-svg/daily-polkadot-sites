@@ -144,11 +144,11 @@
   --warning: var(--honey-1);
   --warning-text: var(--honey-3);
   --focus: var(--oven-1);
-  --card: var(--kraft-2);
-  --card-ink: var(--kraft-5);
+  --card: var(--kraft-4);
+  --card-ink: var(--flour-1);
   --card-edge: var(--kraft-3);
   --card-hole: var(--flour-10);
-  --stamp: var(--oven-5);
+  --stamp: var(--oven-1);
   --char: oklch(0.12 0.008 var(--hue-n));
   --on-char: var(--flour-1);
   --on-char-muted: var(--flour-4);

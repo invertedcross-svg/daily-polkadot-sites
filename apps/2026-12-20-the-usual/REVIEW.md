@@ -100,6 +100,118 @@ Verdict: not yet: gate 4 (phone first) fails, gate 5 (no in-app chat proof) fail
 
 ## Design review
 
+### Round 2, 20 Dec 2026 (fresh reviewer, failed; after the round 1 fixes; judged from the CI screenshots and filmstrips; headings demoted, words as written)
+
+Design review: The Usual (2026-12-20). This judges visual and motion design only, from the files in /home/user/review2/ and DESIGN.md.
+
+#### Step 1: First impression
+
+**The idea in one sentence.** A bakery loyalty punch card turned into the standing order itself: each Saturday the contract buys is a hole punched through to the bread.
+
+**Would I mistake it for a template?** Not the home phone hero. The punch card with photo-filled holes, a stamped "skip" ring and a dashed "Thu 8 pm" slot belongs to this product. Below the card, though, it is the daily-site kit again: a cream ground, serif headings with a hairline rule, outlined pills on every screen, one red filled button and rounded kraft panels. The demo pages (demo-wednesday, demo-punch, demo-thursday, demo-sam-join), the baker console (demo-bake, demo-saturday) and new-bakery could swap logos with an earlier site.
+
+**Weakest screen: demo-saturday on the phone, with demo-bake close behind.** This is the baker's half of the product, and it is 4,600px of flat rows:
+- Thirty-two default square checkboxes, a bare grey ✓ and a green "Collected" word.
+- The "Dough" tables overflow sideways inside a kraft card. "Salt", "Seeds" and "Olive" are cut off at the right edge on a 390px screen.
+- The "57 over crumb" header repeats the home band's composition exactly.
+- On desktop (demo-bake-desktop-*), the right column ends about a third of the way down, leaving about 2,000px of empty space beside the pickup list.
+
+**What a designer would screenshot.** Almost nothing. The nearest is the punch card on the home phone hero. But it renders as a beige card with eight bevelled, rimmed discs, not as holes cut through to one loaf. The grey discs on 7 Nov and 5 Dec read as granite, not bread. The promised reveal, "after eight Saturdays you see the whole loaf", is not visible in any screenshot. The bold move exists on paper and half-lands on screen. As it stands, this is safe.
+
+#### Step 2: Does it deliver the team's intent?
+
+Partly.
+
+**What is delivered:**
+- The concept, the Young Serif and kraft palette, the one-photographer shoot and the skip stamp are all there.
+- The motion table is mostly built:
+  - The home filmstrip shows the card fading in with the slots staggering in.
+  - The 26 Dec slot punches by 2000ms.
+  - The bake count rolls 9 → 37 → 52 → 57.
+  - The sheet rises.
+
+**Where it falls short:**
+- **The bold move is not legible.** The Art direction says "the photo is only ever seen through the holes… after eight Saturdays you see the whole loaf." In the build, each hole is a 50px disc with a rim and an inner shadow. Each shows a different-coloured macro crop. Nothing reads as one continuous loaf behind one sheet of card.
+- **The phone card is not "edge to edge".** It is inset 8px, which also breaks the 16px text margin it sits beside.
+- **Sam's first visit (demo-sam-join) shows no card at all.** That is the one screen where the reveal story should begin, with an empty card.
+- **Key screens says "each part now has its own object".** In practice every object is a rounded kraft or white panel with the same radius and padding.
+- **The brief's own "Not this: cards in cards" is broken.** On every regular's page, Spares this week puts white cards inside a kraft card.
+- **Motion personality is "mechanical and short; a punch is quick and final".** The entrance is a generic opacity fade, finished by about 300ms. Nothing in it is mechanical: no die-press, no card sliding into a slot. The punch itself can't be judged frame by frame from the end-state screenshots.
+- **Imagery is consistent but thin.** It is three views of one loaf. There are no hands, no counter, no paper bag at the door, no morning light. And the bakery header uses a different photo by time of day, so demo-wednesday and demo-thursday show the same bakery with two unrelated heads.
+
+#### Step 3: Hard fails (section 6)
+
+1. **Banned first screen, or 30+ words above the fold on a phone: yes (narrowly).** It is not the banned pattern. But the 390×844 home viewport shows "A standing order for your Saturday loaf." (7), "Each hole is a Saturday it bought." (7), "Watch a week at Small Hours" (5), "I bake: set up my bakery" (6), then "What changes" (2) and about 15 words of its first item. That is about 42 words of running text, before counting the card's own "Small Hours Bakery / Mira · 1 country loaf · up to $12" (about 10 more). The team's own brief sets ≤30.
+2. **No photography or illustration: no.** Three Pexels photos by Evans Joel are used: the punch holes, the bakery head and the crumb band.
+3. **Nothing animates on load or on the main interaction: no.** The filmstrips show the entrance stagger (0 to 300ms), the count roll 9→57 on demo-bake and the punch on the 26 Dec slot at 2000ms on home. The skip sheet rises.
+4. **Value section of equal bordered cards: no.** Home "What changes" is three hairline-topped text columns, not bordered cards.
+5. **One accent on cream: no, narrowly.** The kraft ramp, the char band (home "57" band, the "Your room in Chats" panel) and the photos add range. Even so, demo-wednesday light reads as cream plus oven-red plus tan.
+6. **Stock photos that don't belong together, or a phone crop showing a sliver: no.** It is one shoot, and the bakery head and crumb band crops hold at 390px. One caveat: the 50px macro crops inside the holes don't read as bread.
+7. **A screen I'd call a template: yes.**
+   - new-bakery phone is a stock form. It has "Set up your bakery", a label, a bordered empty input, and a "Price card" table of inputs inside a tan card. The item names are truncated to "Country lo…" and "Another lo…", with a disabled grey pill below.
+   - demo-saturday is a default checkbox list.
+   - Neither carries any of the art direction.
+8. **Stock AI habits from 2.5: yes.**
+   - **demo-wednesday, demo-thursday, demo-punch, demo-skip-sheet:** the monospaced line "Sat 26 Dec · Small Hours Bakery" sits above the heading "On for Saturday." / "Bought for Saturday.". The standard names this exact case: "not the brand over a ticket".
+   - **demo-wednesday, demo-thursday, demo-punch, demo-skip-sheet, demo-sam-join:** a small grey label "Your room in Chats" sits above the heading "Small Hours Bakery, your usual". That is an eyebrow.
+   - **demo-wednesday, demo-punch, demo-thursday, demo-skip-sheet:** a small heading "Your usual" sits above a larger bold display sentence, "1 country loaf every week, never more than $12…". It is an inverted eyebrow; the label is smaller than the line it labels.
+   - **Not found:** italic or coloured emphasis, two-beat headlines, decorative numbering, tilted devices, glow or glass, em dashes or banned copy words (none in src/), and filler furniture.
+
+#### Step 4: Scores
+
+| Design criterion | Score | Evidence |
+|---|---|---|
+| Concept and art direction | 3 | The punch card is a real idea that comes from the subject, but it lives in one component. The "see the whole loaf" reveal doesn't read, and the regular's and baker's pages are generic panels and rows. |
+| Composition and layout | 2 | The home desktop hero leaves the right half empty, with the caption and button floating at its foot. "What changes" and "How a week goes" stop at about 824px while the band runs to 905px. The demo-bake desktop right column dies a third of the way down. The phone card breaks the 16px margin, and the regular's pages are stacked panels. |
+| Typography | 3 | Young Serif has character, and the scale and big numbers are decent. But there are three families (Young Serif, Instrument Sans, Courier Prime) against the two-family rule, and display tracking is −0.01em against the −0.02 to −0.04em the standard asks for. "Until Thursday 8 / pm" breaks onto two lines on home desktop, the "Your usual" heading is smaller than its sentence, and the new-bakery inputs are truncated. |
+| Colour and tone | 3 | The OKLCH ramps (flour, kraft, oven) and the char band are good. Dark mode is not lit: the kraft card and the Dough, Menu and Spares panels stay full-brightness tan on near-black and become the loudest things on demo-bake-dark and demo-wednesday-dark. |
+| Imagery | 3 | One photographer and one grade, cropped acceptably. But it is one loaf three ways, the hole crops read as stone, and nothing shows the bakery, a person's hands or the pickup moment. |
+| Motion | 3 | The entrance stagger, the count roll and the punch exist. The entrance is an opacity fade that is over by about 300ms, with no settle on the photograph and nothing "mechanical". The signature moment is short, not memorable, from the evidence given. |
+| Craft and polish | 2 | Dough tables are clipped on the phone, new-bakery item fields are truncated, and the pickup list uses default square checkboxes. Spares is a card inside a card, there are outlined pills on every screen ("Skip ahead…", "Skip this week", "Add one", "Top up"), and the desktop sticky bar on new-bakery sits over the "When" fields. |
+| Distinctiveness | 3 | The home card is ownable. Every other screen could swap logos with an earlier cream, serif and red daily site. The bold move doesn't land. |
+
+#### Step 5: The five changes that would most improve it
+
+1. **Make the bold move legible, then make it the hero.**
+   - Draw the card as one sheet of kraft over one continuous loaf-top photograph. Position the photo in the card's coordinates, not per hole, so punched holes show adjacent parts of the same loaf.
+   - Make the holes true cut-outs: drop the rims, bevels and inner shadow, and show a hard paper edge only.
+   - Enlarge them to a 4×2 grid of about 76px slots that nearly fills the card.
+   - Run the card full-bleed on the phone and across about 7 of 12 columns on desktop, with the headline overlapping its top edge.
+   - Give demo-sam-join an empty card that punches its first hole when "Start my usual" is pressed.
+   - Make the punch mechanical: the card dips 2px, the disc drops with a 40ms hold, and the hole reveals bread.
+
+   This is the one idea the product owns, and today it reads as eight beige buttons.
+
+2. **Rebuild the regular's page (demo-wednesday, demo-thursday, demo-punch) without the kit.**
+   - Delete "Sat 26 Dec · Small Hours Bakery" above the ticket and fold the date into the line under the heading.
+   - Delete the "Your room in Chats" label and make the heading itself say "Your room in Chats: Small Hours Bakery".
+   - Drop the small "Your usual" heading and let the display sentence stand alone.
+   - Turn Spares into a kraft shelf of ruled rows (name, "2 left", price, a small "+"), with sold-out items struck through, instead of white cards inside a card.
+   - Replace the outlined pills with one secondary style: an underlined oven-red text button or a filled kraft-2 chip.
+
+   This clears hard fail 8 and the card-in-card that the team's own brief bans.
+
+3. **Design the baker console (demo-bake, demo-saturday) as a bake sheet, not a list.**
+   - On the phone, set Dough as stacked per-mix rows ("Mix 1 · 16 loaves" with flour, water, levain and salt on two lines) so nothing overflows.
+   - Replace the 32 checkboxes with a typed pickup roll. Each name gets a large tap target, and on tick an oven-red stamp ring (the skip stamp's sibling) lands with a short scale-in. Group the names by order so the baker bags by kind.
+   - On desktop, make the right column sticky ("To bake", Dough, Menu) beside the scrolling roll, so the 2,000px void is gone.
+   - Give the header a different composition from the home band, for example the count set against a dough-weight bar, so "57 over crumb" isn't used twice.
+
+4. **Turn new-bakery from a form into the card being printed.**
+   - Show a live kraft price card or menu board on the left (on top on the phone) that typesets the bakery's name in Young Serif as it is typed, and the items in Courier as they are added.
+   - Let the inputs edit that object directly.
+   - Fix the truncated item fields: full-width name on its own line, then price and spares.
+   - Keep the desktop sticky bar from covering the "When" fields.
+
+   Today it is the most template-like screen in the product.
+
+5. **Fix the fold, the desktop grid and dark mode.**
+   - Add about 120px of space under the home phone hero so "What changes" starts below 844px, which gets it under 30 words.
+   - On home desktop, put the caption and button under the card on the card's grid instead of floating in an empty right half. Align "What changes" and "How a week goes" to the same 12-column measure as the band, and stop "Thursday 8 pm" breaking.
+   - In dark mode, relight the kraft: card and panels at roughly kraft-4 or kraft-5 lightness with light print, and the photo in the holes kept at its grade, so the card glows softly instead of blazing tan on char.
+
+Verdict: fail: hard fails 1 (about 42 words above the fold on home phone), 7 (new-bakery and demo-saturday read as templates) and 8 (the "Sat 26 Dec · Small Hours Bakery" ticket eyebrow, the "Your room in Chats" eyebrow and the inverted "Your usual" label); criteria under 4: concept and art direction 3, composition and layout 2, typography 3, colour and tone 3, imagery 3, motion 3, craft and polish 2, distinctiveness 3.
+
 ### Round 1, 20 Dec 2026 (fresh reviewer, failed; judged from the CI screenshots and filmstrips because the cloud computer can't open paseo.li; headings demoted, words as written)
 
 I only read files. Nothing was edited, written or installed.

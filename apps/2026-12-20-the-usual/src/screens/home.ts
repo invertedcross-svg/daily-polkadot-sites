@@ -52,7 +52,6 @@ export class HomeScreen implements Screen {
             h("p.hero-sub", "Each hole is a Saturday it bought."),
             h("div.hero-actions",
               h("a.btn.primary", { href: "#demo", "data-act": "demo" }, "Watch a week at Small Hours"),
-              h("a.text-link", { href: "#new" }, "I bake: set up my bakery"),
             ),
           ),
         ),

@@ -123,7 +123,6 @@ export class BakeryScreen implements Screen {
     roll(words, `status:${u.id}`, status.words);
     if (pc.punched !== null) announce(`Bought: ${orderWords(b.items, u.qty)} for Saturday ${dateShort(pickupStart(b, pc.punched), c)}.`);
     const ticket = h("div.ticket", { class: `tone-${status.tone}${pc.punched !== null ? " printing" : ""}` },
-      h("p.ticket-line", `Sat ${dateShort(pickupStart(b, w), c)} · ${b.name}`),
       words,
       h("p.status-sub", status.sub),
       status.actions.length ? h("div.status-actions", status.actions) : null,
@@ -233,10 +232,10 @@ export class BakeryScreen implements Screen {
     return h("section.shelf", { "data-reveal": "", "aria-labelledby": "spares-h" },
       h("h2#spares-h", "Spares this week"),
       mine ? h("p.rows-note", `Yours: ${orderWords(b.items, mine.qty)}, ${formatCash(mine.paid)}, paid.`) : null,
-      h("ul.shelf-list", left.map(({ it, i, n }) => h("li.shelf-item", { class: n ? undefined : "gone" },
+      h("ul.shelf-list", left.map(({ it, i, n }) => h("li.shelf-row", { class: n ? undefined : "gone" },
         h("span.shelf-name", it.name),
-        h("span.shelf-meta.num", n ? `${n} left · ${formatCash(it.price)}` : "Sold out"),
-        open && n > 0 ? h("button.btn.ghost.small", { type: "button", "aria-label": `Add one ${inSentence(it.name)}, ${formatCash(it.price)}`, onclick: () => void this.buySpare(i) }, "Add one") : null,
+        h("span.shelf-meta.num", n ? `${n} left · ${formatCash(it.price)}` : "sold out"),
+        open && n > 0 ? h("button.btn.chip.small", { type: "button", "aria-label": `Add one ${inSentence(it.name)}, ${formatCash(it.price)}`, onclick: () => void this.buySpare(i) }, "+ Add") : null,
       ))),
       h("p.rows-note", "Paid now, picked up with your usual."),
     );
@@ -262,7 +261,7 @@ export class BakeryScreen implements Screen {
     const weekly = costOf(d.b.items, u.qty);
     const covers = weeksCovered(d.allowance, weekly);
     return h("section.usual-line", { "data-reveal": "", "aria-labelledby": "usual-h" },
-      h("h2#usual-h", "Your usual"),
+      h("h2#usual-h.sr-only", "Your usual"),
       h("p.usual-sentence",
         `${cap(orderWords(d.b.items, u.qty))} ${u.every === 2 ? "every other week" : "every week"}, never more than ${formatCash(u.weeklyCap)}. `,
         h("span", { class: covers <= 1 ? "warn" : undefined }, covers === 0 ? "Your allowance is used up." : `Your allowance covers ${covers === 1 ? "one more week" : `${covers} more weeks`} (${formatCash(d.allowance)}).`),
@@ -316,8 +315,7 @@ export class BakeryScreen implements Screen {
 
   private chats(d: Data): HTMLElement {
     return h("aside.chats-aside", { "data-reveal": "", "aria-labelledby": "chats-h" },
-      h("h2#chats-h", "Your room in Chats"),
-      h("p.room-name", `${d.b.name}, your usual`),
+      h("h2#chats-h.room-name", `Your room in Chats: ${d.b.name}, your usual`),
       h("p", "In the Polkadot app, each receipt lands in this room. Reply 1 to skip a week, or write spare 1 rye."),
       this.where.demo ? null : h("p.rows-note.on-char", "A room called The Usual says whether the bot is running and what it can see."),
     );
@@ -344,8 +342,15 @@ export class BakeryScreen implements Screen {
     const seg = (key: string, label: string, opts: { v: number; t: string }[], cur: number, set: (v: number) => void) =>
       h("div.seg", { role: "radiogroup", "aria-label": label, "data-glide-key": key },
         opts.map((o) => h("button.seg-opt", { type: "button", role: "radio", "aria-checked": String(o.v === cur), onclick: () => { set(o.v); this.draw(false); } }, o.t)));
+    const first = openWeek(b, d.now);
+    const ahead: Usual = { id: 0, regular: d.me ?? "", bakery: b.id, qty: this.qty, every: this.every, startWeek: first, weeklyCap: cost, active: true };
+    const blank = punchCard({
+      key: "join", bakery: "Your usual", line: cost > 0n ? `${orderWords(b.items, this.qty)} · up to ${formatCash(cost)} a week` : "pick what you'd like below",
+      slots: card(b, ahead, new Map(), d.now), cutoffAt: cutoff(b, first), clock: this.where.clock, enter: !this.drawn,
+    });
     const intro = h("div.join-intro", { "data-enter": "2" },
-      h("p.join-lede", `Pick what you'd like each week. ${b.name} buys it for you at the cutoff, never above the price you see here, and the receipt lands in your room in Chats.`),
+      blank.el,
+      h("p.join-lede", `A blank card. Pick what you'd like each week; at each cutoff ${b.name} buys it for you, never above the price you see here, and a hole is punched.`),
     );
     return [
       intro,

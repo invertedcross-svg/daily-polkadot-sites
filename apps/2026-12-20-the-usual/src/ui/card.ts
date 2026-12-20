@@ -11,10 +11,10 @@ import gen from "../photos.gen.json";
 import { dateShort, dayName, clockTime, type Clock, type Slot, type SlotState } from "../domain/club.ts";
 
 const W = 400;
-const H = 260;
-const R = 27;
+const H = 300;
+const R = 36;
 const COLS = [58, 152, 248, 342];
-const ROWS = [118, 196];
+const ROWS = [128, 228];
 
 let uid = 0;
 /** What each card last showed, so a slot that changes to "bought" can be punched in front of the person. */
@@ -64,9 +64,7 @@ export function punchCard(o: CardOpts): { el: HTMLElement; punched: number | nul
     const g = s("g", { class: `slot slot-${x.state}`, style: `--i:${i}` });
     switch (x.state) {
       case "bought":
-        // A die-cut: the paper's shadow inside the hole, and its torn edge.
-        g.appendChild(s("circle", { class: "slot-shade", cx, cy: cy - 1.5, r: R - 1.5 }));
-        g.appendChild(s("circle", { class: "slot-cut", cx, cy, r: R }));
+        // A clean die-cut: nothing drawn, the paper is simply gone (the mask), so the loaf shows.
         break;
       case "next":
         g.appendChild(s("circle", { class: "slot-ring dashed", cx, cy, r: R }));
@@ -101,8 +99,8 @@ export function punchCard(o: CardOpts): { el: HTMLElement; punched: number | nul
     s("defs", {}, mask),
     s("rect", { class: "paper", x: 0, y: 0, width: W, height: H, mask: `url(#${id}-m)` }),
     s("rect", { class: "paper-rule", x: 10, y: 10, width: W - 20, height: H - 20, rx: 8 }),
-    s("text", { class: "card-name", x: 24, y: 46 }, o.bakery),
-    s("text", { class: "card-line", x: 24, y: 70 }, o.line),
+    s("text", { class: "card-name", x: 24, y: 48 }, o.bakery),
+    s("text", { class: "card-line", x: 24, y: 74 }, o.line),
     ...marks,
     disc,
   );
