@@ -1419,8 +1419,8 @@ h1, h2 { line-height: 0.95; }
    Seated parties are solid paper, parties to come are outlined, the late party is solid amber,
    and the names are set in the book's face, so the poster on the home page is the product. */
 .lane-track .bar { border: 0 !important; border-radius: 5px; background: var(--esp-950); color: var(--fg); box-shadow: inset 0 0 0 1.5px color-mix(in oklch, var(--bone-100) 50%, transparent) !important; }
-.lane-track .bar.s-arrived { background: var(--bone-100); color: var(--esp-950); box-shadow: none !important; }
-.lane-track .bar.late { background: var(--warning); color: var(--esp-950); box-shadow: none !important; }
+.lane-track .bar.s-arrived { background: var(--bone-100) !important; color: var(--esp-950) !important; box-shadow: none !important; }
+.lane-track .bar.late { background: var(--warning) !important; color: var(--esp-950) !important; box-shadow: none !important; }
 .lane-track .bar .held { display: none; }
 .lane-track .bar .bar-name { font: 400 1.35rem/1 var(--display); letter-spacing: 0.02em; }
 .lane-track .bar .bar-meta { color: inherit; opacity: 0.75; }
@@ -1439,3 +1439,6 @@ h1, h2 { line-height: 0.95; }
   .guest-pair .home-ticket { margin: 0 0 0 -56px; width: auto; max-width: 520px; }
   .guest-pair .ht-when { font-size: clamp(3.6rem, 1.6rem + 3.4vw, 6rem); }
 }
+.plan-key .k-booked { background: var(--esp-950) !important; border: 1.5px solid color-mix(in oklch, var(--bone-100) 50%, transparent) !important; }
+.plan-key .k-arrived { background: var(--bone-100) !important; border-color: var(--bone-100) !important; }
+.plan-key .k-late { background: var(--warning) !important; border-color: var(--warning) !important; }
