@@ -204,7 +204,7 @@ export class NightScreen {
       ),
       h("div.section-head", h("h2", q.teams.length ? `${q.teams.length} ${q.teams.length === 1 ? "team" : "teams"} in` : "No teams yet"), h("button.text-btn", { type: "button", onclick: () => void this.addPaperTeam() }, "Add a team playing on paper")),
       q.teams.length ? this.teamList(q) : h("p.empty", "Teams appear here as they join. A team without the Polkadot app can play on paper: take their cash, add them here, and their entry goes in the pot from your account."),
-      this.dock(h("button.btn.primary.wide", { type: "button", disabled: q.teams.length === 0, onclick: () => void this.act({ fn: "openRound", quiz: q.id }, "Open round 1", `Every team's phone shows a blank sheet of ${q.questions} lines. Joining closes at this round's pens down.`) }), "Open round 1"),
+      this.dock(h("button.btn.primary.wide", { type: "button", disabled: q.teams.length === 0, onclick: () => void this.act({ fn: "openRound", quiz: q.id }, "Open round 1", `Every team's phone shows a blank sheet of ${q.questions} lines. Joining closes at this round's pens down.`) }, "Open round 1"),
         h("button.text-btn.quiet", { type: "button", onclick: () => void this.act({ fn: "cancel", quiz: q.id }, "Cancel tonight's quiz", "Every team can take its entry back from the page. Nothing else happens.", "danger") }, "Cancel the night")),
     );
   }
@@ -244,7 +244,7 @@ export class NightScreen {
         return h("span.state.writing", w ? `Writing, ${w.filled} of ${q.questions}` : "Writing");
       }),
       markable ? h("p.aside", `Round ${markable} is waiting to be marked. `, h("button.text-btn", { type: "button", onclick: () => void this.openMarking(markable) }, `Mark round ${markable}`)) : null,
-      this.dock(h("button.btn.primary.wide.pens", { type: "button", onclick: () => void this.act({ fn: "pensDown", quiz: q.id }, `Pens down on round ${round}`, `Every sheet locks now, on Paseo. ${out.length ? `${out.join(", ")} ${out.length === 1 ? "hasn't" : "haven't"} handed in, so ${out.length === 1 ? "that team scores" : "they score"} 0 this round.` : "All sheets are in."} Nobody can change a word after this, you included.`) }), "Pens down")),
+      this.dock(h("button.btn.primary.wide.pens", { type: "button", onclick: () => void this.act({ fn: "pensDown", quiz: q.id }, `Pens down on round ${round}`, `Every sheet locks now, on Paseo. ${out.length ? `${out.join(", ")} ${out.length === 1 ? "hasn't" : "haven't"} handed in, so ${out.length === 1 ? "that team scores" : "they score"} 0 this round.` : "All sheets are in."} Nobody can change a word after this, you included.`) }, "Pens down")),
     );
   }
 
@@ -253,7 +253,7 @@ export class NightScreen {
     return h("section.console",
       h("div.section-head", h("h2", `The table after round ${q.markedRounds}`)),
       standingsTable(q, { showRound: true }),
-      this.dock(h("button.btn.primary.wide", { type: "button", onclick: () => void this.act({ fn: "openRound", quiz: q.id }, `Open round ${next}`, `Every team's phone shows a blank sheet of ${q.questions} lines.`) }), `Open round ${next}`)),
+      this.dock(h("button.btn.primary.wide", { type: "button", onclick: () => void this.act({ fn: "openRound", quiz: q.id }, `Open round ${next}`, `Every team's phone shows a blank sheet of ${q.questions} lines.`) }, `Open round ${next}`)),
     );
   }
 
@@ -264,7 +264,7 @@ export class NightScreen {
       h("div.section-head", h("h2", "Every round is marked")),
       h("p.lede", `Finish to pay the ${formatCash(q.pot)} pot by the split you set: ${splitWords(q.splitBps)}. ${winners.map((t) => `${t.name} ${formatCash(pay[t.index])}`).join(", ")}.`),
       standingsTable(q, { showRound: true, won: pay, money: formatCash }),
-      this.dock(h("button.btn.primary.wide", { type: "button", onclick: () => void this.act({ fn: "finish", quiz: q.id }, "Finish and pay the pot", `${winners.map((t) => `${t.name}: ${formatCash(pay[t.index])}`).join(". ")}. Each winning team collects from its own phone. A paper team's share comes to you to hand over.`) }), "Finish and pay")),
+      this.dock(h("button.btn.primary.wide", { type: "button", onclick: () => void this.act({ fn: "finish", quiz: q.id }, "Finish and pay the pot", `${winners.map((t) => `${t.name}: ${formatCash(pay[t.index])}`).join(". ")}. Each winning team collects from its own phone. A paper team's share comes to you to hand over.`) }, "Finish and pay")),
     );
   }
 
@@ -618,7 +618,7 @@ export class NightScreen {
     void owedP.then((owed) => {
       if (this.dead) return;
       if (owed > 0n) {
-        replace(collect, this.dock(h("button.btn.primary.wide", { type: "button", onclick: () => void this.send({ fn: "withdraw" }, { title: `Collect ${formatCash(owed)}`, lede: "It goes to your Pens Down account in the Polkadot app, as CASH.", rows: [{ label: "Amount", value: formatCash(owed), strong: true }, { label: "Exactly", value: exactCash(owed) }], confirm: `Collect ${formatCash(owed)}` }) }), `Collect ${formatCash(owed)}`)));
+        replace(collect, this.dock(h("button.btn.primary.wide", { type: "button", onclick: () => void this.send({ fn: "withdraw" }, { title: `Collect ${formatCash(owed)}`, lede: "It goes to your Pens Down account in the Polkadot app, as CASH.", rows: [{ label: "Amount", value: formatCash(owed), strong: true }, { label: "Exactly", value: exactCash(owed) }], confirm: `Collect ${formatCash(owed)}` }) }, `Collect ${formatCash(owed)}`)));
       }
     }).catch(() => undefined);
     const mineSt = mineTeam ? st.find((x) => x.index === mineTeam.index) : null;
@@ -639,7 +639,7 @@ export class NightScreen {
     const me = this.me?.toLowerCase();
     const collect = h("div.collect");
     if (me) void this.chain.owed(me).then((owed) => {
-      if (owed > 0n && !this.dead) replace(collect, this.dock(h("button.btn.primary.wide", { type: "button", onclick: () => void this.send({ fn: "withdraw" }, { title: `Take back ${formatCash(owed)}`, rows: [{ label: "Amount", value: formatCash(owed), strong: true }], confirm: `Take back ${formatCash(owed)}` }) }), `Take back ${formatCash(owed)}`)));
+      if (owed > 0n && !this.dead) replace(collect, this.dock(h("button.btn.primary.wide", { type: "button", onclick: () => void this.send({ fn: "withdraw" }, { title: `Take back ${formatCash(owed)}`, rows: [{ label: "Amount", value: formatCash(owed), strong: true }], confirm: `Take back ${formatCash(owed)}` }) }, `Take back ${formatCash(owed)}`)));
     }).catch(() => undefined);
     return h("section.console", h("div.notice", h("h2", "This quiz was cancelled"), h("p", `Every team can take its entry back. ${formatCash(q.pot)} was in the pot.`)), collect);
   }
