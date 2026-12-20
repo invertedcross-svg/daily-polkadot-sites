@@ -978,8 +978,9 @@ function refocus(root: HTMLElement, key: string) {
 function tableSketch(party: number, max: number, fresh = false) {
   const seats = Math.max(2, Math.min(max, 8));
   const n = Math.min(party, 12);
-  const chairs = Array.from({ length: Math.max(seats, Math.min(n, 8)) }, (_, i, all) => {
-    const a = (i / all.length) * Math.PI * 2 - Math.PI / 2;
+  const count = Math.max(seats, Math.min(n, 8));
+  const chairs = Array.from({ length: count }, (_, i): SVGRectElement => {
+    const a = (i / count) * Math.PI * 2 - Math.PI / 2;
     const x = 40 + Math.cos(a) * 29, y = 40 + Math.sin(a) * 29;
     return s("rect", { class: i < n ? (fresh && i === n - 1 ? "chair on new" : "chair on") : "chair", x: (x - 6).toFixed(1), y: (y - 6).toFixed(1), width: "12", height: "12", rx: "4",
       transform: `rotate(${((a * 180) / Math.PI + 90).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})`, style: `--i:${i}` });
