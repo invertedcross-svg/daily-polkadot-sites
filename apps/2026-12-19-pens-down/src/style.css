@@ -293,7 +293,7 @@ input.ans:focus-visible { outline: none; background: color-mix(in oklch, var(--b
 .limits { display: grid; gap: var(--s3); max-width: 44rem; padding: var(--s5); border-radius: var(--radius-m); background: var(--surface-2); }
 .limits h3 { font-size: 1.375rem; }
 .limits p { color: var(--fg-muted); }
-.how-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--s3); max-width: 30rem; }
+.how-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: var(--s3); max-width: 30rem; }
 .how-actions .btn { width: 100%; }
 
 @media (min-width: 900px) {

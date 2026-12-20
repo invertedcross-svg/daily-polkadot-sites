@@ -164,7 +164,7 @@ export class NightScreen {
         (["start", "join", "sheet", "live", "marking", "marked", "final"] as const).map((st) =>
           h("a.demo-step", { href: `#demo=${st}`, "aria-current": st === d.stage ? "step" : undefined }, demoWords[st])),
       ),
-      h("p.demo-who", `Sample night: you're looking at ${d.person === "dev" ? "Dev's" : `${d.person[0].toUpperCase()}${d.person.slice(1)}'s`} phone. Nothing here is saved.`),
+      h("p.demo-who", `Sample night on ${d.person === "dev" ? "Dev's" : `${d.person[0].toUpperCase()}${d.person.slice(1)}'s`} phone. Nothing is saved.`),
     );
   }
 

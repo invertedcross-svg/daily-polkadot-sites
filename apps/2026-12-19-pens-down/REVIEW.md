@@ -456,6 +456,16 @@ Partly, and only on the first screen.
 Verdict: fail: hard fails 1 (about 45 words above the fold on the phone), 7 (host form, join and join-number read as template, and join-number is broken) and 8 (tilted device, two-beat hero line, section kit, rule-of-three copy, coloured button glow); criteria under 4: concept and art direction 3, composition and layout 2, typography 3, colour and tone 3, imagery 3, motion 3, craft and polish 2, distinctiveness 3.
 
 
+## Changes since round 2
+
+- Inside a night the header is compact on phones (about 110px under the top bar), so the marking screen shows the question and both piles above Back and Question 2; the sample's stage bar says whose phone it is in one short line, and the "Sample night" pill is gone.
+- Answer slips are cut like paper: each a little narrower or wider and turned, an edge every 6px, no form-field rule or margin line, the count beside the stack.
+- Hosting and joining sit on the dark table with their forms as a sheet of paper; the host form shows what the night would pay as you set it ("Six tables of four: a $48 pot. 1st $33.60, 2nd $14.40."), and says at the top, in one sentence, that the night is made in the app.
+- The home page: the pens-down band is centred with the sheet and the host's live phone under it, the score band is the full-width table alone (no framed phone, no third copy of the sheet), and the Chats band mirrors the split. Closing buttons are one even row; step titles share a baseline.
+- Wait lists the teams still writing first; the price rides on the join button ("Join and pay $8"); the finished night's photo is the header, with no second photo card; your own row is a biro rule, not a paper slab.
+- The top bar turns solid stout on scroll (no frosted glass), photos sit on a dark placeholder (no grey flash), the grade is warmer, the lamp colour is brighter, and the first screen's entrance finishes by about 840ms.
+- On desktop the marking screen puts the piles and the paper teams side by side, and buttons in the dock stop at 22rem.
+
 ## Changes since round 1
 
 - Ticks and crosses now show on every marked sheet, drawn one line after another (the class bug both reviewers found).
