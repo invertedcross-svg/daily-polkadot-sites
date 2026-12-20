@@ -77,6 +77,9 @@ export class HomeScreen {
       h("div.band-copy.narrow", { "data-reveal": "" },
         h("h2#table-title", "Every table has its score before you've read the next question."),
         h("p", "Send a round's marks and each team's phone shows its ticks, its round and its place. No whiteboard, no totals added wrong, no shouting the scores over the music."),
+        h("figure.phone-shot",
+          h("img", { src: "./hero/marked-phone-dark.webp", width: "780", height: "1688", loading: "lazy", decoding: "async", alt: "Quiz Team Aguilera's phone after round 3 is marked: plus 8, second with 20 points, and their sheet back from the host" }),
+          h("figcaption", "Priya's phone at Quiz Team Aguilera, the moment the marks land.")),
       ),
       h("div.table-wrap", { "data-reveal": "", style: "--i:1" }, standingsTable(q, { me: ADDR.priya, showRound: true })),
     );

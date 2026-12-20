@@ -485,3 +485,8 @@ html { scroll-padding-bottom: 120px; }
   @keyframes fade-in { from { opacity: 0; } }
 }
 .join-as { font-size: var(--t-s); color: var(--fg-muted); }
+
+/* ---------------------------------------------------------------- a real phone on the landing page */
+.phone-shot { display: grid; gap: var(--s2); width: min(15rem, 62vw); margin: var(--s6) 0 0; }
+.phone-shot img { width: 100%; height: auto; aspect-ratio: 780 / 1688; object-fit: cover; object-position: top; max-height: 26rem; border-radius: 22px; box-shadow: var(--shadow-3), 0 0 0 6px var(--stout-900), 0 0 0 7px oklch(95% 0.01 80 / 0.14); transform: rotate(-2deg); }
+.phone-shot figcaption { font-size: var(--t-xs); color: var(--fg-muted); padding-top: var(--s3); }
