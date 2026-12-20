@@ -12,6 +12,7 @@ import {
 import { HOME_KIT, doughPlan, formulaFor, weightWords } from "../domain/dough.ts";
 import { formatCash, parseDollars } from "../domain/money.ts";
 import { write } from "./write.ts";
+import { SITE_URL } from "../chain/host.ts";
 import { openSheet } from "../ui/sheet.ts";
 import { reduceMotion } from "../ui/dom.ts";
 import type { Ctx, Screen, Where } from "../app.ts";
@@ -98,20 +99,20 @@ export class BakeScreen implements Screen {
         h("p.band-money.num", phase === "open" ? `${formatCash(l.held)} paid so far, ${formatCash(l.expected)} more at the cutoff.` : `${formatCash(l.held)} held for this week.`),
       ),
     );
-    if (before !== undefined && before !== l.items && !reduceMotion()) countUp(count, before, l.items);
+    if (!first && before !== undefined && before !== l.items && !reduceMotion()) countUp(count, before, l.items);
 
     replace(this.main,
       h("section.page.bake",
+        this.where.demo ? this.where.demo.bar() : null,
         band,
         h("div.bake-grid",
           h("div.bake-main", this.runBlock(b, v, l, phase), this.loaves(b, l), this.pickup(b, v, l, phase)),
           h("div.bake-side", this.dough(b, l), this.menu(b), this.share(b)),
         ),
-        this.where.demo ? this.where.demo.bar() : null,
       ),
     );
     reveal(this.main);
-    void first;
+    if (first && !reduceMotion()) countUp(count, 0, l.items);
   }
 
   // ------------------------------------------------------------ the run and the week's actions
@@ -210,7 +211,7 @@ export class BakeScreen implements Screen {
   private dough(b: Bakery, l: BakeList): HTMLElement {
     const plan = doughPlan(b.items.map((it, i) => ({ name: it.name, count: l.total[i], formula: formulaFor(it.name) })), HOME_KIT).filter((p) => p.mixes.length);
     const loads = plan.reduce((a, p) => a + p.loads.length, 0);
-    return h("section.rows-block.dough", { "data-reveal": "", "aria-labelledby": "dough-h" },
+    return h("section.price-sheet.dough", { "data-reveal": "", "aria-labelledby": "dough-h" },
       h("h2#dough-h", "Dough"),
       plan.length ? h("div.dough-list", plan.map((p) => h("div.dough-item",
         h("p.dough-name", `${p.name}, ${weightWords(p.grams)}`),
@@ -235,11 +236,12 @@ export class BakeScreen implements Screen {
         const at = this.here.get(x.who);
         const done = x.handedOver;
         const picked = this.ticked.has(x.who);
-        return h("li.row.pick-row", { class: `${done ? "done" : ""}${at ? " at-door" : ""}`.trim() || undefined },
+        return h("li.row.pick-row", { class: `${done ? "done" : ""}${at && !done ? " at-door" : ""}${canTick ? " tickable" : ""}`.trim() || undefined },
           canTick && !done
             ? h("input.tick", { type: "checkbox", checked: picked, "aria-label": `Handed over to ${this.nameOf(x.who)}`, onchange: (e: Event) => { const t = e.currentTarget as HTMLInputElement; if (t.checked) this.ticked.add(x.who); else this.ticked.delete(x.who); this.draw(false); } })
-            : h("span.tick-done", { "aria-hidden": "true" }, done ? "✓" : ""),
-          h("span.pick-who", h("span.row-label", this.nameOf(x.who), at ? h("span.door", " at the door") : null), h("span.pick-what", orderWords(b.items, x.qty))),
+            : canTick ? h("span.tick-done", { "aria-hidden": "true" }, "✓") : null,
+          h("span.pick-who", h("span.row-label", this.nameOf(x.who), at && !done ? h("span.door", " at the door") : null), h("span.pick-what", orderWords(b.items, x.qty))),
+          done ? h("span.pick-state", "Collected") : null,
         );
       })),
       lines.length > 80 ? h("p.rows-note", `And ${lines.length - 80} more.`) : null,
@@ -261,7 +263,7 @@ export class BakeScreen implements Screen {
   // ------------------------------------------------------------ the menu and the link
 
   private menu(b: Bakery): HTMLElement {
-    return h("section.rows-block", { "data-reveal": "", "aria-labelledby": "menu-h" },
+    return h("section.price-sheet", { "data-reveal": "", "aria-labelledby": "menu-h" },
       h("h2#menu-h", "Menu"),
       h("ul.rows", b.items.map((it, i) => h("li.row",
         h("span.row-label", it.name),
@@ -299,14 +301,14 @@ export class BakeScreen implements Screen {
   }
 
   private share(b: Bakery): HTMLElement {
-    const link = `${this.ctx.appUrl}#b=${b.id}`;
-    return h("section.rows-block", { "data-reveal": "", "aria-labelledby": "share-h" },
+    const link = `${SITE_URL}#b=${b.id}`;
+    return h("aside.chats-aside", { "data-reveal": "", "aria-labelledby": "share-h" },
       h("h2#share-h", "Your regulars' link"),
       h("p.share-link.num", link),
       h("button.btn.ghost", { type: "button", onclick: async () => {
         try { await navigator.clipboard.writeText(link); toast("Link copied. Send it to your regulars.", "ok"); } catch { toast("Couldn't copy. Press and hold the link to copy it.", "info"); }
       } }, "Copy the link"),
-      h("p.rows-note", `Your own room in Chats, "${b.name}, bake list", says when orders close and takes "1" to run them.`),
+      h("p.rows-note.on-char", `Your own room in Chats, "${b.name}, bake list", says when orders close and takes "1" to run them.`),
     );
   }
 }

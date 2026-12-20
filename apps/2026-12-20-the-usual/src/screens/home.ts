@@ -28,6 +28,15 @@ export class HomeScreen implements Screen {
       key: "home", bakery: d.bakery.name, line: `Mira · ${orderWords(d.bakery.items, mira.qty)} · up to ${formatCash(mira.weeklyCap)}`,
       slots, cutoffAt: nb === null ? null : cutoff(d.bakery, nb), clock: DEMO_CLOCK, eager: true, enter: true,
     });
+    // Once, after the entrance: Thursday 8 pm comes and the last hole punches (the signature moment).
+    const after = slots.map((x) => (x.state === "next" ? { ...x, state: "bought" as const } : x));
+    const heroCard = hero.el;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      this.timer = window.setTimeout(() => {
+        const again = punchCard({ key: "home", bakery: d.bakery.name, line: `Mira · ${orderWords(d.bakery.items, mira.qty)} · up to ${formatCash(mira.weeklyCap)}`, slots: after, cutoffAt: null, clock: DEMO_CLOCK });
+        heroCard.replaceWith(again.el);
+      }, 1500);
+    }
     await demoThursday(d);
     const l = bakeList(await c.week(d.bakery.id, DEMO_WEEK));
     const plan = doughPlan(d.bakery.items.map((it, i) => ({ name: it.name, count: l.total[i], formula: formulaFor(it.name) })), HOME_KIT).filter((p) => p.mixes.length);
@@ -40,7 +49,7 @@ export class HomeScreen implements Screen {
           h("h1.hero-title", { "data-enter": "1" }, "A standing order for your Saturday loaf."),
           h("div.hero-card", { "data-enter": "2" }, hero.el),
           h("div.hero-words", { "data-enter": "3" },
-            h("p.hero-sub", "Mira's usual buys itself every Thursday at 8 pm, inside her limit. Each hole is a Saturday it bought."),
+            h("p.hero-sub", "Each hole is a Saturday it bought."),
             h("div.hero-actions",
               h("a.btn.primary", { href: "#demo", "data-act": "demo" }, "Watch a week at Small Hours"),
               h("a.text-link", { href: "#new" }, "I bake: set up my bakery"),
@@ -69,11 +78,8 @@ export class HomeScreen implements Screen {
 
         h("section.baker", { "aria-labelledby": "baker-h" },
           photo("crumb", { decorative: true, sizes: "100vw", className: "baker-photo", focus: "70% 60%" }),
-          h("figure.baker-shot", { "data-reveal": "" },
-            h("img", { src: "./hero/bake-phone.png", alt: "Ines's bake list on a phone, from the sample week: 57 set enormous over the crumb, and the list final for Saturday 26 Dec", loading: "lazy", width: "780", height: "1688" }),
-          ),
           h("div.baker-words",
-            h("h2#baker-h", { "data-reveal": "" }, "For the baker, one number."),
+            h("h2#baker-h", { "data-reveal": "" }, "What Ines bakes this Saturday"),
             h("p.baker-count.num", { "data-reveal": "" }, String(l.items)),
             h("p.baker-line", { "data-reveal": "" }, `loaves and bun boxes for Saturday at Small Hours, final at 8 pm Thursday and already paid: ${formatCash(l.held)}. ${weightWords(dough)} of dough in ${plan.reduce((a, p) => a + p.mixes.length, 0)} mixes, ${loads} oven loads.`),
             h("div.hero-actions", { "data-reveal": "" },
@@ -98,9 +104,11 @@ export class HomeScreen implements Screen {
     reveal(this.main);
   }
 
-  destroy() {}
+  private timer = 0;
+
+  destroy() { clearTimeout(this.timer); }
 }
 
 function step(when: string, what: string, i: number) {
-  return h("li.week-step", { "data-reveal": "", style: `--i:${i}` }, h("p.step-when", when), h("p.step-what", what));
+  return h("li.week-step", { "data-reveal": "", style: `--i:${i}` }, h("h3.step-when", when), h("p.step-what", what));
 }

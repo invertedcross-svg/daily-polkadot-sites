@@ -111,7 +111,7 @@
   --success-text: var(--leaf-2);
   --warning: var(--honey-1);
   --warning-text: var(--honey-2);
-  --focus: oklch(0.5 0.16 250);
+  --focus: var(--oven-5);
   /* Product colours */
   --card: var(--kraft-2);
   --card-ink: var(--kraft-5);
@@ -143,12 +143,12 @@
   --success-text: var(--leaf-3);
   --warning: var(--honey-1);
   --warning-text: var(--honey-3);
-  --focus: oklch(0.75 0.13 250);
-  --card: var(--kraft-3);
-  --card-ink: var(--flour-10);
-  --card-edge: var(--kraft-4);
+  --focus: var(--oven-1);
+  --card: var(--kraft-2);
+  --card-ink: var(--kraft-5);
+  --card-edge: var(--kraft-3);
   --card-hole: var(--flour-10);
-  --stamp: oklch(0.3 0.11 var(--hue-a));
+  --stamp: var(--oven-5);
   --char: oklch(0.12 0.008 var(--hue-n));
   --on-char: var(--flour-1);
   --on-char-muted: var(--flour-4);

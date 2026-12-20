@@ -64,6 +64,8 @@ export function punchCard(o: CardOpts): { el: HTMLElement; punched: number | nul
     const g = s("g", { class: `slot slot-${x.state}`, style: `--i:${i}` });
     switch (x.state) {
       case "bought":
+        // A die-cut: the paper's shadow inside the hole, and its torn edge.
+        g.appendChild(s("circle", { class: "slot-shade", cx, cy: cy - 1.5, r: R - 1.5 }));
         g.appendChild(s("circle", { class: "slot-cut", cx, cy, r: R }));
         break;
       case "next":
@@ -117,9 +119,14 @@ export function punchCard(o: CardOpts): { el: HTMLElement; punched: number | nul
 /** The loaf under the paper, drawn larger than the card so the crust fills every hole (a
  *  background, so nothing hangs past the card's edge). AVIF where the browser takes it. */
 function loafUnder(): HTMLElement {
-  const p = (gen as Record<string, { colour: string; placeholder: string }>)["loaf-top"];
-  const set = (w: number) => `image-set(url("./photos/loaf-top-${w}.avif") type("image/avif"), url("./photos/loaf-top-${w}.webp") type("image/webp"))`;
-  return h("div.punch-photo", { "aria-hidden": "true", style: `--ph-colour:${p.colour};--loaf-s:${set(640)};--loaf-l:${set(1024)}` });
+  const p = (gen as Record<string, { colour: string }>)["loaf-top"];
+  // Set on the element itself (not through a custom property), so the address resolves against the page.
+  const url = (t: string) => `url("./photos/loaf-top-1024.${t}")`;
+  const el = h("div.punch-photo", { "aria-hidden": "true" });
+  el.style.backgroundColor = p.colour;
+  el.style.backgroundImage = url("webp");
+  el.style.backgroundImage = `image-set(${url("avif")} type("image/avif"), ${url("webp")} type("image/webp"))`;
+  return el;
 }
 
 /** Forget a card's last drawing (the demo resets). */

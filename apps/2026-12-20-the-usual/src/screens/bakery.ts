@@ -4,6 +4,7 @@
 
 import { h, replace, announce } from "../ui/dom.ts";
 import { punchCard } from "../ui/card.ts";
+import { photo } from "../ui/photo.ts";
 import { reveal, roll, glide, pop } from "../ui/motion.ts";
 import {
   card, costOf, currentWeek, cutoff, dateShort, dayName, clockTime, inSentence, isDue, nextBuy, openWeek, orderWords, phaseOf,
@@ -81,12 +82,20 @@ export class BakeryScreen implements Screen {
       `Pickup ${dayName(pickupStart(b, w), c)}s, ${windowWords(pickupStart(b, w), pickupEnd(b, w), c)}. `,
       `Orders close ${dayName(cutoff(b, w), c)} at ${clockTime(cutoff(b, w), c)}.`,
     );
-    const head = h("header.b-head", { "data-enter": "1" }, h("h1.b-name", b.name), meta);
+    // The page head follows the week's time of day: daylight until the cutoff, the night of the
+    // run after it, morning light for pickup.
+    const phase = phaseOf(b, w, d.now);
+    const night = phase === "closed";
+    const head = h("header.b-head.b-band", { "data-enter": "1", class: night ? "night" : "day" },
+      photo(night ? "crumb" : "loaf-angle", { decorative: true, eager: true, sizes: "100vw", className: "band-photo", focus: night ? "70% 60%" : "58% 40%" }),
+      h("div.band-in", h("h1.b-name", b.name), meta),
+    );
     const body = d.u ? this.regular(d, first) : this.joinForm(d);
     replace(this.main,
       h("section.page.bakery", { class: d.u ? "has-usual" : "no-usual" },
+        this.where.demo ? this.where.demo.bar() : null,
         h("div.b-grid", head, ...body),
-        this.where.demo ? this.where.demo.bar() : !d.u ? this.joinBar(d) : null,
+        !d.u ? this.joinBar(d) : null,
       ),
     );
     reveal(this.main);
@@ -104,23 +113,32 @@ export class BakeryScreen implements Screen {
     const slots = card(b, u, d.hist, now);
     const skipped = new Set([...d.hist].filter(([, r]) => r.skipped).map(([k]) => k));
     const nb = nextBuy(b, u, skipped, now);
-    const name = this.where.names?.get(d.me ?? "") ?? "Your usual";
+    const who = this.where.names?.get(d.me ?? "");
     const pc = punchCard({
-      key: `usual:${u.id}`, bakery: b.name, line: `${name} · ${orderWords(b.items, u.qty)} · up to ${formatCash(u.weeklyCap)}`,
+      key: `usual:${u.id}`, bakery: who ? `${who}'s usual` : "Your usual", line: `${orderWords(b.items, u.qty)} · up to ${formatCash(u.weeklyCap)} a week`,
       slots, cutoffAt: nb === null ? null : cutoff(b, nb), clock: c, eager: true, enter: first,
     });
     const status = this.status(d);
     const words = h("p.status-words", { "aria-live": "polite" });
     roll(words, `status:${u.id}`, status.words);
     if (pc.punched !== null) announce(`Bought: ${orderWords(b.items, u.qty)} for Saturday ${dateShort(pickupStart(b, pc.punched), c)}.`);
-    const cardBlock = h("div.card-block", { "data-enter": "2" },
-      pc.el,
-      h("div.status", words, h("p.status-sub", status.sub), status.actions.length ? h("div.status-actions", status.actions) : null),
+    const ticket = h("div.ticket", { class: `tone-${status.tone}${pc.punched !== null ? " printing" : ""}` },
+      h("p.ticket-line", `Sat ${dateShort(pickupStart(b, w), c)} · ${b.name}`),
+      words,
+      h("p.status-sub", status.sub),
+      status.actions.length ? h("div.status-actions", status.actions) : null,
     );
-    return [cardBlock, h("div.b-rows", this.spares(d), this.usualRows(d), this.receipts(d, pc.punched), this.chats(d))];
+    const cardBlock = h("div.card-block", { "data-enter": "2" }, pc.el, ticket, this.receipts(d, pc.punched));
+    return [cardBlock, h("div.b-rows", this.spares(d), this.usualRows(d), this.chats(d))];
   }
 
-  private status(d: Data): { words: string; sub: string; actions: HTMLElement[] } {
+  private status(d: Data): { words: string; sub: string; actions: HTMLElement[]; tone: string } {
+    const r = this.status0(d);
+    const t = /^(Bought|Picked|Out of)/.test(r.words) ? "bought" : /^(Not|This week's bake is cancelled)/.test(r.words) ? "missed" : /^(Skipping|Off|Waiting)/.test(r.words) ? "waiting" : "on";
+    return { ...r, tone: t };
+  }
+
+  private status0(d: Data): { words: string; sub: string; actions: HTMLElement[] } {
     const { b, v, now } = d;
     const u = d.u!;
     const c = this.where.clock;
@@ -212,15 +230,15 @@ export class BakeryScreen implements Screen {
     const mine = v.spares.find((s) => s.buyer === d.me);
     const left = b.items.map((it, i) => ({ it, i, n: sparesLeft(v.week, i) }));
     const open = !v.week.cancelled && phase !== "over";
-    return h("section.rows-block", { "data-reveal": "", "aria-labelledby": "spares-h" },
+    return h("section.shelf", { "data-reveal": "", "aria-labelledby": "spares-h" },
       h("h2#spares-h", "Spares this week"),
       mine ? h("p.rows-note", `Yours: ${orderWords(b.items, mine.qty)}, ${formatCash(mine.paid)}, paid.`) : null,
-      h("ul.rows", left.map(({ it, i, n }) => h("li.row",
-        h("span.row-label", it.name),
-        h("span.row-value.num", n ? `${n} left · ${formatCash(it.price)}` : "Sold out"),
-        open && n > 0 ? h("button.btn.quiet.small", { type: "button", "aria-label": `Add one ${inSentence(it.name)}, ${formatCash(it.price)}`, onclick: () => void this.buySpare(i) }, "Add one") : null,
+      h("ul.shelf-list", left.map(({ it, i, n }) => h("li.shelf-item", { class: n ? undefined : "gone" },
+        h("span.shelf-name", it.name),
+        h("span.shelf-meta.num", n ? `${n} left · ${formatCash(it.price)}` : "Sold out"),
+        open && n > 0 ? h("button.btn.ghost.small", { type: "button", "aria-label": `Add one ${inSentence(it.name)}, ${formatCash(it.price)}`, onclick: () => void this.buySpare(i) }, "Add one") : null,
       ))),
-      h("p.rows-note", "Spares are paid now and picked up with your usual."),
+      h("p.rows-note", "Paid now, picked up with your usual."),
     );
   }
 
@@ -243,13 +261,11 @@ export class BakeryScreen implements Screen {
     const u = d.u!;
     const weekly = costOf(d.b.items, u.qty);
     const covers = weeksCovered(d.allowance, weekly);
-    return h("section.rows-block", { "data-reveal": "", "aria-labelledby": "usual-h" },
+    return h("section.usual-line", { "data-reveal": "", "aria-labelledby": "usual-h" },
       h("h2#usual-h", "Your usual"),
-      h("dl.rows",
-        h("div.row", h("dt.row-label", "Order"), h("dd.row-value", cap(orderWords(d.b.items, u.qty)))),
-        h("div.row", h("dt.row-label", "How often"), h("dd.row-value", u.every === 2 ? "Every other week" : "Every week")),
-        h("div.row", h("dt.row-label", "Limit"), h("dd.row-value.num", `${formatCash(u.weeklyCap)} a week`)),
-        h("div.row", { class: covers <= 1 ? "warn" : undefined }, h("dt.row-label", "Allowance"), h("dd.row-value.num", `${formatCash(d.allowance)}, ${covers === 1 ? "one more week" : `${covers} more weeks`}`)),
+      h("p.usual-sentence",
+        `${cap(orderWords(d.b.items, u.qty))} ${u.every === 2 ? "every other week" : "every week"}, never more than ${formatCash(u.weeklyCap)}. `,
+        h("span", { class: covers <= 1 ? "warn" : undefined }, covers === 0 ? "Your allowance is used up." : `Your allowance covers ${covers === 1 ? "one more week" : `${covers} more weeks`} (${formatCash(d.allowance)}).`),
       ),
       h("div.row-actions",
         h("button.btn.ghost", { type: "button", onclick: () => void this.topUp(d) }, "Top up"),
@@ -288,7 +304,7 @@ export class BakeryScreen implements Screen {
     const rows = [...d.hist].filter(([w, r]) => w <= d.v.week.index && (r.result !== "none" || r.skipped)).sort((a, b) => b[0] - a[0]).slice(0, 8);
     const fresh = rows.filter(([w]) => !this.seenReceipts.has(w)).map(([w]) => w);
     rows.forEach(([w]) => this.seenReceipts.add(w));
-    return h("section.rows-block.receipts", { "data-reveal": "", "aria-labelledby": "receipts-h" },
+    return h("section.receipts", { "data-reveal": "", "aria-labelledby": "receipts-h" },
       h("h2#receipts-h", "Receipts"),
       rows.length ? h("ol.receipt-list", rows.map(([w, r]) => h("li.receipt", { class: (punched === w || (this.drawn && fresh.includes(w))) ? "printing" : undefined },
         h("span.r-date", `Sat ${dateShort(pickupStart(d.b, w), c)}`),
@@ -299,10 +315,11 @@ export class BakeryScreen implements Screen {
   }
 
   private chats(d: Data): HTMLElement {
-    return h("section.rows-block.chats", { "data-reveal": "", "aria-labelledby": "chats-h" },
-      h("h2#chats-h", "In Chats"),
-      h("p", `In the Polkadot app, your usual has a room in Chats called "${d.b.name}, your usual". Each receipt lands there. Reply 1 to skip a week, or write spare 1 rye.`),
-      this.where.demo ? null : h("p.rows-note", "A room called The Usual says whether the bot is running and what it can see."),
+    return h("aside.chats-aside", { "data-reveal": "", "aria-labelledby": "chats-h" },
+      h("h2#chats-h", "Your room in Chats"),
+      h("p.room-name", `${d.b.name}, your usual`),
+      h("p", "In the Polkadot app, each receipt lands in this room. Reply 1 to skip a week, or write spare 1 rye."),
+      this.where.demo ? null : h("p.rows-note.on-char", "A room called The Usual says whether the bot is running and what it can see."),
     );
   }
 
@@ -333,8 +350,8 @@ export class BakeryScreen implements Screen {
     return [
       intro,
       h("div.b-rows",
-        h("section.rows-block.menu", { "data-reveal": "", "aria-labelledby": "menu-h" },
-          h("h2#menu-h", "Your usual"),
+        h("section.price-sheet.menu", { "data-reveal": "", "aria-labelledby": "menu-h" },
+          h("h2#menu-h", "Pick your usual"),
           h("ul.rows", b.items.map((it, i) => h("li.row.menu-row", h("span.row-label", it.name, h("span.row-price.num", formatCash(it.price))), stepper(i)))),
         ),
         h("section.rows-block", { "data-reveal": "", "aria-labelledby": "often-h" },

@@ -84,18 +84,18 @@ export class DemoRun {
     const now = this.d.club.now();
     const moment = `${dayName(now, DEMO_CLOCK)} ${dateShort(now, DEMO_CLOCK)}, ${clockTime(now, DEMO_CLOCK)}`;
     const next = NEXT[this.stage];
-    const views: { v: View; label: string }[] = [{ v: "mira", label: "Mira" }, { v: "ines", label: "Ines, the baker" }];
+    const views: { v: View; label: string }[] = [{ v: "mira", label: "Mira" }, { v: "ines", label: "Ines" }];
     if (this.stage === "wednesday") views.push({ v: "sam", label: "Sam" });
     return h("aside.demo-bar", { "aria-label": "Sample week" },
       h("div.demo-where",
-        h("p.demo-moment", h("span.sr-only", "Sample week at Small Hours Bakery. It is "), moment),
+        h("p.demo-moment", "Sample week: ", h("strong", moment)),
         h("nav.demo-views", { "aria-label": "Whose view" },
           views.map(({ v, label }) => h("a.demo-view", { href: hashOf({ stage: this.stage, view: v }), "aria-current": v === this.view ? "true" : undefined }, label)),
         ),
       ),
       next
-        ? h("a.btn.primary.demo-next", { href: hashOf({ stage: next.to, view: this.view === "sam" ? "mira" : this.view }), "data-act": "skip-ahead" }, next.label)
-        : h("a.btn.ghost.demo-next", { href: "#demo", "data-act": "restart" }, "Start the week again"),
+        ? h("a.btn.ghost.small.demo-next", { href: hashOf({ stage: next.to, view: this.view === "sam" ? "mira" : this.view }), "data-act": "skip-ahead" }, next.label)
+        : h("a.btn.ghost.small.demo-next", { href: "#demo", "data-act": "restart" }, "Start the week again"),
     );
   }
 }
