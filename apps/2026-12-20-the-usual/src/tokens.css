@@ -1,0 +1,170 @@
+/* The Usual: design tokens (DESIGN.md, "Design system"). Flour, crust and char, with one oven red.
+   Three inputs: the neutral hue (75, flour and kraft), the accent hue (30, oven red) and contrast.
+   Nothing raw in components: style.css uses only these names. */
+
+:root {
+  --hue-n: 75;
+  --hue-a: 30;
+
+  /* Flour: the neutral ramp, light to dark. */
+  --flour-0: oklch(0.985 0.008 var(--hue-n));
+  --flour-1: oklch(0.965 0.012 var(--hue-n));
+  --flour-2: oklch(0.93 0.016 var(--hue-n));
+  --flour-3: oklch(0.87 0.02 var(--hue-n));
+  --flour-4: oklch(0.74 0.022 var(--hue-n));
+  --flour-5: oklch(0.6 0.022 var(--hue-n));
+  --flour-6: oklch(0.47 0.02 var(--hue-n));
+  --flour-7: oklch(0.36 0.016 var(--hue-n));
+  --flour-8: oklch(0.27 0.013 var(--hue-n));
+  --flour-9: oklch(0.2 0.01 var(--hue-n));
+  --flour-10: oklch(0.155 0.008 var(--hue-n));
+
+  /* Kraft: the punch card. */
+  --kraft-1: oklch(0.88 0.045 var(--hue-n));
+  --kraft-2: oklch(0.82 0.06 72);
+  --kraft-3: oklch(0.72 0.07 68);
+  --kraft-4: oklch(0.46 0.05 62);
+  --kraft-5: oklch(0.33 0.04 60);
+
+  /* Oven: the accent. */
+  --oven-1: oklch(0.9 0.05 var(--hue-a));
+  --oven-2: oklch(0.72 0.14 var(--hue-a));
+  --oven-3: oklch(0.56 0.18 var(--hue-a));
+  --oven-4: oklch(0.47 0.16 var(--hue-a));
+  --oven-5: oklch(0.36 0.12 var(--hue-a));
+
+  /* Status ramps (three steps each are enough: fill, text on light, text on dark). */
+  --leaf-1: oklch(0.55 0.11 150);
+  --leaf-2: oklch(0.45 0.1 150);
+  --leaf-3: oklch(0.8 0.1 150);
+  --honey-1: oklch(0.72 0.14 80);
+  --honey-2: oklch(0.5 0.11 70);
+  --honey-3: oklch(0.85 0.11 85);
+
+  /* Type */
+  --font-display: "Young Serif", "Iowan Old Style", Georgia, serif;
+  --font-text: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-type: "Courier Prime", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* A 1.333 scale, six steps, fluid between 360px and 1280px. Body is --step-0. */
+  --step--1: clamp(0.875rem, 0.85rem + 0.1vw, 0.94rem);
+  --step-0: clamp(1.0625rem, 1.03rem + 0.12vw, 1.125rem);
+  --step-1: clamp(1.33rem, 1.25rem + 0.35vw, 1.5rem);
+  --step-2: clamp(1.7rem, 1.5rem + 0.9vw, 2.25rem);
+  --step-3: clamp(2.2rem, 1.8rem + 1.9vw, 3.6rem);
+  --step-4: clamp(2.8rem, 1.9rem + 4.2vw, 5.6rem);
+  --step-count: clamp(5.5rem, 3.5rem + 9vw, 11rem);
+  --lh-tight: 1.04;
+  --lh-text: 1.5;
+
+  /* Space: a 4px scale. */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 48px;
+  --sp-9: 64px;
+  --sp-10: 96px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --measure: 66ch;
+  --page-max: 1180px;
+
+  /* Radii, concentric. */
+  --r-1: 4px;
+  --r-2: 10px;
+  --r-3: 18px;
+  --r-round: 999px;
+
+  /* Elevation: three steps. */
+  --elev-1: 0 1px 0 oklch(0.3 0.02 60 / 0.06), 0 2px 6px oklch(0.3 0.02 60 / 0.06);
+  --elev-2: 0 6px 18px oklch(0.25 0.02 60 / 0.14), 0 1px 2px oklch(0.25 0.02 60 / 0.1);
+  --elev-3: 0 18px 50px oklch(0.2 0.02 60 / 0.28);
+
+  /* Motion */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur-4: 560ms;
+  --dur-5: 900ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.55, 0, 0.9, 0.4);
+  --ease-spring: linear(0, 0.18 4%, 0.62 12%, 1.02 22%, 1.1 28%, 1.04 38%, 0.99 48%, 1);
+
+  /* Roles: light */
+  --bg: var(--flour-1);
+  --surface: var(--flour-0);
+  --surface-2: var(--flour-2);
+  --fg: var(--flour-10);
+  --fg-muted: var(--flour-6);
+  --line: var(--flour-3);
+  --line-strong: var(--flour-5);
+  --accent: var(--oven-4);
+  --accent-press: var(--oven-5);
+  --on-accent: var(--flour-0);
+  --accent-text: var(--oven-4);
+  --danger: var(--oven-3);
+  --danger-text: var(--oven-4);
+  --success: var(--leaf-1);
+  --success-text: var(--leaf-2);
+  --warning: var(--honey-1);
+  --warning-text: var(--honey-2);
+  --focus: oklch(0.5 0.16 250);
+  /* Product colours */
+  --card: var(--kraft-2);
+  --card-ink: var(--kraft-5);
+  --card-edge: var(--kraft-3);
+  --card-hole: var(--flour-9);
+  --stamp: var(--oven-5);
+  --char: var(--flour-10);
+  --on-char: var(--flour-1);
+  --on-char-muted: var(--flour-4);
+  --scrim: oklch(0.15 0.01 60 / 0.5);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: var(--flour-10);
+  --surface: var(--flour-9);
+  --surface-2: var(--flour-8);
+  --fg: var(--flour-1);
+  --fg-muted: var(--flour-4);
+  --line: var(--flour-7);
+  --line-strong: var(--flour-5);
+  --accent: var(--oven-2);
+  --accent-press: var(--oven-1);
+  --on-accent: var(--flour-10);
+  --accent-text: var(--oven-2);
+  --danger: var(--oven-2);
+  --danger-text: var(--oven-2);
+  --success: var(--leaf-1);
+  --success-text: var(--leaf-3);
+  --warning: var(--honey-1);
+  --warning-text: var(--honey-3);
+  --focus: oklch(0.75 0.13 250);
+  --card: var(--kraft-3);
+  --card-ink: var(--flour-10);
+  --card-edge: var(--kraft-4);
+  --card-hole: var(--flour-10);
+  --stamp: oklch(0.3 0.11 var(--hue-a));
+  --char: oklch(0.12 0.008 var(--hue-n));
+  --on-char: var(--flour-1);
+  --on-char-muted: var(--flour-4);
+  --scrim: oklch(0.05 0.01 60 / 0.65);
+  --elev-1: 0 1px 0 oklch(0 0 0 / 0.3);
+  --elev-2: 0 6px 18px oklch(0 0 0 / 0.45);
+  --elev-3: 0 18px 50px oklch(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 1ms;
+    --dur-3: 1ms;
+    --dur-4: 1ms;
+    --dur-5: 1ms;
+    /* --dur-2 stays: fades are kept. */
+  }
+}

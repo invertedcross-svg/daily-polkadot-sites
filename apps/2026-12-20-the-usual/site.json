@@ -1,0 +1,15 @@
+{
+  "name": "the-usual-dec20.paseo",
+  "displayName": "The Usual",
+  "description": "A standing order for your Saturday loaf: your bakery's usual buys itself every Thursday at the cutoff, inside the limit you set, and the receipt lands in your bakery's room in Chats.",
+  "category": "food",
+  "bar": {
+    "depth": ["agent", "multiparty", "algorithm", "realtime"],
+    "stack": ["contracts", "assets", "statements", "app"],
+    "capabilities": ["contract", "signer", "statement-store", "chat", "notifications", "username", "open-site", "host-storage", "theme", "assets"]
+  },
+  "originality": {
+    "shape": "agent",
+    "nearest": ["reserved-dec18", "sign-off-dec16", "habit-pact-dec09"]
+  }
+}

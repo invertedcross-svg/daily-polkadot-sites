@@ -1,0 +1,15 @@
+{
+  "timezone": "America/New_York",
+  "states": [
+    { "name": "home", "hash": "", "wait": 1200, "motion": true },
+    { "name": "demo-wednesday", "hash": "#demo", "wait": 1500, "motion": true, "hero": true, "heroHide": [".demo-bar", "header.top"], "heroSchemes": ["light", "dark"] },
+    { "name": "demo-punch", "hash": "#demo", "wait": 1500, "clicks": ["[data-act=skip-ahead]"] },
+    { "name": "demo-skip-sheet", "hash": "#demo", "wait": 1500, "clicks": ["[data-act=skip]"] },
+    { "name": "demo-thursday", "hash": "#demo=thursday", "wait": 1500, "hero": true, "heroHide": [".demo-bar", "header.top"], "heroScroll": ".status-words", "heroSchemes": ["light", "dark"] },
+    { "name": "demo-bake", "hash": "#demo=thursday/ines", "wait": 1500, "motion": true, "hero": true, "heroHide": [".demo-bar"], "heroSchemes": ["light", "dark"] },
+    { "name": "demo-saturday", "hash": "#demo=saturday/ines", "wait": 1500 },
+    { "name": "demo-sam-join", "hash": "#demo=wednesday/sam", "wait": 1500, "motion": true },
+    { "name": "new-bakery", "hash": "#new", "wait": 800 },
+    { "name": "broken-link", "hash": "#b=x1", "wait": 800 }
+  ]
+}
