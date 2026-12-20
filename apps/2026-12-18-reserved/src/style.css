@@ -1084,38 +1084,11 @@ body[data-route="restaurant"] main.page-in, body[data-route="demo"] main.page-in
 .poster-title { font: 500 clamp(3rem, 1.2rem + 8.4vw, 9.5rem)/0.88 var(--display); letter-spacing: -0.045em; max-width: 9ch; text-wrap: balance; }
 .poster-now { max-width: 30em; color: var(--fg-2); font-size: 1.0625rem; }
 .poster-now .num { color: var(--lime-400); font: 600 1.25rem/1 var(--display); margin-right: 6px; }
-.poster { margin: clamp(40px, 6vw, 80px) 0 0; padding: 0 var(--gutter); }
-.poster-field { position: relative; margin-left: 44px; padding-top: 30px; }
-.poster-hours { position: absolute; top: 0; left: 0; right: 0; height: 20px; font: 500 0.8125rem/1 var(--text); color: var(--fg-muted); }
-.poster-hours span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-.poster-hours span:first-child { transform: none; }
-.poster-hours span:last-child { transform: translateX(-100%); }
-.poster-lanes { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
-.poster-lane { position: relative; display: block; }
-.poster-table { position: absolute; left: -44px; top: 0; bottom: 0; width: 36px; display: flex; align-items: center; gap: 3px; font: 500 1.05rem/1 var(--display); color: var(--fg-2); }
-.poster-table small { font: 500 0.625rem/1 var(--text); color: var(--fg-muted); }
-.poster-track { position: relative; height: clamp(26px, 3.1vw, 46px); border-radius: 6px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 100%) 0 0 / calc(100% / 6) 100%, color-mix(in oklch, var(--fg) 4%, transparent); }
-.pbar { position: absolute; top: 3px; bottom: 3px; display: flex; align-items: center; padding: 0 10px; border-radius: 5px; overflow: hidden; white-space: nowrap; font: 600 clamp(0.6875rem, 0.55rem + 0.45vw, 0.9375rem)/1 var(--text); color: var(--fg); background: var(--surface-2); border: 1px solid var(--line-strong); }
-.pbar.seated { background: var(--success-wash); border-color: color-mix(in oklch, var(--success) 70%, transparent); }
-.pbar.late { border-color: var(--warning); box-shadow: inset 4px 0 0 var(--warning); }
-.pbar span { overflow: hidden; text-overflow: ellipsis; }
-.poster-now-line { position: absolute; top: 24px; bottom: -8px; width: 2px; margin-left: -1px; background: var(--lime-400); box-shadow: 0 0 18px 2px color-mix(in oklch, var(--lime-400) 55%, transparent); }
-.poster-now-line span { position: absolute; top: -26px; left: 50%; transform: translateX(-50%); padding: 3px 8px; border-radius: 999px; background: var(--lime-400); color: var(--esp-950); font: 700 0.75rem/1.2 var(--text); white-space: nowrap; }
 /* entrance: bars wipe in across the night, then the now line sweeps to 8:10 */
-.poster[data-reveal] { opacity: 1; transform: none; }
-.poster .pbar { clip-path: inset(0 100% 0 0 round 5px); }
-.poster.in .pbar { animation: bar-in 640ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 45ms); }
-.poster .poster-now-line { opacity: 0; }
-.poster.in .poster-now-line { animation: poster-now 1100ms var(--ease-in-out) 500ms both; }
-@keyframes poster-now { from { opacity: 0; left: 0; } 15% { opacity: 1; } }
 .promises-row { width: 100%; max-width: var(--wrap); margin: clamp(64px, 8vw, 112px) auto 0; padding: 0 var(--gutter); list-style: none; display: grid; gap: var(--s8); }
 .promises-row .point { padding: var(--s5) 0 0; border-top: 1px solid var(--line); gap: var(--s2); }
 @media (min-width: 900px) { .promises-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s8); } }
-@media (prefers-reduced-motion: reduce) { .poster .pbar { clip-path: none; } .poster.in .pbar, .poster.in .poster-now-line { animation: none; } .poster .poster-now-line { opacity: 1; } }
 .poster-title { max-width: 15ch; }
-.poster-hours span:first-child, .poster-hours span:last-child { transform: translateX(-50%); }
-.poster-hours span:first-child { transform: none; }
-@media (max-width: 719px) { .poster-hours small { display: none; } }
 .night-poster { background: var(--esp-950); border-top: 1px solid color-mix(in oklch, var(--lime-400) 30%, transparent); }
 /* labels keep the line height the form was laid out with, so nothing shifts under the Book bar */
 .field label, .field legend { font: 600 0.8125rem/1.2 var(--text); }
@@ -1156,31 +1129,6 @@ h1, h2 { line-height: 0.95; }
 .night-poster { padding-top: clamp(96px, 12vw, 168px); }
 .poster-title { font-size: clamp(3.6rem, 1.4rem + 9vw, 10rem); line-height: 0.86; max-width: 12ch; }
 .poster-now { font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem); color: var(--fg-2); max-width: 34em; }
-.poster { margin: clamp(40px, 6vw, 80px) 0 0; padding: 0; }
-.poster-scroll { overflow-x: auto; scrollbar-width: none; padding: 0 var(--gutter);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent);
-  mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent); }
-.poster-scroll::-webkit-scrollbar { display: none; }
-.poster-field { position: relative; min-width: 980px; margin-left: 0; padding-top: 34px; container-type: inline-size; }
-@media (min-width: 900px) { .poster-field { min-width: 0; } .poster-scroll { -webkit-mask-image: none; mask-image: none; } }
-.poster-hours { left: 48px; right: 0; }
-.poster-hours span:last-child, .poster-hours span:first-child { transform: none; }
-.poster-hours span { transform: translateX(-50%); font: 500 0.875rem/1 var(--text); }
-.poster-lanes { position: relative; z-index: 1; gap: 4px; }
-.poster-lane { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; }
-.poster-table { position: sticky; left: 0; z-index: 2; width: auto; height: 100%; padding-right: 10px; font: 400 1.5rem/1 var(--display); color: var(--fg-2); background: var(--esp-950); }
-.poster-track { height: 46px; }
-@media (min-width: 900px) { .poster-track { height: clamp(48px, 4.2vw, 64px); } }
-.pbar { top: 4px; bottom: 4px; padding: 0 12px; font: 400 clamp(1.3rem, 1rem + 0.9vw, 1.9rem)/1 var(--display); letter-spacing: 0.01em; border-radius: 6px; }
-.pbar.late { border-color: var(--warning); box-shadow: inset 5px 0 0 var(--warning); }
-.pbar span { text-overflow: clip; }
-.poster-now-line { z-index: 0; top: 28px; bottom: -6px; left: 0 !important; margin-left: -1px; box-shadow: none; background: var(--lime-400);
-  transform: translateX(calc(48px + var(--at) * (100cqw - 48px))); }
-.poster-now-line span { background: var(--lime-400); top: -28px; font: 600 0.8125rem/1.2 var(--text); }
-.poster .poster-now-line { opacity: 0; }
-.poster.in .poster-now-line { animation: poster-sweep 1100ms var(--ease-in-out) 450ms both; }
-@keyframes poster-sweep { from { opacity: 0; transform: translateX(48px); } 12% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .poster .poster-now-line { opacity: 1; } .poster.in .poster-now-line { animation: none; } }
 .promise { width: 100%; max-width: var(--wrap); margin: clamp(80px, 10vw, 140px) auto 0; padding: 0 var(--gutter); display: grid; gap: var(--s5); }
 .promise-big { font: 400 clamp(3.4rem, 1.6rem + 7vw, 8rem)/0.88 var(--display); color: var(--lime-400); }
 .promise-lines { max-width: 40em; font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.25rem); line-height: 1.55; color: var(--fg-2); }
@@ -1257,4 +1205,150 @@ h1, h2 { line-height: 0.95; }
   body.scrolled .book-bar { animation: dock-in 280ms var(--ease-out) both; }
   @keyframes dock-in { from { transform: translateY(24px); opacity: 0.6; } }
 }
-.poster-scroll:focus-visible { outline: 2px solid var(--lime-400); outline-offset: 4px; }
+
+/* ===== Round 6: the night poster drawn as one sheet of the book =====
+   Phone: the twelve tables stand as columns and the evening runs down the page, so the whole
+   night fits and scrolling down is the night passing. From 900px the tables lie as rows and the
+   evening runs across. Seated parties are solid paper, parties to come are outlined, the late
+   party is amber, and the lime rule is 8:10 PM. */
+.night-poster .poster-title { max-width: 12ch; }
+@media (min-width: 900px) { .night-poster .poster-title { max-width: none; font-size: clamp(5rem, 1rem + 8.2vw, 10rem); } }
+.nb { width: 100%; max-width: var(--wrap); margin: clamp(48px, 6vw, 88px) auto 0; padding: 0 var(--gutter); }
+.nb[data-reveal] { opacity: 1; transform: none; }
+.nb-sheet { --g: 44px; --hr: 120px; --head: 36px; position: relative; padding-left: var(--g); }
+.nb-tables { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; position: relative; z-index: 1; }
+.nb-table { display: grid; grid-template-rows: var(--head) auto; min-width: 0; }
+.nb-n { display: flex; justify-content: center; align-items: flex-start; font: 400 1.25rem/1 var(--display); color: var(--fg-2); }
+.nb-track { position: relative; height: calc(6 * var(--hr)); border-radius: 4px;
+  background: repeating-linear-gradient(180deg, var(--line) 0 1px, transparent 1px var(--hr)), color-mix(in oklch, var(--fg) 4%, transparent); }
+.nb-hours { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; top: var(--head); width: var(--g); height: calc(6 * var(--hr)); }
+.nb-hours li { position: absolute; left: 0; top: calc(var(--p) * 100%); transform: translateY(-50%); display: flex; align-items: baseline; gap: 2px; color: var(--fg-muted); }
+.nb-hours b { font: 400 1.35rem/1 var(--display); color: var(--fg-2); letter-spacing: 0.004em; }
+.nb-hours small { font: 500 0.625rem/1 var(--text); }
+.nb-bar { position: absolute; left: 2px; right: 2px; top: calc(var(--s) * 100%); height: calc(var(--d) * 100%); display: flex; align-items: center; justify-content: center;
+  overflow: hidden; border-radius: 4px; color: var(--fg); background: var(--esp-950); box-shadow: inset 0 0 0 1.5px color-mix(in oklch, var(--bone-100) 50%, transparent); }
+.nb-bar.seated { background: var(--bone-100); color: var(--esp-950); box-shadow: none; }
+.nb-bar.late { background: var(--warning); color: var(--esp-950); box-shadow: none; }
+.nb-bar span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font: 400 1.0625rem/1 var(--display); letter-spacing: 0.02em; }
+.nb-now { position: absolute; left: 0; right: 0; top: var(--head); height: 0; z-index: 0; transform: translateY(calc(var(--at) * 6 * var(--hr))); }
+.nb-now::before { content: ""; position: absolute; left: var(--g); right: 0; top: -1px; height: 2px; background: var(--lime-400); }
+.nb-now span { position: absolute; left: 0; top: 0; transform: translateY(-50%); padding: 2px 6px; border-radius: 999px; z-index: 2;
+  background: var(--lime-400); color: var(--esp-950); font: 700 0.75rem/1.2 var(--text); white-space: nowrap; }
+.nb-now small { display: none; font: inherit; }
+@media (min-width: 900px) {
+  .nb-sheet { --g: 64px; padding: 92px 0 0; container-type: inline-size; }
+  .nb-tables { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .nb-table { grid-template-rows: none; grid-template-columns: var(--g) minmax(0, 1fr); align-items: center; }
+  .nb-n { justify-content: flex-start; align-items: center; font-size: 2.25rem; }
+  .nb-track { height: clamp(58px, 5vw, 76px); background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 100%) 0 0 / calc(100% / 6) 100%, color-mix(in oklch, var(--fg) 4%, transparent); }
+  .nb-hours { left: var(--g); right: 0; top: 30px; width: auto; height: 52px; }
+  .nb-hours li { top: 0; left: calc(var(--p) * 100%); transform: none; padding: 0 10px 0 6px; background: var(--esp-950); z-index: 1; }
+  .nb-hours b { font-size: 3.25rem; }
+  .nb-hours small { font-size: 0.8125rem; }
+  .nb-bar { left: calc(var(--s) * 100%); width: calc(var(--d) * 100%); right: auto; top: 6px; height: auto; bottom: 6px; justify-content: flex-start; padding: 0 16px; border-radius: 6px; }
+  .nb-bar span { writing-mode: horizontal-tb; transform: none; font-size: clamp(1.6rem, 0.9rem + 1.2vw, 2.25rem); }
+  .nb-now { left: var(--g); right: auto; top: 0; bottom: -8px; width: 2px; height: auto; margin-left: -1px; transform: translateX(calc(var(--at) * (100cqw - var(--g)))); }
+  .nb-now::before { left: 0; right: auto; top: 28px; bottom: 0; width: 2px; height: auto; }
+  .nb-now span { left: 1px; top: 0; transform: translateX(-50%); padding: 3px 10px; font-size: 0.875rem; }
+  .nb-now small { display: inline; }
+}
+/* entrance, inside the 900ms budget: the bars draw in along the evening, then the rule moves to now */
+.nb .nb-bar { clip-path: inset(0 0 100% 0 round 4px); }
+.nb.in .nb-bar { animation: nb-draw 520ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 22ms); }
+@keyframes nb-draw { to { clip-path: inset(0 0 0 0 round 4px); } }
+@media (min-width: 900px) { .nb .nb-bar { clip-path: inset(0 100% 0 0 round 6px); } @keyframes nb-draw { to { clip-path: inset(0 0 0 0 round 6px); } } }
+.nb .nb-now { opacity: 0; }
+.nb.in .nb-now { animation: nb-now 680ms var(--ease-in-out) 220ms both; }
+@keyframes nb-now { from { opacity: 0; transform: none; } 20% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .nb .nb-bar { clip-path: none; } .nb.in .nb-bar, .nb.in .nb-now { animation: none; } .nb .nb-now { opacity: 1; } }
+
+/* ===== Round 6: the guest's page of the book =====
+   The booking card stops being a reservations widget. Party size is a table drawn from above that
+   gains a chair with each tap; days and times are written out like the book's own columns, with
+   a lime underline that slides to the choice; the chosen time's stay draws in on the evening's
+   lane as the dashed lime mark the owner sees for a new booking; fields are ruled lines. */
+.book #book-h { font-size: clamp(2.5rem, 2rem + 1.6vw, 3.6rem); line-height: 0.9; }
+.book .chip, .book .day { background: none !important; box-shadow: none; border: 0; border-radius: 0; color: var(--fg-2); }
+.book .chip:hover:not(:disabled), .book .day:hover { background: none; color: var(--fg); }
+.book .chip[aria-pressed="true"], .book .day[aria-checked="true"] { background: none !important; color: var(--fg); }
+.book .day[aria-checked="true"] .day-wd, .book .day[aria-checked="true"] .day-mon { color: var(--fg-2); opacity: 1; }
+.book .glider { background: none !important; box-shadow: inset 0 -3px 0 var(--focus) !important; border-radius: 0 !important; }
+.book .chips.party .chip { width: 40px; min-width: 40px; font: 400 1.75rem/1 var(--display); letter-spacing: 0.004em; }
+.book .party-row { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+.book .party-row .chips.party { flex: 1; min-width: 0; margin-inline: 0; padding-inline: 0 24px; }
+.table-sketch { flex: none; width: 76px; height: 76px; overflow: visible; }
+.table-sketch .top { fill: var(--surface); stroke: var(--fg); stroke-width: 1.5; }
+.table-sketch text { font: 400 24px/1 var(--display); fill: var(--fg); }
+.table-sketch .chair { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.table-sketch .chair.on { fill: var(--fg); stroke: var(--fg); stroke-dasharray: none; }
+.table-sketch .chair.new { transform-box: fill-box; transform-origin: center; animation: chair-in 420ms var(--ease-spring) both; }
+@keyframes chair-in { from { scale: 0.2; opacity: 0; } }
+.book .day { width: 54px; padding: 8px 0 10px; }
+.book .day-n { font: 400 2.1rem/1 var(--display); color: var(--fg); }
+.book .day-wd, .book .day-mon { font-size: 0.75rem; letter-spacing: 0; text-transform: none; }
+.evening { display: grid; gap: var(--s3); }
+.ev-lane { position: relative; height: 62px; margin-top: 18px; border-radius: 4px; background: color-mix(in oklch, var(--fg) 5%, transparent); }
+.ev-tick { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.ev-tick b { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); padding-bottom: 3px; font: 400 1rem/1 var(--display); color: var(--fg-muted); }
+.ev-stay { position: absolute; top: 8px; bottom: 8px; display: flex; align-items: center; padding: 0 10px; overflow: hidden; border-radius: 5px; white-space: nowrap;
+  border: 2px dashed var(--focus); background: color-mix(in oklch, var(--lime-400) 22%, transparent); color: var(--fg); font: 600 0.8125rem/1.1 var(--text); }
+.ev-stay.draw { animation: ev-draw 520ms var(--ease-out) both; }
+@keyframes ev-draw { from { clip-path: inset(0 100% 0 0 round 5px); } to { clip-path: inset(0 0 0 0 round 5px); } }
+.ev-empty { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 12px; color: var(--fg-muted); font-size: 0.8125rem; }
+.ledger { position: relative; display: grid; }
+.ledger-row { display: grid; grid-template-columns: 52px repeat(4, minmax(0, 1fr)); align-items: center; border-bottom: 1px solid var(--line); }
+.ledger-row .chip.time { min-height: 46px; }
+.ledger-h { display: flex; align-items: baseline; gap: 2px; color: var(--fg-muted); }
+.ledger-h b { font: 400 1.9rem/1 var(--display); color: var(--fg); letter-spacing: 0.004em; }
+.ledger-h small { font: 500 0.6875rem/1 var(--text); }
+.book .chip.time { font: 400 1.6rem/1 var(--display); letter-spacing: 0.01em; padding: 0; justify-self: start; min-width: 48px; }
+.book .chip.time:disabled { color: var(--fg-muted); opacity: 0.6; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.book .form input, .book .form textarea { border: 0 !important; border-bottom: 1.5px solid var(--line-strong) !important; border-radius: 0 !important; background: transparent !important; padding-inline: 0 !important; box-shadow: none !important; }
+.book .form input:focus-visible, .book .form textarea:focus-visible { border-bottom-color: var(--focus) !important; }
+.book .book-bar .btn.primary { border-radius: 6px; font: 400 1.75rem/1 var(--display); letter-spacing: 0.01em; }
+@media (min-width: 960px) { .book-bar, body.scrolled .book-bar { position: static !important; background: none !important; box-shadow: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ev-stay.draw, .table-sketch .chair.new { animation: none; } }
+
+/* ===== Round 6: craft ===== */
+.service-steps li { padding-left: 0; }
+.text-link { justify-self: start; align-self: start; width: fit-content; }
+.foot { border-top: 0; background: linear-gradient(var(--line), var(--line)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
+.demo-bar { padding-inline: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))) !important; }
+.day-strip { gap: 5px; }
+.day-strip .day-toggle { min-height: 0; min-width: 0; width: 100%; aspect-ratio: 1; }
+.note-mark { display: inline-block; vertical-align: -2px; }
+/* ticket on a phone: the seal keeps clear of the meta line */
+@media (max-width: 959px) { .booking.night-scope .booking-sub { padding-right: 96px; } }
+/* the broken link reads as a page torn from the book, full bleed on the candle photo, not an error card */
+.error-page.with-photo { margin: 0 !important; border-radius: 0 !important; min-height: calc(100svh - 61px); align-content: end; padding: var(--s16) var(--gutter) clamp(48px, 9vh, 96px); gap: var(--s4); }
+.error-page.with-photo h1 { font: 400 clamp(3.4rem, 1.6rem + 6.4vw, 8.4rem)/0.88 var(--display); letter-spacing: -0.02em; max-width: 13ch; color: var(--on-night); }
+.error-page.with-photo .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s6); margin-top: var(--s2); }
+
+/* ===== Round 6: grounds and the margin =====
+   The ticket band sits on the grid (ticket left, words right) instead of centred; the chat is the
+   book's margin, ruled like a ledger page in bone, not a stray butter tint; dark mode keeps three
+   grounds so the poster, the ticket and the margin stay distinct moments. */
+.ticket-show { justify-items: start; text-align: left; }
+.ticket-words { justify-items: start; }
+@media (min-width: 960px) {
+  .ticket-show { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: clamp(48px, 6vw, 112px); }
+  .ticket-show .home-ticket { width: 100%; max-width: 620px; }
+}
+.conversation-band { background: var(--bone-200) repeating-linear-gradient(180deg, transparent 0 39px, color-mix(in oklch, var(--esp-900) 9%, transparent) 39px 40px); }
+:root[data-theme="dark"] .conversation-band { background: var(--esp-800) repeating-linear-gradient(180deg, transparent 0 39px, oklch(95% 0.01 80 / 0.06) 39px 40px); }
+:root[data-theme="dark"] .ticket-show { background: none; }
+:root[data-theme="dark"] .home > .ticket-show { box-shadow: 0 0 0 100vmax var(--esp-900); clip-path: inset(0 -100vmax); background: var(--esp-900); }
+:root[data-theme="dark"] .home-ticket { background: var(--esp-800); box-shadow: inset 0 1px 0 oklch(95% 0.01 80 / 0.12), var(--shadow-3); }
+@media (min-width: 960px) {
+  .conversation { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important; align-items: start; column-gap: clamp(48px, 6vw, 112px); }
+  .conversation > h2, .conversation > .conv-note { grid-column: 1; }
+  .conversation > .transcript { grid-column: 2; grid-row: 1 / span 2; max-width: 640px; }
+  .conversation .t-line { max-width: none; }
+}
+
+/* ===== Round 6: the owner's plan settles inside the 900ms entrance budget ===== */
+.restaurant.enter .bar { animation-duration: 480ms; animation-delay: calc(140ms + min(var(--i, 0), 14) * 22ms - var(--elapsed, 0ms)); }
+.restaurant.enter .now { animation-duration: 640ms; animation-delay: calc(160ms - var(--elapsed, 0ms)); }
+.restaurant.enter .now span { animation-delay: calc(620ms - var(--elapsed, 0ms)); }
+/* the ceviche sits in the upper part of the phone cover, not under a band of black */
+@media (max-width: 959px) { .r-cover:not(.owner-bar):not(.short) .cover-photo:not(.generic) img { object-position: 50% 78%; } }

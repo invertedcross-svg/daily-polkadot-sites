@@ -4,7 +4,7 @@
 // three tabs instead: tonight's plan, adding bookings that came by phone, and sharing and rules.
 // Every write goes through the review sheet.
 
-import { h, replace, toast, announce, reduceMotion } from "../ui/dom.ts";
+import { h, s, replace, toast, announce, reduceMotion } from "../ui/dom.ts";
 import { photo, type PhotoName } from "../ui/photo.ts";
 import { glide, pop, roll } from "../ui/motion.ts";
 import { sealMark as seal } from "../ui/seal.ts";
@@ -59,6 +59,7 @@ export class RestaurantScreen {
   private peek = new Set<number>(); // bookings whose "What the chat sent you" is open, kept across refreshes // where the owner left tonight's plan scrolled sideways
   // The booking form.
   private party = 2;
+  private stayAt: string | null = null;
   private day: DayKey | null = null;
   private chosen: number | null = null;
   private name = "";
@@ -264,6 +265,13 @@ export class RestaurantScreen {
   /** Motion after each render: selections glide, the Book label rolls, a new booking lands. */
   private afterRender() {
     for (const g of this.main.querySelectorAll<HTMLElement>("[data-glide-key]")) glide(g);
+    // the stay on the evening lane slides from the last time to the new one
+    const stay = this.main.querySelector<HTMLElement>(".ev-stay");
+    const at = stay?.style.left ?? null;
+    if (stay && at && this.stayAt && this.stayAt !== at && !reduceMotion()) {
+      stay.animate([{ left: this.stayAt }, { left: at }], { duration: 380, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+    } else if (stay && !this.stayAt && !reduceMotion()) stay.classList.add("draw");
+    this.stayAt = at;
     const label = this.main.querySelector<HTMLElement>(".book-bar .btn-label");
     if (label) roll(label, "book", label.dataset.text ?? "");
     if (this.tapped) { pop(this.main.querySelector(`[data-focus="${CSS.escape(this.tapped)}"], [data-day="${CSS.escape(this.tapped)}"]`)); this.tapped = null; }
@@ -374,6 +382,38 @@ export class RestaurantScreen {
     );
   }
 
+  /** The guest's times as a page of the book: the evening drawn as a lane, where the chosen time's
+   *  stay draws in as the dashed lime mark the owner sees for a new booking, and under it the
+   *  times written out hour by hour. */
+  private evening(seat: number[], free: Set<number>, tableMins: number) {
+    const r = this.r!;
+    const tz = r.timeZone;
+    const first = seat[0], end = seat[seat.length - 1] + tableMins * 60, span = Math.max(1, end - first);
+    const pos = (t: number) => `${(((t - first) / span) * 100).toFixed(3)}%`;
+    const byHour = new Map<string, number[]>();
+    for (const t of seat) {
+      const [hm, ap] = clock(t, tz).split(" ");
+      const key = `${hm.split(":")[0]} ${ap ?? ""}`.trim();
+      byHour.set(key, [...(byHour.get(key) ?? []), t]);
+    }
+    const ticks = seat.filter((t) => clock(t, tz).includes(":00"));
+    const c = this.chosen;
+    return h("div.evening",
+      h("div.ev-lane", { "aria-hidden": "true" },
+        ticks.map((t) => h("span.ev-tick", { style: `left:${pos(t)}` }, h("b", clock(t, tz).split(":")[0]))),
+        c ? h("span.ev-stay", { style: `left:${pos(c)};width:${((tableMins * 60 / span) * 100).toFixed(3)}%` },
+          h("span", `${clock(c, tz)} to ${clock(c + tableMins * 60, tz)}`)) : h("span.ev-empty", "Pick a time to see your table's evening")),
+      h("div.ledger", { "data-glide-key": "time" },
+        [...byHour].map(([hour, ts]) => h("div.ledger-row",
+          h("span.ledger-h", { "aria-hidden": "true" }, h("b", hour.split(" ")[0]), h("small", hour.split(" ")[1] ?? "")),
+          ts.map((t) => h("button.chip.time", {
+            type: "button", "aria-pressed": String(t === c), disabled: !free.has(t), "data-focus": `t-${t}`,
+            "aria-label": `${clock(t, tz)}${free.has(t) ? "" : ", full"}`,
+            onclick: () => { this.chosen = t; this.tapped = `t-${t}`; this.render(); },
+          }, `:${clock(t, tz).split(" ")[0].split(":")[1]}`))))),
+    );
+  }
+
   private bookForm(now: number) {
     const r = this.r!;
     const rules = r.rules;
@@ -407,8 +447,10 @@ export class RestaurantScreen {
       h("h2#book-h", this.mine.some(isLive) ? "Book another table" : "Book a table"),
       h("fieldset.field",
         h("legend", "How many people"),
-        h("div.chips.party", { "data-glide-key": "party" }, maxParty > 0 ? Array.from({ length: maxParty }, (_, i) => i + 1).map((n) =>
-          h("button.chip", { type: "button", "aria-pressed": String(n === this.party), "data-focus": `party-${n}`, onclick: () => { this.party = n; this.tapped = `party-${n}`; this.render(); } }, `${n}`)) : null),
+        h("div.party-row",
+          tableSketch(this.party, Math.min(maxParty, 8), this.tapped === `party-${this.party}`),
+          h("div.chips.party", { "data-glide-key": "party" }, maxParty > 0 ? Array.from({ length: maxParty }, (_, i) => i + 1).map((n) =>
+            h("button.chip", { type: "button", "aria-pressed": String(n === this.party), "data-focus": `party-${n}`, onclick: () => { this.party = n; this.tapped = `party-${n}`; this.render(); } }, `${n}`)) : null)),
         rules.maxParty < 40 ? h("p.hint", `For more than ${rules.maxParty}, call the restaurant.`) : null,
       ),
       h("fieldset.field",
@@ -424,11 +466,7 @@ export class RestaurantScreen {
         h("legend", `Time${this.zone()}`),
         !seat.length ? h("p.empty", "No more times this day.")
           : !free.size ? h("p.empty", `No table for ${this.party} left this day. Try another day, or fewer people.`)
-          : h("div.chips.times", { "data-glide-key": "time" }, seat.map((t) => h("button.chip.time", {
-            type: "button", "aria-pressed": String(t === this.chosen), disabled: !free.has(t), "data-focus": `t-${t}`,
-            "aria-label": `${clock(t, r.timeZone)}${free.has(t) ? "" : ", full"}`,
-            onclick: () => { this.chosen = t; this.tapped = `t-${t}`; this.render(); },
-          }, clock(t, r.timeZone).replace(" PM", "").replace(" AM", " am")))),
+          : this.evening(seat, free, rules.tableMins),
       ),
       h("div.form",
         h("div.field", h("label", { for: "g-name" }, "Name"), nameIn),
@@ -935,3 +973,18 @@ function refocus(root: HTMLElement, key: string) {
 
 /** The round seal on a booking that holds a table: a ring of text that draws itself in when the
  *  booking is new. Purely decorative; the state is in the words beside it. */
+
+/** A top-down table with a chair for each guest, drawn in the sign-up's hand. */
+function tableSketch(party: number, max: number, fresh = false) {
+  const seats = Math.max(2, Math.min(max, 8));
+  const n = Math.min(party, 12);
+  const chairs = Array.from({ length: Math.max(seats, Math.min(n, 8)) }, (_, i, all) => {
+    const a = (i / all.length) * Math.PI * 2 - Math.PI / 2;
+    const x = 40 + Math.cos(a) * 29, y = 40 + Math.sin(a) * 29;
+    return s("rect", { class: i < n ? (fresh && i === n - 1 ? "chair on new" : "chair on") : "chair", x: (x - 6).toFixed(1), y: (y - 6).toFixed(1), width: "12", height: "12", rx: "4",
+      transform: `rotate(${((a * 180) / Math.PI + 90).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})`, style: `--i:${i}` });
+  });
+  return s("svg", { class: "table-sketch", viewBox: "0 0 80 80", width: "80", height: "80", "aria-hidden": "true" },
+    ...chairs, s("circle", { class: "top", cx: "40", cy: "40", r: "19" }),
+    s("text", { x: "40", y: "40", "text-anchor": "middle", "dominant-baseline": "central" }, `${n}`));
+}

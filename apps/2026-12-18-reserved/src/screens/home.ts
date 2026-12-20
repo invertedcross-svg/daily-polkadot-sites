@@ -27,10 +27,8 @@ export class HomeScreen {
         h("header.hero",
           photo("terrace-night", { eager: true, decorative: true, sizes: "100vw", className: "hero-photo" }),
           h("div.hero-inner",
-            h("h1.hero-title",
-              h("span.line.hero-in", { style: "--i:1" }, "The whole night,"),
-              h("span.line.hero-in", { style: "--i:2" }, "in one book.")),
-            h("p.hero-sub.hero-in", { style: "--i:3" }, "Guests book a table from the Polkadot app, and the restaurant runs the evening from the same book."),
+            h("h1.hero-title.hero-in", { style: "--i:1" }, "One book runs the whole night."),
+            h("p.hero-sub.hero-in", { style: "--i:3" }, "Guests book in the Polkadot app. The restaurant works from the same page."),
             h("div.hero-cta.hero-in", { style: "--i:4" },
               inApp
                 ? h("a.btn.light.big", { href: "#join", "data-focus": "join" }, "Add your restaurant")
@@ -97,9 +95,6 @@ export class HomeScreen {
       ),
     );
     reveal(this.main);
-    // On a phone the night scrolls sideways: open it at 7 PM so the hour before now is in view.
-    const sc = this.main.querySelector<HTMLElement>(".poster-scroll");
-    if (sc && sc.scrollWidth > sc.clientWidth) sc.scrollLeft = (sc.scrollWidth - 44) * (2 / 6);
     void this.places(list);
   }
 
@@ -134,8 +129,10 @@ function shot(name: "book" | "booked", alt: string, cls: string, eager: boolean,
 /** Saturday night at the sample restaurant, drawn large: 12 tables from 5 to 11 PM. The same
  *  evening the plan in the sample shows, set as a poster rather than a working screen. */
 function poster() {
+  // The whole Saturday as one sheet of the book: on a phone the tables stand as columns and the
+  // evening runs down the page; from 900px they lie as rows and the evening runs across.
   const FROM = 17, TO = 23, NOW = 20 + 10 / 60;
-  const pct = (h: number) => `${(((h - FROM) / (TO - FROM)) * 100).toFixed(3)}%`;
+  const at = (h: number) => ((h - FROM) / (TO - FROM)).toFixed(4);
   type Bar = [number, number, string, "seated" | "coming" | "late"];
   const bars: Bar[][] = [
     [[18, 2, "Rosa", "seated"]], [[19, 2, "Ana", "seated"]], [[20.5, 2, "Tom", "coming"]], [[19.75, 2, "Hannah, 15 min late", "late"]],
@@ -144,14 +141,14 @@ function poster() {
     [[20, 2, "Daniel Ruiz", "coming"]], [[18.5, 2, "Camila's group", "seated"]], [[20.5, 2, "Kevin", "coming"]],
   ];
   let k = 0;
-  return h("figure.poster", { "data-reveal": "", "aria-label": "Saturday night at the sample restaurant: twelve tables as lanes from 5 to 11 PM, seven parties seated, Hannah running 15 minutes late, and the time now, 8:10 PM" },
-    h("div.poster-scroll", { tabindex: "0", role: "region", "aria-label": "The night from 5 to 11 PM; scroll sideways on a narrow screen" },
-      h("div.poster-field", { "aria-hidden": "true" },
-        h("div.poster-hours", [17, 18, 19, 20, 21, 22].map((t) => h("span.num", { style: `left:${pct(t)}` }, `${t - 12} PM`))),
-        h("ol.poster-lanes", bars.map((lane, i) => h("li.poster-lane",
-          h("span.poster-table.num", `${i + 1}`),
-          h("div.poster-track", lane.map(([start, dur, name, state]) => h("span.pbar", { class: state, style: `left:${pct(start)};width:${pct(FROM + dur)};--i:${k++}` }, h("span", name))))))),
-        h("div.poster-now-line", { style: `--at:${((NOW - FROM) / (TO - FROM)).toFixed(4)}` }, h("span.num", "8:10 PM")))),
+  return h("figure.nb", { "data-reveal": "", "aria-label": "Saturday night at the sample restaurant: twelve tables from 5 to 11 PM, seven parties seated, Hannah running 15 minutes late, and the time now, 8:10 PM" },
+    h("div.nb-sheet", { "aria-hidden": "true" },
+      h("ol.nb-hours", [17, 18, 19, 20, 21, 22].map((t) => h("li", { style: `--p:${at(t)}` }, h("b", `${t - 12}`), h("small", "PM")))),
+      h("ol.nb-tables", bars.map((lane, i) => h("li.nb-table",
+        h("span.nb-n", `${i + 1}`),
+        h("div.nb-track", lane.map(([start, dur, name, state]) =>
+          h("span.nb-bar", { class: state, style: `--s:${at(start)};--d:${(dur / (TO - FROM)).toFixed(4)};--i:${k++}` }, h("span", name))))))),
+      h("div.nb-now", { style: `--at:${at(NOW)}` }, h("span", "8:10", h("small", " PM")))),
   );
 }
 

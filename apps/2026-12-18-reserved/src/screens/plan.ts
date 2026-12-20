@@ -50,7 +50,7 @@ export function timeline(r: Restaurant, rows: PlanRow[], span: [number, number],
           h("span.sr-only", `${clock(b.start, tz)}, `),
           h("span.bar-name", x.name),
           h("span.sr-only", `, ${b.party} people, ${tableName(b.table)}, ${x.ghost ? "not saved yet" : b.coming && b.state === "booked" ? "Confirmed" : STATE_WORDS[b.state]}${late ? `, running ${b.late} minutes late` : ""}${x.messages ? ", has a message" : ""}`),
-          h("span.bar-meta", { "aria-hidden": "true" }, `${b.party}${late ? ` · ${b.late} min late` : ""}${x.messages ? " · ✉" : ""}`));
+          h("span.bar-meta", { "aria-hidden": "true" }, `${b.party}${late ? ` · ${b.late} min late` : ""}`, x.messages ? [" · ", noteMark()] : null));
           return bar;
         }),
       ),
@@ -133,3 +133,9 @@ export function tablesPicture(tables: number[]): SVGSVGElement {
 
 export const graceText = (b: Booking, tz: string) => `held until ${clock(b.start + GRACE + b.late * 60, tz)}`;
 export const minuteOf = (ts: number, tz: string) => local(ts, tz).minute;
+
+/** A drawn speech mark for "has messages", at the set stroke weight, in place of a glyph. */
+function noteMark() {
+  return s("svg", { class: "note-mark", viewBox: "0 0 16 16", width: "13", height: "13" },
+    s("path", { d: "M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z", fill: "none", stroke: "currentColor", "stroke-width": "1.5", "stroke-linejoin": "round" }));
+}
