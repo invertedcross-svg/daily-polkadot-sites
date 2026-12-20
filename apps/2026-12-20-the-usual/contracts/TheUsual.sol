@@ -116,7 +116,7 @@ contract TheUsual {
 
     mapping(uint32 => Bakery) internal bakeries;
     mapping(uint32 => Item[6]) internal menus;
-    mapping(uint32 => mapping(uint32 => Week)) internal weeks; // bakery => week index
+    mapping(uint32 => mapping(uint32 => Week)) internal bakes; // bakery => week index
     mapping(uint32 => uint32[]) internal usualsAt; // bakery => usual ids
     mapping(address => uint32[]) internal usualsBy; // regular => usual ids
     mapping(uint32 => Usual) internal usuals;
@@ -210,7 +210,7 @@ contract TheUsual {
         Bakery storage b = _baker(bakery);
         if (block.timestamp >= pickupEnd(bakery, week)) revert PastWeek();
         if (spares.length != b.itemCount) revert BadMenu();
-        Week storage w = weeks[bakery][week];
+        Week storage w = bakes[bakery][week];
         for (uint8 i = 0; i < spares.length; i++) {
             if (spares[i] > 999 || spares[i] < w.sparesSold[i]) revert BadMenu();
             w.spares[i] = spares[i];
@@ -273,7 +273,7 @@ contract TheUsual {
         _bakery(bakery);
         if (block.timestamp < cutoff(bakery, week)) revert TooEarly();
         if (block.timestamp >= pickupEnd(bakery, week)) revert PastWeek();
-        Week storage w = weeks[bakery][week];
+        Week storage w = bakes[bakery][week];
         if (w.cancelled) revert WeekOff();
         if (ids.length > MAX_RUN) revert BadOrder();
         for (uint256 i = 0; i < ids.length; i++) {
@@ -285,7 +285,7 @@ contract TheUsual {
     function buySpares(uint32 bakery, uint32 week, uint8[] calldata qty) external {
         Bakery storage b = _bakery(bakery);
         if (block.timestamp >= pickupEnd(bakery, week)) revert PastWeek();
-        Week storage w = weeks[bakery][week];
+        Week storage w = bakes[bakery][week];
         if (w.cancelled) revert WeekOff();
         uint8[6] memory q = _order(b, qty, 1);
         uint256 cost = _cost(bakery, q);
@@ -308,7 +308,7 @@ contract TheUsual {
 
     function markBaked(uint32 bakery, uint32 week) external {
         _baker(bakery);
-        Week storage w = weeks[bakery][week];
+        Week storage w = bakes[bakery][week];
         if (w.cancelled) revert WeekOff();
         if (w.baked) revert AlreadyBaked();
         if (block.timestamp < cutoff(bakery, week)) revert TooEarly();
@@ -320,7 +320,7 @@ contract TheUsual {
     /// Calls a week off, before it's marked baked. Everything paid for it can be taken back.
     function cancelWeek(uint32 bakery, uint32 week) external {
         _baker(bakery);
-        Week storage w = weeks[bakery][week];
+        Week storage w = bakes[bakery][week];
         if (w.baked) revert AlreadyBaked();
         if (w.cancelled) revert WeekOff();
         if (block.timestamp >= pickupEnd(bakery, week)) revert PastWeek();
@@ -342,7 +342,7 @@ contract TheUsual {
     /// The baker collects a baked week's money once its pickup window has ended.
     function collect(uint32 bakery, uint32 week) external {
         Bakery storage b = _baker(bakery);
-        Week storage w = weeks[bakery][week];
+        Week storage w = bakes[bakery][week];
         if (!w.baked) revert NotBaked();
         if (block.timestamp < pickupEnd(bakery, week)) revert NotYet();
         if (w.paidOut) revert AlreadyPaidOut();
@@ -356,7 +356,7 @@ contract TheUsual {
     /// never marked baked before its pickup ended: their standing orders' payments and their spares.
     function refund(uint32 bakery, uint32 week) external {
         _bakery(bakery);
-        Week storage w = weeks[bakery][week];
+        Week storage w = bakes[bakery][week];
         bool off = w.cancelled || (!w.baked && block.timestamp >= pickupEnd(bakery, week));
         if (!off) revert NotYet();
         if (refunded[bakery][week][msg.sender]) revert NothingToRefund();
@@ -401,7 +401,7 @@ contract TheUsual {
     }
 
     function sparesOf(uint32 bakery, uint32 week, uint8 item) public view returns (uint16) {
-        Week storage w = weeks[bakery][week];
+        Week storage w = bakes[bakery][week];
         return w.sparesSet ? w.spares[item] : menus[bakery][item].spares;
     }
 
@@ -416,7 +416,7 @@ contract TheUsual {
     }
 
     function getWeek(uint32 bakery, uint32 week) external view returns (Week memory w) {
-        w = weeks[bakery][week];
+        w = bakes[bakery][week];
         for (uint8 i = 0; i < MAX_ITEMS; i++) w.spares[i] = sparesOf(bakery, week, i);
     }
 
