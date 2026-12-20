@@ -4,6 +4,92 @@ The builder's evidence, then the independent reviewers' verdicts, newest first. 
 
 ## Independent review
 
+### Round 2, 20 Dec 2026 (fresh reviewer, general-purpose subagent with the final review prompt, after the design round 3 fixes; judged from the CI screenshots because the cloud computer can't open paseo.li; headings demoted to fit this file, words as written)
+
+Judged from the CI screenshots in `/home/user/review3/`, the README and its hero shots, the reference apps' App Store pages, and the source. The live site (`the-usual-dec20.paseo.li`) was refused by this session's network proxy, so I couldn't open it. There is no in-app proof (`proof/` does not exist).
+
+#### Step 1: first impression, before reading the builder's notes
+
+**What it's for.** A standing weekly order at a small home bakery. A regular sets "1 country loaf, up to $12 a week" once. It buys itself every Thursday at 8 pm unless they skip it. The baker gets a final, paid count with the dough worked out. The headline, "A standing order for your Saturday loaf.", and the kraft punch card under it get this across in about five seconds.
+
+**Who would use it.** Regulars of a porch microbakery, and the baker who runs it. The README is specific (Ines, Somerville, about 40 regulars, a form plus Venmo today), and it reads like a real problem rather than one picked to fit a chain.
+
+**Would I?** As a regular, yes, if my baker were on it. That condition is the catch. The baker has to adopt it first, but the home page speaks to the regular. Its only primary button is "Watch a week at Small Hours". "Set up my bakery" sits about 2,300 px down the phone page, inside the black "What Ines bakes" panel.
+
+**The first thing that looks worse than the reference apps** is the regular's own bakery page (demo-wednesday, phone). On an 844 px viewport, the first screen holds:
+- the header
+- a grey "Sample week" bar
+- a full-bleed photo banner of the bakery
+- the kraft card
+
+The status ("On for Saturday.") starts at about 750 px, and the one action, "Skip this week", sits below the fold. Starbucks and Misfits show the item and its button on the first screen.
+
+The heaviest things on that page are the three black "+ Add" pills under "Spares this week". The upsell outweighs the pale tan "Skip this week" button, which is the page's actual job, so the hierarchy is inverted.
+
+The crumb photos inside the punched holes also read as muddy orange blobs at phone size. They look like seven different blurry textures, not one loaf showing through.
+
+#### Step 3: gates, owner's points, toy tests
+
+**Gate 4, phone first: fail.** The art direction is the series' most distinctive so far (kraft card, Young Serif, Courier receipts), but the key phone screens don't hold up next to the references:
+- **Regular's page (demo-wednesday, demo-thursday):** the main action is below the fold. The photo banner (~220 px) and the demo bar (~110 px) push it down. The allowance line ("covers 6 more weeks ($72)") and "Top up" come after seven identical receipt rows and the spares list.
+- **Baker's bake page (demo-bake, 4,482 px tall; demo-saturday, 4,357 px):** a column of heavy cards. A tan "Dough" box, a tan "Menu" box, a black "Your regulars' link" card with a dashed inner box (a card in a card), then 32 tan ticket tiles.
+- **Saturday morning:** the job is ticking bags, but "Pickup, 1 of 32 bags collected" starts about 2,500 px down. Ines has to scroll past the count, the "To bake" bars, the link card, the dough plan and the menu, none of which matters at the porch.
+- **Craft:** on demo-saturday the "GIVEN" stamp sits on top of Mira's "1 country loaf" and hides the words.
+- **Thumb reach:** the bake page's "Out of the oven" is in reach (about y=590). The sticky "Start my usual" on demo-sam-join is good.
+
+**Gate 5, chat in the app: fail.** There is no proof; `REVIEW.md` "In-app proof" says "Not yet proven". The code shows real work: the worker in `src/worker/bot.ts` registers a room per bakery per regular and a bake-list room per baker, and handles numbered replies and "spare 1 rye". But it is text-only with numbered options, and no buttons. On the site, chat appears only as a black aside ("Your room in Chats… Reply 1 to skip a week") and a home section ("It lives in Chats"). Nothing shows a single real message.
+
+**Gate 6, explained: pass, with nits.**
+- **What works:** the headline, the card and "What changes" explain it in ten seconds. The README's "Why it's useful" is concrete and sourced. All three hero shots are the real product.
+- **Wednesday hero:** `wednesday-phone.png` has an empty cream strip at the top where the header was hidden.
+- **Thursday hero:** `thursday-phone.png` starts mid-page on the card, with no bakery name or context.
+- **Honest limit missing:** PRODUCT.md promises the first screen says "Your regulars need the Polkadot app". Neither the home page nor the README's first screen says it. The only hint is the footer's "runs on Paseo… test CASH".
+
+**Owner's Fair Shake points**
+
+| Point | Fixed? | Why |
+|---|---|---|
+| UI on mobile | Partly, not enough | Far better than a template, but the regular's main action is below the fold, the bake page is a stack of tan boxes, and the pickup list is buried. |
+| Real purpose | Yes | A recurring weekly job with a clear "without it" story. |
+| Chat integration | No | No proof. Text-only rooms in code. Described on the site, never shown. |
+| Hero screenshots | Yes | Real product. Two crops are careless (blank strip; no context). |
+| Why it's useful | Yes | The README's "Why it's useful", with sourced complaints. |
+| Creativity | Yes | The punch card, with a hole cut through to the bread for each bought week and a stamp for a skip, is a new idea for this series. The giant "57" is a more familiar device. |
+
+**Toy tests (RECIPE.md, "The bar, made concrete")**
+
+| # | Test | Result |
+|---|---|---|
+| 1 | Contract is a database | Pass. `TheUsual.sol` pulls CASH per week via `transferFrom` under a weekly cap and allowance, holds it, and runs collect and refund. |
+| 2 | One person alone | Pass. Baker, regulars and a spare-buyer all act. |
+| 3 | Polkadot part is a token | Pass. `Assets.approve_transfer` is batched with `join` in `Utility.batch_all` (`src/chain/paseo.ts:346-357`), and the contract enforces the cap. The statement-store "I'm at the door" is the thinnest piece, and it is untested between phones. |
+| 4 | Demo is the product | Borderline pass. Real routes exist (`#b=`, `#bake=`, `#new`, `#mine`) and there is a smoke week on Paseo. But nobody has run the real flow in the app, the home page's only primary button is the demo, and outside the app `#new` lets a stranger fill the whole form before a toast says it can't be sent. The only warning is a small "Viewing only" label in the header. |
+| 5 | No hard part | Pass. Dough plan with fast-check properties, 44 Foundry tests including `testFuzz_neverAboveCap`. |
+| 6 | Nobody comes back | Pass. The weekly cutoff and receipt. |
+| 7 | Looks like a template | Pass. The desktop is a real two-column layout, not the phone stretched. |
+| 8 | Ignores the app | **Fail on evidence.** Rooms, notifications (`worker/main.ts:151`) and theme-following are in code, but none of it has been shown working inside the app. |
+
+#### Step 4: scores
+
+| Criterion | Score | Evidence |
+|---|---|---|
+| Product clarity | 4 | The headline and punch card explain the product in seconds, and the README's why and how are concrete. Losing points: the baker, who must adopt first, is buried on the home page, and the "needs the Polkadot app with CASH" limit isn't up front. |
+| Visual craft | 3 | Distinctive kraft-and-receipt art direction, good in dark mode too. But: muddy crumb photos in the holes; a wall of tan boxes and 32 tan tiles on the bake page; the "GIVEN" stamp covering text; a blank strip on the Wednesday hero; black "+ Add" pills outweighing the primary action. |
+| Interaction quality | 3 | Good: the skip sheet (clear words, Not now / Skip this week), the stepper, the sticky "Start my usual". Weak: the regular's key action is below the fold; the pickup list is ~2,500 px down on Saturday; "Cancel this week's bake" sits right under "Out of the oven". |
+| Accessibility | 3 | Real effort: an sr-only list beside the card, `aria-live` status, a stepper with `role="spinbutton"` and value text, radio groups, a labelled close button. Against that: small Courier text on tan throughout, the amber "Not bought: Leo" line, and dim inactive tabs in the dark demo bar, all unverified for contrast. |
+| Performance | 3 | AVIF/WebP at 640/1024/1600 and the chain client loaded after first paint are sound. No measured evidence: "Polish" says "To be written after the live review", and the bake page is very long. |
+| Robustness | 3 | Strong on contract and domain: custom errors, no admin, bounded runs, fuzz and property tests, and a clear broken-link screen. But every host surface (rooms, approvals, notifications, statements, a real allowance) is listed as untested. |
+| Depth of Polkadot use | 4 | Contract-held weekly mandate, CASH allowance batched with `join`, escrow until pickup with self-refund, statement store for the door, plus the chat worker. These are load-bearing, and they all sit on the core flow. |
+| App integration | 2 | A worker with rooms and numbered text replies exists, but there is no proof and no buttons. On the site, chat appears only as described text. |
+
+#### Step 5: the three changes that would most improve it
+
+1. **Prove the chat, and make it the flow.** Run the worker in the Polkadot app and capture a regular's room: the Thursday receipt, "Reply 1 to skip", and a skip confirmed. Capture the baker's room too: orders closed, reply 1 to buy every usual, the final list. Save them as `proof/app-chat.*`, use real action buttons where the host supports them, and put one captured room in the README hero row and on the home page in place of the "It lives in Chats" paragraph.
+2. **Rebuild the regular's page around the one decision.** Above the fold, show "On for Saturday" with "Skip this week" as the primary button and the allowance line beside it. Shrink or drop the photo banner and the demo bar on phone. Demote "+ Add" spares to quiet secondary buttons, and fold the receipts to the last two with "See all".
+3. **Make the baker's page follow the week.** On Thursday, lead with the count and the run. On Saturday, the pickup list comes first, with "at the door" lifted to the top, and the dough and menu move behind tabs or a "Plan" section. Replace the 32 tan tiles with a compact tickable list, fix the "GIVEN" stamp so it never covers the order, and give bakers their own first-screen entry on the home page ("I bake: set up my bakery").
+
+Verdict: not yet: gate 4 (phone first), gate 5 (no in-app chat proof), toy test 8 (app use not shown), visual craft 3, interaction quality 3, accessibility 3, performance 3, robustness 3, app integration 2
+
 ### Round 1, 20 Dec 2026 (fresh reviewer, general-purpose subagent with the final review prompt; judged from the CI screenshots because the cloud computer can't open paseo.li; headings demoted to fit this file, words as written)
 
 (Method: I only read files. To see the tall full-page captures at full size I saved crops to /tmp/rv/. Nothing in the repo was touched.)
@@ -99,6 +185,135 @@ Other things I noticed in the first pass:
 Verdict: not yet: gate 4 (phone first) fails, gate 5 (no in-app chat proof) fails, toy tests 4 and 8 not shown to pass, and visual craft (2), app integration (2), interaction quality (3), accessibility (3), performance (3), robustness (3) and depth of Polkadot use (3) are under 4.
 
 ## Design review
+
+### Round 3, 20 Dec 2026 (fresh reviewer, failed; after the round 2 fixes; the last of the three rounds RECIPE.md allows; judged from the CI screenshots and filmstrips; headings demoted, words as written)
+
+Reviewed from the CI captures in `/home/user/review3/`. The live site (https://the-usual-dec20.paseo.li) could not be reached: the proxy refused the connection, so I couldn't test the punch by hand.
+
+#### Step 1: First impression (before reading the team's notes)
+
+**The idea in one sentence:** a bakery's kraft punch card, where each punched hole is a Saturday your standing order bought, and the bread shows through the hole.
+
+**Template or another product?** The punch card itself is not a template. It is the one thing on the site that could only belong to this product. Everything around it reads as the daily-site kit in warm colours:
+- On desktop, home opens on a text-left, object-right hero.
+- Below that comes a three-column "What changes" with a bold lead-in on each item.
+- Then a four-column "How a week goes".
+- Then a rounded photo-and-dark-panel split with a big number.
+- It ends on a heading, a paragraph and a link.
+
+Cover the card with your hand and you could swap the logo with any earlier cream-and-serif daily site.
+
+**Single weakest screen:** the baker console on a phone (`demo-bake-phone-*`, 4,482px tall). It is a stack of rounded panels:
+- a white panel holding "Out of the oven";
+- a black panel for "Your regulars' link";
+- a kraft panel for "Dough", set mostly in 13px typewriter;
+- a kraft panel for "Menu";
+- then 32 identical kraft "bag tickets" in a two-column grid that runs for about 2,000px.
+
+The design brief says "Never a dashboard", and this is a dashboard of panels. The bag-ticket idea (a perforated top edge, a red GIVEN stamp) is good, but 32 identical copies of it turn into a wall. The desktop version (`demo-bake-desktop-dark`) is a two-column grid of panels with a 5-up ticket grid. It reads as an admin template.
+
+**What would a designer screenshot and send to a friend?** As built, nothing. The idea of the card might get sent ("the standing order as a loyalty card"). The execution would not, for three reasons:
+- The holes don't read as holes punched through paper to a loaf. They are flat discs of heavily magnified, oversaturated crust. At 14 Nov, 21 Nov and 19 Dec the pink-red marbling reads as salami or cured meat, not bread (`home-desktop-light`, zoomed).
+- The photo under the card leaks out as a 1 to 2px fringe of crust colour along the card's right and bottom edges (`demo-wednesday-desktop-light` around x 590, y 760 to 890; `demo-wednesday-phone-light` under the card at y about 745). That gives away the trick.
+- The "57" over the dark crumb is the closest to a shareable moment. It is the standard big-number-over-a-dark-photo move, and on home it sits in a rounded split card rather than full-bleed.
+
+Safe, with one good idea that isn't carried far enough: by section 2.6, this fails.
+
+#### Step 2: Does it deliver the team's intent?
+
+- **"The bold move: the photo is only ever seen through the holes … after eight Saturdays you see the whole loaf."** Not delivered. Eight roughly 70px holes on a 400 by 300 card show about a fifth of the underlay, and each hole is magnified so far that no two of them add up to one loaf. A full card does not "reveal the whole loaf". It shows eight unrelated textures. The idea needs the loaf registered behind the whole card at a scale where four holes already suggest its outline.
+- **"Bought holes are drawn as die-cuts with the paper's shadow inside."** Zoomed in, there is no visible inner shadow, no paper thickness and no paper grain. The holes are circles filled with a photo on a flat tan rectangle with an inset hairline. Nothing about it is physical.
+- **"Composition: on the phone the card is the hero, edge to edge."** Partly. The card sits inside a full-width kraft band with its own rounded inner frame and rule. On the phone this reads as a card inside a card (`home-phone-light`, y 255 to 545). On desktop the card is a modest 490px object in the right column. It is not the hero.
+- **"The week is a ticket that prints from under the card."** On screen it is a dashed rule followed by a headline ("On for Saturday."). Nothing reads as a ticket.
+- **"Spares are a kraft shelf."** They are a ruled list with black "+ Add" pills. That is fine, but it is not a shelf.
+- **"The page head follows the time of day."** Delivered: the angled loaf in daylight on Wednesday, the dark crumb on Thursday night. This is a good, quiet touch.
+- **Pickup tickets that take a red stamp.** Delivered (`demo-saturday`, Mira's ticket stamped GIVEN). Good in itself, wasted inside a 32-tile grid.
+- **Courier Prime for "what the contract wrote".** It is a sound idea, but at 12 to 13px on kraft it reads as the browser's default Courier, not a chosen typewriter face.
+- **Imagery: "one shoot, one grade".** Same photographer, yes. The grade is not unified:
+  - The holes push pink and red.
+  - The home band's halved loaf is bright daylight on an orange board, ungraded.
+  - The halved loaf's crop shows a white triangle of the source in its top-left corner (`home-desktop-light` and `home-desktop-dark` at about 78, 1040; `home-phone` at the top of the photo band).
+- **Motion table.** The filmstrips confirm several entries:
+  - the staggered entrance;
+  - slots appearing in reading order;
+  - the count rolling 5 → 37 → 52 → 57 on the bake band;
+  - home playing a punch on 26 Dec at about 2s.
+
+  These are competent. In the frames, though, the punch reads as a disc fading in. I can't see a paper disc dropping out, and the receipt doesn't visibly print.
+
+#### Step 3: Hard fails (section 6)
+
+1. **Banned first screen, or 30+ words above the fold on a phone: yes (word count).** The banned eyebrow, paragraph and two-pill pattern is not there. Within the first 844px of `home-phone-light`, though, there are:
+   - "A standing order for your Saturday loaf." (7 words)
+   - "Small Hours Bakery" (3)
+   - "Mira · 1 country loaf · up to $12" (7)
+   - "Each hole is a Saturday it bought." (7)
+   - "Watch a week at Small Hours" (6)
+   - "What changes" (2)
+   - "No weekly form, no payment app. Your loaf is" (9)
+
+   That is 41 words before counting the eight dates, "skip", "Thu 8 pm" and the navigation. The team's "18 words" claim doesn't survive the screenshot, because the next section starts inside the first viewport.
+2. **No photography or illustration: no.** There are three Pexels photos by one photographer.
+3. **Nothing animates on load or on the main interaction: no.** The filmstrips show a staggered entrance, slot-by-slot reveal and a count roll.
+4. **A value section of equal bordered cards: no.** "What changes" is three rule-topped columns without borders. It still uses the bold-first-sentence template pattern; see 8.
+5. **One accent on cream: no, narrowly.** The kraft ramp, the char band and the photos lift it. Still, every regular-side screen in light mode is flour, kraft and one oven red. In dark mode the char band, the page's one planned dark moment, disappears into the black ground (`home-desktop-dark`, `home-phone-dark`).
+6. **Stock photos that don't belong together, or a sliver crop: no, with defects.** It is one shoot. The defects:
+   - the halved-loaf crop shows the source's white corner;
+   - the hole crops are magnified past recognition;
+   - the underlay leaks a sliver around the card edge.
+7. **A screen I'd call a template: yes.**
+   - **Home below the hero, phone and desktop:** "What changes" (bold lead-ins), "How a week goes" (four equal timeline columns), a rounded image-and-dark-panel split with a big stat and two buttons, then "It lives in Chats" (heading, paragraph, link). This is the landing-page kit.
+   - **Broken link (`broken-link-phone-light`):** a rounded photo, a three-line headline, a paragraph and a filled button beside a text link. This is the stock error page.
+   - **Baker console on desktop:** a two-column panel dashboard.
+8. **Stock AI design habits: yes.**
+   - **Home, "What changes": "No weekly form, no payment app."** This is the "no X, no Y" negation beat, set as a bold lead-in. Its siblings "**Away this week?** Skip it…" and "**Your baker bakes to a real number.** The list…" complete the bold-first-sentence value list the standard calls the template look.
+   - **Home hero: "A standing order for your Saturday loaf." / "Each hole is a Saturday it bought."** This is a headline followed by a second headline-sized line in the same display face (about 32px on desktop), so it reads as a two-beat headline.
+   - **Bake band (`demo-bake`, `demo-saturday`, phone and desktop): "Small Hours Bakery" set small above "57".** This is a label sitting over the hero figure, the eyebrow habit in another position.
+   - **What passes:** the GIVEN stamp in spaced capitals has a stated, subject-based reason (the rubber stamp in the art direction), so I accept it. There are no em dashes, glow, glass, tilted device or filler furniture. The Young Serif and Instrument Sans pairing comes with a reason from the subject (a bakery's painted window), so I don't count it.
+
+#### Step 4: Scores
+
+| Design criterion | Score | Evidence |
+|---|---|---|
+| Concept and art direction | 3 | The punch card is a real idea drawn from the subject. It lives in one component, and the screens around it (home's lower half, the baker console, the broken link) carry none of it. |
+| Composition and layout | 2 | The desktop home is a text-left, card-right split followed by 3-up and 4-up columns and a rounded split card, with no full-bleed moment on desktop. The phone baker console is a five-panel stack plus a 32-tile grid. `demo-wednesday-desktop` leaves a 400px-tall empty right column beside the receipts. |
+| Typography | 3 | Young Serif has warmth and character, and the receipts set in Courier Prime are a sound idea. The desktop h1 is about 60px against a 17px body (under 4×). "Each hole is a Saturday it bought." competes at near-headline size. The typewriter at 12 to 13px reads as default Courier. Figure styles are mixed: Young Serif "31" next to Instrument Sans "· 2 spare". |
+| Colour and tone | 3 | The flour, kraft, char and oven ramps exist. Light mode still reads as cream, tan and one red. In dark mode the char band disappears into the ground, and the accent becomes a salmon pill with dark-red text ("Watch a week", "Out of the oven") that looks cheap. |
+| Imagery | 2 | It is one shoot. The holes are magnified, oversaturated crust that reads as cured meat. The home band's halved loaf is ungraded daylight with the source's white corner showing. The underlay leaks around the card edge. Three photos are repeated on every screen. |
+| Motion | 3 | There is a staggered entrance, slots in reading order, the 57 count roll and a punch on home. They are competent fades and rises. In the frames the punch is a disc fading in, not a moment with weight, and I couldn't verify the punch live. |
+| Craft and polish | 2 | Defects: the photo fringe around the punch card (desktop and phone), the card-in-band double frame on the phone, the skip sheet as a generic key-value table ("Week / Usual"), 32 identical tickets, default-looking round stepper buttons in "Pick your usual", and the salmon accent in dark mode. |
+| Distinctiveness | 3 | The bold move exists but doesn't land: the card never reads as paper punched through to one loaf. Outside the card, the site could trade logos with an earlier daily site. |
+
+#### Step 5: The five changes that would most improve it, in order
+
+1. **Make the punch card a physical object, and make the reveal true.**
+   - Register one loaf-top photograph behind the whole card: one background box the size of the card, every hole a window into the same image, at a scale where the loaf's round outline spans the card. Four bought holes should already suggest a loaf, and eight should show it.
+   - Grade the underlay down to the shoot's natural crust browns (lower chroma, a slight warm duotone) so no hole reads as meat.
+   - Draw each bought hole as a die-cut: a 1px darker paper edge, an inner shadow on the top-left rim, and subtle kraft paper grain on the card (an SVG noise texture at about 6%).
+   - Clip the underlay inside the card's radius with `overflow: clip` on the card, or inset the underlay 2px, to kill the fringe.
+   - Remove the inner framed rectangle on the phone so the card is one sheet, not a card inside a band.
+2. **Recompose the first screen around the card at full scale, within 30 words.**
+   - On the phone: the headline, then the card filling the width, then one button, and nothing else before the fold. Move "Each hole is a Saturday it bought." onto the card as its printed footer line in Courier Prime, and push "What changes" fully below the fold.
+   - On desktop: drop the text-left, card-right split. Set the headline at 88 to 104px, and make the card a 720px-plus object breaking the grid to the right edge or centred under the headline.
+3. **Replace home's lower half with the product telling the week.**
+   - Delete the "What changes" bold-lead list.
+   - Turn "How a week goes" into a scroll-driven sequence on the real card: Wednesday (dashed ring) → Thursday 8 pm (the punch, the receipt prints) → Saturday 9 to 11 (the "out of the oven" note). One sticky card, captions changing beside it, instead of four equal columns.
+   - Make the baker band full-bleed, edge to edge, with the dark-graded crumb behind the 57, as on the baker console, instead of a rounded split with an ungraded daylight photo.
+   - Give dark mode its own lit surface for that band so it doesn't vanish.
+   - Give the broken-link page the card, with a torn or unpunched state, instead of the stock photo-headline-buttons error layout.
+4. **Make the baker console a bake sheet, not a panel stack.**
+   - Remove the white panel around "Out of the oven" and put that action in the sticky bottom bar.
+   - Set "Dough" and "Menu" as one ruled bake sheet on the flour ground: hairlines, tabular figures, the typewriter at 14px or more, no rounded kraft boxes.
+   - Make pickup a compact checklist: a name, the bag's contents and a tick column, three or four per row on desktop. Keep the kraft ticket with its GIVEN stamp only as the moment a bag is handed over.
+   - Drop the small "Small Hours Bakery" label over the 57. Fold the bakery's name into the sentence under the number.
+5. **Give the signature punch weight, and fix the defaults.**
+   - Build the punch as specified and make it visible: the card dips 2px, the paper disc pops out and falls below the card's edge with rotation, the hole opens, and the receipt line prints from a slot under the card, line by line, in Courier Prime.
+   - Re-tune dark mode's accent to a deeper oven red with flour-white text instead of salmon with dark-red text.
+   - Unify figures (tabular lining in both faces for counts and prices).
+   - Redesign the skip sheet as a small receipt (the week's slot drawn with a "skip" stamp) rather than a key-value table.
+   - Draw the steppers in the card's ink style.
+
+Verdict: fail: hard fail 1 (41 words above the fold on the home phone screen), hard fail 7 (home below the hero, the broken-link page and the desktop baker console read as templates), hard fail 8 ("No weekly form, no payment app." and the bold-lead value list, the two-beat hero headline, and the label over "57"); criteria under 4: concept and art direction 3, composition and layout 2, typography 3, colour and tone 3, imagery 2, motion 3, craft and polish 2, distinctiveness 3.
 
 ### Round 2, 20 Dec 2026 (fresh reviewer, failed; after the round 1 fixes; judged from the CI screenshots and filmstrips; headings demoted, words as written)
 
