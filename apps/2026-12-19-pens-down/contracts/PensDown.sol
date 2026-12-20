@@ -63,6 +63,7 @@ contract PensDown {
         uint8 players;
         uint16 score;
         uint256 paid;
+        bool paper; // playing on paper: the host paid its entry in and marks it by hand
     }
 
     struct Sheet {
@@ -156,9 +157,25 @@ contract PensDown {
         if (q.teamCount >= MAX_TEAMS) revert Full();
         uint256 paid = uint256(q.entryPerHead) * players;
         q.pot += paid;
-        teamsOf[id].push(Team(msg.sender, teamName, players, 0, paid));
+        teamsOf[id].push(Team(msg.sender, teamName, players, 0, paid, false));
         q.teamCount += 1;
         teamOf[id][msg.sender] = q.teamCount;
+        if (paid > 0) _pull(paid);
+        emit Joined(id, msg.sender, teamName, players, paid);
+    }
+
+    /// A team playing on paper, without the Polkadot app. The host pays its entry in (taking the
+    /// team's cash at the door) and marks its sheet by hand; anything it wins is owed to the host,
+    /// who hands it over. Same deadline as joining.
+    function joinPaper(uint256 id, bytes32 teamName, uint8 players) external {
+        Quiz storage q = _hosted(id);
+        if (_sealed(q) > 0 || block.timestamp > q.finishBy) revert TooLate();
+        if (players == 0 || players > MAX_PLAYERS) revert BadSize();
+        if (q.teamCount >= MAX_TEAMS) revert Full();
+        uint256 paid = uint256(q.entryPerHead) * players;
+        q.pot += paid;
+        teamsOf[id].push(Team(msg.sender, teamName, players, 0, paid, true));
+        q.teamCount += 1;
         if (paid > 0) _pull(paid);
         emit Joined(id, msg.sender, teamName, players, paid);
     }
@@ -292,6 +309,15 @@ contract PensDown {
         return masksOf[id][round];
     }
 
+    /// Which teams play on paper, in join order.
+    function paperTeams(uint256 id) external view returns (bool[] memory paper) {
+        Team[] storage t = teamsOf[id];
+        paper = new bool[](t.length);
+        for (uint256 i; i < t.length; i++) {
+            paper[i] = t[i].paper;
+        }
+    }
+
     /// Which teams have handed in a sheet for a round, in join order.
     function sheetsIn(uint256 id, uint8 round) external view returns (bool[] memory got) {
         uint256 n = teamsOf[id].length;
@@ -326,7 +352,7 @@ contract PensDown {
 
     function _score(uint256 id, uint8 round, uint8 i, uint16 m, uint8 questions) internal {
         if (m >> questions != 0) revert BadMask();
-        if (m != 0 && sheets[id][round][i].data.length == 0) revert NoSheet();
+        if (m != 0 && !teamsOf[id][i].paper && sheets[id][round][i].data.length == 0) revert NoSheet();
         teamsOf[id][i].score += _popcount(m);
     }
 

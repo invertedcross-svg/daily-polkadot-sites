@@ -1281,4 +1281,88 @@ contract PensDownTest is Test {
         }
         assertEq(cash.balanceOf(address(p)), 0);
     }
+
+    // ------------------------------------------------------------------ paper teams
+
+    function _hostCash() internal {
+        cash.mint(host, START);
+        vm.prank(host);
+        cash.approve(address(p), type(uint256).max);
+    }
+
+    function test_paper_hostPaysEntryAndTeamIsListed() public {
+        _hostCash();
+        uint256 id = _default();
+        _join(id, 0, 4);
+        vm.prank(host);
+        p.joinPaper(id, "Paper Lions", 3);
+        assertEq(cash.balanceOf(host), START - 15 * D);
+        (address[] memory who,, uint8[] memory players,) = p.getTeams(id);
+        assertEq(who.length, 2);
+        assertEq(who[1], host);
+        assertEq(players[1], 3);
+        bool[] memory paper = p.paperTeams(id);
+        assertFalse(paper[0]);
+        assertTrue(paper[1]);
+        assertEq(p.getQuiz(id).pot, 35 * D);
+        assertEq(p.teamOf(id, host), 0);
+    }
+
+    function test_paper_onlyHost() public {
+        uint256 id = _default();
+        vm.prank(teams[0]);
+        vm.expectRevert(PensDown.NotHost.selector);
+        p.joinPaper(id, "Paper", 2);
+    }
+
+    function test_paper_tooLateAfterPensDown() public {
+        _hostCash();
+        uint256 id = _default();
+        _join(id, 0, 2);
+        _open(id);
+        _down(id);
+        vm.prank(host);
+        vm.expectRevert(PensDown.TooLate.selector);
+        p.joinPaper(id, "Paper", 2);
+    }
+
+    function test_paper_badSizeAndFull() public {
+        _hostCash();
+        uint256 id = _default();
+        vm.prank(host);
+        vm.expectRevert(PensDown.BadSize.selector);
+        p.joinPaper(id, "Paper", 0);
+        for (uint256 i; i < 24; i++) _join(id, i, 1);
+        vm.prank(host);
+        vm.expectRevert(PensDown.Full.selector);
+        p.joinPaper(id, "Paper", 1);
+    }
+
+    function test_paper_markedWithoutSheetAndWinningsOwedToHost() public {
+        _hostCash();
+        uint256 id = _create(uint64(5 * D), 1, 10, _split(10000, 0, 0));
+        _join(id, 0, 2);
+        vm.prank(host);
+        p.joinPaper(id, "Paper", 2);
+        _open(id);
+        _hand(id, 1, 0);
+        _down(id);
+        _mark(id, 1, _m(uint16(1), uint16(7)));
+        (,,, uint16[] memory scores) = p.getTeams(id);
+        assertEq(scores[1], 3);
+        vm.prank(host);
+        p.finish(id);
+        assertEq(p.owed(host), 20 * D);
+        assertEq(p.owed(teams[0]), 0);
+    }
+
+    function test_paper_refundOnCancelGoesToHost() public {
+        _hostCash();
+        uint256 id = _default();
+        vm.prank(host);
+        p.joinPaper(id, "Paper", 2);
+        vm.prank(host);
+        p.cancel(id);
+        assertEq(p.owed(host), 10 * D);
+    }
 }

@@ -2,7 +2,7 @@
 
 ## Pitch
 
-**Headline.** A weekly pub quiz run from one phone per team. Each team writes its answers on its phone (or in the quiz's room in the Polkadot app's Chats), sealed so the next table can't read them. The host's "pens down" locks every sheet at once, the host marks a question by tapping each group of matching answers instead of reading twelve sheets, the scores land on every phone, and the pot the teams paid in goes to the winners before they've finished their drinks.
+**Headline.** Mark a pub quiz round in a minute instead of ten. Each team writes its answers on one phone; when the host says "pens down", every sheet locks at once and the whole round arrives already grouped: all seven spellings of "Ulaanbaatar" in one pile, "Beijing" in another. The host taps the right piles, and every table sees its score and its ticks on its own phone seconds later. The entry pot is paid in from the Polkadot app at the door and paid out to the winners by the same rules, so nobody counts coins on the bar.
 
 **Person.** Dev, a freelance quiz host who runs the Tuesday quiz at The Wheatsheaf, a neighbourhood pub, and a second night at a bar across town. Six to twelve teams of two to six people, six rounds of ten questions, $2 a head into a pot that goes 70/30 to the top two teams. He writes the questions himself ("It takes me between 4 and 6 hours every week to put together my rounds") and is paid a flat fee by the pub. Between rounds he collects paper sheets and marks them at the bar while the next round is read out.
 
@@ -41,6 +41,14 @@
 - *Marking (about 1 minute):* for each question Dev sees the answers grouped, every spelling of "Ulaanbaatar" in one group with a count of 7, "Ulan Bator" folded into it, "Beijing" on its own. He taps the right groups; ten questions is about 20 taps, not a hundred answers. He publishes the marks in one approval; every phone shows its ticks and the new table.
 - *The end:* "Finish and pay". The pot goes 70/30, ties split exactly, and each winning team taps "Collect $61.60". No cash changed hands.
 
+**Against the free do-it-yourself version, a Google Form behind a QR code:** it gets part of the marking win, but "Ulan Bator" and "Ulaanbaatar" still sort apart and every cell is still marked by hand; totals are added and read out by the host; a form can be resubmitted after the round, so there's no pens down; every reply sits in a spreadsheet the host can edit; and the money is still cash. Pens Down folds spellings into one pile marked with one tap, sends each table its score and ticks, locks every sheet at once and handles the pot.
+
+**Teams without the Polkadot app still play.** At a random pub most teams won't have it on the first night. Dev takes their cash at the door as he does now, adds them as paper teams (he pays their entry into the pot from his phone, so the pot stays one pot), hands them a paper sheet, and marks it by ticking their answers on his phone in the same marking screen. Paper teams rank and share the pot like everyone else; what they win is owed to Dev, who hands it over in cash. Nobody is shut out, and a team that sees the next table's score arrive on a phone can join with the app the week after.
+
+**One approval to hand in, any time in the round.** Handing in is like passing the sheet to the host: one tap and one approval in the Polkadot app, which a team can do as soon as they're happy and redo until pens down. Dev's phone shows who's still out ("2 sheets still out: Agatha Quiztie, Sofa So Good"), and the team's room nudges them, so pens down never catches a table that's mid-approval by surprise. That one approval is what makes the sheet theirs and unchangeable; it replaces walking the sheet to the bar.
+
+**Each team's room is its own.** The quiz's room in Chats is drawn by the bot running inside that team's own Polkadot app, so it's private to that phone: "4 Ulaanbaatar" typed there goes into their sealed sheet and nowhere else. No table ever sees another table's answers, in the room or on the chain.
+
 **The thing they notice in the first minute:** Dev, after his first "pens down", sees the round already grouped for marking instead of a pile of sheets; teams see their score on their own phone seconds after he publishes, with every answer they wrote and its tick. **Why Polkadot is the reason:** the sheets go on a public chain, which is what makes them unchangeable after pens down for everyone, including the host; they're sealed to Dev's key so the next table can't copy from the chain; and the pot is held by a contract whose split was fixed before the first question, so the winners are paid by the rules, not by whoever holds the glass. A normal web app would need a company in the middle holding sheets and money, and charging a monthly fee for it.
 
 **What is public, and what isn't.** Public: the night, the teams' names and sizes, who handed in, the marks (which questions each team got right) and the scores and payouts. Sealed: every answer, readable only by Dev's phone and the team that wrote it. After the night, a team can check its sheet on Paseo still matches what it wrote (the sheet's fingerprint is on chain).
@@ -53,7 +61,7 @@
 
 **A skill quiz, not a bet.** The pot comes only from entry fees and goes only by score, by a split fixed before the quiz starts. There's no "gamble" or rollover round.
 
-**Honest limits (on the first screen, not only here):** each team needs one phone with the Polkadot app; teams without it play on paper and Dev adds their scores by hand (Pens Down lists them as paper teams with no sheet and no share of the pot, which is how many pubs already treat late entries). On Paseo the pot is test money.
+**Honest limits (on the first screen, not only here):** each team needs one phone with the Polkadot app to play on its phone; teams without it play on paper as paper teams (above). One person types for the table, as one person writes on paper today. The money evidence is weaker than the marking evidence: no host in the research complains about the cash pot first-hand; what's known is that cash is under a quarter of pub payments and quiz guides now advise taking entry by card. Grouped marking and instant scores are the reason to use it; the pot is what lets a host stop carrying cash. On Paseo the pot is test money.
 
 ## Originality
 
@@ -67,6 +75,51 @@
 It can't fairly be called "like Show of Hands, but for quizzes": the core is marking free text fairly and fast (grouping answers), sealed sheets with a shared deadline, and a pot paid by rank.
 
 ## Pitch review
+
+### Round 1, Sun 20 Dec 2026 (fresh reviewer, on the first draft; words as written)
+
+Review of the Pens Down pitch (apps/2026-12-19-pens-down/PRODUCT.md, the Pitch and Originality sections only), checked against docs/ideas.md and the "What the owner wants" section of docs/review-prompt.md. I changed no files.
+
+**1. The person.** Dev is real and easy to picture: a freelance host running a weekly pub quiz, paid a flat fee, marking sheets at the bar while reading out the next round. He can't avoid the problem: it comes six or seven times a night, every week. The marking pain has evidence: "5 to 10 minutes a round", wrong totals, unreadable handwriting, close answers like "Amphibious" and "Amphicar". Some of that evidence is weaker than it looks. The two strongest marking quotes come from a quiz company's own guide, which has a reason to sell an answer, not from a host complaining. Three gaps:
+- **Cheating by phone is the loudest complaint, and the product doesn't fix it.** The pitch admits this.
+- **None of the 31 complaints is about the cash pot.** The pot is the main place Polkadot gets used, and it has no complaint behind it. "Cash is under 25% of pub payments" is a statistic, not pain.
+- **The teams' pain is mostly not this product's.** Players complain about copying, cheats and judging calls. The record of what was written doesn't settle a judging call. The host still rules on "Amphibious".
+
+**2. The obvious alternative.** The pitch compares itself only with paper, Kahoot and SpeedQuizzing. It skips the cheap alternative a tech-minded host would actually try: a free Google Form behind a QR code. Teams type answers, the replies land in a sheet with timestamps, and the host sorts each column so matching answers sit together. That costs nothing, needs no install, and gets maybe 70% of the grouped-marking win. Pens Down is clearly better than that in two ways: groups that fold spellings together and are marked with one tap, and scores that land on every team's phone. Neither needs a chain.
+
+Walking through the night with Pens Down:
+- **Dev's first minute:** this is a real win. After pens down he sees the round already grouped instead of a pile of sheets. He'd notice it.
+- **A team's first minute:** this is worse than paper. The pitch's "about 1 minute" assumes every captain already has the Polkadot app with CASH in it. At a random pub, most teams don't. So the first minute is installing a crypto wallet at the bar while Dev waits to start.
+- **Teams on paper:** the pitch gives them no share of the pot. A pub would see that as excluding its own regulars, and it gives Dev a reason not to adopt.
+- **A signing step every round:** each team signs a transaction to hand in, every round. A team that's slow to approve when pens down comes loses the round. Paper never does that to anyone.
+- **One phone per team:** a sheet in the middle of the table works for four to six people. One phone with one typist is a step backwards.
+- **The Chats room may show answers to everyone (a flaw in the design):** "The quiz's room appears in their Chats" and "reply '4 Ulaanbaatar' in the room" reads like one shared room. If it is, every table reads every answer. Answers have to go in a private thread between each team and the bot.
+
+**Why Polkadot.** Two parts are a difference people feel:
+- the entry fee and the prize moving inside the app, with no glass of cash and no "I'll transfer it tomorrow";
+- the quiz living in Chats.
+
+The other two parts mostly matter to crypto fans:
+- **Sheets nobody can change after pens down.** Teams don't distrust the host about what they wrote, and they already have the paper.
+- **Answers sealed to the host's key with a fingerprint on chain.** The proof is real, but nobody in a pub asks for it.
+
+On Paseo the pot is test money, so the one difference people feel isn't real yet either.
+
+**3. Originality.** The kind of product is new. `live-game` hasn't been used before, and it isn't the shape of any of the last three sites: Sign Off (`market`), Open Books (`civic`), Reserved (`place`). It isn't "Show of Hands for quizzes": free-text answers, grouped marking, one clock for everyone and a pot paid by rank are a different core. Next to products outside this repo, it is "SpeedQuizzing or Kahoot, but with typed answers and a pot". That's fine, because the gap it fills is real. The only overlap with earlier sites is the topic: a night out at a venue, one day after Reserved (a restaurant's bookings). The shape is different.
+
+**4. Would the owner be excited?** Mostly yes. It is a real, specific product with research behind it, not a toy. It has a natural chat bot ("Round 3 is open", answering by reply) and money sent inside the app, which are exactly what she asked for. A live evening with a "pens down" seal gives a lot of room for the motion design she wants. What could make her say "doesn't serve an actual purpose":
+- **The pitch leans on the chain story** (unchangeable sheets, fingerprints) more than on the real win, which is marking in a minute.
+- **It uses little of the wider Polkadot technology:** a contract, some encryption and Chats. There's no proof of personhood to stop one team entering twice. There's no cheap off-chain channel for live answers, with only one fingerprint per round put on chain, which would also remove the signing per team per round.
+- **The demo may feel slow.** Waiting for blocks behind a live clock could lag, and the Fair Shake verdict shows how she reacts to that.
+
+Before any code, fix these in the pitch:
+1. Answers go in a private thread between each team and the bot, never in a shared room.
+2. Handing in costs no signing step per round: answers are stored as they're typed, with one fingerprint on chain at pens down.
+3. Paper teams can share the pot by Dev entering their scores, and there's a plan for teams without the app at the door.
+4. The pitch leads with grouped marking and instant scores, and puts the chain second.
+
+Verdict: rework: make answers private to each team (no shared room), remove the signing step per team per round, let paper teams share the pot, and lead with grouped marking rather than the chain story. The idea itself deserves building.
+
 
 ## Job stories
 
@@ -137,7 +190,9 @@ Teardown of the same task (a 7-round night for 10 teams) on each, read 20 Dec 20
 | Cheating | Honour system | Timers and speed points | Speed points | Speed points |
 | Money | Cash by hand | None ("Often, SpeedQuizzing events are free") | None | None |
 
-**Effortless where:** paper is instant to start and lets teams write anything; SpeedQuizzing marks instantly; Kahoot's "accept this answer too" is the nearest thing to marking groups. **Fails where:** paper's marking, totals and money; the apps' answer formats, equipment and monthly cost. The only service seen that takes entry by card and pays winners is a quiz company's own hosted nights ([Quizzymaster](https://www.quizzymaster.co.uk/quiz/)), not something a freelance host can use.
+**Effortless where:** paper is instant to start and lets teams write anything; SpeedQuizzing marks instantly; Kahoot's "accept this answer too" is the nearest thing to marking groups. **The free do-it-yourself version:** a Google Form behind a QR code. Teams type answers, the replies land in a sheet, and a host can sort each column so matching answers sit near each other. It costs nothing and gets part of the marking win, but "Ulan Bator" and "Ulaanbaatar" still sort apart, each cell is still marked by hand, scores have to be added and read out, a form can be resubmitted after the round (no pens down), every reply sits in one spreadsheet the host could edit, and it doesn't touch the money. Pens Down folds spellings together, marks a pile with one tap, sends scores to every phone and locks sheets at pens down.
+
+**Fails where:** paper's marking, totals and money; the apps' answer formats, equipment and monthly cost. The only service seen that takes entry by card and pays winners is a quiz company's own hosted nights ([Quizzymaster](https://www.quizzymaster.co.uk/quiz/)), not something a freelance host can use.
 
 ## Positioning
 
