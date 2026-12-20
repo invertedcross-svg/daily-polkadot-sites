@@ -35,7 +35,7 @@
   --biro-700: oklch(39% 0.18 266);
 
   /* tungsten: the lamps. Only in photographs and the pot's figure, never as a second accent */
-  --lamp-300: oklch(85% 0.09 78);
+  --lamp-300: oklch(86% 0.13 80);
   --lamp-500: oklch(74% 0.13 70);
 
   /* the semantic tokens every site shares (RECIPE.md section 3), night by default */
@@ -112,7 +112,7 @@
 }
 
 /* The same table under a skylight: paper ground, stout type; the photo bands stay night. */
-:root[data-theme="light"] {
+:root[data-theme="light"], .paper-scope {
   color-scheme: light;
   --bg: var(--paper-100);
   --surface: var(--paper-50);
@@ -136,8 +136,8 @@
 }
 
 /* bands that are always the room at night, whatever the theme; a quiz night itself is always on the
-   dark table, because it happens in a dim pub (the home page, hosting and joining follow the app's theme) */
-.night-scope, body[data-route="quiz"], body[data-route="demo"] {
+   dark table, because it happens in a dim pub; hosting and joining too, with their forms as paper on it */
+.night-scope, body[data-route="quiz"], body[data-route="demo"], body[data-route="host"], body[data-route="mine"] {
   color-scheme: dark;
   --bg: var(--stout-950);
   --surface: var(--stout-900);

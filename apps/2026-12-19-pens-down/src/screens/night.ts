@@ -164,7 +164,7 @@ export class NightScreen {
         (["start", "join", "sheet", "live", "marking", "marked", "final"] as const).map((st) =>
           h("a.demo-step", { href: `#demo=${st}`, "aria-current": st === d.stage ? "step" : undefined }, demoWords[st])),
       ),
-      h("p.demo-who", `You're looking at ${d.person === "dev" ? "Dev's" : `${d.person[0].toUpperCase()}${d.person.slice(1)}'s`} phone. Nothing here is saved.`),
+      h("p.demo-who", `Sample night: you're looking at ${d.person === "dev" ? "Dev's" : `${d.person[0].toUpperCase()}${d.person.slice(1)}'s`} phone. Nothing here is saved.`),
     );
   }
 
@@ -210,9 +210,11 @@ export class NightScreen {
     );
   }
 
-  private teamList(q: Quiz, status?: (i: number) => HTMLElement | null): HTMLElement {
+  private teamList(q: Quiz, status?: (i: number) => HTMLElement | null, first?: (i: number) => boolean): HTMLElement {
+    // Teams the host is waiting on come first, so they're never under the button at the bottom.
+    const order = first ? [...q.teams.filter((t) => first(t.index)), ...q.teams.filter((t) => !first(t.index))] : q.teams;
     return h("ul.teams",
-      q.teams.map((t) => h("li.team-row", { class: t.paper ? "paper-team" : undefined },
+      order.map((t) => h("li.team-row", { class: t.paper ? "paper-team" : undefined },
         h("span.team-name", t.name),
         h("span.team-sub", `${t.players} ${t.players === 1 ? "player" : "players"}${t.paper ? " · on paper" : ""}`),
         status ? status(t.index) : h("span.team-paid", formatCash(q.entryPerHead * BigInt(t.players))),
@@ -243,7 +245,7 @@ export class NightScreen {
         if (got[i]) return h("span.state.in", tickSvg("mini-tick"), "Handed in");
         const w = this.writing.get(t.who);
         return h("span.state.writing", w ? `Writing, ${w.filled} of ${q.questions}` : "Writing");
-      }),
+      }, (i) => !q.teams[i].paper && !got[i]),
       markable ? h("p.aside", `Round ${markable} is waiting to be marked. `, h("button.text-btn", { type: "button", onclick: () => void this.openMarking(markable) }, `Mark round ${markable}`)) : null,
       this.dock(h("button.btn.primary.wide.pens", { type: "button", onclick: () => void this.act({ fn: "pensDown", quiz: q.id }, `Pens down on round ${round}`, `Every sheet locks now, on Paseo. ${out.length ? `${out.join(", ")} ${out.length === 1 ? "hasn't" : "haven't"} handed in, so ${out.length === 1 ? "that team scores" : "they score"} 0 this round.` : "All sheets are in."} Nobody can change a word after this, you included.`) }, "Pens down")),
     );
@@ -289,7 +291,7 @@ export class NightScreen {
     return h("section.console.marking",
       h("div.mark-head",
         h("h2", `Marking round ${round}`),
-        h("p", `Tap every pile that's right. Each team in a pile gets the point. ${total} ${total === 1 ? "point" : "points"} given so far.`),
+        h("p", `Tap each right pile: every team in it gets the point. ${total} so far.`),
       ),
       tabs,
       board,
@@ -576,7 +578,14 @@ export class NightScreen {
     const name = h("input#team-name", { type: "text", maxLength: 32, autocomplete: "off", placeholder: "Quiz Team Aguilera", required: true });
     const count = h("output.stepper-num", { "aria-live": "polite" }, String(players));
     const price = h("p.join-price", { "aria-live": "polite" });
-    const sync = () => { count.textContent = String(players); price.textContent = `${formatCash(q.entryPerHead * BigInt(players))} entry for ${players} ${players === 1 ? "player" : "players"}, into tonight's pot`; };
+    // The price rides on the button itself, so the dock can never sit over it.
+    const joinBtn = h("button.btn.primary.wide", { type: "submit" }, "Join and pay");
+    const sync = () => {
+      const total = formatCash(q.entryPerHead * BigInt(players));
+      count.textContent = String(players);
+      price.textContent = `${total} entry for ${players} ${players === 1 ? "player" : "players"}, into tonight's pot`;
+      joinBtn.textContent = q.entryPerHead > 0n ? `Join and pay ${total}` : "Join";
+    };
     sync();
     const step = (d: number) => { players = Math.min(10, Math.max(1, players + d)); sync(); };
     const canJoin = this.ctx.inHost || !!this.o.demo;
@@ -594,7 +603,7 @@ export class NightScreen {
         ),
         price,
         canJoin
-          ? this.dock(h("button.btn.primary.wide", { type: "submit" }, "Join and pay"))
+          ? this.dock(joinBtn)
           : h("div.notice", h("h3", "Open this link in the Polkadot app to join"), h("p", "Joining pays your entry from the app, so it can't happen in a browser. You can still look around the sample night."), h("a.btn.ghost", { href: "#demo=join" }, "See the sample night")),
       ),
     );
@@ -635,8 +644,7 @@ export class NightScreen {
     const mineSt = mineTeam ? st.find((x) => x.index === mineTeam.index) : null;
     const tied = mineSt ? st.filter((x) => x.place === mineSt.place).length > 1 : false;
     return h("section.console.final",
-      h("div.final-block.night-scope", { "data-reveal": "" },
-        photo("table-toast", { decorative: true, sizes: "(min-width: 900px) 1100px, 100vw", className: "final-photo" }),
+      h("div.final-block", { "data-reveal": "" },
         mineTeam && mineSt
           ? [h("p.final-place", `${placeWords(mineSt.place)}${tied ? ", tied" : ""}`), h("h2", pay[mineTeam.index] > 0n ? `${mineTeam.name} won ${formatCash(pay[mineTeam.index])}` : `${mineTeam.name} finished with ${mineTeam.score}`)]
           : [h("p.final-place", "Final"), h("h2", `${winner.name} won with ${winner.score}`)],

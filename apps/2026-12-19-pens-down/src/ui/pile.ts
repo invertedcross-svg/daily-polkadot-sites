@@ -20,6 +20,10 @@ export interface PileOpts {
   bare?: boolean;
 }
 
+/** Each slip under the top one is cut a little differently: how far its right edge sits in, and its turn. */
+const SLIP_W = [0, 10, -6, 16, 2];
+const SLIP_R = [0, 1.1, -0.9, 1.6, -0.5];
+
 const tickPath = "M5 17.5 11.5 24 27 7.5";
 
 export function tickSvg(cls = "tick"): SVGSVGElement {
@@ -42,7 +46,7 @@ export function pileBoard(o: PileOpts): HTMLElement {
     const count = g.teams.length;
     const others = g.spellings.filter((sp) => sp !== g.label);
     const label = blank ? "Left blank" : g.label;
-    const strips = g.teams.slice(0, 5).map((t, k) => h("span.strip", { dataset: { team: String(t) }, style: `--k:${k}`, "aria-hidden": "true" }, k === 0 ? h("span.strip-ink", label) : null));
+    const strips = g.teams.slice(0, 5).map((t, k) => h("span.strip", { dataset: { team: String(t) }, style: `--k:${k};--w:${SLIP_W[k] ?? 0}px;--r:${SLIP_R[k] ?? 0}deg`, "aria-hidden": "true" }, k === 0 ? h("span.strip-ink", label) : null));
     const body = [
       h("span.stack", { style: `--n:${Math.min(count, 5)}` }, strips),
       h("span.pile-text",

@@ -103,7 +103,7 @@ export async function boot(root: HTMLElement) {
         const raw = hash.split("=")[1] ?? "sheet";
         const stage = (m.STAGES as readonly string[]).includes(raw) ? (raw as (typeof m.STAGES)[number]) : "sheet";
         const demo = m.Demo.start(stage);
-        ctx.setMode("Sample night", "demo");
+        ctx.setMode("", "demo"); // the stage bar under the title says it is the sample
         const { NightScreen } = await import("./screens/night.ts");
         const s = new NightScreen(main, ctx, { id: demo.quizId, demo });
         current = s;

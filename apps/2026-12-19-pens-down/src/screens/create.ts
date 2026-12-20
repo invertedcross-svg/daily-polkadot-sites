@@ -50,16 +50,28 @@ export class CreateScreen {
         this.split = s;
         splits.querySelectorAll(".seg-item").forEach((b) => b.setAttribute("aria-checked", b === e.currentTarget ? "true" : "false"));
         glide(splits);
+        sync();
       } }, s.label)));
-    const form = h("form.create-form", { onsubmit: (e: Event) => { e.preventDefault(); void this.create(name.value, entry.value, Number(hours.value)); } },
+    // What the night would pay, worked out as the host sets it up: six tables of four, the usual Tuesday.
+    const preview = h("p.pot-preview", { "aria-live": "polite" });
+    const sync = () => {
+      const cents = parseDollars(entry.value);
+      if (cents === null || cents === 0n) { preview.textContent = "A free night: no pot, no entry."; return; }
+      const pot = cents * 24n;
+      const shares = this.split.bps.filter((b) => b > 0).map((b, i) => `${["1st", "2nd", "3rd"][i]} ${formatCash((pot * BigInt(b)) / 10000n)}`);
+      preview.textContent = `Six tables of four: a ${formatCash(pot)} pot. ${shares.join(", ")}.`;
+    };
+    entry.addEventListener("input", sync);
+    const form = h("form.create-form.paper-scope", { onsubmit: (e: Event) => { e.preventDefault(); void this.create(name.value, entry.value, Number(hours.value)); } },
+      this.ctx.inHost ? null : h("p.form-note", "You make the night in the Polkadot app, where you approve it. Here you can fill it in, or ", h("a.text-link", { href: "#demo=start" }, "try the sample night"), "."),
       h("label.field", { htmlFor: "quiz-name" }, h("span", "Name of the night"), name),
       h("div.field-row", stepper("rounds-l", "Rounds", () => this.rounds, (n) => { this.rounds = n; }, 1, 10), stepper("qs-l", "Questions a round", () => this.questions, (n) => { this.questions = n; }, 1, 16)),
       h("label.field", { htmlFor: "entry" }, h("span", "Entry per player, in dollars"), entry, h("small#entry-help", "Paid in CASH from the Polkadot app. 0 makes the night free.")),
-      h("div.field", h("span", "Prize split"), splits),
+      h("div.field", h("span", "Prize split"), splits, preview),
       h("label.field", { htmlFor: "finish" }, h("span", "Finish by"), hours, h("small", "If the night isn't finished by then, anyone can cancel it and every team takes its entry back.")),
       this.ctx.inHost
         ? h("div.dock", h("button.btn.primary.wide", { type: "submit" }, "Make the night"))
-        : h("div.notice", h("h3", "Open this page in the Polkadot app to make a night"), h("p", "The night lives on Paseo and you approve it in the app. In a browser you can try the whole thing on the sample night."), h("a.btn.ghost", { href: "#demo=start" }, "Try the sample night")),
+        : null,
     );
     replace(this.main,
       h("header.night-head.night-scope.compact", photo("table-round", { decorative: true, eager: true, sizes: "100vw", className: "night-photo" }),
@@ -67,6 +79,7 @@ export class CreateScreen {
       h("section.console.create", form),
     );
     requestAnimationFrame(() => glide(splits));
+    sync();
   }
 
   private async create(rawName: string, rawEntry: string, hours: number) {

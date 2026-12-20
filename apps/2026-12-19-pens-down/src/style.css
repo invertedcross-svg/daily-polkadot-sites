@@ -37,8 +37,7 @@ main.page-in > *:nth-child(3) { animation-delay: 120ms; }
   background: oklch(14% 0.012 52 / 0.82);
   transition: background var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out);
 }
-body.scrolled .top { background: oklch(14% 0.012 52 / 0.92); box-shadow: 0 1px 0 oklch(95% 0.01 80 / 0.08); }
-@supports (backdrop-filter: blur(1px)) { body.scrolled .top { background: oklch(14% 0.012 52 / 0.8); backdrop-filter: saturate(1.2) blur(12px); } }
+body.scrolled .top { background: oklch(14% 0.012 52); box-shadow: 0 1px 0 oklch(95% 0.01 80 / 0.08); }
 .brand { white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: var(--s2); text-decoration: none; font: 400 1.125rem/1 var(--display); letter-spacing: -0.01em; min-height: var(--tap); }
 .brand-mark { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 .brand-mark .nib { fill: var(--biro-500); stroke: var(--biro-500); }
@@ -111,7 +110,9 @@ body.scrolled .top { background: oklch(14% 0.012 52 / 0.92); box-shadow: 0 1px 0
 .photo img { max-width: none; object-fit: cover; opacity: 0; transition: opacity 900ms var(--ease-out); }
 .photo.is-loaded img { opacity: 1; }
 /* one grade for the whole shoot: warmed, lowered, tungsten in the highlights */
-.hero-photo img, .night-photo img, .pot-photo img, .error-photo img { filter: saturate(0.86) contrast(1.06) brightness(0.78) sepia(0.12); }
+.hero-photo, .night-photo, .pot-photo, .error-photo, .final-photo { background: oklch(16% 0.014 52); }
+/* A warmer grade: lamp highlights stay warm, shadows brown-black. */
+.hero-photo img, .night-photo img, .pot-photo img, .error-photo img { filter: saturate(1.02) contrast(1.1) brightness(0.86) sepia(0.06); }
 
 /* ---------------------------------------------------------------- reveals */
 [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: calc(var(--i, 0) * var(--stagger)); }
@@ -126,20 +127,21 @@ body.scrolled .top { background: oklch(14% 0.012 52 / 0.92); box-shadow: 0 1px 0
   -webkit-tap-highlight-color: transparent;
 }
 .pile-hit.static { cursor: default; }
-.stack { grid-area: stack; position: relative; display: block; height: calc(48px + (var(--n) - 1) * 5px); }
+.stack { grid-area: stack; position: relative; display: block; height: calc(50px + (var(--n) - 1) * 6px); }
 .strip {
-  position: absolute; left: calc(var(--k) * 3px); right: calc(var(--k) * -3px); top: calc(var(--k) * 5px); height: 48px;
-  z-index: calc(10 - var(--k)); border-radius: var(--radius-s); background: color-mix(in oklch, var(--sheet) calc(100% - var(--k) * 9%), var(--stout-500));
-  box-shadow: var(--shadow-2); transform-origin: 20% 50%;
+  /* Slips cut from different sheets: each a little narrower or wider, a little turned, an edge showing every 6px. */
+  position: absolute; left: calc(var(--k) * 2px); right: var(--w, 0px); top: calc(var(--k) * 6px); height: 50px;
+  z-index: calc(10 - var(--k)); border-radius: 3px; background: color-mix(in oklch, var(--sheet) calc(100% - var(--k) * 7%), var(--stout-500));
+  box-shadow: 0 1px 0 oklch(10% 0.01 52 / 0.25), var(--shadow-2); transform-origin: 20% 50%;
+  rotate: var(--r, 0deg);
 }
 .strip-ink {
   /* A slip torn from the answer sheet: the printed rule runs edge to edge, with the sheet's margin line. */
-  position: absolute; inset: 0; display: flex; align-items: center; padding: 0 52px 0 2.6rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
-  color: var(--ink-text); font: 500 1.125rem/1 var(--text); letter-spacing: 0.01em;
-  background-image: linear-gradient(var(--rule), var(--rule)), linear-gradient(oklch(70% 0.12 25 / 0.45), oklch(70% 0.12 25 / 0.45));
-  background-repeat: no-repeat; background-size: 100% 1px, 1px 100%; background-position: 0 calc(100% - 9px), 1.9rem 0;
+  position: absolute; inset: 0; display: flex; align-items: center; padding: 0 52px 0 var(--s4); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  color: var(--ink-text); font: 500 1.1875rem/1 var(--text); letter-spacing: 0.01em; rotate: -0.6deg;
+
 }
-.pile-count { grid-area: count; align-self: start; min-width: 0; text-align: left; padding-left: var(--s2); font: 400 2.4rem/0.9 var(--display); letter-spacing: -0.03em; transition: color var(--dur-2); }
+.pile-count { grid-area: count; align-self: start; min-width: 0; text-align: left; padding: 4px 0 0 var(--s1); font: 400 2.6rem/0.9 var(--display); letter-spacing: -0.03em; transition: color var(--dur-2); }
 .pile-text { grid-area: text; display: grid; gap: 2px; padding-left: 2px; }
 .pile-label { font-weight: 600; }
 .pile-label.blank { color: var(--fg-muted); font-style: normal; }
@@ -195,16 +197,14 @@ input.ans:focus-visible { outline: none; background: color-mix(in oklch, var(--b
   min-height: 60px; padding: var(--s3) var(--s3); border-bottom: 1px solid var(--line);
 }
 /* Your own team's row is the one paper object in the table: a strip laid on it, same columns as the rest. */
-.row.mine { position: relative; z-index: 1; margin: -1px 0; border-radius: var(--radius-s); border-bottom-color: transparent; background: var(--sheet); color: var(--on-sheet); box-shadow: var(--shadow-2); }
-.row.mine .sub { color: var(--on-sheet-muted); }
+/* Your own team: a biro rule down the left edge and a faint wash, not a slab. */
+.row.mine { background: color-mix(in oklch, var(--accent) 12%, transparent); box-shadow: inset 3px 0 0 var(--accent-text); }
 .place { font: 400 1.125rem/1 var(--display); letter-spacing: -0.01em; }
 .who { display: grid; min-width: 0; }
 .name { font-weight: 600; overflow-wrap: break-word; hyphens: none; }
 .sub { font-size: var(--t-xs); color: var(--fg-muted); }
 .gain { font-size: var(--t-s); font-weight: 600; color: var(--accent-text); }
-.row.mine .gain { color: var(--ink-text); }
 .won { font-size: var(--t-s); font-weight: 700; color: var(--warning-text); }
-.row.mine .won { color: var(--on-sheet); }
 .total { min-width: 2.2ch; text-align: right; font: 400 1.875rem/1 var(--display); letter-spacing: -0.03em; }
 
 /* ---------------------------------------------------------------- home: the first screen */
@@ -293,22 +293,27 @@ input.ans:focus-visible { outline: none; background: color-mix(in oklch, var(--b
 .limits { display: grid; gap: var(--s3); max-width: 44rem; padding: var(--s5); border-radius: var(--radius-m); background: var(--surface-2); }
 .limits h3 { font-size: 1.375rem; }
 .limits p { color: var(--fg-muted); }
-.how-actions { display: flex; flex-wrap: wrap; gap: var(--s3); }
+.how-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--s3); max-width: 30rem; }
+.how-actions .btn { width: 100%; }
 
 @media (min-width: 900px) {
   .band { padding: var(--s24) max(var(--s8), calc((100vw - 1200px) / 2)); }
   .band.split { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: center; gap: var(--s16); }
-  .table-pair { grid-template-columns: minmax(0, 1fr) 17rem; gap: var(--s16); align-items: start; }
+  .pens-pair { grid-template-columns: minmax(0, 30rem) 15rem; justify-content: center; align-items: end; gap: var(--s16); }
+  /* The Chats band mirrors the split: the room on the left, the words on the right. */
   .chat-band { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .chat-band > .band-copy { order: 2; }
   .pot { padding: var(--s24) max(var(--s8), calc((100vw - 1200px) / 2)); }
-  .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s5); }
-  .night-step { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s5); align-items: start; }
+  .night-step { grid-template-columns: 1fr; grid-template-rows: 3.6rem auto 1fr; align-content: start; }
+  .night-step h3 { align-self: start; }
   .night-step::before { grid-row: auto; font-size: 3.2rem; }
 }
 
 /* ---------------------------------------------------------------- the night: head band */
 .night-head { position: relative; isolation: isolate; display: grid; align-items: end; min-height: 34svh; padding: calc(84px + env(safe-area-inset-top)) var(--s5) var(--s6); color: var(--on-night); background: var(--night); }
 .night-head.compact { min-height: 28svh; }
+@media (max-width: 899px) { .night-head:not(.compact) { min-height: 0; padding: calc(76px + env(safe-area-inset-top)) var(--s5) var(--s4); } .night-head:not(.compact) .night-name { font-size: 1.75rem; } }
 .night-photo { position: absolute; inset: 0; z-index: -2; }
 .night-head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--scrim); }
 .night-head-copy { display: grid; gap: var(--s2); max-width: 1200px; }
@@ -391,14 +396,11 @@ input.ans:focus-visible { outline: none; background: color-mix(in oklch, var(--b
 
 /* a team */
 .writing .paper { margin-top: calc(-1 * var(--s12)); }
-/* The night's last screen is the toast: the second photo, the place in lamp light, then the money. */
-.final-block { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: var(--s3); align-content: end; min-height: 22rem; padding: var(--s8) var(--s5) var(--s6); border-radius: var(--radius-m); color: var(--on-night); background: var(--stout-900); }
-.final-photo { position: absolute; inset: 0; z-index: -1; }
-.final-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.final-block::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, oklch(14% 0.012 52 / 0.3) 0%, oklch(14% 0.012 52 / 0.86) 38%, oklch(14% 0.012 52 / 0.95) 100%); }
+/* The night's last screen: the toast photo is the header above; the place lands in lamp light. */
+.final-block { display: grid; gap: var(--s3); padding-top: var(--s2); }
 .final-place { font: 400 var(--t-num)/0.8 var(--display); letter-spacing: -0.05em; color: var(--lamp-300); }
 .final-block h2 { font-size: var(--t-l); }
-.final-block p { color: var(--on-night-muted); }
+.final-block p { color: var(--fg-muted); }
 .join-intro { display: grid; gap: var(--s2); }
 .join-intro p { color: var(--fg-muted); }
 .join-form, .create-form, .num-form { display: grid; gap: var(--s5); }
@@ -423,6 +425,11 @@ main:focus { outline: none; }
   .console { padding: var(--s10) var(--s8) var(--s12); }
   .dock { position: static; margin: 0; padding: var(--s4) 0 0; background: none; }
   .console.marking { max-width: 1100px; grid-template-columns: minmax(0, 1fr); }
+  /* On a wide screen the host marks with the piles on the left and the paper teams beside them. */
+  .marking .board { grid-template-columns: minmax(0, 1fr) 20rem; column-gap: var(--s12); align-items: start; }
+  .marking .board-q { grid-column: 1 / -1; }
+  .marking .paper-marks { border-top: 0; padding-top: 0; }
+  .dock .btn.wide, .dock .btn.primary { flex: 0 1 22rem; }
   .writing .paper { margin-top: calc(-1 * var(--s16)); }
   .num-form { grid-template-columns: minmax(0, 1fr) auto; }
 }
@@ -497,12 +504,12 @@ html { scroll-padding-bottom: 120px; }
 }
 
 /* ---------------------------------------------------------------- the first screen's entrance */
-.hero-photo { animation: settle var(--dur-5) var(--ease-out) both; }
-.hero-qnum { animation: rise var(--dur-4) var(--ease-out) 80ms both; }
-.hero-qtext { animation: rise var(--dur-4) var(--ease-out) 150ms both; }
-.hero-copy h1 { animation: rise var(--dur-4) var(--ease-out) 520ms both; }
+.hero-photo { animation: settle 800ms var(--ease-out) both; }
+.hero-qnum { animation: rise 440ms var(--ease-out) 40ms both; }
+.hero-qtext { animation: rise 440ms var(--ease-out) 90ms both; }
+.hero-copy h1 { animation: rise 440ms var(--ease-out) 300ms both; }
 .hero-lede { animation: rise var(--dur-4) var(--ease-out) 590ms both; }
-.hero-actions { animation: rise var(--dur-4) var(--ease-out) 660ms both; }
+.hero-actions { animation: rise 440ms var(--ease-out) 400ms both; }
 @keyframes settle { from { transform: scale(1.06); opacity: 0.4; } }
 @keyframes rise { from { transform: translateY(18px); opacity: 0; } }
 .score-block .big, .final-place { display: inline-block; animation: land var(--dur-4) var(--ease-spring) 120ms both; }
@@ -516,7 +523,11 @@ html { scroll-padding-bottom: 120px; }
 .join-as { font-size: var(--t-s); color: var(--fg-muted); }
 
 /* ---------------------------------------------------------------- a real phone on the landing page */
-.table-pair { display: grid; gap: var(--s8); }
+.pens-band { display: grid; gap: var(--s10); justify-items: center; }
+.band-copy.centre { text-align: center; max-width: 38rem; justify-items: center; }
+.pens-pair { display: grid; gap: var(--s10); justify-items: center; width: 100%; }
+.pens-pair .band-sheet { width: 100%; max-width: 30rem; }
+.table-wrap.full { width: 100%; max-width: 56rem; }
 .phone-shot { display: grid; gap: var(--s2); width: min(17rem, 72vw); margin: 0; }
 .phone-shot img { width: 100%; height: auto; aspect-ratio: 780 / 1688; object-fit: cover; object-position: top; max-height: 30rem; border-radius: var(--radius-m); box-shadow: var(--shadow-2); }
 .phone-shot figcaption { font-size: var(--t-xs); color: var(--fg-muted); padding-top: var(--s3); }
@@ -531,3 +542,10 @@ html { scroll-padding-bottom: 120px; }
 
 /* On the sheet the button follows the last line: a pinned button would sit over the lines being written. */
 .writing .dock { position: static; margin-top: 0; }
+
+/* Hosting and joining: the form is a sheet of paper laid on the dark table. */
+.create-form.paper-scope, .num-form.paper-scope { padding: var(--s6) var(--s5); border-radius: 4px; background: var(--sheet); color: var(--fg); box-shadow: var(--shadow-3); rotate: -0.4deg; }
+.num-form.paper-scope { rotate: -1.2deg; }
+.paper-scope .stepper, .paper-scope .seg, .paper-scope .field input, .paper-scope .field select { background: var(--paper-50); }
+.form-note { font-size: var(--t-s); color: var(--fg-muted); padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+.pot-preview { font: 400 1.125rem/1.25 var(--display); letter-spacing: -0.01em; color: var(--fg); padding-top: var(--s2); }

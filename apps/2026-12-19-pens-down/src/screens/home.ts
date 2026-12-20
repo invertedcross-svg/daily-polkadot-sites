@@ -60,32 +60,31 @@ export class HomeScreen {
 
   private pensDown(): HTMLElement {
     const marks = [true, true, true, true, true, true, true, true];
-    return h("section.band.split", { "aria-labelledby": "pens-title" },
-      h("div.band-copy", { "data-reveal": "" },
+    // Centred, not split: the line, then the sheet on the table, then what the host's phone shows meanwhile.
+    return h("section.band.pens-band", { "aria-labelledby": "pens-title" },
+      h("div.band-copy.centre", { "data-reveal": "" },
         h("h2#pens-title", "Pens down locks every sheet at once."),
-        h("p", "Each team writes on its own phone and can hand in as often as it likes. When you call pens down, Paseo stops taking sheets from every table at the same moment."),
-        h("p", "Sheets are sealed on the phone before they leave it. Only you and that team can open them, never the next table."),
+        h("p", "Teams hand in as often as they like until you call it. Each sheet is sealed on the phone, so only you and that team can read it."),
       ),
-      h("div.band-sheet", { "data-reveal": "", style: "--i:1" },
-        answerSheet({ round: 3, teamName: "Quiz Team Aguilera", questions: 8, answers: ROUND3[0] ?? [], editable: false, marks, note: "Handed in 8:06 pm. Marked: 8 of 8." }),
+      h("div.pens-pair",
+        h("div.band-sheet", { "data-reveal": "", style: "--i:1" },
+          answerSheet({ round: 3, teamName: "Quiz Team Aguilera", questions: 8, answers: ROUND3[0] ?? [], editable: false, marks, note: "Handed in 8:06 pm. Marked: 8 of 8." }),
+        ),
+        h("figure.phone-shot", { "data-reveal": "", style: "--i:2" },
+          h("img", { src: "./hero/live-phone-dark.webp", width: "780", height: "1688", loading: "lazy", decoding: "async", alt: "Dev's phone during round 3: 4 of 5 sheets in, The Mitochondria still writing 7 of 8, and a note that their phone left the sheet for 40 seconds" }),
+          h("figcaption", "Dev's phone meanwhile: who's in, who's still writing.")),
       ),
     );
   }
 
   private table(): HTMLElement {
     const q = sampleAfterRound3();
-    // Not the split of the band above: the heading leads, then the table and a real phone side by side.
     return h("section.band.table-band", { "aria-labelledby": "table-title" },
       h("div.band-copy.narrow", { "data-reveal": "" },
         h("h2#table-title", "Every table has its score before you've read the next question."),
         h("p", "Send a round's marks and every phone shows its own ticks and its place, while the table reorders on every screen at once."),
       ),
-      h("div.table-pair",
-        h("div.table-wrap", { "data-reveal": "", style: "--i:1" }, standingsTable(q, { me: ADDR.priya, showRound: true })),
-        h("figure.phone-shot", { "data-reveal": "", style: "--i:2" },
-          h("img", { src: "./hero/marked-phone-dark.webp", width: "780", height: "1688", loading: "lazy", decoding: "async", alt: "Quiz Team Aguilera's phone after round 3 is marked: plus 8, second with 20 points, and their sheet back from the host with a tick on every line" }),
-          h("figcaption", "Priya's phone at Quiz Team Aguilera, the moment the marks land.")),
-      ),
+      h("div.table-wrap.full", { "data-reveal": "", style: "--i:1" }, standingsTable(q, { me: ADDR.priya, showRound: true })),
     );
   }
 

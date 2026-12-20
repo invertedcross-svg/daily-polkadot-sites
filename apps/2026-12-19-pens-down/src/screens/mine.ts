@@ -17,7 +17,7 @@ export class MineScreen {
       h("header.night-head.night-scope.compact", photo("table-toast", { decorative: true, eager: true, sizes: "100vw", className: "night-photo" }),
         h("div.night-head-copy", h("h1.night-name", "Join a quiz"), h("p.night-meta", h("span", "Type the number your host puts on the pub's screen.")))),
       h("section.console.mine",
-        h("form.num-form", { onsubmit: (e: Event) => {
+        h("form.num-form.paper-scope", { onsubmit: (e: Event) => {
           e.preventDefault();
           const v = num.value.trim();
           if (!/^\d{1,9}$/.test(v) || Number(v) < 1) { toast("Type the number your host shows, like 12.", "err"); num.focus(); return; }
