@@ -1251,3 +1251,10 @@ h1, h2 { line-height: 0.95; }
 .entry-f:nth-child(n+3) { grid-column: 1 / -1; }
 .entry-fields .entry-f input { grid-column: auto; }
 @media (min-width: 720px) { .entry-fields { grid-template-columns: 8rem 5rem minmax(0, 1fr) minmax(0, 1fr); } .entry-f:nth-child(n+3) { grid-column: auto; } }
+/* the Book bar docks to the thumb once the guest starts scrolling, not over the form at first sight */
+@media (max-width: 959px) {
+  body:not(.scrolled) .book-bar { position: static; box-shadow: none; }
+  body.scrolled .book-bar { animation: dock-in 280ms var(--ease-out) both; }
+  @keyframes dock-in { from { transform: translateY(24px); opacity: 0.6; } }
+}
+.poster-scroll:focus-visible { outline: 2px solid var(--lime-400); outline-offset: 4px; }

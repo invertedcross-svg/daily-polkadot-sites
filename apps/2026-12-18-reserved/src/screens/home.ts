@@ -145,7 +145,7 @@ function poster() {
   ];
   let k = 0;
   return h("figure.poster", { "data-reveal": "", "aria-label": "Saturday night at the sample restaurant: twelve tables as lanes from 5 to 11 PM, seven parties seated, Hannah running 15 minutes late, and the time now, 8:10 PM" },
-    h("div.poster-scroll",
+    h("div.poster-scroll", { tabindex: "0", role: "region", "aria-label": "The night from 5 to 11 PM; scroll sideways on a narrow screen" },
       h("div.poster-field", { "aria-hidden": "true" },
         h("div.poster-hours", [17, 18, 19, 20, 21, 22].map((t) => h("span.num", { style: `left:${pct(t)}` }, `${t - 12} PM`))),
         h("ol.poster-lanes", bars.map((lane, i) => h("li.poster-lane",
