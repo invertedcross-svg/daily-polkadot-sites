@@ -395,7 +395,7 @@ input.ans:focus-visible { outline: none; background: color-mix(in oklch, var(--b
 .final-block { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: var(--s3); align-content: end; min-height: 22rem; padding: var(--s8) var(--s5) var(--s6); border-radius: var(--radius-m); color: var(--on-night); background: var(--stout-900); }
 .final-photo { position: absolute; inset: 0; z-index: -1; }
 .final-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.final-block::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, oklch(14% 0.012 52 / 0.3) 0%, oklch(14% 0.012 52 / 0.86) 38%, oklch(14% 0.012 52 / 0.95) 100%); }
+.final-block::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, oklch(14% 0.012 52 / 0.3) 0%, oklch(14% 0.012 52 / 0.86) 38%, oklch(14% 0.012 52 / 0.95) 100%); }
 .final-place { font: 400 var(--t-num)/0.8 var(--display); letter-spacing: -0.05em; color: var(--lamp-300); }
 .final-block h2 { font-size: var(--t-l); }
 .final-block p { color: var(--on-night-muted); }

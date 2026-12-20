@@ -6,7 +6,7 @@ Live on Paseo: [pens-down-dec19.paseo.li](https://pens-down-dec19.paseo.li) · i
 
 | A team writing round 3 | The host marking question 1 by piles | The marks land on the team's phone |
 |---|---|---|
-| ![Quiz Team Aguilera's round 3 sheet on a phone: a paper sheet over the dark pub table with eight numbered lines written in biro blue, Ulaanbaatar on line 1, and a Hand in button](public/hero/sheet-phone-dark.webp) | ![Dev marking round 3 on a phone: question 1, the capital of Mongolia, with a pile of four paper strips reading Ulaanbaatar, also written Ulan Bator and ulaanbaatar, and a single strip reading Beijing from Sofa So Good](public/hero/marking-phone-dark.webp) | ![Quiz Team Aguilera's phone after round 3 is marked: plus 8 set large, second with 20 points, and their round 3 sheet back from the host](public/hero/marked-phone-dark.webp) |
+| ![Quiz Team Aguilera's round 3 sheet on a phone: a paper sheet over the dark pub table with eight numbered lines written in biro blue, Ulaanbaatar on line 1, and a Hand in button](public/hero/sheet-phone-dark.webp) | ![Dev marking round 3 on a phone: question 1, the capital of Mongolia, with the question set large, a pile of four paper slips reading Ulaanbaatar, also written Ulan Bator and ulaanbaatar, and a single slip reading Beijing from Sofa So Good](public/hero/marking-phone-dark.webp) | ![Quiz Team Aguilera's phone after round 3 is marked: plus 8 set large, second with 20 points, and their round 3 sheet back from the host with a blue tick on every line](public/hero/marked-phone-dark.webp) |
 
 | Waiting for the last sheet |
 |---|
