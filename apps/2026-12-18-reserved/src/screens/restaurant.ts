@@ -1,7 +1,7 @@
 // One restaurant, read from Paseo (or the sample). A guest picks how many people, a day and a
 // time, leaves a name, and books; their booking then lives in a chat in the Polkadot app, and also
-// here, where they can say they're running late, cancel, or write to the restaurant. The owner gets
-// three tabs instead: tonight's plan, adding bookings that came by phone, and sharing and rules.
+// here, where they can say they’re running late, cancel, or write to the restaurant. The owner gets
+// three tabs instead: tonight’s plan, adding bookings that came by phone, and sharing and rules.
 // Every write goes through the review sheet.
 
 import { h, s, replace, toast, announce, reduceMotion } from "../ui/dom.ts";
@@ -56,7 +56,7 @@ export class RestaurantScreen {
   private another = false; // once booked, the form for another table opens only when asked // when it started: a render inside the entrance carries it on where it was
   private freshId: number | null = null; // the booking just made: it lands as a reservation card
   private tapped: string | null = null; // the chip just pressed, for a small pop after the re-render
-  private peek = new Set<number>(); // bookings whose "What the chat sent you" is open, kept across refreshes // where the owner left tonight's plan scrolled sideways
+  private peek = new Set<number>(); // bookings whose "What the chat sent you" is open, kept across refreshes // where the owner left tonight’s plan scrolled sideways
   // The booking form.
   private party = 2;
   private stayAt: string | null = null;
@@ -65,7 +65,7 @@ export class RestaurantScreen {
   private name = "";
   private phone = "";
   private request = "";
-  // The owner's side.
+  // The owner’s side.
   private tab: Tab = "plan";
   private entries: EntryRow[] = [];
 
@@ -90,7 +90,7 @@ export class RestaurantScreen {
       try { this.b = await this.ctx.reader(); } catch (e) { return this.failed(e); }
       window.addEventListener("reserved:account", this.onAccount);
       if (this.ctx.inHost) {
-        // Signing and the key for sealed messages, only on a restaurant's page.
+        // Signing and the key for sealed messages, only on a restaurant’s page.
         void this.ctx.paseo().then(async (p) => {
           this.b = p;
           const { sealSeed } = await import("../chain/host.ts");
@@ -123,9 +123,9 @@ export class RestaurantScreen {
 
   private failed(e: unknown) {
     const missing = e instanceof ChainError && e.code === "NotFound";
-    const msg = e instanceof ChainError ? (ERROR_WORDS[e.code] ?? e.message) : "Paseo didn't answer. Check your connection and try again.";
+    const msg = e instanceof ChainError ? (ERROR_WORDS[e.code] ?? e.message) : "Paseo didn’t answer. Check your connection and try again.";
     replace(this.main, h("section.page.error-page",
-      h("h1", missing ? "There's no restaurant with that number" : "This restaurant didn't open"),
+      h("h1", missing ? "There’s no restaurant with that number" : "This restaurant didn’t open"),
       h("p", missing ? "The link may be from another site, or the number was typed wrong. Ask the restaurant to send it again." : msg),
       h("div.row",
         missing ? h("a.btn.primary", { href: "#r=0" }, "Open the test restaurant") : h("button.btn.primary", { type: "button", onclick: () => void this.start() }, "Try again"),
@@ -240,7 +240,7 @@ export class RestaurantScreen {
       this.o.demo ? this.demoBar() : null,
       this.coverBlock(owner),
       h("article.page.restaurant", { class: [owner ? "is-owner" : "", this.entering() ? "enter" : ""].join(" ").trim() || undefined, style: this.entering() ? `--elapsed:${Math.round(performance.now() - (this.enterAt || performance.now()))}ms` : undefined },
-        this.stale ? h("p.stale", { role: "status" }, "Couldn't reach Paseo just now, so this may be out of date. ",
+        this.stale ? h("p.stale", { role: "status" }, "Couldn’t reach Paseo just now, so this may be out of date. ",
           h("button.linkish", { type: "button", onclick: () => void this.refresh() }, "Try again")) : null,
         this.head(),
         this.owed > 0n ? this.owedCard() : null,
@@ -289,7 +289,7 @@ export class RestaurantScreen {
     }
     const fresh = this.freshId !== null ? this.main.querySelector<HTMLElement>(`#b-${this.freshId}`) : null;
     if (fresh) {
-      // After a real booking the card may be below the fold: bring it up. In the sample it's already in view.
+      // After a real booking the card may be below the fold: bring it up. In the sample it’s already in view.
       if (fresh.getBoundingClientRect().top > window.innerHeight * 0.85) fresh.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" });
       window.setTimeout(() => { this.freshId = null; }, 2400);
     }
@@ -309,20 +309,20 @@ export class RestaurantScreen {
     const r = this.r!;
     const rules = r.rules;
     return h("div.r-head",
-      rules.paused ? h("p.note.warn", this.isOwner() ? "You've paused online bookings. Bookings already made still stand." : "Online bookings are paused right now. Bookings already made still stand.") : null,
+      rules.paused ? h("p.note.warn", this.isOwner() ? "You’ve paused online bookings. Bookings already made still stand." : "Online bookings are paused right now. Bookings already made still stand.") : null,
       !this.canAct() ? h("p.note", `Booking happens in the Polkadot app. Open this same link there on your phone to book a table at ${r.name}. Here you can see their hours and free times.`) : null,
       this.canAct() && !this.me && !this.o.demo ? h("p.note", "Waiting for the Polkadot app to sign you in. If it shows an approval prompt, approve it. ",
         h("button.linkish", { type: "button", onclick: () => void this.ctx.session?.retry().then(() => this.refresh()) }, "Ask again")) : null,
     );
   }
 
-  /** The restaurant's name over its photograph, full width, above the page. */
+  /** The restaurant’s name over its photograph, full width, above the page. */
   private coverBlock(owner: boolean) {
     const r = this.r!;
     const open = hoursText(r.week);
     if (owner) {
-      // The restaurant's own side is the room after nine, seen from the kitchen: the pass under its
-      // heat lamps, dimmed behind the name and the night's count in lime.
+      // The restaurant’s own side is the room after nine, seen from the kitchen: the pass under its
+      // heat lamps, dimmed behind the name and the night’s count in lime.
       const now = this.b.now();
       this.passPhoto ??= photo("kitchen-pass", { eager: true, decorative: true, sizes: "100vw", className: "cover-photo pass" });
       return h("header.r-cover.owner-bar",
@@ -358,8 +358,8 @@ export class RestaurantScreen {
 
   private owedCard() {
     return h("section.note-card",
-      h("p", `Paseo couldn't send you ${dollars(this.owed)} earlier, so Reserved is keeping it for you.`),
-      this.canAct() ? h("button.btn.small", { type: "button", onclick: () => void this.simple({ fn: "withdraw" }, "Withdraw what you're owed", `${dollars(this.owed)} comes to your account.`, `Withdraw ${dollars(this.owed)}`) }, `Withdraw ${dollars(this.owed)}`) : null,
+      h("p", `Paseo couldn’t send you ${dollars(this.owed)} earlier, so Reserved is keeping it for you.`),
+      this.canAct() ? h("button.btn.small", { type: "button", onclick: () => void this.simple({ fn: "withdraw" }, "Withdraw what you’re owed", `${dollars(this.owed)} comes to your account.`, `Withdraw ${dollars(this.owed)}`) }, `Withdraw ${dollars(this.owed)}`) : null,
     );
   }
 
@@ -385,11 +385,11 @@ export class RestaurantScreen {
     const r = this.r!;
     return h("aside.after-book", { "aria-labelledby": "after-h" },
       h("h2#after-h", "After you book"),
-      h("p", `A chat with ${r.name} opens in the Polkadot app, starting with your booking. Write there to change the time or the number of people, and it checks for a free table first. If you're running late, say so and they hold your table a little longer. Cancelling in the chat is free until ${hours(r.rules.cutoffMins)} before.`),
+      h("p", `A chat with ${r.name} opens in the Polkadot app, starting with your booking. Write there to change the time or the number of people, and it checks for a free table first. If you’re running late, say so and they hold your table a little longer. Cancelling in the chat is free until ${hours(r.rules.cutoffMins)} before.`),
     );
   }
 
-  /** The guest's times as a page of the book: the evening drawn as a lane, where the chosen time's
+  /** The guest’s times as a page of the book: the evening drawn as a lane, where the chosen time’s
    *  stay draws in as the dashed lime mark the owner sees for a new booking, and under it the
    *  times written out hour by hour. */
   private evening(seat: number[], free: Set<number>, tableMins: number) {
@@ -409,7 +409,7 @@ export class RestaurantScreen {
       h("div.ev-lane", { "aria-hidden": "true" },
         ticks.map((t) => h("span.ev-tick", { style: `left:${pos(t)}` }, h("b", clock(t, tz).split(":")[0]))),
         c ? h("span.ev-stay", { style: `left:${pos(c)};width:${((tableMins * 60 / span) * 100).toFixed(3)}%` },
-          h("span", `${clock(c, tz).split(" ")[0]} to ${clock(c + tableMins * 60, tz).split(" ")[0]}`)) : h("span.ev-empty", "Pick a time to see your table's evening")),
+          h("span", `${clock(c, tz).split(" ")[0]} to ${clock(c + tableMins * 60, tz).split(" ")[0]}`)) : h("span.ev-empty", "Pick a time to see your table’s evening")),
       h("div.ledger", { "data-glide-key": "time" },
         [...byHour].map(([hour, ts]) => h("div.ledger-row",
           h("span.ledger-h", { "aria-hidden": "true" }, h("b", hour.split(" ")[0]), h("small", hour.split(" ")[1] ?? "")),
@@ -480,12 +480,12 @@ export class RestaurantScreen {
         h("div.field", h("label", { for: "g-phone" }, "Phone"), phoneIn),
         h("div.field", h("label", { for: "g-req" }, "Anything the restaurant should know"), reqIn),
         h("p.hint", isZero(r.sealKey)
-          ? "Only this restaurant can see what you write here, but they haven't turned on messages yet, so it isn't sent with the booking."
-          : "Only you and the restaurant can read your name, phone and note. They're sealed before they leave your phone."),
+          ? "Only this restaurant can see what you write here, but they haven’t turned on messages yet, so it isn’t sent with the booking."
+          : "Only you and the restaurant can read your name, phone and note. They’re sealed before they leave your phone."),
       ),
-      deposit > 0n ? h("p.deposit", `A ${dollars(deposit)} deposit is held while you're booked. It comes back when you arrive, or if you cancel at least ${hours(r.rules.cutoffMins)} before.`) : null,
+      deposit > 0n ? h("p.deposit", `A ${dollars(deposit)} deposit is held while you’re booked. It comes back when you arrive, or if you cancel at least ${hours(r.rules.cutoffMins)} before.`) : null,
       h("div.book-bar", go),
-      h("p.hint", "After you book, a chat with the restaurant opens in the Polkadot app. Use it to change the time, say you're running late, or ask them anything."),
+      h("p.hint", "After you book, a chat with the restaurant opens in the Polkadot app. Use it to change the time, say you’re running late, or ask them anything."),
       h("p.house", h("strong", "House rules. "), this.rulesLine()),
     );
   }
@@ -494,16 +494,16 @@ export class RestaurantScreen {
     const r = this.r!;
     const acts: { id: string; label: string; tone?: string; run: () => void }[] = [];
     if (this.canAct()) {
-      if (canSayLate(b, now)) acts.push({ id: "late", label: "I'm running late", run: () => void this.late(b) });
+      if (canSayLate(b, now)) acts.push({ id: "late", label: "I’m running late", run: () => void this.late(b) });
       if (isLive(b) && now < b.start) acts.push({ id: "change", label: "Change", tone: "fill", run: () => void this.change(b) });
       if (isLive(b) && !isZero(r.sealKey) && !isZero(b.guestKey)) acts.push({ id: "msg", label: "Message", run: () => void this.message(b) });
       if (isLive(b) && now < b.start + 15 * 60) acts.push({ id: "cancel", label: "Cancel", tone: "quiet", run: () => void this.cancel(b) });
       if (canClaim(b, now)) acts.push({ id: "claim", label: `Get my ${dollars(b.deposit)} back`, run: () => void this.claim(b) });
     }
-    const state = b.state === "arrived" ? "You're seated. Enjoy your meal."
+    const state = b.state === "arrived" ? "You’re seated. Enjoy your meal."
       : canClaim(b, now) ? `The restaurant never marked this booking, so your ${dollars(b.deposit)} deposit can come back to you.`
-      : b.late ? `You said you're running ${b.late} minutes late. Your table is held until ${clock(noShowFrom(b), r.timeZone)}.`
-      : b.deposit > 0n ? (freeCancel(b, now) ? `Your ${dollars(b.deposit)} deposit comes back when you arrive, or if you cancel before ${this.when(b.start - b.cutoffMins * 60)}.` : `Your ${dollars(b.deposit)} deposit comes back when you arrive. It's too late to cancel and get it back.`)
+      : b.late ? `You said you’re running ${b.late} minutes late. Your table is held until ${clock(noShowFrom(b), r.timeZone)}.`
+      : b.deposit > 0n ? (freeCancel(b, now) ? `Your ${dollars(b.deposit)} deposit comes back when you arrive, or if you cancel before ${this.when(b.start - b.cutoffMins * 60)}.` : `Your ${dollars(b.deposit)} deposit comes back when you arrive. It’s too late to cancel and get it back.`)
       : "";
     const chat = isLive(b) && b.start > now ? guestPosts(emptyMemory(), r, [{ ...b, bookedAt: now }], new Map(), now, "en").posts[0] : undefined;
     const msgs = this.notes.get(b.id) ?? [];
@@ -521,7 +521,7 @@ export class RestaurantScreen {
         ontoggle: (e: Event) => { const d = e.currentTarget as HTMLDetailsElement; if (d.open) this.peek.add(b.id); else this.peek.delete(b.id); },
       },
         h("summary", `Your chat with ${r.name}`),
-        // The chat's first messages, set like the transcript on the home page and arriving one
+        // The chat’s first messages, set like the transcript on the home page and arriving one
         // after another. Its buttons stay in the chat; the ticket above already offers them.
         h("ol.chat-thread", { "aria-label": `Messages from ${r.name}` },
           chat.text.split("\n\n").map((p, i) => h("li.bubble", { style: `--i:${i}` }, i === 0 ? h("span.bubble-from", r.name) : null, h("p", p)))),
@@ -577,7 +577,7 @@ export class RestaurantScreen {
         h("div.field.inline", h("label", { for: "day-pick" }, "Day"), this.ownerDays(now)),
         h("p.section-sub", this.rows.length ? planCount(this.rows) : "No bookings yet"),
       ),
-      due.length ? h("p.note.warn", `${due.map((x) => x.name).join(", ")} ${due.length === 1 ? "isn't" : "aren't"} marked as seated yet. Tap to mark them seated or a no-show.`) : null,
+      due.length ? h("p.note.warn", `${due.map((x) => x.name).join(", ")} ${due.length === 1 ? "isn’t" : "aren’t"} marked as seated yet. Tap to mark them seated or a no-show.`) : null,
       span && this.rows.length ? h("div.by-table", h("h3.list-h.table-h", "By table"), timeline(r, this.rows, span, now, pick)) : null,
       h("div.by-time", h("h3.list-h", "By time"), planList(r, this.rows, now, pick)),
       h("p.hint", "New bookings also come into your bookings chat in the Polkadot app, with a summary each morning."),
@@ -592,7 +592,7 @@ export class RestaurantScreen {
     const rows: SheetRow[] = [
       { label: "When", value: this.when(b.start, true) },
       { label: "Party", value: `${this.people(b.party)}, at a table for ${r.tables[b.table]}` },
-      { label: "Status", value: b.late && isLive(b) ? `Running ${b.late} min late, held to ${clock(noShowFrom(b), r.timeZone)}` : b.coming && isLive(b) ? "Booked, and they confirmed they're coming" : STATE_WORDS[b.state] },
+      { label: "Status", value: b.late && isLive(b) ? `Running ${b.late} min late, held to ${clock(noShowFrom(b), r.timeZone)}` : b.coming && isLive(b) ? "Booked, and they confirmed they’re coming" : STATE_WORDS[b.state] },
     ];
     if (x.phone) rows.push({ label: "Phone", value: h("a", { href: `tel:${x.phone.replace(/[^+\d]/g, "")}` }, x.phone) });
     if (x.note) rows.push({ label: "Their note", value: x.note });
@@ -610,8 +610,8 @@ export class RestaurantScreen {
       rows, body, actions,
     });
     if (pick === "arrived") await this.simple({ fn: "arrived", id: b.id }, `${x.name} is seated`, b.deposit > 0n ? `Their ${dollars(b.deposit)} deposit goes back to them.` : "Their booking is marked as seated.", "Mark seated", false);
-    if (pick === "noshow") await this.simple({ fn: "noShow", id: b.id }, `${x.name} didn't come?`, b.deposit > 0n ? `The ${dollars(b.deposit)} deposit comes to you, and the table is free again.` : "The table is free again.", "Mark as no-show", false, "danger");
-    if (pick === "cancel") await this.simple({ fn: "restaurantCancel", id: b.id }, `Cancel ${x.name}'s booking?`, `${isEntry(b) ? "The table is free again." : `They get a message in their chat${b.deposit > 0n ? ` and their ${dollars(b.deposit)} deposit back` : ""}.`} This can't be undone.`, "Cancel booking", false, "danger");
+    if (pick === "noshow") await this.simple({ fn: "noShow", id: b.id }, `${x.name} didn’t come?`, b.deposit > 0n ? `The ${dollars(b.deposit)} deposit comes to you, and the table is free again.` : "The table is free again.", "Mark as no-show", false, "danger");
+    if (pick === "cancel") await this.simple({ fn: "restaurantCancel", id: b.id }, `Cancel ${x.name}'s booking?`, `${isEntry(b) ? "The table is free again." : `They get a message in their chat${b.deposit > 0n ? ` and their ${dollars(b.deposit)} deposit back` : ""}.`} This can’t be undone.`, "Cancel booking", false, "danger");
     if (pick === "msg") await this.message(b, x.name);
   }
 
@@ -648,7 +648,7 @@ export class RestaurantScreen {
     };
     const canSave = !!fit?.ok && ok.length > 0;
     // The new bookings appear in the lanes as dashed lime bars on the table each would get, so
-    // the owner sees where they land before saving: the plan's own picture, not a separate form.
+    // the owner sees where they land before saving: the plan’s own picture, not a separate form.
     const ghosts: PlanRow[] = ok.flatMap((e, i) => {
       const t = fit?.ok ? fit.tables[i] : null;
       if (t === null || t === undefined) return [];
@@ -666,7 +666,7 @@ export class RestaurantScreen {
       span ? h("div.add-lanes", timeline(r, all, span, now, () => undefined, "Where the new bookings go")) : null,
       !seat.length ? h("p.empty", "No more times this day.") : h("ol.entries", this.entries.map(row)),
       this.entries.length < MAX_ENTRIES && seat.length ? h("button.text-link.add-one", { type: "button", onclick: addOne }, h("span.plus", { "aria-hidden": "true" }, "+"), "Add another booking") : null,
-      stuck ? h("p.note.warn", `There's no table free for ${stuck.name} (${stuck.party}) at ${clock(stuck.start, r.timeZone)}. Pick another time, or save the others first.`) : null,
+      stuck ? h("p.note.warn", `There’s no table free for ${stuck.name} (${stuck.party}) at ${clock(stuck.start, r.timeZone)}. Pick another time, or save the others first.`) : null,
       h("button.btn.primary.big", { type: "button", disabled: !canSave || !this.canAct(), "data-focus": "save-entries", onclick: () => void this.saveEntries(ok, fit?.ok ? fit.tables : []) },
         ok.length ? `Save ${ok.length} booking${ok.length === 1 ? "" : "s"}` : "Save"),
       h("p.hint", "Names and phone numbers are sealed so only you can read them."),
@@ -758,7 +758,7 @@ export class RestaurantScreen {
       confirm: deposit > 0n ? `Book and hold ${dollars(deposit)}` : "Book",
       demo: !!this.o.demo,
       run: async (status) => {
-        // Pick the table on the newest plan, so two people booking at once don't collide.
+        // Pick the table on the newest plan, so two people booking at once don’t collide.
         const fresh = await this.b.plan(r.id, start - r.rules.tableMins * 60, 2 * r.rules.tableMins * 60);
         const table = bestTable(r.tables, staysOf(fresh), { start, mins: r.rules.tableMins, party });
         if (table === null) throw new ChainError(`Someone just took the last table for ${party} at ${clock(start, r.timeZone)}. Pick another time.`, "TableTaken");
@@ -785,7 +785,7 @@ export class RestaurantScreen {
     const opts = [5, 10, 15, 20, 30, 45].filter((m) => m <= MAX_LATE);
     const sel = h("select#late-mins", opts.map((m) => h("option", { value: String(m), selected: m === 15 }, `${m} minutes`)));
     const ok = await openSheet({
-      title: "Tell them you're running late",
+      title: "Tell them you’re running late",
       lede: `${r.name} holds your table that much longer and sees it in their bookings.`,
       body: h("div.form", h("div.field", h("label", { for: "late-mins" }, "About how late"), sel)),
       confirm: "Send",
@@ -822,11 +822,11 @@ export class RestaurantScreen {
       run: async (status) => {
         const party = Number((partySel as HTMLSelectElement).value);
         const start = Number((timeSel as HTMLSelectElement).value);
-        if (!start) throw new ChainError(`There's no table for ${party} that day.`, "TableTaken");
+        if (!start) throw new ChainError(`There’s no table for ${party} that day.`, "TableTaken");
         const w = { start, mins: b.tableMins, party };
         const keepTable = r.tables[b.table] >= party && openStarts([r.tables[b.table]], held.filter((s) => s.table === b.table).map((s) => ({ ...s, table: 0 })), [start], party, b.tableMins).length > 0;
         const table = keepTable ? b.table : bestTable(r.tables, held, w);
-        if (table === null) throw new ChainError(`There's no table for ${party} at ${clock(start, r.timeZone)}.`, "TableTaken");
+        if (table === null) throw new ChainError(`There’s no table for ${party} at ${clock(start, r.timeZone)}.`, "TableTaken");
         const due = depositFor(r.rules, party);
         await this.send({ fn: "change", id: b.id, start, party, table, extra: due > b.deposit ? due - b.deposit : 0n }, status);
       },
@@ -839,7 +839,7 @@ export class RestaurantScreen {
     const free = freeCancel(b, now) || b.deposit === 0n;
     const ok = await openSheet({
       title: `Cancel ${this.when(b.start)}?`,
-      lede: b.deposit === 0n ? "The table goes back to the restaurant." : free ? `Your ${dollars(b.deposit)} deposit comes back.` : `It's less than ${hours(b.cutoffMins)} before, so the restaurant keeps your ${dollars(b.deposit)} deposit.`,
+      lede: b.deposit === 0n ? "The table goes back to the restaurant." : free ? `Your ${dollars(b.deposit)} deposit comes back.` : `It’s less than ${hours(b.cutoffMins)} before, so the restaurant keeps your ${dollars(b.deposit)} deposit.`,
       confirm: free ? "Cancel booking" : `Cancel and give up ${dollars(b.deposit)}`,
       tone: free ? "primary" : "danger",
       demo: !!this.o.demo,
@@ -849,7 +849,7 @@ export class RestaurantScreen {
   }
 
   private async claim(b: Booking) {
-    await this.simple({ fn: "claim", id: b.id }, "Get your deposit back", `The restaurant didn't mark your ${this.when(b.start)} booking within a day, so the ${dollars(b.deposit)} comes back to you.`, `Get ${dollars(b.deposit)} back`);
+    await this.simple({ fn: "claim", id: b.id }, "Get your deposit back", `The restaurant didn’t mark your ${this.when(b.start)} booking within a day, so the ${dollars(b.deposit)} comes back to you.`, `Get ${dollars(b.deposit)} back`);
   }
 
   private async message(b: Booking, who?: string) {
@@ -865,7 +865,7 @@ export class RestaurantScreen {
       run: async (status) => {
         const text = (area as HTMLTextAreaElement).value.trim();
         const body = this.opener.sealNote(r, b, text);
-        if (body === "0x") throw new ChainError("Messages aren't on for this booking.", "NoKey");
+        if (body === "0x") throw new ChainError("Messages aren’t on for this booking.", "NoKey");
         await this.send({ fn: "note", id: b.id, fromRestaurant: who !== undefined, body }, status);
         this.o.demo?.keepNote();
       },
@@ -979,7 +979,7 @@ function refocus(root: HTMLElement, key: string) {
 /** The round seal on a booking that holds a table: a ring of text that draws itself in when the
  *  booking is new. Purely decorative; the state is in the words beside it. */
 
-/** A top-down table with a chair for each guest, drawn in the sign-up's hand. */
+/** A top-down table with a chair for each guest, drawn in the sign-up’s hand. */
 function tableSketch(party: number, max: number, fresh = false) {
   const seats = Math.max(2, Math.min(max, 8));
   const n = Math.min(party, 12);

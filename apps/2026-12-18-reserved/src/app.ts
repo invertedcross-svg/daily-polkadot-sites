@@ -1,8 +1,8 @@
-// The app shell: works out where it's running (inside the Polkadot app, a plain browser, or the
+// The app shell: works out where it’s running (inside the Polkadot app, a plain browser, or the
 // demo), opens what that place allows, and routes by the URL hash.
 //   #, #how            home (and its "how it works" part)
 //   #r=<id>            one restaurant on Paseo: book a table, your bookings there, and for its
-//                      owner, tonight's plan and phone bookings
+//                      owner, tonight’s plan and phone bookings
 //   #join              add your restaurant (inside the Polkadot app)
 //   #mine              your bookings everywhere
 //   #demo[=<stage>]    Cevichería Marisol in Miami, at one moment of the story in PRODUCT.md
@@ -21,7 +21,7 @@ export interface Ctx {
   appUrl: string;
   /** Paseo for reading only: never asks for anything. */
   reader(): Promise<PaseoChain>;
-  /** Paseo with the Polkadot app's signer: call only on a restaurant's page, the join form or your bookings, never on the home page. */
+  /** Paseo with the Polkadot app’s signer: call only on a restaurant’s page, the join form or your bookings, never on the home page. */
   paseo(): Promise<PaseoChain>;
   go(hash: string): void;
   setMode(text: string, kind?: "live" | "demo" | "view"): void;
@@ -33,7 +33,7 @@ let current: { destroy(): void } | null = null;
 let demo: Demo | null = null;
 let demoHash: string | null = null;
 
-/** "#r=12" -> 12; "bad" for a restaurant link that's been cut or mangled; null for other hashes. */
+/** "#r=12" -> 12; "bad" for a restaurant link that’s been cut or mangled; null for other hashes. */
 export function parseRestaurantHash(hash: string): number | "bad" | null {
   const m = /^#r=(.*)$/.exec(hash);
   if (!m) return null;
@@ -44,7 +44,7 @@ export async function boot(root: HTMLElement) {
   const main = root.querySelector<HTMLElement>("#main")!;
   const mode = root.querySelector<HTMLElement>("#mode")!;
 
-  // Theme: the Polkadot app's when inside it, otherwise the device's.
+  // Theme: the Polkadot app’s when inside it, otherwise the device’s.
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   const apply = (dark: boolean) => { document.documentElement.dataset.theme = dark ? "dark" : "light"; };
   apply(media.matches);
@@ -99,7 +99,7 @@ export async function boot(root: HTMLElement) {
     current = null;
     if (!hash.startsWith("#demo")) { demo = null; demoHash = null; }
     const rid = parseRestaurantHash(hash);
-    // The owner's side is night from the first frame, so it never flashes the light top bar.
+    // The owner’s side is night from the first frame, so it never flashes the light top bar.
     document.body.classList.toggle("night", /^#demo=(plan|phone)\b/.test(hash) || hash === "#join");
     document.body.dataset.route = hash.startsWith("#demo") ? "demo" : rid !== null ? "restaurant" : hash === "#join" ? "join" : hash === "#mine" ? "mine" : "home";
     if (hash !== "#how") window.scrollTo({ top: 0 });
@@ -146,7 +146,7 @@ export async function boot(root: HTMLElement) {
       }
     } catch (e) {
       console.warn(e);
-      replace(main, h("section.page.error-page", h("h1", "Something went wrong"), h("p", "This page didn't load. Reload to try again."), h("a.btn.primary", { href: "#" }, "Go to the start")));
+      replace(main, h("section.page.error-page", h("h1", "Something went wrong"), h("p", "This page didn’t load. Reload to try again."), h("a.btn.primary", { href: "#" }, "Go to the start")));
     } finally {
       // The new page eases in (style.css, "page"); not on refreshes inside a page.
       main.classList.remove("page-in");
@@ -158,7 +158,7 @@ export async function boot(root: HTMLElement) {
     }
   }
 
-  // Over the home page's photograph the top bar is clear; once the page scrolls it gets a ground.
+  // Over the home page’s photograph the top bar is clear; once the page scrolls it gets a ground.
   const onScroll = () => document.body.classList.toggle("scrolled", window.scrollY > 24);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -167,8 +167,8 @@ export async function boot(root: HTMLElement) {
   document.documentElement.classList.add("ready");
 }
 
-/** Leaves the account's contract address in the app's storage, so the chat bot can follow this
- *  person's bookings and restaurant even when the app gives the bot no account of its own. */
+/** Leaves the account’s contract address in the app’s storage, so the chat bot can follow this
+ *  person’s bookings and restaurant even when the app gives the bot no account of its own. */
 function rememberAccount(ctx: Ctx, s: { signing(): { h160: string } | null; username?: string | null }) {
   const h160 = s.signing()?.h160;
   if (h160) void ctx.store.set("account", { h160, at: Date.now() }).catch(() => undefined);
@@ -180,7 +180,7 @@ export async function rememberChat(ctx: Ctx, id: number) {
     const l = await ctx.store.get<unknown[]>("chat-with");
     const list = (Array.isArray(l) ? l : []).filter((x): x is number => typeof x === "number" && x !== id);
     await ctx.store.set("chat-with", [...list, id].slice(-12));
-  } catch { /* the chat just won't open a room for it */ }
+  } catch { /* the chat just won’t open a room for it */ }
 }
 
 function brokenLink(main: HTMLElement) {
@@ -188,7 +188,7 @@ function brokenLink(main: HTMLElement) {
     h("section.page.error-page.with-photo",
       photo("table-candle", { decorative: true, sizes: "100vw", className: "error-photo" }),
       h("h1", "This link is missing part of its number."),
-      h("p", "The restaurant's number is missing or has extra characters, so the page can't open. This often happens when a link is copied across two lines."),
+      h("p", "The restaurant’s number is missing or has extra characters, so the page can’t open. This often happens when a link is copied across two lines."),
       h("p", "Ask the restaurant to send the link again, or try the test restaurant."),
       h("div.row", h("a.btn.primary", { href: "#r=0" }, "Open the test restaurant"), h("a.text-link.on-night", { href: "#demo" }, "See the sample restaurant")),
     ),

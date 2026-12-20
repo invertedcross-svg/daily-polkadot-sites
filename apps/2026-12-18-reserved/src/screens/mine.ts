@@ -1,4 +1,4 @@
-// Your bookings everywhere, and the restaurants you run. Each opens on its restaurant's page.
+// Your bookings everywhere, and the restaurants you run. Each opens on its restaurant’s page.
 
 import { h, replace } from "../ui/dom.ts";
 import { STATE_WORDS, endOf, holdsTable, tableName, type Booking, type Restaurant } from "../domain/booking.ts";
@@ -23,7 +23,7 @@ export class MineScreen {
     }
     let b: Backend;
     try { b = await this.ctx.paseo(); } catch {
-      replace(this.main, h("section.page.error-page", h("h1", "Paseo didn't answer"), h("p", "Check your connection and try again."), h("button.btn.primary", { type: "button", onclick: () => void this.start() }, "Try again")));
+      replace(this.main, h("section.page.error-page", h("h1", "Paseo didn’t answer"), h("p", "Check your connection and try again."), h("button.btn.primary", { type: "button", onclick: () => void this.start() }, "Try again")));
       return;
     }
     const me = b.me();

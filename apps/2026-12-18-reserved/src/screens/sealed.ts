@@ -1,6 +1,6 @@
-// Opening what's sealed on a page: a booking's name, phone and request, and the messages between a
-// guest and the restaurant. Only the two sides can: the restaurant opens with the guest's public
-// key from the booking, the guest with the restaurant's. The demo has no keys, so it reads its
+// Opening what’s sealed on a page: a booking’s name, phone and request, and the messages between a
+// guest and the restaurant. Only the two sides can: the restaurant opens with the guest’s public
+// key from the booking, the guest with the restaurant’s. The demo has no keys, so it reads its
 // sample instead.
 
 import type { Booking, Restaurant } from "../domain/booking.ts";
@@ -13,13 +13,13 @@ export interface Opener {
   details(r: Restaurant, b: Booking): Details | null;
   /** Message `i` of a booking, opened. */
   note(r: Restaurant, b: Booking, i: number, body: string): string | null;
-  /** Seal a guest's details for a new booking at r ("0x" when there's no key to seal with). */
+  /** Seal a guest’s details for a new booking at r ("0x" when there’s no key to seal with). */
   sealDetails(r: Restaurant, d: Details): Hex;
-  /** Seal the restaurant's own entry (only the restaurant reads it). */
+  /** Seal the restaurant’s own entry (only the restaurant reads it). */
   sealEntry(r: Restaurant, d: Details): Hex;
   /** Seal a message on a booking to the other side ("0x" when either side has no key). */
   sealNote(r: Restaurant, b: Booking, text: string): Hex;
-  /** This person's public key for sealed messages ("0x00…" when none). */
+  /** This person’s public key for sealed messages ("0x00…" when none). */
   publicKey(): Hex;
 }
 

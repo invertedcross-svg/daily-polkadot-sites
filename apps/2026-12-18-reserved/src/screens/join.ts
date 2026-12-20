@@ -1,5 +1,5 @@
 // Add your restaurant: what guests see (name, area, hours), the tables you have, and a few rules.
-// It opens with the account you're signed in with, which owns it, can see its bookings and gets
+// It opens with the account you’re signed in with, which owns it, can see its bookings and gets
 // any deposits kept. Deposits are off unless you turn them on.
 
 import { photo } from "../ui/photo.ts";
@@ -80,7 +80,7 @@ export class JoinScreen {
       const tables = this.tables();
       let problem = "";
       let where: keyof typeof errs = "room";
-      if (!name.value.trim()) problem = "Add the restaurant's name, the way guests know it.";
+      if (!name.value.trim()) problem = "Add the restaurant’s name, the way guests know it.";
       else if (week.every(([a, b]) => b <= a)) { problem = "Open at least one day."; where = "hours"; }
       else if (week.some(([a, b]) => b > a && b - a < 60)) { problem = "Each open day needs at least an hour between opening and closing."; where = "hours"; }
       else if (!tables.length) { problem = "Add at least one table."; where = "tables"; }
@@ -125,7 +125,7 @@ export class JoinScreen {
       update();
       const r = read();
       if (r.problem) { errs[r.where].closest(".chapter")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
-      if (!this.ctx.inHost) { outside.textContent = "That's everything. Adding it happens in the Polkadot app, where your account signs: open Reserved there and fill this in."; return; }
+      if (!this.ctx.inHost) { outside.textContent = "That’s everything. Adding it happens in the Polkadot app, where your account signs: open Reserved there and fill this in."; return; }
       void this.submit(read, { name, place, zone, keep, slot, cutoff, maxParty, depFrom });
     } },
       chapter(1, "Your room", null,
@@ -154,7 +154,7 @@ export class JoinScreen {
           h("div.field", h("label", { for: "j-cut" }, "Free to cancel until"), cutoff),
           h("div.field", h("label", { for: "j-max" }, "Largest party online"), maxParty),
         ),
-        h("label.check", depOn, h("span", "Ask big groups for a deposit. It comes back when they arrive, and you keep it if they don't show up or cancel late.")),
+        h("label.check", depOn, h("span", "Ask big groups for a deposit. It comes back when they arrive, and you keep it if they don’t show up or cancel late.")),
         depBox,
         errs.rules,
       ),
@@ -180,7 +180,7 @@ export class JoinScreen {
         form,
       ),
     );
-    document.body.classList.add("night"); // the owner's side is the room after nine
+    document.body.classList.add("night"); // the owner’s side is the room after nine
     reveal(this.main);
     if (this.ctx.inHost) void this.ctx.paseo().then((p) => { this.b = p; }).catch(() => undefined);
   }
@@ -190,7 +190,7 @@ export class JoinScreen {
     if (r.problem) { toast(r.problem, "err"); return; }
     if (!this.ctx.inHost) return;
     const b = this.b ?? (await this.ctx.paseo().catch(() => null));
-    if (!b) { toast("Paseo didn't answer. Try again in a moment.", "err"); return; }
+    if (!b) { toast("Paseo didn’t answer. Try again in a moment.", "err"); return; }
     this.b = b;
     const me = b.me();
     if (!me) {
@@ -207,7 +207,7 @@ export class JoinScreen {
         { label: "Tables", value: `${r.tables.length}, ${r.tables.reduce((a, x) => a + x, 0)} seats` },
         { label: "Free to cancel", value: (f.cutoff as HTMLSelectElement).selectedOptions[0]?.text.toLowerCase() ?? "" },
         { label: "Deposit", value: depFrom ? `${dollars(r.per)} a guest for ${depFrom} or more` : "None" },
-        { label: "Owned by", value: "the account you're signed in with" },
+        { label: "Owned by", value: "the account you’re signed in with" },
       ],
       note: "You can change the rules, add tables or pause bookings later. Booking times stay as you set them here.",
       confirm: "Add my restaurant",
@@ -229,9 +229,9 @@ export class JoinScreen {
         this.ctx.go(`#r=${found.id}`);
         return;
       }
-      toast("Your restaurant was added, but the page couldn't find it yet. Open your bookings in a minute.", "info", 8000);
+      toast("Your restaurant was added, but the page couldn’t find it yet. Open your bookings in a minute.", "info", 8000);
     } catch (e) {
-      toast(e instanceof ChainError ? ERROR_WORDS[e.code] ?? e.message : "Your restaurant was added, but the page couldn't find it yet. Reload in a minute.", "err", 8000);
+      toast(e instanceof ChainError ? ERROR_WORDS[e.code] ?? e.message : "Your restaurant was added, but the page couldn’t find it yet. Reload in a minute.", "err", 8000);
     }
   }
 }

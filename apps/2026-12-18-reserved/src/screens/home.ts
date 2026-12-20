@@ -1,7 +1,7 @@
 // The start page, composed as a hospitality brand would (DESIGN.md, "Key screens"): a full-bleed
 // photograph of a terrace laid for service, one line of type over it and one action; then the
-// product itself, a real screenshot of booking a table, rising over the photo's edge; four
-// promises set as an editorial list; the booking chat as a transcript; the restaurant's side in
+// product itself, a real screenshot of booking a table, rising over the photo’s edge; four
+// promises set as an editorial list; the booking chat as a transcript; the restaurant’s side in
 // a night band; the restaurants already on Reserved; photo credits. Nothing here asks the
 // Polkadot app for anything.
 
@@ -26,7 +26,7 @@ export class HomeScreen {
     replace(this.main,
       h("div.home",
         // 1. The first screen is the book: one line, one action, and Saturday at Marisol drawn
-        // under it as the night's sheet, the parties drawing in and the lime rule moving to now.
+        // under it as the night’s sheet, the parties drawing in and the lime rule moving to now.
         h("header.hero.book-hero.night-scope", { "aria-labelledby": "hero-h" },
           h("div.book-hero-head",
             h("h1#hero-h.hero-title.hero-in", { style: "--i:1" }, "One book runs the whole night."),
@@ -44,27 +44,27 @@ export class HomeScreen {
           ),
         ),
 
-        // 2. The guest's side: the booking card as it is on a phone, and the stub they keep.
+        // 2. The guest’s side: the booking card as it is on a phone, and the stub they keep.
         h("section.ticket-show", { "aria-labelledby": "ticket-h" },
           h("div.guest-pair",
             shot("book", BOOK_ALT, "shot.shot-book.pair-shot", false, r(0)),
             homeTicket()),
           h("div.ticket-words", r(1),
             h("h2#ticket-h.display-2", "Guests book a table without making an account."),
-            h("p.lede", "A guest opens the restaurant's link in the Polkadot app, chooses how many, which day and what time, and leaves a name. The table is held for them in the book."),
+            h("p.lede", "A guest opens the restaurant’s link in the Polkadot app, chooses how many, which day and what time, and leaves a name. The table is held for them in the book."),
             inApp ? h("p.small", "Booking a table? Use the link the restaurant gave you, or ", h("a", { href: "#mine" }, "see your bookings"), ".")
               : h("p.small", "Guests book, and restaurants sign up, in the Polkadot app on their phone. In a web browser you can look around, or open ", h("a", { href: "#r=0" }, "the test restaurant"), "."),
           ),
         ),
 
-        // 3. The chat as the book's margin: one column, the transcript across the full measure.
+        // 3. The chat as the book’s margin: one column, the transcript across the full measure.
         h("div.conversation-band", h("section.conversation", { "aria-labelledby": "talk-h" },
           h("h2#talk-h.display-2", r(0), "Guests change plans in the chat."),
-          h("p.lede.conv-note", r(1), "Every booking gets a room with the restaurant in the Polkadot app. Guests write the way they'd text, and the room answers with the next step."),
+          h("p.lede.conv-note", r(1), "Every booking gets a room with the restaurant in the Polkadot app. Guests write the way they’d text, and the room answers with the next step."),
           transcript(),
         )),
 
-        // 4. The restaurant's side: the terrace at night, and the room's tables drawing in as a
+        // 4. The restaurant’s side: the terrace at night, and the room’s tables drawing in as a
         // restaurant sets up, instead of a list of steps.
         h("section.service", { "aria-labelledby": "service-h" },
           photo("terrace-night", { decorative: true, sizes: "100vw", className: "service-photo" }),
@@ -80,7 +80,7 @@ export class HomeScreen {
         list,
 
         h("footer.foot",
-          h("p", "Reserved runs on Paseo, Polkadot's test network, and deposits use test CASH. The booking contract, this page and the chat are open source."),
+          h("p", "Reserved runs on Paseo, Polkadot’s test network, and deposits use test CASH. The booking contract, this page and the chat are open source."),
           h("p", credits(["terrace-night", "marisol-ceviche"])),
         ),
       ),
@@ -106,9 +106,9 @@ export class HomeScreen {
   }
 }
 
-const BOOK_ALT = "Booking a table at the sample restaurant on a phone: Cevichería Marisol's name over a photograph of its ceviche, and the booking card rising over it with party of 4, Saturday 19 December and 8:00 PM chosen";
+const BOOK_ALT = "Booking a table at the sample restaurant on a phone: Cevichería Marisol’s name over a photograph of its ceviche, and the booking card rising over it with party of 4, Saturday 19 December and 8:00 PM chosen";
 
-/** A product screenshot as a phone, in the reader's theme: CI shoots each in light and dark
+/** A product screenshot as a phone, in the reader’s theme: CI shoots each in light and dark
  *  (quality.json "heroSchemes"), and the <picture> picks the one that matches. */
 function shot(name: "book" | "booked", alt: string, cls: string, eager: boolean, attrs: Record<string, string> = {}) {
   return h(`figure.${cls}`, attrs,
@@ -129,7 +129,7 @@ function poster() {
     [[18, 2, "Rosa", "seated"]], [[19, 2, "Ana", "seated"]], [[20.5, 2, "Tom", "coming"]], [[19.75, 2, "Hannah, 15 min late", "late"]],
     [[17.5, 2, "Luis", "seated"], [20.75, 2, "Priya", "coming"]], [[21, 1.75, "Mei", "coming"]],
     [[18.25, 2, "The Bakers", "seated"]], [[20.75, 2, "Mr Herrera", "coming"]], [[18.5, 2, "Sofía Méndez", "seated"]],
-    [[20, 2, "Daniel Ruiz", "coming"]], [[18.5, 2, "Camila's group", "seated"]], [[20.5, 2, "Kevin", "coming"]],
+    [[20, 2, "Daniel Ruiz", "coming"]], [[18.5, 2, "Camila’s group", "seated"]], [[20.5, 2, "Kevin", "coming"]],
   ];
   let k = 0;
   return h("figure.nb", { "data-reveal": "", "aria-label": "Saturday night at the sample restaurant: twelve tables from 5 to 11 PM, seven parties seated, Hannah running 15 minutes late, and the time now, 8:10 PM" },
@@ -163,10 +163,10 @@ function transcript() {
       h("li.t-day", { "data-reveal": "", style: "--i:0" }, "Thursday, 11:04 PM"),
       line("Daniel", "Table for 4 Saturday at 8?", 1),
       line("Cevichería Marisol", "8:00 PM on Saturday is free for 4.", 2, ["Book 8:00 PM", "7:45 PM", "8:15 PM"]),
-      line("Cevichería Marisol", "You're booked at Cevichería Marisol: Sat 19 Dec at 8:00 PM, table for 4.", 3),
+      line("Cevichería Marisol", "You’re booked at Cevichería Marisol: Sat 19 Dec at 8:00 PM, table for 4.", 3),
       h("li.t-day", { "data-reveal": "", style: "--i:4" }, "Saturday, 7:52 PM"),
       line("Daniel", "running 15 min late, sorry!", 5),
-      line("Cevichería Marisol", "Cevichería Marisol knows you're running 15 minutes late. They'll hold your table until 8:30 PM.", 6),
+      line("Cevichería Marisol", "Cevichería Marisol knows you’re running 15 minutes late. They’ll hold your table until 8:30 PM.", 6),
     ),
     h("figcaption", "A guest and the booking chat in the sample, in the words the chat uses."),
   );

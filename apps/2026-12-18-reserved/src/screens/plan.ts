@@ -1,5 +1,5 @@
-// Tonight's plan: one lane per table, a bar per booking, from opening to closing, and a line for
-// now. A seated table is sage, one still to come is ink, and a guest who said they're running
+// Tonight’s plan: one lane per table, a bar per booking, from opening to closing, and a line for
+// now. A seated table is sage, one still to come is ink, and a guest who said they’re running
 // late gets an amber stretch at the front of the bar: how much longer the table is held for them.
 // The same bookings come as a list under it (the way a phone reads them, and a screen reader).
 
@@ -12,7 +12,7 @@ export interface PlanRow { b: Booking; name: string; note?: string; messages: nu
 
 const HOUR = 3600;
 
-/** The plan's time span: from half an hour before the first booking or opening, to closing or the last bar's end. */
+/** The plan’s time span: from half an hour before the first booking or opening, to closing or the last bar’s end. */
 export function spanOf(r: Restaurant, seatings: number[], rows: PlanRow[]): [number, number] | null {
   const starts = [...seatings, ...rows.map((x) => x.b.start)];
   if (!starts.length) return null;
@@ -21,7 +21,7 @@ export function spanOf(r: Restaurant, seatings: number[], rows: PlanRow[]): [num
   return [from - (from % HOUR), to + ((HOUR - (to % HOUR)) % HOUR)];
 }
 
-export function timeline(r: Restaurant, rows: PlanRow[], span: [number, number], now: number, pick: (row: PlanRow) => void, label = "Tonight's plan by table"): HTMLElement {
+export function timeline(r: Restaurant, rows: PlanRow[], span: [number, number], now: number, pick: (row: PlanRow) => void, label = "Tonight’s plan by table"): HTMLElement {
   const [from, to] = span;
   const width = to - from;
   const pct = (t: number) => `${(((Math.min(Math.max(t, from), to) - from) / width) * 100).toFixed(3)}%`;
@@ -57,7 +57,7 @@ export function timeline(r: Restaurant, rows: PlanRow[], span: [number, number],
     );
   });
   const nowLine = now >= from && now <= to ? h("div.now", { style: `left:${pct(now)}`, "aria-hidden": "true" }, h("span", clock(now, tz))) : null;
-  // Where a phone's narrow view should start: an hour before now if the evening is under way,
+  // Where a phone’s narrow view should start: an hour before now if the evening is under way,
   // otherwise just before the first booking. The page scrolls there once and then leaves it alone.
   const first = rows.length ? Math.min(...rows.map((x) => x.b.start)) : from;
   const focus = (now >= from && now <= to ? now - HOUR : first - HOUR / 2) - from;
@@ -99,7 +99,7 @@ export function planList(r: Restaurant, rows: PlanRow[], now: number, pick: (row
         h("span.pi-main",
           h("span.pi-line", h("strong", x.name), h("span.pi-tags", tag, x.messages ? h("span.tag", `${x.messages} message${x.messages === 1 ? "" : "s"}`) : null)),
           h("span.pi-sub", `${b.party} ${b.party === 1 ? "person" : "people"} · ${tableName(b.table)}${b.deposit > 0n ? ` · ${dollars(b.deposit)} deposit` : ""}${b.guest ? "" : " · added by you"}`),
-          x.note ? h("span.pi-note", `"${x.note}"`) : null,
+          x.note ? h("span.pi-note", `“${x.note}”`) : null,
         ),
       ),
     );
@@ -115,7 +115,7 @@ export function planCount(rows: PlanRow[]): string {
   return [`${live.length} booking${live.length === 1 ? "" : "s"}`, `${guests} guests`, seated ? `${seated} seated` : "", late ? `${late} running late` : ""].filter(Boolean).map((t) => t.replace(/ /g, "\u00a0")).join(" · ");
 }
 
-/** A small picture of a table plan, for the join form's preview. */
+/** A small picture of a table plan, for the join form’s preview. */
 export function tablesPicture(tables: number[]): SVGSVGElement {
   const w = 300;
   const cols = 6;
