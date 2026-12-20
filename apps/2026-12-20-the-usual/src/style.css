@@ -120,7 +120,7 @@ main, main:focus-visible { outline: none; }
 .why-list li { padding-top: var(--sp-4); border-top: 1px solid var(--line); max-width: var(--measure); }
 .why-list strong { font-weight: 600; }
 .week-steps { display: grid; border-top: 2px solid var(--fg); }
-.week-step { display: grid; gap: var(--sp-1); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.week-step { display: grid; align-content: start; gap: var(--sp-1); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
 .step-when { font: 400 var(--step--1) / 1.3 var(--font-type); color: var(--accent-text); }
 .step-what { max-width: var(--measure); }
 .baker { position: relative; margin: var(--sp-9) calc(-1 * var(--gutter)) 0; padding: var(--sp-9) var(--gutter); background: var(--char); color: var(--on-char); overflow: hidden; }
