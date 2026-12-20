@@ -402,7 +402,7 @@ export class RestaurantScreen {
       h("div.ev-lane", { "aria-hidden": "true" },
         ticks.map((t) => h("span.ev-tick", { style: `left:${pos(t)}` }, h("b", clock(t, tz).split(":")[0]))),
         c ? h("span.ev-stay", { style: `left:${pos(c)};width:${((tableMins * 60 / span) * 100).toFixed(3)}%` },
-          h("span", `${clock(c, tz)} to ${clock(c + tableMins * 60, tz)}`)) : h("span.ev-empty", "Pick a time to see your table's evening")),
+          h("span", `${clock(c, tz).split(" ")[0]} to ${clock(c + tableMins * 60, tz).split(" ")[0]}`)) : h("span.ev-empty", "Pick a time to see your table's evening")),
       h("div.ledger", { "data-glide-key": "time" },
         [...byHour].map(([hour, ts]) => h("div.ledger-row",
           h("span.ledger-h", { "aria-hidden": "true" }, h("b", hour.split(" ")[0]), h("small", hour.split(" ")[1] ?? "")),

@@ -1352,3 +1352,9 @@ h1, h2 { line-height: 0.95; }
 .restaurant.enter .now span { animation-delay: calc(620ms - var(--elapsed, 0ms)); }
 /* the ceviche sits in the upper part of the phone cover, not under a band of black */
 @media (max-width: 959px) { .r-cover:not(.owner-bar):not(.short) .cover-photo:not(.generic) img { object-position: 50% 78%; } }
+/* the chosen party, day and time keep their lime underline at rest; the glider carries it while it moves */
+.book .chip[aria-pressed="true"], .book .day[aria-checked="true"] { box-shadow: inset 0 -3px 0 var(--focus) !important; }
+.book .chip.gliding, .book .day.gliding { box-shadow: none !important; }
+.book .glider { opacity: 1; }
+.ledger-row { grid-template-columns: 52px repeat(4, minmax(0, 84px)); }
+.ev-stay { padding: 0 8px; font-size: 0.75rem; }
