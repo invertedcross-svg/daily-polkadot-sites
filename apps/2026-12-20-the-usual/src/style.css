@@ -150,7 +150,7 @@ main, main:focus-visible { outline: none; }
 .status-sub { color: var(--fg-muted); max-width: 52ch; }
 .status-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
 .b-rows { display: grid; gap: var(--sp-8); }
-.rows-block { display: grid; gap: var(--sp-3); align-content: start; }
+.rows-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); align-content: start; }
 .rows-block > h2 { font-size: var(--step-1); padding-bottom: var(--sp-2); border-bottom: 2px solid var(--fg); }
 .sub-h { font-size: var(--step-0); margin-top: var(--sp-3); }
 .rows { display: grid; }
@@ -210,7 +210,7 @@ dl.rows .warn .row-value { color: var(--warning-text); font-weight: 600; }
 .band-line { max-width: 40ch; }
 .band-money { color: var(--on-char-muted); font-size: var(--step--1); }
 .bake-grid { grid-template-columns: minmax(0, 1fr); display: grid; gap: var(--sp-8); margin-top: var(--sp-6); }
-.bake-main, .bake-side { display: grid; gap: var(--sp-8); align-content: start; }
+.bake-main, .bake-side { grid-template-columns: minmax(0, 1fr); display: grid; gap: var(--sp-8); align-content: start; }
 .run-block { display: grid; gap: var(--sp-3); padding: var(--sp-5); border-radius: var(--r-3); background: var(--surface); box-shadow: var(--elev-1); }
 .run-words { font-size: var(--step-1); line-height: 1.35; }
 .run-missed { color: var(--warning-text); font-size: var(--step--1); }
