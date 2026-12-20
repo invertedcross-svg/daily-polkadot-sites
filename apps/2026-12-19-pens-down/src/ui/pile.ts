@@ -16,6 +16,8 @@ export interface PileOpts {
   intro?: boolean;
   /** Labels for screen readers: which question this is. */
   question: number;
+  /** Only the strips and counts: no "also written" or team names (the home page's first screen). */
+  bare?: boolean;
 }
 
 const tickPath = "M5 17.5 11.5 24 27 7.5";
@@ -44,9 +46,10 @@ export function pileBoard(o: PileOpts): HTMLElement {
     const body = [
       h("span.stack", { style: `--n:${Math.min(count, 5)}` }, strips),
       h("span.pile-text",
-        h("span.pile-label", { class: blank ? "blank" : undefined }, label),
-        others.length ? h("span.pile-also", `Also written: ${others.slice(0, 3).join(", ")}${others.length > 3 ? "…" : ""}`) : null,
-        h("span.pile-teams", names(g.teams, o.teamNames)),
+        // The strip already shows the answer in ink; the label stays for screen readers only.
+        h("span.pile-label", { class: blank ? "blank" : "sr-only" }, label),
+        others.length && !o.bare ? h("span.pile-also", `Also written: ${others.slice(0, 3).join(", ")}${others.length > 3 ? "…" : ""}`) : null,
+        o.bare ? null : h("span.pile-teams", names(g.teams, o.teamNames)),
       ),
       h("span.pile-count", { "aria-hidden": "true" }, String(count)),
       tickSvg("pile-tick"),

@@ -135,8 +135,9 @@
   --shadow-3: 0 2px 3px oklch(18% 0.014 52 / 0.1), 0 30px 60px -26px oklch(18% 0.014 52 / 0.45);
 }
 
-/* bands that are always the room at night, whatever the theme */
-.night-scope {
+/* bands that are always the room at night, whatever the theme; a quiz night itself is always on the
+   dark table, because it happens in a dim pub (the home page, hosting and joining follow the app's theme) */
+.night-scope, body[data-route="quiz"], body[data-route="demo"] {
   color-scheme: dark;
   --bg: var(--stout-950);
   --surface: var(--stout-900);
@@ -148,6 +149,12 @@
   --accent: var(--biro-500);
   --accent-text: var(--biro-300);
   --focus: var(--biro-300);
+  --danger: oklch(66% 0.17 28);
+  --danger-text: oklch(78% 0.12 28);
+  --success: oklch(66% 0.12 150);
+  --success-text: oklch(80% 0.1 150);
+  --warning: var(--lamp-500);
+  --warning-text: var(--lamp-300);
 }
 
 @media (prefers-reduced-motion: reduce) {

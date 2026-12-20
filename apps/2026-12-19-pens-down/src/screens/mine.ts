@@ -1,5 +1,6 @@
 // Join a quiz by its number, and the quiz nights you host or play in.
 
+import { photo } from "../ui/photo.ts";
 import { h, replace, toast } from "../ui/dom.ts";
 import type { Ctx } from "../app.ts";
 import { phaseOf, type Quiz } from "../domain/quiz.ts";
@@ -13,6 +14,8 @@ export class MineScreen {
     const num = h("input#quiz-num", { type: "text", inputMode: "numeric", pattern: "[0-9]*", autocomplete: "off", placeholder: "12", "aria-describedby": "num-help" });
     const list = h("div.mine-list", { "aria-busy": "true" }, h("div.sk-line"), h("div.sk-line"));
     replace(this.main,
+      h("header.night-head.night-scope.compact", photo("table-toast", { decorative: true, eager: true, sizes: "100vw", className: "night-photo" }),
+        h("div.night-head-copy", h("h1.night-name", "Join a quiz"), h("p.night-meta", h("span", "Type the number your host puts on the pub's screen.")))),
       h("section.console.mine",
         h("form.num-form", { onsubmit: (e: Event) => {
           e.preventDefault();
@@ -20,7 +23,7 @@ export class MineScreen {
           if (!/^\d{1,9}$/.test(v) || Number(v) < 1) { toast("Type the number your host shows, like 12.", "err"); num.focus(); return; }
           this.ctx.go(`#quiz=${Number(v)}`);
         } },
-          h("label.field.num-field", { htmlFor: "quiz-num" }, h("span.num-label", "Quiz number"), num, h("small#num-help", "Your host puts it on the pub's screen.")),
+          h("label.field.num-field", { htmlFor: "quiz-num" }, h("span.num-label", "Quiz number"), num, h("small#num-help", "One phone per table joins. Everyone else plays along.")),
           h("button.btn.primary", { type: "submit" }, "Open the quiz"),
         ),
         h("h2", "Your quiz nights"),

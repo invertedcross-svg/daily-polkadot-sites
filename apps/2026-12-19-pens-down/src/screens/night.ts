@@ -160,11 +160,11 @@ export class NightScreen {
   private demoBar(): HTMLElement {
     const d = this.o.demo!;
     return h("nav.demo-bar", { "aria-label": "Sample night" },
-      h("p.demo-who", `Nothing here is saved. This is ${d.person === "dev" ? "Dev's" : `${d.person[0].toUpperCase()}${d.person.slice(1)}'s`} phone.`),
       h("div.demo-steps", { "data-glide-key": "demo" },
         (["start", "join", "sheet", "live", "marking", "marked", "final"] as const).map((st) =>
           h("a.demo-step", { href: `#demo=${st}`, "aria-current": st === d.stage ? "step" : undefined }, demoWords[st])),
       ),
+      h("p.demo-who", `You're looking at ${d.person === "dev" ? "Dev's" : `${d.person[0].toUpperCase()}${d.person.slice(1)}'s`} phone. Nothing here is saved.`),
     );
   }
 
@@ -204,8 +204,9 @@ export class NightScreen {
       ),
       h("div.section-head", h("h2", q.teams.length ? `${q.teams.length} ${q.teams.length === 1 ? "team" : "teams"} in` : "No teams yet"), h("button.text-btn", { type: "button", onclick: () => void this.addPaperTeam() }, "Add a team playing on paper")),
       q.teams.length ? this.teamList(q) : h("p.empty", "Teams appear here as they join. A team without the Polkadot app can play on paper: take their cash, add them here, and their entry goes in the pot from your account."),
-      this.dock(h("button.btn.primary.wide", { type: "button", disabled: q.teams.length === 0, onclick: () => void this.act({ fn: "openRound", quiz: q.id }, "Open round 1", `Every team's phone shows a blank sheet of ${q.questions} lines. Joining closes at this round's pens down.`) }, "Open round 1"),
-        h("button.text-btn.quiet", { type: "button", onclick: () => void this.act({ fn: "cancel", quiz: q.id }, "Cancel tonight's quiz", "Every team can take its entry back from the page. Nothing else happens.", "danger") }, "Cancel the night")),
+      this.dock(h("button.btn.primary.wide", { type: "button", disabled: q.teams.length === 0, onclick: () => void this.act({ fn: "openRound", quiz: q.id }, "Open round 1", `Every team's phone shows a blank sheet of ${q.questions} lines. Joining closes at this round's pens down.`) }, "Open round 1")),
+      // Kept away from the thumb: cancelling sits under the list, not beside the main button.
+      h("p.cancel-line", h("button.text-btn.quiet", { type: "button", onclick: () => void this.act({ fn: "cancel", quiz: q.id }, "Cancel tonight's quiz", "Every team can take its entry back from the page. Nothing else happens.", "danger") }, "Cancel the night")),
     );
   }
 
@@ -312,9 +313,10 @@ export class NightScreen {
     replace(board,
       h("div.board-q",
         h("p.qbig", { "aria-hidden": "true" }, String(qi + 1)),
+        // The big number already says which question; the heading carries what was asked when we know it.
         h("div",
-          h("h3", `Question ${qi + 1}`),
-          note ? h("p.qnote", `In the sample, Dev asked: ${note}`) : null,
+          note ? h("h3", h("span.sr-only", `Question ${qi + 1}: `), note) : h("h3", `Question ${qi + 1}`),
+          note ? h("p.qnote", "Read out by Dev in the sample") : null,
         ),
       ),
       pileBoard({
@@ -633,7 +635,8 @@ export class NightScreen {
     const mineSt = mineTeam ? st.find((x) => x.index === mineTeam.index) : null;
     const tied = mineSt ? st.filter((x) => x.place === mineSt.place).length > 1 : false;
     return h("section.console.final",
-      h("div.final-block", { "data-reveal": "" },
+      h("div.final-block.night-scope", { "data-reveal": "" },
+        photo("table-toast", { decorative: true, sizes: "(min-width: 900px) 1100px, 100vw", className: "final-photo" }),
         mineTeam && mineSt
           ? [h("p.final-place", `${placeWords(mineSt.place)}${tied ? ", tied" : ""}`), h("h2", pay[mineTeam.index] > 0n ? `${mineTeam.name} won ${formatCash(pay[mineTeam.index])}` : `${mineTeam.name} finished with ${mineTeam.score}`)]
           : [h("p.final-place", "Final"), h("h2", `${winner.name} won with ${winner.score}`)],

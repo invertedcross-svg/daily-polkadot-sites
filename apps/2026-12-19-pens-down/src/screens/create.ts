@@ -14,7 +14,7 @@ import { keyPair, toHex } from "../domain/seal.ts";
 import { splitWords } from "./night.ts";
 
 const SPLITS: { id: string; bps: [number, number, number]; label: string }[] = [
-  { id: "all", bps: [10000, 0, 0], label: "Winner takes all" },
+  { id: "all", bps: [10000, 0, 0], label: "All to 1st" },
   { id: "7030", bps: [7000, 3000, 0], label: "70 / 30" },
   { id: "503020", bps: [5000, 3000, 2000], label: "50 / 30 / 20" },
 ];

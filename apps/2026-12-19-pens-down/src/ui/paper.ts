@@ -41,7 +41,7 @@ export function answerSheet(o: PaperOpts): HTMLElement {
     lines.append(h("li.line", { class: mark === true ? "right" : mark === false ? "wrong" : undefined },
       h("label.qn", { htmlFor: o.editable ? `ans-${q + 1}` : undefined, "aria-hidden": o.editable ? undefined : "true" }, String(q + 1)),
       field,
-      mark === true ? tickSvg("line-mark") : mark === false ? crossSvg("line-mark") : null,
+      mark === true ? tickSvg("line-mark tick") : mark === false ? crossSvg("line-mark cross") : null,
       mark != null ? h("span.sr-only", mark ? "right" : "wrong") : null,
     ));
   }

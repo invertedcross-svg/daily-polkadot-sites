@@ -30,9 +30,9 @@ export function standingsTable(q: Quiz, o: TableOpts = {}): HTMLElement {
     const won = o.won?.[row.index] ?? 0n;
     list.append(h("li.row", { dataset: { key: `${q.id}:${row.index}` }, class: [mine ? "mine" : "", t.paper ? "paper-team" : ""].join(" ").trim() || undefined },
       h("span.place", { "aria-label": `${placeWords(row.place)}${tied ? ", tied" : ""}` }, placeWords(row.place)),
-      h("span.who", h("span.name", t.name), h("span.sub", [mine ? "You" : null, t.paper ? "On paper" : null, `${t.players} ${t.players === 1 ? "player" : "players"}`].filter(Boolean).join(" · "))),
+      h("span.who", h("span.name", t.name), h("span.sub", [mine ? "You" : null, t.paper ? "On paper" : null, `${t.players} ${t.players === 1 ? "player" : "players"}`].filter(Boolean).join(" · ")),
+        won > 0n && o.money ? h("span.won", `Wins ${o.money(won)}`) : null),
       o.showRound !== false && gained !== null ? h("span.gain", { "aria-label": `${gained} in round ${q.markedRounds}` }, `+${gained}`) : null,
-      won > 0n && o.money ? h("span.won", o.money(won)) : null,
       h("span.total", { "aria-label": `${row.score} points` }, String(row.score)),
     ));
   }
