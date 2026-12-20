@@ -110,6 +110,8 @@ Built and critiqued first, in this order:
 
 Critique after the first build: the hero card read as a decoration until it carried the bakery's name and the regular's order on its own paper, so the card now prints "Mira · 1 country loaf · up to $12" across its top edge.
 
+After the first design review (round 1 failed): the loaf under the card never painted (a relative address inside a CSS custom property resolved against the stylesheet), so it is now set on the element itself; bought holes are drawn as die-cuts with the paper's shadow inside. The regular's page was a stack of identical heading-and-rule sections, so each part now has its own object: the week is a ticket that prints from under the card, spares are a kraft shelf, the usual is one sentence, receipts are a typed roll under the ticket, and the room in Chats is a dark panel with the room's name. The page head follows the time of day: the angled loaf by day and at pickup, the dark crumb on the night of the run. The sample bar moved to a slim strip at the top, so a screen's own main action keeps the bottom. Home lost its framed screenshot and its long paragraph, and plays the punch once after the entrance.
+
 ## Motion
 
 | Motion | Trigger | What moves | Duration and curve | Reduced motion |
