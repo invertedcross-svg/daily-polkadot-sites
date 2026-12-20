@@ -45,9 +45,21 @@ export default async function smoke({ viem, read, send, deployer, assetAt, asset
   if (!refused) throw new Error("standing orders could run before the cutoff");
   console.log("  a spare bought; running the orders before the cutoff is refused");
 
+  // Paseo's block clock can run behind the wall clock, so wait until the chain itself says the time has come.
+  const untilChain = async (what, fn, args, who, early) => {
+    const giveUp = Date.now() + 8 * 60_000;
+    for (;;) {
+      try { await read(fn, args, who); return; } catch (e) {
+        if (!early.test(String(e)) || Date.now() > giveUp) throw e;
+      }
+      console.log(`  waiting for ${what} on Paseo's clock`);
+      await sleep(20_000);
+    }
+  };
   const cutoffAt = Number(firstPickup) - CUTOFF;
   const wait = cutoffAt * 1000 - Date.now() + 15_000;
   if (wait > 0) { console.log(`  waiting ${Math.round(wait / 1000)} s for the cutoff`); await sleep(wait); }
+  await untilChain("the cutoff", "buyUsuals", [bakery, 0, [usual]], bob, /TooEarly/);
   await send("buyUsuals", [bakery, 0, [usual]], bob);
   if (Number(await read("results", [usual, 0])) !== 1) throw new Error("Alice's standing order didn't buy");
   let w = await read("getWeek", [bakery, 0]);
@@ -63,6 +75,7 @@ export default async function smoke({ viem, read, send, deployer, assetAt, asset
   const endAt = Number(firstPickup) + PICKUP;
   const wait2 = endAt * 1000 - Date.now() + 15_000;
   if (wait2 > 0) { console.log(`  waiting ${Math.round(wait2 / 1000)} s for the pickup window to end`); await sleep(wait2); }
+  await untilChain("the end of pickup", "collect", [bakery, 0], bob, /NotYet/);
   await send("collect", [bakery, 0], bob);
   const aliceEnd = await assetBalance(CASH_ID, alice);
   const bobEnd = await assetBalance(CASH_ID, bob);
