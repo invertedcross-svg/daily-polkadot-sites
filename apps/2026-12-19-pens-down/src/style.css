@@ -139,7 +139,7 @@ body.scrolled .top { background: oklch(14% 0.012 52 / 0.92); box-shadow: 0 1px 0
   background-image: linear-gradient(var(--rule), var(--rule)), linear-gradient(oklch(70% 0.12 25 / 0.45), oklch(70% 0.12 25 / 0.45));
   background-repeat: no-repeat; background-size: 100% 1px, 1px 100%; background-position: 0 calc(100% - 9px), 1.9rem 0;
 }
-.pile-count { grid-area: count; align-self: start; min-width: 0; text-align: left; margin-left: calc(-1 * var(--s1)); font: 400 2.4rem/0.9 var(--display); letter-spacing: -0.03em; transition: color var(--dur-2); }
+.pile-count { grid-area: count; align-self: start; min-width: 0; text-align: left; padding-left: var(--s2); font: 400 2.4rem/0.9 var(--display); letter-spacing: -0.03em; transition: color var(--dur-2); }
 .pile-text { grid-area: text; display: grid; gap: 2px; padding-left: 2px; }
 .pile-label { font-weight: 600; }
 .pile-label.blank { color: var(--fg-muted); font-style: normal; }
@@ -314,7 +314,7 @@ input.ans:focus-visible { outline: none; background: color-mix(in oklch, var(--b
 .night-head-copy { display: grid; gap: var(--s2); max-width: 1200px; }
 .night-name { font-size: var(--t-xl); line-height: 0.98; letter-spacing: -0.03em; }
 .night-meta { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: var(--t-s); color: var(--on-night-muted); }
-.night-meta span { white-space: nowrap; }
+.night-meta span:not(:only-child) { white-space: nowrap; }
 
 .console { display: grid; gap: var(--s6); max-width: 760px; margin: 0 auto; padding: var(--s6) var(--s5) var(--s8); }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; }
@@ -395,7 +395,7 @@ input.ans:focus-visible { outline: none; background: color-mix(in oklch, var(--b
 .final-block { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: var(--s3); align-content: end; min-height: 22rem; padding: var(--s8) var(--s5) var(--s6); border-radius: var(--radius-m); color: var(--on-night); background: var(--stout-900); }
 .final-photo { position: absolute; inset: 0; z-index: -1; }
 .final-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.final-block::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, oklch(14% 0.012 52 / 0.15) 0%, oklch(14% 0.012 52 / 0.92) 72%); }
+.final-block::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, oklch(14% 0.012 52 / 0.3) 0%, oklch(14% 0.012 52 / 0.86) 38%, oklch(14% 0.012 52 / 0.95) 100%); }
 .final-place { font: 400 var(--t-num)/0.8 var(--display); letter-spacing: -0.05em; color: var(--lamp-300); }
 .final-block h2 { font-size: var(--t-l); }
 .final-block p { color: var(--on-night-muted); }
@@ -528,3 +528,6 @@ html { scroll-padding-bottom: 120px; }
 @keyframes ghost-tick { 0% { opacity: 0; stroke-dashoffset: 1; } 20% { opacity: 0.55; } 55% { opacity: 0.55; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-piles.hint .pile:first-child .pile-tick { animation: none; } }
 .cancel-line { margin: 0; }
+
+/* On the sheet the button follows the last line: a pinned button would sit over the lines being written. */
+.writing .dock { position: static; margin-top: 0; }
