@@ -115,7 +115,7 @@ body.scrolled .top { background: oklch(14% 0.012 52 / 0.92); box-shadow: 0 1px 0
 .piles { display: grid; gap: var(--s3); }
 .pile-hit {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "stack count" "text text";
-  gap: var(--s2) var(--s3); width: 100%; padding: 0; border: 0; background: none; text-align: left; color: inherit; cursor: pointer;
+  gap: var(--s2) var(--s3); width: 100%; max-width: 38rem; padding: 0; border: 0; background: none; text-align: left; color: inherit; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .pile-hit.static { cursor: default; }
@@ -321,7 +321,8 @@ input.ans:focus-visible { outline: none; background: color-mix(in oklch, var(--b
 .code-copy p, .count-copy p, .score-block p { color: var(--fg-muted); }
 .code-copy .btn { justify-self: start; }
 .count-num { display: grid; justify-items: start; }
-.count-num .of { font: 600 var(--t-s)/1 var(--text); letter-spacing: 0; color: var(--fg-muted); margin-top: var(--s2); }
+.count-num { display: inline-flex; align-items: baseline; gap: var(--s2); }
+.count-num .of { font: 400 1.5rem/1 var(--display); letter-spacing: -0.01em; color: var(--fg-muted); }
 .score-num .big { color: var(--accent-text); }
 .score-block.waiting .big { color: var(--fg-muted); }
 
@@ -398,7 +399,8 @@ input.ans:focus-visible { outline: none; background: color-mix(in oklch, var(--b
 }
 
 /* ---------------------------------------------------------------- the sample's bar */
-.demo-bar { position: sticky; bottom: 0; z-index: 12; display: grid; gap: var(--s2); padding: var(--s3) var(--s5) max(var(--s3), env(safe-area-inset-bottom)); background: var(--stout-900); color: var(--on-night); border-top: 1px solid oklch(95% 0.01 80 / 0.1); }
+/* The sample's stages sit under the night's title, in the page, so nothing floats over the work. */
+.demo-bar { position: relative; z-index: 2; display: grid; gap: var(--s2); padding: var(--s3) var(--s5); background: var(--stout-900); color: var(--on-night); border-bottom: 1px solid oklch(95% 0.01 80 / 0.1); }
 .demo-who { font-size: var(--t-xs); color: var(--on-night-muted); }
 .demo-steps { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(3.4rem, 1fr); gap: 2px; overflow-x: auto; scrollbar-width: none; }
 .demo-step { position: relative; z-index: 1; display: grid; place-items: center; min-height: var(--tap); padding: 0 var(--s2); border-radius: var(--radius-s); font-size: var(--t-s); font-weight: 600; text-decoration: none; color: var(--on-night-muted); }

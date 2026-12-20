@@ -127,7 +127,7 @@ export class NightScreen {
     const draw = async () => {
       const body = await this.body(q);
       if (this.dead) return;
-      replace(this.main, this.head(q), body, this.foot(), this.o.demo ? this.demoBar() : null);
+      replace(this.main, this.head(q), this.o.demo ? this.demoBar() : null, body, this.foot());
       reveal(this.main);
       glide(this.main.querySelector<HTMLElement>("[data-glide-key]"));
     };
@@ -385,7 +385,7 @@ export class NightScreen {
     const q = this.q!;
     await this.loadMarking(q, round);
     const view = await this.hostMarking(q, round);
-    replace(this.main, this.head(q), view, this.foot(), this.o.demo ? this.demoBar() : null);
+    replace(this.main, this.head(q), this.o.demo ? this.demoBar() : null, view, this.foot());
   }
 
   private async publishMarks() {

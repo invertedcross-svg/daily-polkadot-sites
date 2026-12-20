@@ -254,15 +254,15 @@ Tuesday 22 December, The Wheatsheaf. Host: **Dev**. Six rounds of eight question
 | Les Quizerables | Tom | 5 | $10 |
 | Universally Challenged | Hannah | 3 | $6 |
 | The Mitochondria | Kwame | 4 | $8 |
-| Agatha Quiztie | Rosa | 2 | $4 |
+| Agatha Quiztie | Rosa | 2 | $4, in cash to Dev (on paper) |
 | Sofa So Good | Ben | 4 | $8 |
 
 Pot: 22 players, **$44**.
 
-- **7:45 pm** Dev makes the night and puts the link on the TV. Captains join and pay as they sit down.
-- **8:00 pm** Round 1 (General knowledge) opens. All six hand in; Dev says pens down at 8:07 and marks it in about a minute. Question 3 ("Capital of Mongolia") has three groups: "Ulaanbaatar" (Priya, Tom, Kwame), "Ulan Bator" (Hannah, folded in with it), "Beijing" (Ben). He taps the first; Ben's group stays wrong.
-- **Round 3** Kwame's phone was away from the sheet for 40 seconds; Dev sees the note, looks over, sees a pint menu, carries on.
-- **Round 5** Rosa's team hands in late; after pens down her sheet can't go in, and the room tells her so. Her team scores 0 for the round, as on paper.
+- **7:45 pm** Dev makes the night and puts the link on the TV. Captains join and pay as they sit down. Rosa's team has no Polkadot app, so she hands Dev $4 and he adds Agatha Quiztie as a paper team.
+- **8:00 pm** Round 1 (General knowledge) opens. All six hand in; Dev says pens down at 8:07 and marks it in about a minute.
+- **Round 3** Kwame's phone was away from the sheet for 40 seconds; Dev sees the note, looks over, sees a pint menu, carries on. Question 1 ("Capital of Mongolia") lands in two piles: "Ulaanbaatar" (four teams, with "Ulan Bator" and "ulaanbaatar" folded in) and "Beijing" (Ben). He taps the first; Ben's pile stays wrong. Rosa's paper sheet says "Ulanbatar", and he ticks it by hand on the same screen.
+- **Round 5** Ben's team hands in late; after pens down their sheet can't go in, and the room tells Ben so. Sofa So Good score 0 for the round, as on paper.
 - **9:55 pm** Six rounds marked. Les Quizerables 39, Quiz Team Aguilera 37, The Mitochondria 37, Universally Challenged 31, Sofa So Good 28, Agatha Quiztie 19. Dev taps Finish and pay: Les Quizerables are owed $30.80; Quiz Team Aguilera and The Mitochondria tied second and share $13.20, $6.60 each. Tom collects from his room before the last bus.
 - **Without Pens Down:** about 40 minutes of marking at the bar, Hannah's "Ulan Bator" marked right on one sheet and wrong on another, a tie for second settled by a coin toss, $44 in coins counted on the bar.
 
