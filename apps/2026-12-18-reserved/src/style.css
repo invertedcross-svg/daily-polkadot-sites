@@ -1429,3 +1429,13 @@ h1, h2 { line-height: 0.95; }
 /* ===== Round 8: craft ===== */
 @media (min-width: 800px) { .steppers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .error-page.with-photo { width: 100vw; margin-inline: calc(50% - 50vw) !important; max-width: none; }
+/* the guest pair: the card and the stub side by side, never one cut through the other */
+.guest-pair .pair-shot { display: block !important; justify-self: center; }
+.guest-pair .home-ticket { margin-top: var(--s6); }
+@media (min-width: 960px) {
+  .ticket-show { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) !important; }
+  .guest-pair { grid-template-columns: 250px minmax(0, 1fr); align-items: center; column-gap: 0; }
+  .guest-pair .pair-shot { width: 250px; justify-self: start; }
+  .guest-pair .home-ticket { margin: 0 0 0 -56px; width: auto; max-width: 520px; }
+  .guest-pair .ht-when { font-size: clamp(3.6rem, 1.6rem + 3.4vw, 6rem); }
+}
