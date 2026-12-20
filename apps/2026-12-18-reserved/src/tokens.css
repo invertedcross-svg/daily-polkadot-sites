@@ -1,11 +1,10 @@
-/* Reserved design tokens: "Before service" (DESIGN.md, "Art direction").
-   The hour before the doors open: tables laid, candles lit, the book open by the till.
-   Bone paper and espresso ink carry the page; candlelight brass is the one accent and is used
-   sparingly (the now line, a selected detail, the seal on a held table); the night bands and
-   every photograph are graded warm and dark. Primary actions are ink on bone, bone on night.
-   Status colours are muted, never neon: sage for seated, amber for running late, ember for
-   trouble. Colours in OKLCH; each hue is a ramp. Dark mode is the dining room after nine:
-   surfaces step up in lightness, the photographs keep their grade, brass glows a little more. */
+/* Reserved design tokens: "The book" (DESIGN.md, "Art direction").
+   A restaurant's real artefact is its book, the one sheet that holds the whole night. Reserved
+   draws that book large and sets its words the way Little Havana sets its signs: tall condensed
+   letters (League Gothic) over a plain sans for everything you read and tap (Inter Tight).
+   Night ground, warm paper by day; the one accent is lime, the colour of the restaurant's
+   ceviche and of the neon on Calle Ocho, used for the now line, the held seal and what you pick.
+   Status colours stay muted: sage seated, amber running late, chilli for trouble. OKLCH ramps. */
 
 :root {
   color-scheme: light;
@@ -22,12 +21,12 @@
   --esp-900: oklch(18.5% 0.012 55);
   --esp-950: oklch(14.5% 0.01 55);
 
-  /* candlelight brass */
-  --brass-200: oklch(92% 0.05 85);
-  --brass-400: oklch(80% 0.12 78);
-  --brass-500: oklch(72% 0.135 70);
-  --brass-600: oklch(58% 0.12 62);
-  --brass-700: oklch(47% 0.1 58);
+  /* lime: the ceviche's citrus and the neon on Calle Ocho */
+  --lime-200: oklch(95% 0.09 122);
+  --lime-400: oklch(89% 0.2 126);
+  --lime-500: oklch(82% 0.21 130);
+  --lime-600: oklch(60% 0.16 136);
+  --lime-700: oklch(43% 0.12 140);
 
   /* the semantic tokens every site shares (RECIPE.md section 3) */
   --bg: var(--bone-100);
@@ -40,10 +39,10 @@
   --line-strong: oklch(18.5% 0.012 55 / 0.5);
   --accent: var(--esp-900);
   --on-accent: var(--bone-50);
-  --accent-text: var(--brass-700);
-  --accent-wash: oklch(92.5% 0.02 75);
-  --brass: var(--brass-500);
-  --danger: oklch(55% 0.17 32);
+  --accent-text: var(--lime-700);
+  --accent-wash: oklch(95% 0.045 125);
+  --lime: var(--lime-500);
+  --danger: oklch(57% 0.2 30);
   --danger-text: oklch(47% 0.16 30);
   --danger-wash: oklch(94.5% 0.03 32);
   --success: oklch(56% 0.075 145);
@@ -52,7 +51,7 @@
   --warning: oklch(74% 0.14 72);
   --warning-text: oklch(45% 0.1 62);
   --warning-wash: oklch(94.5% 0.05 85);
-  --focus: oklch(52% 0.13 58);
+  --focus: var(--lime-700);
 
   /* night bands, the cover and the footer stay dark in both themes */
   --night: var(--esp-950);
@@ -61,16 +60,17 @@
   --on-night-2: oklch(83% 0.012 78);
   --scrim: linear-gradient(180deg, oklch(12% 0.01 55 / 0.15) 0%, oklch(12% 0.01 55 / 0.05) 35%, oklch(12% 0.01 55 / 0.72) 78%, oklch(12% 0.01 55 / 0.92) 100%);
 
-  /* type: Cormorant for the voice of the room, Inter Tight for everything you read and tap.
-     A 1.333 scale; the display size is 2.75x body on a phone and 6x on desktop. */
-  --display: "Cormorant", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  /* type: League Gothic, the tall condensed letters of Little Havana's storefronts and the
+     chalked specials board, for the book's voice: headlines, names, times. Inter Tight for
+     everything you read and tap. A 1.333 scale; condensed display runs large. */
+  --display: "League Gothic", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
   --text: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
   --t-xs: 0.8125rem;
   --t-s: 0.9375rem;
   --t-m: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
-  --t-l: clamp(1.45rem, 1.25rem + 0.8vw, 1.95rem);
-  --t-xl: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem);
-  --t-2xl: clamp(2.85rem, 1.2rem + 7vw, 6.4rem);
+  --t-l: clamp(1.7rem, 1.45rem + 1vw, 2.3rem);
+  --t-xl: clamp(2.6rem, 1.9rem + 2.9vw, 4.2rem);
+  --t-2xl: clamp(3.6rem, 1.6rem + 9vw, 8.6rem);
 
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px; --s24: 96px; --s32: 128px;
   --radius-s: 6px;
@@ -112,9 +112,9 @@ body.night, .night-scope {
   --line-strong: oklch(95% 0.01 80 / 0.55);
   --accent: oklch(94% 0.012 80);
   --on-accent: var(--esp-950);
-  --accent-text: var(--brass-400);
+  --accent-text: var(--lime-400);
   --accent-wash: oklch(27% 0.025 65);
-  --brass: var(--brass-400);
+  --lime: var(--lime-400);
   --danger: oklch(70% 0.15 32);
   --danger-text: oklch(78% 0.13 32);
   --danger-wash: oklch(28% 0.05 32);
@@ -124,7 +124,7 @@ body.night, .night-scope {
   --warning: oklch(80% 0.13 75);
   --warning-text: oklch(86% 0.11 80);
   --warning-wash: oklch(29% 0.05 75);
-  --focus: var(--brass-400);
+  --focus: var(--lime-400);
   --slot: oklch(27% 0.012 55);
   --night: oklch(11.5% 0.008 55);
   --night-2: oklch(17% 0.01 55);

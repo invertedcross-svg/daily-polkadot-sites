@@ -7,7 +7,8 @@
 // for a filmstrip of its entrance with motion on (motion-<state>-<ms>.png), and "hero": true for
 // a 2x phone screenshot of its first screen (hero-<state>.png), with "heroScroll": a selector to
 // scroll to first, "heroHide": selectors to hide for the shot, and "heroSchemes": ["light", "dark"]
-// for a dark version too (hero-<state>-dark.png).
+// for a dark version too (hero-<state>-dark.png). A top-level "timezone" (an IANA name) sets the
+// browser's time zone, so a form that reads the reader's zone shows the one the sample lives in.
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -29,7 +30,7 @@ let failed = false;
 
 for (const size of sizes) {
   for (const scheme of schemes) {
-    const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height }, isMobile: size.isMobile, hasTouch: size.hasTouch, colorScheme: scheme, reducedMotion: "reduce", deviceScaleFactor: 1 });
+    const ctx = await browser.newContext({ ...(cfg.timezone ? { timezoneId: cfg.timezone } : {}), viewport: { width: size.width, height: size.height }, isMobile: size.isMobile, hasTouch: size.hasTouch, colorScheme: scheme, reducedMotion: "reduce", deviceScaleFactor: 1 });
     for (const st of cfg.states) {
       const page = await ctx.newPage();
       const errors = [];
@@ -109,7 +110,7 @@ for (const size of sizes) {
 const FRAMES = [0, 150, 300, 600, 1200, 2000];
 const motionStates = cfg.states.filter((s) => s.motion);
 if (motionStates.length) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: "light", reducedMotion: "no-preference", deviceScaleFactor: 1 });
+  const ctx = await browser.newContext({ ...(cfg.timezone ? { timezoneId: cfg.timezone } : {}), viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: "light", reducedMotion: "no-preference", deviceScaleFactor: 1 });
   for (const st of motionStates) {
     const page = await ctx.newPage();
     await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "load" });
@@ -135,7 +136,7 @@ const heroStates = cfg.states.filter((s) => s.hero);
 for (const scheme of ["light", "dark"]) {
   const wanted = heroStates.filter((s) => (s.heroSchemes ?? ["light"]).includes(scheme));
   if (!wanted.length) continue;
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: scheme, reducedMotion: "reduce", deviceScaleFactor: 2 });
+  const ctx = await browser.newContext({ ...(cfg.timezone ? { timezoneId: cfg.timezone } : {}), viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: scheme, reducedMotion: "reduce", deviceScaleFactor: 2 });
   for (const st of wanted) {
     const page = await ctx.newPage();
     await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "networkidle" });

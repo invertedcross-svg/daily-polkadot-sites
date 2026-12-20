@@ -7,6 +7,7 @@
 import { h, replace, toast, announce, reduceMotion } from "../ui/dom.ts";
 import { photo, type PhotoName } from "../ui/photo.ts";
 import { glide, pop, roll } from "../ui/motion.ts";
+import { sealMark as seal } from "../ui/seal.ts";
 import { openPanel, openSheet, type PanelAction, type SheetRow } from "../ui/sheet.ts";
 import {
   MAX_ENTRIES, MAX_LATE, STATE_WORDS, canArrive, canClaim, canNoShow, canSayLate, depositFor, endOf, freeCancel, holdsTable, isEntry, isLive,
@@ -251,7 +252,7 @@ export class RestaurantScreen {
     if (plan) plan.scrollLeft = this.planX ?? Number(plan.dataset.focusX ?? 0) * plan.scrollWidth;
     const stage = this.main.querySelector<HTMLElement>(".stage[aria-current]");
     const strip = stage?.parentElement;
-    if (stage && strip && strip.scrollWidth > strip.clientWidth) strip.scrollLeft += stage.getBoundingClientRect().left - strip.getBoundingClientRect().left - 16;
+    if (stage && strip && strip.scrollWidth > strip.clientWidth) strip.scrollLeft += stage.getBoundingClientRect().left - strip.getBoundingClientRect().left - 28;
     document.body.classList.toggle("night", owner);
   }
 
@@ -282,7 +283,7 @@ export class RestaurantScreen {
   private demoBar() {
     const d = this.o.demo!;
     return h("aside.demo-bar", { "aria-label": "Sample controls" },
-      h("p.demo-words", h("b", "Sample: "), STAGE_WORDS[d.stage]),
+      h("p.demo-words", STAGE_WORDS[d.stage]),
       h("nav.stages", { "aria-label": "Moments in the sample" },
         STAGES.map((s, i) => h("a.stage", { href: s === "guest" ? "#demo" : `#demo=${s}`, "aria-current": s === d.stage ? "step" : undefined },
           h("span.stage-n", { "aria-hidden": "true" }, `${i + 1}`), STAGE_NAMES[s]))),
@@ -306,7 +307,7 @@ export class RestaurantScreen {
     const open = hoursText(r.week);
     if (owner) {
       // The restaurant's own side is the room after nine, seen from the kitchen: the pass under its
-      // heat lamps, dimmed behind the name and the night's count in brass.
+      // heat lamps, dimmed behind the name and the night's count in lime.
       const now = this.b.now();
       this.passPhoto ??= photo("kitchen-pass", { eager: true, decorative: true, sizes: "100vw", className: "cover-photo pass" });
       return h("header.r-cover.owner-bar",
@@ -368,14 +369,8 @@ export class RestaurantScreen {
   private afterBook() {
     const r = this.r!;
     return h("aside.after-book", { "aria-labelledby": "after-h" },
-      photo("table-candle", { decorative: true, sizes: "40vw", className: "after-photo" }),
       h("h2#after-h", "After you book"),
-      h("ol.steps",
-        h("li", `A chat with ${r.name} opens in the Polkadot app, starting with your booking.`),
-        h("li", "Write there to change the time or the number of people. It checks for a free table first."),
-        h("li", "Running late? Say so and they'll hold your table a little longer."),
-        h("li", `Plans change? Cancel in the chat. It's free until ${hours(r.rules.cutoffMins)} before.`),
-      ),
+      h("p", `A chat with ${r.name} opens in the Polkadot app, starting with your booking. Write there to change the time or the number of people, and it checks for a free table first. If you're running late, say so and they hold your table a little longer. Cancelling in the chat is free until ${hours(r.rules.cutoffMins)} before.`),
     );
   }
 
@@ -481,13 +476,10 @@ export class RestaurantScreen {
         ontoggle: (e: Event) => { const d = e.currentTarget as HTMLDetailsElement; if (d.open) this.peek.add(b.id); else this.peek.delete(b.id); },
       },
         h("summary", `Your chat with ${r.name}`),
-        // The chat as the Polkadot app shows it: the room's messages as bubbles arriving one after
-        // another, and its buttons as chips under the last one (here they only show what's there).
+        // The chat's first messages, set like the transcript on the home page and arriving one
+        // after another. Its buttons stay in the chat; the ticket above already offers them.
         h("ol.chat-thread", { "aria-label": `Messages from ${r.name}` },
-          chat.text.split("\n\n").map((p, i) => h("li.bubble", { style: `--i:${i}` }, i === 0 ? h("span.bubble-from", r.name) : null, h("p", p))),
-          chat.actions.length ? h("li.chat-actions", { style: `--i:${chat.text.split("\n\n").length}` },
-            h("span.sr-only", "Buttons in the chat: "),
-            chat.actions.map((a) => h("span.chat-chip", a.title))) : null),
+          chat.text.split("\n\n").map((p, i) => h("li.bubble", { style: `--i:${i}` }, i === 0 ? h("span.bubble-from", r.name) : null, h("p", p)))),
       ) : null,
     );
   }
@@ -495,7 +487,7 @@ export class RestaurantScreen {
   // ------------------------------------------------------------------ owner
 
   private ownerSide(now: number) {
-    const tabs: [Tab, string][] = [["plan", "Bookings"], ["add", "Add phone bookings"], ["share", "Link and settings"]];
+    const tabs: [Tab, string][] = [["plan", "Bookings"], ["add", "Add phone bookings"], ["share", "Settings"]];
     const onKey = (e: KeyboardEvent) => {
       const at = tabs.findIndex(([t]) => t === this.tab);
       const to = e.key === "ArrowRight" ? at + 1 : e.key === "ArrowLeft" ? at - 1 : -2;
@@ -601,14 +593,17 @@ export class RestaurantScreen {
       phone.addEventListener("change", () => { e.phone = phone.value; });
       const t = tableFor(e);
       return h("li.entry", { class: e === stuck ? "stuck" : undefined },
-        h("span.entry-n", { "aria-hidden": "true" }, String(i + 1).padStart(2, "0")),
-        h("div.entry-fields", time, party, name, phone),
+        h("div.entry-fields",
+          h("label.entry-f", h("span", "Time"), time),
+          h("label.entry-f", h("span", "People"), party),
+          h("label.entry-f", h("span", "Name"), name),
+          h("label.entry-f", h("span", "Phone"), phone)),
         h("p.entry-fit", e === stuck ? "No table free for this one at that time" : t !== null ? `Goes to ${tableName(t)} (${r.tables[t]} seats)` : "Add a name to place it"),
         this.entries.length > 1 ? h("button.icon-btn", { type: "button", "aria-label": `Remove booking ${i + 1}`, onclick: () => { this.entries.splice(i, 1); this.render(); } }, "×") : null,
       );
     };
     const canSave = !!fit?.ok && ok.length > 0;
-    // The new bookings appear in the lanes as dashed brass bars on the table each would get, so
+    // The new bookings appear in the lanes as dashed lime bars on the table each would get, so
     // the owner sees where they land before saving: the plan's own picture, not a separate form.
     const ghosts: PlanRow[] = ok.flatMap((e, i) => {
       const t = fit?.ok ? fit.tables[i] : null;
@@ -940,16 +935,3 @@ function refocus(root: HTMLElement, key: string) {
 
 /** The round seal on a booking that holds a table: a ring of text that draws itself in when the
  *  booking is new. Purely decorative; the state is in the words beside it. */
-function seal(word: string, id: string) {
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", "0 0 100 100");
-  svg.setAttribute("class", "seal");
-  svg.setAttribute("aria-hidden", "true");
-  svg.innerHTML = `<defs><path id="${id}" d="M50 50 m-34 0 a34 34 0 1 1 68 0 a34 34 0 1 1 -68 0"/></defs>`
-    + `<circle class="seal-ring" cx="50" cy="50" r="46" pathLength="1"/>`
-    + `<circle class="seal-inner" cx="50" cy="50" r="24" pathLength="1"/>`
-    + `<text class="seal-text"><textPath href="#${id}" startOffset="0">${word.toUpperCase()} · RESERVED · ${word.toUpperCase()} · </textPath></text>`
-    + `<path class="seal-check" d="M40 50.5 l7 7 l13 -15" pathLength="1"/>`;
-  return svg;
-}

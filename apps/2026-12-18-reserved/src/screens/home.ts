@@ -8,6 +8,7 @@
 import { h, replace } from "../ui/dom.ts";
 import { photo, credits } from "../ui/photo.ts";
 import { reveal } from "../ui/motion.ts";
+import { sealMark } from "../ui/seal.ts";
 import { hoursText } from "../domain/schedule.ts";
 import type { Ctx } from "../app.ts";
 
@@ -27,9 +28,9 @@ export class HomeScreen {
           photo("terrace-night", { eager: true, decorative: true, sizes: "100vw", className: "hero-photo" }),
           h("div.hero-inner",
             h("h1.hero-title",
-              h("span.line.hero-in", { style: "--i:1" }, "Every table,"),
-              h("span.line.hero-in", { style: "--i:2" }, "its own conversation.")),
-            h("p.hero-sub.hero-in", { style: "--i:3" }, "Book in seconds. Change plans in the chat."),
+              h("span.line.hero-in", { style: "--i:1" }, "The whole night,"),
+              h("span.line.hero-in", { style: "--i:2" }, "in one book.")),
+            h("p.hero-sub.hero-in", { style: "--i:3" }, "Guests book a table from the Polkadot app, and the restaurant runs the evening from the same book."),
             h("div.hero-cta.hero-in", { style: "--i:4" },
               inApp
                 ? h("a.btn.light.big", { href: "#join", "data-focus": "join" }, "Add your restaurant")
@@ -39,61 +40,51 @@ export class HomeScreen {
           // its foot running off the bottom edge. On a phone it rises over the edge below instead.
           shot("book", BOOK_ALT, "shot.hero-shot.shot-in", true),
         ),
+        h("div.hero-follow", shot("book", BOOK_ALT, "shot.shot-book.shot-in", true)),
 
-        // 2. The product, rising over the photograph's edge (phone); the ticket beside the words (wide).
-        h("section.showcase", { "aria-label": "The product" },
-          shot("book", BOOK_ALT, "shot.shot-book.shot-in", true),
-          shot("booked", BOOKED_ALT, "shot.shot-booked", false, r(0)),
-          h("div.showcase-words", r(1),
-            h("h2.display-2", "Guests book a table without making an account."),
-            h("p.lede", "A guest opens the restaurant's link in the Polkadot app, chooses how many, which day and what time, and leaves a name."),
+        // 2. The bold move: the book itself, at poster scale. Saturday at Marisol as twelve lanes,
+        // the bars wiping in and the now line sweeping to 8:10 PM as it scrolls into view. On a
+        // phone the night scrolls sideways, opened at 7 PM, so every name is whole.
+        h("section#how.night-poster.night-scope", { "aria-labelledby": "how-title" },
+          h("div.poster-head",
+            h("h2#how-title.poster-title", r(0), "Saturday at Cevichería Marisol"),
+            h("p.poster-now", r(1), "8:10 PM. Eleven bookings, 38 guests, Hannah running 15 minutes late, and the 8:30s still to come.")),
+          poster(),
+          h("div.promise", r(0),
+            h("p.promise-big", "Never double-booked."),
+            h("p.promise-lines", "Online and phone bookings go in the same book, and each party gets the smallest table that fits. Guests move their own bookings in the chat. Names and phone numbers are sealed between the guest and the restaurant. Deposits are off unless the restaurant wants them for big tables."),
+          ),
+        ),
+
+        // 3. What the guest keeps: the reservation as an object, flat and large, with one line.
+        h("section.ticket-show", { "aria-labelledby": "ticket-h" },
+          homeTicket(),
+          h("div.ticket-words", r(1),
+            h("h2#ticket-h.display-2", "Guests book a table without making an account."),
+            h("p.lede", "A guest opens the restaurant's link in the Polkadot app, chooses how many, which day and what time, and leaves a name. The table is held and sealed in the book."),
             inApp ? h("p.small", "Booking a table? Use the link the restaurant gave you, or ", h("a", { href: "#mine" }, "see your bookings"), ".")
               : h("p.small", "Guests book, and restaurants sign up, in the Polkadot app on their phone. In a web browser you can look around, or open ", h("a", { href: "#r=0" }, "the test restaurant"), "."),
           ),
         ),
 
-        // 3. The night itself, at poster scale: Saturday at Marisol as twelve lanes across the
-        // whole width, the bars wiping in and the now line sweeping to 8:10 PM as it scrolls into
-        // view. The product's one picture nobody else has, shown as big as the page allows. The
-        // four promises follow as one row of plain statements.
-        h("section#how.night-poster.night-scope", { "aria-labelledby": "how-title" },
-          h("div.poster-head",
-            h("h2#how-title.poster-title", r(0), "One book for the whole night."),
-            h("p.poster-now", r(1), h("span.num", "8:10 PM"), " Saturday at Cevichería Marisol. 11 bookings, 38 guests, one running late.")),
-          poster(),
-          h("ul.promises-row",
-            point(1, "Never double‑booked.", "Online and phone bookings go in the same book, and each party gets the smallest table that fits."),
-            point(2, "Guests sort out their own changes.", "Moving the time, adding a chair or running late happens in their chat. You see it in yours."),
-            point(3, "Names stay between you and them.", "Guests' names, phone numbers and messages are sealed so only the guest and the restaurant can read them."),
-            point(4, "Deposits only when you want them.", "Off by default. Turn them on for big tables, and guests get them back when they arrive."),
-          ),
-        ),
-
-        // 4. The chat, as a transcript (not a drawing of the app).
+        // 4. The chat, written out at full width: the guest's lines and the room's answers.
         h("div.conversation-band", h("section.conversation", { "aria-labelledby": "talk-h" },
-          h("div.conv-words", r(0),
-            h("h2#talk-h.display-2", "Guests change plans in the chat."),
-            h("p.lede", "Every booking gets a room with the restaurant. Guests write the way they'd text, and the room answers with the next step as a choice."),
-          ),
+          h("h2#talk-h.display-2", r(0), "Guests change plans in the chat."),
           transcript(),
+          h("p.lede.conv-note", r(1), "Every booking gets a room with the restaurant in the Polkadot app. Guests write the way they'd text, and the room answers with the next step as a choice."),
         )),
 
-        // 5. The restaurant's side, in a night band.
+        // 5. The restaurant's side: the pass at service, full-bleed, with the three steps over it.
         h("section.service", { "aria-labelledby": "service-h" },
-          photo("table-candle", { decorative: true, sizes: "100vw", className: "service-photo" }),
+          photo("kitchen-pass", { decorative: true, sizes: "100vw", className: "service-photo" }),
           h("div.service-inner",
-            h("div.service-words", r(0),
-              h("h2#service-h.display-2", "A restaurant is set up in minutes."),
-              h("p.lede", "Everything happens on the phone by the till, in three steps."),
-              h("ol.service-steps",
-                h("li", h("b", "Set up in minutes. "), "Your hours, your tables and how long a table is kept."),
-                h("li", h("b", "Share one link. "), "Add phone bookings to the same book as they come in."),
-                h("li", h("b", "Run the night. "), "Seat, message and mark no-shows from your phone by the till."),
-              ),
-              h("a.text-link.on-night", { href: "#demo=plan" }, "See Saturday night at Marisol", h("span.arrow", { "aria-hidden": "true" }, "→")),
+            h("h2#service-h.display-2", r(0), "A restaurant is set up in minutes."),
+            h("ol.service-steps", r(1),
+              h("li", h("b", "Set the hours and the tables. "), "And how long a table is kept."),
+              h("li", h("b", "Share one link. "), "Phone bookings go in the same book as they come in."),
+              h("li", h("b", "Run the night from the till. "), "Seat guests, message them and mark no-shows."),
             ),
-            h("figure.shot.shot-plan", r(1),
-              h("img", { src: "./hero/plan-phone.webp", width: "780", height: "1688", loading: "eager", decoding: "async", alt: "Saturday night at the sample restaurant on a phone: one lane per table, bookings as bars across the evening, a brass line marking 8:10 PM, and one guest running 15 minutes late" })),
+            h("a.text-link.on-night", { ...r(2), href: "#demo=plan" }, "See Saturday night at Marisol", h("span.arrow", { "aria-hidden": "true" }, "→")),
           ),
         ),
 
@@ -106,6 +97,9 @@ export class HomeScreen {
       ),
     );
     reveal(this.main);
+    // On a phone the night scrolls sideways: open it at 7 PM so the hour before now is in view.
+    const sc = this.main.querySelector<HTMLElement>(".poster-scroll");
+    if (sc && sc.scrollWidth > sc.clientWidth) sc.scrollLeft = (sc.scrollWidth - 44) * (2 / 6);
     void this.places(list);
   }
 
@@ -127,7 +121,6 @@ export class HomeScreen {
 }
 
 const BOOK_ALT = "Booking a table at the sample restaurant on a phone: Cevichería Marisol's name over a photograph of its ceviche, and the booking card rising over it with party of 4, Saturday 19 December and 8:00 PM chosen";
-const BOOKED_ALT = "The booking on a phone: a dark ticket reading Saturday 19 Dec, 8:00 PM, table for 4, with a round brass seal that says Held for you";
 
 /** A product screenshot as a phone, in the reader's theme: CI shoots each in light and dark
  *  (quality.json "heroSchemes"), and the <picture> picks the one that matches. */
@@ -152,19 +145,22 @@ function poster() {
   ];
   let k = 0;
   return h("figure.poster", { "data-reveal": "", "aria-label": "Saturday night at the sample restaurant: twelve tables as lanes from 5 to 11 PM, seven parties seated, Hannah running 15 minutes late, and the time now, 8:10 PM" },
-    h("div.poster-field", { "aria-hidden": "true" },
-      h("div.poster-hours", [17, 18, 19, 21, 22].map((t) => h("span.num", { style: `left:${pct(t)}` }, `${t - 12}`, h("small", " PM")))),
-      h("ol.poster-lanes", bars.map((lane, i) => h("li.poster-lane",
-        h("span.poster-table.num", `${i + 1}`),
-        h("div.poster-track", lane.map(([start, dur, name, state]) => h("span.pbar", { class: state, style: `left:${pct(start)};width:${pct(FROM + dur)};--i:${k++}` }, h("span", name))))))),
-      h("div.poster-now-line", { style: `left:${pct(NOW)}` }, h("span.num", "8:10 PM"))),
+    h("div.poster-scroll",
+      h("div.poster-field", { "aria-hidden": "true" },
+        h("div.poster-hours", [17, 18, 19, 20, 21, 22].map((t) => h("span.num", { style: `left:${pct(t)}` }, `${t - 12} PM`))),
+        h("ol.poster-lanes", bars.map((lane, i) => h("li.poster-lane",
+          h("span.poster-table.num", `${i + 1}`),
+          h("div.poster-track", lane.map(([start, dur, name, state]) => h("span.pbar", { class: state, style: `left:${pct(start)};width:${pct(FROM + dur)};--i:${k++}` }, h("span", name))))))),
+        h("div.poster-now-line", { style: `--at:${((NOW - FROM) / (TO - FROM)).toFixed(4)}` }, h("span.num", "8:10 PM")))),
   );
 }
 
-function point(n: number, title: string, words: string) {
-  return h("li.point", { "data-reveal": "", style: `--i:${n}` },
-    h("h3", title),
-    h("p", words));
+/** The reservation as the guest keeps it, drawn flat: the same ticket the sample shows. */
+function homeTicket() {
+  return h("figure.home-ticket.night-scope", { "data-reveal": "", "aria-label": "A reservation at Cevichería Marisol: Saturday 19 December, 8:00 PM, 4 people, table 10, held for you" },
+    sealMark("Held for you", "home-seal"),
+    h("p.ht-when", { "aria-hidden": "true" }, "Sat 19 Dec", h("br"), "8:00 PM"),
+    h("p.ht-sub", { "aria-hidden": "true" }, "Cevichería Marisol · 4 people · table 10"));
 }
 
 /** The booking chat as a transcript, in the words the chat actually uses. */
