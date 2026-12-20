@@ -1,0 +1,56 @@
+{
+  "loaf-top": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ratio": 0.7499,
+    "focus": "50% 52%",
+    "alt": "Seen from above, a round sourdough loaf with one deep score, on a pale wooden board",
+    "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQBACdASoYACAAPuVkpU2pJiOiMAwBIByJQBYj5fggXpWeocq/QGOLGeQWGDygAADso2GMTpOXtvD9rV8GYHj67NnWdLWWmnBk9Tys54xIvTCL9pT/kBvlmMwGfSRvsOxSGHdeGXj7q7MAAAA=",
+    "colour": "rgb(184 152 104)",
+    "credit": {
+      "photographer": "Evans Joel",
+      "profile": "https://www.pexels.com/@evans-joel-930567223/",
+      "page": "https://www.pexels.com/photo/crusty-artisan-round-bread-on-wooden-surface-37703623/",
+      "source": "pexels"
+    }
+  },
+  "loaf-angle": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ratio": 0.7499,
+    "focus": "58% 50%",
+    "alt": "A floured sourdough loaf with a golden, open score, on a wooden board in morning light",
+    "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBQCdASoYACAAPuVgpE2pJaOiMAwBIByJZACdMoADTX/NNY58KQuI5bV7trp11GVTJwAA/USRsp3yKDd2QeW3734i2w6qdU3ehlRyKX8grbWfMVYcsJwPfO3tCVM1gEx9Y2WHQxcFYY7Q86iFzbCeVhnj/0gA",
+    "colour": "rgb(120 104 72)",
+    "credit": {
+      "photographer": "Evans Joel",
+      "profile": "https://www.pexels.com/@evans-joel-930567223/",
+      "page": "https://www.pexels.com/photo/rustic-artisan-sourdough-bread-on-wooden-board-37703579/",
+      "source": "pexels"
+    }
+  },
+  "crumb": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "ratio": 0.9178,
+    "focus": "60% 55%",
+    "alt": "A sourdough loaf cut in half on a wooden board, its open crumb facing up",
+    "placeholder": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBQCdASoYABoAPu1srVEppiQiqAqpMB2JaACdMoRwABNIWUZu+bAyLykkKuJzjOKobAAA/pkziQixfSHTFk+UuAvwv6+K550tdtrs14mqspLI2XTqqbwpyFkelo9wkPlmx5aTPUbJUvmaIczgW9kf/VlHt90xvE+Z2VItZAAAAA==",
+    "colour": "rgb(168 104 56)",
+    "credit": {
+      "photographer": "Evans Joel",
+      "profile": "https://www.pexels.com/@evans-joel-930567223/",
+      "page": "https://www.pexels.com/photo/rustic-sourdough-bread-loaf-on-wooden-board-37703582/",
+      "source": "pexels"
+    }
+  }
+}
