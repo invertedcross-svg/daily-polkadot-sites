@@ -1,0 +1,42 @@
+[
+  {
+    "name": "loaf-top",
+    "source": "pexels",
+    "id": 37703623,
+    "page": "https://www.pexels.com/photo/crusty-artisan-round-bread-on-wooden-surface-37703623/",
+    "photographer": "Evans Joel",
+    "profile": "https://www.pexels.com/@evans-joel-930567223/",
+    "licence": "https://www.pexels.com/license/",
+    "alt": "Seen from above, a round sourdough loaf with one deep score, on a pale wooden board",
+    "use": "The first screen: the loaf the standing order buys, seen from above, behind the punch card; its crust shows through every punched hole.",
+    "focus": "50% 52%",
+    "widths": [640, 1024, 1600],
+    "og": true
+  },
+  {
+    "name": "loaf-angle",
+    "source": "pexels",
+    "id": 37703579,
+    "page": "https://www.pexels.com/photo/rustic-artisan-sourdough-bread-on-wooden-board-37703579/",
+    "photographer": "Evans Joel",
+    "profile": "https://www.pexels.com/@evans-joel-930567223/",
+    "licence": "https://www.pexels.com/license/",
+    "alt": "A floured sourdough loaf with a golden, open score, on a wooden board in morning light",
+    "use": "A bakery's page: the head of the regular's view, under the bakery's name. Same loaf, same board, the angle of someone picking it up.",
+    "focus": "58% 50%",
+    "widths": [640, 1024, 1600]
+  },
+  {
+    "name": "crumb",
+    "source": "pexels",
+    "id": 37703582,
+    "page": "https://www.pexels.com/photo/rustic-sourdough-bread-loaf-on-wooden-board-37703582/",
+    "photographer": "Evans Joel",
+    "profile": "https://www.pexels.com/@evans-joel-930567223/",
+    "licence": "https://www.pexels.com/license/",
+    "alt": "A sourdough loaf cut in half on a wooden board, its open crumb facing up",
+    "use": "The baker's side: graded dark behind Thursday night's bake list and the dough plan. The inside of the loaf is the baker's view of it.",
+    "focus": "60% 55%",
+    "widths": [640, 1024, 1600]
+  }
+]
