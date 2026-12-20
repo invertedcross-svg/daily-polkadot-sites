@@ -11,6 +11,7 @@ Every daily site, with the person it serves, the problem, and its **shape**: the
 | `market` | Two sides who don't know each other trade, swap, hire or lend, and the chain holds what neither side would trust the other with | Used once (Sign Off) |
 | `civic` | Reads and acts on real public data or decisions | Used once (Open Books) |
 | `place` | Tied to a physical place or an in-person moment: a venue, its tables, its door | Used once (Reserved) |
+| `live-game` | Real-time play, with strangers or friends, where the moment itself is the product | Used once (Pens Down) |
 
 Shapes not tried yet, as a start (name your own when none fits):
 
@@ -20,7 +21,6 @@ Shapes not tried yet, as a start (name your own when none fits):
 | `open-public` | Anyone can turn up, strangers included; personhood or rules in code keep it fair without an organiser |
 | `creator` | Someone makes something (a zine, a mix, a map, a guide) and publishes it; others collect, remix or support it |
 | `agent` | Software acts for the person inside limits they set, and leaves receipts (`lovelaced/mandate`) |
-| `live-game` | Real-time play, with strangers or friends, where the moment itself is the product |
 | `chat-first` | Lives in the Polkadot app's Chats; the page only opens for detail |
 
 ## Sites
@@ -41,3 +41,4 @@ Shapes not tried yet, as a start (name your own when none fits):
 | 2026-12-16 | `sign-off-dec16` | A freelance illustrator and her small-business clients abroad | Getting paid for finished work without chasing or fees, and clients not losing deposits to strangers | `market` | The review clock: the job's money held in view, counting down to a sign-off or an automatic payment |
 | 2026-12-17 | `open-books-dec17` | A curator of a small OpenGov-funded program, its co-curators abroad and the voters who approved it | Paying people from public money through a multisig signed in developer tools, with reports months late that can't show what was promised | `civic` | The budget sheet: each approved line drains as payouts are signed; a request waits as a dashed slice until its second signature |
 | 2026-12-18 | `reserved-dec18` | A small independent restaurant that takes bookings by WhatsApp, Instagram and phone, and its guests | Bookings answered only when someone at the restaurant reads them, a paper book that drifts from the chats, confirming every guest by hand, late guests losing tables, and platforms that charge per guest and own the guest list | `place` | Tonight's plan: every table a lane across the evening, every booking a bar; a guest's "late 15" stretches their bar and holds the table |
+| 2026-12-19 | `pens-down-dec19` | A freelance host who runs a weekly pub quiz, and the teams who play it | Marking paper sheets for 5 to 10 minutes a round, totals added wrong, close answers ruled on with no record of what was written, phones nobody can police, and a cash entry pot in pubs where nobody carries cash | `live-game` | Pens down: every team's sheet seals at once, then the round falls into groups of matching answers that the host marks with one tap each |
