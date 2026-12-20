@@ -7,7 +7,7 @@
 // scales as one piece. The words a screen reader needs are in a list beside it.
 
 import { h, s, reduceMotion } from "./dom.ts";
-import { photo } from "./photo.ts";
+import gen from "../photos.gen.json";
 import { dateShort, dayName, clockTime, type Clock, type Slot, type SlotState } from "../domain/club.ts";
 
 const W = 400;
@@ -106,12 +106,20 @@ export function punchCard(o: CardOpts): { el: HTMLElement; punched: number | nul
   );
 
   const el = h("figure.punch", { class: `${o.enter ? "enter" : ""}${punched !== null ? " just-punched" : ""}`.trim() || undefined },
-    photo("loaf-top", { decorative: true, eager: o.eager, sizes: "(min-width: 960px) 520px, 100vw", className: "punch-photo" }),
+    loafUnder(),
     svg,
     h("figcaption.sr-only", `${o.bakery}: ${o.line}.`),
     h("ol.sr-only", o.slots.map((x) => h("li", `Saturday ${dateShort(x.at, o.clock)}: ${SAY[x.state]}`))),
   );
   return { el, punched };
+}
+
+/** The loaf under the paper, drawn larger than the card so the crust fills every hole (a
+ *  background, so nothing hangs past the card's edge). AVIF where the browser takes it. */
+function loafUnder(): HTMLElement {
+  const p = (gen as Record<string, { colour: string; placeholder: string }>)["loaf-top"];
+  const set = (w: number) => `image-set(url("./photos/loaf-top-${w}.avif") type("image/avif"), url("./photos/loaf-top-${w}.webp") type("image/webp"))`;
+  return h("div.punch-photo", { "aria-hidden": "true", style: `--ph-colour:${p.colour};--loaf-s:${set(640)};--loaf-l:${set(1024)}` });
 }
 
 /** Forget a card's last drawing (the demo resets). */

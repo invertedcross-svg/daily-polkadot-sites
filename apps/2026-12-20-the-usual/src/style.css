@@ -73,7 +73,8 @@ main, main:focus-visible { outline: none; }
 /* ---------------------------------------------------------------- the punch card */
 .punch { position: relative; width: 100%; aspect-ratio: 400 / 260; border-radius: 14px; overflow: hidden; box-shadow: var(--elev-2); background: var(--card-hole); }
 .punch-photo { position: absolute; inset: 0; margin: 0; }
-.punch-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.55); transform-origin: 50% 52%; }
+.punch-photo { background-color: var(--ph-colour); background-image: var(--loaf-s); background-size: 155% auto; background-position: 50% 52%; background-repeat: no-repeat; }
+@media (min-width: 720px) { .punch-photo { background-image: var(--loaf-l); } }
 .photo { background: var(--ph-colour) var(--ph) center / cover no-repeat; }
 .photo img { opacity: 0; transition: opacity var(--dur-3) var(--ease-out); }
 .photo.is-loaded img { opacity: 1; }
@@ -107,7 +108,7 @@ main, main:focus-visible { outline: none; }
 
 /* ---------------------------------------------------------------- home */
 .home { padding-top: var(--sp-5); }
-.hero { display: grid; gap: var(--sp-5); }
+.hero { grid-template-columns: minmax(0, 1fr); display: grid; gap: var(--sp-5); }
 .hero-title { font-size: var(--step-4); max-width: 13ch; }
 .hero-card { margin-inline: calc(-1 * var(--gutter) + var(--sp-2)); }
 .hero-sub { font-size: var(--step-0); color: var(--fg-muted); max-width: 46ch; }
@@ -138,7 +139,7 @@ main, main:focus-visible { outline: none; }
 .foot { margin-top: var(--sp-9); padding-top: var(--sp-5); border-top: 1px solid var(--line); display: grid; gap: var(--sp-2); font-size: var(--step--1); color: var(--fg-muted); }
 
 /* ---------------------------------------------------------------- a bakery, as a regular */
-.b-grid { display: grid; gap: var(--sp-6); }
+.b-grid { grid-template-columns: minmax(0, 1fr); display: grid; gap: var(--sp-6); }
 .b-head { display: grid; gap: var(--sp-2); }
 .b-name { font-size: var(--step-3); }
 .b-meta { color: var(--fg-muted); max-width: var(--measure); }
@@ -208,7 +209,7 @@ dl.rows .warn .row-value { color: var(--warning-text); font-weight: 600; }
 .big-count { font: 400 var(--step-count) / 1 var(--font-display); letter-spacing: -0.03em; }
 .band-line { max-width: 40ch; }
 .band-money { color: var(--on-char-muted); font-size: var(--step--1); }
-.bake-grid { display: grid; gap: var(--sp-8); margin-top: var(--sp-6); }
+.bake-grid { grid-template-columns: minmax(0, 1fr); display: grid; gap: var(--sp-8); margin-top: var(--sp-6); }
 .bake-main, .bake-side { display: grid; gap: var(--sp-8); align-content: start; }
 .run-block { display: grid; gap: var(--sp-3); padding: var(--sp-5); border-radius: var(--r-3); background: var(--surface); box-shadow: var(--elev-1); }
 .run-words { font-size: var(--step-1); line-height: 1.35; }
@@ -235,7 +236,7 @@ dl.rows .warn .row-value { color: var(--warning-text); font-weight: 600; }
 .share-link { font: 400 var(--step--1) / 1.4 var(--font-type); overflow-wrap: anywhere; padding: var(--sp-3); border: 1px dashed var(--line-strong); border-radius: var(--r-2); }
 
 /* ---------------------------------------------------------------- setting up a bakery */
-.new-grid { display: grid; gap: var(--sp-8); margin-top: var(--sp-6); }
+.new-grid { grid-template-columns: minmax(0, 1fr); display: grid; gap: var(--sp-8); margin-top: var(--sp-6); }
 .price-head { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem 5.5rem; gap: var(--sp-2); font-size: var(--step--1); color: var(--fg-muted); }
 .price-card { display: grid; gap: var(--sp-2); }
 .price-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem 5.5rem; gap: var(--sp-2); align-items: center; }
