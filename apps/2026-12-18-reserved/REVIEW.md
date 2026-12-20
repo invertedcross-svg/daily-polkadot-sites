@@ -175,6 +175,33 @@ Gate 8 (docs/design-standard.md). Each round is a fresh general-purpose subagent
 
 Builder's note on round 1 (not the reviewer's words): the screenshots it was given came from CI run 50420620056 (commit 6e3d823), whose `public/hero/` still held the 1.1 "linen and wine" product shots; the new shots of the redesign landed in 4c2ae2a, after it was started. Everything else it judged is the redesign as built.
 
+### Round 9, 20 Dec 2026 (fresh reviewer, failed; after the round 8 fixes)
+
+Screenshots from CI on commit 14cd166: 25 words on the phone's first screen, sheets headed by the fact itself, plain chapter numbers, larger poster names drawn in after the headline, paper day pills, phone bookings keeping the new booking in view. Hard fails 1 and the sheet labels cleared; one copy habit remained. Summary of the reviewer's findings, in its words where quoted; its scores table and verdict are as written.
+
+- **First impression:** "Not on the first screen" a template: "The phone home opens on the night's sheet standing upright ... No template does that." Past the first screen, the restaurant page is the listing pattern and the desktop plan "a resource-scheduler Gantt chart over a list with green pill badges".
+- **Weakest screen:** the owner's side on a phone: the kitchen-pass cover "graded so dark it reads as brown mud", names losing their first letters under the sticky table column, "By time" a generic list with green pills, the step strip cut mid-chip.
+- **What a designer would screenshot:** "The phone poster: the upright book with vertical names on the spines and the lime now line crossing at 8:10. It is a real bold move and it lands on a phone."
+- **Hard fail 8:** the deck under the headline, "Guests book in the Polkadot app. You run the book.", read as a two-beat line with a pun.
+- **Other notes:** three two-column splits on desktop home; straight quotes and apostrophes; the seal reads as a success check, not a stamp; the ceviche's light; the guest cover's pale first frame; "held until" 8:30 PM in the home chat against 8:15 PM on the plan.
+
+| Design criterion | Score | Evidence |
+|---|---|---|
+| Concept and art direction | 4 | "The book" is an idea about the subject and shows up on home (poster), plan (lanes), phone bookings (dashed new bars) and the guest card's evening lane. |
+| Composition and layout | 3 | Strong phone first screen. Then three two-column splits on desktop home; the chat section leaves the right third of the desktop empty; "After you book" sits above the form on the desktop guest page; the footer is two grey lines with no closing moment. |
+| Typography | 3 | League Gothic at scale and the "5 PM :30 :45" time grid are good. But the phone headline doesn't use the width; quotes and apostrophes are straight everywhere ("Mum's birthday", "Camila's group", "You're"); League Gothic is cramped at bar size ("Tom 2"). |
+| Colour and tone | 3 | A planned night ground and a lit dark mode. But lime on near-black reads as fintech or crypto, not Calle Ocho. The light guest page is cream, ink and one green. The owner's side ignores the light theme entirely. |
+| Imagery | 3 | The ceviche cover is strong on its own. The kitchen pass is crushed to mud on the plan and phone-bookings covers. The ceviche (flash, cool plate) doesn't share the terrace's light. Error and generic covers are blurred washes. The footer credits two of the four photographers. |
+| Motion | 3 | A real staggered entrance on all four filmstrips and a now-line sweep. But the 0ms frame of the guest page washes the cover in a pale grey placeholder instead of its near-black dominant colour, and the signature moment lands as a check in a circle, not the stamped seal the spec promises. |
+| Craft and polish | 2 | Visible collisions and clipping, and stray content and component errors (full list in change 1 below). |
+| Distinctiveness | 4 | The upright phone poster can't be mistaken for another daily site or a template, and a designer would screenshot it. Desktop and the owner's screens dilute it. |
+
+Its five changes, in order: (1) a craft pass (column gap beside "Never double-booked.", the plan's legend outside its box, sticky names under the table column on phone bookings, the step strip opened on the active chip, no drag handle on desktop sheets, a defined shadow under the light ticket, curly quotes, one "held until" time, all photographers credited); (2) the poster as a poster at both sizes (the phone headline across the full measure, one plain deck sentence, desktop rows taller with spines and large faint hour numerals); (3) the owner's side as the book (a regraded kitchen cover, "By time" as a ledger, a paper version of the plan); (4) the seal as a stamp with ring text on a perforated stub, and the cover's dominant colour at 0ms; (5) a middle of the home page where no two sections share a structure, ending on the night's book at closing time.
+
+Verdict: fail: hard fail 8 (two-beat deck "Guests book in the Polkadot app. You run the book." on the home first screen); composition and layout 3, typography 3, colour and tone 3, imagery 3, motion 3, craft and polish 2
+
+Builder's note on round 9 (not the reviewer's words): the deck was replaced with one plain sentence, "Every booking from the Polkadot app lands in your book.", in the commit after this verdict.
+
 ### Round 8, 20 Dec 2026 (fresh reviewer, failed; the first round with the book as the first screen)
 
 Screenshots from CI on commit 8e33b67: the night poster as the home page's first screen, the guest's booking card beside the stub, the chat as one column, the terrace with the drawn tables for restaurants, the owner's plan drawn like the poster. Concept, motion and distinctiveness reached 4. Summary of the reviewer's findings, in its words where quoted; its scores table and verdict are as written.

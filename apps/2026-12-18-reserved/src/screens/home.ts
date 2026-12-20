@@ -31,7 +31,7 @@ export class HomeScreen {
           h("div.book-hero-head",
             h("h1#hero-h.hero-title.hero-in", { style: "--i:1" }, "One book runs the whole night."),
             h("div.book-hero-side",
-              h("p.hero-sub.hero-in", { style: "--i:3" }, "Guests book in the Polkadot app. You run the book."),
+              h("p.hero-sub.hero-in", { style: "--i:3" }, "Every booking from the Polkadot app lands in your book."),
               h("div.hero-cta.hero-in", { style: "--i:4" },
                 inApp
                   ? h("a.btn.light.big", { href: "#join", "data-focus": "join" }, "Add your restaurant")
