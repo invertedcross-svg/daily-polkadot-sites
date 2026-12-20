@@ -144,6 +144,8 @@ export async function boot(root: HTMLElement) {
       window.setTimeout(() => main.classList.remove("page-in"), 700);
       main.removeAttribute("aria-busy");
       main.focus({ preventScroll: true });
+      // A new page starts at its top, even when the old one was scrolled and the new one loaded late.
+      window.scrollTo({ top: 0 });
     }
   }
 

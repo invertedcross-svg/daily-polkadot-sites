@@ -95,7 +95,8 @@ export class HomeScreen {
         h("p.pot-num", { "aria-hidden": "true" }, formatCash(q.pot)),
         h("h2#pot-title", "The pot pays itself out."),
         h("p", "Captains pay the entry from the Polkadot app as they sit down, so nobody needs cash. You fix the split before the first question. At the end the winners collect from their own phones, and teams that tie share their places to the cent."),
-        h("ul.pot-lines", TEAMS.map((t, i) => (pay[i] > 0n ? h("li", h("span", t.name), h("span.amt", formatCash(pay[i]))) : null))),
+        h("ul.pot-lines", TEAMS.map((t, i) => ({ t, i })).filter(({ i }) => pay[i] > 0n).sort((a, b) => (pay[b.i] > pay[a.i] ? 1 : pay[b.i] < pay[a.i] ? -1 : a.i - b.i))
+          .map(({ t, i }) => h("li", h("span", `${pay[i] === pay.reduce((m, x) => (x > m ? x : m), 0n) ? "1st" : "Joint 2nd"}: ${t.name}`), h("span.amt", formatCash(pay[i]))))),
       ),
     );
   }

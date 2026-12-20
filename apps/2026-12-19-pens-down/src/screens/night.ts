@@ -456,14 +456,22 @@ export class NightScreen {
         const n = this.draft.filter((a) => a.trim()).length;
         const nn = this.main.querySelector<HTMLElement>("[data-live=filled]");
         if (nn) nn.textContent = handed ? "Changed since you handed in. Hand in again to send the new sheet." : `${n} of ${q.questions} written, saved on this phone.`;
+        if (handed && btn.classList.contains("ghost")) {
+          btn.classList.replace("ghost", "primary");
+          btn.textContent = `Hand in round ${round} again`;
+        }
         this.throttledWriting(q, round, n);
       },
     });
     sheet.querySelector(".paper-head")?.append(note);
+    // Once handed in, the button says so until a line changes; then it offers to send the new sheet.
+    const btn = h("button.btn.wide", { type: "button", class: handed ? "ghost" : "primary", onclick: () => void this.handIn(q, round) }, handed ? `Round ${round} handed in` : `Hand in round ${round}`);
     return h("section.console.writing",
       sheet,
-      h("p.aside", "Answers stay on this phone until you hand in. Handing in seals them so only you and the host can read them, then the sheet locks at pens down."),
-      this.dock(h("button.btn.primary.wide", { type: "button", onclick: () => void this.handIn(q, round) }, handed ? `Hand in round ${round} again` : `Hand in round ${round}`)),
+      h("p.aside", handed
+        ? "Sealed and with the host. Change any line and you can hand in again until pens down."
+        : "Answers stay on this phone until you hand in. Handing in seals them so only you and the host can read them, then the sheet locks at pens down."),
+      this.dock(btn),
     );
   }
 
