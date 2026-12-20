@@ -135,7 +135,7 @@ export async function boot(root: HTMLElement) {
         const m = await import("./screens/demo-run.ts");
         demo ??= new m.DemoRun();
         await demo.goTo(m.stageOf(hash));
-        ctx.setMode("Sample: nothing is saved", "demo");
+        ctx.setMode("Sample", "demo");
         const s = await demo.screen(main, ctx);
         current = s;
         await s.start();
@@ -152,9 +152,9 @@ export async function boot(root: HTMLElement) {
         }
         await current.start();
       } else if (hash === "#new") {
-        const where = await live();
+        ctx.setMode(inHost ? "Paseo" : "Viewing only", inHost ? "live" : "view");
         const { NewScreen } = await import("./screens/new.ts");
-        current = new NewScreen(main, ctx, where);
+        current = new NewScreen(main, ctx, live);
         await current.start();
       } else if (hash === "#mine") {
         const where = await live();

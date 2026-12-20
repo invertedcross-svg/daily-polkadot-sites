@@ -214,11 +214,11 @@ export class BakeScreen implements Screen {
       h("h2#dough-h", "Dough"),
       plan.length ? h("div.dough-list", plan.map((p) => h("div.dough-item",
         h("p.dough-name", `${p.name}, ${weightWords(p.grams)}`),
-        h("table.dough-table",
+        h("div.dough-scroll", { tabindex: "0", role: "region", "aria-label": `${p.name} mixes` }, h("table.dough-table",
           h("caption.sr-only", `${p.name}: ${p.mixes.length} mixes`),
-          h("thead", h("tr", h("th", { scope: "col" }, "Mix"), ...p.mixes[0].ingredients.map((x) => h("th", { scope: "col" }, x.name)))),
-          h("tbody", p.mixes.map((m, k) => h("tr", h("th", { scope: "row" }, `${k + 1}: ${m.loaves} ${m.loaves === 1 ? "loaf" : "loaves"}`), ...m.ingredients.map((x) => h("td.num", weightWords(x.grams)))))),
-        ),
+          h("thead", h("tr", h("th", { scope: "col" }, "Mix (loaves)"), ...p.mixes[0].ingredients.map((x) => h("th", { scope: "col" }, x.name)))),
+          h("tbody", p.mixes.map((m, k) => h("tr", h("th", { scope: "row" }, `${k + 1} (${m.loaves})`), ...m.ingredients.map((x) => h("td.num", weightWords(x.grams)))))),
+        )),
       ))) : h("p.rows-note", "No loaves on the list yet."),
       plan.length ? h("p.rows-note", `${loads} oven loads of ${HOME_KIT.ovenSlots}. Mixes stay under ${weightWords(HOME_KIT.mixerGrams)}, with 2% extra for the bowl and bench.`) : null,
     );
@@ -239,8 +239,7 @@ export class BakeScreen implements Screen {
           canTick && !done
             ? h("input.tick", { type: "checkbox", checked: picked, "aria-label": `Handed over to ${this.nameOf(x.who)}`, onchange: (e: Event) => { const t = e.currentTarget as HTMLInputElement; if (t.checked) this.ticked.add(x.who); else this.ticked.delete(x.who); this.draw(false); } })
             : h("span.tick-done", { "aria-hidden": "true" }, done ? "✓" : ""),
-          h("span.row-label", this.nameOf(x.who), at ? h("span.door", " at the door") : null),
-          h("span.row-value", orderWords(b.items, x.qty)),
+          h("span.pick-who", h("span.row-label", this.nameOf(x.who), at ? h("span.door", " at the door") : null), h("span.pick-what", orderWords(b.items, x.qty))),
         );
       })),
       lines.length > 80 ? h("p.rows-note", `And ${lines.length - 80} more.`) : null,

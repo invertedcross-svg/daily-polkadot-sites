@@ -33,7 +33,7 @@ export class NewScreen implements Screen {
   private rows: Row[] = [{ name: "Country loaf", price: "12", spares: "4" }, { name: "", price: "", spares: "0" }];
   private s = { day: 6, hour: 9, hours: 2, cutDay: 4, cutHour: 20 };
 
-  constructor(private main: HTMLElement, private ctx: Ctx, private where: Where) {}
+  constructor(private main: HTMLElement, private ctx: Ctx, private live: () => Promise<Where>) {}
 
   async start() { this.draw(); }
   destroy() {}
@@ -108,11 +108,13 @@ export class NewScreen implements Screen {
 
   private async go() {
     if (this.problems().length) return;
-    const now = this.where.backend.now();
-    const sc = schedule(this.s, now, this.where.clock.offsetMin);
+    let where: Where;
+    try { where = await this.live(); } catch { toast("Paseo didn't answer. Try again in a moment.", "err"); return; }
+    const now = where.backend.now();
+    const sc = schedule(this.s, now, where.clock.offsetMin);
     const items = this.rows.filter((r) => r.name.trim()).map((r) => ({ name: r.name.trim(), price: parseDollars(r.price)!, spares: Number(r.spares || "0") }));
     let id: number | undefined;
-    const ok = await write(this.where, {
+    const ok = await write(where, {
       title: `Open ${this.name.trim()}`,
       lede: `Your bakery goes on Paseo with this menu. Regulars start usuals from your link; you run them each week after the cutoff.`,
       rows: items.map((it) => ({ label: it.name, value: `${formatCash(it.price)}, ${it.spares} spares` })),
@@ -122,8 +124,8 @@ export class NewScreen implements Screen {
     });
     if (!ok) return;
     try {
-      const me = this.where.backend.me();
-      const mine = me ? await this.where.backend.bakeriesOf(me, 6) : [];
+      const me = where.backend.me();
+      const mine = me ? await where.backend.bakeriesOf(me, 6) : [];
       id = mine.find((b) => b.name === this.name.trim())?.id;
     } catch { /* fall back to Mine */ }
     if (id) this.ctx.go(`#bake=${id}`);
