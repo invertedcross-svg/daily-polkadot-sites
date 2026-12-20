@@ -45,7 +45,7 @@ export class HomeScreen {
         ),
 
         // 2. The guest’s side: the booking card as it is on a phone, and the stub they keep.
-        h("section.ticket-show", { "aria-labelledby": "ticket-h" },
+        h("section#how.ticket-show", { "aria-labelledby": "ticket-h" },
           h("div.guest-pair",
             shot("book", BOOK_ALT, "shot.shot-book.pair-shot", false, r(0)),
             homeTicket()),
