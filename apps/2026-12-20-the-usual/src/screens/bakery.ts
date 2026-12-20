@@ -177,7 +177,7 @@ export class BakeryScreen implements Screen {
     return h("button.btn.primary", { type: "button", onclick: () => void write(this.where, {
       title: "Take your money back", lede: `Pays you back what you paid ${d.b.name} for this week.`, confirm: "Take it back",
       call: () => ({ fn: "refund", bakery: d.b.id, week: d.v.week.index }), done: "Paid back.",
-    }).then((ok) => ok && this.refresh()) }, "Take my money back");
+    }).then((ok) => { if (ok) void this.refresh(); }) }, "Take my money back");
   }
 
   private async skip(week: number, on: boolean, btn: HTMLElement) {
