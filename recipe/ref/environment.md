@@ -17,6 +17,16 @@ Status words in `recipe/ref/`: `proven on a phone (date)`, `proven in CI (date)`
 | | Open the Polkadot app | Ask the owner for a capture (`chat-worker.md`) |
 | Attach a file to a message to the owner: copy it to `/mnt/project-files/` first | | If that folder does not exist, link the file on the branch instead |
 
+## On a laptop instead
+
+Everything above is the cloud computer. On a machine that has a browser and may install packages, one command stands in for "push, wait for Quality checks, fetch the results":
+
+```sh
+QUALITY_BROWSER_CHANNEL=chrome node tools/quality/local.mjs apps/<dir>
+```
+
+It fetches the fonts, installs the app's packages on first run, builds, serves, takes the same screenshots and page dumps, runs the four design checks and the contact sheet, and writes `apps/<dir>/.quality/`, the folder the exit checks read. `QUALITY_BROWSER_CHANNEL=chrome` uses the installed Chrome; leave it out if Playwright's own browser is installed. It does not run the typecheck or the tests: run `npm run typecheck` and `npm test` in the app yourself, and `forge test` in `contracts/` if Foundry is installed. Wherever a stage says "push, then fetch", run this.
+
 ## Workflows
 
 `<app>` is a folder under `apps/`, such as `2026-12-18-reserved`.
