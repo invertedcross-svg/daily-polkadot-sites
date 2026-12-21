@@ -14,7 +14,7 @@ Read this when shipping.
 | `originality` | `{ "shape": "<id from docs/ideas.md>", "nearest": ["<label>", "<label>", "<label>"] }` |
 | `bar` | `{ "depth": [...], "stack": [...], "capabilities": [...], "tie": { "level": 2, "sites": ["<label>"] } }`; `tie` is optional |
 
-`depth` and `stack` ids are in `stack.md`. `capabilities` ids are the keys of `capabilityEvidence` in `tools/recipe/check.mjs`. The build stage's exit check looks for each claim in the code, and needs `chat` plus two of `notifications`, `pocket`, `payments`, `contacts`, `username`, `trusted-products`.
+`depth` and `stack` ids are in `stack.md`. `capabilities` ids: `contract`, `signer`, `statement-store`, `bulletin`, `host-storage`, `notifications`, `encryption`, `personhood`, `username`, `open-site`, `chat`, `payments`, `pocket`, `contacts`, `trusted-products`, `theme`, `assets`. Claim only what the product will use: the pitch stage's check refuses an id that is not on this list. The build stage's exit check looks for each claim in the code, and needs `chat` plus two of `notifications`, `pocket`, `payments`, `contacts`, `username`, `trusted-products`.
 
 ## `polkadot-app-deploy.config.ts`
 

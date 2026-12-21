@@ -1,0 +1,3 @@
+2026-12-22 orient done. Last retro: none exists yet, and recipe/proposals.md is empty. Untried shapes: solo-daily, open-public, creator, chat-first.
+2026-12-22 pitch done. Clocked On ranked first with the verdict build in round 1, and the owner confirmed it. Known limit: block times show when an unnamed account wrote, so anyone who learns the account can guess shifts. Ready to commit. Next: stage 2.
+2026-12-22 direction done. Direction 1 of 3 taken, no vetoes, slack 0. Fonts: Londrina Solid and Overpass, not rendered yet. The No lunch button took the dealt hue, because the deal puts it on the main action. Ready to commit. Next: stage 3.

@@ -61,6 +61,7 @@ Three ideas do the work. You say what is true of the product, and a script decid
                "explain": "E2", "motion": "spring", "density": "medium", "hue": "60-90" },
      "vetoed": [],
      "fact": "...",
+     "fuse": { "on_screen": "...", "first_thumb": "..." },
      "reference": { "name": "...", "url": "https://...", "take": "what the design takes from it" },
      "schemes": "one",
      "palette": [ { "name": "ground", "value": "oklch(0.83 0.16 85)", "job": "page ground" } ],
@@ -74,7 +75,8 @@ Three ideas do the work. You say what is true of the product, and a script decid
    }
    ```
 
-   - `axes`: copied from the dealt direction, unchanged.
+   - `axes`: the JSON line the deal prints under the direction you took, copied whole.
+   - `fuse`: your first two lines from step 5. The third is `reference`.
    - `palette`: 3 to 6 colors, each with one job, written as `#rrggbb`, `rgb()` or `oklch(L C h)`. The ground's band and hue are dealt (`design/README.md` has the bands as numbers), and `node tools/design/draw.mjs color "<value>"` tells you where a color falls. A white, split or scene ground has no hue of its own, so the dealt hue goes on the signal color, the one that marks the main action. Take every other color from the reference, not from habit.
    - `fonts`: the display face is one of the dealt display candidates. The text face is one of the dealt text candidates, or the display family when the deal says it has text weights. Read each candidate's note: a face that may not be converted or subset cannot be used for lettering drawn as paths. Together the files stay under 100 KB (the deal prints sizes). Read `design/type/rules.md` before choosing sizes, and the worked system for your type class in `design/type/systems.md` if it has one.
    - `sizes`: 2 to 5 font sizes in px at 390 wide. The largest is at least 3 times the text size.
@@ -83,7 +85,9 @@ Three ideas do the work. You say what is true of the product, and a script decid
    - `bans`: at most 5. Three things recent builds did (`node tools/design/draw.mjs barred`) and the two reflex looks. More than five makes the build worse.
    - `voice`: five lines this product would say, 12 words or fewer each: a button, a status, an error, an empty state, a confirmation. Write them as the person who would run this in real life talks (a quiz host, a baker), not as an app. Read `design/copy.md` first: it is one page, and stage 3 holds the first screen to it.
    - `motion`: one sentence with numbers. The row for your dealt motion value in `design/motion.md` has the distances and durations.
-   - `first_screen`: what sits where at 390 by 844 as the page opens, before any tap, with the sample on it, by position and size. Three limits from stage 3 apply now: the control that does the core action has its top edge above 600 px, because the Polkadot app's bars take part of the height; nothing a person needs sits under the app's menu at the top left; and the screen's own words, sample data aside, come to 30 or fewer.
+   - `first_screen`: what sits where at 390 by 844 as the page opens, before any tap, with the sample on it, by position and size. Three limits from stage 3 apply now: the control that does the core action has its top edge above 600 px, because the Polkadot app's bars take part of the height; nothing a person needs sits under the app's menu at the top left (its size has not been measured: leave the first 72 px of the top row free); and the screen's own words, sample data aside, come to 30 or fewer.
+
+7. **Fill in "Signature interaction"** in your row of `docs/ideas.md`: the first thumb movement, in a few words.
 
 ## Exit check
 

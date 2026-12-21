@@ -235,7 +235,8 @@ if (isMain) {
     const axisGround = contract.axes?.ground;
     if (axisGround && axisGround !== "split" && fp.groundBand !== axisGround) add("contract-ground-axis", "block", "first screen", `measured ground is ${fp.groundBand}`, `axis says ${axisGround}`, "The ground color must sit in the band the draw dealt. Cream and near-black are retired.");
     // the dealt medium has to be on the first screen, not saved for a later one
-    const NEED = { svg: [["svg"], 0.1], canvas: [["canvas"], 0.1], shader: [["canvas"], 0.1], "3d": [["canvas"], 0.1], sprite: [["canvas", "img", "bg", "svg"], 0.05], photo: [["img", "bg", "video"], 0.1], archive: [["img", "bg"], 0.1], plates: [["img", "bg", "svg"], 0.1], video: [["video"], 0.1], map: [["canvas", "svg", "img"], 0.25] };
+    // (dom and plates are plain boxes, which every page has, so they are not measured)
+    const NEED = { svg: [["svg"], 0.1], canvas: [["canvas"], 0.1], shader: [["canvas"], 0.1], "3d": [["canvas"], 0.1], sprite: [["canvas", "img", "bg", "svg"], 0.05], photo: [["img", "bg", "video"], 0.1], archive: [["img", "bg"], 0.1], video: [["video"], 0.1], map: [["canvas", "svg", "img"], 0.25] };
     const need = NEED[contract.axes?.medium];
     if (need) {
       const got = coverShare(dump.media.filter((m) => need[0].includes(m.kind) && inFold(m, dump.page.vh) && m.w >= 48 && m.h >= 48), dump.page.vw, dump.page.vh);

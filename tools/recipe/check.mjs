@@ -70,6 +70,9 @@ function verdict(md) {
 // A round counts only when its file holds a verdict and the full set of scores.
 const judged = (file, dims) => { const v = verdict(read(file)); return v.verdict && v.scores.length >= dims ? v : null; };
 
+const CAPABILITIES = ["contract", "signer", "statement-store", "bulletin", "host-storage", "notifications", "encryption", "personhood", "username", "open-site", "chat", "payments", "pocket", "contacts", "trusted-products", "theme", "assets"];
+const SURFACES = ["notifications", "pocket", "payments", "contacts", "username", "trusted-products"];
+
 // Each stage returns rows: { ok, what, detail, note }
 const stages = {};
 const row = (ok, what, detail = "") => ({ ok: !!ok, what, detail });
@@ -106,6 +109,10 @@ stages.pitch = () => {
   const stack = site?.bar?.stack ?? [], chain = ["contracts", "assets", "identity", "statements", "bulletin", "xcm", "governance"];
   out.push(row(stack.length >= 4 && stack.includes("app") && stack.some((s) => chain.includes(s)), "site.json bar.stack has four or more areas, with a chain area and app", stack.join(", ") || "none"));
   out.push(row((site?.bar?.depth ?? []).length >= 2, "site.json bar.depth has two or more items", (site?.bar?.depth ?? []).join(", ") || "none"));
+  // the build stage looks for each capability in the code; a misspelled id would only surface there
+  const caps = site?.bar?.capabilities ?? [], unknown = caps.filter((c) => !CAPABILITIES.includes(c)), surfaces = caps.filter((c) => SURFACES.includes(c));
+  out.push(row(caps.length && !unknown.length, "site.json bar.capabilities uses ids from recipe/ref/deploy.md", unknown.length ? `not an id: ${unknown.join(", ")}` : caps.join(", ") || "none"));
+  out.push(row(caps.includes("chat") && surfaces.length >= 2, "bar.capabilities has chat and two more surfaces of the Polkadot app", `of ${SURFACES.join(", ")}: ${surfaces.join(", ") || "none"}`));
   out.push(row(label && labels.has(label), "docs/ideas.md has this product's row", label || "no name in site.json"));
   const r = rounds("pitch");
   const v = r.length ? verdict(read(A("reviews", r[r.length - 1]))) : null;

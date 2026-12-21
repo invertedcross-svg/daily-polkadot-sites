@@ -1,0 +1,43 @@
+{
+  "seed": "2026-12-22-clocked-on",
+  "axes": { "layout": "A12", "layout_group": "board", "language": "B14", "language_kind": "I", "medium": "plates", "ground": "white", "type": "comic",
+            "explain": "E2", "motion": "stepped", "density": "dense", "hue": "90-120" },
+  "vetoed": [],
+  "fact": "The same 30 minutes come off every shift, whether or not she got her lunch.",
+  "fuse": {
+    "on_screen": "20 equal comic panels, one per shift, each holding the same sandwich: bitten down to crumbs on green if she got lunch, whole on yellow if she worked through it. Each whole sandwich is 30 minutes owed.",
+    "first_thumb": "Tapping \"No lunch\" drops a whole sandwich into today's empty panel, turns it yellow, and changes the total in the balloon from 6 h 30 to 7 h."
+  },
+  "reference": {
+    "name": "The Dagwood sandwich, from the newspaper strip Blondie, drawn since 1936",
+    "url": "https://en.wikipedia.org/wiki/Dagwood_sandwich",
+    "take": "One oversized stacked sandwich as the whole joke, in thick black line and flat color, still readable in a panel 66 px wide."
+  },
+  "schemes": "one",
+  "palette": [
+    { "name": "ground", "value": "oklch(0.99 0.002 105)", "job": "page ground and balloon fill" },
+    { "name": "ink", "value": "oklch(0.2 0.02 100)", "job": "text, panel outlines and solid shadows" },
+    { "name": "cheese", "value": "oklch(0.9 0.17 100)", "job": "signal: a lunch worked, on its panel and on the No lunch button that adds one" },
+    { "name": "lettuce", "value": "oklch(0.78 0.15 140)", "job": "a panel where she got lunch" },
+    { "name": "ham", "value": "oklch(0.74 0.14 10)", "job": "the filling in every drawn sandwich" }
+  ],
+  "fonts": [ { "family": "Londrina Solid", "role": "display" }, { "family": "Overpass", "role": "text" } ],
+  "sizes": [16, 28, 84],
+  "radius": [0],
+  "motion": "Only today's panel moves: the sandwich lands from 24 px above in 3 hard steps of 100 ms each, and the total swaps on the last frame; with reduced motion both swap in place.",
+  "bans": [
+    "cream or near-black ground",
+    "photograph across the top",
+    "fade and rise on entry",
+    "phone time clock: white screen, big round green button, running timer",
+    "paper timesheet or punch card with stamped times"
+  ],
+  "voice": [
+    "No lunch",
+    "No lunch at 12:46. That’s 7 hours they owe you.",
+    "That didn’t send. Try again now, or it’ll be marked late.",
+    "No shifts yet. Say “in” when you start.",
+    "Got it. In at 6:52, and nobody can change that."
+  ],
+  "first_screen": "At 390 by 844, white ground, 14 px side margins. One 16 px row at y 16 to 40: 'Clocked On' starts at x 72, clear of the app's menu, and the tag 'Sample' sits at the right edge. A full-width speech balloon (y 52 to 228) holds '6 h 30' at 84 px with 'owed for lunches you worked' at 28 px under it, both in Londrina Solid; its tail points down toward today's panel. A grid of 20 square panels, 5 across and 4 down, each 66 px with 8 px gutters (y 248 to 536), centered: one row per week, Monday to Friday. 13 are yellow with whole sandwiches, 6 are green with crumbs, and the last one, today, is empty with a double-weight outline. One 16 px line reads 'Today, in at 6:52 am' (y 552 to 576). The core control, a yellow 'No lunch' button with a thick ink outline, 362 by 80 px with 28 px Overpass text (y 592 to 672), sits under the thumb. 'Got lunch' and 'Clock out', each 177 by 48 px, white with an ink outline, share the row below it (y 684 to 732)."
+}
