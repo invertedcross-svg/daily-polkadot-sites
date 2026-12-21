@@ -12,7 +12,7 @@ ol { list-style: none; }
   padding: calc(16px + env(safe-area-inset-top)) calc(var(--edge) + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(var(--edge) + env(safe-area-inset-left));
 }
 
-header { display: flex; justify-content: space-between; align-items: center; height: 24px; }
+header { display: flex; justify-content: space-between; align-items: center; min-height: 24px; }
 /* The Polkadot app puts its own menu over the top left corner. */
 [data-place="app"] header { padding-left: 58px; }
 h1 { font: 700 var(--line)/1.35 var(--plain); }
@@ -27,7 +27,8 @@ h1 { font: 700 var(--line)/1.35 var(--plain); }
 .wide { display: none; }
 
 /* ---- the panels ---- */
-.panels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter); margin-top: 20px; }
+/* Five to a row, fewer when the text is set very large. */
+.panels { --between: var(--gutter); display: grid; grid-template-columns: repeat(auto-fill, minmax(max((100% - 4 * var(--between) - 1px) / 5, 3.6rem), 1fr)); gap: var(--between); margin-top: 20px; }
 .panels button { position: relative; display: block; width: 100%; aspect-ratio: 1; border: var(--stroke) solid var(--ink); background: var(--ground); }
 .panels button[data-state="worked"] { background: var(--cheese); }
 .panels button[data-state="ate"] { background: var(--lettuce); }
@@ -41,19 +42,20 @@ h1 { font: 700 var(--line)/1.35 var(--plain); }
 .panels .cheese { fill: var(--cheese); }
 .panels .lettuce { fill: var(--lettuce); }
 .panels .shade { fill: var(--ink); }
-.late { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ground); border-top: var(--stroke) solid var(--ink); line-height: 18px; text-align: center; }
-.panels button:has(.late) svg { inset: 0 auto auto 50%; width: 68%; height: 68%; translate: -50% 0; }
+.strip { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ground); border-top: var(--stroke) solid var(--ink); line-height: 1.125; text-align: center; }
+.panels button:has(.strip) svg, .panel:has(.strip) svg { inset: 0 auto auto 50%; width: 68%; height: 68%; translate: -50% 0; }
 
 .main button, .rest button { padding-top: 4px; }
 
 /* ---- what it says, and the buttons ---- */
 .say { display: grid; align-items: center; min-height: 48px; margin: 4px 0; text-wrap: balance; }
-.main button { width: 100%; height: 80px; border: 4px solid var(--ink); background: var(--cheese); font-size: var(--shout); font-weight: 700; }
+.say [data-side="right"] { text-align: right; }
+.main button { width: 100%; min-height: 80px; border: 4px solid var(--ink); background: var(--cheese); font-size: var(--shout); font-weight: 700; }
 .main button[data-does="in"], .main button[data-does="restart"] { background: var(--ground); }
 .main button:disabled { background: var(--ground); border-width: 2px; cursor: default; }
-.rest { display: flex; gap: var(--gutter); height: 48px; margin-top: 12px; }
+.rest { display: flex; gap: var(--gutter); min-height: 48px; margin-top: 12px; }
 .rest button { flex: 1; border: var(--stroke) solid var(--ink); background: var(--ground); font-weight: 700; }
-.rest button:disabled { cursor: default; }
+.rest button:disabled { cursor: default; border-width: 1px; }
 [hidden] { display: none !important; }
 
 button:not(:disabled):active { background: var(--ink); color: var(--ground); }
@@ -72,15 +74,15 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; z-ind
     padding-top: 32px;
   }
   header { grid-column: 1 / -1; }
-  .panels { grid-area: 2 / 1 / 4 / 2; margin-top: 40px; gap: 12px; }
+  .panels { grid-area: 2 / 1 / 4 / 2; margin-top: 40px; --between: 12px; }
   .week { display: grid; grid-area: 2 / 2; margin: 40px 0 32px; border-top: var(--stroke) solid var(--ink); }
   .week li { display: grid; grid-template-columns: 4em 1fr; align-items: center; border-bottom: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
   .balloon { grid-area: 3 / 2; min-height: 0; padding: 20px 24px; margin-top: 0; }
   .tail { display: none; }
   .wide { display: block; right: auto; left: -44px; bottom: 28px; width: 44px; height: 70px; }
-  .say { grid-area: 4 / 1 / 5 / 3; }
+  .say { grid-area: 4 / 1; }
   .main { grid-area: 5 / 1; }
-  .rest { grid-area: 5 / 2; height: 80px; margin-top: 0; gap: 12px; }
+  .rest { grid-area: 5 / 2; min-height: 80px; margin-top: 0; gap: 12px; }
 }
 
 @media (hover: hover) {

@@ -1,86 +1,283 @@
-// What the first screen shows and does: her lines, the one being sent, and where they go.
-// The same for the sample and for her own log.
+// Her log as the pages see it: the lines, the one being sent, and everything she can do with them.
+// The same code runs on the sample's fakes and on Paseo.
 
-import { readLog, writeCall } from "../chain/log.ts";
-import type { Contract } from "../chain/ports.ts";
-import { HOME_TIME, sample, ZONE, type Stage } from "../demo/sample.ts";
-import { openStage } from "../demo/scenario.ts";
-import type { Kind, Line } from "../domain/shifts.ts";
-import type { App } from "../state/app.ts";
-import { createStore, type Store } from "../state/store.ts";
-import type { Tx } from "../state/tx.ts";
-import { failed } from "./words.ts";
+import type { Answer } from "../chain/backup.ts";
+import { fromBase64, toBase64 } from "../chain/backup.ts";
+import { toChainError, type Failure, type Sent } from "../chain/errors.ts";
+import { readChain, readLog, writeCall } from "../chain/log.ts";
+import type { Contract, Files, KV } from "../chain/ports.ts";
+import { check, type Period } from "../domain/payday.ts";
+import { checkRecord, fromFile, makeRecord, openRecord, sealRecord, type Fault, type Record } from "../domain/record.ts";
+import type { Sealed } from "../domain/seal.ts";
+import { canAdd, FORGOTTEN, isLunch, open, shifts, type Kind, type Line, type Lunch, type Shift } from "../domain/shifts.ts";
+import { bytesToHex, type Hex } from "viem";
+import type { Backup, Incoming } from "./backup.ts";
+import { afterLine, type Bell } from "./reminder.ts";
+import { createStore, type Store } from "./store.ts";
+import type { Tx } from "./tx.ts";
+
+export type Problem =
+  | { what: "not-sent"; failure: Failure; sent: Sent; kind: Kind }
+  /** The log could not be read. What shows is what this phone last saw. */
+  | { what: "offline" }
+  /** Every line is sealed with another phone's secret. */
+  | { what: "locked" }
+  /** A tap from an earlier visit that never went out. */
+  | { what: "unsent"; kind: Kind; at: number };
 
 export interface Page {
+  who: string | null;
   /** Lines the network has. */
   written: Line[];
+  sealed: Sealed[];
   /** Her tap, shown at once. It is not written until the network says so. */
   sending: Line | null;
-  /** What went wrong, in words. */
-  problem: string | null;
+  problem: Problem | null;
   /** False until her log has been read, and when it could not be. */
   ready: boolean;
+  loading: boolean;
+  /** Who she asked to back up the lunch at this line. */
+  asked: { index: number; name: string | null; reached: boolean; hash: string } | null;
+  /** His yes, until a line carries it into the log. */
+  yes: Answer | null;
 }
 
-export interface Book {
-  page: Store<Page>;
+/** A line that did not send, so a second try can say when the first one was. */
+interface Unsent { kind: Kind; at: number }
+/** Sent this much later than the tap, a lunch is a late one. */
+const PROMPT = 600;
+/** Bulletin keeps files for about two weeks. The link says a day less. */
+const KEPT = 13 * 86_400;
+
+export interface Link { hash: string; until: number }
+export type Opened =
+  | { state: "open"; record: Record; shifts: Shift[]; fault: Fault | null; /** False when only the copy itself was checked. */ checked: boolean }
+  | { state: "gone"; until: number }
+  | { state: "cut" | "offline" };
+
+export interface Deps {
   sample: boolean;
   zone: string | undefined;
+  kv: KV;
+  tx: Tx;
+  files: Files;
+  backup: Backup;
+  bell: Bell;
+  /** What the lunch notification says. */
+  bellText: string;
   now(): number;
-  write(kind: Kind): Promise<void>;
-  /** The sample from the top. */
-  restart(): void;
+  reader: () => Promise<Contract>;
+  /** Asks the app for the account. Only from something she tapped. */
+  signIn(): Promise<unknown>;
+  secret(): Promise<Uint8Array>;
+  /** His own signing seed, for backing someone up. */
+  seed(): Promise<Uint8Array>;
+  username(): Promise<string | null>;
+  openRoom(): Promise<boolean>;
+  /** Moves the sample's clock before a line. */
+  before?(kind: Kind): void;
 }
 
-function bookOn(tx: Tx, reader: () => Promise<Contract>, rest: Pick<Book, "sample" | "zone" | "now" | "restart"> & { before?(kind: Kind): void; signIn?(): Promise<unknown> }): Book & { load(): Promise<void> } {
-  const page = createStore<Page>({ written: [], sending: null, problem: null, ready: false });
-  const load = async () => {
-    try { page.set({ written: await readLog(await reader()), ready: true }); }
-    catch { page.set({ ready: false, problem: "Your log didn’t load. Open this again in a minute." }); }
-  };
-  return {
-    ...rest, page, load,
-    async write(kind) {
-      if (page.get().sending || !page.get().ready) return;
-      rest.before?.(kind);
-      page.set({ sending: { kind, about: null, at: rest.now() }, problem: null });
-      // Signing in can bring a log with it, and the next number comes from that log.
-      if (rest.signIn) {
-        await rest.signIn().catch(() => undefined);
-        await load();
-        if (!page.get().ready) return page.set({ sending: null });
-      }
-      const { written } = page.get();
-      // Her tap on a button that names the line is the confirming tap: there is no money in it,
-      // and the button says exactly what gets written.
-      await tx.check(writeCall(written.length, { kind, about: null }));
-      await tx.confirm();
-      const end = tx.state.get();
-      if (end.phase === "failed") {
-        if (end.sent === "unknown") await load();
-        page.set({ sending: null, problem: failed(end.failure, end.sent) });
-        return;
-      }
-      await load();
-      page.set({ sending: null });
-    },
-  };
+/** The log with what is on its way: her line being sent, and his yes. */
+export function shown(p: Page): Shift[] {
+  const all = shifts(p.sending ? [...p.written, p.sending] : p.written);
+  return p.yes ? all.map((s) => (s.lunch?.index === p.yes?.index && !s.backed ? { ...s, backed: p.yes!.yes } : s)) : all;
 }
 
-export async function sampleBook(stage: Stage, restart: () => void): Promise<Book> {
-  const { contract, tx } = openStage(sample, stage, 200);
-  const book = bookOn(tx, async () => contract, {
-    sample: true, zone: ZONE, now: () => contract.now(), restart,
-    before: (kind) => { if (kind === "out" && contract.clock < HOME_TIME) contract.advance(HOME_TIME - contract.clock); },
-  });
-  await book.load();
-  return book;
-}
+export class Book {
+  readonly page: Store<Page> = createStore<Page>({ who: null, written: [], sealed: [], sending: null, problem: null, ready: false, loading: true, asked: null, yes: null });
+  readonly d: Deps;
+  private stopHearing: () => void = () => undefined;
+  private heard: string | null = null;
+  private unsent: Unsent | null = null;
 
-export async function ownBook(app: App): Promise<Book> {
-  let clock = () => Math.floor(Date.now() / 1000);
-  const reader = async () => { const c = await app.reader(); clock = () => c.now(); return c; };
-  const book = bookOn(app.tx, reader, { sample: false, zone: undefined, now: () => clock(), restart: () => undefined, signIn: () => app.signer() });
-  await book.load();
-  return book;
+  constructor(d: Deps) { this.d = d; }
+
+  now(): number { return this.d.now(); }
+
+  /** Reads what is new. On trouble it shows what this phone last saw, and says so. */
+  async load(): Promise<boolean> {
+    const { kv, backup } = this.d;
+    this.page.set({ loading: true });
+    try {
+      const [contract, secret] = await Promise.all([this.d.reader(), this.d.secret()]);
+      const p = this.page.get();
+      const log = await readLog(contract, secret, p.ready && p.who === contract.me() ? p.sealed : []);
+      this.unsent = await kv.get<Unsent>("unsent");
+      const locked = log.shut > 0 && log.lines.length === 0;
+      this.page.set((s) => ({
+        ...s, who: log.who, written: log.lines, sealed: log.sealed, ready: !locked, loading: false,
+        problem: locked ? { what: "locked" } : s.problem?.what === "not-sent" ? s.problem : s.sending ? null : this.waiting(log.lines),
+      }));
+      this.page.set({ yes: log.who ? await backup.waiting(log.who, log.lines, log.sealed) : null });
+      await kv.set("seen", log.lines);
+      await this.hear();
+      return !locked;
+    } catch {
+      const seen = this.page.get().written.length ? this.page.get().written : (await kv.get<Line[]>("seen")) ?? [];
+      this.page.set({ written: seen, ready: false, loading: false, problem: { what: "offline" } });
+      return false;
+    }
+  }
+
+  /** The tap that never went out, while it can still be sent. */
+  private waiting(lines: readonly Line[]): Problem | null {
+    const u = this.unsent;
+    return u && this.now() - u.at < FORGOTTEN && open(shifts(lines), this.now()).includes(u.kind) ? { what: "unsent", ...u } : null;
+  }
+
+  /** Listens for a coworker's yes, once per coworker. */
+  private async hear() {
+    const pair = await this.d.backup.pair();
+    if ((pair?.secret ?? null) === this.heard) return;
+    this.stopHearing();
+    this.heard = pair?.secret ?? null;
+    this.stopHearing = await this.d.backup.hear((a) => this.page.set({ yes: a }));
+  }
+
+  /** Writes one line. `about` is when it happened, for a late one. True once the network has it. */
+  async write(kind: Kind, about: number | null = null): Promise<boolean> {
+    const { kv, tx, backup } = this.d;
+    const start = this.page.get();
+    if (start.sending || !start.ready) return false;
+    this.d.before?.(kind);
+    const at = this.now();
+    const tried = this.unsent;
+    const again = tried?.kind === kind && at - tried.at < FORGOTTEN ? tried.at : at;
+    if (about === null && isLunch(kind) && at - again > PROMPT) about = Math.floor(again / 60) * 60;
+    const draft = (index: number): Line => ({ kind, about, yes: null, at, index });
+    this.page.set({ sending: draft(start.written.length), problem: null });
+    const stop = async (failure: Failure, sent: Sent) => {
+      if (sent === "no") await kv.set("unsent", (this.unsent = { kind, at: again }));
+      this.page.set({ sending: null, problem: { what: "not-sent", failure, sent, kind } });
+      return false;
+    };
+    // Signing in can bring a log with it, and the next number comes from that log.
+    await this.d.signIn().catch(() => undefined);
+    if (!(await this.load())) { this.page.set({ sending: null }); return false; }
+    const { who, written, sealed } = this.page.get();
+    if (!who) return stop({ code: "no-account" }, "no");
+    // The log that came with the sign-in may already say this, or have a shift open.
+    if (about === null && !open(shifts(written), this.now()).includes(kind)) { this.page.set({ sending: null }); return false; }
+    const yes = await backup.waiting(who, written, sealed);
+    // Her tap on a button that names the line is the confirming tap: there is no money in it, and the
+    // button says exactly what gets written.
+    await tx.check(writeCall(sealed.length, { kind, about, yes: yes?.yes ?? null }, who, await this.d.secret()));
+    await tx.confirm();
+    const end = tx.state.get();
+    if (end.phase === "failed" && !(end.sent === "unknown" && (await this.load()) && this.page.get().sealed.length > sealed.length)) return stop(end.failure, end.sent);
+    await kv.set("unsent", (this.unsent = null));
+    if (yes) await kv.set("yes", null);
+    if (end.phase !== "failed") await this.load();
+    this.page.set({ sending: null });
+    if (about === null) void afterLine(kv, this.d.bell, kind, this.now(), this.offset(), this.d.bellText).catch(() => undefined);
+    return true;
+  }
+
+  /** Minutes her clock is ahead of UTC. */
+  private offset(): number {
+    const at = new Date(this.now() * 1000);
+    if (!this.d.zone) return -at.getTimezoneOffset();
+    const wall = new Date(at.toLocaleString("en-US", { timeZone: this.d.zone }));
+    return Math.round((wall.getTime() - new Date(at.toLocaleString("en-US", { timeZone: "UTC" })).getTime()) / 60_000);
+  }
+
+  canAdd(about: number): boolean { return canAdd(this.page.get().written, about, this.now()); }
+  addLate(kind: Lunch, about: number): Promise<boolean> { return this.write(kind, about); }
+
+  // ---------------------------------------------------------------- back me up
+
+  async name(): Promise<string> { return (await this.d.kv.get<string>("name")) ?? (await this.d.username().catch(() => null)) ?? ""; }
+
+  /** Asks her coworker about the last lunch she worked. */
+  async ask(name: string): Promise<void> {
+    const { who, written, sealed } = this.page.get();
+    const line = written.filter((l) => l.kind === "no-lunch").at(-1);
+    if (!who || !line) return;
+    await this.d.kv.set("name", name);
+    const r = await this.d.backup.ask({ who, index: line.index, print: sealed[line.index]!.print }, line.about ?? line.at, name);
+    this.page.set({ asked: { index: line.index, name: r.name, reached: r.reached, hash: r.hash } });
+    await this.hear();
+  }
+
+  async takeYes(hash: string): Promise<boolean> {
+    if (!(await this.d.backup.takeLink(hash))) return false;
+    const { who, written, sealed } = this.page.get();
+    this.page.set({ yes: who ? await this.d.backup.waiting(who, written, sealed) : null });
+    return true;
+  }
+
+  async answer(i: Incoming, name: string) { return this.d.backup.answer(i, name, await this.d.seed()); }
+
+  // ---------------------------------------------------------------- payday
+
+  /** What one shift pays, in minutes, with lunch taken off. */
+  async paid(): Promise<number> { return (await this.d.kv.get<number>("paid")) ?? 480; }
+  async period(): Promise<Period | null> { return this.d.kv.get<Period>("period"); }
+  async stub(): Promise<string> { return (await this.d.kv.get<string>("stub")) ?? ""; }
+  async keepStub(period: Period, paid: number, stub: string): Promise<void> {
+    await this.d.kv.set("period", period); await this.d.kv.set("paid", paid); await this.d.kv.set("stub", stub);
+  }
+  check(period: Period, paid: number, stub: number | null) { return check(shown(this.page.get()), period, paid, stub); }
+
+  async record(period: Period, name: string): Promise<Record | null> {
+    const { who, sealed, written } = this.page.get();
+    if (!who) return null;
+    await this.d.kv.set("name", name);
+    const zone = this.d.zone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return makeRecord({ sealed, lines: written, who, secret: await this.d.secret(), name, zone, period });
+  }
+
+  /** Stores the sealed record and gives the one link that opens it. Throws a ChainError. */
+  async send(record: Record): Promise<Link> {
+    const key = crypto.getRandomValues(new Uint8Array(32));
+    await this.d.signIn().catch(() => undefined);
+    const cid = await this.d.files.put(sealRecord(record, bytesToHex(key))).catch((e: unknown) => { throw toChainError(e); });
+    const until = this.now() + KEPT;
+    return { hash: `#record=${cid}.${toBase64(key)}.${until.toString(36)}`, until };
+  }
+
+  async open(hash: string): Promise<Opened> {
+    const m = /^#record=([A-Za-z0-9]{6,120})\.([\w-]{43})\.([0-9a-z]{4,8})$/.exec(hash);
+    if (!m) return { state: "cut" };
+    const until = parseInt(m[3]!, 36);
+    let bytes: Uint8Array | null;
+    try { bytes = await this.d.files.get(m[1]!); } catch { return { state: "offline" }; }
+    if (!bytes) return this.now() > until ? { state: "gone", until } : { state: "offline" };
+    let key: Hex;
+    try { key = bytesToHex(fromBase64(m[2]!)); } catch { return { state: "cut" }; }
+    const record = openRecord(bytes, key);
+    return record ? this.verify(record) : { state: "cut" };
+  }
+
+  async openFile(text: string): Promise<Opened> {
+    const record = fromFile(text);
+    return record ? this.verify(record) : { state: "cut" };
+  }
+
+  /** Against the network's own copy. When that is out of reach, only what the record says about itself. */
+  private async verify(record: Record): Promise<Opened> {
+    const chain = await this.d.reader().then((c) => readChain(c, record)).catch(() => null);
+    return { state: "open", record, checked: chain !== null, ...checkRecord(record, chain) };
+  }
+
+  // ---------------------------------------------------------------- another phone
+
+  /** Her secret as text, for a phone the app gives a different one. */
+  async code(): Promise<string> { return bytesToHex(await this.d.secret()).slice(2).match(/.{8}/g)!.join(" "); }
+  /** Opens the log with a code from her other phone. The old secret stays when the code does not fit. */
+  async useCode(text: string): Promise<boolean> {
+    const hex = text.toLowerCase().replace(/[^0-9a-f]/g, "");
+    if (hex.length !== 64) return false;
+    const { kv } = this.d;
+    const old = await kv.get<string>("secret:log");
+    await kv.set("secret:log", hex);
+    const opened = await this.load();
+    if (!opened || this.page.get().written.length === 0) { await kv.set("secret:log", old); await this.load(); return false; }
+    return true;
+  }
+  /** Finds the log of whoever is signed in. */
+  async find(): Promise<void> { await this.d.signIn().catch(() => undefined); await this.load(); }
+
+  close(): void { this.stopHearing(); }
 }

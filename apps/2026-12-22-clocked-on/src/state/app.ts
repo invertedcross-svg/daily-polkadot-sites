@@ -1,10 +1,11 @@
 // Everything below the interface, wired together. boot() returns at once: the state fills in as the
 // host answers, and the chain client loads on first use.
 
-import { signals, type Signal } from "../chain/example.ts";
+import { signals, type Signal } from "../chain/backup.ts";
+import { BulletinFiles } from "../chain/files.ts";
 import { connect, followTheme, insideHost, openStore, type Session, type Theme } from "../chain/host.ts";
 import type { PaseoContract } from "../chain/paseo.ts";
-import type { KV, Live } from "../chain/ports.ts";
+import type { Files, KV, Live } from "../chain/ports.ts";
 import { LiveChannel } from "../chain/statements.ts";
 import { createStore, type Store } from "./store.ts";
 import { createTx, type Tx } from "./tx.ts";
@@ -34,6 +35,9 @@ export interface App {
   /** The one write in progress. Make another with createTx() when a screen needs its own. */
   tx: Tx;
   live: Live<Signal>;
+  files: Files;
+  /** Her name in the app. It opens a permission prompt, so ask only where the name shows. */
+  username(): Promise<string | null>;
 }
 
 /** Runs `make` once and keeps its answer, but tries again after a failure. */
@@ -54,7 +58,13 @@ export function boot(): App {
     if (inHost) void followTheme((theme) => state.set({ theme }));
   });
 
-  const reader = lazy(async () => (await import("../chain/paseo.ts")).PaseoContract.open());
+  const reader = lazy(async () => {
+    const contract = await (await import("../chain/paseo.ts")).PaseoContract.open();
+    // Before she signs in, show the log this phone last wrote to.
+    const last = await (await kv).get<{ h160?: unknown }>("account");
+    if (typeof last?.h160 === "string" && /^0x[0-9a-f]{40}$/.test(last.h160)) contract.watching = last.h160;
+    return contract;
+  });
   const session = lazy(async (): Promise<Session | null> => {
     state.set({ account: { status: "waiting" } });
     const s = await connect();
@@ -69,17 +79,21 @@ export function boot(): App {
     show();
     return s;
   });
+  let signing: () => unknown = () => null;
   const signer = lazy(async () => {
     const [contract, s] = await Promise.all([reader(), session()]);
+    if (s) signing = () => s.signing()?.signer ?? null;
     if (s) { contract.setSigning(s.signing()); s.onChange((a) => contract.setSigning(a)); }
     return contract;
   });
 
-  const h160 = () => { const { account } = state.get(); return account.status === "ready" ? account.h160 : null; };
   return {
     state, kv, reader, signer,
     retryAccount: async () => { await (await session())?.retry(); },
     tx: createTx(signer),
-    live: new LiveChannel<Signal>(signals, h160),
+    // No account in a signal: it would tell anyone watching who asks whom.
+    live: new LiveChannel<Signal>(signals, () => null),
+    files: new BulletinFiles(() => signing()),
+    username: async () => (await session())?.username() ?? null,
   };
 }

@@ -3,7 +3,17 @@
   "states": [
     { "name": "start", "hash": "" },
     { "name": "no-lunch", "hash": "", "clicks": [".main button"], "wait": 1800, "motion": true },
+    { "name": "backed", "hash": "", "clicks": [".main button", ".rest button:not(:disabled)"], "wait": 2200 },
     { "name": "refused", "hash": "#demo=refused", "clicks": [".main button"], "wait": 1800 },
-    { "name": "empty", "hash": "#demo=empty" }
+    { "name": "empty", "hash": "#demo=empty" },
+    { "name": "offline", "hash": "#demo=offline" },
+    { "name": "add-late", "hash": "#demo=late" },
+    { "name": "payday", "hash": "#demo=payday" },
+    { "name": "send-review", "hash": "#demo=payday", "clicks": ["[data-does=send]"] },
+    { "name": "send-ready", "hash": "#demo=payday", "clicks": ["[data-does=send]", "[data-does=link]"], "wait": 900 },
+    { "name": "record", "hash": "#demo=record" },
+    { "name": "record-expired", "hash": "#demo=expired" },
+    { "name": "coworker", "hash": "#demo=ask" },
+    { "name": "more", "hash": "", "clicks": ["[data-go=more]"] }
   ]
 }

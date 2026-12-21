@@ -11,12 +11,8 @@ export const APP_URL = `https://${LABEL}.paseo/`;
 /** Opens the product in any browser. */
 export const WEB_URL = `https://${LABEL}.paseo.li/`;
 
-/** A link to one item: itemLink("jar", 12) ends in "#jar=12". */
-export const itemLink = (key: string, id: number) => `${APP_URL}#${key}=${id}`;
-
-/** The id in "#<key>=<id>"; "bad" when the link was cut or mangled; null when the hash is something else. */
-export function idFromHash(hash: string, key: string): number | "bad" | null {
-  if (!hash.startsWith(`#${key}=`)) return null;
-  const raw = hash.slice(key.length + 2);
-  return /^\d{1,9}$/.test(raw) && Number(raw) > 0 ? Number(raw) : "bad";
-}
+/** A link someone else opens, in any browser. `hash` is "#record=...", "#ask=..." or "#yes=...". */
+export const itemUrl = (hash: string): string => WEB_URL + hash;
+export type LinkKind = "record" | "ask" | "yes";
+/** What kind of link this hash is, or null for anything else. The rest of it is checked where it is read. */
+export const linkIn = (hash: string): LinkKind | null => (/^#(record|ask|yes)=/.exec(hash)?.[1] as LinkKind | undefined) ?? null;

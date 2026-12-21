@@ -1,0 +1,100 @@
+/* Every screen after the first. Same strokes, sizes and squares as first.css. */
+h2:focus { outline: none; }
+h2 { font: 900 var(--shout)/1.15 var(--talk); word-spacing: 0.08em; }
+.back { height: 44px; margin: -10px -8px -10px 0; padding: 0 8px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+header p + .back { margin-left: 8px; }
+header p { margin-left: auto; }
+
+.also { display: flex; flex-wrap: wrap; justify-content: space-between; margin: 12px -8px 0; }
+.also button { min-height: 48px; padding: 4px 8px 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* ---- fields ---- */
+.field { display: grid; gap: 4px; min-width: 0; }
+input { font: inherit; color: inherit; border-radius: 0; }
+.field input, .with input { width: 100%; min-width: 0; min-height: 48px; padding: 4px 10px 0; border: var(--stroke) solid var(--ink); background: var(--ground); appearance: none; -webkit-appearance: none; font-variant-numeric: tabular-nums; }
+.tall input { min-height: 80px; font-size: var(--shout); font-weight: 700; border-width: 4px; }
+input::placeholder { color: var(--ink); opacity: 0.6; }
+input:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+.stub { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(50% - 5px, 9rem), 1fr)); gap: 12px var(--gutter); margin-top: 20px; }
+
+/* ---- panels that only show ---- */
+.panel { position: relative; aspect-ratio: 1; border: var(--stroke) solid var(--ink); background: var(--ground); }
+.panel[data-state="worked"] { background: var(--cheese); }
+.panel[data-state="ate"] { background: var(--lettuce); }
+.main [data-does="send"], .main [data-does="yes"], .main [data-does="file"], .main [data-does="again"], .big { background: var(--ground); }
+
+/* ---- which day ---- */
+.days { border: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(max((100% - 25px) / 7, 2.7rem), 1fr)); gap: 4px; margin: 28px 0 24px; }
+.days legend { margin-bottom: 8px; }
+.days label { position: relative; }
+.days input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.days span { display: grid; place-items: center; min-height: 56px; padding-top: 4px; border: var(--stroke) solid var(--ink); }
+.days [data-state="worked"] { background: var(--cheese); }
+.days [data-state="ate"] { background: var(--lettuce); }
+.days input:checked + span { border-width: var(--stroke-now); font-weight: 700; }
+.days input:focus-visible + span { outline: 4px solid var(--ink); outline-offset: 3px; }
+
+/* ---- the record ---- */
+.sum { margin-top: 36px; }
+.verdict { margin-top: 8px; font-weight: 700; }
+.rows { margin-top: 20px; border-top: var(--stroke) solid var(--ink); }
+.rows li > :first-child { flex: 0 0 7.5em; }
+.rows li > :last-child { flex: 1 1 9em; }
+.rows li { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 12px 0 8px; border-bottom: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
+.rows + .sum { margin-top: 20px; }
+
+/* the balloon here is someone speaking, so it points at the words under it */
+[data-screen="record"] .tail:not(.wide), [data-screen="ask"] .tail:not(.wide) { right: auto; left: 20px; transform: scaleX(-1); }
+[data-screen="ask"] .field { margin-top: 16px; }
+
+/* A short task keeps its buttons under the thumb. */
+@media (max-width: 899px) {
+  [data-screen="late"], [data-screen="ask"], [data-screen="record"]:has(.main) { min-height: 100svh; align-content: start; }
+  [data-screen="late"] { grid-template-rows: auto auto auto 1fr; }
+  [data-screen="ask"] { grid-template-rows: auto auto auto auto 1fr; }
+  [data-screen="record"]:has(.main) { grid-template-rows: auto auto 1fr; }
+  [data-screen="late"] .say, [data-screen="ask"] .say, [data-screen="record"]:has(.main) .say { align-items: end; padding-bottom: 8px; }
+}
+
+/* ---- the sheet ---- */
+dialog { width: 100%; max-width: 460px; max-height: 100dvh; margin: auto auto 0; padding: 20px var(--edge) calc(20px + env(safe-area-inset-bottom)); border: 0; border-top: 4px solid var(--ink); background: var(--ground); color: var(--ink); overflow: auto; }
+dialog::backdrop { background: color-mix(in oklch, var(--ink) 60%, transparent); }
+dialog .field { margin-top: 16px; }
+dialog [role="status"] { min-height: 22px; margin: 12px 0; font-weight: 700; }
+.facts { margin-top: 16px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.big { width: 100%; min-height: 80px; padding-top: 4px; border: 4px solid var(--ink); font-size: var(--shout); font-weight: 700; }
+.plain { min-height: 48px; padding: 4px 14px 0; border: var(--stroke) solid var(--ink); background: var(--ground); font-weight: 700; }
+dialog > .plain { width: 100%; margin-top: 12px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); margin-top: 12px; }
+button:disabled { cursor: default; }
+
+/* ---- more ---- */
+.things { list-style: none; margin-top: 20px; border-top: var(--stroke) solid var(--ink); }
+.things li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 0; border-bottom: 1px solid var(--ink); }
+.things li > :first-child { flex: 1 1 9em; }
+.with { display: flex; gap: var(--gutter); }
+.with input { width: 9em; }
+
+@media (min-width: 900px) {
+  .also { grid-area: 6 / 1 / 7 / 3; justify-content: flex-start; gap: 24px; }
+  dialog { margin: auto; border: 4px solid var(--ink); padding: 28px; }
+  #app:not([data-screen="home"]) { grid-template-rows: none; align-items: start; }
+  /* payday: the shifts on the left, the stub and the difference on the right */
+  [data-screen="payday"] .panels { grid-area: 2 / 1 / 6 / 2; margin-top: 40px; }
+  [data-screen="payday"] .balloon { grid-area: 2 / 2; margin-top: 40px; }
+  [data-screen="payday"] .stub { grid-area: 3 / 2; margin-top: 28px; }
+  [data-screen="payday"] .say { grid-area: 4 / 2; }
+  [data-screen="payday"] .main { grid-area: 5 / 2; margin-top: 4px; }
+  /* the record: the hours stay beside the days */
+  [data-screen="record"] .balloon { grid-area: 2 / 1; margin-top: 40px; }
+  [data-screen="record"] .sum, [data-screen="record"] .verdict { grid-column: 1; }
+  [data-screen="record"] .sum { margin-top: 24px; }
+  [data-screen="record"] .rows { grid-area: 2 / 2 / 8 / 3; margin-top: 40px; }
+  [data-screen="record"] .main { grid-area: auto / 1; }
+  [data-screen="record"] .say { grid-area: auto / 1; }
+  /* one short task: one column, starting where the page starts */
+  #app[data-screen="late"], #app[data-screen="ask"], #app[data-screen="more"] { grid-template-columns: minmax(0, 560px); }
+  [data-screen="late"] > *, [data-screen="ask"] > *, [data-screen="more"] > * { grid-area: auto / 1; }
+  [data-screen="ask"] .balloon { margin-top: 28px; }
+  [data-screen="late"] .rest, [data-screen="ask"] .rest { min-height: 48px; margin-top: 12px; }
+}

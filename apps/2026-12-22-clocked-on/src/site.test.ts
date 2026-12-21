@@ -1,11 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { idFromHash, itemLink, LABEL } from "./site.ts";
+import { itemUrl, LABEL, linkIn } from "./site.ts";
 
-test("a link leads back to its id, and a cut link is told apart from another hash", () => {
-  assert.equal(itemLink("jar", 12), `https://${LABEL}.paseo/#jar=12`);
-  assert.equal(idFromHash("#jar=12", "jar"), 12);
-  for (const cut of ["#jar=", "#jar=1x", "#jar=0", "#jar=-1", "#jar=12345678901"]) assert.equal(idFromHash(cut, "jar"), "bad");
-  assert.equal(idFromHash("#jars", "jar"), null);
-  assert.equal(idFromHash("", "jar"), null);
+test("a link opens in any browser, and its hash says what it is", () => {
+  assert.equal(itemUrl("#ask=x"), `https://${LABEL}.paseo.li/#ask=x`);
+  assert.deepEqual(["#record=a.b.c", "#ask=x", "#yes=", "#demo=late", "", "#records=1"].map(linkIn), ["record", "ask", "yes", null, null, null]);
 });

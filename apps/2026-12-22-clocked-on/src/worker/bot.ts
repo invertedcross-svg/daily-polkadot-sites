@@ -29,8 +29,11 @@ export interface RoomView {
 
 export type Reply =
   | { say: string }
-  /** A contract call. The bot checks it, posts `review` with a yes and a no, and sends it after the yes. */
-  | { call: Call; review: string; done: string; /** The event that `done` already tells. */ tells?: string };
+  /**
+   * A contract call. With `review`, the bot posts it with a yes and a no, and sends after the yes.
+   * Without, the message that asked for it named the line, and is itself the yes: no money moves.
+   */
+  | { call: Call; review?: string; done: string | (() => Promise<string>); /** The event that `done` already tells. */ tells?: string };
 
 export interface Script {
   /** The rooms this person should have, from the contract as it is now. */
@@ -52,6 +55,8 @@ export interface Words {
   dropped: string;
   /** After the yes, while the app asks for approval. */
   sending: string;
+  /** It landed, and nothing more could be read. */
+  landed: string;
   /** An answer to an option that no longer applies. */
   expired: string;
   /** A call is already waiting for approval in this room. */
@@ -118,7 +123,11 @@ export class Bot {
 
   constructor(d: Deps) { this.d = d; }
 
-  async start() { this.memory = loadMemory(await this.d.store.get(this.d.memoryKey).catch(() => null)); }
+  /** `home` is the room the worker opened first, so a message there gets an answer before anyone signs in. */
+  async start(home?: { source: string; id: string }) {
+    this.memory = loadMemory(await this.d.store.get(this.d.memoryKey).catch(() => null));
+    if (home) this.memory.rooms[home.source] = home.id;
+  }
 
   /** Saves go through one chain, so an older one never lands on top of a newer one. */
   private save(): Promise<void> {
@@ -210,6 +219,7 @@ export class Bot {
         await this.d.openPage();
         return;
       }
+      if (reply.review === undefined) return await this.run(contract, me, roomId, room, reply);
       await contract.prepare(reply.call); // a call that would fail never gets as far as the question
       await this.post(roomId, reply.review, [{ id: YES, title: script.words.yes }, { id: NO, title: script.words.no }]);
       this.waiting.set(roomId, { ...reply, at: contract.now() });
@@ -222,13 +232,14 @@ export class Bot {
     }
   }
 
-  private async run(contract: Contract, me: string, roomId: string, room: RoomView, w: Waiting): Promise<void> {
+  private async run(contract: Contract, me: string, roomId: string, room: RoomView, w: Waiting | Extract<Reply, { call: Call }>): Promise<void> {
     const prepared = await contract.prepare(w.call); // again, because state may have moved since the question
     await this.post(roomId, this.d.script.words.sending, []);
     await contract.send(prepared);
     if (w.tells) this.memory.posted[`${room.source} ${w.tells}`] = contract.now();
     // The call has landed: from here on, trouble with a read must not read as a failed call.
+    const done = typeof w.done === "string" ? w.done : await w.done().catch(() => this.d.script.words.landed);
     const fresh = await this.d.script.look(contract, me).then((v) => v.find((x) => x.source === room.source) ?? room, () => room);
-    await this.post(roomId, w.done, fresh.options);
+    await this.post(roomId, done, fresh.options);
   }
 }

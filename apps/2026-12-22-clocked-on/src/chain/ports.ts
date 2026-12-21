@@ -7,7 +7,7 @@ export type Hex = `0x${string}`;
 
 // ---------------------------------------------------------------- the contract
 
-/** One contract write, before any check. Build these in one typed file per product (see example.ts). */
+/** One contract write, before any check. Build these in one typed file per product (see log.ts). */
 export interface Call {
   fn: string;
   args: readonly unknown[];
@@ -86,6 +86,15 @@ export interface Live<S> {
   /** Replaces this account's last signal of the same kind in the room. False when it could not. */
   publish(room: string, signal: S): Promise<boolean>;
   subscribe(room: string, on: (signal: S, from: SignalFrom) => void): () => void;
+}
+
+// ---------------------------------------------------------------- files by content ID
+
+export interface Files {
+  /** Stores bytes and gives their content ID. */
+  put(bytes: Uint8Array): Promise<string>;
+  /** The bytes, checked against their ID, or null when nobody has them any more. */
+  get(cid: string): Promise<Uint8Array | null>;
 }
 
 // ---------------------------------------------------------------- storage on this device

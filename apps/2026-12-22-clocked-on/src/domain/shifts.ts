@@ -2,33 +2,68 @@
 //
 // A line is written once and never changed. An "in" opens a shift, and every line after it belongs
 // to that shift until the next "in". So a night shift is one shift, and the time zone never matters here.
+// A late line says when it happened, and goes to the shift that was open then.
 
 export const KINDS = ["in", "no-lunch", "got-lunch", "out"] as const;
 export type Kind = (typeof KINDS)[number];
+export type Lunch = "no-lunch" | "got-lunch";
+export const isLunch = (kind: Kind): kind is Lunch => kind === "no-lunch" || kind === "got-lunch";
 
-/** One line as she wrote it. `about` is her own minute of the day for a late line, else null. */
-export interface Entry { kind: Kind; about: number | null }
-/** The same line with the time the network put on it, in Unix seconds. */
-export interface Line extends Entry { at: number }
+/** A coworker's signed yes to the last "no lunch" written before the line that carries it (yes.ts). */
+export interface Yes { name: string; key: string; sig: string }
+
+/** One line as she wrote it. `about` is when a late line says it happened, in Unix seconds on a whole minute. */
+export interface Entry { kind: Kind; about: number | null; yes: Yes | null }
+/** The same line with its place in the log and the time the network put on it, in Unix seconds. */
+export interface Line extends Entry { index: number; at: number }
 
 /** The half hour that comes off every shift. */
 export const LUNCH = 30;
 /** After this long without an "out", she forgot it, and the next line is a new "in". */
-const FORGOTTEN = 16 * 3600;
+export const FORGOTTEN = 16 * 3600;
+/** Two late lunches closer together than this are the same missed day. */
+const SAME_DAY = 12 * 3600;
 
-export interface Shift { in: Line; lunch: Line | null; out: Line | null }
+export interface Shift {
+  /** When it started. For a day she never clocked in, the lunch time she gave. */
+  at: number;
+  in: Line | null;
+  lunch: Line | null;
+  out: Line | null;
+  /** Whoever backs up the lunch she worked. */
+  backed: Yes | null;
+}
 
 export function shifts(lines: readonly Line[]): Shift[] {
   const all: Shift[] = [];
+  let open: Shift | null = null; // the shift the newest "in" opened
+  let asked: Shift | null = null; // the shift a yes would be about
   for (const line of lines) {
-    const last = all.at(-1);
-    if (line.kind === "in") all.push({ in: line, lunch: null, out: null });
-    else if (!last) continue;
-    // The first answer stands: a second one cannot raise or lower the total.
-    else if (line.kind === "out") last.out ??= line;
-    else last.lunch ??= line;
+    if (line.yes && asked) asked.backed ??= line.yes;
+    if (line.kind === "in") all.push((open = { at: line.at, in: line, lunch: null, out: null, backed: null }));
+    else if (line.kind === "out") { if (open) open.out ??= line; }
+    else {
+      const shift = line.about === null ? open : placeFor(all, line, line.about);
+      // The first answer stands: a second one cannot raise or lower the total.
+      if (!shift || shift.lunch) continue;
+      shift.lunch = line;
+      if (line.kind === "no-lunch") asked = shift;
+    }
   }
   return all;
+}
+
+/** The shift a late lunch belongs to, or a new one for a day she never clocked in. Null when that day has one. */
+function placeFor(all: Shift[], line: Line, about: number): Shift | null {
+  if (about > line.at) return null;
+  const next = all.findIndex((s) => s.at > about);
+  const before = all[(next < 0 ? all.length : next) - 1];
+  if (before && about - before.at < (before.in ? FORGOTTEN : SAME_DAY)) return before;
+  const after = next < 0 ? undefined : all[next];
+  if (after && !after.in && after.at - about < SAME_DAY) return null;
+  const missed: Shift = { at: about, in: null, lunch: null, out: null, backed: null };
+  all.splice(next < 0 ? all.length : next, 0, missed);
+  return missed;
 }
 
 export const worked = (shift: Shift): boolean => shift.lunch?.kind === "no-lunch";
@@ -37,30 +72,22 @@ export const late = (shift: Shift): boolean => shift.lunch !== null && shift.lun
 /** Minutes taken off for lunches she worked. */
 export const owed = (all: readonly Shift[]): number => all.filter(worked).length * LUNCH;
 
+/** The shift she is on now, if any. */
+export function current(all: readonly Shift[], now: number): Shift | null {
+  const last = all.filter((s) => s.in !== null).at(-1);
+  return last && !last.out && now - last.at <= FORGOTTEN ? last : null;
+}
+
 /** What she can write next. */
 export function open(all: readonly Shift[], now: number): Kind[] {
-  const last = all.at(-1);
-  if (!last || last.out || now - last.in.at > FORGOTTEN) return ["in"];
-  return last.lunch ? ["out"] : ["no-lunch", "got-lunch", "out"];
+  const shift = current(all, now);
+  if (!shift) return ["in"];
+  return shift.lunch ? ["out"] : ["no-lunch", "got-lunch", "out"];
 }
 
-// ---------------------------------------------------------------- one size for every line
-
-/** Bytes in a line on the network. Every line has the same size, so "in" looks like "no lunch". */
-export const SIZE = 32;
-const VERSION = 1, NONE = 0xffff;
-
-export function pack({ kind, about }: Entry): `0x${string}` {
-  const minutes = about ?? NONE;
-  const head = [VERSION, KINDS.indexOf(kind), minutes >> 8, minutes & 0xff];
-  return `0x${head.map((b) => b.toString(16).padStart(2, "0")).join("").padEnd(SIZE * 2, "0")}`;
-}
-
-/** Null for anything pack() did not write. */
-export function unpack(body: string): Entry | null {
-  if (!/^0x[0-9a-f]{64}$/.test(body) || parseInt(body.slice(2, 4), 16) !== VERSION) return null;
-  const kind = KINDS[parseInt(body.slice(4, 6), 16)];
-  const minutes = parseInt(body.slice(6, 10), 16);
-  if (!kind || (minutes !== NONE && minutes >= 1440)) return null;
-  return { kind, about: minutes === NONE ? null : minutes };
+/** Whether a late lunch at this time would count, so nothing is offered that the log would ignore. */
+export function canAdd(lines: readonly Line[], about: number, now: number): boolean {
+  if (about > now) return false;
+  const line: Line = { kind: "got-lunch", about, yes: null, at: now, index: lines.length };
+  return shifts([...lines, line]).some((s) => s.lunch === line);
 }

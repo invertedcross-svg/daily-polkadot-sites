@@ -1,101 +1,139 @@
 // The first screen: 20 panels, one per shift, and the button that fills today's.
 
-import { late, open, owed, shifts, worked, type Kind, type Shift } from "../domain/shifts.ts";
-import type { Book } from "./book.ts";
+import { current, late, open, owed, shifts, worked, type Kind, type Shift } from "../domain/shifts.ts";
+import { shown, type Book } from "../state/book.ts";
+import type { Go } from "./go.ts";
+import { header, SIDE_TAIL } from "./parts.ts";
 import { CRUMBS, WHOLE } from "./sandwich.ts";
-import { clockIn, LABELS, lunchOf, spoken, total } from "./words.ts";
+import { askSheet } from "./sheets.ts";
+import { backedBy, clockIn, esc, LABELS, lunchOf, problem as problemWords, spoken, total } from "../words.ts";
 
 const PANELS = 20;
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-export function showFirst(root: HTMLElement, book: Book): void {
-  const says = clockIn(book.zone);
+/** `note` is something to say first, such as the result of the screen she came from. */
+export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | null = null): () => void {
+  const says = clockIn(book.d.zone);
   root.innerHTML = `
-    <header><h1>Clocked On</h1>${book.sample ? "<p>Sample</p>" : ""}</header>
+    ${header("Clocked On", book.d.sample)}
     <section class="balloon" aria-label="Owed">
       <p class="total" data-content></p>
       <p class="for">owed for lunches you worked</p>
       <svg class="tail" viewBox="0 0 40 24" aria-hidden="true"><path class="fill" d="M4 -1H34V2L29 18L4 2Z"/><path class="line" d="M0 2H4L29 18L34 2H38"/></svg>
-      <svg class="tail wide" viewBox="0 0 44 70" aria-hidden="true"><path class="fill" d="M45 12H42L4 62L42 48H45Z"/><path class="line" d="M42 6V12L4 62L42 48V54"/></svg>
+      ${SIDE_TAIL}
     </section>
     <ol class="panels" aria-label="Your last ${PANELS} shifts">${'<li><button type="button"></button></li>'.repeat(PANELS)}</ol>
     <ol class="week" aria-label="This week"></ol>
     <div class="say"><p role="status"></p></div>
     <div class="main"><button type="button"></button></div>
-    <div class="rest"><button type="button"></button><button type="button"></button></div>`;
+    <div class="rest"><button type="button"></button><button type="button"></button></div>
+    <nav class="also" aria-label="More to do"><button type="button" data-go="late"></button><button type="button" data-go="payday">Check a pay stub</button><button type="button" data-go="more">More</button></nav>`;
   const get = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
   const panels = [...root.querySelectorAll<HTMLButtonElement>(".panels button")];
   const main = get<HTMLButtonElement>(".main button");
   const [left, right] = [...root.querySelectorAll<HTMLButtonElement>(".rest button")] as [HTMLButtonElement, HTMLButtonElement];
   let looking: number | null = null; // the panel she tapped, by its place in the grid
+  let moving: Animation | null = null;
+  let who: string | null = null; // the coworker who backed her up before
+  void book.d.backup.pair().then((p) => { who = p?.name ?? null; draw(); });
   let landed = false; // the sandwich for the line being sent has come to rest
 
   const view = () => {
-    const { written, sending } = book.page.get();
-    const all = shifts(sending ? [...written, sending] : written);
+    const all = shown(book.page.get());
     const from = Math.max(0, all.length - PANELS);
-    return { all, seen: all.slice(from), now: all.length - 1 - from };
+    // The line being sent can belong to an earlier day, when it is a late one.
+    const sending = book.page.get().sending;
+    const filling = sending ? all.findIndex((s) => s.lunch === sending) : -1;
+    return { all, seen: all.slice(from), now: all.length - 1 - from, filling: filling - from };
   };
 
   function draw() {
-    const { written, sending, problem, ready } = book.page.get();
+    const { written, sending, problem, ready, loading } = book.page.get();
     const { all, seen, now } = view();
     const can = open(all, book.now());
     const today = all.at(-1);
     const next = can.includes("in"); // no shift is open
+    const reading = loading && written.length === 0 && !ready;
 
-    get(".total").textContent = total(owed(sending && !landed ? shifts(written) : all));
+    get(".total").textContent = reading ? "\u00a0" : total(owed(sending && !landed ? shifts(written) : all));
 
     panels.forEach((panel, i) => {
       const shift = seen[i];
       const state = !shift ? "blank" : worked(shift) ? "worked" : shift.lunch ? "ate" : "waiting";
       const mark = state === "worked" ? WHOLE : state === "ate" ? CRUMBS : "";
-      const note = shift && late(shift) ? '<span class="late" data-content>late</span>' : "";
-      if (panel.dataset.state !== state) panel.innerHTML = mark + note;
+      const isNow = i === now || (all.length === 0 && i === 0);
+      const strip = shift && late(shift) ? "late" : isNow && state !== "worked" && state !== "ate" ? "today" : "";
+      if (panel.dataset.state !== state || panel.dataset.strip !== strip) panel.innerHTML = mark + (strip ? `<span class="strip" data-content>${strip}</span>` : "");
       panel.dataset.state = state;
-      panel.toggleAttribute("data-now", i === now || (all.length === 0 && i === 0));
+      panel.dataset.strip = strip;
+      panel.toggleAttribute("data-now", isNow);
       panel.setAttribute("aria-pressed", String(looking === i));
-      panel.setAttribute("aria-label", shift ? `${says.day(shift.in.at)}. ${lunchOf(shift, says)}` : "No shift yet");
+      panel.setAttribute("aria-label", shift ? `${strip === "today" ? "today, " : ""}${says.day(shift.at)}. ${lunchOf(shift, says)}. ${backedBy(shift)}`.trim() : isNow ? "today, no shift yet" : "No shift yet");
       panel.disabled = !shift;
     });
 
     const picked = looking === null ? undefined : seen[looking];
-    get(".say p").innerHTML = problem ?? (picked ? data(`${says.weekday(picked.in.at)}. ${lunchOf(picked, says)}`) : line(today, all));
+    const say = get(".say p");
+    // The line sits under the panel it talks about.
+    const about = picked ? looking! : now;
+    say.dataset.side = !problem && !note && about >= 0 && about % 5 > 2 ? "right" : "left";
+    say.innerHTML = problem ? problemWords(problem, says) : picked ? data(`${says.day(picked.at)}. ${lunchOf(picked, says)}. ${esc(backedBy(picked))}`) : note ? esc(note) : reading ? "Opening your log…" : line(today, all);
 
     // The main button never becomes a different action under a second tap: it goes quiet instead.
     const lead: Kind = next ? "in" : "no-lunch";
-    main.textContent = next && book.sample && today ? "Start over" : !next && today?.lunch && !sending ? "Lunch logged" : LABELS[lead];
-    main.dataset.does = next && book.sample && today ? "restart" : lead;
-    main.disabled = !ready || sending !== null || (main.dataset.does !== "restart" && !can.includes(lead));
-    left.textContent = LABELS["got-lunch"];
-    left.dataset.does = "got-lunch";
-    left.hidden = !can.includes("got-lunch");
+    const over = next && book.d.sample && today;
+    const does = problem?.what === "locked" ? "code" : over ? "restart" : lead;
+    main.textContent = does === "code" ? "Enter the code" : does === "restart" ? "Start over" : !next && current(all, book.now())?.lunch && !sending ? "Lunch logged" : LABELS[lead];
+    main.dataset.does = does;
+    main.disabled = does === "in" || does === "no-lunch" ? !ready || sending !== null || !can.includes(lead) : false;
+
+    // Once lunch is in, the left button asks someone to back it up.
+    const lunch = current(all, book.now())?.lunch;
+    const { asked } = book.page.get();
+    const asking = !!lunch && lunch.kind === "no-lunch" && !today?.backed;
+    const isAsked = asking && asked?.index === lunch.index && asked.reached;
+    left.textContent = !asking ? LABELS["got-lunch"] : isAsked ? `Asked ${first(asked.name)}` : who ? `Ask ${first(who)}` : "Ask a coworker";
+    left.dataset.does = asking ? "ask" : "got-lunch";
+    left.hidden = !(asking || can.includes("got-lunch"));
     right.textContent = LABELS.out;
     right.dataset.does = "out";
     right.hidden = !can.includes("out");
-    left.disabled = right.disabled = !ready || sending !== null;
+    left.disabled = !ready || sending !== null || isAsked;
+    right.disabled = !ready || sending !== null;
 
-    get(".week").innerHTML = seen.slice(-5).map((s) => `<li data-content><span>${says.weekday(s.in.at)}</span> <span>${lunchOf(s, says)}</span></li>`).join("");
+    // Someone with a log and a new phone signs in here. Nobody is asked to before they tap.
+    const away = !book.d.sample && !book.page.get().who && !loading;
+    const side = get<HTMLButtonElement>(".also button");
+    side.textContent = away ? "Open my log" : "Add a late one";
+    side.dataset.go = away ? "find" : "late";
+
+    get(".week").innerHTML = seen.slice(-5).map((s) => `<li data-content><span>${says.weekday(s.at)}</span> <span>${esc(`${lunchOf(s, says)}${s.backed ? `. ${backedBy(s)}` : ""}`)}</span></li>`).join("");
   }
 
   const data = (text: string) => `<span data-content>${text}</span>`;
+  const first = (name: string | null) => (name ?? "").split(" ")[0]!;
 
   function line(today: Shift | undefined, all: Shift[]): string {
     if (!today) return "No shifts yet. Tap when you start.";
-    const waiting = book.page.get().sending !== null;
-    if (today.out) return waiting ? "Sending…" : `Out at ${data(says.time(today.out.at))}. Nobody can change that.`;
-    if (!today.lunch) return `Today, in at ${data(says.time(today.in.at))}`;
-    if (waiting) return "Sending…";
+    if (book.page.get().sending !== null) return "Sending…";
+    if (today.out) return `Out at ${data(says.time(today.out.at))}. Nobody can change that.`;
+    if (!today.lunch) return `In at ${data(says.time(today.at))}`;
+    if (today.backed) return data(`${esc(today.backed.name)} backs you up.`);
+    if (late(today)) return data(`${lunchOf(today, says)}.`);
     if (worked(today)) return `No lunch at ${data(says.short(today.lunch.at))}. That’s ${data(spoken(owed(all)))} they owe you.`;
     return `Got lunch at ${data(says.time(today.lunch.at))}. Nothing owed for today.`;
   }
 
   /** The sandwich lands from 24 px above in 3 hard steps, and the total swaps on the last one. */
   async function land() {
-    const mark = panels[view().now]?.querySelector("svg");
+    const { filling } = view();
+    const mark = panels[filling]?.querySelector("svg");
     if (mark && !still.matches) {
-      const beat = parseFloat(getComputedStyle(root).getPropertyValue("--beat"));
-      await mark.animate([{ transform: "translateY(-24px)" }, { transform: "none" }], { duration: beat * 3, easing: "steps(3, end)" }).finished.catch(() => undefined);
+      // The build may write 100ms as .1s.
+      const set = getComputedStyle(root).getPropertyValue("--beat").trim();
+      const beat = parseFloat(set) * (set.endsWith("ms") ? 1 : 1000);
+      moving = mark.animate([{ transform: "translateY(-24px)" }, { transform: "none" }], { duration: beat * 3, easing: "steps(3, end)" });
+      await moving.finished.catch(() => undefined);
     }
     landed = true;
     draw();
@@ -103,19 +141,28 @@ export function showFirst(root: HTMLElement, book: Book): void {
 
   root.onclick = (e) => {
     const button = (e.target as Element).closest("button");
-    if (!button || button.disabled) return;
+    if (!button || button.disabled || button.closest("dialog")) return;
+    moving?.finish(); // a tap skips to the end
+    const to = button.dataset.go;
+    if (to === "late" || to === "payday" || to === "more") return go(to);
+    note = null;
+    if (to === "find") return void book.find();
     const at = panels.indexOf(button);
     if (at >= 0) {
       looking = looking === at || at === view().now ? null : at;
       draw();
       return;
     }
-    if (button.dataset.does === "restart") return book.restart();
+    const does = button.dataset.does;
+    if (does === "restart") return go("restart");
+    if (does === "code") return go("more");
     looking = null;
+    if (does === "ask") return void askSheet(root, book, who !== null).then(draw);
     landed = false;
-    void book.write(button.dataset.does as Kind);
+    void book.write(does as Kind);
     void land();
   };
-  book.page.subscribe(draw);
+  const stop = book.page.subscribe(draw);
   draw();
+  return stop;
 }

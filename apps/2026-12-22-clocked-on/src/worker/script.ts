@@ -1,80 +1,183 @@
-// EXAMPLE, rewrite it: what this product's chat says and offers. Every line in [brackets] is a
-// placeholder for the product's own words. script.look() must be a pure reading of the contract,
-// because it runs every 15 seconds and before every answer.
+// What the chat says and offers. One room holds everything: her shift, the stub, and a coworker's
+// question. A line she types is written as typed, so "no lunch" is all it takes.
 
-import type { Failure } from "../chain/errors.ts";
-import { putCall, readJar, takeCall } from "../chain/example.ts";
-import { formatCash, parseCash } from "../domain/cash.ts";
+import type { Answer } from "../chain/backup.ts";
+import { readLog, writeCall, type Log } from "../chain/log.ts";
+import type { Contract, KV } from "../chain/ports.ts";
+import { dateIn, lastPeriod, midnight } from "../domain/days.ts";
+import { check, parseHours, type Period } from "../domain/payday.ts";
+import { canAdd, current, isLunch, open, owed, shifts, worked, type Kind, type Shift } from "../domain/shifts.ts";
 import { LABEL } from "../site.ts";
-import type { Script, Words } from "./bot.ts";
+import type { Backup } from "../state/backup.ts";
+import { afterLine, type Bell } from "../state/reminder.ts";
+import { BELL, clockIn, day, failed, LABELS, spoken, total } from "../words.ts";
+import type { Happening, Reply, RoomView, Script, Words } from "./bot.ts";
+import type { Option } from "./text.ts";
 
-/** The product's own room. Registered first, because "Proceed in chat" opens the first room it finds. */
-export const HOME = { source: `${LABEL}/home`, name: "[Product name]" };
+/** The product's room. Registered first, because "Proceed in chat" opens the first room it finds. */
+export const HOME = { source: `${LABEL}/home`, name: "Clocked On" };
 
-export interface Status { signedIn: boolean; account: boolean; rooms: number; problem: string | null; build: string; app: string }
-export const homeWords = {
-  hello: "[Hello: what this chat does, in one line]",
-  updated: (build: string) => `[Updated: build ${build}]`,
-  status: (s: Status) => `[Status: ${s.signedIn ? "signed in" : s.account ? "reading only" : "no account yet"}, rooms ${s.rooms}, build ${s.build}, ${s.app}${s.problem ? `, last problem: ${s.problem}` : ""}]`,
-};
+export interface Status { signedIn: boolean; account: boolean; problem: string | null; build: string; app: string }
+/** The line a bug report needs. It goes out when someone types "status". */
+export const status = (s: Status) => `${s.signedIn ? "Signed in" : s.account ? "Reading only" : "Signed out"}. Build ${s.build}, ${s.app}.${s.problem ? ` Last problem: ${s.problem}` : ""}`;
 
-const failed: Record<Failure["code"], string> = {
-  "no-host": "[Not inside the app]",
-  "no-account": "[Not signed in]",
-  "not-allowed": "[The app was not allowed to send]",
-  declined: "[You turned it down]",
-  timeout: "[The network took too long]",
-  reverted: "[The contract refused it]",
-  "cash-short": "[Not enough CASH]",
-  "fees-short": "[Not enough for the fee]",
-  "not-deployed": "[The contract is not deployed yet]",
-  "no-contract": "[The contract is not answering]",
-  "dry-run": "[The network could not check it]",
-  dispatch: "[It landed and failed]",
-  unconfirmed: "[Not confirmed yet]",
-  "already-sent": "[Already sent]",
-  submit: "[It was not accepted]",
-  unexpected: "[Something went wrong]",
-};
+const HELP = "Say “in” when you start, “no lunch” if you work through it, and “out” when you’re done.";
 
 const words: Words = {
-  ask: "[Reply with a number:]",
-  yes: "[Yes, send it]",
-  no: "[No]",
-  dropped: "[Dropped, nothing sent]",
-  sending: "[Approve it in the app]",
-  expired: "[That no longer applies]",
-  busy: "[Still waiting for the last one]",
-  offline: "[Cannot reach the network]",
-  noAccount: "[Open the page and sign in]",
-  failure: (f, sent) => failed[f.code] + (sent === "unknown" ? " [It may still go through: check before trying again]" : " [Nothing changed]"),
+  ask: "Reply with a number:",
+  yes: "Yes",
+  no: "No",
+  dropped: "OK. Nothing was sent.",
+  sending: "Sending. Say yes if the app asks.",
+  landed: "Got it.",
+  expired: "That’s already done.",
+  busy: "Still sending the last one.",
+  offline: "I can’t reach your log. Try again in a minute.",
+  noAccount: "You’re signed out. Open Clocked On and tap once.",
+  failure: (f, sent) => failed(f, sent),
 };
 
-export const script: Script = {
-  words,
-  async look(contract) {
-    const jar = await readJar(contract);
-    return [{
-      source: `${LABEL}/jar`,
-      name: "[Jar]",
-      events: [
-        { key: "ready", text: "[The jar is ready. Type an amount to put in]", catchUp: true },
-        ...(jar.total >= 10_000_000n ? [{ key: "ten", text: "[The jar reached 10 CASH]", catchUp: false, notify: "[Product name: the jar reached 10 CASH]" }] : []),
-      ],
-      options: [
-        { id: "see", title: "[See the jar]" },
-        ...(jar.mine > 0n ? [{ id: "take", title: `[Take out ${formatCash(jar.mine)}]` }] : []),
-      ],
-    }];
-  },
-  async act(contract, _me, _room, option) {
-    const jar = await readJar(contract);
-    if (option.id === "take") return { call: takeCall(), review: `[Take out ${formatCash(jar.mine)} CASH?]`, done: `[Took out ${formatCash(jar.mine)}]` };
-    return { say: `[The jar holds ${formatCash(jar.total)}, yours ${formatCash(jar.mine)}]` };
-  },
-  async read(_contract, _me, _room, text) {
-    const amount = parseCash(text);
-    if (amount === null || amount === 0n) return { say: "[Type an amount, like 5]" };
-    return { call: putCall(amount), review: `[Put in ${formatCash(amount)} CASH? You can take it out later]`, done: `[Put in ${formatCash(amount)}]` };
-  },
-};
+export interface Desk {
+  kv: KV;
+  backup: Backup;
+  secret(): Promise<Uint8Array>;
+  seed(): Promise<Uint8Array>;
+  bell: Bell;
+  /** Her zone, or undefined for the phone's own. */
+  zone?: string;
+  /** Opens a screen of the page. */
+  openPage(hash: string): Promise<unknown>;
+}
+
+/** What a typed message means, or null. "no lunch 12:30" is a late one. */
+export function parse(text: string): { kind: Kind; at: { h: number; m: number } | null } | null {
+  const t = text.toLowerCase().replace(/[\u2019']/g, "").replace(/[^a-z0-9: ]+/g, " ").replace(/\s+/g, " ").trim();
+  const m = /^(?:clock(?:ed)? )?(in|out|no lunch|nolunch|missed lunch|got lunch|had lunch)(?: (?:at |about )?(\d{1,2}):(\d{2}) ?(am|pm)?)?$/.exec(t);
+  if (!m) return null;
+  const kind: Kind = m[1] === "in" || m[1] === "out" ? m[1] : /^(no|missed)/.test(m[1]!) ? "no-lunch" : "got-lunch";
+  if (m[2] === undefined) return { kind, at: null };
+  let h = Number(m[2]);
+  const min = Number(m[3]);
+  if (h > 23 || min > 59 || !isLunch(kind)) return null;
+  // Nobody says "am" or "pm" about lunch: one to six o'clock is the afternoon.
+  if (m[4] === "pm" ? h < 12 : !m[4] && h >= 1 && h <= 6) h += 12;
+  if (m[4] === "am" && h === 12) h = 0;
+  return { kind, at: { h, m: min } };
+}
+
+export function makeScript(d: Desk): Script {
+  const says = clockIn(d.zone);
+  let log: Log | null = null;
+  const read = async (contract: Contract): Promise<Log> => {
+    log = await readLog(contract, await d.secret(), log?.who === contract.me() ? log.sealed : []);
+    return log;
+  };
+  const period = async (now: number): Promise<Period> => (await d.kv.get<Period>("period")) ?? lastPeriod(now, d.zone);
+  const paid = async () => (await d.kv.get<number>("paid")) ?? 480;
+  const first = (name: string) => name.split(" ")[0]!;
+  const view = async (contract: Contract) => {
+    const l = await read(contract);
+    const yes: Answer | null = l.who ? await d.backup.waiting(l.who, l.lines, l.sealed) : null;
+    const all: Shift[] = shifts(l.lines).map((s) => (yes && s.lunch?.index === yes.index && !s.backed ? { ...s, backed: yes.yes } : s));
+    return { l, yes, all, now: contract.now(), shift: current(all, contract.now()) };
+  };
+
+  async function writeLine(contract: Contract, kind: Kind, about: number | null): Promise<Reply> {
+    const { l, yes, all, now } = await view(contract);
+    if (l.shut > 0 && l.lines.length === 0) return { say: "This log was started on another phone. Open Clocked On to enter its code." };
+    if (about !== null ? !canAdd(l.lines, about, now) : !open(all, now).includes(kind)) {
+      return { say: about !== null && about > now ? "That time hasn’t come yet." : about !== null ? "That day already has its lunch." : kind === "in" ? "You’re already in." : current(all, now) ? "Lunch is already logged for this shift." : "You’re not in yet. Say “in” first." };
+    }
+    return {
+      call: writeCall(l.sealed.length, { kind, about, yes: yes?.yes ?? null }, l.who!, await d.secret()),
+      done: async () => {
+        if (yes) await d.kv.set("yes", null);
+        if (about === null) void afterLine(d.kv, d.bell, kind, now, -new Date(now * 1000).getTimezoneOffset(), BELL).catch(() => undefined);
+        const after = await view(contract);
+        const at = says.time(after.l.lines.at(-1)!.at);
+        const hours = spoken(owed(after.all));
+        if (about !== null) return `${LABELS[kind]} about ${says.time(about)}, marked late. ${kind === "no-lunch" ? `That’s ${hours} they owe you.` : ""}`.trim();
+        if (kind === "in") return `Got it. In at ${at}, and nobody can change that.`;
+        if (kind === "out") return `Out at ${at}. They owe you ${hours}.`;
+        return kind === "no-lunch" ? `No lunch at ${says.short(after.l.lines.at(-1)!.at)}. That’s ${hours} they owe you.` : `Got lunch at ${at}.`;
+      },
+    };
+  }
+
+  async function payday(contract: Contract, stub: number | null): Promise<Reply> {
+    const { all, now } = await view(contract);
+    const p = await period(now);
+    const c = check(all, p, await paid(), stub);
+    const dates = day(says, p.start, p.end);
+    if (c.shifts.length === 0) return { say: `No shifts from ${dates}.` };
+    if (stub === null) return { say: `Your log says ${total(c.log)} for ${dates}. What does the stub say? Type “stub 80”.` };
+    await d.kv.set("period", p);
+    await d.kv.set("stub", total(stub).replace(/\u00a0h\u00a0?/, ":").replace(/:$/, ""));
+    return { say: c.missing ? `${total(c.missing)} missing. ${c.lunches} ${c.lunches === 1 ? "lunch" : "lunches"} you worked from ${dates} aren’t paid.` : `It adds up for ${dates}.` };
+  }
+
+  return {
+    words,
+    async look(contract): Promise<RoomView[]> {
+      const { l, yes, shift, all, now } = await view(contract);
+      const incoming = await d.backup.incoming();
+      const question = incoming && !incoming.answered ? incoming : null;
+      const pair = await d.backup.pair();
+      const asked = await d.kv.get<{ index?: number }>("asked");
+      const events: Happening[] = [{ key: "hello", text: HELP, catchUp: true }];
+      if (shift && !shift.lunch && now - shift.at > 6 * 3600) events.push({ key: `lunch ${shift.in!.index}`, text: "Did you get your lunch?", catchUp: true });
+      if (yes) events.push({ key: `yes ${yes.index}`, text: `${yes.yes.name} backs you up.`, catchUp: true });
+      if (question) {
+        const text = `${question.ask.name}: “I worked through lunch.” ${says.day(question.ask.at)}, ${says.time(question.ask.at)}. Did you see it? A yes puts your name in that log for good.`;
+        events.push({ key: `ask ${question.ask.print}`, text, catchUp: true, notify: `Clocked On: ${question.ask.name} wants you to back up a lunch.` });
+      }
+      const options: Option[] = [
+        ...(question ? [{ id: "yes", title: "Yes, I saw it" }, { id: "pass", title: "I can’t say" }] : []),
+        ...(l.shut > 0 && l.lines.length === 0 ? [] : open(all, now).map((k) => ({ id: k, title: { in: "In", out: "Out", "no-lunch": "No lunch", "got-lunch": "Got lunch" }[k] }))),
+        ...(shift && worked(shift) && !shift.backed && pair?.name && asked?.index !== shift.lunch!.index ? [{ id: "ask", title: `Ask ${first(pair.name)}` }] : []),
+        ...(all.length ? [{ id: "payday", title: "Payday" }] : []),
+        ...((await d.kv.get<string>("stub")) ? [{ id: "send", title: "Send to payroll" }] : []),
+      ];
+      return [{ ...HOME, events, options }];
+    },
+
+    async act(contract, me, _room, option): Promise<Reply> {
+      if (option.id === "payday") return payday(contract, null);
+      if (option.id === "send") { await d.openPage("#payday"); return { say: "It’s ready to send in Clocked On, under Check a pay stub." }; }
+      if (option.id === "ask") {
+        const { l, shift } = await view(contract);
+        const lunch = shift?.lunch;
+        const name = await d.kv.get<string>("name");
+        if (!lunch || !name) { await d.openPage(""); return { say: "Open Clocked On to ask." }; }
+        const r = await d.backup.ask({ who: me, index: lunch.index, print: l.sealed[lunch.index]!.print }, lunch.about ?? lunch.at, name);
+        return { say: r.reached ? `Asked ${r.name}.` : "That didn’t reach anyone. Open Clocked On to send a link." };
+      }
+      if (option.id === "yes" || option.id === "pass") {
+        const i = await d.backup.incoming();
+        if (!i || i.answered) return { say: words.expired };
+        if (option.id === "pass") { await d.backup.pass(i); return { say: "OK. Nothing was sent." }; }
+        const name = await d.kv.get<string>("name");
+        if (!name) { await d.openPage(""); return { say: "Open Clocked On to add your name." }; }
+        const sent = await d.backup.answer(i, name, await d.seed());
+        return { say: sent?.reached ? `${i.ask.name} has your yes.` : "Your yes didn’t get through. Open Clocked On to send it as a link." };
+      }
+      return writeLine(contract, option.id as Kind, null);
+    },
+
+    async read(contract, _me, _room, text): Promise<Reply> {
+      const said = parse(text);
+      if (said) {
+        if (!said.at) return writeLine(contract, said.kind, null);
+        const now = contract.now();
+        const at = midnight(dateIn(now, d.zone), d.zone) + (said.at.h * 60 + said.at.m) * 60;
+        // Just after midnight, "no lunch 11:30 pm" was yesterday.
+        return writeLine(contract, said.kind, at > now && at - now > 12 * 3600 ? at - 86_400 : at);
+      }
+      const stub = /^\s*stub\s+(.+)$/i.exec(text);
+      const hours = stub ? parseHours(stub[1]!) : null;
+      if (hours !== null) return payday(contract, hours);
+      if (/^\s*(pay ?day|pay|stub)\b/i.test(text)) return payday(contract, null);
+      return { say: HELP };
+    },
+  };
+}

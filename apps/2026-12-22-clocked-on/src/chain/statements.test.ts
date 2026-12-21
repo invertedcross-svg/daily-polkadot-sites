@@ -1,9 +1,17 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import fc from "fast-check";
-import { signals, type Signal } from "./example.ts";
-import { LiveChannel, MAX_PAYLOAD, parseEnvelope, topicOf, type StatementClient } from "./statements.ts";
+import { LiveChannel, MAX_PAYLOAD, parseEnvelope, topicOf, type SignalCodec, type StatementClient } from "./statements.ts";
 
+/** The smallest useful signal, to test the channel itself. */
+interface Signal { kind: "typing"; amount: string }
+const signals: SignalCodec<Signal> = {
+  kind: (s) => s.kind,
+  parse: (x) => {
+    const { kind, amount } = (typeof x === "object" && x !== null ? x : {}) as Record<string, unknown>;
+    return kind === "typing" && typeof amount === "string" && /^\d{1,20}$/.test(amount) ? { kind, amount } : null;
+  },
+};
 const typing = (amount: string): Signal => ({ kind: "typing", amount });
 
 /** One store shared by several phones. Like the real one, it keeps the newest statement per channel. */

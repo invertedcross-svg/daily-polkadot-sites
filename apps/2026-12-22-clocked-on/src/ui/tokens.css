@@ -10,7 +10,7 @@
   --plain: "Overpass Variable", "Helvetica Neue", Arial, sans-serif;
   --line: 1rem;
   --shout: 1.75rem;
-  --total: 5.25rem;
+  --total: min(5.25rem, 23.4vw);
 
   --gutter: 8px;
   --edge: 14px;

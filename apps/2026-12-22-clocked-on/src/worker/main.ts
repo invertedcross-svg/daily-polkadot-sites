@@ -4,26 +4,28 @@
 // - The app may stop the worker once its rooms are closed, and start it again later. So all memory is
 //   in host storage, and the first look catches up. Schedule deadline notifications ahead of time.
 // - An unhandled rejection can end the worker without a trace. Every promise has a catch or a timeout.
-// - Its own room comes first and reports what works, because the app shows no worker logs.
+// - The app shows no worker logs, so typing "status" in the room answers with what works.
 
 import { getChatManager } from "@parity/product-sdk-host";
 import { ADDRESS } from "../chain/contract.ts";
-import { connect, hostInfo, notify, openLink, openStore, timeout } from "../chain/host.ts";
+import { signals, type Signal } from "../chain/backup.ts";
+import { cancelNotification, connect, hostInfo, notify, openLink, openStore, secretFor, timeout } from "../chain/host.ts";
 import { PaseoContract } from "../chain/paseo.ts";
 import type { Hex } from "../chain/ports.ts";
+import { LiveChannel } from "../chain/statements.ts";
 import { SWITCHES } from "../chain/switches.ts";
 import { APP_URL } from "../site.ts";
+import { Backup } from "../state/backup.ts";
 import { Bot } from "./bot.ts";
 import { CARD_TYPE, drawCards, encodeCard, type ChatManager } from "./card.ts";
 import { Log } from "./log.ts";
-import { HOME, homeWords, script } from "./script.ts";
+import { HOME, makeScript, status } from "./script.ts";
 import { listLine, typedMessage, withOptions, type Option } from "./text.ts";
 
 declare const __ROOM_ICON__: Hex | ""; // build-worker.mjs: icon.png as hex
 declare const __BUILD__: string; // build-worker.mjs: when this bundle was built (UTC)
 
 const LOOK_MS = 15_000;
-const STATUS_MS = 10 * 60_000;
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 /** `p`, or a rejection after `ms`. It clears its timer and always settles, so nothing is left to reject later. */
@@ -51,6 +53,15 @@ async function main() {
   if (!chat) return; // not inside the app
   const log = new Log();
   const store = await openStore(true);
+  let contract: PaseoContract | null = null;
+  const live = new LiveChannel<Signal>(signals, () => null);
+  const backup = new Backup(store, live, () => contract?.now() ?? Math.floor(Date.now() / 1000));
+  const script = makeScript({
+    kv: store, backup,
+    secret: () => secretFor(store, "log"), seed: () => secretFor(store, "yes"),
+    bell: { ring: (text, at) => notify(text, APP_URL, at), cancel: cancelNotification },
+    openPage: (hash) => openLink(APP_URL + hash),
+  });
 
   const sendText = async (roomId: string, text: string) => {
     await within(chat.sendMessage(roomId, { tag: "Text", value: { text } }, { alt: listLine(text) }), 10_000, "a message");
@@ -71,13 +82,12 @@ async function main() {
   let open: (bot: Bot) => void = () => undefined;
   const ready = new Promise<Bot>((r) => { open = r; });
   let home: string | null = null;
-  let status = () => "";
-  const say = async (text: string) => { if (home) await sendText(home, text).catch((e: unknown) => log.note("message", e)); };
+  let report = () => "Starting.";
   chat.subscribeAction((action) => {
     const typed = typedMessage(action);
     if (!typed) return;
     void ready
-      .then((bot) => (typed.roomId === home ? say(status()) : bot.onText(typed.roomId, typed.text)))
+      .then((bot) => (/^\s*status\s*$/i.test(typed.text) ? sendText(typed.roomId, report()) : bot.onText(typed.roomId, typed.text)))
       .catch((e: unknown) => log.note("reply", e));
   });
   if (SWITCHES.cardButtons) {
@@ -89,14 +99,9 @@ async function main() {
   try { home = await registerRoom(chat, log, HOME.source, HOME.name); } catch (e) { log.note("home room", e); }
   if (home) {
     await store.set("home-room", home);
-    const build = await store.get<string>("build");
-    if (build === null) await say(homeWords.hello);
-    else if (build !== __BUILD__) await say(homeWords.updated(__BUILD__));
-    await store.set("build", __BUILD__);
   }
 
   const session = await connect();
-  let contract: PaseoContract | null = null;
   const theContract = async () => {
     contract ??= await PaseoContract.open();
     const signing = session?.signing() ?? null;
@@ -116,24 +121,25 @@ async function main() {
     registerRoom: (source, name) => registerRoom(chat, log, source, name),
     notify: (text) => (home ? notify(text) : Promise.resolve(null)),
   });
-  await bot.start();
+  await bot.start(home ? { source: HOME.source, id: home } : undefined);
   const info = await hostInfo();
   const app = info ? `${info.name} ${info.version} (${info.platform})` : "unknown app";
-  status = () => homeWords.status({ signedIn: !!session?.signing(), account: !!contract?.watching, rooms: bot.seen, problem: log.last(), build: __BUILD__, app });
+  report = () => status({ signedIn: !!session?.signing(), account: !!contract?.watching, problem: log.last(), build: __BUILD__, app });
   open(bot);
 
-  let said = (await store.get<string>("status")) ?? "";
-  let saidAt = 0;
+  // Questions and answers from a coworker's phone. Pairs change rarely, so look for new ones now and then.
+  let rooms = "";
+  let stops: (() => void)[] = [];
+  const listen = async () => {
+    const now = JSON.stringify([(await backup.pair())?.secret, await store.get("backing")]);
+    if (now === rooms) return;
+    rooms = now;
+    for (const stop of stops) stop();
+    stops = [await backup.hear(() => undefined), await backup.listen(() => undefined)];
+  };
+
   for (;;) {
-    try { await bot.tick(); } catch (e) { log.note("look", e); }
-    // A new status goes out at most every ten minutes, except the first.
-    const now = status();
-    if (now !== said && Date.now() - saidAt > STATUS_MS) {
-      said = now;
-      saidAt = Date.now();
-      await say(now);
-      await store.set("status", now);
-    }
+    try { await listen(); await bot.tick(); } catch (e) { log.note("look", e); }
     await sleep(LOOK_MS);
   }
 }

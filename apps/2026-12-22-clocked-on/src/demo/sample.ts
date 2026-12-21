@@ -1,60 +1,97 @@
 // The sample: Marisol Reyes, a nursing aide on Ward 4B at Larch Street Hospital, 7:00 to 3:30.
 // It opens on Friday, December 18, 2026, at 12:46 pm, on her 20th weekday shift since November 23.
+// Devon Clarke works the same ward. Anita Whitlow in payroll opens the record.
 
+import { hexToBytes } from "viem";
+import type { Pair, Signal } from "../chain/backup.ts";
 import { ChainError } from "../chain/errors.ts";
-import { writeCall, rules, type LogState } from "../chain/log.ts";
+import { rules, writeCall, type LogState } from "../chain/log.ts";
 import type { FakeContract } from "../chain/fake.ts";
-import type { Kind } from "../domain/shifts.ts";
+import type { Period } from "../domain/payday.ts";
+import type { Sealed } from "../domain/seal.ts";
+import type { Kind, Yes } from "../domain/shifts.ts";
+import { sayYes } from "../domain/yes.ts";
 import type { Scenario } from "./scenario.ts";
 
 export const MARISOL = "0x00000000000000000000000000000000004b0a01";
+export const NAMES = { marisol: "Marisol Reyes", devon: "Devon Clarke", anita: "Anita Whitlow" } as const;
 /** Larch Street's clock. The sample reads the same wherever it is opened. */
 export const ZONE = "America/New_York";
+/** Made-up secrets for made-up phones. */
+export const SECRET = hexToBytes(`0x${"4b".repeat(32)}`);
+export const DEVON_SEED = hexToBytes(`0x${"0d".repeat(32)}`);
+export const PAIR: Pair = { secret: "4b".repeat(16), name: NAMES.devon };
 
-export const STAGES = ["start", "refused", "empty"] as const;
+export const STAGES = ["start", "refused", "empty", "late", "payday", "record", "expired", "ask", "offline"] as const;
 export type Stage = (typeof STAGES)[number];
 
 /** Midnight at the hospital on Monday, November 23, 2026. */
 const FIRST = 1_795_410_000;
+const DAY = 86_400;
 const clock = (hhmm: string) => { const [h, m] = hhmm.split(":").map(Number); return (h! * 60 + m!) * 60; };
-const FRIDAY = FIRST + 25 * 86_400;
+const [MON, TUE, WED, THU, FRI] = [21, 22, 23, 24, 25].map((d) => FIRST + d * DAY) as [number, number, number, number, number];
 /** When Friday's shift ends. The sample's clock moves here before it writes "out". */
-export const HOME_TIME = FRIDAY + clock("15:32");
+export const HOME_TIME = FRI + clock("15:32");
+/** The stub she gets on Friday: November 30 to December 11, 80 hours. */
+export const PERIOD: Period = { start: FIRST + 7 * DAY, end: FIRST + 19 * DAY };
+export const STUB = "80";
 
 // One letter a shift: n worked through lunch, y got it. 3, 4 and 3 lunches worked.
 const EARLIER = ["nynyn", "nnynn", "ynnyn"];
 
-const story = (c: FakeContract<LogState>, random: () => number) => {
+/** Her log up to a moment. Everything after `until` has not happened yet. */
+const story = (until: number) => (c: FakeContract<LogState>, random: () => number) => {
   let index = 0;
-  const write = (at: number, kind: Kind, about: number | null = null) => { c.advance(at - c.clock).run(writeCall(index++, { kind, about })); };
+  const write = (at: number, kind: Kind, about: number | null = null, yes: Yes | null = null) => {
+    if (at <= until) c.advance(at - c.clock).run(writeCall(index++, { kind, about, yes }, MARISOL, SECRET));
+  };
+  /** Devon's yes to the lunch she just wrote. */
+  const devon = (): Yes | null => {
+    const last = c.peek<Sealed[]>("linesOf", [MARISOL, index - 1, 1])[0];
+    return last ? sayYes({ who: MARISOL, index: index - 1, print: last.print }, NAMES.devon, DEVON_SEED) : null;
+  };
   const about = (hhmm: string, spread: number) => clock(hhmm) + Math.floor(random() * spread) * 60;
   c.as(MARISOL);
   EARLIER.forEach((week, w) => [...week].forEach((lunch, d) => {
-    const day = FIRST + (w * 7 + d) * 86_400;
+    const day = FIRST + (w * 7 + d) * DAY;
     write(day + about("06:51", 9), "in");
     write(day + about("12:20", 45), lunch === "n" ? "no-lunch" : "got-lunch");
     write(day + about("15:30", 9), "out");
   }));
-  const [mon, tue, wed, thu] = [21, 22, 23, 24].map((d) => FIRST + d * 86_400) as [number, number, number, number];
-  write(mon + clock("06:55"), "in"); write(mon + clock("12:40"), "no-lunch"); write(mon + clock("15:33"), "out");
-  write(tue + clock("06:54"), "in"); write(tue + clock("12:31"), "got-lunch"); write(tue + clock("15:30"), "out");
+  write(MON + clock("06:55"), "in"); write(MON + clock("12:40"), "no-lunch"); write(MON + clock("15:33"), "out", null, devon());
+  write(TUE + clock("06:54"), "in"); write(TUE + clock("12:31"), "got-lunch"); write(TUE + clock("15:30"), "out");
   // A fall on the ward, and she forgets until she is on her way out.
-  write(wed + clock("06:57"), "in"); write(wed + clock("16:10"), "no-lunch", 12 * 60 + 30); write(wed + clock("16:11"), "out");
-  write(thu + clock("06:53"), "in"); write(thu + clock("12:58"), "no-lunch"); write(thu + clock("15:35"), "out");
-  write(FRIDAY + clock("06:52"), "in");
-  c.advance(FRIDAY + clock("12:46") - c.clock);
+  write(WED + clock("06:57"), "in"); write(WED + clock("16:10"), "no-lunch", WED + clock("12:30")); write(WED + clock("16:11"), "out");
+  write(THU + clock("06:53"), "in"); write(THU + clock("12:58"), "no-lunch"); write(THU + clock("15:35"), "out", null, devon());
+  write(FRI + clock("06:52"), "in");
+  if (until >= HOME_TIME) { write(FRI + clock("12:46"), "no-lunch"); write(HOME_TIME, "out"); }
+  c.advance(until - c.clock);
 };
+const lunchtime = story(FRI + clock("12:46"));
+const payday = story(FRI + clock("15:40"));
 
-export const sample: Scenario<LogState, never, Stage> = {
+export const sample: Scenario<LogState, Signal, Stage> = {
   rules,
   start: FIRST,
   seed: 7,
   stages: {
-    start: { as: MARISOL, play: story },
+    start: { as: MARISOL, play: lunchtime },
     /** The next send is turned down in the app. */
-    refused: { as: MARISOL, play: (c, random) => { story(c, random); c.failNext = new ChainError({ code: "declined" }); } },
+    refused: { as: MARISOL, play: (c, random) => { lunchtime(c, random); c.failNext = new ChainError({ code: "declined" }); } },
     /** Her first morning, before any shift. */
     empty: { as: MARISOL, play: (c) => { c.advance(clock("06:51")); } },
+    /** Wednesday, ten past four: she never logged lunch. */
+    late: { as: MARISOL, play: story(WED + clock("16:09")) },
+    /** Friday after work, with the stub in her hand. */
+    payday: { as: MARISOL, play: payday },
+    /** Anita opens the record. */
+    record: { as: MARISOL, play: payday },
+    /** The same link in January, after the file is gone. */
+    expired: { as: MARISOL, play: (c, random) => { payday(c, random); c.advance(20 * DAY); } },
+    /** Monday on Devon's phone, ten minutes after she asks. */
+    ask: { as: MARISOL, play: story(MON + clock("12:50")) },
+    /** Friday lunch in the basement, with no signal. */
+    offline: { as: MARISOL, play: lunchtime },
   },
 };
 
