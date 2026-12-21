@@ -37,7 +37,7 @@ Before you start, read `recipe/prompts/owner.md` (what the owner said about earl
    | `## Why this wins` | The first minute here against the first minute there, and why it needs Polkadot |
    | `## Shape` | The shape, the three nearest earlier products, how this differs |
    | `## Scenario` | Step 5 |
-   | `## Scope` | The core action. Three to six features, each traced to a complaint. What it will not do. The one number or fact that should be the largest thing on screen |
+   | `## Scope` | The core action. Three to six features, each traced to a complaint. What it will not do. How each weakness the pitch reviewer named is handled, one line each. The one number or fact that should be the largest thing on screen |
    | `## Stack` | Step 4, plus for each capability: package and call, permission needed, and what the product does without it |
 
    Research you did not use stays out. Nobody reads a longer file.
