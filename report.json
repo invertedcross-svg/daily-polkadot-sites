@@ -1,0 +1,362 @@
+[
+  {
+    "state": "home",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2435,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-wednesday",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2613,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-punch",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2906,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-skip-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2906,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-thursday",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2603,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-bake",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2800,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-saturday",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2796,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-sam-join",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2616,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "new-bakery",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1840,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1763,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2387,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-wednesday",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2613,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-punch",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2913,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-skip-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2897,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-thursday",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2605,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-bake",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2788,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-saturday",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2779,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-sam-join",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2602,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "new-bakery",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1827,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1769,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2325,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-wednesday",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2545,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-punch",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2840,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-skip-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2851,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-thursday",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2542,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-bake",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2677,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-saturday",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2675,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-sam-join",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2600,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "new-bakery",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1829,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1812,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2318,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-wednesday",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2547,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-punch",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2844,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-skip-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2831,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-thursday",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2540,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-bake",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2664,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-saturday",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2691,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-sam-join",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2606,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "new-bakery",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1827,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1813,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  }
+]

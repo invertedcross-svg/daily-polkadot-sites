@@ -1,0 +1,852 @@
+{
+ "blocked": true,
+ "counts": {
+  "block": 32,
+  "count": 0,
+  "note": 8
+ },
+ "home": "home",
+ "screens": [
+  {
+   "screen": "broken-link",
+   "words": 60,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "demo-bake",
+   "words": 382,
+   "dataWords": 0,
+   "first": null,
+   "pages": 5.3,
+   "longBlocks": 27
+  },
+  {
+   "screen": "demo-punch",
+   "words": 164,
+   "dataWords": 0,
+   "first": null,
+   "pages": 2.7,
+   "longBlocks": 4
+  },
+  {
+   "screen": "demo-sam-join",
+   "words": 181,
+   "dataWords": 0,
+   "first": null,
+   "pages": 2.9,
+   "longBlocks": 4
+  },
+  {
+   "screen": "demo-saturday",
+   "words": 377,
+   "dataWords": 0,
+   "first": null,
+   "pages": 5.2,
+   "longBlocks": 27
+  },
+  {
+   "screen": "demo-skip-sheet (dialog)",
+   "words": 42,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "demo-thursday",
+   "words": 164,
+   "dataWords": 0,
+   "first": null,
+   "pages": 2.7,
+   "longBlocks": 4
+  },
+  {
+   "screen": "demo-wednesday",
+   "words": 169,
+   "dataWords": 0,
+   "first": null,
+   "pages": 2.6,
+   "longBlocks": 4
+  },
+  {
+   "screen": "home",
+   "words": 312,
+   "dataWords": 0,
+   "first": 67,
+   "pages": 3.7,
+   "longBlocks": 11
+  },
+  {
+   "screen": "new-bakery",
+   "words": 87,
+   "dataWords": 0,
+   "first": null,
+   "pages": 2,
+   "longBlocks": 4
+  }
+ ],
+ "readingGrade": 3.9,
+ "interface": {
+  "ui": 1749,
+  "chain": 409,
+  "chat": 727
+ },
+ "docs": {
+  "README.md": 517,
+  "PRODUCT.md": 7823,
+  "DESIGN.md": 2661
+ },
+ "longestStrings": [
+  {
+   "text": "In the Polkadot app each bakery you buy from gets a room in Chats, and each baker gets a room with the bake list. The receipt, the skip and the \"out of the oven\" all happen there; this page is for setting things up and looking back.",
+   "words": 47,
+   "file": "src/screens/home.ts",
+   "line": 93,
+   "area": "ui"
+  },
+  {
+   "text": "The number after #b= is cut short or has extra characters, so the page can't tell which bakery you mean. It often happens when a link is copied across two lines.",
+   "words": 31,
+   "file": "src/app.ts",
+   "line": 205,
+   "area": "ui"
+  },
+  {
+   "text": "Each regular's usual buys itself from their own allowance, never above their limit. Anyone short is skipped and told in their room. The money is held until pickup ends.",
+   "words": 29,
+   "file": "src/screens/bake.ts",
+   "line": 156,
+   "area": "ui"
+  },
+  {
+   "text": "A blank card. Pick what you'd like each week; at each cutoff {…} buys it for you, never above the price you see here, and a hole is punched.",
+   "words": 28,
+   "file": "src/screens/bakery.ts",
+   "line": 353,
+   "area": "ui"
+  },
+  {
+   "text": "A new price applies to usuals from the next cutoff. A usual whose limit is below the new price isn't bought, and its regular is told.",
+   "words": 26,
+   "file": "src/screens/bake.ts",
+   "line": 278,
+   "area": "ui"
+  },
+  {
+   "text": "Nothing more is bought from {…}. Weeks already bought still stand. Your allowance stays with your account; you can lower it in the Polkadot app.",
+   "words": 24,
+   "file": "src/screens/bakery.ts",
+   "line": 293,
+   "area": "ui"
+  },
+  {
+   "text": "The Polkadot app hasn't shared your account yet. Use \"Sign in with Polkadot\" at the top right of the app, then come back.",
+   "words": 23,
+   "file": "src/screens/mine.ts",
+   "line": 22,
+   "area": "ui"
+  },
+  {
+   "text": "Lets your usual buy itself for 8 more weeks at {…} a week. Nothing is paid now; each week is paid at its cutoff.",
+   "words": 22,
+   "file": "src/screens/bakery.ts",
+   "line": 281,
+   "area": "ui"
+  },
+  {
+   "text": "Every {…}week at {…} {…}, The Usual's contract buys {…} from {…} for you, never more than {…}. Skip or end it any time before a cutoff.",
+   "words": 22,
+   "file": "src/screens/bakery.ts",
+   "line": 391,
+   "area": "ui"
+  },
+  {
+   "text": "The baker taps once and every usual buys itself. Your receipt lands in Chats and a hole is punched in your card.",
+   "words": 22,
+   "file": "src/screens/home.ts",
+   "line": 73,
+   "area": "ui"
+  },
+  {
+   "text": "loaves and bun boxes for Saturday at Small Hours, final at 8 pm Thursday and already paid: {…}. {…} of dough in {…} mixes, {…} oven loads.",
+   "words": 22,
+   "file": "src/screens/home.ts",
+   "line": 83,
+   "area": "ui"
+  },
+  {
+   "text": "Your bakery goes on Paseo with this menu. Regulars start usuals from your link; you run them each week after the cutoff.",
+   "words": 22,
+   "file": "src/screens/new.ts",
+   "line": 131,
+   "area": "ui"
+  },
+  {
+   "text": "Only the account that wrote {…} can run its week. If that's you, sign in to the Polkadot app with that account.",
+   "words": 21,
+   "file": "src/screens/bake.ts",
+   "line": 40,
+   "area": "ui"
+  },
+  {
+   "text": "{…} usuals are due this week and {…} skipped so far. At {…} {…} the list closes and you buy every usual in one tap.",
+   "words": 21,
+   "file": "src/screens/bake.ts",
+   "line": 130,
+   "area": "ui"
+  },
+  {
+   "text": "Every regular hears that the bread is out, in their room in Chats. After pickup you can collect the week's money.",
+   "words": 21,
+   "file": "src/screens/bake.ts",
+   "line": 168,
+   "area": "ui"
+  },
+  {
+   "text": "Pick your usual from the bakery's menu, how often, and how many weeks to allow. One approval in the Polkadot app.",
+   "words": 21,
+   "file": "src/screens/home.ts",
+   "line": 71,
+   "area": "ui"
+  },
+  {
+   "text": "In the Polkadot app, “{…}, your usual” is where each receipt lands. Reply 1 to skip a week, or write spare 1 rye.",
+   "words": 20,
+   "file": "src/screens/bakery.ts",
+   "line": 319,
+   "area": "ui"
+  },
+  {
+   "text": "Nothing more is bought this week, and every regular can take back what they paid. This can't be undone.",
+   "words": 19,
+   "file": "src/screens/bake.ts",
+   "line": 191,
+   "area": "ui"
+  },
+  {
+   "text": "Pickup ended before the bake was marked as out, so this week's money goes back to the regulars.",
+   "words": 18,
+   "file": "src/screens/bake.ts",
+   "line": 143,
+   "area": "ui"
+  },
+  {
+   "text": "The list is final at the cutoff and already paid, and the money reaches the baker after pickup.",
+   "words": 18,
+   "file": "src/screens/home.ts",
+   "line": 64,
+   "area": "ui"
+  },
+  {
+   "text": "The Usual runs on Paseo, Polkadot's test network, and pays in test CASH. Nothing here is real money.",
+   "words": 18,
+   "file": "src/screens/home.ts",
+   "line": 98,
+   "area": "ui"
+  },
+  {
+   "text": "It goes to The Usual's contract on Paseo, a test network, and can't be undone once it lands.",
+   "words": 18,
+   "file": "src/screens/write.ts",
+   "line": 45,
+   "area": "ui"
+  },
+  {
+   "text": "Skip it in one tap, on the page or by replying 1 in your bakery's room in Chats.",
+   "words": 17,
+   "file": "src/screens/home.ts",
+   "line": 63,
+   "area": "ui"
+  },
+  {
+   "text": "Orders are closed. {…} usuals are ready to buy themselves, {…} in all, each inside its own limit.",
+   "words": 16,
+   "file": "src/screens/bake.ts",
+   "line": 132,
+   "area": "ui"
+  },
+  {
+   "text": "Your own room in Chats, \"{…}, bake list\", says when orders close and takes \"1\" to run them.",
+   "words": 16,
+   "file": "src/screens/bake.ts",
+   "line": 316,
+   "area": "ui"
+  }
+ ],
+ "excuses": [],
+ "skipped": [],
+ "findings": [
+  {
+   "rule": "long-blocks",
+   "state": "demo-bake",
+   "where": "demo-bake",
+   "measured": "27 blocks",
+   "limit": 4,
+   "over": 6.75,
+   "list": [
+    "31 usuals bought, 1 couldn't pay. When the bread is out, tell everyone.",
+    "Your own room in Chats, \"Small Hours Bakery, bake list\", says when orders close and takes \"1\" to run them.",
+    "Flour 7.3 kg · Water 5.7 kg · Levain 1.5 kg · Salt 147 g",
+    "Flour 6.9 kg · Water 5.4 kg · Levain 1.4 kg · Salt 138 g",
+    "Flour 4.8 kg · Water 4.1 kg · Levain 1.2 kg · Seeds 1.4 kg · Salt 106 g",
+    "Flour 3.3 kg · Water 2.5 kg · Levain 662 g · Olives 828 g · Salt 67 g",
+    "5 oven loads of 12. Mixes stay under 16 kg, with 2% extra for the bowl and bench.",
+    "A new price applies to usuals from the next cutoff. A usual whose limit is below the new price isn't bought, and its regular is told.",
+    "1 country loaf and 1 bun box",
+    "1 country loaf and 1 bun box",
+    "1 country loaf and 1 olive and rosemary",
+    "1 country loaf and 1 olive and rosemary",
+    "1 country loaf and 1 olive and rosemary",
+    "1 country loaf and 1 olive and rosemary",
+    "1 country loaf and 1 olive and rosemary",
+    "1 country loaf and 1 olive and rosemary",
+    "1 country loaf and 1 olive and rosemary",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf, 1 seeded rye and 1 olive and rosemary"
+   ],
+   "states": [
+    "demo-bake"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "demo-saturday",
+   "where": "demo-saturday",
+   "measured": "27 blocks",
+   "limit": 4,
+   "over": 6.75,
+   "list": [
+    "Out of the oven. Pickup 9 to 11 am. Tick each bag as it goes.",
+    "Your own room in Chats, \"Small Hours Bakery, bake list\", says when orders close and takes \"1\" to run them.",
+    "Flour 7.3 kg · Water 5.7 kg · Levain 1.5 kg · Salt 147 g",
+    "Flour 6.9 kg · Water 5.4 kg · Levain 1.4 kg · Salt 138 g",
+    "Flour 4.8 kg · Water 4.1 kg · Levain 1.2 kg · Seeds 1.4 kg · Salt 106 g",
+    "Flour 3.3 kg · Water 2.5 kg · Levain 662 g · Olives 828 g · Salt 67 g",
+    "5 oven loads of 12. Mixes stay under 16 kg, with 2% extra for the bowl and bench.",
+    "A new price applies to usuals from the next cutoff. A usual whose limit is below the new price isn't bought, and its regular is told.",
+    "1 country loaf and 1 bun box",
+    "1 country loaf and 1 bun box",
+    "1 country loaf and 1 olive and rosemary",
+    "1 country loaf and 1 olive and rosemary",
+    "1 country loaf and 1 olive and rosemary",
+    "1 country loaf and 1 olive and rosemary",
+    "1 country loaf and 1 olive and rosemary",
+    "1 country loaf and 1 olive and rosemary",
+    "1 country loaf and 1 olive and rosemary",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf and 1 seeded rye",
+    "1 country loaf, 1 seeded rye and 1 olive and rosemary"
+   ],
+   "states": [
+    "demo-saturday"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "product-words",
+   "where": "PRODUCT.md",
+   "measured": "7823 words",
+   "limit": 1200,
+   "over": 6.519166666666667,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "design-words",
+   "where": "DESIGN.md",
+   "measured": "2661 words",
+   "limit": 500,
+   "over": 5.322,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "home",
+   "where": "home",
+   "measured": "11 blocks",
+   "limit": 4,
+   "over": 2.75,
+   "list": [
+    "Each hole is a Saturday it bought.",
+    "No weekly form, no payment app. Your loaf is ordered and paid every Thursday night, and never above the limit you set.",
+    "Away this week? Skip it in one tap, on the page or by replying 1 in your bakery's room in Chats.",
+    "Your baker bakes to a real number. The list is final at the cutoff and already paid, and the money reaches the baker after pickup.",
+    "Pick your usual from the bakery's menu, how often, and how many weeks to allow. One approval in the Polkadot app.",
+    "Skip a week or add a spare loaf, here or in your room in Chats.",
+    "The baker taps once and every usual buys itself. Your receipt lands in Chats and a hole is punched in your card.",
+    "Out of the oven, the room says so. Pick up your bag at the door.",
+    "loaves and bun boxes for Saturday at Small Hours, final at 8 pm Thursday and already paid: $736. 47.4 kg of dough in 4 mixes, 5 oven loads.",
+    "In the Polkadot app each bakery you buy from gets a room in Chats, and each baker gets a room with the bake list. The receipt, the skip and the \"out of the oven\" all happen there; this page is for setting things up and looking back.",
+    "The Usual runs on Paseo, Polkadot's test network, and pays in test CASH. Nothing here is real money."
+   ],
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-bake",
+   "where": "demo-bake",
+   "measured": "382 words",
+   "limit": 140,
+   "over": 2.7285714285714286,
+   "states": [
+    "demo-bake"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-saturday",
+   "where": "demo-saturday",
+   "measured": "377 words",
+   "limit": 140,
+   "over": 2.692857142857143,
+   "states": [
+    "demo-saturday"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "chat-words",
+   "where": "src/worker/",
+   "measured": "727 words",
+   "limit": 300,
+   "over": 2.4233333333333333,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "first-screen-words",
+   "state": "home",
+   "where": "home",
+   "measured": "67 words",
+   "limit": 30,
+   "over": 2.2333333333333334,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "home",
+   "where": "home",
+   "measured": "312 words",
+   "limit": 140,
+   "over": 2.2285714285714286,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-bake",
+   "where": "demo-bake",
+   "measured": "5.3 screens",
+   "limit": 2.5,
+   "over": 2.124170616113744,
+   "states": [
+    "demo-bake"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-saturday",
+   "where": "demo-saturday",
+   "measured": "5.2 screens",
+   "limit": 2.5,
+   "over": 2.0649289099526067,
+   "states": [
+    "demo-saturday"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "interface-words",
+   "where": "index.html and src/",
+   "measured": "1749 words",
+   "limit": 900,
+   "over": 1.9433333333333334,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "demo-sam-join",
+   "where": "demo-sam-join p.join-lede",
+   "measured": "28 words",
+   "limit": 18,
+   "selector": "p.join-lede",
+   "text": "A blank card. Pick what you'd like each week; at each cutoff Small Hours Bakery buys it for you, never above the price you see here, and a hole is punched.",
+   "over": 1.5555555555555556,
+   "states": [
+    "demo-sam-join"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-saturday",
+   "where": "demo-saturday p.run-words",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.run-words",
+   "text": "Out of the oven. Pickup 9 to 11 am. Tick each bag as it goes.",
+   "over": 1.5,
+   "states": [
+    "demo-saturday"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "readme-words",
+   "where": "README.md",
+   "measured": "517 words",
+   "limit": 350,
+   "over": 1.477142857142857,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "home",
+   "where": "home",
+   "measured": "3.7 screens",
+   "limit": 2.5,
+   "over": 1.4611374407582938,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "home",
+   "where": "home p.in",
+   "measured": "24 words",
+   "limit": 18,
+   "selector": "p.in",
+   "text": "In the Polkadot app each bakery you buy from gets a room in Chats, and each baker gets a room with the bake list. The receipt, the skip and the \"out of the oven\" all happen there; this page is for setting things up and looking back.",
+   "over": 1.3333333333333333,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-sam-join",
+   "where": "demo-sam-join",
+   "measured": "181 words",
+   "limit": 140,
+   "over": 1.292857142857143,
+   "states": [
+    "demo-sam-join"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "heading-words",
+   "state": "broken-link",
+   "where": "broken-link h1",
+   "measured": "9 words",
+   "limit": 7,
+   "selector": "h1",
+   "text": "This bakery link is missing part of its number.",
+   "over": 1.2857142857142858,
+   "states": [
+    "broken-link"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-wednesday",
+   "where": "demo-wednesday",
+   "measured": "169 words",
+   "limit": 140,
+   "over": 1.207142857142857,
+   "states": [
+    "demo-wednesday"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "label-words",
+   "state": "home",
+   "where": "home a.btn.primary",
+   "measured": "6 words",
+   "limit": "under 5",
+   "selector": "a.btn.primary",
+   "text": "Watch a week at Small Hours",
+   "over": 1.2,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-punch",
+   "where": "demo-punch",
+   "measured": "164 words",
+   "limit": 140,
+   "over": 1.1714285714285715,
+   "states": [
+    "demo-punch"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-thursday",
+   "where": "demo-thursday",
+   "measured": "164 words",
+   "limit": 140,
+   "over": 1.1714285714285715,
+   "states": [
+    "demo-thursday"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-sam-join",
+   "where": "demo-sam-join",
+   "measured": "2.9 screens",
+   "limit": 2.5,
+   "over": 1.1635071090047393,
+   "states": [
+    "demo-sam-join"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "broken-link",
+   "where": "broken-link p",
+   "measured": "20 words",
+   "limit": 18,
+   "selector": "p",
+   "text": "The number after #b= is cut short or has extra characters, so the page can't tell which bakery you mean. It often happens when a link is copied across two lines.",
+   "over": 1.1111111111111112,
+   "states": [
+    "broken-link"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "demo-bake",
+   "where": "demo-bake p.rows-note.on-char",
+   "measured": "20 words",
+   "limit": 18,
+   "selector": "p.rows-note.on-char",
+   "text": "Your own room in Chats, \"Small Hours Bakery, bake list\", says when orders close and takes \"1\" to run them.",
+   "over": 1.1111111111111112,
+   "states": [
+    "demo-bake",
+    "demo-saturday"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-punch",
+   "where": "demo-punch",
+   "measured": "2.7 screens",
+   "limit": 2.5,
+   "over": 1.0748815165876777,
+   "states": [
+    "demo-punch"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-thursday",
+   "where": "demo-thursday",
+   "measured": "2.7 screens",
+   "limit": 2.5,
+   "over": 1.0748815165876777,
+   "states": [
+    "demo-thursday"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-wednesday",
+   "where": "demo-wednesday",
+   "measured": "2.6 screens",
+   "limit": 2.5,
+   "over": 1.0459715639810425,
+   "states": [
+    "demo-wednesday"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "label-words",
+   "state": "demo-bake",
+   "where": "demo-bake a.btn.ghost",
+   "measured": "5 words",
+   "limit": "under 5",
+   "selector": "a.btn.ghost",
+   "text": "Skip ahead to Saturday morning",
+   "over": 1,
+   "states": [
+    "demo-bake",
+    "demo-punch",
+    "demo-thursday"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "label-words",
+   "state": "demo-sam-join",
+   "where": "demo-sam-join a.btn.ghost",
+   "measured": "5 words",
+   "limit": "under 5",
+   "selector": "a.btn.ghost",
+   "text": "Skip ahead to Thursday 8 pm",
+   "over": 1,
+   "states": [
+    "demo-sam-join",
+    "demo-wednesday"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "chain-words",
+   "where": "src/chain/",
+   "measured": "409 words",
+   "limit": 300,
+   "over": 1.3633333333333333,
+   "states": [],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "broken-link",
+   "where": "broken-link a.btn.primary",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "a.btn.primary",
+   "text": "Watch the sample week",
+   "over": 1,
+   "states": [
+    "broken-link"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "broken-link",
+   "where": "broken-link a.text-link",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "a.text-link",
+   "text": "Go to the start",
+   "over": 1,
+   "states": [
+    "broken-link"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "demo-bake",
+   "where": "demo-bake button.btn.primary",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.btn.primary",
+   "text": "Out of the oven",
+   "over": 1,
+   "states": [
+    "demo-bake"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "demo-bake",
+   "where": "demo-bake button.btn.quiet",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.btn.quiet",
+   "text": "Cancel this week's bake",
+   "over": 1,
+   "states": [
+    "demo-bake"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "demo-saturday",
+   "where": "demo-saturday a.btn.ghost",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "a.btn.ghost",
+   "text": "Skip ahead to 11 am",
+   "over": 1,
+   "states": [
+    "demo-saturday"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "home",
+   "where": "home a.btn.on-char",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "a.btn.on-char",
+   "text": "Set up my bakery",
+   "over": 1,
+   "states": [
+    "home"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "home",
+   "where": "home a.text-link.on-char-link",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "a.text-link.on-char-link",
+   "text": "See Ines's bake list",
+   "over": 1,
+   "states": [
+    "home"
+   ],
+   "level": "note"
+  }
+ ]
+}

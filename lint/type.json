@@ -1,0 +1,436 @@
+{
+ "blocked": true,
+ "counts": {
+  "block": 16,
+  "count": 7,
+  "note": 1
+ },
+ "home": "home",
+ "sizes": [
+  14,
+  17,
+  21,
+  22,
+  28,
+  36,
+  47,
+  120
+ ],
+ "families": [
+  "Young Serif",
+  "Instrument Sans",
+  "Courier Prime"
+ ],
+ "loaded": [
+  "Young Serif|400|normal",
+  "Instrument Sans|400|normal",
+  "Instrument Sans|600|normal",
+  "Courier Prime|400|normal"
+ ],
+ "excuses": [],
+ "skipped": [
+  "stray-family and stray-size: no direction.json."
+ ],
+ "findings": [
+  {
+   "rule": "straight-quotes",
+   "state": "broken-link desktop",
+   "where": "broken-link desktop p",
+   "selector": "p",
+   "text": "The number after #b= is cut short or has extra characters, so the page can't tell which bakery you mean. It often happens when a link is copied across two lines.",
+   "measured": "can't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "broken-link desktop",
+    "broken-link"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-bake desktop",
+   "where": "demo-bake desktop p.run-words",
+   "selector": "p.run-words",
+   "text": "31 usuals bought, 1 couldn't pay. When the bread is out, tell everyone.",
+   "measured": "couldn't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-bake desktop",
+    "demo-bake"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-bake desktop",
+   "where": "demo-bake desktop p.run-missed",
+   "selector": "p.run-missed",
+   "text": "Not bought: Leo (couldn't pay).",
+   "measured": "(couldn't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-bake desktop",
+    "demo-bake",
+    "demo-saturday desktop",
+    "demo-saturday"
+   ],
+   "hits": 4,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-bake desktop",
+   "where": "demo-bake desktop button.btn.quiet",
+   "selector": "button.btn.quiet",
+   "text": "Cancel this week's bake",
+   "measured": "week's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-bake desktop",
+    "demo-bake"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-bake desktop",
+   "where": "demo-bake desktop h2",
+   "selector": "h2",
+   "text": "Your regulars' link",
+   "measured": "regulars'",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-bake desktop",
+    "demo-bake",
+    "demo-saturday desktop",
+    "demo-saturday"
+   ],
+   "hits": 4,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-bake desktop",
+   "where": "demo-bake desktop p.rows-note.on-char",
+   "selector": "p.rows-note.on-char",
+   "text": "Your own room in Chats, \"Small Hours Bakery, bake list\", says when orders close and takes \"1\" to run them.",
+   "measured": "\"Small",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-bake desktop",
+    "demo-bake",
+    "demo-saturday desktop",
+    "demo-saturday"
+   ],
+   "hits": 4,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-bake desktop",
+   "where": "demo-bake desktop p.rows-note",
+   "selector": "p.rows-note",
+   "text": "A new price applies to usuals from the next cutoff. A usual whose limit is below the new price isn't bought, and its regular is told.",
+   "measured": "isn't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-bake desktop",
+    "demo-bake",
+    "demo-saturday desktop",
+    "demo-saturday"
+   ],
+   "hits": 4,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-sam-join desktop",
+   "where": "demo-sam-join desktop p.join-lede",
+   "selector": "p.join-lede",
+   "text": "A blank card. Pick what you'd like each week; at each cutoff Small Hours Bakery buys it for you, never above the price you see here, and a hole is punched.",
+   "measured": "you'd",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-sam-join desktop",
+    "demo-sam-join"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "fake-bold",
+   "state": "demo-saturday desktop",
+   "where": "demo-saturday desktop span.bag-stamp",
+   "selector": "Courier Prime 700",
+   "text": "given",
+   "measured": "Courier Prime 700",
+   "limit": "a loaded file",
+   "over": 1,
+   "states": [
+    "demo-saturday desktop",
+    "demo-saturday"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop li.in",
+   "selector": "li.in",
+   "text": "Away this week? Skip it in one tap, on the page or by replying 1 in your bakery's room in Chats.",
+   "measured": "bakery's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p.step-what",
+   "selector": "p.step-what",
+   "text": "Pick your usual from the bakery's menu, how often, and how many weeks to allow. One approval in the Polkadot app.",
+   "measured": "bakery's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop a.text-link.on-char-link",
+   "selector": "a.text-link.on-char-link",
+   "text": "See Ines's bake list",
+   "measured": "Ines's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p.in",
+   "selector": "p.in",
+   "text": "In the Polkadot app each bakery you buy from gets a room in Chats, and each baker gets a room with the bake list. The receipt, the skip and the \"out of the oven\" all happen there; this page is for setting things up and looking back.",
+   "measured": "\"out",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p",
+   "selector": "p",
+   "text": "The Usual runs on Paseo, Polkadot's test network, and pays in test CASH. Nothing here is real money.",
+   "measured": "Polkadot's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "new-bakery desktop",
+   "where": "new-bakery desktop span",
+   "selector": "span",
+   "text": "The bakery's name",
+   "measured": "bakery's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "new-bakery desktop",
+    "new-bakery"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "new-bakery desktop",
+   "where": "new-bakery desktop p.rows-note",
+   "selector": "p.rows-note",
+   "text": "Spares are sold to anyone each week on top of the usuals, paid when they're bought.",
+   "measured": "they're",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "new-bakery desktop",
+    "new-bakery"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "too-many-families",
+   "state": "demo-bake desktop",
+   "where": "demo-bake desktop",
+   "measured": "young, instrument, courier",
+   "limit": "2",
+   "over": 1.5,
+   "states": [
+    "demo-bake desktop",
+    "demo-bake",
+    "demo-punch desktop",
+    "demo-punch",
+    "demo-sam-join desktop",
+    "demo-sam-join",
+    "demo-saturday desktop",
+    "demo-saturday",
+    "demo-skip-sheet desktop",
+    "demo-skip-sheet",
+    "demo-thursday desktop",
+    "demo-thursday",
+    "demo-wednesday desktop",
+    "demo-wednesday",
+    "new-bakery desktop",
+    "new-bakery"
+   ],
+   "hits": 16,
+   "level": "count"
+  },
+  {
+   "rule": "heading-leading",
+   "state": "new-bakery desktop",
+   "where": "new-bakery desktop p.sentence-line",
+   "selector": "p.sentence-line",
+   "text": "Pickup on from for .",
+   "measured": "2.1 at 24 px",
+   "limit": "1.45",
+   "over": 1.4482758620689655,
+   "states": [
+    "new-bakery desktop"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "too-many-sizes",
+   "state": "demo-sam-join",
+   "where": "demo-sam-join",
+   "measured": "6: 14 17 21 22 28 36",
+   "limit": "5",
+   "over": 1.2,
+   "states": [
+    "demo-sam-join",
+    "demo-skip-sheet",
+    "home"
+   ],
+   "hits": 3,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "demo-bake",
+   "where": "demo-bake p.rows-note.on-char",
+   "selector": "p.rows-note.on-char",
+   "text": "Your own room in Chats, \"Small Hours Bakery, bake list\", says when orders close and takes \"1\" to run them.",
+   "measured": "14 px",
+   "limit": "16",
+   "over": 1.1428571428571428,
+   "states": [
+    "demo-bake",
+    "demo-saturday"
+   ],
+   "hits": 2,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "demo-bake",
+   "where": "demo-bake p.rows-note",
+   "selector": "p.rows-note",
+   "text": "A new price applies to usuals from the next cutoff. A usual whose limit is below the new price isn't bought, and its regular is told.",
+   "measured": "14 px",
+   "limit": "16",
+   "over": 1.1428571428571428,
+   "states": [
+    "demo-bake",
+    "demo-saturday"
+   ],
+   "hits": 2,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "home",
+   "where": "home p",
+   "selector": "p",
+   "text": "The Usual runs on Paseo, Polkadot's test network, and pays in test CASH. Nothing here is real money.",
+   "measured": "14 px",
+   "limit": "16",
+   "over": 1.1428571428571428,
+   "states": [
+    "home"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "measure",
+   "state": "home desktop",
+   "where": "home desktop p.in",
+   "selector": "p.in",
+   "text": "In the Polkadot app each bakery you buy from gets a room in Chats, and each baker gets a room with the bake list. The receipt, the skip and the \"out of the oven\" all happen there; this page is for setting things up and looking back.",
+   "measured": "about 89 characters a line",
+   "limit": "80 at most",
+   "over": 1.1148041719880801,
+   "states": [
+    "home desktop"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "loud-face",
+   "state": "new-bakery",
+   "where": "new-bakery",
+   "measured": "Young Serif on 6 blocks in the first screen",
+   "limit": "3",
+   "over": 2,
+   "states": [
+    "new-bakery",
+    "demo-saturday",
+    "demo-skip-sheet",
+    "home"
+   ],
+   "hits": 4,
+   "level": "note"
+  }
+ ]
+}

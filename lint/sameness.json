@@ -1,0 +1,81 @@
+{
+ "app": "2026-12-20-the-usual",
+ "state": "home",
+ "fingerprint": {
+  "display": "young serif",
+  "displayPx": 47,
+  "body": "instrument sans",
+  "ground": "#f8f2eb",
+  "groundBand": "cream",
+  "groundLCh": [
+   0.964,
+   0.011,
+   72
+  ],
+  "accent": 30,
+  "radius": "0",
+  "mediaShare": 0.36,
+  "mediaBand": "half",
+  "skeleton": "bar h fig p t p t btn h p",
+  "words": 125,
+  "controls": 0,
+  "sil": "(present)"
+ },
+ "nearest": [
+  {
+   "app": "2026-12-12-arrivals",
+   "shared": [
+    "cream ground"
+   ],
+   "silhouette": 0.34
+  },
+  {
+   "app": "2026-12-15-room-draw",
+   "shared": [
+    "cream ground"
+   ],
+   "silhouette": 0.16
+  },
+  {
+   "app": "2026-12-16-sign-off",
+   "shared": [
+    "image share (half)"
+   ],
+   "silhouette": 0.05
+  },
+  {
+   "app": "2026-12-17-open-books",
+   "shared": [
+    "cream ground"
+   ],
+   "silhouette": -0.06
+  }
+ ],
+ "findings": [
+  {
+   "id": "no-contract",
+   "level": "note",
+   "where": "2026-12-20-the-usual",
+   "got": "no direction.json",
+   "limit": "new builds have one",
+   "fix": "Run the direction stage (recipe/2-direction.md)."
+  },
+  {
+   "id": "retired-ground",
+   "level": "block",
+   "where": "first screen",
+   "got": "#f8f2eb reads as cream",
+   "limit": "white, coolpale, midtone, saturated, deep, split or scene",
+   "fix": "Both grounds are retired. Use the ground the draw dealt."
+  },
+  {
+   "id": "no-control",
+   "level": "block",
+   "where": "first screen",
+   "got": "no working control with its top edge above 600 px",
+   "limit": "at least 1",
+   "fix": "The first screen is the product: put the control that does the core action in the first viewport."
+  }
+ ],
+ "blocking": 2
+}
