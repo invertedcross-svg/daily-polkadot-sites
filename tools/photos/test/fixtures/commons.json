@@ -1,0 +1,44 @@
+{
+ "query": {
+  "pages": {
+   "605473": {
+    "pageid": 605473,
+    "title": "File:Haeckel Decapoda.jpg",
+    "imageinfo": [
+     {
+      "size": 1605897,
+      "width": 2428,
+      "height": 3372,
+      "mime": "image/jpeg",
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Haeckel_Decapoda.jpg/330px-Haeckel_Decapoda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Haeckel_Decapoda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Haeckel_Decapoda.jpg",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Haeckel Decapoda"
+       },
+       "DateTimeOriginal": {
+        "value": "1904"
+       },
+       "Artist": {
+        "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Ernst_Haeckel\" class=\"extiw\" title=\"w:en:Ernst Haeckel\"><span title=\"German zoologist (1834-1919)\">Ernst Haeckel</span></a></bdi>"
+       },
+       "LicenseShortName": {
+        "value": "Public domain"
+       },
+       "Copyrighted": {
+        "value": "False"
+       },
+       "Restrictions": {
+        "value": ""
+       },
+       "License": {
+        "value": "pd"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

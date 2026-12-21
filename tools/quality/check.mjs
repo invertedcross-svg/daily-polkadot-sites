@@ -13,6 +13,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
+import { probe, probeMotion } from "./probe.mjs";
+
+// A page whose medium needs time (a shader compiling, images decoding) sets data-wait on <html>
+// and removes it when the screen is ready. Wait for that, for at most 8 seconds.
+const usesWait = await fetch(process.argv[2] + "/").then((r) => r.text()).then((html) => /<html[^>]*\bdata-wait\b/i.test(html)).catch(() => false);
+const settled = (page) => page.waitForFunction(() => !document.documentElement.hasAttribute("data-wait"), null, { timeout: 8000 }).catch(() => undefined);
 
 const [base, appDir, outDir] = process.argv.slice(2);
 if (!base || !appDir || !outDir) { console.error("Usage: check.mjs <base-url> <app-dir> <out-dir>"); process.exit(2); }
@@ -24,9 +30,30 @@ const sizes = [
   { name: "desktop", width: 1280, height: 800, isMobile: false, hasTouch: false },
 ];
 const schemes = ["light", "dark"];
-const browser = await chromium.launch();
+// QUALITY_BROWSER_CHANNEL=chrome drives the Chrome already on a laptop instead of Playwright's own
+// download. CI leaves it unset.
+const browser = await chromium.launch(process.env.QUALITY_BROWSER_CHANNEL ? { channel: process.env.QUALITY_BROWSER_CHANNEL } : {});
 const report = [];
 let failed = false;
+
+// The first phone viewport of a screenshot, two ways: a small JPEG for the contact sheet and the
+// ledger (design/shots/), and a silhouette (39 by 84 greys, blurred) that sameness.mjs compares
+// with earlier builds to catch the same page in new colors.
+const lab = await (await browser.newContext({ viewport: { width: 400, height: 860 } })).newPage();
+async function firstScreen(png) {
+  return lab.evaluate(async (b64) => {
+    const img = new Image(); img.src = "data:image/png;base64," + b64; await img.decode();
+    const full = document.createElement("canvas"); full.width = 390; full.height = 844;
+    const fx = full.getContext("2d"); fx.filter = "blur(12px)"; fx.drawImage(img, 0, 0, 390, 844, 0, 0, 390, 844);
+    const small = document.createElement("canvas"); small.width = 39; small.height = 84;
+    const sx = small.getContext("2d", { willReadFrequently: true }); sx.imageSmoothingQuality = "high"; sx.drawImage(full, 0, 0, 39, 84);
+    const d = sx.getImageData(0, 0, 39, 84).data; let bytes = "";
+    for (let i = 0; i < d.length; i += 4) bytes += String.fromCharCode(Math.round(0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]));
+    const sharp = document.createElement("canvas"); sharp.width = 390; sharp.height = 844;
+    sharp.getContext("2d").drawImage(img, 0, 0, 390, 844, 0, 0, 390, 844);
+    return { sil: btoa(bytes), jpeg: sharp.toDataURL("image/jpeg", 0.72).split(",")[1] };
+  }, png.toString("base64"));
+}
 
 for (const size of sizes) {
   for (const scheme of schemes) {
@@ -42,6 +69,7 @@ for (const size of sizes) {
         await page.locator(sel).first().click({ timeout: 5000 }).catch((e) => errors.push(`click ${sel}: ${e.message.split("\n")[0]}`));
         await page.waitForTimeout(250);
       }
+      await settled(page);
       await page.waitForTimeout(st.wait ?? 400);
       // Scroll through the page once so lazy images and scroll reveals load before the full-page
       // screenshot, then come back to the top (photographs are lazy below the first screen).
@@ -86,6 +114,18 @@ for (const size of sizes) {
       if (wide.length) errors.push(...wide.map((w) => `past the screen edge: ${w}`));
       const file = `${st.name}-${size.name}-${scheme}.png`;
       await page.screenshot({ path: path.join(outDir, file), fullPage: true });
+      // The page as data (probe.mjs), for the lint scripts: tells, copy, type and sameness.
+      try {
+        fs.mkdirSync(path.join(outDir, "dom"), { recursive: true });
+        const dump = await probe(page);
+        if (size.name === "phone") {
+          await page.evaluate(() => window.scrollTo(0, 0));
+          const first = await firstScreen(await page.screenshot({ fullPage: false }));
+          dump.page.sil = first.sil;
+          if (scheme === "light" && st === cfg.states[0]) fs.writeFileSync(path.join(outDir, "first.jpg"), Buffer.from(first.jpeg, "base64"));
+        }
+        fs.writeFileSync(path.join(outDir, "dom", `${st.name}-${size.name}-${scheme}.json`), JSON.stringify({ state: st.name, size: size.name, scheme, hash: st.hash ?? "", ...dump }));
+      } catch (e) { console.warn(`probe ${st.name}/${size.name}/${scheme}: ${String(e).slice(0, 200)}`); }
       let violations = [];
       if (scheme === "light" || st.axeDark) {
         const res = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
@@ -104,7 +144,7 @@ for (const size of sizes) {
     await ctx.close();
   }
 }
-// Motion filmstrips (docs/design-standard.md, section 3): for each state marked "motion": true,
+// Motion filmstrips (design/motion.md): for each state marked "motion": true,
 // frames of the phone view in light mode with motion on, from the moment the page loads, so the
 // design reviewer can judge the entrance choreography from stills.
 const FRAMES = [0, 150, 300, 600, 1200, 2000];
@@ -115,8 +155,25 @@ if (motionStates.length) {
     const page = await ctx.newPage();
     await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "load" });
     // the app routes after load; wait for its first painted screen, then start the clock
-    await page.waitForFunction(() => document.documentElement.classList.contains("ready"), null, { timeout: 4000 }).catch(() => undefined);
+    // (builds from the starter drop data-wait from <html>; the 16 older ones add the class "ready")
+    if (usesWait) await settled(page);
+    else await page.waitForFunction(() => document.documentElement.classList.contains("ready"), null, { timeout: 4000 }).catch(() => undefined);
+    // A moment that follows a tap: press the state's clicks, and start the clock at the last one,
+    // so the frames show what the tap sets off. With no clicks the frames show the screen arriving.
+    const clicks = st.clicks ?? [];
+    if (clicks.length) {
+      await page.waitForTimeout(st.wait ?? 400);
+      for (const [i, sel] of clicks.entries()) {
+        await page.locator(sel).first().click({ timeout: 5000, noWaitAfter: true }).catch((e) => console.warn(`motion ${st.name}: click ${sel}: ${e.message.split("\n")[0]}`));
+        if (i < clicks.length - 1) await page.waitForTimeout(250);
+      }
+    }
     const t0 = Date.now();
+    // what is animating at that moment, for the motion tells
+    try {
+      fs.mkdirSync(path.join(outDir, "dom"), { recursive: true });
+      fs.writeFileSync(path.join(outDir, "dom", `motion-${st.name}.json`), JSON.stringify({ state: st.name, animations: await probeMotion(page) }));
+    } catch (e) { console.warn(`motion probe ${st.name}: ${String(e).slice(0, 200)}`); }
     for (const t of FRAMES) {
       const wait = t - (Date.now() - t0);
       if (wait > 0) await page.waitForTimeout(wait);
@@ -127,7 +184,7 @@ if (motionStates.length) {
   await ctx.close();
 }
 
-// Hero shots (RECIPE.md gate 6): for each state marked "hero": true, the phone's first screen at
+// Hero shots (recipe/7-ship.md): for each state marked "hero": true, the phone's first screen at
 // twice the pixels, settled, ready to copy into public/hero/. Light by default; "heroSchemes":
 // ["light", "dark"] adds hero-<state>-dark.png for a <picture> that follows the reader's theme.
 // "heroHide" lists selectors hidden for the shot only (a sample's instruction strip, the top bar),
@@ -141,6 +198,7 @@ for (const scheme of ["light", "dark"]) {
     const page = await ctx.newPage();
     await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "networkidle" });
     for (const sel of st.clicks ?? []) { await page.locator(sel).first().click({ timeout: 5000 }).catch(() => undefined); await page.waitForTimeout(250); }
+    await settled(page);
     await page.waitForTimeout((st.wait ?? 400) + 600);
     if (st.heroHide?.length) await page.addStyleTag({ content: st.heroHide.map((sel) => `${sel} { display: none !important; }`).join("\n") });
     if (st.heroScroll) {

@@ -1,0 +1,58 @@
+name: Tools and starter
+
+# Tests for the scripts a build depends on (the deal, the design checks, the font and image fetchers)
+# and for the starter every product is copied from: install, typecheck, unit tests, both builds and
+# the contract tests. Signs nothing and deploys nothing.
+on:
+  push:
+    branches: ["claude/**", "main"]
+    paths: ["tools/**", "starter/**", "design/**", ".github/workflows/tools.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # node --test does not take a folder on Node 22: name the files with a pattern.
+      - name: Deal, design checks and font fetcher
+        run: node --test "tools/design/test/*.test.mjs" "tools/quality/test/*.test.mjs" "tools/fonts/test/*.test.mjs" "tools/recipe/test/*.test.mjs"
+      - name: Image fetcher
+        run: |
+          (cd tools/photos && npm install --no-audit --no-fund)
+          node --test "tools/photos/test/*.test.mjs"
+      - name: The menus parse and a deal can be made
+        run: |
+          node tools/design/draw.mjs menu > /dev/null
+          node tools/design/draw.mjs barred
+
+  starter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install, typecheck, test, build
+        working-directory: starter
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm test
+          npm run build
+          npm run build:worker
+          if LC_ALL=C grep -q -P '[^\x00-\x7F]' dist-worker/worker.js; then echo "::error::dist-worker/worker.js has non-ASCII bytes; the app reads worker code as Latin-1"; exit 1; fi
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Contract tests
+        working-directory: starter/contracts
+        run: |
+          git clone --depth 1 https://github.com/foundry-rs/forge-std lib/forge-std
+          forge test -vv

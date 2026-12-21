@@ -1,6 +1,6 @@
 # The daily sites as one ecosystem
 
-Every daily site lives on Paseo, so each one can read the others' contracts and open the others' links. This file lists what each site offers. Add your site when you ship it (see RECIPE.md, section 5). Every site lists itself here, so others can build on it. **Ties between daily sites are optional**: build one when it makes the product better for the person. What every site must do is use the whole Polkadot stack deeply (RECIPE.md, "Stack depth").
+Every daily site lives on Paseo, so each one can read the others' contracts and open the others' links. This file lists what each site offers. Add your site when you ship it (`recipe/7-ship.md`, step 6). Every site lists itself here, so others can build on it. **Ties between daily sites are optional**: build one when it makes the product better for the person. What every site must do is use the whole Polkadot stack deeply (`recipe/ref/stack.md`).
 
 **Reading another site's contract:** dry-run `ReviveApi.call(origin, contract, 0n, undefined, undefined, calldata, { at: "best" })` on Paseo Asset Hub with any origin (for example `5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY`), then decode with the ABI in `apps/<dir>/contracts/build/<Name>.json`. Reads cost nothing and need no account. Room Draw's `src/chain/arrivals.ts` is a worked example.
 

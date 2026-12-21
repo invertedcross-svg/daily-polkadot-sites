@@ -2,7 +2,7 @@
 
 A new small app every morning, built for the Polkadot app (TrUAPI host) and published on the Paseo testnet bulletin chain. Each app lives in `apps/<date>-<slug>/`; pushing one runs `.github/workflows/deploy.yml`, which builds it and deploys it with Parity's `polkadot-app-deploy` to `https://<name>.paseo.li`.
 
-How each day's app is made is in [RECIPE.md](RECIPE.md), and how it is designed in [docs/design-standard.md](docs/design-standard.md) (from 19 Dec 2026). From 16 Dec 2026 every app also has its own README, with screenshots and why it's useful, linked from its row below; [docs/ideas.md](docs/ideas.md) lists who each site is for and what kind of product it is. When an app needs a smart contract, its Solidity lives in `apps/<date>-<slug>/contracts/` and `.github/workflows/contracts.yml` compiles it and deploys it to Paseo Asset Hub (see `tools/contracts`).
+How each day's app is made is in [RECIPE.md](RECIPE.md): a short runbook whose stages live in [`recipe/`](recipe/). How each one gets its look is in [`design/`](design/README.md): a script deals the layout, visual language, medium and type from menus, away from what earlier builds used. The recipe the first 16 apps were built with is in [`docs/archive/`](docs/archive/README.md). From 16 Dec 2026 every app also has its own README, with screenshots and why it's useful, linked from its row below; [docs/ideas.md](docs/ideas.md) lists who each site is for and what kind of product it is. When an app needs a smart contract, its Solidity lives in `apps/<date>-<slug>/contracts/` and `.github/workflows/contracts.yml` compiles it and deploys it to Paseo Asset Hub (see `tools/contracts`).
 
 ## Sites so far
 

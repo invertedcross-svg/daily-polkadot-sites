@@ -1,0 +1,8 @@
+{
+  "name": "product-name-jan01.paseo",
+  "displayName": "PRODUCT NAME",
+  "description": "ONE SENTENCE: WHAT IT DOES, FOR WHOM.",
+  "category": "CATEGORY",
+  "bar": { "depth": [], "stack": ["contracts", "assets", "statements", "app"], "capabilities": ["contract", "signer", "statement-store", "chat", "notifications", "host-storage", "theme", "assets"] },
+  "originality": { "shape": "SHAPE", "nearest": [] }
+}

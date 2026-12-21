@@ -2,3 +2,7 @@ node_modules/
 dist/
 *.bulletin.car
 dist-worker/
+.quality/
+# fonts fetched at build time (tools/fonts/fetch.mjs): never committed
+apps/*/public/fonts/
+apps/*/src/fonts.gen.css
