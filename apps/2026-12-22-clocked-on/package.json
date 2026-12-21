@@ -11,6 +11,8 @@
     "build:worker": "node build-worker.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/overpass": "5.3.1",
+    "@fontsource/londrina-solid": "5.3.1",
     "@parity/product-sdk-chain-client": "0.14.4",
     "@parity/product-sdk-descriptors": "0.18.0",
     "@parity/product-sdk-host": "0.38.1",

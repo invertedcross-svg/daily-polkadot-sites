@@ -251,7 +251,8 @@ export function color([r, g, b]) {
 }
 export const BAND = {
   // Cream proper, plus the green-grey papers (#EEF2EA) that play the same part. Cool pales are not paper.
-  paper: ({ L, C, h }) => L >= 90 && L < 99.5 && ((C >= 0.004 && C <= 0.05 && h >= 50 && h <= 150) || (L >= 94 && C < 0.004)),
+  // plain white (L 98.5 or more with no tint: the "white" band of sameness.mjs) is not a paper ground
+  paper: ({ L, C, h }) => L >= 90 && L < 99.5 && !(L >= 98.5 && C < 0.003) && ((C >= 0.004 && C <= 0.05 && h >= 50 && h <= 150) || (L >= 94 && C < 0.004)),
   nearBlack: ({ L, C }) => L <= 23 && C <= 0.02,
   terracotta: ({ L, C, h }) => L >= 50 && L <= 72 && C >= 0.1 && h >= 15 && h <= 55,
   vermilion: ({ L, C, h }) => L >= 55 && L <= 72 && C >= 0.18 && h >= 15 && h <= 45,
@@ -469,7 +470,9 @@ function screenRules(d, ctx) {
   const caps = own.filter((b) => b.fs <= 15.5 && b.ls > 0.03 && (b.tt === "uppercase" || b.caps || (/[A-Z]{4,}/.test(b.t) && b.t === b.t.toUpperCase())) && /[a-z]{4,}/i.test(b.t));
   if (caps.length) add("T10", caps[0], `${caps.length} label${caps.length > 1 ? "s" : ""}, ${caps[0].fs}px, tracking ${caps[0].ls}em`);
   const vis = own.filter((b) => b.n > 1).map((b) => b.fs);
-  if (phone && vis.length >= 6 && Math.max(...vis) / Math.min(...vis.filter((v) => v >= 11)) < 1.8 && d.page.scrollH > vh * 0.8 && !own.some((b) => b.land === "dialog")) add("T12", h1, `largest text ${Math.max(...vis)}px, smallest ${Math.min(...vis)}px`);
+  // the largest thing may be a figure from the sample (marked data-content), so the top of the scale counts every block
+  const topPx = Math.max(...vis, ...blocks.filter((b) => b.n > 1).map((b) => b.fs));
+  if (phone && vis.length >= 6 && topPx / Math.min(...vis.filter((v) => v >= 11)) < 1.8 && d.page.scrollH > vh * 0.8 && !own.some((b) => b.land === "dialog")) add("T12", h1, `largest text ${topPx}px, smallest ${Math.min(...vis)}px`);
   const track = own.find((b) => b.ls < -0.055 || (b.fs < 20 && b.ls < -0.025) || (b.ls > 0.05 && !b.tt && b.n > 60 && /[a-z]{3}/.test(b.t)));
   if (track) add("T13", track, `tracking ${track.ls}em at ${track.fs}px`);
   const micro = own.filter((b) => b.fs < 11.9 && !/^(sup|sub)$/.test(b.tag) && /[a-z\d]/i.test(b.t));

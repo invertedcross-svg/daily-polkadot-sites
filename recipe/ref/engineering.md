@@ -36,7 +36,7 @@ Changed with host 0.38.1, not yet confirmed on a phone (Android nightly 1103 and
 2. Pad content with `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)`. Never hard-code bar sizes.
 3. Insets jump while the page is open and the viewport does not resize.
 4. The keyboard is not in the bottom inset: use `visualViewport`.
-5. Paint the background to every edge. Keep key content out from under the menu at the top left.
+5. Paint the background to every edge. Keep key content out from under the menu at the top left: inside the app (`place` is "app"), start the top row 72 px in until its real size is measured. In a plain browser there is no menu, so the screenshots, and the positions in `direction.json`, show the page without that indent.
 
 ## Transactions
 

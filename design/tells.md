@@ -3,7 +3,7 @@
 `tools/quality/tells.mjs` finds the rows marked `script` after a build. A person or a screenshot reviewer judges the rows marked `critic`.
 Scoring: a hit marked **block** stops the build alone. Other hits count per screen by cause, so a cream ground that trips three rows counts once.
 The build stops at 3 causes in the first phone viewport, 5 on any one screen, or 5 found only in source. Rows marked *note* never count.
-Use this file to repair, not to plan. Look up the id from the report, make the change in the third column, build again.
+Read the rows marked **block** before you write a screen. Use the rest to repair, not to plan: look up the id from the report, make the change in the third column, build again.
 Repair the ground, the layout and the headline first. They clear several rows at once.
 A choice made in `direction.json` is not counted, except R1 and R2. Excuse a real exception in `quality.json` under `lint.allow`, with the reason.
 

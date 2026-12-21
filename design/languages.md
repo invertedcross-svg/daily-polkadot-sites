@@ -191,7 +191,7 @@ A script deals from this file and prints only the dealt entries. A language chan
 - grounds: saturated, white
 - type: comic, grotesque
 - motion: cut, stepped
-- look: Flat color with solid black shadow areas and one ink line weight of 3 to 4 px. Panels, gutters of 8 to 12 px, speech balloons, motion lines. A real comic face for speech only, at 17 px or larger.
+- look: Flat color with solid black shadow areas and one ink line weight of 3 to 4 px on frames and balloons, thinner in proportion inside drawings under 100 px. Panels, gutters of 8 to 12 px, speech balloons, motion lines. A real comic face for speech only, at 17 px or larger.
 - build: CSS grid with `clip-path` panels, SVG balloons sized by their text, `steps()` timing. Hard cuts between panels, with one element snapping per beat. Draw one or two characters from SVG parts with 4 poses and 4 faces each.
 - suits: Quizzes, disputes explained, etiquette, a first run told as a story.
 - wrong for: Long tables.

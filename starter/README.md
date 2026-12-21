@@ -45,7 +45,7 @@ Everything below the interface of a new product, working and tested. It has no H
 
 - Outside the Polkadot app and dot.li there is no chain: `place` is "browser" and only the demo works.
 - `app.reader()` never prompts. `app.signer()` and `app.tx` do, so use them only where someone writes.
-- Show the amount, who gets it and what cannot be undone at "review", and wait for a tap: the app may sign without asking.
+- A write that moves money or gives something up: show the amount, who gets it and what cannot be undone at "review", and wait for a tap, because the app may sign without asking. A write that only records something the person just said (a vote, a log line) needs no second tap: the labelled button is the confirmation.
 - When `failed` has `sent: "unknown"`, read the contract before offering another try. `canRetry()` says which.
 - `failure` is a code. Write the words per product, for every code and every Solidity error.
 - `events` is null when the app followed the send: read the state instead.

@@ -2,7 +2,7 @@
 // page probe, then every lint script that exists. Needs a browser that Playwright can drive, so it
 // is for a laptop; the cloud builder gets the same output from the "Quality checks" workflow and
 // the shots/<app> branch.
-// Usage: node tools/quality/local.mjs apps/<dir> [--no-build] [--out <dir>] [--only <state,state>]
+// Usage: node tools/quality/local.mjs apps/<dir> [--no-build] [--out <dir>]
 import fs from "node:fs";
 import path from "node:path";
 import net from "node:net";

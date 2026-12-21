@@ -55,6 +55,49 @@ async function firstScreen(png) {
   }, png.toString("base64"));
 }
 
+// Visible elements that straddle the left or right edge of the screen, outside any
+// sideways-scrolling container. Runs in the page.
+const pastEdge = () => {
+  const vw = document.documentElement.clientWidth;
+  const hits = new Set();
+  for (const el of document.body.querySelectorAll("*")) {
+    const cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden" || cs.position === "fixed" || Number(cs.opacity) === 0) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width <= 1 || r.height <= 1) continue;
+    if (r.right <= 0 || r.left >= vw) continue;
+    if (r.right <= vw + 1 && r.left >= -1) continue;
+    let p = el.parentElement, inScroller = false;
+    while (p && p !== document.body) {
+      const ox = getComputedStyle(p).overflowX;
+      if (ox === "auto" || ox === "scroll") { inScroller = true; break; }
+      p = p.parentElement;
+    }
+    if (!inScroller) hits.add(el);
+  }
+  const name = (el) => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : "");
+  // only the outermost offenders
+  return [...hits].filter((el) => !hits.has(el.parentElement)).slice(0, 5).map((el) => {
+    const r = el.getBoundingClientRect();
+    return `${name(el)} (${Math.round(r.left)} to ${Math.round(r.right)} of ${vw}px)`;
+  });
+};
+
+// Text that no longer fits the box it sits in. Runs in the page.
+const cutText = () => {
+  const out = [];
+  const name = (el) => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : "");
+  for (const el of document.body.querySelectorAll("*")) {
+    const cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden" || cs.display.startsWith("inline") || !el.clientWidth) continue;
+    if (!["visible", "hidden", "clip"].includes(cs.overflowX) || cs.textOverflow === "ellipsis") continue;
+    if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+    const over = el.scrollWidth - el.clientWidth;
+    if (over > 1) out.push(`${name(el)} "${el.textContent.trim().slice(0, 30)}": text is ${over}px wider than its box`);
+  }
+  return out.slice(0, 5);
+};
+
 for (const size of sizes) {
   for (const scheme of schemes) {
     const ctx = await browser.newContext({ ...(cfg.timezone ? { timezoneId: cfg.timezone } : {}), viewport: { width: size.width, height: size.height }, isMobile: size.isMobile, hasTouch: size.hasTouch, colorScheme: scheme, reducedMotion: "reduce", deviceScaleFactor: 1 });
@@ -86,31 +129,7 @@ for (const size of sizes) {
       // has overflow hidden (Fair Shake's check card, 15 Dec 2026). Report visible elements that
       // straddle the left or right edge, outside any sideways-scrolling container. Elements wholly
       // off screen (skip links, closed drawers) and fixed ones are left alone.
-      const wide = await page.evaluate(() => {
-        const vw = document.documentElement.clientWidth;
-        const hits = new Set();
-        for (const el of document.body.querySelectorAll("*")) {
-          const cs = getComputedStyle(el);
-          if (cs.display === "none" || cs.visibility === "hidden" || cs.position === "fixed" || Number(cs.opacity) === 0) continue;
-          const r = el.getBoundingClientRect();
-          if (r.width <= 1 || r.height <= 1) continue;
-          if (r.right <= 0 || r.left >= vw) continue;
-          if (r.right <= vw + 1 && r.left >= -1) continue;
-          let p = el.parentElement, inScroller = false;
-          while (p && p !== document.body) {
-            const ox = getComputedStyle(p).overflowX;
-            if (ox === "auto" || ox === "scroll") { inScroller = true; break; }
-            p = p.parentElement;
-          }
-          if (!inScroller) hits.add(el);
-        }
-        const name = (el) => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : "");
-        // only the outermost offenders
-        return [...hits].filter((el) => !hits.has(el.parentElement)).slice(0, 5).map((el) => {
-          const r = el.getBoundingClientRect();
-          return `${name(el)} (${Math.round(r.left)} to ${Math.round(r.right)} of ${vw}px)`;
-        });
-      });
+      const wide = await page.evaluate(pastEdge);
       if (wide.length) errors.push(...wide.map((w) => `past the screen edge: ${w}`));
       const file = `${st.name}-${size.name}-${scheme}.png`;
       await page.screenshot({ path: path.join(outDir, file), fullPage: true });
@@ -207,6 +226,24 @@ for (const scheme of ["light", "dark"]) {
       await page.waitForTimeout(400);
     }
     await page.screenshot({ path: path.join(outDir, `hero-${st.name}${scheme === "dark" ? "-dark" : ""}.png`) });
+    await page.close();
+  }
+  await ctx.close();
+}
+
+// The narrowest phone still common is 360 wide (design/type/rules.md). No screenshots here, only
+// what stops fitting: a label that touched its frame at 360 was found by hand on 22 Dec 2026.
+{
+  const ctx = await browser.newContext({ ...(cfg.timezone ? { timezoneId: cfg.timezone } : {}), viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, colorScheme: schemes[0], reducedMotion: "reduce", deviceScaleFactor: 1 });
+  for (const st of cfg.states) {
+    const page = await ctx.newPage();
+    await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "networkidle" }).catch(() => undefined);
+    for (const sel of st.clicks ?? []) { await page.locator(sel).first().click({ timeout: 5000 }).catch(() => undefined); await page.waitForTimeout(250); }
+    await settled(page);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const errors = [...(await page.evaluate(pastEdge)).map((w) => `past the edge: ${w}`), ...(await page.evaluate(cutText))];
+    if (overflow > 1 || errors.length) failed = true;
+    report.push({ state: st.name, size: "narrow-360", scheme: schemes[0], loadMs: 0, overflow, errors, violations: [] });
     await page.close();
   }
   await ctx.close();

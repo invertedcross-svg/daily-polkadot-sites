@@ -25,7 +25,7 @@ Everything above is the cloud computer. On a machine that has a browser and may 
 QUALITY_BROWSER_CHANNEL=chrome node tools/quality/local.mjs apps/<dir>
 ```
 
-It fetches the fonts, installs the app's packages on first run, builds, serves, takes the same screenshots and page dumps, runs the four design checks and the contact sheet, and writes `apps/<dir>/.quality/`, the folder the exit checks read. `QUALITY_BROWSER_CHANNEL=chrome` uses the installed Chrome; leave it out if Playwright's own browser is installed. It does not run the typecheck or the tests: run `npm run typecheck` and `npm test` in the app yourself, and `forge test` in `contracts/` if Foundry is installed. Wherever a stage says "push, then fetch", run this.
+It fetches the fonts, installs the app's packages on first run, builds, serves, takes the same screenshots and page dumps, runs the four design checks and the contact sheet, and writes `apps/<dir>/.quality/`, the folder the exit checks read. `QUALITY_BROWSER_CHANNEL=chrome` uses the installed Chrome; leave it out if Playwright's own browser is installed. Add `--no-build` to shoot the last build again. It does not run the typecheck or the tests: run `npm run typecheck` and `npm test` in the app yourself, and `forge test` in `contracts/` if Foundry is installed. Wherever a stage says "push, then fetch", run this.
 
 ## Workflows
 
@@ -100,6 +100,7 @@ A push that touches `tools/`, `starter/` or `design/` also runs "Tools and start
 | `name`, `hash` | File name and the URL hash to open |
 | `wait` | Milliseconds to settle (default 400) |
 | `clicks` | CSS selectors pressed in order after load |
+| every state, automatically | A pass at 360 wide with no screenshots: page overflow, elements past the edge, and text wider than its box fail the report |
 | `motion: true` | Filmstrip with motion on: frames at 0, 150, 300, 600, 1200 and 2000 ms. With `clicks`, the clock starts at the last click, so the frames show what the tap sets off. Without, it starts when `data-wait` leaves `<html>` (the starter's `src/start.ts` removes it) |
 | `lint.allow` (top level, beside `states`) | Up to five excuses for the design checks: `{ "rule": "S06", "match": "<text on screen>", "why": "<reason>" }` |
 | `hero: true` | A 2x phone shot (`heroScroll`, `heroHide`, `heroSchemes` tune it) |
