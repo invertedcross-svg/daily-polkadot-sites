@@ -49,7 +49,11 @@ gh api -X POST $R/actions/workflows/deploy.yml/dispatches \
 
 **Worker order:** the workflow publishes `dist-worker` to `worker.<label>.paseo`, then the page with its manifest. On a first deploy it registers the name first (proven in CI, Dec 2026). The manifest puts "Proceed in chat" in the app's menu: untested for our names, and it fails for a name a phone owns (from docs).
 
-**Preview:** add `-f 'inputs[name]=<other-label>.paseo'` to publish the same app under another name while the live site stays. The preview has its own product account and chat room.
+## Preview
+
+Add `-f 'inputs[name]=<other-label>.paseo'` to publish the same app under another name while the live site stays. The preview has its own product account and chat room.
+
+`https://<label>.paseo.li` is Polkadot's web host: it looks the name up and loads the product in a frame, which takes up to 45 seconds the first time. The product counts as running in the app there, so the bare address shows the visitor's own data, empty until they sign in. `https://<label>.paseo.li/#demo=<state>` shows a sample state: the host passes the hash on (seen 22 Dec 2026).
 
 ## Funds
 

@@ -12,6 +12,9 @@ import type { App } from "./state/app.ts";
 // `<html>` carries the attribute `data-wait` until you remove it. Remove it when the first screen has
 // painted (after a shader compiles or the first images decode, if the medium needs that): screenshots
 // and the motion filmstrip start from that moment.
+//
+// More than one screen: push a history entry for each step (`history.pushState`) and redraw on
+// `popstate`, so the back button goes back one screen and does not leave the product.
 
 export function start(app: App): void {
   void app;

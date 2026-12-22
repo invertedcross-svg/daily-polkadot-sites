@@ -13,7 +13,7 @@ Time: 45 minutes. `recipe/ref/deploy.md` has the commands.
 4. **`REVIEW.md`**, at most 400 words, three headings:
    - `## Promises and their tests`: a table, one row per rule the product promises, with the test that checks it.
    - `## Not tested inside the Polkadot app`: every capability and flow that ran only on the sample or in CI.
-   - `## Weak spots`: what the reviewers scored lowest and what you would do next.
+   - `## Weak spots`: what the reviewers scored lowest and what you would do next, and every line of `reviews/weak-spots.md` from stage 6.
 
 5. **Record the build.** Run `node tools/quality/sameness.mjs apps/<dir> apps/<dir>/.quality --record`. It writes this build's line to `design/ledger.jsonl` (its dealt axes and what was measured on screen) and its first screen to `design/shots/`. Then add the fonts to `design/type/library.json`: append `"<dir>:display"` or `"<dir>:text"` to each family's `used_by`.
 

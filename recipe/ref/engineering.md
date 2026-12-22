@@ -60,6 +60,8 @@ Never rely on the app to ask. Its approval prompt is proven on a phone (18 Dec 2
 
 - Every screen has these states: first run, loading (skeleton after about 150 ms, kept at least 300 ms), empty, sparse, dense, error, offline or host missing, success. Errors say what happened, what it means and what to do.
 - Also cover a broken link, a full group, a passed deadline, two tabs, a refresh while signing.
+- The back button goes back one screen. A product with more than one screen pushes a history entry for each step (`history.pushState`) and redraws on `popstate`. Without it, back leaves the product (found in the flagship, 22 Dec 2026).
+- A page left open follows what happens elsewhere: lines written from the chat or another tab show up without a reload.
 - Reconnect after a drop. Refresh after writes. Mark old data "as of block N". Retries are safe to repeat; no double submits.
 - Feedback within 100 ms of every press. Optimistic updates need a visible pending state and a rollback.
 - Prefer undo for reversible actions. Confirm irreversible ones in the page with a button that names the outcome.
