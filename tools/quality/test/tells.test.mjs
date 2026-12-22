@@ -98,6 +98,18 @@ test("lineTells finds the copy rules one line can break", async () => {
   assert.deepEqual(lineTells("Got it. In at 6:52, and nobody can change that."), []);
   assert.ok(lineTells("Something went wrong").some((x) => x.id === "W18"));
 });
+test("L19 fires on a phone screen with a hole in its middle; K19 on the browser's own date field", () => {
+  const top = [H("Log a past lunch"), block({ t: "About when?", y: 150 })], low = ctl({ t: "No lunch", y: 700 });
+  assert.ok(ids(run(screen({ blocks: top, controls: [ctl({ tag: "input", t: "", y: 180 }), low] }))).has("L19"));
+  assert.ok(!ids(run(screen({ blocks: top, controls: [ctl({ tag: "input", t: "", y: 180 }), low], media: [{ kind: "svg", x: 16, y: 250, w: 358, h: 420 }] }))).has("L19"), "a picture fills it");
+  assert.ok(!ids(run(screen({ blocks: top, controls: [ctl({ tag: "input", t: "", y: 180 }), low], boxes: [box({ y: 250, h: 420, bw: 3 })] }))).has("L19"), "so does a drawn panel");
+  assert.ok(ids(run(screen({ blocks: top, controls: [ctl({ tag: "input", t: "", y: 180 }), low], boxes: [box({ y: 140, h: 620, bw: 3 })] }))).has("L19"), "a frame around the hole does not");
+  assert.ok(!ids(run(screen({ blocks: top, controls: [ctl({ tag: "input", t: "", y: 180 })] }))).has("L19"), "space after the last thing is not a hole");
+  assert.ok(!ids(run(screen({ size: "desktop", page: { vw: 1280, vh: 800 }, blocks: top, controls: [ctl({ tag: "input", t: "", y: 180 }), low] }))).has("L19"), "never on a desktop");
+  assert.ok(ids(run(screen({ controls: [ctl({ tag: "input", type: "date", t: "" })] }))).has("K19"));
+  assert.ok(!ids(run(screen({ controls: [ctl({ tag: "input", type: "text", t: "" })] }))).has("K19"));
+});
+
 test("L18 fires on a desktop that is the phone column, not on a composed one or under a sheet", () => {
   const wide = (blocks, o = {}) => screen({ size: "desktop", page: { vw: 1280, vh: 800 }, controls: [], blocks, ...o });
   const col = [block({ t: "Which day?", x: 64, y: 100, w: 500 }), block({ t: "About when?", x: 64, y: 300, w: 560 })];

@@ -101,6 +101,7 @@ A choice made in `direction.json` is not counted, except R1 and R2. Excuse a rea
 | L13 | FAQ section | Answer the one real question next to the control that raises it | script |
 | L14 | Last button repeats the first | End when the content ends | script |
 | L17 | "Scroll to explore" | Let the next block show at the bottom edge | script |
+| L19 | A phone screen with a hole in its middle: a third of the screen or more with nothing between the content and the buttons | Compose for the height: enlarge the thing the screen is about, or bring the controls up to it | script, block |
 | L18 | A desktop screen that is the phone column: its content spans under 60% of the width | Compose for the width: the thing the screen is about sits beside its controls. A page meant as one reading column is excused in `quality.json`, `lint.allow` | script, block |
 
 ## Components
@@ -120,6 +121,7 @@ A choice made in `direction.json` is not counted, except R1 and R2. Excuse a rea
 | K16 | Sparkline, dot row or donut with no label or source | The one chart that answers a question, with units | critic |
 | K17 | Row with tag, title, meta, quote and thumbnail all at once | Title, one deciding fact, one action | critic |
 | K18 | "Sent" or "Saved" with nothing behind it | Wire it, or remove it | critic |
+| K19 | The browser's own date or time field (`input type=date`, `time`). It draws in the device's format, which will not match the dates the product writes | The product's own control: its squares, a strip of days, a row of times. A date years away is excused in `quality.json`, `lint.allow` | script, block |
 
 ## Motion
 

@@ -42,6 +42,11 @@ Names belong to the deploy tool's shared testnet account unless someone signs in
 | iOS `navigateTo` may drop the path and hash. Make the target useful without them, or pass state through host storage | from docs |
 | Open another site: `navigateTo("https://<label>.paseo/<hash>")` inside the app, `https://<label>.paseo.li/<hash>` outside | untested on a phone |
 
+## Screenshots
+
+- The screenshot tool parks the pointer after a state's clicks. Before 22 Dec 2026 it stayed where it pressed, so whatever was drawn there showed its hover style and a critic read an underlined button as a link.
+- `<input type=date>` and `type=time` draw in the format of the machine taking the screenshot: 30/11/2026 and 14:30 on a British laptop, 11/30/2026 and 2:30 PM in CI. Neither Playwright's `locale` nor `--lang` changes it. Tell K19 keeps them out.
+
 ## Code
 
 - Reuse Apache-2.0 and MIT code with credit. GPL and AGPL code (Mandate) is for ideas only.

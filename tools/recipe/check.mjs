@@ -279,6 +279,11 @@ stages.build = () => {
   out.push(row((bar.depth ?? []).length >= 2 && !depthMissing.length, "every claimed depth item is backed by code", depthMissing.length ? `not found: ${depthMissing.join(", ")}` : (bar.depth ?? []).join(", ")));
   out.push(row(tests.length > 0 && /from ["']fast-check["']/.test(testSrc), "unit tests and property tests in src/", `${tests.length} test files`));
   if (worker) out.push(row(walk(A("src", "worker")).some((f) => /\.test\.(ts|mjs|js)$/.test(f)), "the chat worker's logic has tests"));
+  if (worker) {
+    const sample = read(A("src", "worker", "transcript.ts")) ?? "";
+    const scripts = JSON.parse(read(A("package.json")) ?? "{}").scripts ?? {};
+    out.push(row(Boolean(scripts["chat-sample"]) && sample.length > 0 && !/^\/\/ EXAMPLE/.test(sample), "the chat's sample is written (src/worker/transcript.ts, run by \"chat-sample\")", !sample ? "missing: recipe/4-build.md step 5" : /^\/\/ EXAMPLE/.test(sample) ? "still the starter's example" : ""));
+  }
   if (contracts.length) {
     out.push(row(walk(A("contracts", "test")).some((f) => f.endsWith(".t.sol")), "the contract has Foundry tests"));
     out.push(row(!/onlyOwner|selfdestruct|Ownable/.test(sol), "the contract has no owner powers"));
@@ -323,6 +328,8 @@ stages.copy = () => {
 
 stages.critique = () => {
   const out = lints(["tells", "copy", "type", "sameness"]).rows;
+  const finish = read(A("reviews", "finish.md"));
+  out.push(row(/^Faults:\s*\d+/m.test(finish ?? ""), "the finish pass ran before the critic (reviews/finish.md)", finish ? (finish.match(/^Faults:.*$/m)?.[0] ?? "no \"Faults: N\" line") : "missing: recipe/6-critique.md step 4"));
   for (const [name, dims] of [["design", 10], ["product", 6]]) {
     const r = rounds(name);
     if (!r.length) { out.push(row(false, `reviews/${name}.md exists`, `recipe/6-critique.md`)); continue; }

@@ -375,7 +375,9 @@ export function interfaceStrings(appDir) {
   const files = [path.join(appDir, "index.html"), ...walk(path.join(appDir, "src"))].filter((f) => fs.existsSync(f));
   for (const f of files) {
     const rel = path.relative(appDir, f).split(path.sep).join("/");
-    if (SEED.test(rel) || /\.(test|spec|d|gen)\.|(^|\/)(test|__tests__)\//.test(rel)) continue;
+    // src/worker/transcript.ts plays the chat's sample: its headings and the person's typed lines
+    // are nobody's interface.
+    if (SEED.test(rel) || /\.(test|spec|d|gen)\.|(^|\/)(test|__tests__)\//.test(rel) || rel === "src/worker/transcript.ts") continue;
     const ext = path.extname(f);
     let src, found = [];
     if (/^\.(html|svelte|vue)$/.test(ext)) found = htmlStrings(fs.readFileSync(f, "utf8"));

@@ -90,6 +90,7 @@ export const RULES = {
   L13: ["count", "template", "FAQ section", "Answer the one real question next to the control that raises it."],
   L14: ["count", "template", "Closing call to action repeats the first button", "End when the content ends."],
   L17: ["count", "template", "Scroll hint", "Let the next block show at the bottom edge."],
+  L19: ["block", "hole", "A hole in the middle of a phone screen", "Compose the screen for its height: enlarge the thing the screen is about until it meets the controls, or bring the controls up to it. Pinning buttons to the bottom of a short screen is what leaves the hole."],
   L18: ["block", "desktopColumn", "Desktop is the phone column", "Compose the screen for the width: put the thing the screen is about (the grid, the day, the picture) beside its controls. A page meant as one reading column is excused in quality.json, lint.allow, with the reason."],
 
   K02: ["count", "edges", "Hairline border plus soft shadow on the same card", "Keep the border or the shadow, never both."],
@@ -101,6 +102,7 @@ export const RULES = {
   K09: ["count", "chips", "Chip soup", "Write the state as plain text in the row and mark only the one that needs action."],
   K13: ["count", "heroPair", "Filled and outlined button pair in the hero", "Keep one action. Load the sample into the tool so no second button is needed."],
   K14: ["count", "states", "No focus or pressed style", "Add :focus-visible and :active styles to every control."],
+  K19: ["block", "nativeField", "The browser's own date or time field", "The browser draws it in the device's format (30/11/2026, 14:30), which will not match the dates the product writes beside it. Use the product's own control: the squares it already draws, a strip of days, a row of times. A date years away is excused in quality.json, lint.allow, with the reason."],
 
   M01: ["count", "entrance", "Same fade-and-rise on many elements", "Show content at once. Animate only the thing the person just changed."],
   M03: ["count", "hover", "Hover lift", "Replace it with an :active pressed state."],
@@ -385,6 +387,20 @@ function screenRules(d, ctx) {
       if (span < 0.6) add("L18", null, `content spans ${Math.round(span * 100)}% of ${vw}px`, d.state);
     }
   }
+  // A phone screen with nothing in its middle: content, a hole of a third of the screen, then the
+  // buttons. Three critics in a row found one on a different screen (a 330 px gap under a small
+  // picture, 400 px between a field and its buttons; 22 Dec 2026). Only what a person sees counts:
+  // words, controls, pictures, and drawn boxes that hold none of those.
+  if (phone) {
+    const leaves = [...d.blocks.filter((b) => !hiddenText(b)).map((b) => ({ ...b, h: b.hgt })), ...d.controls, ...d.media];
+    const drawn = d.boxes.filter((b) => (b.fill || b.bw || b.img) && !leaves.some((l) => inside(l, b, 2)));
+    const spans = [...leaves, ...drawn].filter((i) => i.h > 0 && i.w > 0 && i.y < vh && i.y + i.h > 0).map((i) => [Math.max(0, i.y), Math.min(vh, i.y + i.h)]).sort((a, b) => a[0] - b[0]);
+    let end = spans[0]?.[1] ?? 0, worst = 0, at = 0;
+    for (const [a, b] of spans) { if (a - end > worst) { worst = a - end; at = end; } end = Math.max(end, b); }
+    if (worst > vh * 0.3) add("L19", { y: at, el: "page" }, `${Math.round(worst)}px of nothing from ${Math.round(at)}px down, ${Math.round((worst / vh) * 100)}% of the screen`, d.state);
+  }
+  const native = d.controls.filter((c) => c.tag === "input" && /^(date|time|datetime-local|month|week)$/.test(c.type || ""));
+  if (native.length) add("K19", native[0], `${native.length} field${native.length > 1 ? "s" : ""} of type ${[...new Set(native.map((c) => c.type))].join(", ")}`, d.state);
   const heads = own.filter((b) => b.h >= 1 && b.h <= 3);
   const top = [...own].filter((b) => fold(b) && b.land !== "header" && b.land !== "nav");
   const h1 = heads.find((b) => b.h === 1) ?? [...top].sort((a, b) => b.fs - a.fs)[0];

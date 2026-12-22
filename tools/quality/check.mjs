@@ -157,6 +157,9 @@ for (const size of sizes) {
         await page.locator(sel).first().click({ timeout: 5000 }).catch((e) => errors.push(`click ${sel}: ${e.message.split("\n")[0]}`));
         await page.waitForTimeout(250);
       }
+      // The pointer is still where it last pressed, and what is drawn there now is in its hover
+      // style: a critic read an underlined button label as a text link (22 Dec 2026). Park it.
+      if ((st.clicks ?? []).length) await page.mouse.move(0, 0).catch(() => undefined);
       await settled(page);
       await page.waitForTimeout(st.wait ?? 400);
       // Scroll through the page once so lazy images and scroll reveals load before the full-page
@@ -315,6 +318,7 @@ for (const scheme of ["light", "dark"]) {
     const page = await ctx.newPage();
     await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "networkidle" });
     for (const sel of st.clicks ?? []) { await page.locator(sel).first().click({ timeout: 5000 }).catch(() => undefined); await page.waitForTimeout(250); }
+    await page.mouse.move(0, 0).catch(() => undefined);
     await settled(page);
     await page.waitForTimeout((st.wait ?? 400) + 600);
     if (st.heroHide?.length) await page.addStyleTag({ content: st.heroHide.map((sel) => `${sel} { display: none !important; }`).join("\n") });
@@ -337,6 +341,7 @@ for (const scheme of ["light", "dark"]) {
     const page = await ctx.newPage();
     await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "networkidle" }).catch(() => undefined);
     for (const sel of st.clicks ?? []) { await page.locator(sel).first().click({ timeout: 5000 }).catch(() => undefined); await page.waitForTimeout(250); }
+    await page.mouse.move(0, 0).catch(() => undefined);
     await settled(page);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     const errors = [...(await page.evaluate(pastEdge)).map((w) => `past the edge: ${w}`), ...(await page.evaluate(cutText))];
@@ -369,6 +374,7 @@ for (const scheme of ["light", "dark"]) {
     const page = await ctx.newPage();
     await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "networkidle" }).catch(() => undefined);
     for (const sel of st.clicks ?? []) { await page.locator(sel).first().click({ timeout: 5000 }).catch(() => undefined); await page.waitForTimeout(250); }
+    await page.mouse.move(0, 0).catch(() => undefined);
     await settled(page);
     const before = await page.evaluate(bodySize);
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });

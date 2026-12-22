@@ -4,7 +4,7 @@
 // the shots/<app> branch.
 // Usage: node tools/quality/local.mjs apps/<dir> [--no-build] [--out <dir>] [--only <state,state>]
 // --only shoots just those states into <out>/only/, runs no design checks and leaves the full
-// results alone: a look after a fix in under a minute. The full pass is still the one that counts.
+// results alone: a look after a fix, at about 15 seconds a state. The full pass is still the one that counts.
 import fs from "node:fs";
 import path from "node:path";
 import net from "node:net";
@@ -42,8 +42,10 @@ if (only) { console.log(`\nOnly ${only}: screenshots in ${outDir}. No design che
 for (const lint of ["tells.mjs", "copy.mjs", "type.mjs", "sameness.mjs"]) {
   const file = path.join(here, lint);
   if (!fs.existsSync(file)) continue;
-  const r = spawnSync("node", [file, appDir, outDir], { stdio: "inherit" });
-  if (r.status !== 0) failed = true;
+  // --enforce: a blocked design check fails this run. Until 22 Dec 2026 it did not, and "exit 0"
+  // was read as "all clear" with a blocked report sitting in lint/.
+  const r = spawnSync("node", [file, appDir, outDir, "--enforce"], { stdio: "inherit" });
+  if (r.status !== 0) { failed = true; console.log(`BLOCKED: ${lint.replace(".mjs", "")} (lint/${lint.replace(".mjs", ".md")})`); }
 }
 if (fs.existsSync(path.join(here, "contact.mjs"))) spawnSync("node", [path.join(here, "contact.mjs"), appDir, outDir], { stdio: "inherit" });
 spawnSync("node", [path.join(here, "..", "recipe", "inputs.mjs"), appDir, outDir], { stdio: "inherit" });
