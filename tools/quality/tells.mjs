@@ -90,6 +90,7 @@ export const RULES = {
   L13: ["count", "template", "FAQ section", "Answer the one real question next to the control that raises it."],
   L14: ["count", "template", "Closing call to action repeats the first button", "End when the content ends."],
   L17: ["count", "template", "Scroll hint", "Let the next block show at the bottom edge."],
+  L18: ["block", "desktopColumn", "Desktop is the phone column", "Compose the screen for the width: put the thing the screen is about (the grid, the day, the picture) beside its controls. A page meant as one reading column is excused in quality.json, lint.allow, with the reason."],
 
   K02: ["count", "edges", "Hairline border plus soft shadow on the same card", "Keep the border or the shadow, never both."],
   K03: ["count", "edges", "Colored stripe on one side of a card", "Use a background tint, or a word that says what the note is."],
@@ -373,6 +374,16 @@ function screenRules(d, ctx) {
   const add = (id, at, measured, text) => out.push({ id, y: at?.y ?? 0, el: at ? (at.el ?? name(at)) : "page", text: (text ?? at?.t ?? "").slice(0, 70), measured });
   const blocks = d.blocks, own = blocks.filter((b) => !b.data && !b.svg && !hiddenText(b));
   const fold = (b) => b.y < vh;
+  // A desktop that is the phone column with the other half empty. Four screens of the flagship
+  // passed every check this way and the design critic scored layout 3 (22 Dec 2026). The top bar
+  // is left out, and so is a screen with a sheet open over it.
+  if (!phone && vw >= 1100) {
+    const parts = [...d.blocks, ...d.boxes, ...d.controls].filter((i) => i.y < vh && i.w > 0 && i.w < vw * 0.95 && !/^(header|nav|footer)$/.test(i.land || ""));
+    if (parts.length && !parts.some((i) => i.land === "dialog")) {
+      const span = (Math.max(...parts.map((i) => i.x + i.w)) - Math.min(...parts.map((i) => i.x))) / vw;
+      if (span < 0.6) add("L18", null, `content spans ${Math.round(span * 100)}% of ${vw}px`, d.state);
+    }
+  }
   const heads = own.filter((b) => b.h >= 1 && b.h <= 3);
   const top = [...own].filter((b) => fold(b) && b.land !== "header" && b.land !== "nav");
   const h1 = heads.find((b) => b.h === 1) ?? [...top].sort((a, b) => b.fs - a.fs)[0];

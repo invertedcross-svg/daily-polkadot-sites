@@ -96,6 +96,14 @@ test("lineTells finds the copy rules one line can break", async () => {
   assert.deepEqual(lineTells("Got it. In at 6:52, and nobody can change that."), []);
   assert.ok(lineTells("Something went wrong").some((x) => x.id === "W18"));
 });
+test("L18 fires on a desktop that is the phone column, not on a composed one or under a sheet", () => {
+  const wide = (blocks, o = {}) => screen({ size: "desktop", page: { vw: 1280, vh: 800 }, controls: [], blocks, ...o });
+  const col = [block({ t: "Which day?", x: 64, y: 100, w: 500 }), block({ t: "About when?", x: 64, y: 300, w: 560 })];
+  assert.ok(ids(run([screen(), wide(col)])).has("L18"));
+  assert.ok(!ids(run([screen(), wide([...col, block({ t: "Mon, Dec 14", x: 700, y: 100, w: 500 })])])).has("L18"));
+  assert.ok(!ids(run([screen(), wide([...col, block({ t: "Send 10 shifts", x: 64, y: 400, w: 300, land: "dialog" })])])).has("L18"));
+  assert.ok(!ids(run(screen({ blocks: col }))).has("L18"), "never on a phone");
+});
 
 // ---- retired looks ----
 const paper = () => screen({ page: { ground: CREAM }, blocks: [H("Tonight's tab", { ff: "Lora" }), block({ t: "Total", y: 200, ff: "IBM Plex Mono" })], boxes: [box({ cls: ["receipt"], fill: [255, 253, 248, 1], sides: "t", bs: "dashed", bw: 1 })] });

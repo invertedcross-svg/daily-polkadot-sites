@@ -101,6 +101,7 @@ A choice made in `direction.json` is not counted, except R1 and R2. Excuse a rea
 | L13 | FAQ section | Answer the one real question next to the control that raises it | script |
 | L14 | Last button repeats the first | End when the content ends | script |
 | L17 | "Scroll to explore" | Let the next block show at the bottom edge | script |
+| L18 | A desktop screen that is the phone column: its content spans under 60% of the width | Compose for the width: the thing the screen is about sits beside its controls. A page meant as one reading column is excused in `quality.json`, `lint.allow` | script, block |
 
 ## Components
 

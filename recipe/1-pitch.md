@@ -37,7 +37,7 @@ Before you start, read `recipe/prompts/owner.md` (what the owner said about earl
    | `## Why this wins` | The first minute here against the first minute there, and why it needs Polkadot |
    | `## Shape` | The shape, the three nearest earlier products, how this differs |
    | `## Scenario` | Step 5 |
-   | `## Scope` | The core action. Three to six features, each traced to a complaint. What it will not do. How each weakness the pitch reviewer named is handled, one line each. What a stranger can still see on the chain. The one number or fact that should be the largest thing on screen |
+   | `## Scope` | The core action. Three to six features, each traced to a complaint. What it will not do. How each weakness the pitch reviewer named is handled, one line each. What a stranger can still see on the chain. How long each thing the person relies on lasts (`recipe/ref/known-facts.md`: Bulletin keeps content about two weeks, and the test network can be reset): when the product is worth less once that is gone, the core flow hands the person a copy they keep, and no screen promises longer. The one number or fact that should be the largest thing on screen |
    | `## Stack` | Step 4, plus for each capability: package and call, permission needed, and what the product does without it |
 
    Research you did not use stays out. Nobody reads a longer file.
