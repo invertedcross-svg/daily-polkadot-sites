@@ -18,10 +18,10 @@ export async function showMore(root: HTMLElement, book: Book, go: Go, openCopy: 
     ${header("More", book.d.sample, true)}
     <ul class="things">
       <li><label for="remind">Ask me about lunch at</label><span class="with"><input id="remind" type="time" value="${at === null ? "12:45" : `${pad(Math.floor(at / 60))}:${pad(at % 60)}`}"><button type="button" class="plain" data-does="remind" aria-pressed="${at !== null}">${at === null ? "Turn on" : "Turn off"}</button></span></li>
-      <li><span>Log it by chat</span><button type="button" class="plain" data-does="chat">Open the chat</button></li>
-      <li><span>Keep a copy. The test network can be reset.</span><button type="button" class="plain" data-does="save">Save a copy</button></li>
-      <li><span>Check a saved copy</span><button type="button" class="plain" data-does="open">Open a file</button></li>
-      <li><span>Move to a new phone</span><button type="button" class="plain" data-does="code">Copy your code</button></li>
+      <li><span>Log lunch by message</span><button type="button" class="plain" data-does="chat">Message Clocked On</button></li>
+      <li><span>In this trial run, logs can be lost.</span><button type="button" class="plain" data-does="save">Save as a file</button></li>
+      <li><span>Check a saved file</span><button type="button" class="plain" data-does="open">Choose the file</button></li>
+      <li><span>Move to a new phone</span><button type="button" class="plain" data-does="code">Copy secret code</button></li>
       <li><label for="code">Code from your old phone</label><span class="with"><input id="code" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="plain" data-does="use">Open the log</button></span></li>
     </ul>
     <div class="say"><p role="status"></p></div>`;
@@ -30,10 +30,10 @@ export async function showMore(root: HTMLElement, book: Book, go: Go, openCopy: 
   if (locked) code.focus();
   const save = async () => {
     const { written } = book.page.get();
-    if (!written.length) return "There’s no shift to save yet.";
+    if (!written.length) return "Nothing to save yet. Clock in first.";
     const period = { start: Math.min(...shifts(written).map((s) => s.at)), end: book.now() + 1 };
     const r = await book.record(period, (await book.name()) || "My log");
-    if (!r) return "Your log isn’t open, so there’s nothing to save.";
+    if (!r) return "Your log isn’t open. Enter its code first.";
     saveFile("clocked-on.txt", toFile(r, copyText(r.name, shifts(written), period.start, period.end, says)));
     return "Saved. Anyone with the file can read it.";
   };
@@ -50,7 +50,7 @@ export async function showMore(root: HTMLElement, book: Book, go: Go, openCopy: 
       button.textContent = on ? "Turn off" : "Turn on";
       status.textContent = on ? "You’ll be asked on days you clock in." : "You won’t be asked.";
     }
-    if (does === "chat" && !(await book.d.openRoom())) status.textContent = "In the Polkadot app, go to Chats and look for Clocked On.";
+    if (does === "chat" && !(await book.d.openRoom())) status.textContent = "Look for Clocked On in the Polkadot app’s chats.";
     if (does === "save") status.textContent = await save();
     if (does === "open") pickFile(openCopy);
     if (does === "code") status.textContent = (await copy(await book.code())) ? "Copied. Anyone with this code can read your log." : "The code didn’t copy. Try again.";

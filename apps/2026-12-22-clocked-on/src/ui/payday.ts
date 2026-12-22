@@ -17,17 +17,17 @@ export async function showPayday(root: HTMLElement, book: Book, go: Go, open: Go
   const hours = (minutes: number) => (minutes % 60 === 0 ? String(minutes / 60) : String(Math.round(minutes / 0.6) / 100));
 
   root.innerHTML = `
-    ${header("Payday", sample, true)}
+    ${header("Check a pay stub", sample, true)}
     ${balloon("", "", "This stub").replace("</section>", `${SIDE_TAIL}</section>`)}
     <ol class="panels" aria-label="Shifts on this stub"></ol>
     <form class="stub">
       <label class="field"><span>From</span><input type="date" name="start" value="${dateIn(period.start, zone)}" required></label>
       <label class="field"><span>To</span><input type="date" name="end" value="${dateIn(period.end - 1, zone)}" required></label>
       <label class="field"><span>Hours on the stub</span><input name="stub" inputmode="decimal" autocomplete="off" placeholder="80" value="${esc(stub)}"></label>
-      <label class="field"><span>Paid hours a shift</span><input name="paid" inputmode="decimal" autocomplete="off" value="${hours(paid)}"></label>
+      <label class="field"><span>Shift minus lunch</span><input name="paid" inputmode="decimal" autocomplete="off" value="${hours(paid)}"></label>
     </form>
     <div class="say"><p role="status"></p></div>
-    <div class="main"><button type="button" data-does="send">Send to payroll</button></div>`;
+    <div class="main"><button type="button" data-does="send">Make a payroll link</button></div>`;
   const form = root.querySelector("form")!;
   const get = (sel: string) => root.querySelector<HTMLElement>(sel)!;
   const value = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).value;
@@ -37,9 +37,9 @@ export async function showPayday(root: HTMLElement, book: Book, go: Go, open: Go
     const c = book.check(period, paid, typed);
     get(".total").textContent = total(typed === null ? c.log : c.missing);
     get(".for").textContent = typed === null ? "on your log" : c.missing ? "missing from this stub" : "missing. It adds up.";
-    get("[role=status]").innerHTML = c.shifts.length === 0 ? "No shifts in these dates." : typed === null
+    get("[role=status]").innerHTML = c.shifts.length === 0 ? "No shifts in these dates. Try others." : typed === null
       ? "Type the hours on your stub."
-      : `Your log says <span data-content>${total(c.log)}</span>. ${c.lunches ? `<span data-content>${c.lunches}\u00a0${c.lunches === 1 ? "lunch" : "lunches"}</span> you worked aren’t paid.` : ""}`;
+      : `Your log says <span data-content>${total(c.log)}</span>.`;
     get(".panels").innerHTML = c.shifts.map((s) => panel(s, says)).join("");
     root.querySelector<HTMLButtonElement>("[data-does=send]")!.disabled = c.shifts.length === 0 || !book.page.get().ready;
   };

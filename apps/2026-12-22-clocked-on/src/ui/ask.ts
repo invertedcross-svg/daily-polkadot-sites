@@ -12,12 +12,12 @@ export async function showAsk(root: HTMLElement, book: Book, go: Go, i: Incoming
   const name = await book.name();
   root.innerHTML = `
     ${header("Back up a coworker", book.d.sample, true)}
-    ${balloon(says.short(i.ask.at), `<span data-content>${esc(i.ask.name)}</span>:<br>“I worked through lunch”`, "The question")}
+    ${balloon(says.time(i.ask.at), `<span data-content>${esc(i.ask.name)}</span>:<br>“I worked through lunch”`, "The question")}
     <p class="sum" data-content>${says.day(i.ask.at)}</p>
     <label class="field full"><span>Your name</span><input name="name" autocomplete="name" maxlength="28" value="${esc(name)}"></label>
-    <div class="say"><p role="status">It’s free. Your name goes in this log for good, and payroll may see it.</p></div>
+    <div class="say"><p role="status">You can’t undo this. Payroll may see your name.</p></div>
     <div class="main"><button type="button" data-does="yes">Yes, I saw it</button></div>
-    <div class="rest"><button type="button" data-does="pass">I can’t say</button></div>`;
+    <div class="rest"><button type="button" data-does="pass">Don’t answer</button></div>`;
   const status = root.querySelector<HTMLElement>("[role=status]")!;
   const input = root.querySelector("input")!;
   const [yes, pass] = [...root.querySelectorAll<HTMLButtonElement>(".main button, .rest button")] as [HTMLButtonElement, HTMLButtonElement];
@@ -39,7 +39,7 @@ export async function showAsk(root: HTMLElement, book: Book, go: Go, i: Incoming
     link = sent.hash;
     yes.disabled = false;
     yes.textContent = "Copy the link";
-    status.textContent = "Signed. Send this link back to finish.";
+    status.textContent = "Send this link back to finish.";
   };
   return () => undefined;
 }

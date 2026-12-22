@@ -46,7 +46,7 @@ export async function openSample(stage: Stage, delay = 200): Promise<Opening> {
     await book.d.backup.arrived({ ...PAIR, name: null }, { who: MARISOL, index: lunch.index, print: sealed[lunch.index]!.print, at: lunch.at, name: NAMES.marisol });
     return { book, at: "ask", hash: "" };
   }
-  if (stage !== "empty") await kv.set("pair", PAIR);
+  if (stage !== "empty" && stage !== "alone") await kv.set("pair", PAIR);
   await loaded(book);
   // Devon's phone, on the ward: it hears the question and he says yes.
   live.subscribe(roomOf(PAIR), (s) => {

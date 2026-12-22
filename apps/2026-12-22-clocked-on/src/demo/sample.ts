@@ -22,7 +22,7 @@ export const SECRET = hexToBytes(`0x${"4b".repeat(32)}`);
 export const DEVON_SEED = hexToBytes(`0x${"0d".repeat(32)}`);
 export const PAIR: Pair = { secret: "4b".repeat(16), name: NAMES.devon };
 
-export const STAGES = ["start", "refused", "empty", "late", "payday", "record", "expired", "ask", "offline"] as const;
+export const STAGES = ["start", "refused", "empty", "late", "payday", "record", "expired", "ask", "offline", "alone"] as const;
 export type Stage = (typeof STAGES)[number];
 
 /** Midnight at the hospital on Monday, November 23, 2026. */
@@ -92,6 +92,8 @@ export const sample: Scenario<LogState, Signal, Stage> = {
     ask: { as: MARISOL, play: story(MON + clock("12:50")) },
     /** Friday lunch in the basement, with no signal. */
     offline: { as: MARISOL, play: lunchtime },
+    /** Friday lunch, and nobody has backed her up before. */
+    alone: { as: MARISOL, play: lunchtime },
   },
 };
 

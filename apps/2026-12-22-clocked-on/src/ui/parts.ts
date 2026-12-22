@@ -5,7 +5,7 @@ import { worked, type Shift } from "../domain/shifts.ts";
 import { esc, lunchOf, type Says } from "../words.ts";
 
 export const header = (title: string, sample: boolean, back = false): string =>
-  `<header><h1>${title}</h1>${sample ? "<p>Sample</p>" : ""}${back ? '<button type="button" class="back">Back</button>' : ""}</header>`;
+  `<header><h1>${title}</h1>${sample ? "<p>Sample log</p>" : ""}${back ? '<button type="button" class="back">Back</button>' : ""}</header>`;
 
 export const balloon = (big: string, line: string, label: string): string =>
   `<section class="balloon" aria-label="${label}"><p class="total" data-content>${big}</p><p class="for">${line}</p>${TAIL}</section>`;

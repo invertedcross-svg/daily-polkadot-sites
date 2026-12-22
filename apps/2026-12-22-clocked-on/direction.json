@@ -36,7 +36,7 @@
     "No lunch",
     "No lunch at 12:46. That’s 7 hours they owe you.",
     "That didn’t send. Try again now, or it’ll be marked late.",
-    "No shifts yet. Say “in” when you start.",
+    "Each square is a shift. Clock in to start today’s.",
     "Got it. In at 6:52, and nobody can change that."
   ],
   "first_screen": "At 390 by 844, white ground, 14 px side margins. One 16 px row at y 16 to 40: 'Clocked On' starts at x 72, clear of the app's menu, and the tag 'Sample' sits at the right edge. A full-width speech balloon (y 52 to 228) holds '6 h 30' at 84 px with 'owed for lunches you worked' at 28 px under it, both in Londrina Solid; its tail points down toward today's panel. A grid of 20 square panels, 5 across and 4 down, each 66 px with 8 px gutters (y 248 to 536), centered: one row per week, Monday to Friday. 13 are yellow with whole sandwiches, 6 are green with crumbs, and the last one, today, is empty with a double-weight outline. One 16 px line reads 'Today, in at 6:52 am' (y 552 to 576). The core control, a yellow 'No lunch' button with a thick ink outline, 362 by 80 px with 28 px Overpass text (y 592 to 672), sits under the thumb. 'Got lunch' and 'Clock out', each 177 by 48 px, white with an ink outline, share the row below it (y 684 to 732)."

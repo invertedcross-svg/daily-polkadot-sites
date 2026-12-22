@@ -23,8 +23,8 @@ export function showLate(root: HTMLElement, book: Book, go: Go): () => void {
   if (picked < 0) picked = newest(free);
 
   root.innerHTML = `
-    ${header("Add a late one", sample, true)}
-    <fieldset class="days"><legend>Which day?</legend>${days.map((d, i) => {
+    ${header("Log a past lunch", sample, true)}
+    <fieldset class="days" aria-label="Which day?">${days.map((d, i) => {
       const s = of(d);
       return `<label><input type="radio" name="day" value="${i}" ${free(d) ? "" : "disabled"} ${i === picked ? "checked" : ""} aria-label="${says.day(d)}"><span data-state="${s?.lunch ? (worked(s) ? "worked" : "ate") : "blank"}" data-content>${says.weekday(d)}</span></label>`;
     }).join("")}</fieldset>
@@ -44,8 +44,8 @@ export function showLate(root: HTMLElement, book: Book, go: Go): () => void {
     const { problem: p, sending, ready } = book.page.get();
     const fits = at !== null && book.canAdd(at);
     status.innerHTML = p ? problem(p, says) : sending ? "Sending…" : at !== null && !fits
-      ? at > book.now() ? "That time hasn’t come yet." : "That day already has its lunch."
-      : at === null ? "Pick a day and a time." : `It’ll be marked late: <span data-content>${says.day(at)}, about ${says.time(at)}</span>.`;
+      ? at > book.now() ? "That’s still to come. Pick an earlier time." : "That day already has its lunch. Pick another."
+      : at === null ? "Pick a day and a time." : "It’ll be marked late.";
     for (const b of buttons) b.disabled = !fits || !!sending || !ready;
   };
   root.onchange = (e) => { const t = e.target as HTMLInputElement; if (t.name === "day") picked = Number(t.value); draw(); };

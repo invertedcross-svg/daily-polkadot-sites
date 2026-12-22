@@ -49,7 +49,7 @@ test("a whole shift in the chat, in her own words", async () => {
   assert.deepEqual(p.last(), { text: "Got it. In at 6:52 am, and nobody can change that.", options: ["no-lunch", "got-lunch", "out", "payday"] });
   p.contract.advance(5 * 3600 + 54 * 60);
   await bot.onText(ROOM, "no lunch");
-  assert.equal(p.last()?.text, "No lunch at 12:46. That’s 30 minutes they owe you.");
+  assert.equal(p.last()?.text, "No lunch at 12:46 pm. That’s 30 minutes they owe you.");
   p.contract.advance(3 * 3600);
   await bot.onText(ROOM, "1"); // the first option is Out by now
   assert.equal(p.last()?.text, "Out at 3:46 pm. They owe you 30 minutes.");
@@ -69,7 +69,7 @@ test("a late lunch says both times, and what can't count is not sent", async () 
   assert.match(p.last()?.text ?? "", /not in yet/);
   await bot.onText(ROOM, "in");
   await bot.onText(ROOM, "no lunch 12:30");
-  assert.match(p.last()?.text ?? "", /hasn’t come yet/);
+  assert.match(p.last()?.text ?? "", /still to come/);
   p.contract.advance(9 * 3600);
   await bot.onText(ROOM, "no lunch 12:30");
   assert.equal(p.last()?.text, "No lunch about 12:30 pm, marked late. That’s 30 minutes they owe you.");

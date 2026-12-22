@@ -46,7 +46,7 @@ test("the refused stage fails its send, for the error state", async () => {
 
 test("each stage opens on its screen, with its link", async () => {
   const at = Object.fromEntries(await Promise.all(STAGES.map(async (s) => [s, (await openSample(s, 0)).at])));
-  assert.deepEqual(at, { start: "home", refused: "home", empty: "home", late: "late", payday: "payday", record: "record", expired: "record", ask: "ask", offline: "home" });
+  assert.deepEqual(at, { start: "home", refused: "home", empty: "home", late: "late", payday: "payday", record: "record", expired: "record", ask: "ask", offline: "home", alone: "home" });
   const record = await openSample("record", 0), opened = await record.book.open(record.hash);
   assert.ok(opened.state === "open" && opened.checked && opened.fault === null && opened.record.name === NAMES.marisol);
   const old = await openSample("expired", 0);

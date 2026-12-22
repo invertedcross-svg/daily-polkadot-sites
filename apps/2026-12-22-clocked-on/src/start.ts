@@ -99,7 +99,7 @@ export function start(app: App): void {
     void book.d.backup.listen((i) => void ask(i));
     if (kind === "yes") {
       await loaded;
-      go("home", (await book.takeYes(hash)) ? undefined : "That yes doesn’t fit the lunch you asked about.");
+      go("home", (await book.takeYes(hash)) ? undefined : "That yes is for a different lunch. Ask again.");
     }
   }
 

@@ -84,9 +84,9 @@ export function makeScript(d: Desk): Script {
 
   async function writeLine(contract: Contract, kind: Kind, about: number | null): Promise<Reply> {
     const { l, yes, all, now } = await view(contract);
-    if (l.shut > 0 && l.lines.length === 0) return { say: "This log was started on another phone. Open Clocked On to enter its code." };
+    if (l.shut > 0 && l.lines.length === 0) return { say: "This log is from your other phone. Open Clocked On to enter its code." };
     if (about !== null ? !canAdd(l.lines, about, now) : !open(all, now).includes(kind)) {
-      return { say: about !== null && about > now ? "That time hasn’t come yet." : about !== null ? "That day already has its lunch." : kind === "in" ? "You’re already in." : current(all, now) ? "Lunch is already logged for this shift." : "You’re not in yet. Say “in” first." };
+      return { say: about !== null && about > now ? "That’s still to come. Say an earlier time." : about !== null ? "That day already has its lunch." : kind === "in" ? "You’re already in." : current(all, now) ? "Lunch is already logged." : "You’re not in yet. Say “in” first." };
     }
     return {
       call: writeCall(l.sealed.length, { kind, about, yes: yes?.yes ?? null }, l.who!, await d.secret()),
@@ -99,7 +99,7 @@ export function makeScript(d: Desk): Script {
         if (about !== null) return `${LABELS[kind]} about ${says.time(about)}, marked late. ${kind === "no-lunch" ? `That’s ${hours} they owe you.` : ""}`.trim();
         if (kind === "in") return `Got it. In at ${at}, and nobody can change that.`;
         if (kind === "out") return `Out at ${at}. They owe you ${hours}.`;
-        return kind === "no-lunch" ? `No lunch at ${says.short(after.l.lines.at(-1)!.at)}. That’s ${hours} they owe you.` : `Got lunch at ${at}.`;
+        return kind === "no-lunch" ? `No lunch at ${at}. That’s ${hours} they owe you.` : `Got lunch at ${at}.`;
       },
     };
   }
@@ -128,38 +128,38 @@ export function makeScript(d: Desk): Script {
       if (shift && !shift.lunch && now - shift.at > 6 * 3600) events.push({ key: `lunch ${shift.in!.index}`, text: "Did you get your lunch?", catchUp: true });
       if (yes) events.push({ key: `yes ${yes.index}`, text: `${yes.yes.name} backs you up.`, catchUp: true });
       if (question) {
-        const text = `${question.ask.name}: “I worked through lunch.” ${says.day(question.ask.at)}, ${says.time(question.ask.at)}. Did you see it? A yes puts your name in that log for good.`;
+        const text = `${question.ask.name}: “I worked through lunch.” ${says.day(question.ask.at)}, ${says.time(question.ask.at)}. Did you see it? You can’t undo a yes. Payroll may see your name.`;
         events.push({ key: `ask ${question.ask.print}`, text, catchUp: true, notify: `Clocked On: ${question.ask.name} wants you to back up a lunch.` });
       }
       const options: Option[] = [
-        ...(question ? [{ id: "yes", title: "Yes, I saw it" }, { id: "pass", title: "I can’t say" }] : []),
+        ...(question ? [{ id: "yes", title: "Yes, I saw it" }, { id: "pass", title: "Don’t answer" }] : []),
         ...(l.shut > 0 && l.lines.length === 0 ? [] : open(all, now).map((k) => ({ id: k, title: { in: "In", out: "Out", "no-lunch": "No lunch", "got-lunch": "Got lunch" }[k] }))),
         ...(shift && worked(shift) && !shift.backed && pair?.name && asked?.index !== shift.lunch!.index ? [{ id: "ask", title: `Ask ${first(pair.name)}` }] : []),
-        ...(all.length ? [{ id: "payday", title: "Payday" }] : []),
-        ...((await d.kv.get<string>("stub")) ? [{ id: "send", title: "Send to payroll" }] : []),
+        ...(all.length ? [{ id: "payday", title: "Check a pay stub" }] : []),
+        ...((await d.kv.get<string>("stub")) ? [{ id: "send", title: "Make a payroll link" }] : []),
       ];
       return [{ ...HOME, events, options }];
     },
 
     async act(contract, me, _room, option): Promise<Reply> {
       if (option.id === "payday") return payday(contract, null);
-      if (option.id === "send") { await d.openPage("#payday"); return { say: "It’s ready to send in Clocked On, under Check a pay stub." }; }
+      if (option.id === "send") { await d.openPage("#payday"); return { say: "Make the link in Clocked On." }; }
       if (option.id === "ask") {
         const { l, shift } = await view(contract);
         const lunch = shift?.lunch;
         const name = await d.kv.get<string>("name");
         if (!lunch || !name) { await d.openPage(""); return { say: "Open Clocked On to ask." }; }
         const r = await d.backup.ask({ who: me, index: lunch.index, print: l.sealed[lunch.index]!.print }, lunch.about ?? lunch.at, name);
-        return { say: r.reached ? `Asked ${r.name}.` : "That didn’t reach anyone. Open Clocked On to send a link." };
+        return { say: r.reached ? `Asked ${r.name}.` : "That didn’t send. Open Clocked On for a link." };
       }
       if (option.id === "yes" || option.id === "pass") {
         const i = await d.backup.incoming();
         if (!i || i.answered) return { say: words.expired };
-        if (option.id === "pass") { await d.backup.pass(i); return { say: "OK. Nothing was sent." }; }
+        if (option.id === "pass") { await d.backup.pass(i); return { say: words.dropped }; }
         const name = await d.kv.get<string>("name");
         if (!name) { await d.openPage(""); return { say: "Open Clocked On to add your name." }; }
         const sent = await d.backup.answer(i, name, await d.seed());
-        return { say: sent?.reached ? `${i.ask.name} has your yes.` : "Your yes didn’t get through. Open Clocked On to send it as a link." };
+        return { say: sent?.reached ? `${i.ask.name} has your yes.` : "Your yes didn’t send. Open Clocked On for a link." };
       }
       return writeLine(contract, option.id as Kind, null);
     },
