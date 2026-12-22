@@ -1,0 +1,1406 @@
+[
+  {
+    "state": "start",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1472,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "no-lunch",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3539,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "backed",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 5583,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "clocked-out",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 5793,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "remind",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 7354,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "fix-tap",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 6109,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "fixed",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 6576,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "keep-copy",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 7623,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "refused",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3520,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "empty",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1380,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1423,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-held",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2516,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-out",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3554,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-sent",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 4206,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "add-late",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1418,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "payday",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1412,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "payday-dates",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1708,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send-review",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1710,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send-ready",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2481,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "record",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1435,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "record-expired",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1411,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "coworker",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1405,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "coworker-yes",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2190,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "no-lunch-alone",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3522,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "ask-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 5582,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "more",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1713,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1420,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "no-lunch",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3530,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "backed",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 5581,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "clocked-out",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 5777,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "remind",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 7378,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "fix-tap",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 6103,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "fixed",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 6570,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "keep-copy",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 7634,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "refused",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3530,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "empty",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1373,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1409,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-held",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2506,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-out",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3562,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-sent",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 4211,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "add-late",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1409,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "payday",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1412,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "payday-dates",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1714,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send-review",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1715,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send-ready",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2486,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "record",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1421,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "record-expired",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1406,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "coworker",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1399,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "coworker-yes",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2191,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "no-lunch-alone",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3535,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "ask-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 5571,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "more",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1732,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1419,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "no-lunch",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3534,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "backed",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 5575,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "clocked-out",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 5779,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "remind",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 7389,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "fix-tap",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 6106,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "fixed",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 6583,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "keep-copy",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 7643,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "refused",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3537,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "empty",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1370,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1422,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-held",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2533,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-out",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3568,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-sent",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 4200,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "add-late",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1405,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "payday",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1411,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "payday-dates",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1722,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send-review",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1717,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send-ready",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2483,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "record",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1418,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "record-expired",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1427,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "coworker",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1409,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "coworker-yes",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2227,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "no-lunch-alone",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3538,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "ask-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 5593,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "more",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1726,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1421,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "no-lunch",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3519,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "backed",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 5578,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "clocked-out",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 5782,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "remind",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 7365,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "fix-tap",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 6080,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "fixed",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 6572,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "keep-copy",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 7626,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "refused",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3526,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "empty",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1368,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1413,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-held",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2523,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-out",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3581,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-sent",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 4196,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "add-late",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1406,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "payday",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1419,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "payday-dates",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1713,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send-review",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1714,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send-ready",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2473,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "record",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1419,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "record-expired",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1406,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "coworker",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1397,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "coworker-yes",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2198,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "no-lunch-alone",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3539,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "ask-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 5598,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "more",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1709,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "no-lunch",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "backed",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "clocked-out",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "remind",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "fix-tap",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "fixed",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "keep-copy",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "refused",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "empty",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-held",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-out",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-sent",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "add-late",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "payday",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "payday-dates",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send-review",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send-ready",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "record",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "record-expired",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "coworker",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "coworker-yes",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "no-lunch-alone",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "ask-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "more",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "no-lunch",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "backed",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "clocked-out",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "remind",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "fix-tap",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "fixed",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "keep-copy",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "refused",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "empty",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-held",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-out",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-sent",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "add-late",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "payday",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "payday-dates",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send-review",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send-ready",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "record",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "record-expired",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "coworker",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "coworker-yes",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "no-lunch-alone",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "ask-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "more",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  }
+]

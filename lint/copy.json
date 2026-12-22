@@ -1,0 +1,485 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 0,
+  "note": 5
+ },
+ "home": "start",
+ "screens": [
+  {
+   "screen": "add-late",
+   "words": 19,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "ask-sheet (dialog)",
+   "words": 45,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 3
+  },
+  {
+   "screen": "backed",
+   "words": 24,
+   "dataWords": 10,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "clocked-out",
+   "words": 26,
+   "dataWords": 4,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "coworker",
+   "words": 33,
+   "dataWords": 5,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "coworker-yes",
+   "words": 22,
+   "dataWords": 10,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "empty",
+   "words": 34,
+   "dataWords": 1,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "fix-tap (dialog)",
+   "words": 18,
+   "dataWords": 6,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "fixed",
+   "words": 24,
+   "dataWords": 9,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "keep-copy (dialog)",
+   "words": 46,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "more",
+   "words": 35,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "no-lunch-alone",
+   "words": 27,
+   "dataWords": 2,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "no-lunch",
+   "words": 27,
+   "dataWords": 2,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "offline-held",
+   "words": 30,
+   "dataWords": 2,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "offline-out",
+   "words": 30,
+   "dataWords": 2,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "offline",
+   "words": 27,
+   "dataWords": 1,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "offline-sent",
+   "words": 20,
+   "dataWords": 10,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "payday-dates",
+   "words": 29,
+   "dataWords": 4,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "payday",
+   "words": 32,
+   "dataWords": 5,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "record-expired",
+   "words": 22,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "record",
+   "words": 49,
+   "dataWords": 94,
+   "first": null,
+   "pages": 1.5,
+   "longBlocks": 1
+  },
+  {
+   "screen": "refused",
+   "words": 30,
+   "dataWords": 1,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "remind (dialog)",
+   "words": 11,
+   "dataWords": 3,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "send-ready (dialog)",
+   "words": 16,
+   "dataWords": 1,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "send-review (dialog)",
+   "words": 53,
+   "dataWords": 4,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "start",
+   "words": 19,
+   "dataWords": 6,
+   "first": 19,
+   "pages": 1,
+   "longBlocks": 0
+  }
+ ],
+ "readingGrade": 0.4,
+ "interface": {
+  "chain": 13,
+  "domain": 8,
+  "ui": 891,
+  "chat": 298
+ },
+ "docs": {
+  "README.md": 333,
+  "PRODUCT.md": 1147
+ },
+ "longestStrings": [
+  {
+   "text": "They can see when you log, but not what, and you can’t turn that off",
+   "words": 15,
+   "file": "src/ui/sheets.ts",
+   "line": 121,
+   "area": "ui"
+  },
+  {
+   "text": "{…} signed with a Polkadot account that isn’t {…}’s. The name was typed, so ask {…} too.",
+   "words": 15,
+   "file": "src/words.ts",
+   "line": 90,
+   "area": "ui"
+  },
+  {
+   "text": "A public test network set each time. {…} can’t change one, and neither can we.",
+   "words": 14,
+   "file": "src/ui/record.ts",
+   "line": 40,
+   "area": "ui"
+  },
+  {
+   "text": "Each square is a shift nobody can edit. Clock in to start today’s.",
+   "words": 13,
+   "file": "src/ui/first.ts",
+   "line": 212,
+   "area": "ui"
+  },
+  {
+   "text": "“{…}” is only a typed name. This can’t show who said yes, so ask {…}.",
+   "words": 13,
+   "file": "src/words.ts",
+   "line": 91,
+   "area": "ui"
+  },
+  {
+   "text": "That didn’t send. Try again now, or it’ll be marked late.",
+   "words": 11,
+   "file": "src/words.ts",
+   "line": 106,
+   "area": "ui"
+  },
+  {
+   "text": "This is your lunch. A coworker has to say yes.",
+   "words": 10,
+   "file": "src/ui/ask.ts",
+   "line": 34,
+   "area": "ui"
+  },
+  {
+   "text": "That log has no such lunch. Don’t back it up.",
+   "words": 10,
+   "file": "src/ui/ask.ts",
+   "line": 39,
+   "area": "ui"
+  },
+  {
+   "text": "Your account didn’t sign. Unsigned, it’s only a typed name.",
+   "words": 10,
+   "file": "src/ui/ask.ts",
+   "line": 62,
+   "area": "ui"
+  },
+  {
+   "text": "This copy’s log is gone, so it can’t be checked.",
+   "words": 10,
+   "file": "src/ui/record.ts",
+   "line": 18,
+   "area": "ui"
+  },
+  {
+   "text": "It’s on a public test network, which can be wiped",
+   "words": 10,
+   "file": "src/ui/sheets.ts",
+   "line": 95,
+   "area": "ui"
+  },
+  {
+   "text": "Nobody can check it, but an email keeps its date",
+   "words": 10,
+   "file": "src/ui/sheets.ts",
+   "line": 95,
+   "area": "ui"
+  },
+  {
+   "text": "That may still go through. Look again in a minute.",
+   "words": 10,
+   "file": "src/words.ts",
+   "line": 99,
+   "area": "ui"
+  },
+  {
+   "text": "The app needs your yes to send this. Try again.",
+   "words": 10,
+   "file": "src/words.ts",
+   "line": 102,
+   "area": "ui"
+  },
+  {
+   "text": "This log is from your other phone. Enter its password.",
+   "words": 10,
+   "file": "src/words.ts",
+   "line": 113,
+   "area": "ui"
+  },
+  {
+   "text": "Some lines here don’t open. Ask for a new copy.",
+   "words": 10,
+   "file": "src/words.ts",
+   "line": 121,
+   "area": "ui"
+  },
+  {
+   "text": "You can’t undo this. Payroll may see your name.",
+   "words": 9,
+   "file": "src/ui/ask.ts",
+   "line": 20,
+   "area": "ui"
+  },
+  {
+   "text": "Say yes if the app asks you to sign.",
+   "words": 9,
+   "file": "src/ui/ask.ts",
+   "line": 54,
+   "area": "ui"
+  },
+  {
+   "text": "Copied. Anyone with this password can read your log.",
+   "words": 9,
+   "file": "src/ui/more.ts",
+   "line": 39,
+   "area": "ui"
+  },
+  {
+   "text": "Your name, this lunch, and when you log later",
+   "words": 9,
+   "file": "src/ui/sheets.ts",
+   "line": 30,
+   "area": "ui"
+  },
+  {
+   "text": "Stays in your log, on a public test network",
+   "words": 9,
+   "file": "src/ui/sheets.ts",
+   "line": 30,
+   "area": "ui"
+  },
+  {
+   "text": "The name they type, and if their account signed",
+   "words": 9,
+   "file": "src/ui/sheets.ts",
+   "line": 30,
+   "area": "ui"
+  },
+  {
+   "text": "Open Clocked On in the Polkadot app to send.",
+   "words": 9,
+   "file": "src/words.ts",
+   "line": 104,
+   "area": "ui"
+  },
+  {
+   "text": "Some dates are missing. Ask for a full copy.",
+   "words": 9,
+   "file": "src/words.ts",
+   "line": 122,
+   "area": "ui"
+  },
+  {
+   "text": "To check this file, open it in Clocked On.",
+   "words": 9,
+   "file": "src/words.ts",
+   "line": 134,
+   "area": "ui"
+  }
+ ],
+ "excuses": [],
+ "skipped": [
+  "design-words: no DESIGN.md."
+ ],
+ "findings": [
+  {
+   "rule": "label-long",
+   "state": "coworker",
+   "where": "coworker button",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button",
+   "text": "Yes, I saw it",
+   "over": 1,
+   "states": [
+    "coworker"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "fix-tap (dialog)",
+   "where": "fix-tap (dialog) button.big",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.big",
+   "text": "Change to “got lunch”",
+   "over": 1,
+   "states": [
+    "fix-tap (dialog)"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "no-lunch-alone",
+   "where": "no-lunch-alone span",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "span",
+   "text": "Link for a coworker",
+   "over": 1,
+   "states": [
+    "no-lunch-alone"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "no-lunch",
+   "where": "no-lunch span",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "span",
+   "text": "Ask Devon to confirm",
+   "over": 1,
+   "states": [
+    "no-lunch",
+    "offline-sent"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "payday-dates",
+   "where": "payday-dates button",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button",
+   "text": "Make a payroll link",
+   "over": 1,
+   "states": [
+    "payday-dates",
+    "payday"
+   ],
+   "level": "note"
+  }
+ ]
+}

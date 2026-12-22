@@ -1,0 +1,1034 @@
+{
+ "app": "2026-12-22-clocked-on",
+ "skipped": [],
+ "blocked": false,
+ "reasons": [],
+ "gate": {
+  "fold": 3,
+  "screen": 5,
+  "source": 5,
+  "maxExcuses": 5
+ },
+ "score": {
+  "fold": 0,
+  "worst": 0,
+  "source": 0,
+  "ids": 1,
+  "blocking": []
+ },
+ "screens": [
+  {
+   "state": "add-late",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "add-late",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "add-late",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "add-late",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "ask-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "ask-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "ask-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "ask-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "backed",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "backed",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "backed",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "backed",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "clocked-out",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "clocked-out",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "clocked-out",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "clocked-out",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "coworker",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "coworker",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "coworker",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "coworker",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "coworker-yes",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "coworker-yes",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "coworker-yes",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "coworker-yes",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "empty",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "empty",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "empty",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "empty",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "fix-tap",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "fix-tap",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "fix-tap",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "fix-tap",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "fixed",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "fixed",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "fixed",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "fixed",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "keep-copy",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "keep-copy",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "keep-copy",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "keep-copy",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "more",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "more",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "more",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "more",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "no-lunch-alone",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "no-lunch-alone",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "no-lunch-alone",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "no-lunch-alone",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "no-lunch",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "no-lunch",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "no-lunch",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "no-lunch",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline-held",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline-held",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline-held",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline-held",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline-out",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline-out",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline-out",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline-out",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline-sent",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline-sent",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline-sent",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline-sent",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "payday-dates",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "payday-dates",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "payday-dates",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "payday-dates",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "payday",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "payday",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "payday",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "payday",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "record",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "record",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "record-expired",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "record-expired",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "record-expired",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "record-expired",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "record",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "record",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "refused",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "refused",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "refused",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "refused",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "remind",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "remind",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "remind",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "remind",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "send-ready",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "send-ready",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "send-ready",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "send-ready",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "send-review",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "send-review",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "send-review",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "send-review",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  }
+ ],
+ "findings": [
+  {
+   "id": "T12",
+   "y": 17.2,
+   "el": "h1",
+   "text": "Log a past lunch",
+   "measured": "largest text 28px, smallest 16px",
+   "state": "add-late",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 17.2,
+   "el": "h1",
+   "text": "Log a past lunch",
+   "measured": "largest text 28px, smallest 16px",
+   "state": "add-late",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 17.2,
+   "el": "h1",
+   "text": "More",
+   "measured": "largest text 28px, smallest 16px",
+   "state": "more",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 17.2,
+   "el": "h1",
+   "text": "More",
+   "measured": "largest text 28px, smallest 16px",
+   "state": "more",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  }
+ ],
+ "excused": [],
+ "excusesOverLimit": 0,
+ "waived": []
+}

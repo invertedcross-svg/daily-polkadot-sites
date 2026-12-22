@@ -1,0 +1,58 @@
+{
+ "app": "2026-12-22-clocked-on",
+ "state": "start",
+ "fingerprint": {
+  "display": "londrina solid",
+  "displayPx": 28,
+  "body": "overpass",
+  "ground": "#fcfcfa",
+  "groundBand": "white",
+  "groundLCh": [
+   0.991,
+   0.003,
+   null
+  ],
+  "accent": 100,
+  "radius": "0",
+  "mediaShare": 0,
+  "mediaBand": "none",
+  "skeleton": "data t btn data btn",
+  "words": 19,
+  "controls": 20,
+  "sil": "(present)"
+ },
+ "nearest": [
+  {
+   "app": "2026-12-13-same-page",
+   "shared": [
+    "accent hue (100 and 82)",
+    "image share (none)"
+   ],
+   "silhouette": -0.01
+  },
+  {
+   "app": "2026-12-12-arrivals",
+   "shared": [
+    "accent hue (100 and 90)",
+    "image share (none)"
+   ],
+   "silhouette": -0.19
+  },
+  {
+   "app": "2026-12-20-the-usual",
+   "shared": [
+    "corner radius 0"
+   ],
+   "silhouette": 0.28
+  },
+  {
+   "app": "2026-12-14-pass-the-line",
+   "shared": [
+    "image share (none)"
+   ],
+   "silhouette": 0.12
+  }
+ ],
+ "findings": [],
+ "blocking": 0
+}
