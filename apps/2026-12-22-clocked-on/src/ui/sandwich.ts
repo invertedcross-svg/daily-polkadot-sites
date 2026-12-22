@@ -24,18 +24,23 @@ export const BITTEN = svg("bitten", `${LAYERS}
   <path class="crumb" d="M42 48L48 45L52 50L45 53Z"/>
   <path class="crumb" d="M47 31L52 30L52 35L48 35.5Z"/>`);
 
-// All that is left of a link that ran out: an empty plate, crumbs, and the stick with its olive.
+// All that is left of a link that ran out: a plate with the last crust on it.
 export const GONE = svg("gone", `
-  <path class="shade" d="M12 46Q30 57 48 46L45 51Q30 57 15 51Z"/>
-  <ellipse class="bread" cx="30" cy="39" rx="26" ry="11.5"/><ellipse cx="30" cy="38" rx="17" ry="6.6"/>
-  <path d="M20 41L41 30"/><circle class="lettuce" cx="43.6" cy="28.6" r="3.6"/>
-  <path class="cheese" d="M29 41.5L35 39.5L36 43Z"/>
-  <path class="ham" d="M18 35.5Q21 32.5 24 34.5T26 37Q22 39 18 35.5Z"/>
-  <path class="crumb" d="M8 24L13 21.5L16 26L10 28Z"/>
-  <path class="crumb" d="M25 20L29 18.5L30.5 22.5L26.5 23.5Z"/>`);
+  <path class="shade" d="M6 53H57V57H6Z"/>
+  <path class="bread" d="M2 42H58Q57 48 48 50L45 53H15L12 50Q3 48 2 42Z"/>
+  <path class="shade" d="M46 42H58Q57 48 48 50L45 53H37Q46 50 46 42Z"/>
+  <path d="M26 10L20 24"/><circle class="lettuce" cx="27.2" cy="7.4" r="3.8"/>
+  <path class="bread" d="M9 34H26A5 5 0 0 0 30 42H11Q7 42 7 37Q7 34 9 34Z"/>
+  <path class="cheese" d="M6 30H26A5 5 0 0 0 27 34L21 34L15 39L9 34Z"/>
+  <path class="ham" d="M7 24.5H24A5 5 0 0 0 26 30H7Q3.6 30 3.6 27.2T7 24.5Z"/>
+  <path class="lettuce" d="M8 17Q2 22.6 7.6 25Q12 26 15 22.6Q18 27 23.4 25A6 6 0 0 1 25 17Z"/>
+  <path class="crumb" d="M35 37L41 34.5L44.6 41.6L37 42Z"/>
+  <path class="cheese" d="M49 42L52 36.5L56 42Z"/>`);
 
 const mark = (name: string, body: string) => `<svg class="mark ${name}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">${body}</svg>`;
 /** On a lunch logged after it happened: a clock. */
 export const LATE = mark("late", '<circle cx="10" cy="10" r="8.4"/><path d="M10 5.2V10.4L13.4 12.4"/>');
+/** On a lunch whose answer she changed: two arrows, one each way. */
+export const CHANGED = mark("late", '<circle cx="10" cy="10" r="8.4"/><path d="M5.6 8H13.6L11.2 5.6M14.4 12.2H6.4L8.8 14.6"/>');
 /** On a lunch a coworker backs up: a tick. */
 export const BACKED = mark("backed", '<path d="M1.6 1.6H18.4V18.4H1.6Z"/><path d="M5.4 10.4L8.8 13.8L14.8 6.4"/>');

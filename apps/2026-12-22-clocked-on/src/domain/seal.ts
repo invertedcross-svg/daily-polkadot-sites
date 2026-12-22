@@ -33,13 +33,17 @@ export function fitName(name: string): string {
   return s.trim();
 }
 
-export function pack({ kind, about, yes, held }: Entry): Uint8Array {
+/** Byte 7: nothing, a lunch held for a signal, or a line that puts another right. That one's place sits where `about` would. */
+const HELD = 1, FIXES = 2;
+
+export function pack({ kind, about, yes, held, fixes }: Entry): Uint8Array {
   const out = new Uint8Array(PLAIN);
   const view = new DataView(out.buffer);
   out[0] = VERSION;
   out[1] = KINDS.indexOf(kind);
-  view.setUint32(2, about === null ? NONE : Math.floor(about / 60));
-  if (held && about !== null) out[7] = 1;
+  view.setUint32(2, fixes ?? (about === null ? NONE : Math.floor(about / 60)));
+  if (fixes !== undefined) out[7] = FIXES;
+  else if (held && about !== null) out[7] = HELD;
   if (yes) {
     out[6] = yes.account ? 2 : 1;
     out.set(hexToBytes(yes.sig as Hex), 8);
@@ -51,10 +55,11 @@ export function pack({ kind, about, yes, held }: Entry): Uint8Array {
 
 /** Null for anything pack() did not write. */
 export function unpack(b: Uint8Array): Entry | null {
-  if (b.length !== PLAIN || b[0] !== VERSION || b[7]! > 1 || b[6]! > 2) return null;
+  if (b.length !== PLAIN || b[0] !== VERSION || b[7]! > FIXES || b[6]! > 2) return null;
   const kind = KINDS[b[1]!];
+  const fixes = b[7] === FIXES;
   const minutes = new DataView(b.buffer, b.byteOffset).getUint32(2);
-  if (!kind || (minutes !== NONE && !isLunch(kind)) || (b[7] === 1 && minutes === NONE)) return null;
+  if (!kind || (fixes ? kind === "out" : minutes !== NONE && !isLunch(kind)) || (b[7] !== 0 && minutes === NONE)) return null;
   let yes: Yes | null = null;
   if (b[6] !== 0) {
     try {
@@ -64,7 +69,8 @@ export function unpack(b: Uint8Array): Entry | null {
       yes = { sig: bytesToHex(b.slice(8, 72)), key: bytesToHex(b.slice(72, 104)), name, ...(b[6] === 2 ? { account: true as const } : {}) };
     } catch { return null; }
   }
-  return { kind, about: minutes === NONE ? null : minutes * 60, yes, ...(b[7] === 1 ? { held: true as const } : {}) };
+  if (fixes) return { kind, about: null, yes, fixes: minutes };
+  return { kind, about: minutes === NONE ? null : minutes * 60, yes, ...(b[7] === HELD ? { held: true as const } : {}) };
 }
 
 /** The key of one line. Without her secret it tells nothing about the other keys. */

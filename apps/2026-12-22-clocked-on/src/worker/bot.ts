@@ -213,7 +213,8 @@ export class Bot {
       const current = option && room.options.find((o) => o.id === option.id);
       if (option && !current) return await this.post(roomId, script.words.expired, room.options);
       const reply = current ? await script.act(contract, me, room, current) : await script.read(contract, me, room, text);
-      if ("say" in reply) return await this.post(roomId, reply.say, room.options);
+      // What was just done can change what to offer: nobody is asked twice.
+      if ("say" in reply) return await this.post(roomId, reply.say, (await this.fresh(contract, me, room)).options);
       if (!this.d.canSign()) {
         await this.post(roomId, script.words.noAccount, room.options);
         await this.d.openPage();
@@ -239,7 +240,11 @@ export class Bot {
     if (w.tells) this.memory.posted[`${room.source} ${w.tells}`] = contract.now();
     // The call has landed: from here on, trouble with a read must not read as a failed call.
     const done = typeof w.done === "string" ? w.done : await w.done().catch(() => this.d.script.words.landed);
-    const fresh = await this.d.script.look(contract, me).then((v) => v.find((x) => x.source === room.source) ?? room, () => room);
-    await this.post(roomId, done, fresh.options);
+    await this.post(roomId, done, (await this.fresh(contract, me, room)).options);
+  }
+
+  /** The room as it is now, or as it was when that can't be read. */
+  private fresh(contract: Contract, me: string, room: RoomView): Promise<RoomView> {
+    return this.d.script.look(contract, me).then((v) => v.find((x) => x.source === room.source) ?? room, () => room);
   }
 }

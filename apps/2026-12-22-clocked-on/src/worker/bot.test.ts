@@ -127,7 +127,7 @@ test("a coworker is asked in the chat, answers in his, and the yes goes into her
   await b.tick();
   assert.match(ben.last()?.text ?? "", /^Ana Reyes: “I worked through lunch.” Fri, Dec 18, 12:51 pm/);
   assert.equal(ben.notes.length, 1);
-  await b.onText(ROOM, "1");
+  await b.onText(ROOM, "yes");
   assert.equal(ben.last()?.text, "Ana Reyes has your yes.");
   await settle();
   await a.tick();

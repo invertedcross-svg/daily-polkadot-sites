@@ -6,6 +6,7 @@ import type { Incoming } from "../state/backup.ts";
 import type { Book } from "../state/book.ts";
 import type { Go } from "./go.ts";
 import { balloon, copy, header, tile } from "./parts.ts";
+import { BACKED } from "./sandwich.ts";
 import { clockIn, esc, first, SAY } from "../words.ts";
 
 export async function showAsk(root: HTMLElement, book: Book, go: Go, i: Incoming): Promise<() => void> {
@@ -63,7 +64,14 @@ export async function showAsk(root: HTMLElement, book: Book, go: Go, i: Incoming
     }
     input.disabled = true;
     pass.hidden = true;
-    if (sent.reached) { yes.textContent = "Sent"; status.innerHTML = `<span data-content>${esc(first(i.ask.name))}</span> has your yes${sent.yes.account ? ", signed by your account" : ""}.`; return; }
+    if (sent.reached) {
+      // Nothing left to press or type, so nothing looks as if there were.
+      root.querySelector(".field")!.remove();
+      root.querySelector(".say")!.before(root.querySelector(".main")!);
+      root.querySelector(".main")!.innerHTML = `<p class="done">${BACKED}Sent</p>`;
+      status.innerHTML = `<span data-content>${esc(first(i.ask.name))}</span> has your yes${sent.yes.account ? ", signed by your account" : ""} as <span data-content>${esc(sent.yes.name)}</span>.`;
+      return;
+    }
     link = sent.hash;
     yes.disabled = false;
     yes.textContent = "Copy the link";

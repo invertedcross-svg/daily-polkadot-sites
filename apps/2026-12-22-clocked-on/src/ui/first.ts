@@ -1,11 +1,11 @@
 // The first screen: 20 panels, one per shift, and the button that fills today's.
 
-import { current, isLunch, late, open, owed, shifts, worked, type Kind, type Shift } from "../domain/shifts.ts";
+import { canReopen, current, isLunch, late, open, owed, shifts, worked, type Kind, type Shift } from "../domain/shifts.ts";
 import { shown, type Book } from "../state/book.ts";
 import type { Go } from "./go.ts";
-import { balloon, header, PANELS, picture, stateOf } from "./parts.ts";
+import { balloon, header, PANELS, picture, stateOf, told as inWords } from "./parts.ts";
 import { BITTEN, WHOLE } from "./sandwich.ts";
-import { askSheet, keepSheet } from "./sheets.ts";
+import { askSheet, fixSheet, keepSheet } from "./sheets.ts";
 import { offerFor, type Known, type Offer } from "../state/offer.ts";
 import { reminder } from "../state/reminder.ts";
 import { backedBy, clockIn, esc, first, LABELS, lunchOf, problem as problemWords, SAY, total } from "../words.ts";
@@ -20,7 +20,7 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     ${balloon("", "owed for lunches you worked", "Owed")}
     <ol class="panels" aria-label="Your last ${PANELS} shifts">${'<li><button type="button"></button></li>'.repeat(PANELS)}</ol>
     <ol class="week" aria-label="This week"></ol>
-    <div class="say"><p role="status"></p></div>
+    <div class="say"><p role="status"></p><button type="button" class="wrong" data-does="fix">${SAY.wrong}</button></div>
     <div class="main"><button type="button"></button></div>
     <div class="rest"><button type="button"></button><button type="button"></button></div>
     <ul class="key" hidden><li><span class="panel" data-state="worked">${WHOLE}</span>${LABELS["no-lunch"]}</li><li><span class="panel" data-state="ate">${BITTEN}</span>${LABELS["got-lunch"]}</li></ul>
@@ -72,8 +72,9 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
       // A lunch that waits for a signal shows with no color: it isn't in the log yet.
       const waits = isNow && held && shift && !shift.lunch;
       const state = !shift ? "blank" : waits ? "held" : stateOf(shift);
-      const inside = waits ? (held.kind === "no-lunch" ? WHOLE : BITTEN) : shift ? picture(shift) : "";
-      const looks = `${state} ${inside.length}`;
+      // The day of the month, so the squares read as days to tap.
+      const inside = (waits ? (held.kind === "no-lunch" ? WHOLE : BITTEN) : shift ? picture(shift) : "") + (shift ? `<span class="number" data-content aria-hidden="true">${says.number(shift.at)}</span>` : "");
+      const looks = `${state} ${inside.length} ${shift?.at}`;
       if (panel.dataset.looks !== looks) panel.innerHTML = inside;
       panel.dataset.state = state;
       panel.dataset.looks = looks;
@@ -85,16 +86,17 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
 
     const picked = looking === null ? undefined : seen[looking];
     const say = get(".say p");
-    // The line sits under the panel it talks about.
-    const about = picked ? looking! : now;
-    say.dataset.side = !problem && !note && !held && about % 5 > 2 && all.length ? "right" : "left";
-    say.innerHTML = note && !picked ? esc(note) : picked && held ? data(`${says.day(picked.at)}. ${lunchOf(picked, says)}.`) : held ? waiting(held) : canHold() ? "No signal. Tap anyway: it sends later." : problem ? problemWords(problem, says) : picked ? data(`${says.day(picked.at)}. ${lunchOf(picked, says)}. ${esc(backedBy(picked))}`) : reading ? "Opening your log…" : line(today);
+    say.innerHTML = note && !picked ? esc(note) : picked && held ? about(picked) : held ? waiting(held) : canHold() ? "No signal. Tap anyway: it sends later." : problem ? problemWords(problem, says) : picked ? about(picked) : reading ? "Opening your log…" : line(today);
+
+    // One tap can be put right, once: the lunch of the shift the line talks about, or an "out" just now.
+    const shift = picked ?? today;
+    get(".wrong").style.visibility = quiet ? "hidden" : ""; // its place is kept, so the line beside it breaks once
+    get(".wrong").hidden = !ready || sending !== null || problem !== null || (note !== null && !picked) || !shift || !(shift.lunch ? !shift.fixed : shift === today && canReopen(all, book.now()));
 
     // The main button is always the next thing to log, and stays off for a moment after each line.
     const lead: Kind = next ? "in" : can.includes("no-lunch") || sending ? "no-lunch" : "out";
-    const over = next && book.d.sample && today;
-    const does = problem?.what === "locked" ? "code" : problem?.what === "offline" && !canHold() ? "again" : over ? "restart" : lead;
-    face(main, does === "code" ? "Enter the password" : does === "again" ? (loading ? "Reconnecting…" : held ? "Reconnect to send" : `Reconnect to ${lead === "in" ? "clock in" : "clock out"}`) : does === "restart" ? "Start over" : LABELS[lead], does === "no-lunch" ? WHOLE : "");
+    const does = problem?.what === "locked" ? "code" : problem?.what === "offline" && !canHold() ? "again" : lead;
+    face(main, does === "code" ? "Enter the password" : does === "again" ? (loading ? "Reconnecting…" : held ? "Reconnect to send" : `Reconnect to ${lead === "in" ? "clock in" : "clock out"}`) : LABELS[lead], does === "no-lunch" ? WHOLE : "");
     main.dataset.does = does;
     main.disabled = quiet || (does === lead ? !(ready || canHold()) || sending !== null || !can.includes(lead) : does === "again" && loading);
 
@@ -123,20 +125,23 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     side.hidden = problem?.what === "offline";
     get("[data-go=payday]").hidden = all.length === 0;
 
-    offer(known && ready && !sending ? offerFor(all, written.length, book.now(), known) : null);
+    // While a line goes out the offer stays where it is, switched off: nothing under her thumb moves.
+    if (!sending) offer(known && ready ? offerFor(all, written.length, book.now(), known) : null);
+    for (const x of get(".offer").querySelectorAll<HTMLInputElement | HTMLButtonElement>("button, input")) x.disabled = sending !== null;
 
     const week = all.slice(-5);
     get(".week").hidden = week.length === 0;
-    get(".week").innerHTML = week.map((s) => `<li data-content><span>${says.weekday(s.at)}</span> <span>${esc(`${lunchOf(s, says)}${s.backed ? `. ${backedBy(s)}` : ""}`)}</span></li>`).join("");
+    get(".week").innerHTML = week.map((s) => `<li data-content><span>${says.weekday(s.at)}</span> <span>${inWords(s, says)}</span></li>`).join("");
   }
 
   const data = (text: string) => `<span data-content>${text}</span>`;
+  const about = (s: Shift) => data(`${says.day(s.at)}. ${inWords(s, says)}${s.backed ? "" : "."}`);
   /** With no signal, today's lunch can still be tapped: it waits on the phone. */
   const canHold = (): boolean => {
     const p = book.page.get();
     return p.problem?.what === "offline" && !p.held && !p.sending && open(shown(p), book.now()).includes("no-lunch");
   };
-  const waiting = (h: { kind: "no-lunch" | "got-lunch"; at: number }) => `${LABELS[h.kind]} at ${data(says.time(h.at))} is saved on this phone. It sends once you’re back online here.`;
+  const waiting = (h: { kind: "no-lunch" | "got-lunch"; at: number }) => `${LABELS[h.kind]} at ${data(says.time(h.at))} is saved here. It sends once you’re back online.`;
   /** A button's words, with the picture its tap puts in today's panel. */
   const face = (button: HTMLElement, words: string, mark: string) => {
     if (button.dataset.words === words) return;
@@ -172,9 +177,9 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     if (!today) return "Each square is a shift.";
     if (book.page.get().sending !== null) return "Sending…";
     if (today.out) return `Out at ${data(says.time(today.out.at))}. Payroll can’t edit that.`;
-    if (!today.lunch) return "";
+    if (!today.lunch) return about(today);
     if (today.backed) return data(`${esc(first(today.backed.name))} backs you up.`);
-    if (late(today)) return data(`${lunchOf(today, says)}.`);
+    if (late(today) || today.fixed) return data(`${inWords(today, says)}.`);
     const { asked } = book.page.get();
     if (asked?.index === today.lunch.index && asked.reached) return data(`Asked ${esc(first(asked.name ?? ""))}.`);
     if (worked(today)) return `No lunch at ${data(says.time(today.lunch.at))}. Payroll can’t edit that.`;
@@ -186,15 +191,23 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     const { filling } = view();
     const mark = panels[filling]?.querySelector("svg");
     if (mark && !still.matches) {
-      // The build may write 100ms as .1s.
-      const set = getComputedStyle(root).getPropertyValue("--beat").trim();
-      const beat = parseFloat(set) * (set.endsWith("ms") ? 1 : 1000);
-      moving = mark.animate([{ transform: "translateY(-24px)" }, { transform: "none" }], { duration: beat * 3, easing: "steps(3, end)" });
+      moving = mark.animate([{ transform: "translateY(-24px)" }, { transform: "none" }], { duration: beatOf() * 3, easing: "steps(3, end)" });
       await moving.finished.catch(() => undefined);
     }
     landed = true;
+    // The balloon takes the panel's yellow as the number changes, for four beats, and drops it at once.
+    if (mark && !still.matches && book.page.get().sending?.kind === "no-lunch") {
+      const box = get(".balloon");
+      box.toggleAttribute("data-hit", true);
+      setTimeout(() => box.removeAttribute("data-hit"), beatOf() * 4);
+    }
     draw();
   }
+  /** One hard step, in milliseconds. The build may write 100ms as .1s. */
+  const beatOf = () => {
+    const set = getComputedStyle(root).getPropertyValue("--beat").trim();
+    return parseFloat(set) * (set.endsWith("ms") ? 1 : 1000);
+  };
 
   root.onclick = (e) => {
     const button = (e.target as Element).closest("button");
@@ -212,9 +225,13 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
       return;
     }
     const does = button.dataset.does;
-    if (does === "restart") return go("restart");
     if (does === "code") return go("more");
     if (does === "again") return void book.load();
+    if (does === "fix") {
+      const { all, seen } = view();
+      const shift = looking === null ? all.at(-1) : seen[looking];
+      return shift && void fixSheet(root, book, shift, shift === all.at(-1) && canReopen(all, book.now()));
+    }
     looking = null;
     if (does === "ask") return void askSheet(root, book, who === null ? null : first(who)).then(meet);
     if (does === "ask-other") return void askSheet(root, book, null, true).then(meet);

@@ -4,7 +4,7 @@
 import { answerIn, answerSignal, askHash, askIn, askSignal, newPair, roomOf, yesHash, type Answer, type Ask, type Pair, type Signal } from "../chain/backup.ts";
 import type { KV, Live } from "../chain/ports.ts";
 import type { Sealed } from "../domain/seal.ts";
-import type { Line, Yes } from "../domain/shifts.ts";
+import { askable, type Line, type Yes } from "../domain/shifts.ts";
 import { isYes, sayYes, sayYesAs, type Account, type Lunch } from "../domain/yes.ts";
 
 /** A question on this phone from someone it has backed up before, or from a link. */
@@ -59,7 +59,7 @@ export class Backup {
   async waiting(who: string, lines: readonly Line[], sealed: readonly Sealed[]): Promise<Answer | null> {
     const a = await this.kv.get<Answer>("yes");
     if (!a) return null;
-    const last = lines.filter((l) => l.kind === "no-lunch").at(-1);
+    const last = askable(lines);
     const print = sealed[a.index]?.print;
     if (last?.index !== a.index || !print || !isYes({ who, index: a.index, print }, a.yes)) return null;
     return lines.some((l) => l.index > a.index && l.yes) ? null : a;

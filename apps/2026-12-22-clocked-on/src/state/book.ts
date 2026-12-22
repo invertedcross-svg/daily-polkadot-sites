@@ -10,7 +10,7 @@ import { check, type Period } from "../domain/payday.ts";
 import type { Account } from "../domain/yes.ts";
 import { checkRecord, fromFile, makeRecord, openRecord, sealRecord, type Fault, type Record } from "../domain/record.ts";
 import type { Sealed } from "../domain/seal.ts";
-import { canAdd, current, FORGOTTEN, isLunch, open, shifts, type Kind, type Line, type Lunch, type Shift } from "../domain/shifts.ts";
+import { askable, canAdd, canReopen, current, FORGOTTEN, isLunch, open, shifts, type Entry, type Kind, type Line, type Lunch, type Shift } from "../domain/shifts.ts";
 import { bytesToHex, type Hex } from "viem";
 import type { Backup, Incoming } from "./backup.ts";
 import { afterLine, setReminder, type Bell } from "./reminder.ts";
@@ -165,7 +165,7 @@ export class Book {
   private waiting(lines: readonly Line[]): Problem | null {
     const u = this.unsent;
     // A page closed mid-send never heard that its line landed. Block time can sit a little before the tap.
-    const landed = u && lines.some((l) => l.kind === u.kind && l.at >= u.at - 30);
+    const landed = u && lines.some((l) => l.kind === u.kind && l.fixes === undefined && l.at >= u.at - 30);
     return u && u.held !== "waiting" && !landed && this.now() - u.at < FORGOTTEN && open(shifts(lines), this.now()).includes(u.kind) ? { what: "unsent", kind: u.kind, at: u.at } : null;
   }
 
@@ -193,7 +193,7 @@ export class Book {
    * signal a lunch is held on this phone instead, and goes out later with both times.
    */
   async write(kind: Kind, about: number | null = null): Promise<boolean> {
-    const { kv, tx, backup } = this.d;
+    const { kv } = this.d;
     const start = this.page.get();
     if (start.sending) return false;
     if (start.problem?.what === "offline" && isLunch(kind) && about === null) { await this.hold(kind, this.now()); return false; }
@@ -220,22 +220,55 @@ export class Book {
       if (!late && isLunch(kind) && this.page.get().problem?.what === "offline") await this.hold(kind, again); // the signal went just now
       return false;
     }
-    const { who, written, sealed } = this.page.get();
+    const { who, written } = this.page.get();
     if (!who) return stop({ code: "no-account" }, "no");
     // The log that came with the sign-in may already say this, or have a shift open.
     if (about === null && !open(shifts(written), this.now()).includes(kind)) { await kv.set("unsent", (this.unsent = null)); this.page.set({ sending: null }); return false; }
-    const yes = await backup.waiting(who, written, sealed);
     // Her tap on a button that names the line is the confirming tap: there is no money in it, and the
     // button says exactly what gets written.
-    await tx.check(writeCall(sealed.length, { kind, about, yes: yes?.yes ?? null, ...(about === null ? {} : held) }, who, await this.d.secret()));
-    await tx.confirm();
-    const end = tx.state.get();
-    if (end.phase === "failed" && !(end.sent === "unknown" && (await this.load()) && this.page.get().sealed.length > sealed.length)) return stop(end.failure, end.sent);
+    const failed = await this.put(who, { kind, about, ...(about === null ? {} : held) });
+    if (failed) return stop(failed.failure, failed.sent);
     if (!late) await kv.set("unsent", (this.unsent = null));
-    if (yes) await kv.set("yes", null);
-    if (end.phase !== "failed") await this.load();
+    await this.load();
     this.page.set({ sending: null });
     if (about === null) void afterLine(kv, this.d.bell, kind, this.now(), this.offset(), this.d.bellText).catch(() => undefined);
+    return true;
+  }
+
+  /** Sends one line, with a yes that waits to go in. Null once the network has it. */
+  private async put(who: string, entry: Omit<Entry, "yes">): Promise<{ failure: Failure; sent: Sent } | null> {
+    const { kv, tx, backup } = this.d;
+    const { written, sealed } = this.page.get();
+    const yes = await backup.waiting(who, written, sealed);
+    await tx.check(writeCall(sealed.length, { ...entry, yes: yes?.yes ?? null }, who, await this.d.secret()));
+    await tx.confirm();
+    const end = tx.state.get();
+    if (end.phase === "failed" && !(end.sent === "unknown" && (await this.load()) && this.page.get().sealed.length > sealed.length)) return end;
+    if (yes) await kv.set("yes", null);
+    return null;
+  }
+
+  /**
+   * Puts a wrong tap right with a line of its own: a lunch that was the other answer, or "in" for an
+   * "out" tapped too soon. The first line stays. True once the network has it.
+   */
+  async fix(kind: Lunch | "in", index: number): Promise<boolean> {
+    const start = this.page.get();
+    if (start.sending || !start.ready) return false;
+    this.page.set({ sending: { kind, about: null, yes: null, at: this.now(), index: start.written.length, fixes: index }, problem: null });
+    const stop = (failure: Failure, sent: Sent) => { this.page.set({ sending: null, problem: { what: "not-sent", failure, sent, kind, late: true } }); return false; };
+    await this.d.signIn().catch(() => undefined);
+    if (!(await this.load())) { this.page.set({ sending: null }); return false; }
+    const { who, written } = this.page.get();
+    if (!who) return stop({ code: "no-account" }, "no");
+    // Another tab or the chat may have moved on since.
+    const all = shifts(written);
+    const fits = kind === "in" ? canReopen(all, this.now()) && all.some((s) => s.out?.index === index) : all.some((s) => s.lunch?.index === index && s.lunch.kind !== kind && !s.fixed);
+    if (!fits) { this.page.set({ sending: null }); return false; }
+    const failed = await this.put(who, { kind, about: null, fixes: index });
+    await this.load();
+    if (failed) return stop(failed.failure, failed.sent);
+    this.page.set({ sending: null });
     return true;
   }
 
@@ -257,7 +290,7 @@ export class Book {
   /** Asks her coworker about the last lunch she worked. */
   async ask(name: string): Promise<void> {
     const { who, written, sealed } = this.page.get();
-    const line = written.filter((l) => l.kind === "no-lunch").at(-1);
+    const line = askable(written);
     if (!who || !line) return;
     await this.d.kv.set("name", name);
     const r = await this.d.backup.ask({ who, index: line.index, print: sealed[line.index]!.print }, line.about ?? line.at, name);

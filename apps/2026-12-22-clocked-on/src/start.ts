@@ -94,7 +94,6 @@ export function start(app: App): void {
     /** A question from a coworker waits until she is on the first screen with nothing open. */
     const arrive = (i: Incoming) => { if (here === "home" && !root.querySelector("dialog[open]")) void ask(i); else asking = i; };
     const go: Go = (to, note) => {
-      if (to === "restart") return void sample(STAGES[0]);
       if (to !== "home") { step(to); return draw(to); }
       const up = depth();
       here = base = "home";

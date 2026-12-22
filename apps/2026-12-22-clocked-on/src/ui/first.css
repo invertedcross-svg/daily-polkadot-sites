@@ -21,10 +21,17 @@ h1 { font: 700 var(--line)/1.35 var(--plain); }
 .balloon { position: relative; margin-top: 12px; min-height: 176px; border: 4px solid var(--ink); background: var(--ground); padding: 18px 16px 14px; display: flex; flex-direction: column; }
 .total { font: 900 var(--total)/0.9 var(--talk); letter-spacing: 0.01em; margin-left: -0.03em; }
 .for { font: 400 var(--shout)/1.15 var(--talk); letter-spacing: 0.012em; word-spacing: 0.03em; margin: 14px 0 0 -2px; text-wrap: balance; }
+.balloon[data-hit], .balloon[data-hit] .fill { background: var(--cheese); fill: var(--cheese); }
 .tail { position: absolute; right: 12px; bottom: -24px; width: 40px; height: 24px; overflow: visible; }
 .tail .fill { fill: var(--ground); }
 .tail .line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
 .wide { display: none; }
+/* On a phone the newest five go on top, so the tail touches today's panel and the sandwich drops out of the balloon. */
+@media (max-width: 899px) {
+  [data-screen="home"] .panels li:nth-child(-n + 15) { order: 1; }
+  [data-screen="home"] .panels li:nth-child(-n + 10) { order: 2; }
+  [data-screen="home"] .panels li:nth-child(-n + 5) { order: 3; }
+}
 
 /* ---- the panels ---- */
 /* Five to a row, fewer when the text is set very large. */
@@ -51,16 +58,23 @@ svg .behind { fill: var(--behind, var(--ground)) !important; stroke: none !impor
 .panels .backed, .panel .backed { inset: 2px 2px auto auto; }
 .mark *, .panels .mark *, .panel .mark * { stroke-width: 2.6; }
 .mark :first-child, .panels .mark :first-child, .panel .mark :first-child { fill: var(--ground); }
-.strip { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ground); border-top: var(--stroke) solid var(--ink); line-height: 1.125; text-align: center; }
-.panel:has(.strip) svg:not(.mark) { inset: 0 auto auto 50%; width: 68%; height: 68%; translate: -50% 0; }
+.number { position: absolute; left: 0; bottom: 0; min-width: 1.5em; padding: 3px 2px 0; background: var(--ground); border: solid var(--ink); border-width: 2px 2px 0 0; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+.strip { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ground); border-top: var(--stroke) solid var(--ink); line-height: 1.125; padding-top: 4px; text-align: center; }
+/* a dated panel is taller, so the whole sandwich stands clear of its date */
+.panels:has(.strip) .panel { aspect-ratio: 3 / 4; }
+.panel:has(.strip) svg:not(.mark) { inset: 1px auto auto 50%; width: 90%; height: auto; aspect-ratio: 1; translate: -50% 0; }
 
 .main button, .rest button { padding-top: 4px; }
 
 /* ---- what it says, and the buttons ---- */
-.say { display: grid; align-items: center; min-height: 48px; padding: 13px 0; text-wrap: balance; }
-.say [data-side="right"] { text-align: right; }
+.say { display: flex; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 60px; text-wrap: balance; }
+.say p { padding: 8px 0; }
+.wrong { flex: none; min-height: 44px; padding: 3px 0 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* a mark in a line of words, the size of a capital and a bit */
+[data-content] > .mark, .week .mark, .rows li > :last-child .mark { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.22em; }
+.mark * { fill: none; stroke: var(--ink); stroke-linejoin: round; stroke-linecap: round; }
 .main button { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 80px; border: 4px solid var(--ink); background: var(--cheese); font-size: var(--shout); font-weight: 700; }
-.main button[data-does="in"], .main button[data-does="out"], .main button[data-does="restart"] { background: var(--ground); }
+.main button[data-does="in"], .main button[data-does="out"] { background: var(--ground); }
 .main button:disabled { background: var(--ground); border-width: 2px; cursor: default; }
 .rest { display: flex; gap: var(--gutter); min-height: 48px; margin-top: 12px; }
 .rest button { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; border: var(--stroke) solid var(--ink); background: var(--ground); font-weight: 700; }

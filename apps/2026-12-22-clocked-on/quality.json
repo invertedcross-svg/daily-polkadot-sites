@@ -5,6 +5,8 @@
     { "name": "no-lunch", "hash": "", "clicks": [".main button"], "wait": 2200, "motion": true },
     { "name": "backed", "hash": "", "clicks": [".main button", "[data-does=ask]:not(:disabled)"], "wait": 2200 },
     { "name": "clocked-out", "hash": "", "clicks": [".main button", ".main [data-does=out]:not(:disabled)"], "wait": 2400 },
+    { "name": "fix-tap", "hash": "", "clicks": [".main button", ".wrong:not([hidden])"], "wait": 2400 },
+    { "name": "fixed", "hash": "", "clicks": [".main button", ".wrong:not([hidden])", "dialog .big"], "wait": 2600 },
     { "name": "keep-copy", "hash": "", "clicks": ["[data-take=keep]"] },
     { "name": "refused", "hash": "#demo=refused", "clicks": [".main button"], "wait": 2200 },
     { "name": "empty", "hash": "#demo=empty" },

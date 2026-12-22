@@ -5,11 +5,11 @@ import { itemUrl } from "../site.ts";
 import { toChainError } from "../chain/errors.ts";
 import type { Period } from "../domain/payday.ts";
 import { toFile } from "../domain/record.ts";
-import { shifts, type Shift } from "../domain/shifts.ts";
+import { other, shifts, type Lunch, type Shift } from "../domain/shifts.ts";
 import type { Book } from "../state/book.ts";
 import type { GoLink } from "./go.ts";
 import { copy, saveFile, sheet } from "./parts.ts";
-import { clockIn, copyText, day, esc, failed, SAY } from "../words.ts";
+import { clockIn, copyText, day, esc, failed, LABELS, lunchOf, SAY } from "../words.ts";
 
 const field = (name: string) => `<label class="field full"><span>Your name</span><input name="name" autocomplete="name" maxlength="28" value="${esc(name)}"></label>`;
 
@@ -41,6 +41,24 @@ export async function askSheet(root: HTMLElement, book: Book, known: string | nu
   return closed;
 }
 
+/** Puts a wrong tap right. Both answers stay in the log, and she is told so first. */
+export async function fixSheet(root: HTMLElement, book: Book, shift: Shift, reopen: boolean): Promise<void> {
+  const says = clockIn(book.d.zone);
+  const { lunch, out } = shift;
+  const swap = lunch && !shift.fixed ? other(lunch.kind) : null;
+  const { box, closed } = sheet(root, SAY.wrong, `
+    <dl class="facts">${fact("Logged", `<span data-content>${says.day(shift.at)}. ${esc(lunchOf(shift, says))}${reopen && out ? `. Out at ${says.time(out.at)}` : ""}</span>`)}${swap ? fact("Payroll sees", "Both answers, and when you changed it") + fact("Undo", "No") : ""}</dl>
+    <p role="status"></p>
+    ${swap ? `<button type="button" class="big" data-does="${swap}">Change to “${LABELS[swap].toLowerCase()}”</button>` : ""}${reopen ? `<button type="button" class="${swap ? "plain" : "big"}" data-does="in">I’m still at work</button>` : ""}<button type="button" class="plain" data-close>Close</button>`);
+  box.onclick = (e) => {
+    const does = (e.target as Element).closest<HTMLElement>("button")?.dataset.does as Lunch | "in" | undefined;
+    if (!does) return;
+    box.close();
+    void book.fix(does, does === "in" ? out!.index : lunch!.index);
+  };
+  return closed;
+}
+
 /** The name and the shifts of her whole log so far, as a record. Null when the log isn't open. */
 async function whole(book: Book) {
   const all = shifts(book.page.get().written);
@@ -53,7 +71,7 @@ async function whole(book: Book) {
 export async function keepSheet(root: HTMLElement, book: Book): Promise<void> {
   const says = clockIn(book.d.zone);
   const { box, closed } = sheet(root, "Keep a copy", `
-    <dl class="facts">${fact("Why", "It’s on a public test network, which can be wiped")}${fact("File", "Can be checked against the log")}${fact("Text", "Words to email yourself")}</dl>
+    <dl class="facts">${fact("Why", "It’s on a public test network, which can be wiped")}${fact("File", "Can be checked against the log")}${fact("Text", "Words to email yourself")}${fact("After a wipe", "Nobody can check it. An email still shows the day you sent it.")}</dl>
     <p role="status"></p>
     <button type="button" class="big" data-does="file">Save the file</button>
     <div class="pair"><button type="button" class="plain" data-does="text">Copy as text</button><button type="button" class="plain" data-close>Close</button></div>`);

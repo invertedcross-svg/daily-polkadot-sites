@@ -1,6 +1,6 @@
 // Pieces that more than one screen uses.
 
-import { BACKED, BITTEN, LATE, WHOLE } from "./sandwich.ts";
+import { BACKED, BITTEN, CHANGED, LATE, WHOLE } from "./sandwich.ts";
 import { late, worked, type Shift } from "../domain/shifts.ts";
 import { backedBy, esc, lunchOf, type Says } from "../words.ts";
 
@@ -18,7 +18,14 @@ const SIDE_TAIL = '<svg class="tail wide" viewBox="0 0 44 70" aria-hidden="true"
 /** "worked", "ate", or "waiting" for a shift with no lunch logged. */
 export const stateOf = (s: Shift): "worked" | "ate" | "waiting" => (worked(s) ? "worked" : s.lunch ? "ate" : "waiting");
 /** What a shift's panel holds: the sandwich, and a small mark when it was logged late or is backed up. */
-export const picture = (s: Shift): string => (worked(s) ? WHOLE : s.lunch ? BITTEN : "") + (late(s) ? LATE : "") + (s.backed ? BACKED : "");
+export const picture = (s: Shift): string => (worked(s) ? WHOLE : s.lunch ? BITTEN : "") + (s.fixed ? CHANGED : late(s) ? LATE : "") + (s.backed ? BACKED : "");
+
+/** The same in words, with each small mark ahead of the words it stands for. That is where the marks are explained. */
+export function told(s: Shift, says: Says, between = ". "): string {
+  const said = esc(lunchOf(s, says));
+  const marked = s.fixed ? said.replace(", changed", `, ${CHANGED} changed`) : said.replace(/, (added late|no signal)/, `, ${LATE} $1`);
+  return s.backed ? `${marked}${between}${BACKED} ${esc(backedBy(s))}` : marked;
+}
 
 /** One shift as a picture: the same panels as the first screen, not to be tapped. */
 export const tile = (s: Shift, says: Says, inside = ""): string =>

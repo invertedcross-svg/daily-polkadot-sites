@@ -3,6 +3,7 @@
 // A line is written once and never changed. An "in" opens a shift, and every line after it belongs
 // to that shift until the next "in". So a night shift is one shift, and the time zone never matters here.
 // A late line says when it happened, and goes to the shift that was open then.
+// A wrong tap is put right by one more line that names the first. Both stay, and whoever reads the log sees both.
 
 export const KINDS = ["in", "no-lunch", "got-lunch", "out"] as const;
 export type Kind = (typeof KINDS)[number];
@@ -21,6 +22,8 @@ export interface Entry {
   kind: Kind; about: number | null; yes: Yes | null;
   /** A late line she tapped on time, with no signal. Her phone says so; the network only knows when it arrived. */
   held?: true;
+  /** The place of a line this one puts right: a lunch that was the other answer, or, on an "in", an "out" tapped too soon. */
+  fixes?: number;
 }
 /** The same line with its place in the log and the time the network put on it, in Unix seconds. */
 export interface Line extends Entry { index: number; at: number }
@@ -40,15 +43,25 @@ export interface Shift {
   out: Line | null;
   /** Whoever backs up the lunch she worked. */
   backed: Yes | null;
+  /** The line that changed her answer about lunch. `lunch` then holds the new answer at the first one's place and time. */
+  fixed?: Line;
 }
 
-export function shifts(lines: readonly Line[]): Shift[] {
+export const shifts = (lines: readonly Line[]): Shift[] => fold(lines).all;
+
+function fold(lines: readonly Line[]): { all: Shift[]; asked: Shift | null } {
   const all: Shift[] = [];
   let open: Shift | null = null; // the shift the newest "in" opened
   let asked: Shift | null = null; // the shift a yes would be about
   for (const line of lines) {
     if (line.yes && asked) asked.backed ??= line.yes;
-    if (line.kind === "in") all.push((open = { at: line.at, in: line, lunch: null, out: null, backed: null }));
+    if (line.fixes !== undefined) {
+      const changed = fix(all, line, line.fixes);
+      // A yes is only ever for a lunch she worked.
+      if (changed && !worked(changed)) { changed.backed = null; if (asked === changed) asked = null; }
+      else if (changed && changed === all.at(-1)) asked = changed;
+    }
+    else if (line.kind === "in") all.push((open = { at: line.at, in: line, lunch: null, out: null, backed: null }));
     else if (line.kind === "out") { if (open) open.out ??= line; }
     else {
       const shift = line.about === null ? open : placeFor(all, line, line.about);
@@ -58,8 +71,28 @@ export function shifts(lines: readonly Line[]): Shift[] {
       if (line.kind === "no-lunch") asked = shift;
     }
   }
-  return all;
+  return { all, asked };
 }
+
+/** Puts one answer right, once: a second change would leave nobody sure of either. Gives back the shift whose lunch changed. */
+function fix(all: Shift[], line: Line, index: number): Shift | null {
+  if (line.kind === "in") {
+    const last = all.filter((s) => s.in).at(-1);
+    if (last?.out?.index === index) last.out = null;
+    return null;
+  }
+  const shift = all.find((s) => s.lunch?.index === index);
+  if (!shift?.lunch || shift.fixed || shift.lunch.kind === line.kind || !isLunch(line.kind)) return null;
+  shift.lunch = { ...shift.lunch, kind: line.kind };
+  shift.fixed = line;
+  return shift;
+}
+
+/** The other answer. */
+export const other = (kind: Kind): Lunch => (kind === "no-lunch" ? "got-lunch" : "no-lunch");
+
+/** The lunch a yes written now would be about: the last one she worked. */
+export const askable = (lines: readonly Line[]): Line | null => fold(lines).asked?.lunch ?? null;
 
 /** The shift a late lunch belongs to, or a new one for a day she never clocked in. Null when that day has one. */
 function placeFor(all: Shift[], line: Line, about: number): Shift | null {
@@ -91,6 +124,12 @@ export function open(all: readonly Shift[], now: number): Kind[] {
   const shift = current(all, now);
   if (!shift) return ["in"];
   return shift.lunch ? ["out"] : ["no-lunch", "got-lunch", "out"];
+}
+
+/** Whether an "out" was the last thing to happen, on a shift that could still be going on. */
+export function canReopen(all: readonly Shift[], now: number): boolean {
+  const last = all.filter((s) => s.in !== null).at(-1);
+  return !!last?.out && now - last.at <= FORGOTTEN;
 }
 
 /** Whether a late lunch at this time would count, so nothing is offered that the log would ignore. */

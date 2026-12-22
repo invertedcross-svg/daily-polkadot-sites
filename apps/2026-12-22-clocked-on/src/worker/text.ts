@@ -14,7 +14,8 @@ export function pick(text: string, options: readonly Option[]): Option | null {
   const said = plain(text);
   if (/^\d{1,2}$/.test(said)) return options[Number(said) - 1] ?? null;
   if (said === "") return null;
-  return options.find((o) => plain(o.title) === said) ?? (said.length >= 4 ? options.find((o) => plain(o.title).startsWith(said)) : undefined) ?? null;
+  // "yes" is enough for "Yes, I saw it".
+  return options.find((o) => plain(o.title) === said || (o.title.includes(",") && plain(o.title.split(",")[0]!) === said)) ?? (said.length >= 4 ? options.find((o) => plain(o.title).startsWith(said)) : undefined) ?? null;
 }
 
 /** One line for the chat list. The host refuses control and direction characters. */

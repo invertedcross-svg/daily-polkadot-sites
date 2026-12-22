@@ -10,7 +10,7 @@ For `REVIEW.md`, "Weak spots". Stage 7 copies them.
 
 ## What it can't promise
 
-- Paseo is a test network. A wipe takes the log, and after it a saved file can't be checked: it is only her word again.
+- Paseo is a test network. A wipe takes the log, and after it a saved file can't be checked: it is only her word again. A copy she emailed still shows the day it was sent, by the mail service's clock, not that it matched the log. The "Keep a copy" sheet says so.
 - The payroll link lasts about two weeks.
 - The network shows when a line was written, not whether it is true. Nothing stops a false "no lunch".
 - "About" times, and "no signal", are what her phone says. Only the logged time comes from the network.
@@ -28,7 +28,15 @@ For `REVIEW.md`, "Weak spots". Stage 7 copies them.
 
 ## Mistakes
 
-- A wrong tap on "Got lunch" or "Clock out" can't be corrected, and clocking in again counts a second paid shift.
+- "Wrong tap?" changes a lunch to the other answer once, or opens a shift again after an early "Clock out". Both lines stay, and it fits in the sealed line, so the contract did not change. A second change to the same lunch isn't possible.
+- A wrong "Clock in" can't be taken back, and the correction is on the page only: the chat says where to go.
+- A record covers a correction made before it was created. One made later doesn't reach a link that was already sent.
+
+## Left out
+
+- Hours can't be marked as paid, so "owed" only goes up. That is new scope.
+- She can't start a fresh log after sharing one: a log belongs to her account.
+- Clock times count shifts and nothing else. The stub check uses the hours a shift that she types, and payroll's page doesn't list them.
 
 ## Covered by tests on the fakes only
 

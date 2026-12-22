@@ -8,7 +8,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-transform-types --disable-warning=ExperimentalWarning --test --test-reporter=spec \"src/**/*.test.ts\"",
     "build": "tsc --noEmit && vite build",
-    "build:worker": "node build-worker.mjs"
+    "build:worker": "node build-worker.mjs",
+    "chat-sample": "node --experimental-transform-types --disable-warning=ExperimentalWarning src/worker/transcript.ts"
   },
   "dependencies": {
     "@fontsource-variable/overpass": "5.3.1",

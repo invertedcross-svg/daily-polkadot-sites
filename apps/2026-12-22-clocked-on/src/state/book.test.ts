@@ -444,3 +444,27 @@ test("the reminder turned on mid-shift asks today, and off takes it back", async
   await a.book.remind(null);
   assert.deepEqual([a.rings.at(-1), await a.kv.get("remind")], ["cancel 7", null]);
 });
+
+test("a wrong tap: the lunch changes once, an early clock-out opens again, and nothing counts twice", async () => {
+  const a = phone();
+  await a.book.load();
+  await a.book.write("in");
+  a.contract.advance(18_000);
+  await a.book.write("no-lunch");
+  const lunch = a.p().written.at(-1)!;
+  a.contract.failNext = new ChainError({ code: "declined" });
+  assert.equal(await a.book.fix("got-lunch", lunch.index), false);
+  assert.deepEqual([a.owed(), a.p().problem?.what], [30, "not-sent"]);
+  assert.equal(await a.book.fix("got-lunch", lunch.index), true);
+  assert.equal(a.owed(), 0);
+  assert.equal(await a.book.fix("no-lunch", lunch.index), false);
+  await a.book.write("out");
+  const out = a.p().written.at(-1)!;
+  assert.equal(await a.book.fix("in", out.index), true);
+  a.contract.advance(3600);
+  await a.book.write("out");
+  const all = shown(a.p());
+  assert.deepEqual([all.length, all[0]!.out?.at, a.p().written.length], [1, a.contract.now(), 6]);
+  a.contract.advance(17 * 3600);
+  assert.equal(await a.book.fix("in", a.p().written.at(-1)!.index), false); // the next day it is too late
+});

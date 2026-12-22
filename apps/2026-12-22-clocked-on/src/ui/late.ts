@@ -50,7 +50,7 @@ export function showLate(root: HTMLElement, book: Book, go: Go): () => void {
     const { problem: p, sending, ready } = book.page.get();
     const fits = at !== null && book.canAdd(at);
     status.innerHTML = p && p.what !== "unsent" ? problem(p, says) : sending ? "Sending…" : at !== null && !fits
-      ? at > book.now() ? "That’s still to come. Pick an earlier time." : "That day already has its lunch."
+      ? at > book.now() ? "Pick an earlier time." : "That day already has its lunch."
       : at === null ? "Pick a day and a time." : "It’ll be marked late.";
     for (const b of buttons) b.disabled = !fits || !!sending || !ready;
   };

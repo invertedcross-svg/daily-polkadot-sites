@@ -7,16 +7,16 @@ import { toFile } from "../domain/record.ts";
 import { late, owed, worked } from "../domain/shifts.ts";
 import type { Book, Opened } from "../state/book.ts";
 import type { Go } from "./go.ts";
-import { balloon, header, pickFile, saveFile, tile } from "./parts.ts";
+import { balloon, header, pickFile, saveFile, tile, told } from "./parts.ts";
 import { GONE } from "./sandwich.ts";
-import { backedBy, clockIn, copyText, esc, FAULTS, first, lunchOf, SAY, total, vouched } from "../words.ts";
+import { clockIn, copyText, esc, FAULTS, first, SAY, total, vouched } from "../words.ts";
 
 type Open = Extract<Opened, { state: "open" }>;
 
 const verdictOf = ({ fault, checked, shifts: all }: Open, again: string | null): string =>
   fault ? FAULTS[fault] : checked === "yes" ? (again ? `Checked again at ${again}. All ${all.length} shifts match.` : `All ${all.length} shifts are here, exactly as logged.`)
   : checked === "gone" ? "This copy’s log is gone, so it can’t be checked."
-  : "Not checked yet. Go online, then check again.";
+  : "Not checked yet. Go online.";
 
 /** `back` is where she came from. Someone who opened a link has nowhere to go back to. */
 export async function showRecord(root: HTMLElement, book: Book, go: Go, find: () => Promise<Opened>, back: (() => void) | null = null): Promise<() => void> {
@@ -38,7 +38,7 @@ export async function showRecord(root: HTMLElement, book: Book, go: Go, find: ()
         <div class="pair"><button type="button" class="plain" data-does="check">Check again</button><button type="button" class="plain" data-does="keep">${SAY.save}</button></div>
         ${got.until === null ? "" : `<p class="sum">This link ends <span data-content>${says.date(got.until)}</span>. A saved copy stays.</p>`}
       </div>
-      <ol class="rows" aria-label="Every shift">${all.map((s) => `<li data-content>${tile(s, says)}<span>${says.day(s.at)}</span> <span>${esc(lunchOf(s, says))}${s.backed ? `<br>${esc(backedBy(s))}` : ""}</span></li>`).join("")}</ol>
+      <ol class="rows" aria-label="Every shift">${all.map((s) => `<li data-content>${tile(s, says)}<span>${says.day(s.at)}</span> <span>${told(s, says, "<br>")}</span></li>`).join("")}</ol>
       <div class="notes">
         ${vouched(all, r.name).map((line) => `<p data-content>${esc(line)}</p>`).join("")}
         ${all.some(late) ? `<p>“About” times are ${who}’s own.</p>` : ""}
@@ -71,8 +71,8 @@ export async function showRecord(root: HTMLElement, book: Book, go: Go, find: ()
     return () => undefined;
   }
 
-  const [big, line, next] = got.state === "gone" ? [says.date(got.until), "was this link’s last day", "Ask whoever sent it for a new one."]
-    : got.state === "cut" ? ["Cut off", "Part of this link is missing", "Copy the whole link and open it again."]
+  const [big, line, next] = got.state === "gone" ? [says.date(got.until), "was this link’s last day", "Ask for a new one."]
+    : got.state === "cut" ? ["Cut off", "Part of this link is missing", "Copy the whole link."]
     : ["Offline", "The record didn’t load", "Check your connection."];
   root.innerHTML = `
     ${header("Clocked On", book.d.sample, back !== null)}

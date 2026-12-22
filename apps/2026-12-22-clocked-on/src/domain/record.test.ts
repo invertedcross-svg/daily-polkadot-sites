@@ -124,3 +124,21 @@ test("Devon's yes stands in the stub's weeks and on Monday and Thursday, and a f
   const forged = log.lines.map((l, i) => (i === carrier ? { ...l, yes: { ...l.yes!, name: "Someone Else" } } : l));
   assert.deepEqual(shifts(withTrueYes(forged, MARISOL, log.sealed)).slice(15).map((s) => s.backed?.name ?? null), [null, null, null, NAMES.devon, null]);
 });
+
+test("a wrong tap is put right once, both answers stay, and payroll gets both", async () => {
+  const c = openStage(sample, "payday", 0).contract;
+  const before = await readLog(c, SECRET);
+  const lunch = shifts(before.lines)[8]!.lunch!; // Thursday, December 3, which Devon backs up
+  const say = (kind: Entry["kind"], fixes: number, n: number) => c.advance(60).run(writeCall(before.sealed.length + n, { kind, about: null, yes: null, fixes }, MARISOL, SECRET));
+  say("got-lunch", lunch.index, 0);
+  say("no-lunch", lunch.index, 1); // a second change does nothing
+  const after = await readLog(c, SECRET);
+  const day = shifts(after.lines)[8]!;
+  assert.deepEqual([day.lunch!.kind, day.lunch!.at, day.fixed!.at, day.backed], ["got-lunch", lunch.at, after.lines.at(-2)!.at, null]);
+  assert.equal(after.lines[lunch.index]!.kind, "no-lunch");
+  // A record of that pay period reaches on to the change, so it can't be left out by accident.
+  const r = makeRecord({ ...after, who: MARISOL, secret: SECRET, name: NAMES.marisol, zone: ZONE, period: PERIOD })!;
+  const opened = checkRecord(r, await readChain(c, r));
+  assert.equal(opened.fault, null);
+  assert.deepEqual([opened.shifts.length, opened.shifts.filter(worked).length, opened.shifts.filter((s) => s.fixed).length], [10, 6, 1]);
+});

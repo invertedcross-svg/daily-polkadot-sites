@@ -52,7 +52,7 @@ The sample opens on Friday, December 18, 2026, payday, on Marisol's 20th weekday
 **Core action:** send "no lunch", in the chat or on the page.
 
 1. In, no lunch, got lunch, out. One tap or one word each. (unpaid half hours)
-2. Late entries, marked with both times. (time spent fixing timesheets)
+2. Late entries and corrections, marked with both times. (time spent fixing timesheets)
 3. Back me up: one coworker says yes the same day. (coworkers who denied it later)
 4. Payday check: type the stub's hours, see the days that don't match. (60 hours over 8 months)
 5. Send or save the record. (labor board, payroll)

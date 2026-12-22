@@ -19,8 +19,8 @@ export async function showMore(root: HTMLElement, book: Book, go: Go, openCopy: 
     <ol class="panels pic" aria-label="Your last shifts">${board(shifts(book.page.get().written), says)}</ol>
     <div class="side"><ul class="things">
       ${at === null ? "" : `<li><label for="remind">Ask me about lunch at</label><span class="with"><input id="remind" type="time" value="${pad(Math.floor(at / 60))}:${pad(at % 60)}"><button type="button" class="plain" data-does="remind">Turn off</button></span></li>`}
-      <li><span>${SAY.wiped}</span><button type="button" class="plain" data-does="save">${SAY.save}</button></li>
-      <li><span>Was a saved file changed?</span><button type="button" class="plain" data-does="open">${SAY.open}</button></li>
+      <li><span>Your whole log</span><button type="button" class="plain" data-does="save">${SAY.save}</button></li>
+      <li><span>Check a saved copy</span><button type="button" class="plain" data-does="open">${SAY.open}</button></li>
       <li><span>Move to a new phone</span><button type="button" class="plain" data-does="code">Copy log password</button></li>
       <li><label for="code">Password from your old phone</label><span class="with"><input id="code" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="plain" data-does="use">Open the log</button></span></li>
     </ul>
@@ -51,7 +51,7 @@ export async function showMore(root: HTMLElement, book: Book, go: Go, openCopy: 
       status.textContent = "Looking…";
       await book.find();
       if (book.page.get().written.length || (await book.useCode(code.value))) return go("home", "Your log is open.");
-      status.textContent = "That password doesn’t open this log. Check it.";
+      status.textContent = "That password doesn’t open this log.";
     }
   };
   return () => undefined;

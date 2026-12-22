@@ -12,7 +12,7 @@ const name = fc.string({ unit: "grapheme", minLength: 1, maxLength: 40 }).map((s
 const entry: fc.Arbitrary<Entry> = fc.record({
   kind: fc.constantFrom(...KINDS), about: fc.option(fc.integer({ min: 0, max: 4_000_000_000 }).map((m) => m * 60)),
   yes: fc.option(fc.tuple(fc.record({ name, key: bytes(32), sig: bytes(64) }, { noNullPrototype: true }), fc.boolean()).map(([y, account]) => (account ? { ...y, account: true as const } : y))),
-}, { noNullPrototype: true }).chain((e) => fc.boolean().map((held): Entry => (!isLunch(e.kind) ? { ...e, about: null } : held && e.about !== null ? { ...e, held: true } : e)));
+}, { noNullPrototype: true }).chain((e) => fc.boolean().map((held): Entry => (!isLunch(e.kind) ? { ...e, about: null } : held && e.about !== null ? { ...e, held: true } : e))).chain((e) => fc.option(fc.nat(100_000)).map((fixes): Entry => (fixes === null || e.kind === "out" ? e : { kind: e.kind, about: null, yes: e.yes, fixes })));
 /** A log as the contract would hold it. */
 const written = (entries: readonly Entry[]): Sealed[] => {
   let last: Hex = START;
@@ -73,5 +73,5 @@ test("bytes that pack() did not write are refused", () => {
   const good = pack({ kind: "in", about: null, yes: null });
   const bad = (at: number, v: number) => { const b = good.slice(); b[at] = v; return b; };
   assert.deepEqual(unpack(good), { kind: "in", about: null, yes: null });
-  for (const b of [bad(0, 2), bad(1, 4), bad(2, 0), bad(6, 1), bad(6, 2), bad(7, 1), good.slice(1)]) assert.equal(unpack(b), null);
+  for (const b of [bad(0, 2), bad(1, 4), bad(2, 0), bad(6, 1), bad(6, 2), bad(7, 1), bad(7, 2), bad(7, 3), good.slice(1)]) assert.equal(unpack(b), null);
 });

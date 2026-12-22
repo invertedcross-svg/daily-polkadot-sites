@@ -89,7 +89,7 @@ export function makeScript(d: Desk): Script {
     const { l, yes, all, now } = await view(contract);
     if (l.shut > 0 && l.lines.length === 0) return { say: "This log is from your other phone. Open Clocked On to enter its password." };
     if (about !== null ? !canAdd(l.lines, about, now) : !open(all, now).includes(kind)) {
-      return { say: about !== null && about > now ? "That’s still to come. Say an earlier time." : about !== null ? "That day already has its lunch." : kind === "in" ? "You’re already in." : current(all, now) ? "Lunch is already logged." : "You’re not in yet. Say “in” first." };
+      return { say: about !== null && about > now ? "That’s still to come. Say an earlier time." : about !== null ? "That day already has its lunch." : kind === "in" ? "You’re already in." : current(all, now) ? "Lunch is already logged. If that’s wrong, change it in Clocked On." : "You’re not in yet. Say “in” first." };
     }
     return {
       call: writeCall(l.sealed.length, { kind, about, yes: yes?.yes ?? null }, l.who!, await d.secret()),

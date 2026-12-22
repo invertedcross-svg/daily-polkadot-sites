@@ -25,11 +25,12 @@ export interface Record extends Period {
 /**
  * Which lines cover a period: everything written in it, back to the start of the first shift and on
  * to the end of the last. Always one unbroken run, so no day in the middle can be left out. A late
- * line written after the period belongs to it too, and brings every line in between.
+ * line written after the period belongs to it too, and so does one that changed an answer in it. Each
+ * brings every line in between.
  */
 export function reach(lines: readonly Line[], period: Period): { from: number; to: number } | null {
   const mine = inPeriod(shifts(lines), period);
-  const used = mine.flatMap((s) => [s.in, s.lunch, s.out]).flatMap((l) => (l ? [l.index] : []));
+  const used = mine.flatMap((s) => [s.in, s.lunch, s.out, s.fixed ?? null]).flatMap((l) => (l ? [l.index] : []));
   // The line that carries a yes comes after the lunch it is about.
   for (const s of mine) if (s.backed) { const carrier = lines.find((l) => l.yes === s.backed); if (carrier) used.push(carrier.index); }
   for (const l of lines) if (l.at >= period.start && l.at < period.end) used.push(l.index);

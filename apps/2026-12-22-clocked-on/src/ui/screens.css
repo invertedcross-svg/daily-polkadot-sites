@@ -39,10 +39,10 @@ input:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .balloon + .sum { margin-top: 36px; }
 .verdict { margin-top: 8px; font-weight: 700; }
 .rows { margin-top: 20px; border-top: var(--stroke) solid var(--ink); }
-.rows li > :first-child { width: 44px; border-width: 2px; }
+.rows li > :first-child { width: 42px; border-width: 2px; }
 .rows li > :nth-child(2) { flex: 0 0 5.9em; }
 .rows li > :last-child { flex: 1 1 9em; }
-.rows li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; padding: 6px 0; border-bottom: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
+.rows li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; padding: 6px 0; border-bottom: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
 .notes { display: grid; gap: 12px; margin-top: 20px; }
 summary { min-height: 44px; padding-top: 12px; font-weight: 700; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 summary:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
@@ -70,6 +70,12 @@ summary:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
   [data-screen="record"]:has(.main) { grid-template-rows: auto auto auto 1fr; }
   /* the last week is enough here */
   [data-screen="more"] .pic li:nth-child(-n + 15) { display: none; }
+  /* the password takes the whole row, like the lines above it */
+  .with:has(#code) { flex: 1 0 100%; }
+  .with:has(#code) input { flex: 1; }
+  [data-screen="ask"]:has(.done) { grid-template-rows: none; }
+  /* a link that ran out has little to say, so its picture fills the page */
+  [data-screen="record"] .one .panel { width: 100%; aspect-ratio: 1.12; }
   [data-screen="late"] .say, [data-screen="ask"] .say, [data-screen="record"]:has(.main) .say { align-items: end; padding-bottom: 8px; }
 }
 
@@ -95,6 +101,9 @@ button:disabled { cursor: default; }
 .things li > :first-child { flex: 1 1 9em; text-wrap: balance; }
 .with { display: flex; flex-wrap: wrap; min-width: 0; gap: var(--gutter); }
 .with input { width: 9em; max-width: 100%; }
+.done { display: flex; align-items: center; gap: 14px; min-height: 80px; font-size: var(--shout); font-weight: 700; }
+.done .mark { flex: none; width: 48px; height: 48px; }
+.gone * { fill: none; stroke: var(--ink); stroke-linejoin: round; stroke-linecap: round; }
 
 @media (min-width: 900px) {
   .also { grid-area: 6 / 1; justify-content: flex-start; gap: 24px; }

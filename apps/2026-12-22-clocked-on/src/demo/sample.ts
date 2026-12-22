@@ -37,8 +37,16 @@ const FIRST = 1_795_410_000;
 const DAY = 86_400;
 const clock = (hhmm: string) => { const [h, m] = hhmm.split(":").map(Number); return (h! * 60 + m!) * 60; };
 const [MON, TUE, WED, THU, FRI] = [21, 22, 23, 24, 25].map((d) => FIRST + d * DAY) as [number, number, number, number, number];
-/** When Friday's shift ends. The sample's clock moves here before it writes "out". */
-export const HOME_TIME = FRI + clock("15:32");
+/** When Friday's shift ends. */
+const HOME_TIME = FRI + clock("15:32");
+/** When her next tap would come: 6:52 on the next weekday, 12:46, or 3:32 pm. So the sample goes on for as long as someone does. */
+export function nextMoment(kind: Kind, now: number): number {
+  const day = Math.floor((now - FIRST) / DAY), midnight = FIRST + day * DAY;
+  if (kind === "out") return midnight + clock("15:32");
+  if (kind !== "in") return midnight + clock("12:46");
+  const skip = [1, 1, 1, 1, 3, 2, 1][day % 7]!;
+  return now - midnight < clock("12:00") ? now : midnight + skip * DAY + clock("06:52");
+}
 /** The stub she gets on Friday: November 30 to December 11, 80 hours. */
 export const PERIOD: Period = { start: FIRST + 7 * DAY, end: FIRST + 19 * DAY };
 export const STUB = "80";
@@ -76,6 +84,9 @@ const story = (until: number) => (c: FakeContract<LogState>, random: () => numbe
   if (until >= HOME_TIME) { write(FRI + clock("12:46"), "no-lunch"); write(HOME_TIME, "out"); }
   c.advance(until - c.clock);
 };
+/** Friday, ten to seven: the story up to her last shift, for the chat's sample. */
+export const MORNING = FRI + clock("06:50");
+export const morning = story(MORNING);
 const lunchtime = story(FRI + clock("12:46"));
 const payday = story(FRI + clock("15:40"));
 

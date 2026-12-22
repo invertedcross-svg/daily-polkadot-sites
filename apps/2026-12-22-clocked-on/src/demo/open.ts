@@ -8,7 +8,7 @@ import type { LogState } from "../chain/log.ts";
 import type { Sealed } from "../domain/seal.ts";
 import { Backup } from "../state/backup.ts";
 import { Book } from "../state/book.ts";
-import { DEVON, DEVON_SEED, devonsYes, HOME_TIME, MARISOL, NAMES, PAIR, PERIOD, sample, SECRET, STUB, ZONE, type Stage } from "./sample.ts";
+import { DEVON, DEVON_SEED, devonsYes, MARISOL, NAMES, nextMoment, PAIR, PERIOD, sample, SECRET, STUB, ZONE, type Stage } from "./sample.ts";
 import { openStage } from "./scenario.ts";
 
 const hex = (b: Uint8Array) => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
@@ -36,7 +36,7 @@ export async function openSample(stage: Stage, delay = 400): Promise<Opening> {
     account: async () => DEVON,
     username: async () => (stage === "ask" ? NAMES.devon : NAMES.marisol),
     openRoom: async () => false,
-    before: (kind) => { if (kind === "out" && contract.clock < HOME_TIME && stage !== "late") contract.advance(HOME_TIME - contract.clock); },
+    before: (kind) => { const to = nextMoment(kind, contract.clock); if (to > contract.clock) contract.advance(to - contract.clock); },
   });
   await kv.set("secret:log", hex(SECRET));
   await kv.set("period", PERIOD);
