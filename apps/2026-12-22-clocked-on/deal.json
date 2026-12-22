@@ -1,0 +1,130 @@
+{
+ "seed": "2026-12-22-clocked-on",
+ "ledger_length": 16,
+ "layouts": [
+  "A01",
+  "A05",
+  "A07",
+  "A08",
+  "A10",
+  "A11",
+  "A12",
+  "A14",
+  "A16",
+  "A25",
+  "A27",
+  "A30",
+  "A31",
+  "A36"
+ ],
+ "languages": [
+  "B01",
+  "B02",
+  "B03",
+  "B04",
+  "B06",
+  "B07",
+  "B10",
+  "B11",
+  "B12",
+  "B13",
+  "B14",
+  "B15",
+  "B16",
+  "B17",
+  "B18",
+  "B19",
+  "B22",
+  "B23",
+  "B24",
+  "B26",
+  "B27",
+  "B28",
+  "B29",
+  "B30"
+ ],
+ "slack": 0,
+ "directions": [
+  {
+   "layout": "A12",
+   "layout_group": "board",
+   "language": "B14",
+   "language_kind": "I",
+   "medium": "plates",
+   "ground": "white",
+   "type": "comic",
+   "explain": "E2",
+   "motion": "stepped",
+   "density": "dense",
+   "hue": "90-120",
+   "fonts": {
+    "display": [
+     "Balsamiq Sans",
+     "Shantell Sans",
+     "Londrina Solid",
+     "Bangers"
+    ],
+    "text": [
+     "Overpass",
+     "National Park",
+     "Encode Sans",
+     "Inria Sans"
+    ]
+   }
+  },
+  {
+   "layout": "A31",
+   "layout_group": "surface",
+   "language": "B28",
+   "language_kind": "P",
+   "medium": "dom",
+   "ground": "saturated",
+   "type": "humanist",
+   "explain": "E4",
+   "motion": "instant",
+   "density": "medium",
+   "hue": "210-240",
+   "fonts": {
+    "display": [
+     "Synonym",
+     "Commissioner",
+     "Bespoke Stencil",
+     "Overpass"
+    ],
+    "text": [
+     "Neco",
+     "Special Gothic",
+     "Rowan",
+     "Public Sans"
+    ]
+   }
+  },
+  {
+   "layout": "A08",
+   "layout_group": "timeplace",
+   "language": "B29",
+   "language_kind": "P",
+   "medium": "plates",
+   "ground": "split",
+   "type": "geometric",
+   "explain": "E1",
+   "motion": "spring",
+   "density": "dense",
+   "hue": "330-360",
+   "fonts": {
+    "display": [
+     "League Spartan",
+     "Geologica",
+     "Josefin Sans",
+     "Technor"
+    ],
+    "text": [
+     "Frank Ruhl Libre",
+     "Overpass",
+     "Special Gothic",
+     "Neco"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "aggregatedCHO": {
+  "id": "https://id.rijksmuseum.nl/20026468",
+  "title": {
+   "en": "Still Life with Fish and a Lobster and Oysters on a Table nearby",
+   "nl": "Stilleven met vis"
+  },
+  "created": [
+   {
+    "@language": "en",
+    "@value": "1660"
+   },
+   {
+    "@language": "nl",
+    "@value": "1660"
+   }
+  ],
+  "creator": [
+   {
+    "id": "https://id.rijksmuseum.nl/2101516",
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+     {
+      "@language": "en",
+      "@value": "Alexander Adriaenssen"
+     },
+     {
+      "@language": "nl",
+      "@value": "Alexander Adriaenssen"
+     }
+    ]
+   }
+  ]
+ },
+ "edmRights": "http://creativecommons.org/publicdomain/mark/1.0/",
+ "isShownAt": {
+  "id": "https://www.rijksmuseum.nl/nl/collectie/object/SK-A-1481--2a82ed9bf2bd1e28a624b5ca0b80db75"
+ },
+ "isShownBy": {
+  "id": "https://iiif.micr.io/BxFoY/full/max/0/default.jpg"
+ }
+}

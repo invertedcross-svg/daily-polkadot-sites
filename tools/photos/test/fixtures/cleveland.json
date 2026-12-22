@@ -1,0 +1,42 @@
+{
+ "data": {
+  "id": 119326,
+  "title": "Teapot",
+  "share_license_status": "CC0",
+  "copyright": null,
+  "culture": [
+   "America"
+  ],
+  "creation_date": "c. 1755–60",
+  "url": "https://clevelandart.org/art/1940.228",
+  "images": {
+   "annotation": "2008 Photography, Remastered 2026",
+   "web": {
+    "url": "https://openaccess-cdn.clevelandart.org/1940.228/1940.228_web.jpg",
+    "width": "900",
+    "height": "595",
+    "filesize": "90546",
+    "filename": "1940.228_web.jpg"
+   },
+   "print": {
+    "url": "https://openaccess-cdn.clevelandart.org/1940.228/1940.228_print.jpg",
+    "width": "3400",
+    "height": "2248",
+    "filesize": "831633",
+    "filename": "1940.228_print.jpg"
+   },
+   "full": {
+    "url": "https://openaccess-cdn.clevelandart.org/1940.228/1940.228_full.tif",
+    "width": "6668",
+    "height": "4408",
+    "filesize": "88202556",
+    "filename": "1940.228_full.tif"
+   }
+  },
+  "creators": [
+   {
+    "description": "Nathaniel Hurd (American, 1730–1778)"
+   }
+  ]
+ }
+}

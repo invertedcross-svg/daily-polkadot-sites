@@ -1,13 +1,16 @@
 name: Quality checks
 
-# For the app changed in a push (or the one named by hand): the bar check, install, typecheck, unit and
+# For the app changed in a push (or the one named by hand): fonts, install, typecheck, unit and
 # property tests, build, bundle size, then screenshots at phone and desktop sizes in light and
-# dark plus an axe WCAG 2.2 AA scan of every state listed in the app's quality.json. When the app
-# has contracts/test, its Foundry tests run too. Signs nothing and deploys nothing.
+# dark plus an axe WCAG 2.2 AA scan of every state listed in the app's quality.json. Each screen is
+# also saved as a page dump (dom/*.json), which the design checks read: tells, copy, type, sameness.
+# Those four report here and never fail the run; the builder's stage check (tools/recipe/check.mjs)
+# is what holds a build to them. When the app has contracts/test, its Foundry tests run too.
+# Signs nothing and deploys nothing.
 on:
   push:
     branches: ["claude/**"]
-    paths: ["apps/**", "tools/quality/**", ".github/workflows/quality.yml"]
+    paths: ["apps/**", "tools/quality/**", "tools/recipe/**", ".github/workflows/quality.yml"]
   workflow_dispatch:
     inputs:
       app:
@@ -38,21 +41,30 @@ jobs:
           echo "app=$APP" >> "$GITHUB_OUTPUT"
           if [ -d "apps/$APP/contracts/test" ]; then echo "contracts=yes" >> "$GITHUB_OUTPUT"; else echo "contracts=no" >> "$GITHUB_OUTPUT"; fi
 
+  # Waits for the contract tests (a minute or two) so their result travels with the screenshots:
+  # the build stage's exit check reads it from contracts.txt.
   app:
-    needs: pick
+    needs: [pick, contracts]
+    if: ${{ !cancelled() && needs.pick.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
       APP: ${{ needs.pick.outputs.app }}
+      CONTRACTS: ${{ needs.contracts.result }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Bar check (RECIPE.md, "The bar, made concrete")
+      # Builds from before the staged recipe (no direction.json) are held to the bar they were built
+      # under. Staged builds are checked per stage at the end of this job.
+      - name: Bar check for builds from before 22 Dec 2026
         run: |
           node tools/quality/recipe-check.mjs "apps/$APP" bar.md || echo "BAR_FAILED=1" >> "$GITHUB_ENV"
           cat bar.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Fonts
+        run: |
+          if [ -f "apps/$APP/direction.json" ]; then node tools/fonts/fetch.mjs "apps/$APP"; else echo "No direction.json: fonts come from the app's own package.json"; fi
       - name: Install
         working-directory: apps/${{ needs.pick.outputs.app }}
         run: npm ci --no-audit --no-fund
@@ -94,14 +106,28 @@ jobs:
           for i in $(seq 1 30); do curl -sf http://localhost:4173/ >/dev/null && break; sleep 1; done
           node tools/quality/check.mjs http://localhost:4173 "apps/$APP" quality-out || echo "QUALITY_FAILED=1" >> "$GITHUB_ENV"
           cat quality-out/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Design checks (reported, never failing here)
+        if: always()
+        run: |
+          [ -d quality-out/dom ] || { echo "No page dumps: the screenshot step did not finish"; exit 0; }
+          for lint in tells copy type sameness; do
+            node "tools/quality/$lint.mjs" "apps/$APP" quality-out > /dev/null 2>&1 || true
+            if [ -f "quality-out/lint/$lint.md" ]; then { head -c 6000 "quality-out/lint/$lint.md"; echo; echo; } >> "$GITHUB_STEP_SUMMARY"; fi
+          done
+          node tools/quality/contact.mjs "apps/$APP" quality-out || true
+          # The chat played on the fakes by the product's own worker code, for the reviewers.
+          (cd "apps/$APP" && npm run chat-sample --if-present -- "$GITHUB_WORKSPACE/quality-out/chat-transcript.md") || true
+          echo "$CONTRACTS" > quality-out/contracts.txt
+          { echo "### Stages"; echo '```'; node tools/recipe/check.mjs "apps/$APP" --out quality-out 2>&1 | head -c 8000; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: quality-${{ needs.pick.outputs.app }}
           path: quality-out
-      # The cloud computer can't download workflow artifacts, so the screenshots and motion
-      # filmstrips also go to an orphan branch, shots/<app>, replaced on every run. A session
-      # fetches it with: git fetch origin shots/<app> && git archive FETCH_HEAD | tar x -C <dir>
+      # The cloud computer can't download workflow artifacts, so the screenshots, motion filmstrips,
+      # page dumps (dom/), design reports (lint/) and the contact sheet also go to an orphan branch,
+      # shots/<app>, replaced on every run. A session fetches it with:
+      #   node tools/recipe/shots.mjs apps/<app>
       - name: Publish screenshots to the shots branch
         if: always()
         run: |
@@ -112,6 +138,9 @@ jobs:
           git init -q -b "shots/$APP"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Keep image search results (photos.yml puts them under search/): this push replaces the branch.
+          if git fetch -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "shots/$APP" 2>/dev/null \
+            && git cat-file -e FETCH_HEAD:search 2>/dev/null; then git archive FETCH_HEAD search | tar x; fi
           echo "Screenshots of apps/$APP from $GITHUB_SHA ($GITHUB_REF_NAME), run $GITHUB_RUN_ID" > README.md
           git add -A && git commit -qm "Screenshots of $APP at ${GITHUB_SHA::7}"
           for i in 1 2 3; do
@@ -121,7 +150,7 @@ jobs:
           echo "::warning::couldn't push the shots branch"
       - name: Fail on the bar check
         if: env.BAR_FAILED == '1'
-        run: echo "The site doesn't meet the bar in RECIPE.md; see the bar check table above" && exit 1
+        run: echo "The site doesn't meet the bar it was built under; see the bar check table above" && exit 1
       - name: Fail on quality problems
         if: env.QUALITY_FAILED == '1'
         run: echo "Overflow, console errors or serious accessibility problems; see the report" && exit 1

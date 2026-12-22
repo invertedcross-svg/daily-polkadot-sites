@@ -70,9 +70,10 @@ jobs:
       - name: Build
         working-directory: apps/${{ steps.pick.outputs.app }}
         run: |
+          if [ -f direction.json ]; then node ../../tools/fonts/fetch.mjs .; fi
           npm ci --no-audit --no-fund
           npm run build
-          # A product chat worker (RECIPE.md section 4c): the app reads worker code as Latin-1.
+          # A product chat worker (recipe/ref/chat-worker.md): the app reads worker code as Latin-1.
           if npm run | grep -q "^  build:worker$"; then
             npm run build:worker
             if LC_ALL=C grep -q -P '[^\x00-\x7F]' dist-worker/worker.js; then echo "dist-worker/worker.js has non-ASCII bytes"; exit 1; fi

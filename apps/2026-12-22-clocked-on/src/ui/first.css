@@ -1,0 +1,156 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-synthesis: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: only light; background: var(--ground); }
+body { font: 500 var(--line)/1.35 var(--plain); color: var(--ink); background: var(--ground); min-height: 100svh; }
+button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+ol { list-style: none; }
+
+#app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 460px;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) calc(var(--edge) + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(var(--edge) + env(safe-area-inset-left));
+}
+
+header { display: flex; justify-content: space-between; align-items: center; min-height: 24px; }
+/* The Polkadot app puts its own menu over the top left corner. */
+[data-place="app"] header { padding-left: 58px; }
+h1 { font: 700 var(--line)/1.35 var(--plain); }
+
+/* ---- the balloon ---- */
+.balloon { position: relative; margin-top: 12px; min-height: 162px; border: 4px solid var(--ink); background: var(--ground); padding: 14px 16px 12px; display: flex; flex-direction: column; }
+.total { font: 900 var(--total)/0.9 var(--talk); letter-spacing: 0.01em; margin-left: -0.03em; }
+.for { font: 400 var(--shout)/1.15 var(--talk); letter-spacing: 0.012em; word-spacing: 0.03em; margin: 12px 0 0 -2px; text-wrap: balance; }
+.balloon[data-hit], .balloon[data-hit] .fill { background: var(--cheese); fill: var(--cheese); }
+.tail { position: absolute; right: 12px; bottom: -24px; width: 40px; height: 24px; overflow: visible; }
+.tail .fill { fill: var(--ground); }
+.tail .line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.wide { display: none; }
+/* ---- the panels ---- */
+/* Five to a row, fewer when the text is set very large. */
+.panels { --between: var(--gutter); display: grid; grid-template-columns: repeat(auto-fill, minmax(max((100% - 4 * var(--between) - 1px) / 5, 3.6rem), 1fr)); gap: var(--between); margin-top: 22px; }
+/* The picture on top and its date under it, so neither covers the other. */
+.panel { --strip: 1.375rem; position: relative; display: block; width: 100%; aspect-ratio: 0.87; border: var(--stroke) solid var(--ink); background: var(--ground); }
+.panel[data-state="worked"] { background: var(--cheese); }
+.panel[data-state="ate"] { background: var(--lettuce); }
+.panel:disabled { color: var(--ink) !important; cursor: default; }
+/* today's outline is twice as heavy, and grows inward into the picture's margin */
+.panel[data-now]::after { content: ""; position: absolute; inset: 0; border: var(--stroke) solid var(--ink); pointer-events: none; }
+.panel > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.panel:has(> .strip) > svg { height: calc(100% - var(--strip)); padding: 3px 0 2px; }
+.strip { position: absolute; left: 0; right: 0; bottom: 0; height: var(--strip); display: flex; align-items: center; justify-content: space-between; padding: 3px 7px 0 8px; background: var(--ground); border-top: 2px solid var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+.strip .mark { flex: none; width: 15px; height: 15px; margin: -3px 0 0; }
+.strip .mark:first-of-type { margin-left: auto; }
+/* the one she tapped, or the first and last day of a pay period */
+.panel[data-on] .strip { background: var(--ink); color: var(--ground); font-weight: 700; }
+/* outside the pay period */
+.panel[data-out] { background: var(--ground); --behind: var(--ground); }
+.panel[data-out] > svg { opacity: 0.3; }
+.whole { overflow: visible; }
+.panel > svg *, .mini svg *, .key svg * { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+svg .bread, svg .crumb { fill: var(--ground) !important; }
+svg .ham { fill: var(--ham) !important; }
+svg .cheese { fill: var(--cheese) !important; }
+svg .lettuce { fill: var(--lettuce) !important; }
+svg .shade { fill: var(--ink) !important; }
+/* a bite shows whatever the sandwich sits on */
+svg .behind { fill: var(--behind, var(--ground)) !important; stroke: none !important; }
+[data-state="ate"] { --behind: var(--lettuce); }
+/* a mark in a line of words, the size of a capital and a bit */
+.mark { display: inline-block; width: 1.15em; height: 1.15em; margin: -4px 0; vertical-align: calc(4px - 0.22em); }
+.mark * { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.mark :first-child { fill: var(--ground); }
+svg.bang * { stroke-width: 1 !important; }
+
+.main button, .rest button { padding-top: 4px; }
+
+/* ---- what it says, and the buttons ---- */
+/* Always room for two lines, so nothing under them moves. */
+.say { display: flex; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 72px; text-wrap: balance; }
+/* button labels sit 2px low to look centered, so the words beside them do too */
+.say p { flex: 1; padding: 6px 0 2px; }
+.wrong { flex: none; min-height: 44px; padding: 4px 0 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* something went wrong: a bang, and the words in bold */
+.say[data-bad] p { font-weight: 700; }
+.bang, .say > .mark { flex: none; width: 48px; height: 48px; margin: 0; }
+/* only a wide screen starts the line with its day */
+.day { display: none; }
+/* moves to the next line whole, and only breaks inside when it is wider than the line */
+.together { display: inline-block; }
+/* The main button: solid ink on every screen, or yellow when it logs a lunch she worked. */
+.main button, .big { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 80px; border: 4px solid var(--ink); background: var(--ink); color: var(--ground); font-size: var(--shout); font-weight: 700; }
+.main button[data-does="no-lunch"] { background: var(--cheese); color: var(--ink); }
+/* Off, or waiting for a line to go out: gray words, a dashed edge and a faint picture, on every control. */
+button:disabled { color: var(--off) !important; cursor: default; }
+.main button:disabled, .big:disabled, .rest button:disabled, .plain:disabled { background: var(--ground) !important; border-color: var(--off); border-style: dashed; }
+button:disabled .mini { opacity: 0.35; }
+.slot { display: grid; align-items: center; min-height: 48px; margin-top: 12px; }
+.rest { display: flex; gap: var(--pair); min-height: 48px; }
+.rest button { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; border: var(--stroke) solid var(--ink); background: var(--ground); font-weight: 700; }
+.mini { position: relative; flex: none; width: 52px; height: 52px; margin-top: -6px; }
+.rest .mini { width: 38px; height: 38px; margin-top: -4px; }
+.mini svg { display: block; width: 100%; height: 100%; }
+
+/* ---- a new log: what the two pictures mean. A caption, with no boxes to press ---- */
+.key { order: 1; display: flex; justify-content: space-between; list-style: none; margin-top: 12px; min-height: 48px; }
+.key li { display: flex; align-items: center; gap: 6px; }
+.key svg { flex: none; width: 34px; height: 34px; }
+.key ~ .also { order: 2; }
+.key:not([hidden]) ~ .slot { display: none; }
+
+/* ---- the one thing it offers next ---- */
+.offer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.offer p { flex: 1; padding-top: 4px; text-wrap: balance; }
+.offer .plain { flex: none; }
+[hidden] { display: none !important; }
+
+button:not(:disabled):active { background: var(--ink); color: var(--ground); }
+.main button:not(:disabled):active, .big:not(:disabled):active { background: var(--ground); color: var(--ink); }
+.panels button:not(:disabled):active { background: var(--ground); color: var(--ink); }
+button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; z-index: 2; }
+
+.week { display: none; }
+
+/* ---- a wide screen: panels on the left, what they add up to on the right ---- */
+@media (min-width: 900px) {
+  #app {
+    max-width: 1180px;
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto auto auto;
+    column-gap: 60px;
+    padding-top: 32px;
+  }
+  header { grid-column: 1 / -1; }
+  .panels { grid-area: 2 / 1 / 5 / 2; margin-top: 40px; --between: 12px; }
+  .panel { aspect-ratio: 0.95; }
+  .balloon { grid-area: 2 / 2; min-height: 0; padding: 18px 24px 16px; margin-top: 40px; }
+  .week, .key { display: grid; grid-area: 3 / 2; min-height: 0; grid-auto-rows: 1fr; margin-top: 24px; border-top: var(--stroke) solid var(--ink); }
+  .key { order: 0; justify-content: stretch; }
+  .key li { gap: 16px; border-bottom: 1px solid var(--ink); }
+  .key svg { width: 72px; height: 72px; }
+  .week li { display: grid; grid-template-columns: 4em 1fr; align-items: center; border-bottom: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
+  .tail { display: none; }
+  .wide { display: block; right: auto; left: -44px; top: 14px; bottom: auto; width: 44px; height: 70px; }
+  .balloon[data-side="right"] .wide { left: auto; right: -44px; transform: scaleX(-1); }
+  /* the line is the last row of the list: today, or the day she picked */
+  [data-screen="home"] .say { grid-area: 4 / 2; min-height: 72px; gap: 0 16px; border-bottom: 1px solid var(--ink); }
+  [data-screen="home"] .day { display: block; flex: none; width: 48px; padding: 6px 0 2px; }
+  [data-screen="home"] .day:empty { display: none; }
+  .weekday-too { display: none; }
+  .main { grid-area: 5 / 1; margin-top: 24px; }
+  /* their bottom edges stand on one line */
+  .slot { grid-area: 5 / 2; align-self: end; margin-top: 0; }
+  .offer { gap: 20px; }
+  .offer p { flex: none; }
+  .offer .plain { flex: 1; }
+}
+
+/* A heavier edge under the pointer. Underlines are for links. */
+@media (hover: hover) {
+  .rest button:not(:disabled):hover, .plain:not(:disabled):hover { box-shadow: inset 0 0 0 2px var(--ink); }
+  .main button:not(:disabled):hover, .big:not(:disabled):hover { box-shadow: inset 0 0 0 3px var(--ground); }
+  .main button[data-does="no-lunch"]:not(:disabled):hover { box-shadow: inset 0 0 0 3px var(--ink); }
+}
+
+/* Nothing here moves by itself, and the one landing is skipped in first.ts. */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none; transition: none; } }

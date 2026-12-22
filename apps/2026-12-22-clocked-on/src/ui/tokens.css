@@ -1,0 +1,25 @@
+/* Every value the pages use. Add none without a reason. */
+:root {
+  --ground: oklch(0.99 0.002 105);
+  --ink: oklch(0.2 0.02 100);
+  --cheese: oklch(0.9 0.17 100);
+  --lettuce: oklch(0.78 0.15 140);
+  --ham: oklch(0.74 0.14 10);
+
+  /* a control that can't be used now: its words, its dashed edge */
+  --off: color-mix(in oklch, var(--ink) 60%, var(--ground));
+
+  --talk: "Londrina Solid", "Arial Narrow", sans-serif;
+  --plain: "Overpass Variable", "Helvetica Neue", Arial, sans-serif;
+  --line: 1rem;
+  --shout: 1.75rem;
+  --total: min(5.25rem, 23.4vw);
+
+  --gutter: 8px;
+  --pair: 8px;
+  --edge: 14px;
+  --stroke: 3px;
+
+  --beat: 100ms;
+}
+@media (min-width: 900px) { :root { --pair: 12px; } }

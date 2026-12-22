@@ -1,0 +1,98 @@
+{
+ "locations": [
+  {
+   "url": "https://iiif.wellcomecollection.org/image/V0020638/info.json",
+   "credit": "Wellcome Collection",
+   "license": {
+    "id": "pdm",
+    "type": "License",
+    "label": "Public Domain Mark",
+    "url": "https://creativecommons.org/share-your-work/public-domain/pdm/"
+   },
+   "accessConditions": [
+    {
+     "method": {
+      "id": "view-online",
+      "type": "AccessMethod",
+      "label": "View online"
+     },
+     "status": {
+      "id": "open",
+      "type": "AccessStatus",
+      "label": "Open"
+     },
+     "type": "AccessCondition"
+    }
+   ],
+   "locationType": {
+    "id": "iiif-image",
+    "type": "LocationType",
+    "label": "IIIF Image API"
+   },
+   "type": "DigitalLocation"
+  }
+ ],
+ "source": {
+  "id": "td649x97",
+  "title": "Six crustaceans, including the Hermit lobster, the Norway lobster and the Long-clawed lobster. Engraving by J. Record.",
+  "type": "Work",
+  "contributors": [
+   {
+    "agent": {
+     "id": "hqzc32rr",
+     "label": "Record, James, active 1768-1792.",
+     "identifiers": [
+      {
+       "value": "record, james, active 1768-1792",
+       "type": "Identifier",
+       "identifierType": {
+        "id": "label-derived",
+        "type": "IdentifierType",
+        "label": "Identifier derived from the label of the referent"
+       }
+      }
+     ],
+     "type": "Person"
+    },
+    "roles": [],
+    "primary": false,
+    "type": "Contributor"
+   }
+  ]
+ },
+ "aspectRatio": 0.5975,
+ "thumbnail": {
+  "url": "https://iiif.wellcomecollection.org/image/V0020638/info.json",
+  "credit": "Wellcome Collection",
+  "license": {
+   "id": "pdm",
+   "type": "License",
+   "label": "Public Domain Mark",
+   "url": "https://creativecommons.org/share-your-work/public-domain/pdm/"
+  },
+  "accessConditions": [
+   {
+    "method": {
+     "id": "view-online",
+     "type": "AccessMethod",
+     "label": "View online"
+    },
+    "status": {
+     "id": "open",
+     "type": "AccessStatus",
+     "label": "Open"
+    },
+    "type": "AccessCondition"
+   }
+  ],
+  "locationType": {
+   "id": "iiif-image",
+   "type": "LocationType",
+   "label": "IIIF Image API"
+  },
+  "type": "DigitalLocation"
+ },
+ "averageColor": "#c1bdb4",
+ "id": "wnap5d94",
+ "type": "Image"
+}

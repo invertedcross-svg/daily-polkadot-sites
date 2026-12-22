@@ -1,9 +1,11 @@
 name: Fetch photos
 
-# The cloud computer can't reach Pexels or Unsplash, so licensed stock photos are fetched here:
-# reads apps/<app>/photos.json, downloads each photo by its id, encodes AVIF and WebP at several
-# widths with a blurred placeholder, and commits them back to the branch it ran on
-# (RECIPE.md section 3c). Signs nothing and deploys nothing.
+# The cloud computer can't reach image hosts, so images are found and fetched here.
+# Fetch: reads apps/<app>/photos.json, gets each image by its source and id (stock photos, or museum and
+# library items whose own record says public domain or CC0), encodes it, and commits the files back to the
+# branch it ran on. Search (by hand, with a source and a query): writes a list of candidates and a contact
+# sheet to the app's shots/<app> branch under search/. See design/assets.md.
+# Signs nothing and deploys nothing.
 on:
   push:
     branches: ["claude/**"]
@@ -11,8 +13,20 @@ on:
   workflow_dispatch:
     inputs:
       app:
-        description: "Folder under apps/ with a photos.json"
+        description: "Folder under apps/ (for a search it doesn't have to exist yet)"
         required: true
+      source:
+        description: "Search only: met, cleveland, wellcome, rijksmuseum or commons (pexels and unsplash take id: queries only). Leave empty to fetch photos.json"
+        required: false
+        default: ""
+      query:
+        description: "Search only: words and filters, or id:<id> for a grid to draw a cut-out on"
+        required: false
+        default: ""
+      n:
+        description: "Search only: how many candidates, 1 to 48"
+        required: false
+        default: "24"
 
 permissions:
   contents: write
@@ -23,6 +37,9 @@ jobs:
     timeout-minutes: 20
     env:
       INPUT_APP: ${{ inputs.app }}
+      SOURCE: ${{ inputs.source }}
+      QUERY: ${{ inputs.query }}
+      COUNT: ${{ inputs.n }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,23 +51,56 @@ jobs:
         run: |
           APP="$INPUT_APP"
           [ -n "$APP" ] || APP=$(git diff --name-only HEAD~1 HEAD -- 'apps/*/photos.json' | cut -d/ -f2 | sort -u | tail -1)
-          echo "APP=$APP" >> "$GITHUB_ENV"
           case "$APP" in *[!a-z0-9-]*|"") echo "Bad app folder: $APP"; exit 1;; esac
-          [ -f "apps/$APP/photos.json" ] || { echo "apps/$APP/photos.json missing"; exit 1; }
+          echo "APP=$APP" >> "$GITHUB_ENV"
+          [ -n "$SOURCE" ] || [ -f "apps/$APP/photos.json" ] || { echo "apps/$APP/photos.json missing"; exit 1; }
       - name: Install
         working-directory: tools/photos
         run: npm install --no-audit --no-fund
+
+      # ---- search
+      - name: Search
+        if: env.SOURCE != ''
+        run: |
+          fc-list | grep -q . || { sudo apt-get update -q && sudo apt-get install -yq fonts-dejavu-core; }
+          node tools/photos/search.mjs "$SOURCE" "$QUERY" --n "${COUNT:-24}" --out "$RUNNER_TEMP/search"
+      - name: Publish the results to the shots branch
+        if: env.SOURCE != ''
+        env:
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          # Adds to the branch without force, so screenshots and earlier searches stay.
+          for i in 1 2 3; do
+            tmp=$(mktemp -d); cd "$tmp"
+            git init -q -b "shots/$APP"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            if git fetch -q --depth 1 "$REMOTE" "shots/$APP" 2>/dev/null; then git reset -q --hard FETCH_HEAD; fi
+            mkdir -p search && cp "$RUNNER_TEMP"/search/* search/
+            git add search
+            git diff --cached --quiet && { echo "Same results as before"; exit 0; }
+            git commit -qm "Image search for $APP: $SOURCE"
+            timeout 120 git push -q "$REMOTE" "HEAD:refs/heads/shots/$APP" && { ls -l search; exit 0; }
+            echo "Push attempt $i failed; retrying"; sleep 5
+          done
+          echo "::error::couldn't push the search results"; exit 1
+
+      # ---- fetch
       - name: Fetch and encode
+        if: env.SOURCE == ''
         run: node tools/photos/fetch.mjs "apps/$APP"
       - name: Sizes
+        if: env.SOURCE == ''
         run: |
           { echo "### Photos for $APP"; echo "| File | KiB |"; echo "|---|---|"
             for f in apps/$APP/public/photos/*; do echo "| ${f##*/} | $(( $(stat -c %s "$f") / 1024 )) |"; done; } >> "$GITHUB_STEP_SUMMARY"
       - name: Commit
+        if: env.SOURCE == ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "apps/$APP/public/photos" "apps/$APP/src/photos.gen.json"
           git diff --cached --quiet && { echo "Nothing changed"; exit 0; }
           git commit -m "Photos for $APP from photos.json"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          echo "::error::couldn't push the photos"; exit 1

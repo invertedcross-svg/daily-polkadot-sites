@@ -1,0 +1,12 @@
+{
+  "name": "clocked-on-dec22.paseo",
+  "displayName": "Clocked On",
+  "description": "Send \"no lunch\" when you work through it, and check your pay stub against your own record.",
+  "category": "work",
+  "bar": {
+    "depth": ["crypto", "algorithm"],
+    "stack": ["contracts", "app", "statements", "bulletin"],
+    "capabilities": ["contract", "signer", "statement-store", "bulletin", "encryption", "host-storage", "chat", "notifications", "username"]
+  },
+  "originality": { "shape": "solo-daily", "nearest": ["witness-mark-dec07", "habit-pact-dec09", "sign-off-dec16"] }
+}

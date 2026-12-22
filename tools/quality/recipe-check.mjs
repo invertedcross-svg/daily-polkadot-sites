@@ -1,4 +1,5 @@
-// The bar check from RECIPE.md ("The gates", "The bar, made concrete" and section 7).
+// The bar check for the 16 builds made before the staged recipe (docs/archive/RECIPE-2026-12-20.md,
+// "The gates", "The bar, made concrete" and section 7). Newer builds use tools/recipe/check.mjs.
 // Reads an app folder and fails when the evidence a gate needs is missing, a required write-up is
 // missing, a score is under 4, or a claim in site.json "bar" has no matching code. It can only
 // check that evidence exists: whether a gate passes is the independent reviewer's call (gate 7).
@@ -52,8 +53,13 @@ function section(md, re) {
 const links = (md) => [...(md ?? "").matchAll(/https?:\/\/[^\s)>\]]+/g)].map((m) => m[0]);
 const firstVerdict = (md) => (md ?? "").match(/verdict:\s*([^\n]*)/i)?.[1]?.trim().toLowerCase() ?? null;
 
-// Sites before the recipe's bar are not held to it.
+// Builds made with the staged recipe (RECIPE.md from 22 Dec 2026) are checked stage by stage.
 const date = app.slice(0, 10);
+if (date >= "2026-12-22" || ["direction.json", "eligible.json", "deal.json"].some((f) => existsSync(join(dir, f)))) {
+  const msg = `### Bar check for ${app}\n\nNot run: this build follows the staged recipe. Its checks are \`node tools/recipe/check.mjs apps/${app}\`, printed under "Stages" below.\n`;
+  console.log(msg); if (out) writeFileSync(out, msg); process.exit(0);
+}
+// Sites before the recipe's bar are not held to it.
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < "2026-12-15") {
   const msg = `### Bar check for ${app}\n\nSkipped: built before the bar (2026-12-15).\n`;
   console.log(msg); if (out) writeFileSync(out, msg); process.exit(0);
@@ -351,7 +357,7 @@ const failed = rows.filter((r) => !r.ok);
 const md = [
   `### Bar check for ${app}`,
   "",
-  (failed.length ? `**${failed.length} of ${rows.length} checks failed.** See RECIPE.md, "The gates" and "The bar, made concrete".` : `All ${rows.length} checks passed.`) +
+  (failed.length ? `**${failed.length} of ${rows.length} checks failed.** See docs/archive/RECIPE-2026-12-20.md, "The gates" and "The bar, made concrete".` : `All ${rows.length} checks passed.`) +
     (rows.some((r) => r.warn) ? ` ${rows.filter((r) => r.warn).length} would fail under the bar from ${NEW_BAR}.` : "") +
     (gated ? " These checks find the evidence for each gate; whether a gate passes is the independent reviewer's call." : ""),
   "",
