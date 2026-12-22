@@ -17,29 +17,69 @@ const SIDE_TAIL = '<svg class="tail wide" viewBox="0 0 44 70" aria-hidden="true"
 
 /** "worked", "ate", or "waiting" for a shift with no lunch logged. */
 export const stateOf = (s: Shift): "worked" | "ate" | "waiting" => (worked(s) ? "worked" : s.lunch ? "ate" : "waiting");
-/** What a shift's panel holds: the sandwich, and a small mark when it was logged late or is backed up. */
-export const picture = (s: Shift): string => (worked(s) ? WHOLE : s.lunch ? BITTEN : "") + (s.fixed ? CHANGED : late(s) ? LATE : "") + (s.backed ? BACKED : "");
+/** The sandwich in a shift's panel, or what is left of it. */
+export const picture = (s: Shift): string => (worked(s) ? WHOLE : s.lunch ? BITTEN : "");
+/** Small marks beside the date: logged late or changed, and backed up. */
+export const marks = (s: Shift): string => (s.fixed ? CHANGED : late(s) ? LATE : "") + (s.backed ? BACKED : "");
+/** The date under a panel's picture. Every square in the product has the same one: the day of the month. */
+export const strip = (date: string, beside = ""): string => `<span class="strip" data-content aria-hidden="true">${date}${beside}</span>`;
 
 /** The same in words, with each small mark ahead of the words it stands for. That is where the marks are explained. */
 export function told(s: Shift, says: Says, between = ". "): string {
   const said = esc(lunchOf(s, says));
-  const marked = s.fixed ? said.replace(", changed", `, ${CHANGED} changed`) : said.replace(/, (added late|no signal)/, `, ${LATE} $1`);
-  return s.backed ? `${marked}${between}${BACKED} ${esc(backedBy(s))}` : marked;
+  const beside = (mark: string, word: string) => `, <span class="together">${mark} ${word}</span>`; // a mark never ends a line alone
+  const marked = s.fixed ? said.replace(", changed", beside(CHANGED, "changed")) : said.replace(/, (added late|no signal,?)/, (_, word: string) => beside(LATE, word));
+  return s.backed ? `${marked}${between}<span class="together">${BACKED} ${esc(backedBy(s)).replace(/ |$/, "</span>$&")}` : marked;
 }
 
-/** One shift as a picture: the same panels as the first screen, not to be tapped. */
-export const tile = (s: Shift, says: Says, inside = ""): string =>
-  `<div class="panel" data-state="${stateOf(s)}" role="img" aria-label="${esc(`${says.day(s.at)}. ${lunchOf(s, says)}. ${backedBy(s)}`.trim())}">${picture(s)}${inside}</div>`;
-/** The same with its date. `now` gives it the heavy outline. */
-export const panel = (s: Shift, says: Says, now = false): string =>
-  `<li${now ? " data-now" : ""}>${tile(s, says, `<span class="strip" data-content aria-hidden="true">${says.date(s.at)}</span>`)}</li>`;
+/** A shift in words, for someone who can't see its panel. */
+export const spelled = (s: Shift, says: Says): string => esc([says.day(s.at), lunchOf(s, says), backedBy(s)].filter(Boolean).join(". "));
+/** One shift as a small picture beside its own words. */
+export const tile = (s: Shift): string => `<div class="panel" data-state="${stateOf(s)}" aria-hidden="true">${picture(s)}</div>`;
 
-/** Shifts in the grid of the first screen: the newest in the last panel, blank ones ahead of the first. */
+/** Shifts in the grid of the first screen. */
 export const PANELS = 20;
-export const board = (all: readonly Shift[], says: Says, now: Shift | null = null): string => {
+const ROW = 5;
+/** Rows of five with the newest on top, so the balloon's tail touches today. Done twice, it undoes itself. */
+export const newestFirst = <T>(cells: readonly T[]): T[] =>
+  Array.from({ length: Math.ceil(cells.length / ROW) }, (_, i) => cells.slice(i * ROW, i * ROW + ROW)).reverse().flat();
+/** Her last shifts, to look at: blank ones ahead of the first, the heavy outline on the last. */
+export const board = (all: readonly Shift[], says: Says): string => {
   const seen = all.slice(-PANELS);
-  return '<li><div class="panel"></div></li>'.repeat(PANELS - seen.length) + seen.map((s) => panel(s, says, s === now)).join("");
+  return newestFirst([...Array<string>(PANELS - seen.length).fill('<li><div class="panel"></div></li>'), ...seen.map((s, i) =>
+    `<li><div class="panel" data-state="${stateOf(s)}"${i === seen.length - 1 ? " data-now" : ""} role="img" aria-label="${spelled(s, says)}">${picture(s)}${strip(says.number(s.at), marks(s))}</div></li>`)]).join("");
 };
+
+/** One day drawn large: the thing the screen is about. */
+export const large = (state: string, inside: string, date = ""): string =>
+  `<div class="pic large panel" data-state="${state}">${inside}${date && strip(date)}</div>`;
+
+const arrow = (d: string) => `<svg viewBox="0 0 12 20" aria-hidden="true"><path d="${d}"/></svg>`;
+/** A row of times to tap, half an hour apart, written as the log writes them. The arrows bring the ones before and after. */
+export function times(box: HTMLElement, o: { at: number; label(minute: number): string; fits?(minute: number): boolean; on(minute: number): void }): void {
+  const STEP = 30;
+  let at = o.at, middle = o.at;
+  const fits = (m: number) => o.fits?.(m) ?? true;
+  const draw = () => {
+    box.innerHTML = `<button type="button" class="plain" data-move="-3" aria-label="Earlier">${arrow("M9 3L3 10L9 17")}</button>${[-1, 0, 1].map((n) => {
+      const m = middle + n * STEP;
+      return `<button type="button" class="plain" data-at="${m}" aria-pressed="${m === at}"${fits(m) ? "" : " disabled"}><span data-content>${o.label(m)}</span></button>`;
+    }).join("")}<button type="button" class="plain" data-move="3" aria-label="Later"${fits(middle + 2 * STEP) ? "" : " disabled"}>${arrow("M3 3L9 10L3 17")}</button>`;
+  };
+  box.onclick = (e) => {
+    const button = (e.target as Element).closest<HTMLButtonElement>("button");
+    if (!button || button.disabled) return;
+    e.stopPropagation();
+    const { move, at: picked } = button.dataset;
+    // A new row brings its own pick, so the time that counts is always one she can see.
+    if (move) at = [middle += Number(move) * STEP, middle - STEP, middle + STEP].find(fits) ?? at;
+    else at = Number(picked);
+    draw();
+    box.querySelector<HTMLButtonElement>(move ? `[data-move="${move}"]` : `[data-at="${at}"]`)?.focus();
+    o.on(at);
+  };
+  draw();
+}
 
 export async function copy(text: string): Promise<boolean> {
   try { await navigator.clipboard.writeText(text); return true; } catch { /* the frame may block it */ }

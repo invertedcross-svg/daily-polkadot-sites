@@ -18,33 +18,35 @@ header { display: flex; justify-content: space-between; align-items: center; min
 h1 { font: 700 var(--line)/1.35 var(--plain); }
 
 /* ---- the balloon ---- */
-.balloon { position: relative; margin-top: 12px; min-height: 176px; border: 4px solid var(--ink); background: var(--ground); padding: 18px 16px 14px; display: flex; flex-direction: column; }
+.balloon { position: relative; margin-top: 12px; min-height: 162px; border: 4px solid var(--ink); background: var(--ground); padding: 14px 16px 12px; display: flex; flex-direction: column; }
 .total { font: 900 var(--total)/0.9 var(--talk); letter-spacing: 0.01em; margin-left: -0.03em; }
-.for { font: 400 var(--shout)/1.15 var(--talk); letter-spacing: 0.012em; word-spacing: 0.03em; margin: 14px 0 0 -2px; text-wrap: balance; }
+.for { font: 400 var(--shout)/1.15 var(--talk); letter-spacing: 0.012em; word-spacing: 0.03em; margin: 12px 0 0 -2px; text-wrap: balance; }
 .balloon[data-hit], .balloon[data-hit] .fill { background: var(--cheese); fill: var(--cheese); }
 .tail { position: absolute; right: 12px; bottom: -24px; width: 40px; height: 24px; overflow: visible; }
 .tail .fill { fill: var(--ground); }
 .tail .line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
 .wide { display: none; }
-/* On a phone the newest five go on top, so the tail touches today's panel and the sandwich drops out of the balloon. */
-@media (max-width: 899px) {
-  [data-screen="home"] .panels li:nth-child(-n + 15) { order: 1; }
-  [data-screen="home"] .panels li:nth-child(-n + 10) { order: 2; }
-  [data-screen="home"] .panels li:nth-child(-n + 5) { order: 3; }
-}
-
 /* ---- the panels ---- */
 /* Five to a row, fewer when the text is set very large. */
-.panels { --between: var(--gutter); display: grid; grid-template-columns: repeat(auto-fill, minmax(max((100% - 4 * var(--between) - 1px) / 5, 3.6rem), 1fr)); gap: var(--between); margin-top: 20px; }
-.panels button { position: relative; display: block; width: 100%; aspect-ratio: 1; border: var(--stroke) solid var(--ink); background: var(--ground); }
-.panels button[data-state="worked"] { background: var(--cheese); }
-.panels button[data-state="ate"] { background: var(--lettuce); }
-.panels button[data-state="blank"] { cursor: default; }
-.panels button[data-now], [data-now] > .panel { border-width: var(--stroke-now); }
-.panels button[aria-pressed="true"] { box-shadow: inset 0 0 0 var(--stroke) var(--ground), inset 0 0 0 var(--stroke-now) var(--ink); }
-.panels svg, .panel svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.panels { --between: var(--gutter); display: grid; grid-template-columns: repeat(auto-fill, minmax(max((100% - 4 * var(--between) - 1px) / 5, 3.6rem), 1fr)); gap: var(--between); margin-top: 22px; }
+/* The picture on top and its date under it, so neither covers the other. */
+.panel { --strip: 1.375rem; position: relative; display: block; width: 100%; aspect-ratio: 0.89; border: var(--stroke) solid var(--ink); background: var(--ground); }
+.panel[data-state="worked"] { background: var(--cheese); }
+.panel[data-state="ate"] { background: var(--lettuce); }
+.panel:disabled { cursor: default; }
+/* today's outline grows outward, so its picture keeps the size of its neighbors' */
+.panel[data-now] { box-shadow: 0 0 0 var(--stroke) var(--ink); }
+.panel > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.panel:has(> .strip) > svg { height: calc(100% - var(--strip)); }
+.strip { position: absolute; left: 0; right: 0; bottom: 0; height: var(--strip); display: flex; align-items: center; justify-content: center; gap: 3px; padding-top: 3px; background: var(--ground); border-top: 2px solid var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+.strip .mark { flex: none; width: 15px; height: 15px; margin-top: -3px; }
+/* the one she tapped, or the first and last day of a pay period */
+.panel[data-on] .strip { background: var(--ink); color: var(--ground); font-weight: 700; }
+/* outside the pay period */
+.panel[data-out] { background: var(--ground); --behind: var(--ground); }
+.panel[data-out] > svg { opacity: 0.3; }
 .whole { overflow: visible; }
-.panels svg *, .panel svg *, .mini svg * { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.panel > svg *, .mini svg * { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 svg .bread, svg .crumb { fill: var(--ground) !important; }
 svg .ham { fill: var(--ham) !important; }
 svg .cheese { fill: var(--cheese) !important; }
@@ -53,49 +55,53 @@ svg .shade { fill: var(--ink) !important; }
 /* a bite shows whatever the sandwich sits on */
 svg .behind { fill: var(--behind, var(--ground)) !important; stroke: none !important; }
 [data-state="ate"] { --behind: var(--lettuce); }
-/* small marks in the corners: logged late on the left, backed up on the right */
-.panels .mark, .panel .mark { inset: 2px auto auto 2px; width: max(27%, 17px); height: auto; aspect-ratio: 1; }
-.panels .backed, .panel .backed { inset: 2px 2px auto auto; }
-.mark *, .panels .mark *, .panel .mark * { stroke-width: 2.6; }
-.mark :first-child, .panels .mark :first-child, .panel .mark :first-child { fill: var(--ground); }
-.number { position: absolute; left: 0; bottom: 0; min-width: 1.5em; padding: 3px 2px 0; background: var(--ground); border: solid var(--ink); border-width: 2px 2px 0 0; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
-.strip { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ground); border-top: var(--stroke) solid var(--ink); line-height: 1.125; padding-top: 4px; text-align: center; }
-/* a dated panel is taller, so the whole sandwich stands clear of its date */
-.panels:has(.strip) .panel { aspect-ratio: 3 / 4; }
-.panel:has(.strip) svg:not(.mark) { inset: 1px auto auto 50%; width: 90%; height: auto; aspect-ratio: 1; translate: -50% 0; }
+/* a mark in a line of words, the size of a capital and a bit */
+.mark { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.22em; }
+.mark * { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.mark :first-child { fill: var(--ground); }
+svg.bang * { stroke-width: 1 !important; }
 
 .main button, .rest button { padding-top: 4px; }
 
 /* ---- what it says, and the buttons ---- */
-.say { display: flex; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 60px; text-wrap: balance; }
-.say p { padding: 8px 0; }
-.wrong { flex: none; min-height: 44px; padding: 3px 0 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-/* a mark in a line of words, the size of a capital and a bit */
-[data-content] > .mark, .week .mark, .rows li > :last-child .mark { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.22em; }
-.mark * { fill: none; stroke: var(--ink); stroke-linejoin: round; stroke-linecap: round; }
-.main button { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 80px; border: 4px solid var(--ink); background: var(--cheese); font-size: var(--shout); font-weight: 700; }
-.main button[data-does="in"], .main button[data-does="out"] { background: var(--ground); }
-.main button:disabled { background: var(--ground); border-width: 2px; cursor: default; }
-.rest { display: flex; gap: var(--gutter); min-height: 48px; margin-top: 12px; }
+/* Always room for two lines, so nothing under them moves. */
+.say { display: flex; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 72px; text-wrap: balance; }
+/* button labels sit 2px low to look centered, so the words beside them do too */
+.say p { flex: 1; padding: 6px 0 2px; }
+.wrong { flex: none; min-height: 44px; padding: 4px 0 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* something went wrong: a bang, and the words in bold */
+.say[data-bad] p { font-weight: 700; }
+.bang { flex: none; width: 48px; height: 48px; }
+/* moves to the next line whole, and only breaks inside when it is wider than the line */
+.together { display: inline-block; }
+/* The main button: solid ink on every screen, or yellow when it logs a lunch she worked. */
+.main button, .big { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 80px; border: 4px solid var(--ink); background: var(--ink); color: var(--ground); font-size: var(--shout); font-weight: 700; }
+.main button[data-does="no-lunch"] { background: var(--cheese); color: var(--ink); }
+.main button:disabled, .big:disabled { background: var(--ground); color: var(--ink); border-width: 2px; cursor: default; }
+/* a new balloon has one line more, and its line under the panels one less */
+#app:has(.key:not([hidden])) .say { min-height: 48px; }
+.slot { display: grid; align-items: center; min-height: 48px; margin-top: 12px; }
+.rest { display: flex; gap: var(--pair); min-height: 48px; }
 .rest button { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; border: var(--stroke) solid var(--ink); background: var(--ground); font-weight: 700; }
 .rest button:disabled { cursor: default; border-width: 1px; }
 .mini { position: relative; flex: none; width: 52px; height: 52px; margin-top: -6px; }
-.rest .mini { width: 36px; height: 36px; margin-top: -4px; border: 2px solid var(--ink); background: var(--lettuce); --behind: var(--lettuce); }
+.rest .mini { width: 38px; height: 38px; margin-top: -4px; }
 .mini svg { display: block; width: 100%; height: 100%; }
 
-/* ---- a new log: what the two pictures mean ---- */
-.key { display: flex; gap: 28px; margin-top: 16px; list-style: none; }
-.key li { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-.key .panel { flex: none; width: 48px; }
+/* ---- a new log: what the two pictures mean. A caption, not something to press ---- */
+.key { display: flex; gap: 24px; list-style: none; }
+.key li { display: flex; align-items: center; gap: 8px; }
+.key .panel { flex: none; width: 36px; aspect-ratio: 1; border-width: 1px; }
 
 /* ---- the one thing it offers next ---- */
-.offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; min-height: 48px; margin-top: 8px; }
-.offer p, .offer label { flex: 1 1 7em; text-wrap: balance; }
+.offer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.offer p { flex: 1; padding-top: 4px; text-wrap: balance; }
 .offer .plain { flex: none; }
 [hidden] { display: none !important; }
 
 button:not(:disabled):active { background: var(--ink); color: var(--ground); }
-.panels button:not(:disabled):active { background: var(--ground); }
+.main button:not(:disabled):active, .big:not(:disabled):active { background: var(--ground); color: var(--ink); }
+.panels button:not(:disabled):active { background: var(--ground); color: var(--ink); }
 button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; z-index: 2; }
 
 .week { display: none; }
@@ -105,28 +111,30 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; z-ind
   #app {
     max-width: 1180px;
     grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto auto auto;
+    grid-template-rows: auto auto 1fr auto auto auto;
     column-gap: 60px;
     padding-top: 32px;
   }
   header { grid-column: 1 / -1; }
   .panels { grid-area: 2 / 1 / 4 / 2; margin-top: 40px; --between: 12px; }
-  .week { display: grid; grid-area: 2 / 2; margin: 40px 0 32px; border-top: var(--stroke) solid var(--ink); }
+  .panel { aspect-ratio: 0.95; }
+  .balloon { grid-area: 2 / 2; min-height: 0; padding: 18px 24px 16px; margin-top: 40px; }
+  .week { display: grid; grid-area: 3 / 2; grid-auto-rows: 1fr; margin-top: 24px; border-top: var(--stroke) solid var(--ink); }
   .week li { display: grid; grid-template-columns: 4em 1fr; align-items: center; border-bottom: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
-  .balloon { grid-area: 3 / 2; min-height: 0; padding: 20px 24px; margin-top: 0; }
   .tail { display: none; }
-  .wide { display: block; right: auto; left: -44px; bottom: 28px; width: 44px; height: 70px; }
+  .wide { display: block; right: auto; left: -44px; top: 14px; bottom: auto; width: 44px; height: 70px; }
   .balloon[data-side="right"] .wide { left: auto; right: -44px; transform: scaleX(-1); }
-  .say { grid-area: 4 / 1; }
+  .say, #app:has(.key:not([hidden])) .say { grid-area: 4 / 1; min-height: 72px; }
   .main { grid-area: 5 / 1; }
-  .rest { grid-area: 5 / 2; min-height: 80px; margin-top: 0; gap: 12px; }
-  .key { grid-area: 2 / 2; align-self: start; margin-top: 40px; gap: 40px; }
-  .key .panel { width: 96px; }
-  .offer { grid-area: 6 / 2; }
+  .slot { grid-area: 5 / 2; margin-top: 0; }
+  /* a new log has no shifts to list, so its balloon takes the whole side */
+  .balloon:has(+ .panels + .week[hidden]) { grid-area: 2 / 2 / 4 / 3; justify-content: center; }
 }
 
+/* A heavier edge under the pointer. Underlines are for links. */
 @media (hover: hover) {
-  .rest button:not(:disabled):hover, .main button:not(:disabled):hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .rest button:not(:disabled):hover, .plain:not(:disabled):hover { box-shadow: inset 0 0 0 2px var(--ink); }
+  .main button:not(:disabled):hover, .big:not(:disabled):hover { box-shadow: 0 0 0 3px var(--ink); }
 }
 
 /* Nothing here moves by itself, and the one landing is skipped in first.ts. */

@@ -2,7 +2,7 @@
 
 import type { Failure, Sent } from "./chain/errors.ts";
 import type { Fault } from "./domain/record.ts";
-import { isLunch, other, owed, type Kind, type Lunch, type Shift } from "./domain/shifts.ts";
+import { isLunch, other, owed, when as happened, type Kind, type Line, type Lunch, type Shift } from "./domain/shifts.ts";
 import type { Problem } from "./state/book.ts";
 
 /** The notification at her usual lunch time. */
@@ -15,6 +15,9 @@ export const SAY = {
   uncopied: "That didn’t copy. Try again.",
   saved: "Look for clocked-on.txt in your downloads.",
   asks: "You’ll be asked each shift.",
+  remind: "Remind me",
+  start: "Start my log",
+  mine: "Open my log",
   wiped: "This test log can be wiped",
   wrong: "Wrong tap?",
   save: "Save a copy",
@@ -60,18 +63,22 @@ export function clockIn(timeZone?: string): Says {
 /** "Nov 30 to Dec 11", from the first moment to the one after the last. */
 export const day = (says: Says, start: number, end: number): string => `${says.date(start)} to ${says.date(end - 1)}`;
 
+/** When something happened, and when it was logged if that was later. */
+export function stamp(what: string, line: Line, says: Says): string {
+  if (line.about === null) return `${what} at ${says.time(line.at)}`;
+  return `${what} about ${says.time(line.about)}, ${line.held ? "no signal, logged" : "added late"} at ${since(line, line.at, says)}`;
+}
+/** A line added on another day needs that day too. */
+const since = (line: Line, at: number, says: Says) => (says.day(at) === says.day(happened(line)) ? says.time(at) : `${says.time(at)}, ${says.date(at)}`);
+
 /** What happened at lunch on one shift. */
 export function lunchOf(shift: Shift, says: Says): string {
   const { lunch } = shift;
-  if (!lunch) return shift.in ? `In at ${says.time(shift.in.at)}` : "";
-  const what = LABELS[lunch.kind as Lunch];
-  const taken = lunch.about ?? lunch.at;
-  // A line added on another day needs that day too.
-  const when = (at: number) => (says.day(at) === says.day(taken) ? says.time(at) : `${says.time(at)}, ${says.date(at)}`);
-  const said = lunch.about === null ? `${what} at ${says.time(lunch.at)}` : `${what} about ${says.time(lunch.about)}, ${lunch.held ? "no signal, logged" : "added late"} at ${when(lunch.at)}`;
-  return shift.fixed ? `${said}, changed from “${LABELS[other(lunch.kind)].toLowerCase()}” at ${when(shift.fixed.at)}` : said;
+  if (!lunch) return shift.in ? stamp("In", shift.in, says) : "";
+  const said = stamp(LABELS[lunch.kind as Lunch], lunch, says);
+  return shift.fixed ? `${said}, changed from “${LABELS[other(lunch.kind)].toLowerCase()}” at ${since(lunch, shift.fixed.at, says)}` : said;
 }
-export const backedBy = (shift: Shift): string => (shift.backed ? `${shift.backed.name} backs it up.` : "");
+export const backedBy = (shift: Shift): string => (shift.backed ? `${shift.backed.name} backs it up` : "");
 export const first = (name: string): string => name.split(" ")[0]!;
 
 /** What each coworker's yes proves, and what it doesn't. One line for each name, for whoever reads a record. */
@@ -100,7 +107,7 @@ export function failed(failure: Failure, sent: Sent, kind?: Kind): string {
 
 export function problem(p: Problem, says: Says): string {
   if (p.what === "unsent") return `${LABELS[p.kind]} at ${says.time(p.at)} didn’t send. Tap it again.`;
-  if (p.what === "offline") return "No signal. This is what your phone last saw.";
+  if (p.what === "offline") return "No signal.<br>Taps send later.";
   if (p.what === "locked") return "This log is from your other phone. Enter its password.";
   return failed(p.failure, p.sent, p.late ? undefined : p.kind);
 }
@@ -117,7 +124,7 @@ export const FAULTS: Record<Fault, string> = {
 export function copyText(name: string, all: readonly Shift[], start: number, end: number, says: Says, file = true): string {
   return [
     `Clocked On: ${name}, ${day(says, start, end)}`,
-    `${total(owed(all))} taken off for lunches worked, over ${all.length} shifts`,
+    `${total(owed(all))} of lunches worked through, over ${all.length} shifts`,
     "",
     ...all.map((s) => [`${says.day(s.at)}: ${lunchOf(s, says)}`, backedBy(s)].filter(Boolean).join(". ")),
     "",

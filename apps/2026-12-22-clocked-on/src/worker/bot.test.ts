@@ -49,10 +49,10 @@ test("a whole shift in the chat, in her own words", async () => {
   assert.deepEqual(p.last(), { text: "Got it. In at 6:52 am, and nobody can change that.", options: ["no-lunch", "got-lunch", "out", "payday"] });
   p.contract.advance(5 * 3600 + 54 * 60);
   await bot.onText(ROOM, "no lunch");
-  assert.equal(p.last()?.text, "No lunch at 12:46 pm. That’s 30 minutes they owe you.");
+  assert.equal(p.last()?.text, "No lunch at 12:46 pm. That’s 30 minutes of lunches worked.");
   p.contract.advance(3 * 3600);
   await bot.onText(ROOM, "1"); // the first option is Out by now
-  assert.equal(p.last()?.text, "Out at 3:46 pm. They owe you 30 minutes.");
+  assert.equal(p.last()?.text, "Out at 3:46 pm, and nobody can change that.");
   assert.deepEqual((await p.lines()).map((l) => l.kind), ["in", "no-lunch", "out"]);
 });
 
@@ -72,7 +72,7 @@ test("a late lunch says both times, and what can't count is not sent", async () 
   assert.match(p.last()?.text ?? "", /still to come/);
   p.contract.advance(9 * 3600);
   await bot.onText(ROOM, "no lunch 12:30");
-  assert.equal(p.last()?.text, "No lunch about 12:30 pm, marked late. That’s 30 minutes they owe you.");
+  assert.equal(p.last()?.text, "No lunch about 12:30 pm, marked late. That’s 30 minutes of lunches worked.");
   await bot.onText(ROOM, "got lunch 12:40");
   assert.match(p.last()?.text ?? "", /already has its lunch/);
   assert.equal((await p.lines()).length, 2);
@@ -89,7 +89,7 @@ test("payday compares the stub with her log", async () => {
   await bot.onText(ROOM, "payday");
   assert.match(p.last()?.text ?? "", /Your log says 8 h 30 for/);
   await bot.onText(ROOM, "stub 8");
-  assert.match(p.last()?.text ?? "", /^30 min missing\. 1 lunch you worked/);
+  assert.match(p.last()?.text ?? "", /: 30 min missing\. This stub leaves out 1 lunch you worked/);
   assert.equal(await p.store.get("stub"), "8");
   await bot.onPress(ROOM, "send");
   assert.deepEqual(p.opened, ["#payday"]);
@@ -128,10 +128,10 @@ test("a coworker is asked in the chat, answers in his, and the yes goes into her
   assert.match(ben.last()?.text ?? "", /^Ana Reyes: “I worked through lunch.” Fri, Dec 18, 12:51 pm/);
   assert.equal(ben.notes.length, 1);
   await b.onText(ROOM, "yes");
-  assert.equal(ben.last()?.text, "Ana Reyes has your yes.");
+  assert.equal(ben.last()?.text, "Ana Reyes has your yes. Do you lose lunches too? Say “in” at your next shift.");
   await settle();
   await a.tick();
-  assert.equal(ana.last()?.text, "Ben Ito backs you up.");
+  assert.equal(ana.last()?.text, "Ben Ito backs it up: no lunch on Fri, Dec 18.");
   await a.onText(ROOM, "out");
   assert.equal((await ana.lines()).at(-1)?.yes?.name, "Ben Ito");
   assert.equal(await ana.store.get("yes"), null);

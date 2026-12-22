@@ -41,17 +41,18 @@ export interface Page {
   asked: { index: number; name: string | null; reached: boolean; hash: string } | null;
   /** His yes, until a line carries it into the log. */
   yes: Answer | null;
-  /** A lunch tapped with no signal. It is on this phone only, and goes out when the log can be reached. */
-  held: { kind: Lunch; at: number } | null;
+  /** What she tapped with no signal, in order. It is on this phone only, and goes out when the log can be reached. */
+  held: Held[];
 }
+export interface Held { kind: Kind; at: number }
 
 /** A tap, kept from before it is sent until the network has it. A refresh in between loses nothing, and a second try can say when the first one was. */
 interface Unsent {
   kind: Kind; at: number;
-  /** Tapped with no signal. "waiting" goes out by itself; "tried" did once, was refused, and needs a tap. */
-  held?: "waiting" | "tried";
+  /** Tapped with no signal. It went out by itself once; if that was refused, it needs a tap. */
+  held?: true;
 }
-/** Sent this much later than the tap, a lunch is a late one. */
+/** Sent this much later than the tap, a line says both times. */
 const PROMPT = 600;
 /** Bulletin keeps files for about two weeks. The link says a day less. */
 const KEPT = 13 * 86_400;
@@ -99,8 +100,11 @@ export function shown(p: Page): Shift[] {
   return p.yes ? all.map((s) => (s.lunch?.index === p.yes?.index && !s.backed ? { ...s, backed: p.yes!.yes } : s)) : all;
 }
 
+/** The same once everything that waits for a signal is in: what decides which button comes next. */
+export const ahead = (p: Page): Shift[] => (p.held.length === 0 ? shown(p) : shifts([...p.written, ...(p.sending ? [p.sending] : []), ...p.held.map(({ kind, at }, i): Line => ({ kind, at, about: null, yes: null, index: p.written.length + (p.sending ? 1 : 0) + i }))]));
+
 export class Book {
-  readonly page: Store<Page> = createStore<Page>({ who: null, written: [], sealed: [], sending: null, problem: null, ready: false, loading: true, asked: null, yes: null, held: null });
+  readonly page: Store<Page> = createStore<Page>({ who: null, written: [], sealed: [], sending: null, problem: null, ready: false, loading: true, asked: null, yes: null, held: [] });
   readonly d: Deps;
   /** The coworkers' rooms it listens in, each with its stop. */
   private hearing = new Map<string, () => void>();
@@ -115,6 +119,7 @@ export class Book {
     const { kv, backup } = this.d;
     this.page.set({ loading: true });
     this.unsent = await kv.get<Unsent>("unsent");
+    this.page.set({ held: (await kv.get<Held[]>("held")) ?? [] });
     try {
       const [contract, secret] = await Promise.all([this.d.reader(), this.d.secret()]);
       const p = this.page.get();
@@ -127,38 +132,35 @@ export class Book {
       this.page.set({ yes: log.who ? await backup.waiting(log.who, log.lines, log.sealed) : null });
       await kv.set("seen", log.lines);
       await this.hear();
-      if (!locked) this.sendHeld();
+      if (!locked) await this.sendHeld();
       return !locked;
     } catch {
       const seen = this.page.get().written.length ? this.page.get().written : (await kv.get<Line[]>("seen")) ?? [];
-      this.page.set({ written: seen, ready: false, loading: false, problem: { what: "offline" }, held: this.holding() });
+      this.page.set({ written: seen, ready: false, loading: false, problem: { what: "offline" } });
       return false;
     }
   }
 
-  /** The lunch that waits for a signal, if one does. */
-  private holding(): Page["held"] {
-    const u = this.unsent;
-    return u?.held === "waiting" && isLunch(u.kind) ? { kind: u.kind, at: u.at } : null;
+  private async keepHeld(held: Held[]): Promise<void> { this.page.set({ held }); await this.d.kv.set("held", held); }
+
+  /** Keeps a line she tapped with no signal, and the time by this phone's clock. Nothing is kept that would not count. */
+  private async hold(kind: Kind, at: number): Promise<void> {
+    const p = this.page.get();
+    if (!open(ahead(p), this.now()).includes(kind)) return;
+    await this.keepHeld([...p.held, { kind, at }]);
   }
 
-  /** Keeps a lunch she tapped with no signal, and the time by this phone's clock. False when it would not count. */
-  private async hold(kind: Lunch, at: number): Promise<boolean> {
-    if (this.holding() || !open(shifts(this.page.get().written), this.now()).includes(kind)) return false;
-    await this.d.kv.set("unsent", (this.unsent = { kind, at, held: "waiting" }));
-    this.page.set({ held: this.holding() });
-    return true;
-  }
-
-  /** There is a signal again: the held lunch goes out, once. She already tapped it, and was told it would. */
-  private sendHeld(): void {
-    const h = this.holding();
-    if (!h || this.page.get().sending) return;
-    const { written } = this.page.get();
-    this.page.set({ held: null });
+  /** There is a signal again: what she tapped goes out in order, each once. She was told it would. */
+  private async sendHeld(): Promise<void> {
+    const { written, sending, held: [next, ...rest] } = this.page.get();
+    // One that was refused keeps its place: the lines after it wait for her tap.
+    if (!next || sending || this.waiting(written)) return;
+    await this.keepHeld(rest);
     // Logged some other way since, from the chat or another phone.
-    if (!canAdd(written, h.at, this.now())) { void this.d.kv.set("unsent", (this.unsent = null)); return; }
-    void this.write(h.kind);
+    const counts = isLunch(next.kind) ? canAdd(written, next.at, this.now()) : open(shifts(written), next.at).includes(next.kind);
+    if (!counts) return this.sendHeld();
+    await this.d.kv.set("unsent", (this.unsent = { ...next, held: true }));
+    void this.write(next.kind);
   }
 
   /** The tap that never went out, while it can still be sent. */
@@ -166,7 +168,7 @@ export class Book {
     const u = this.unsent;
     // A page closed mid-send never heard that its line landed. Block time can sit a little before the tap.
     const landed = u && lines.some((l) => l.kind === u.kind && l.fixes === undefined && l.at >= u.at - 30);
-    return u && u.held !== "waiting" && !landed && this.now() - u.at < FORGOTTEN && open(shifts(lines), this.now()).includes(u.kind) ? { what: "unsent", kind: u.kind, at: u.at } : null;
+    return u && !landed && this.now() - u.at < FORGOTTEN && open(shifts(lines), this.now()).includes(u.kind) ? { what: "unsent", kind: u.kind, at: u.at } : null;
   }
 
   /** Moves on from a send that failed: what is left to say is that the tap still waits, if it does. */
@@ -190,24 +192,24 @@ export class Book {
 
   /**
    * Writes one line. `about` is when it happened, for a late one. True once the network has it. With no
-   * signal a lunch is held on this phone instead, and goes out later with both times.
+   * signal it is held on this phone instead, and goes out later with both times.
    */
   async write(kind: Kind, about: number | null = null): Promise<boolean> {
     const { kv } = this.d;
     const start = this.page.get();
     if (start.sending) return false;
-    if (start.problem?.what === "offline" && isLunch(kind) && about === null) { await this.hold(kind, this.now()); return false; }
+    if (start.problem?.what === "offline" && about === null) { this.d.before?.(kind); await this.hold(kind, this.now()); return false; }
     if (!start.ready) return false;
     this.d.before?.(kind);
     const at = this.now(), late = about !== null;
     const tried = this.unsent;
     const again = tried?.kind === kind && (tried.held || at - tried.at < FORGOTTEN) ? Math.min(tried.at, at) : at;
     const held = tried?.held && again === tried.at ? { held: true as const } : {};
-    if (about === null && isLunch(kind) && at - again > PROMPT) about = Math.floor(again / 60) * 60;
+    if (about === null && (isLunch(kind) || held.held) && at - again > PROMPT) about = Math.floor(again / 60) * 60;
     const draft = (index: number): Line => ({ kind, about, yes: null, at, index, ...(about === null ? {} : held) });
     this.page.set({ sending: draft(start.written.length), problem: null });
     // A past lunch is not kept: sent again by a tap on the first screen, it would lose its time.
-    if (!late) await kv.set("unsent", (this.unsent = { kind, at: again, ...(held.held ? { held: "tried" } : {}) }));
+    if (!late) await kv.set("unsent", (this.unsent = { kind, at: again, ...held }));
     const stop = async (failure: Failure, sent: Sent) => {
       if (failure.code === "reverted") await this.load(); // another tab or phone took the place: show what it wrote
       this.page.set({ sending: null, problem: { what: "not-sent", failure, sent, kind, late } });
@@ -217,7 +219,10 @@ export class Book {
     await this.d.signIn().catch(() => undefined);
     if (!(await this.load())) {
       this.page.set({ sending: null });
-      if (!late && isLunch(kind) && this.page.get().problem?.what === "offline") await this.hold(kind, again); // the signal went just now
+      if (!late && this.page.get().problem?.what === "offline") { // the signal went just now
+        await kv.set("unsent", (this.unsent = null));
+        await this.keepHeld([{ kind, at: again }, ...this.page.get().held]);
+      }
       return false;
     }
     const { who, written } = this.page.get();
@@ -231,6 +236,7 @@ export class Book {
     if (!late) await kv.set("unsent", (this.unsent = null));
     await this.load();
     this.page.set({ sending: null });
+    await this.sendHeld(); // the next one that waited
     if (about === null) void afterLine(kv, this.d.bell, kind, this.now(), this.offset(), this.d.bellText).catch(() => undefined);
     return true;
   }

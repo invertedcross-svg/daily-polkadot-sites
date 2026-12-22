@@ -8,7 +8,8 @@ import { toFile } from "../domain/record.ts";
 import { other, shifts, type Lunch, type Shift } from "../domain/shifts.ts";
 import type { Book } from "../state/book.ts";
 import type { GoLink } from "./go.ts";
-import { copy, saveFile, sheet } from "./parts.ts";
+import { reminder } from "../state/reminder.ts";
+import { copy, saveFile, sheet, times } from "./parts.ts";
 import { clockIn, copyText, day, esc, failed, LABELS, lunchOf, SAY } from "../words.ts";
 
 const field = (name: string) => `<label class="field full"><span>Your name</span><input name="name" autocomplete="name" maxlength="28" value="${esc(name)}"></label>`;
@@ -17,14 +18,14 @@ const NO_SEND = "A sample link can’t be sent.";
 
 const fact = (label: string, value: string) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
 
-/** `known` is whoever backed her up before: the question goes straight to that phone, and only if it can't does this open. */
-export async function askSheet(root: HTMLElement, book: Book, known: string | null, someoneNew = false): Promise<void> {
+/** A sheet carries the words of the button that opened it. `known` is whoever backed her up before: the question goes straight to that phone, and only if it can't does this open. */
+export async function askSheet(root: HTMLElement, book: Book, title: string, known: string | null, someoneNew = false): Promise<void> {
   const name = await book.name();
   if (known && name) {
     await book.ask(name);
     if (book.page.get().asked?.reached) return;
   }
-  const { box, closed } = sheet(root, `Link for ${known ? esc(known) : "a coworker"}`, `
+  const { box, closed } = sheet(root, esc(title), `
     ${field(name)}
     <dl class="facts">${fact("They see", "Your name, this lunch, and when you log later")}${fact("Their yes", "Stays in your log, on a public test network")}${fact("Payroll sees", "The name they type, and if their account signed")}${fact("Cost", "Free")}</dl>
     <p role="status">${known && name ? `That didn’t reach ${esc(known)}. Send this link instead.` : ""}</p>
@@ -59,6 +60,26 @@ export async function fixSheet(root: HTMLElement, book: Book, shift: Shift, reop
   return closed;
 }
 
+/** When to ask about lunch on each shift. True once it is on, false once it is off, null when she left it. */
+export async function remindSheet(root: HTMLElement, book: Book): Promise<boolean | null> {
+  const says = clockIn("UTC"), on = await reminder(book.d.kv);
+  let at = on ?? 750, result: boolean | null = null;
+  const { box, closed } = sheet(root, SAY.remind, `
+    <p class="when" id="ask-at">Each shift at about</p><div class="times" role="group" aria-labelledby="ask-at"></div>
+    <button type="button" class="big" data-does="on">Turn on</button>
+    <div class="pair">${on === null ? "" : '<button type="button" class="plain" data-does="off">Turn off</button>'}<button type="button" class="plain" data-close>Close</button></div>`);
+  times(box.querySelector<HTMLElement>(".times")!, { at, label: (m) => says.time((((m % 1440) + 1440) % 1440) * 60), on: (m) => { at = ((m % 1440) + 1440) % 1440; } });
+  box.onclick = async (e) => {
+    const does = (e.target as Element).closest<HTMLElement>("button")?.dataset.does;
+    if (!does) return;
+    result = does === "on";
+    await book.remind(result ? at : null);
+    box.close();
+  };
+  await closed;
+  return result;
+}
+
 /** The name and the shifts of her whole log so far, as a record. Null when the log isn't open. */
 async function whole(book: Book) {
   const all = shifts(book.page.get().written);
@@ -70,8 +91,8 @@ async function whole(book: Book) {
 /** A copy that outlives the test network: a file that can be checked, or words to paste somewhere. */
 export async function keepSheet(root: HTMLElement, book: Book): Promise<void> {
   const says = clockIn(book.d.zone);
-  const { box, closed } = sheet(root, "Keep a copy", `
-    <dl class="facts">${fact("Why", "It’s on a public test network, which can be wiped")}${fact("File", "Can be checked against the log")}${fact("Text", "Words to email yourself")}${fact("After a wipe", "Nobody can check it. An email still shows the day you sent it.")}</dl>
+  const { box, closed } = sheet(root, SAY.save, `
+    <dl class="facts">${fact("Why", "It’s on a public test network, which can be wiped")}${fact("File", "Can be checked against the log")}${fact("Text", "Words to email yourself")}${fact("After a wipe", "Nobody can check it, but an email keeps its date")}</dl>
     <p role="status"></p>
     <button type="button" class="big" data-does="file">Save the file</button>
     <div class="pair"><button type="button" class="plain" data-does="text">Copy as text</button><button type="button" class="plain" data-close>Close</button></div>`);
@@ -93,18 +114,18 @@ export async function keepSheet(root: HTMLElement, book: Book): Promise<void> {
 /** Makes the link payroll opens, a file, or words with nothing to follow. */
 export async function sendSheet(root: HTMLElement, book: Book, period: Period, all: Shift[], open: GoLink): Promise<void> {
   const says = clockIn(book.d.zone);
-  const { box, closed } = sheet(root, `Link to ${all.length} shifts`, `
+  const { box, closed } = sheet(root, "Make a payroll link", `
     ${field(await book.name())}
     <dl class="facts">
-      ${fact("They read", `Every shift, ${day(says, period.start, period.end)}`)}
-      ${fact("After that", "They can see when you log, but not what. You can’t turn that off.")}
+      ${fact("They read", `All ${all.length} shifts, <span data-content>${day(says, period.start, period.end)}</span>`)}
+      ${fact("After that", "They can see when you log, but not what, and you can’t turn that off")}
       ${fact("Works for", "About 2 weeks, on a public test network")}
       ${fact("Cost", "Free")}
+      ${fact("As text", "Only these dates, but it can’t be checked")}
     </dl>
-    <p class="final">Text shows these dates only, but can’t be checked.</p>
     <p role="status"></p>
     <button type="button" class="big" data-does="link">Make the link</button>
-    <div class="pair"><button type="button" class="plain" data-does="text">Copy as text</button><button type="button" class="plain" data-close>Cancel</button></div>`);
+    <div class="pair"><button type="button" class="plain" data-does="text">Copy as text</button><button type="button" class="plain" data-close>Close</button></div>`);
   const input = box.querySelector("input")!, status = box.querySelector<HTMLElement>("[role=status]")!;
   const big = box.querySelector<HTMLButtonElement>(".big")!;
   let hash: string | null = null; // the link, once it is made
@@ -132,9 +153,8 @@ export async function sendSheet(root: HTMLElement, book: Book, period: Period, a
     try {
       const link = await book.send(r);
       hash = link.hash;
-      box.querySelector("h2")!.textContent = "Your link is ready";
+      box.querySelector("h2")!.textContent = "Your payroll link";
       box.querySelector(".facts")!.remove();
-      box.querySelector(".final")!.remove();
       box.querySelector(".field")!.remove();
       status.innerHTML = `It works until <span data-content>${says.date(link.until)}</span>.`;
       big.textContent = "Copy the link";
@@ -143,7 +163,6 @@ export async function sendSheet(root: HTMLElement, book: Book, period: Period, a
       const file = Object.assign(document.createElement("button"), { type: "button", className: "plain", textContent: "Save the file" });
       file.onclick = () => { saveFile("clocked-on.txt", toFile(made!, copyText(made!.name, all, period.start, period.end, says))); status.textContent = SAY.saved; };
       done.before(file);
-      done.textContent = "Done";
       box.querySelector(".pair")!.after(done);
     } catch (e) {
       const { failure, sent } = toChainError(e);

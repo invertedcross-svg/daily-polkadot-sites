@@ -99,10 +99,10 @@ export function makeScript(d: Desk): Script {
         const after = await view(contract);
         const at = says.time(after.l.lines.at(-1)!.at);
         const hours = spoken(owed(after.all));
-        if (about !== null) return `${LABELS[kind]} about ${says.time(about)}, marked late. ${kind === "no-lunch" ? `That’s ${hours} they owe you.` : ""}`.trim();
+        if (about !== null) return `${LABELS[kind]} about ${says.time(about)}, marked late. ${kind === "no-lunch" ? `That’s ${hours} of lunches worked.` : ""}`.trim();
         if (kind === "in") return `Got it. In at ${at}, and nobody can change that.`;
-        if (kind === "out") return `Out at ${at}. They owe you ${hours}.`;
-        return kind === "no-lunch" ? `No lunch at ${at}. That’s ${hours} they owe you.` : `Got lunch at ${at}.`;
+        if (kind === "out") return `Out at ${at}, and nobody can change that.`;
+        return kind === "no-lunch" ? `No lunch at ${at}. That’s ${hours} of lunches worked.` : `Got lunch at ${at}.`;
       },
     };
   }
@@ -116,7 +116,7 @@ export function makeScript(d: Desk): Script {
     if (stub === null) return { say: `Your log says ${total(c.log)} for ${dates}. What does the stub say? Type “stub 80”.` };
     await d.kv.set("period", p);
     await d.kv.set("stub", total(stub).replace(/\u00a0h\u00a0?/, ":").replace(/:$/, ""));
-    return { say: c.missing ? `${total(c.missing)} missing. ${c.lunches} ${c.lunches === 1 ? "lunch" : "lunches"} you worked from ${dates} aren’t paid.` : `It adds up for ${dates}.` };
+    return { say: c.missing ? `${dates}: ${total(c.missing)} missing. This stub leaves out ${c.lunches} ${c.lunches === 1 ? "lunch" : "lunches"} you worked. Wrong dates? Fix them in Clocked On.` : `${dates}: it adds up.` };
   }
 
   return {
@@ -129,14 +129,15 @@ export function makeScript(d: Desk): Script {
       const asked = await d.kv.get<{ index?: number }>("asked");
       const events: Happening[] = [{ key: "hello", text: HELP, catchUp: true }];
       if (shift && !shift.lunch && now - shift.at > 6 * 3600) events.push({ key: `lunch ${shift.in!.index}`, text: "Did you get your lunch?", catchUp: true });
-      if (yes) events.push({ key: `yes ${yes.index}`, text: `${yes.yes.name} backs you up.`, catchUp: true });
+      if (yes) events.push({ key: `yes ${yes.index}`, text: `${yes.yes.name} backs it up: no lunch on ${says.day(all.find((s) => s.lunch?.index === yes.index)!.at)}.`, catchUp: true });
       if (question) {
         const text = `${question.ask.name}: “I worked through lunch.” ${says.day(question.ask.at)}, ${says.time(question.ask.at)}. Did you see it? You can’t undo a yes. Payroll may see your name.`;
         events.push({ key: `ask ${question.ask.print}`, text, catchUp: true, notify: `Clocked On: ${question.ask.name} wants you to back up a lunch.` });
       }
       const options: Option[] = [
         ...(question ? [{ id: "yes", title: "Yes, I saw it" }, { id: "pass", title: "Say nothing" }] : []),
-        ...(l.shut > 0 && l.lines.length === 0 ? [] : open(all, now).map((k) => ({ id: k, title: { in: "In", out: "Out", "no-lunch": "No lunch", "got-lunch": "Got lunch" }[k] }))),
+        // A question is answered on its own; "in" still works when he types it.
+        ...(question || (l.shut > 0 && l.lines.length === 0) ? [] : open(all, now).map((k) => ({ id: k, title: { in: "In", out: "Out", "no-lunch": "No lunch", "got-lunch": "Got lunch" }[k] }))),
         ...(shift && worked(shift) && !shift.backed && pair?.name && asked?.index !== shift.lunch!.index ? [{ id: "ask", title: `Ask ${first(pair.name)}` }] : []),
         ...(all.length ? [{ id: "payday", title: "Check a pay stub" }] : []),
         ...((await d.kv.get<string>("stub")) ? [{ id: "send", title: "Make a payroll link" }] : []),
@@ -146,7 +147,7 @@ export function makeScript(d: Desk): Script {
 
     async act(contract, me, _room, option): Promise<Reply> {
       if (option.id === "payday") return payday(contract, null);
-      if (option.id === "send") { await d.openPage("#payday"); return { say: "Make the link in Clocked On." }; }
+      if (option.id === "send") { await d.openPage("#payday"); return { say: "Clocked On is open at your stub. Make the link there." }; }
       if (option.id === "ask") {
         const { l, shift } = await view(contract);
         const lunch = shift?.lunch;
@@ -164,7 +165,9 @@ export function makeScript(d: Desk): Script {
         const account = d.account();
         const sent = await d.backup.answer(i, name, account ?? (await d.seed()));
         if (!sent) return { say: "That wasn’t signed, so nothing was sent." };
-        return { say: sent.reached ? `${i.ask.name} has your yes.` : "Your yes didn’t send. Open Clocked On for a link." };
+        // "In" is the next thing on offer, so say what it is for.
+        const fresh = (await view(contract)).all.length === 0;
+        return { say: sent.reached ? `${i.ask.name} has your yes.${fresh ? " Do you lose lunches too? Say “in” at your next shift." : ""}` : "Your yes didn’t send. Open Clocked On for a link." };
       }
       return writeLine(contract, option.id as Kind, null);
     },

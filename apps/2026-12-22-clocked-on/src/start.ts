@@ -129,9 +129,9 @@ export function start(app: App): void {
     close();
     const seen = () => { if (document.visibilityState === "visible") void book.refresh(); };
     document.addEventListener("visibilitychange", seen);
-    // A lunch tapped with no signal goes out as soon as there is one. Not every phone says when that is.
+    // What she tapped with no signal goes out as soon as there is one. Not every phone says when that is.
     window.addEventListener("online", seen);
-    const poll = setInterval(() => { if (book.page.get().held) seen(); }, 30_000);
+    const poll = setInterval(() => { if (book.page.get().held.length) seen(); }, 30_000);
     let deaf: () => void = () => undefined;
     close = () => { document.removeEventListener("visibilitychange", seen); window.removeEventListener("online", seen); clearInterval(poll); deaf(); book.close(); };
     const { go, record, ask, arrive } = screens(book);

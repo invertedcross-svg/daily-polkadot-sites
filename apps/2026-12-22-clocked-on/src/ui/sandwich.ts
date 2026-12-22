@@ -24,20 +24,24 @@ export const BITTEN = svg("bitten", `${LAYERS}
   <path class="crumb" d="M42 48L48 45L52 50L45 53Z"/>
   <path class="crumb" d="M47 31L52 30L52 35L48 35.5Z"/>`);
 
-// All that is left of a link that ran out: a plate with the last crust on it.
-export const GONE = svg("gone", `
-  <path class="shade" d="M6 53H57V57H6Z"/>
-  <path class="bread" d="M2 42H58Q57 48 48 50L45 53H15L12 50Q3 48 2 42Z"/>
-  <path class="shade" d="M46 42H58Q57 48 48 50L45 53H37Q46 50 46 42Z"/>
-  <path d="M26 10L20 24"/><circle class="lettuce" cx="27.2" cy="7.4" r="3.8"/>
-  <path class="bread" d="M9 34H26A5 5 0 0 0 30 42H11Q7 42 7 37Q7 34 9 34Z"/>
-  <path class="cheese" d="M6 30H26A5 5 0 0 0 27 34L21 34L15 39L9 34Z"/>
-  <path class="ham" d="M7 24.5H24A5 5 0 0 0 26 30H7Q3.6 30 3.6 27.2T7 24.5Z"/>
-  <path class="lettuce" d="M8 17Q2 22.6 7.6 25Q12 26 15 22.6Q18 27 23.4 25A6 6 0 0 1 25 17Z"/>
-  <path class="crumb" d="M35 37L41 34.5L44.6 41.6L37 42Z"/>
-  <path class="cheese" d="M49 42L52 36.5L56 42Z"/>`);
+// A plate from above. Empty, it waits for the lunch of the day she picked.
+const DISH = `
+  <circle class="shade" cx="32" cy="32" r="25"/>
+  <circle class="bread" cx="29" cy="29" r="25"/>
+  <circle cx="29" cy="29" r="17.5"/>`;
+export const PLATE = svg("plate", DISH);
+// All that is left of a link that ran out: crumbs, a scrap of cheese and the pick.
+export const GONE = svg("gone", `${DISH}
+  <path d="M20 38L34 22"/><circle class="lettuce" cx="36" cy="19.6" r="3.4"/>
+  <path class="crumb" d="M19 24L25 21L28 26L22 29Z"/>
+  <path class="crumb" d="M31 37L36 35L38 39L33 41Z"/>
+  <path class="crumb" d="M25 40L28.4 39.4L28.6 42.4L25.6 42.8Z"/>
+  <path class="cheese" d="M36 27L43 29L38 33Z"/>
+  <path class="ham" d="M18 31L22 32.6L19.4 35Z"/>`);
 
 const mark = (name: string, body: string) => `<svg class="mark ${name}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">${body}</svg>`;
+/** Something went wrong: a burst, as comics draw a bang. */
+export const BANG = `<svg class="bang" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path class="shade" d="M30 2L36 14L47 6L46 19L58 20L49 30L58 40L46 41L47 54L36 46L30 58L24 46L13 54L14 41L2 40L11 30L2 20L14 19L13 6L24 14Z"/><path class="bread" d="M26 14H34L32.6 34H27.4ZM27 38H33V44H27Z"/></svg>`;
 /** On a lunch logged after it happened: a clock. */
 export const LATE = mark("late", '<circle cx="10" cy="10" r="8.4"/><path d="M10 5.2V10.4L13.4 12.4"/>');
 /** On a lunch whose answer she changed: two arrows, one each way. */

@@ -319,21 +319,21 @@ test("a lunch tapped with no signal waits on the phone, and goes out once with b
   a.net.up = false;
   await a.book.load();
   assert.equal(await a.book.write("no-lunch"), false);
-  assert.deepEqual([a.p().held, a.owed(), a.p().written.length], [{ kind: "no-lunch", at: tapped }, 0, 1]);
+  assert.deepEqual([a.p().held, a.owed(), a.p().written.length], [[{ kind: "no-lunch", at: tapped }], 0, 1]);
   await a.book.write("got-lunch"); // one lunch a shift, held or not
-  assert.equal(a.p().held?.kind, "no-lunch");
+  assert.deepEqual(a.p().held.map((h) => h.kind), ["no-lunch"]);
   // The page is closed in the basement and opened again there.
   const again = phone({ contract: a.contract, kv: a.kv });
   again.net.up = false;
   await again.book.load();
-  assert.equal(again.p().held?.at, tapped);
+  assert.equal(again.p().held[0]?.at, tapped);
   a.contract.advance(1440);
   again.net.up = true;
   await again.book.load();
   await settle();
   const line = again.p().written.at(-1)!;
   assert.deepEqual([line.kind, line.about, line.held, line.at], ["no-lunch", Math.floor(tapped / 60) * 60, true, tapped + 1440]);
-  assert.deepEqual([again.p().held, again.owed(), await a.kv.get("unsent")], [null, 30, null]);
+  assert.deepEqual([again.p().held, again.owed(), await a.kv.get("unsent")], [[], 30, null]);
   await again.book.refresh();
   await settle();
   assert.equal(again.p().written.length, 2);
@@ -346,7 +346,7 @@ test("the signal goes in the middle of a tap: it is held too, and a quick return
   a.contract.advance(18_000);
   a.net.up = false;
   assert.equal(await a.book.write("no-lunch"), false);
-  assert.equal(a.p().held?.kind, "no-lunch");
+  assert.equal(a.p().held[0]?.kind, "no-lunch");
   a.contract.advance(120);
   a.net.up = true;
   await a.book.refresh();
@@ -384,7 +384,37 @@ test("a held lunch that is turned down waits for a tap, and one logged elsewhere
   a.net.up = true;
   await a.book.refresh();
   await settle();
-  assert.deepEqual([a.p().held, a.p().written.at(-1)?.kind, await a.kv.get("unsent")], [null, "no-lunch", null]);
+  assert.deepEqual([a.p().held, a.p().written.at(-1)?.kind, await a.kv.get("unsent")], [[], "no-lunch", null]);
+});
+
+test("a whole shift with no signal goes out in order, each line with its own time, and a refused one holds the rest", async () => {
+  const a = phone();
+  await a.book.load();
+  a.net.up = false;
+  await a.book.load();
+  const began = a.contract.now();
+  await a.book.write("in");
+  await a.book.write("in"); // she is in already
+  a.contract.advance(18_000);
+  await a.book.write("no-lunch");
+  a.contract.advance(9000);
+  const left = a.contract.now();
+  await a.book.write("out");
+  assert.deepEqual(a.p().held.map((h) => h.kind), ["in", "no-lunch", "out"]);
+  a.contract.advance(3600);
+  a.net.up = true;
+  a.contract.failNext = new ChainError({ code: "declined" });
+  await a.book.refresh();
+  await settle();
+  await a.book.refresh();
+  await settle();
+  assert.deepEqual([a.p().written.length, a.p().held.length, a.p().problem], [0, 2, { what: "unsent", kind: "in", at: began }]);
+  await a.book.write("in");
+  await settle();
+  const minute = (at: number) => Math.floor(at / 60) * 60;
+  assert.deepEqual(a.p().written.map((l) => [l.kind, l.about, l.held]), [["in", minute(began), true], ["no-lunch", minute(began + 18_000), true], ["out", minute(left), true]]);
+  const [shift, ...more] = shown(a.p());
+  assert.deepEqual([shift!.at, shift!.out?.about, more.length, a.owed(), a.p().held], [minute(began), minute(left), 0, 30, []]);
 });
 
 test("signed in, his account signs the yes; when it does not, nothing goes out until he says so", async () => {

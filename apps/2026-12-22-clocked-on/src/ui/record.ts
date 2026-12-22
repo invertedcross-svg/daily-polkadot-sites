@@ -7,7 +7,7 @@ import { toFile } from "../domain/record.ts";
 import { late, owed, worked } from "../domain/shifts.ts";
 import type { Book, Opened } from "../state/book.ts";
 import type { Go } from "./go.ts";
-import { balloon, header, pickFile, saveFile, tile, told } from "./parts.ts";
+import { balloon, header, large, pickFile, saveFile, tile, told } from "./parts.ts";
 import { GONE } from "./sandwich.ts";
 import { clockIn, copyText, esc, FAULTS, first, SAY, total, vouched } from "../words.ts";
 
@@ -30,18 +30,18 @@ export async function showRecord(root: HTMLElement, book: Book, go: Go, find: ()
     const backed = all.filter((s) => s.backed).length;
     root.innerHTML = `
       ${header("Clocked On", book.d.sample, back !== null)}
-      <div class="side">
-        ${balloon(total(owed(all)), `owed to <span data-content>${esc(r.name)}</span>`, "Owed", "right")}
-        <p class="sum"><span data-content>${all.filter(worked).length} of ${all.length}</span> lunches worked through${backed ? `, <span data-content>${backed}</span> backed up` : ""}</p>
-        <p class="verdict" role="status"></p>
-        <p class="why">A public test network set each time as it came in. ${who} can’t change one, and neither can we.</p>
-        <div class="pair"><button type="button" class="plain" data-does="check">Check again</button><button type="button" class="plain" data-does="keep">${SAY.save}</button></div>
-        ${got.until === null ? "" : `<p class="sum">This link ends <span data-content>${says.date(got.until)}</span>. A saved copy stays.</p>`}
-      </div>
-      <ol class="rows" aria-label="Every shift">${all.map((s) => `<li data-content>${tile(s, says)}<span>${says.day(s.at)}</span> <span>${told(s, says, "<br>")}</span></li>`).join("")}</ol>
-      <div class="notes">
+      ${balloon(total(owed(all)), `of lunches worked by <span class="together" data-content>${esc(r.name)}</span>`, "Lunches worked through", "right").replace("</p><svg", `</p>
+        <p class="sum"><span data-content>${all.filter(worked).length} of ${all.length}</span> lunches${backed ? `, <span data-content>${backed}</span> backed up` : ""}</p><p class="verdict" role="status"></p><svg`)}
+      <div class="list">
+        <ol class="rows" aria-label="Every shift">${all.map((s) => `<li data-content>${tile(s)}<span>${says.day(s.at)}</span> <span>${told(s, says, " <br>")}</span></li>`).join("")}</ol>
         ${vouched(all, r.name).map((line) => `<p data-content>${esc(line)}</p>`).join("")}
-        ${all.some(late) ? `<p>“About” times are ${who}’s own.</p>` : ""}
+        ${all.some((s) => late(s) || s.in?.held) ? `<p>“About” times are ${who}’s own.</p>` : ""}
+      </div>
+      <div class="proof">
+        <p class="why">A public test network set each time as it came in. ${who} can’t change one, and neither can we.</p>
+        ${got.until === null ? "" : `<p>This link ends <span data-content>${says.date(got.until)}</span>. A saved copy stays.</p>`}
+        <div class="main"><button type="button" data-does="keep">${SAY.save}</button></div>
+        <div class="rest"><button type="button" data-does="check">Check again</button></div>
         <details><summary>${book.d.sample ? "Where a real log is" : "Check it without us"}</summary><dl class="facts">
           <div><dt>Network</dt><dd data-content>Paseo Asset Hub, ${esc(contracts.rpc)}</dd></div>
           <div><dt>Contract</dt><dd data-content>${ADDRESS}</dd></div>
@@ -76,7 +76,7 @@ export async function showRecord(root: HTMLElement, book: Book, go: Go, find: ()
     : ["Offline", "The record didn’t load", "Check your connection."];
   root.innerHTML = `
     ${header("Clocked On", book.d.sample, back !== null)}
-    <div class="pic one"><div class="panel">${GONE}</div></div>
+    ${large("blank", GONE)}
     <div class="side">
       ${balloon(big, line, "This link").replace("data-content", "")}
       <div class="say"><p role="status">${next}</p></div>

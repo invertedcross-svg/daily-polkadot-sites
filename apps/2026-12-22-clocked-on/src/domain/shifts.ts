@@ -20,7 +20,7 @@ export interface Yes {
 /** One line as she wrote it. `about` is when a late line says it happened, in Unix seconds on a whole minute. */
 export interface Entry {
   kind: Kind; about: number | null; yes: Yes | null;
-  /** A late line she tapped on time, with no signal. Her phone says so; the network only knows when it arrived. */
+  /** A line she tapped on time, with no signal. Her phone says when; the network only knows when it arrived. */
   held?: true;
   /** The place of a line this one puts right: a lunch that was the other answer, or, on an "in", an "out" tapped too soon. */
   fixes?: number;
@@ -61,7 +61,8 @@ function fold(lines: readonly Line[]): { all: Shift[]; asked: Shift | null } {
       if (changed && !worked(changed)) { changed.backed = null; if (asked === changed) asked = null; }
       else if (changed && changed === all.at(-1)) asked = changed;
     }
-    else if (line.kind === "in") all.push((open = { at: line.at, in: line, lunch: null, out: null, backed: null }));
+    // One tapped with no signal starts when she tapped it, never ahead of the shift before.
+    else if (line.kind === "in") all.push((open = { at: line.about === null ? line.at : Math.max(line.about, all.at(-1)?.at ?? 0), in: line, lunch: null, out: null, backed: null }));
     else if (line.kind === "out") { if (open) open.out ??= line; }
     else {
       const shift = line.about === null ? open : placeFor(all, line, line.about);
@@ -87,6 +88,9 @@ function fix(all: Shift[], line: Line, index: number): Shift | null {
   shift.fixed = line;
   return shift;
 }
+
+/** When a line says it happened. */
+export const when = (line: Line): number => line.about ?? line.at;
 
 /** The other answer. */
 export const other = (kind: Kind): Lunch => (kind === "no-lunch" ? "got-lunch" : "no-lunch");

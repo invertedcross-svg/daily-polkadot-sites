@@ -67,7 +67,7 @@ export async function openSample(stage: Stage, delay = 400): Promise<Opening> {
     // The basement. Once a lunch waits on the phone, "Reconnect" finds her upstairs, 24 minutes later.
     let up = false;
     book.d.reader = async () => {
-      if (!up && !book.page.get().held) return offline();
+      if (!up && book.page.get().held.length === 0) return offline();
       if (!up) { up = true; contract.advance(UPSTAIRS); }
       return contract;
     };

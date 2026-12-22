@@ -33,7 +33,7 @@ export function fitName(name: string): string {
   return s.trim();
 }
 
-/** Byte 7: nothing, a lunch held for a signal, or a line that puts another right. That one's place sits where `about` would. */
+/** Byte 7: nothing, a line held for a signal, or a line that puts another right. That one's place sits where `about` would. */
 const HELD = 1, FIXES = 2;
 
 export function pack({ kind, about, yes, held, fixes }: Entry): Uint8Array {
@@ -59,7 +59,7 @@ export function unpack(b: Uint8Array): Entry | null {
   const kind = KINDS[b[1]!];
   const fixes = b[7] === FIXES;
   const minutes = new DataView(b.buffer, b.byteOffset).getUint32(2);
-  if (!kind || (fixes ? kind === "out" : minutes !== NONE && !isLunch(kind)) || (b[7] !== 0 && minutes === NONE)) return null;
+  if (!kind || (fixes ? kind === "out" : minutes !== NONE && !isLunch(kind) && b[7] !== HELD) || (b[7] !== 0 && minutes === NONE)) return null;
   let yes: Yes | null = null;
   if (b[6] !== 0) {
     try {

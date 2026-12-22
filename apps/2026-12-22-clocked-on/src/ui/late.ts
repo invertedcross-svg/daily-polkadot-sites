@@ -1,10 +1,11 @@
 // Add a lunch she forgot: which day, about when, and whether she got it.
 
-import { shifts, type Lunch, type Shift } from "../domain/shifts.ts";
+import { shifts, type Lunch } from "../domain/shifts.ts";
 import type { Book } from "../state/book.ts";
 import type { Go } from "./go.ts";
 import { dateIn, midnight } from "../domain/days.ts";
-import { board, header } from "./parts.ts";
+import { header, large, picture, stateOf, strip, times } from "./parts.ts";
+import { BITTEN, PLATE, WHOLE } from "./sandwich.ts";
 import { clockIn, LABELS, problem } from "../words.ts";
 
 const DAYS = 7;
@@ -22,39 +23,49 @@ export function showLate(root: HTMLElement, book: Book, go: Go): () => void {
   let picked = newest((d) => !!of(d) && free(d));
   if (picked < 0) picked = newest(free);
 
+  /** Minutes after the picked day's midnight. A night shift's lunch can fall on the next day. */
+  let minute = 0;
+  /** The middle of her shift, or half past twelve: where most lunches are. */
+  const guess = () => {
+    const day = days[picked], shift = day === undefined ? undefined : of(day);
+    const likely = day !== undefined && shift?.in ? Math.round((shift.at - day + 5.5 * 3600) / 1800) * 30 : 750;
+    minute = day === undefined ? likely : Math.min(likely, Math.floor((book.now() - day) / 1800) * 30);
+  };
+  const about = () => (picked < 0 ? null : days[picked]! + minute * 60);
+  const words = (mark: string, kind: Lunch) => `<button type="button" data-does="${kind}"><span class="mini">${mark}</span><span>${LABELS[kind]}</span></button>`;
+
   root.innerHTML = `
     ${header("Log a past lunch", sample, true)}
-    <ol class="panels pic" aria-label="Your last shifts"></ol>
+    ${large("blank", PLATE, " ")}
     <div class="side"><fieldset class="days" aria-label="Which day?">${days.map((d, i) => {
-      return `<label><input type="radio" name="day" value="${i}" ${free(d) ? "" : "disabled"} ${i === picked ? "checked" : ""} aria-label="${says.day(d)}"><span data-content>${says.weekday(d)}</span></label>`;
+      const shift = of(d);
+      return `<label><input type="radio" name="day" value="${i}" ${free(d) ? "" : "disabled"} ${i === picked ? "checked" : ""} aria-label="${says.day(d)}"><span class="panel" data-state="${free(d) ? "blank" : stateOf(shift!)}">${free(d) ? `<span class="weekday" data-content>${says.weekday(d)}</span>` : picture(shift!)}${strip(says.number(d))}</span></label>`;
     }).join("")}</fieldset>
-    <label class="field full tall"><span>About when?</span><input type="time" name="time" value="12:30" required></label>
+    <p class="when" id="when">About when?</p><div class="times" role="group" aria-labelledby="when"></div>
     <div class="say"><p role="status"></p></div>
-    <div class="main"><button type="button" data-does="no-lunch">${LABELS["no-lunch"]}</button></div>
-    <div class="rest"><button type="button" data-does="got-lunch">${LABELS["got-lunch"]}</button></div></div>`;
+    <div class="main">${words(WHOLE, "no-lunch")}</div>
+    <div class="rest">${words(BITTEN, "got-lunch")}</div></div>`;
   const status = root.querySelector<HTMLElement>("[role=status]")!;
-  const time = root.querySelector<HTMLInputElement>("[name=time]")!;
   const buttons = [...root.querySelectorAll<HTMLButtonElement>(".main button, .rest button")];
-  const about = () => {
-    const [h, m] = time.value.split(":").map(Number);
-    return picked < 0 || h === undefined || m === undefined || Number.isNaN(h) ? null : days[picked]! + (h * 60 + m) * 60;
-  };
-  /** Her shifts with the picked day marked, and a blank panel for a day she never clocked in. */
-  const mark = () => {
+  /** The row of times starts again at the likely one for the day she picked. */
+  const clock = () => {
+    guess();
     const day = days[picked];
-    const now: Shift | null = day === undefined ? null : of(day) ?? { at: day + 43_200, in: null, lunch: null, out: null, backed: null };
-    root.querySelector(".pic")!.innerHTML = board(now && !all.includes(now) ? [...all, now].sort((a, b) => a.at - b.at) : all, says, now);
+    if (day !== undefined) times(root.querySelector<HTMLElement>(".times")!, { at: minute, label: (m) => says.time(day + m * 60), fits: (m) => day + m * 60 <= book.now(), on: (m) => { minute = m; draw(); } });
   };
   const draw = () => {
     const at = about();
     const { problem: p, sending, ready } = book.page.get();
     const fits = at !== null && book.canAdd(at);
+    const day = root.querySelector<HTMLElement>(".large")!;
+    day.dataset.state = !sending ? "blank" : sending.kind === "no-lunch" ? "worked" : "ate";
+    day.innerHTML = (!sending ? PLATE : sending.kind === "no-lunch" ? WHOLE : BITTEN) + (picked < 0 ? "" : strip(says.day(days[picked]!)));
     status.innerHTML = p && p.what !== "unsent" ? problem(p, says) : sending ? "Sending…" : at !== null && !fits
       ? at > book.now() ? "Pick an earlier time." : "That day already has its lunch."
-      : at === null ? "Pick a day and a time." : "It’ll be marked late.";
+      : at === null ? "Every day here has its lunch." : "It’ll be marked late.";
     for (const b of buttons) b.disabled = !fits || !!sending || !ready;
   };
-  root.onchange = (e) => { const t = e.target as HTMLInputElement; if (t.name === "day") { picked = Number(t.value); mark(); } draw(); };
+  root.onchange = (e) => { const t = e.target as HTMLInputElement; if (t.name === "day") { picked = Number(t.value); clock(); draw(); } };
   root.onclick = async (e) => {
     const button = (e.target as Element).closest("button");
     if (button?.classList.contains("back")) return go("home");
@@ -63,7 +74,7 @@ export function showLate(root: HTMLElement, book: Book, go: Go): () => void {
     if (await book.addLate(button.dataset.does as Lunch, at)) go("home", `${says.weekday(at)}: ${LABELS[button.dataset.does as Lunch].toLowerCase()}, added late.`);
   };
   const stop = book.page.subscribe(draw);
-  mark();
+  clock();
   draw();
   return stop;
 }

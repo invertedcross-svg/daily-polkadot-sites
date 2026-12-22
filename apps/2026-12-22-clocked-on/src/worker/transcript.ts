@@ -17,7 +17,7 @@ import { clockIn } from "../words.ts";
 import { bytesToHex } from "viem";
 import { Bot } from "./bot.ts";
 import { Log } from "./log.ts";
-import { HOME, makeScript, status } from "./script.ts";
+import { HOME, makeScript } from "./script.ts";
 import { withOptions } from "./text.ts";
 
 const ROOM = "room";
@@ -76,9 +76,7 @@ at(12, 52); await devon.types("yes"); await arrives();
 await marisol.bot.tick();
 at(15, 32); await marisol.types("out");
 at(15, 40); await marisol.types("stub 80");
-marisol.put("Marisol", "status");
-// main.ts answers this one itself, with the same line.
-marisol.put(HOME.name, status({ signedIn: true, account: true, problem: null, build: "sample", app: "sample" }));
+at(15, 41); await marisol.types("make a payroll link");
 
 const out = process.argv[2];
 const text = `# ${HOME.name}: the chat, played on the sample\n\nThe product’s own code wrote its side. This is not a capture from a phone.\n\n${page.join("\n\n")}\n`;

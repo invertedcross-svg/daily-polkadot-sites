@@ -4,17 +4,17 @@ For `REVIEW.md`, "Weak spots". Stage 7 copies them.
 
 ## Not proven
 
-- Nothing here has run inside the Polkadot app: no chat message, reminder, account signature, held lunch or saved file. Needs in-app proof.
+- Nothing here has run inside the Polkadot app: no chat message, reminder, account signature, held tap or saved file. Needs in-app proof.
 - "Find the chat" can't open the room yet. It tells her to look for Clocked On in the app's chats.
 - The app may not hand a downloaded file to the phone. "Copy as text" is the way around it, but text can't be checked.
 
 ## What it can't promise
 
-- Paseo is a test network. A wipe takes the log, and after it a saved file can't be checked: it is only her word again. A copy she emailed still shows the day it was sent, by the mail service's clock, not that it matched the log. The "Keep a copy" sheet says so.
+- Paseo is a test network. A wipe takes the log, and after it a saved file can't be checked: it is only her word again. A copy she emailed still shows the day it was sent, by the mail service's clock, not that it matched the log. The "Save a copy" sheet says so.
 - The payroll link lasts about two weeks.
 - The network shows when a line was written, not whether it is true. Nothing stops a false "no lunch".
 - "About" times, and "no signal", are what her phone says. Only the logged time comes from the network.
-- A held lunch goes out only while Clocked On is open with a signal. The chat doesn't hold one.
+- With no signal, "Clock in", a lunch and "Clock out" wait on the phone and go out in order, only while Clocked On is open with a signal. If one is refused, the ones after it wait for her tap. The chat doesn't hold any.
 
 ## A coworker's yes
 
@@ -34,10 +34,18 @@ For `REVIEW.md`, "Weak spots". Stage 7 copies them.
 
 ## Left out
 
-- Hours can't be marked as paid, so "owed" only goes up. That is new scope.
+- Hours can't be marked as paid, so the total of lunches worked only goes up. That is new scope.
 - She can't start a fresh log after sharing one: a log belongs to her account.
 - Clock times count shifts and nothing else. The stub check uses the hours a shift that she types, and payroll's page doesn't list them.
+- A payroll link can't be limited to what it reveals now: see Privacy.
+- Lunch times are chosen in half hours, on "Log a past lunch" and in the reminder.
 
 ## Covered by tests on the fakes only
 
 - Two tabs, a refresh while signing, a coworker's phone, a signal that comes back, a wiped network.
+
+## Finish, left as is
+
+- The balloon's tail points at today's panel while the balloon states a total for all of them (start through offline-sent, no-lunch-alone, empty). That is the dealt idea: today's panel speaks. On the pay stub screen it touches the newest shift for the same reason.
+- "More" on desktop: the list ends about 50 px above the bottom of the squares (it was about 270). Stretching five rows to fill it only moved the gap between them.
+- On a 360 px phone, "Devon Clarke backs it up" still breaks before "it up" in payroll's list. At 390 px it fits on one line.
