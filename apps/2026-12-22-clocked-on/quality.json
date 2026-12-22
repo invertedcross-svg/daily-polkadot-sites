@@ -1,8 +1,8 @@
 {
   "timezone": "America/New_York",
   "states": [
-    { "name": "start", "hash": "" },
-    { "name": "no-lunch", "hash": "", "clicks": [".main button"], "wait": 2200, "motion": true },
+    { "name": "start", "hash": "", "hero": true },
+    { "name": "no-lunch", "hash": "", "clicks": [".main button"], "wait": 2200, "motion": true, "hero": true },
     { "name": "backed", "hash": "", "clicks": [".main button", "[data-does=ask]:not(:disabled)"], "wait": 2200 },
     { "name": "clocked-out", "hash": "", "clicks": [".main button", ".main [data-does=out]:not(:disabled)"], "wait": 2400 },
     { "name": "remind", "hash": "", "clicks": [".main button", ".main [data-does=out]:not(:disabled)", "[data-take=remind]:not(:disabled)"], "wait": 2400 },

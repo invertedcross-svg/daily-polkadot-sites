@@ -348,7 +348,10 @@ stages.ship = () => {
   const out = [];
   const readme = read(A("README.md"));
   const cap = budget("readme-words", 350);
-  out.push(row(readme && words(readme) <= cap, `the app README exists and is ${cap} words or fewer`, readme ? `${words(readme)} words` : "missing"));
+  // Words a reader reads. A picture's description is for someone who cannot see it, and a cap
+  // that counts it gets it cut short.
+  const prose = (readme ?? "").replace(/<[^>]+>/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ");
+  out.push(row(readme && words(prose) <= cap, `the app README exists and is ${cap} words or fewer, pictures' descriptions aside`, readme ? `${words(prose)} words` : "missing"));
   const heroDir = A("public", "hero");
   const heroes = fs.existsSync(heroDir) ? fs.readdirSync(heroDir).filter((f) => /\.(png|jpe?g|webp|avif)$/i.test(f)) : [];
   out.push(row(heroes.some((f) => (readme ?? "").includes(`hero/${f}`)), "the app README shows a hero shot from public/hero/", heroes.join(", ") || "no hero images"));
