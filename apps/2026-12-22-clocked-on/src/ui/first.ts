@@ -35,7 +35,8 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
   let looking: number | null = null; // the panel she tapped, by its place in the grid
   let moving: Animation | null = null;
   let who: string | null = null; // the coworker who backed her up before
-  void book.d.backup.pair().then((p) => { who = p?.name ?? null; draw(); });
+  const meet = () => void book.d.backup.pair().then((p) => { who = p?.name ?? null; draw(); });
+  meet();
   let quiet = false; // just after a line, so a second tap can't press what the button turned into
   let landed = false; // the sandwich for the line being sent has come to rest
 
@@ -78,7 +79,7 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     // The line sits under the panel it talks about.
     const about = picked ? looking! : now;
     say.dataset.side = !problem && !note && about >= 0 && about % 5 > 2 ? "right" : "left";
-    say.innerHTML = problem ? problemWords(problem, says) : picked ? data(`${says.day(picked.at)}. ${lunchOf(picked, says)}. ${esc(backedBy(picked))}`) : note ? esc(note) : reading ? "Opening your log…" : line(today);
+    say.innerHTML = note && !picked ? esc(note) : problem ? problemWords(problem, says) : picked ? data(`${says.day(picked.at)}. ${lunchOf(picked, says)}. ${esc(backedBy(picked))}`) : reading ? "Opening your log…" : line(today);
 
     // The main button is always the next thing to log, and stays off for a moment after each line.
     const lead: Kind = next ? "in" : can.includes("no-lunch") || sending ? "no-lunch" : "out";
@@ -93,13 +94,13 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     const { asked } = book.page.get();
     const asking = !!lunch && lunch.kind === "no-lunch" && !today?.backed;
     const isAsked = asking && asked?.index === lunch.index && asked.reached;
-    left.textContent = !asking ? LABELS["got-lunch"] : isAsked ? `Asked ${first(asked.name)}` : who ? `Ask ${first(who)} to confirm` : "Link for a coworker";
-    left.dataset.does = asking ? "ask" : "got-lunch";
+    left.textContent = !asking ? LABELS["got-lunch"] : isAsked ? "Ask someone else" : who ? `Ask ${first(who)} to confirm` : "Link for a coworker";
+    left.dataset.does = isAsked ? "ask-other" : asking ? "ask" : "got-lunch";
     left.hidden = does === "again" || !(asking || can.includes("got-lunch"));
     right.textContent = LABELS.out;
     right.dataset.does = "out";
     right.hidden = does === "again" || lead === "out" || !can.includes("out");
-    left.disabled = !ready || sending !== null || isAsked;
+    left.disabled = !ready || sending !== null;
     right.disabled = !ready || sending !== null;
 
     // Someone with a log and a new phone signs in here. Nobody is asked to before they tap.
@@ -124,6 +125,8 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     if (!today.lunch) return "";
     if (today.backed) return data(`${esc(first(today.backed.name))} backs you up.`);
     if (late(today)) return data(`${lunchOf(today, says)}.`);
+    const { asked } = book.page.get();
+    if (asked?.index === today.lunch.index && asked.reached) return data(`Asked ${esc(first(asked.name))}.`);
     if (worked(today)) return `No lunch at ${data(says.time(today.lunch.at))}.`;
     return `Got lunch at ${data(says.time(today.lunch.at))}.`;
   }
@@ -162,7 +165,8 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     if (does === "code") return go("more");
     if (does === "again") return void book.load();
     looking = null;
-    if (does === "ask") return void askSheet(root, book, who === null ? null : first(who)).then(draw);
+    if (does === "ask") return void askSheet(root, book, who === null ? null : first(who)).then(meet);
+    if (does === "ask-other") return void askSheet(root, book, null, true).then(meet);
     landed = false;
     quiet = true;
     void book.write(does as Kind).finally(() => setTimeout(() => { quiet = false; draw(); }, 700));

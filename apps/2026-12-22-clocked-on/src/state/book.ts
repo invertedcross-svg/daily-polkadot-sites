@@ -2,7 +2,7 @@
 // The same code runs on the sample's fakes and on Paseo.
 
 import type { Answer } from "../chain/backup.ts";
-import { fromBase64, toBase64 } from "../chain/backup.ts";
+import { fromBase64, readYesHash, toBase64 } from "../chain/backup.ts";
 import { toChainError, type Failure, type Sent } from "../chain/errors.ts";
 import { readChain, readLog, writeCall } from "../chain/log.ts";
 import type { Contract, Files, KV } from "../chain/ports.ts";
@@ -17,7 +17,7 @@ import { createStore, type Store } from "./store.ts";
 import type { Tx } from "./tx.ts";
 
 export type Problem =
-  | { what: "not-sent"; failure: Failure; sent: Sent; kind: Kind }
+  | { what: "not-sent"; failure: Failure; sent: Sent; kind: Kind; /** It was for a past lunch. */ late: boolean }
   /** The log could not be read. What shows is what this phone last saw. */
   | { what: "offline" }
   /** Every line is sealed with another phone's secret. */
@@ -42,7 +42,7 @@ export interface Page {
   yes: Answer | null;
 }
 
-/** A line that did not send, so a second try can say when the first one was. */
+/** A tap, kept from before it is sent until the network has it. A refresh in between loses nothing, and a second try can say when the first one was. */
 interface Unsent { kind: Kind; at: number }
 /** Sent this much later than the tap, a lunch is a late one. */
 const PROMPT = 600;
@@ -87,8 +87,8 @@ export function shown(p: Page): Shift[] {
 export class Book {
   readonly page: Store<Page> = createStore<Page>({ who: null, written: [], sealed: [], sending: null, problem: null, ready: false, loading: true, asked: null, yes: null });
   readonly d: Deps;
-  private stopHearing: () => void = () => undefined;
-  private heard: string | null = null;
+  /** The coworkers' rooms it listens in, each with its stop. */
+  private hearing = new Map<string, () => void>();
   private unsent: Unsent | null = null;
 
   constructor(d: Deps) { this.d = d; }
@@ -123,16 +123,28 @@ export class Book {
   /** The tap that never went out, while it can still be sent. */
   private waiting(lines: readonly Line[]): Problem | null {
     const u = this.unsent;
-    return u && this.now() - u.at < FORGOTTEN && open(shifts(lines), this.now()).includes(u.kind) ? { what: "unsent", ...u } : null;
+    // A page closed mid-send never heard that its line landed. Block time can sit a little before the tap.
+    const landed = u && lines.some((l) => l.kind === u.kind && l.at >= u.at - 30);
+    return u && !landed && this.now() - u.at < FORGOTTEN && open(shifts(lines), this.now()).includes(u.kind) ? { what: "unsent", ...u } : null;
   }
 
-  /** Listens for a coworker's yes, once per coworker. */
+  /** Moves on from a send that failed: what is left to say is that the tap still waits, if it does. */
+  settle(): void { if (this.page.get().problem?.what === "not-sent") this.page.set((s) => ({ ...s, problem: this.waiting(s.written) })); }
+
+  /** She came back to the page: the chat, another tab or her other phone may have written since. */
+  async refresh(): Promise<void> {
+    const { sending, loading } = this.page.get();
+    if (sending || loading) return;
+    this.settle();
+    await this.load();
+  }
+
+  /** Listens for a coworker's yes, once per coworker. Someone asked earlier can still answer. */
   private async hear() {
     const pair = await this.d.backup.pair();
-    if ((pair?.secret ?? null) === this.heard) return;
-    this.stopHearing();
-    this.heard = pair?.secret ?? null;
-    this.stopHearing = await this.d.backup.hear((a) => this.page.set({ yes: a }));
+    if (!pair || this.hearing.has(pair.secret)) return;
+    this.hearing.set(pair.secret, () => undefined);
+    this.hearing.set(pair.secret, await this.d.backup.hear((a) => this.page.set({ yes: a })));
   }
 
   /** Writes one line. `about` is when it happened, for a late one. True once the network has it. */
@@ -141,15 +153,17 @@ export class Book {
     const start = this.page.get();
     if (start.sending || !start.ready) return false;
     this.d.before?.(kind);
-    const at = this.now();
+    const at = this.now(), late = about !== null;
     const tried = this.unsent;
     const again = tried?.kind === kind && at - tried.at < FORGOTTEN ? tried.at : at;
     if (about === null && isLunch(kind) && at - again > PROMPT) about = Math.floor(again / 60) * 60;
     const draft = (index: number): Line => ({ kind, about, yes: null, at, index });
     this.page.set({ sending: draft(start.written.length), problem: null });
+    // A past lunch is not kept: sent again by a tap on the first screen, it would lose its time.
+    if (!late) await kv.set("unsent", (this.unsent = { kind, at: again }));
     const stop = async (failure: Failure, sent: Sent) => {
-      if (sent === "no") await kv.set("unsent", (this.unsent = { kind, at: again }));
-      this.page.set({ sending: null, problem: { what: "not-sent", failure, sent, kind } });
+      if (failure.code === "reverted") await this.load(); // another tab or phone took the place: show what it wrote
+      this.page.set({ sending: null, problem: { what: "not-sent", failure, sent, kind, late } });
       return false;
     };
     // Signing in can bring a log with it, and the next number comes from that log.
@@ -158,7 +172,7 @@ export class Book {
     const { who, written, sealed } = this.page.get();
     if (!who) return stop({ code: "no-account" }, "no");
     // The log that came with the sign-in may already say this, or have a shift open.
-    if (about === null && !open(shifts(written), this.now()).includes(kind)) { this.page.set({ sending: null }); return false; }
+    if (about === null && !open(shifts(written), this.now()).includes(kind)) { await kv.set("unsent", (this.unsent = null)); this.page.set({ sending: null }); return false; }
     const yes = await backup.waiting(who, written, sealed);
     // Her tap on a button that names the line is the confirming tap: there is no money in it, and the
     // button says exactly what gets written.
@@ -166,7 +180,7 @@ export class Book {
     await tx.confirm();
     const end = tx.state.get();
     if (end.phase === "failed" && !(end.sent === "unknown" && (await this.load()) && this.page.get().sealed.length > sealed.length)) return stop(end.failure, end.sent);
-    await kv.set("unsent", (this.unsent = null));
+    if (!late) await kv.set("unsent", (this.unsent = null));
     if (yes) await kv.set("yes", null);
     if (end.phase !== "failed") await this.load();
     this.page.set({ sending: null });
@@ -200,11 +214,14 @@ export class Book {
     await this.hear();
   }
 
+  /** False when the yes is for a lunch it can no longer be added to. */
   async takeYes(hash: string): Promise<boolean> {
-    if (!(await this.d.backup.takeLink(hash))) return false;
+    const a = readYesHash(hash);
+    if (!a || !(await this.d.backup.take(a))) return false;
     const { who, written, sealed } = this.page.get();
-    this.page.set({ yes: who ? await this.d.backup.waiting(who, written, sealed) : null });
-    return true;
+    const yes = who ? await this.d.backup.waiting(who, written, sealed) : null;
+    this.page.set({ yes });
+    return !who || yes !== null || shifts(written).some((s) => s.lunch?.index === a.index && s.backed !== null);
   }
 
   async answer(i: Incoming, name: string) { return this.d.backup.answer(i, name, await this.d.seed()); }
@@ -258,7 +275,10 @@ export class Book {
   /** Against the network's own copy. When that is out of reach, only what the record says about itself. */
   private async verify(record: Record): Promise<Opened> {
     const chain = await this.d.reader().then((c) => readChain(c, record)).catch(() => null);
-    return { state: "open", record, checked: chain !== null, ...checkRecord(record, chain) };
+    const found = checkRecord(record, chain);
+    // The sample's log is made again at each visit, so it says nothing about a file saved in an earlier one.
+    if (this.d.sample && found.fault === "differs") return { state: "open", record, checked: false, ...checkRecord(record, null) };
+    return { state: "open", record, checked: chain !== null, ...found };
   }
 
   // ---------------------------------------------------------------- another phone
@@ -279,5 +299,5 @@ export class Book {
   /** Finds the log of whoever is signed in. */
   async find(): Promise<void> { await this.d.signIn().catch(() => undefined); await this.load(); }
 
-  close(): void { this.stopHearing(); }
+  close(): void { for (const stop of this.hearing.values()) stop(); this.hearing.clear(); }
 }

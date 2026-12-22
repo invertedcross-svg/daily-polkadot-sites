@@ -69,7 +69,7 @@ export function failed(failure: Failure, sent: Sent, kind?: Kind): string {
     case "fees-short": return "There’s not enough test money to send this. Top up, then try again.";
     case "no-host": return "This doesn’t send from here. Open Clocked On in the Polkadot app.";
     case "reverted": return "Your other phone just logged something. Check it, then try again.";
-    default: return kind && !isLunch(kind) ? "That didn’t send. Try again." : "That didn’t send. Try again now, or it’ll be marked late.";
+    default: return !kind || !isLunch(kind) ? "That didn’t send. Try again." : "That didn’t send. Try again now, or it’ll be marked late.";
   }
 }
 
@@ -77,7 +77,7 @@ export function problem(p: Problem, says: Says): string {
   if (p.what === "unsent") return `${LABELS[p.kind]} at ${says.time(p.at)} didn’t send. Tap it again.`;
   if (p.what === "offline") return "No signal. This is what your phone last saw.";
   if (p.what === "locked") return "This log is from your other phone. Its password opens it here.";
-  return failed(p.failure, p.sent, p.kind);
+  return failed(p.failure, p.sent, p.late ? undefined : p.kind);
 }
 
 /** What a check found wrong with a record. */

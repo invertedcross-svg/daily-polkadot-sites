@@ -1,7 +1,7 @@
 // Both ends of "back me up", for the page and for the chat. What has been asked and answered is in
 // the storage they share, so an answer that reaches one of them is there for the other.
 
-import { answerIn, answerSignal, askHash, askIn, askSignal, newPair, readYesHash, roomOf, yesHash, type Answer, type Ask, type Pair, type Signal } from "../chain/backup.ts";
+import { answerIn, answerSignal, askHash, askIn, askSignal, newPair, roomOf, yesHash, type Answer, type Ask, type Pair, type Signal } from "../chain/backup.ts";
 import type { KV, Live } from "../chain/ports.ts";
 import type { Sealed } from "../domain/seal.ts";
 import type { Line, Yes } from "../domain/shifts.ts";
@@ -11,6 +11,8 @@ import { isYes, sayYes, type Lunch } from "../domain/yes.ts";
 export interface Incoming { pair: Pair; ask: Ask; answered: boolean }
 /** How long a question stands: past this he would be answering from memory. */
 const STANDS = 24 * 3600;
+/** Two phones' clocks may differ by this much. A question from further ahead would never grow old. */
+const AHEAD = 600;
 const MOST = 12;
 
 export class Backup {
@@ -40,19 +42,18 @@ export class Backup {
   /** Waits for his yes. Returns the stop. */
   async hear(on: (a: Answer) => void): Promise<() => void> {
     const pair = await this.pair();
-    return pair ? this.live.subscribe(roomOf(pair), (s) => { const a = answerIn(pair, s); if (a) void this.take(a).then((ok) => { if (ok) on(a); }); }) : () => undefined;
+    return pair ? this.live.subscribe(roomOf(pair), (s) => { const a = answerIn(pair, s); if (a) void this.take(a, pair).then((ok) => { if (ok) on(a); }); }) : () => undefined;
   }
 
-  /** Keeps an answer that fits what she asked. */
-  async take(a: Answer): Promise<boolean> {
+  /** Keeps an answer that fits what she asked. Whoever gave it is who she asks next time. */
+  async take(a: Answer, from?: Pair): Promise<boolean> {
     const asked = await this.kv.get<Ask>("asked");
     if (!asked || a.index !== asked.index || !isYes(asked, a.yes)) return false;
     await this.kv.set("yes", a);
-    const pair = await this.pair();
+    const pair = from ?? (await this.pair());
     if (pair) await this.kv.set("pair", { ...pair, name: a.yes.name });
     return true;
   }
-  async takeLink(hash: string): Promise<boolean> { const a = readYesHash(hash); return a ? this.take(a) : false; }
 
   /** A yes that has not gone into the log yet, and would land on the right lunch if it went now. */
   async waiting(who: string, lines: readonly Line[], sealed: readonly Sealed[]): Promise<Answer | null> {
@@ -80,7 +81,7 @@ export class Backup {
 
   /** Keeps a question, unless it is old or this phone has it already. */
   async arrived(pair: Pair, ask: Ask): Promise<Incoming | null> {
-    if (this.now() - ask.at > STANDS) return null;
+    if (this.now() - ask.at > STANDS || ask.at - this.now() > AHEAD) return null;
     const had = await this.incoming();
     if (had && had.ask.print === ask.print) return had.answered ? null : had;
     const i: Incoming = { pair, ask, answered: false };

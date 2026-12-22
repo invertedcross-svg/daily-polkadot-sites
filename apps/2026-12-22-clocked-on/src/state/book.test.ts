@@ -225,3 +225,86 @@ test("the reminder is set when she clocks in and taken back once she answers", a
   assert.equal(nextAt(0, 0, 0), 86_400);
   assert.equal(nextAt(0, 60, -300), 6 * 3600);
 });
+
+test("a page closed mid-send keeps the tap, and lets it go once the line turns out to have landed", async () => {
+  const a = phone();
+  await a.book.load();
+  await a.book.write("in");
+  a.contract.advance(18_000);
+  const at = a.contract.now();
+  const send = a.contract.send.bind(a.contract);
+  a.contract.send = () => new Promise(() => undefined); // the approval is still open when she refreshes
+  void a.book.write("no-lunch");
+  await settle();
+  const again = phone({ contract: a.contract, kv: a.kv });
+  await again.book.load();
+  assert.deepEqual(again.p().problem, { what: "unsent", kind: "no-lunch", at });
+  a.contract.send = send;
+  assert.equal(await phone({ contract: a.contract }).book.load(), true);
+  const other = phone({ contract: a.contract }); // the same line, sent from another tab
+  await other.book.load();
+  await other.book.write("no-lunch");
+  await other.book.write("out");
+  await again.book.refresh();
+  assert.deepEqual([again.p().problem, again.p().written.length], [null, 3]);
+});
+
+test("two tabs: the second one is refused, and shows what the first one wrote", async () => {
+  const a = phone();
+  await a.book.load();
+  await a.book.write("in");
+  const b = phone({ contract: a.contract });
+  await b.book.load();
+  const send = a.contract.send.bind(a.contract);
+  a.contract.send = async (p, s) => { a.contract.send = send; await a.book.write("got-lunch"); return send(p, s); };
+  assert.equal(await b.book.write("no-lunch"), false);
+  assert.ok(b.p().problem?.what === "not-sent" && b.p().problem.failure.code === "reverted");
+  assert.equal(b.p().written.at(-1)?.kind, "got-lunch");
+  await b.book.refresh();
+  assert.deepEqual([b.p().problem, b.owed()], [null, 0]);
+});
+
+test("a past lunch that did not send is never offered again without its time", async () => {
+  const a = phone();
+  await a.book.load();
+  await a.book.write("in");
+  a.contract.advance(33_000);
+  a.contract.failNext = new ChainError({ code: "declined" });
+  assert.equal(await a.book.addLate("no-lunch", a.contract.now() - 12_000), false);
+  assert.ok(a.p().problem?.what === "not-sent" && a.p().problem.late);
+  a.book.settle();
+  assert.deepEqual([a.p().problem, await a.kv.get("unsent")], [null, null]);
+});
+
+test("a yes that comes after the next missed lunch is turned away, and a question from the future too", async () => {
+  const ana = phone(), ben = phone({ who: BEN });
+  await ana.book.load();
+  await ana.book.write("in");
+  await ana.book.write("no-lunch");
+  await ana.book.ask("Ana");
+  const q = readAskHash(ana.p().asked!.hash)!;
+  const yes = (await ben.book.answer({ ...q, answered: false }, "Ben"))!;
+  assert.equal(await ben.book.d.backup.arrived(q.pair, { ...q.ask, at: ben.contract.now() + 86_400 }), null);
+  await ana.book.write("out");
+  ana.contract.advance(80_000);
+  await ana.book.write("in");
+  await ana.book.write("no-lunch");
+  assert.equal(await ana.book.takeYes(yes.hash), false);
+});
+
+test("she can ask someone else, and the first one can still answer", async () => {
+  const live = new FakeLive<Signal>();
+  const ana = phone({ live }), ben = phone({ live, who: BEN });
+  await ana.book.load();
+  await ana.book.write("in");
+  await ana.book.write("no-lunch");
+  await ana.book.ask("Ana");
+  const first = readAskHash(ana.p().asked!.hash)!;
+  await ana.book.d.backup.forget();
+  await ana.book.ask("Ana");
+  assert.notEqual(readAskHash(ana.p().asked!.hash)!.pair.secret, first.pair.secret);
+  await ben.book.answer({ ...first, answered: false }, "Ben");
+  await settle();
+  assert.equal(shown(ana.p()).at(-1)?.backed?.name, "Ben");
+  assert.deepEqual(await ana.book.d.backup.pair(), { ...first.pair, name: "Ben" });
+});

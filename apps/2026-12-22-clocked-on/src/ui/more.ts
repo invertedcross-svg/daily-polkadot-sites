@@ -37,6 +37,13 @@ export async function showMore(root: HTMLElement, book: Book, go: Go, openCopy: 
     saveFile("clocked-on.txt", toFile(r, copyText(r.name, shifts(written), period.start, period.end, says)));
     return "Saved. Anyone with the file can read it.";
   };
+  // A new time counts at once while the reminder is on.
+  time.onchange = async () => {
+    if (root.querySelector("[data-does=remind]")?.getAttribute("aria-pressed") !== "true" || !time.value) return;
+    const [h, m] = time.value.split(":").map(Number) as [number, number];
+    await setReminder(book.d.kv, h * 60 + m);
+    status.textContent = "You’ll be asked on days you clock in.";
+  };
   root.onclick = async (e) => {
     const button = (e.target as Element).closest("button");
     if (!button || button.disabled) return;

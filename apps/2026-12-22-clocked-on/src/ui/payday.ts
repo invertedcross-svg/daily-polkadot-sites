@@ -32,12 +32,14 @@ export async function showPayday(root: HTMLElement, book: Book, go: Go, open: Go
   const get = (sel: string) => root.querySelector<HTMLElement>(sel)!;
   const value = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).value;
 
+  let backwards = false; // the dates in the fields end before they start
+
   const draw = () => {
-    const typed = parseHours(stub);
-    const c = book.check(period, paid, typed);
+    const c = book.check(backwards ? { start: 0, end: 0 } : period, paid, parseHours(stub));
+    const typed = c.shifts.length ? parseHours(stub) : null;
     get(".total").textContent = total(typed === null ? c.log : c.missing);
     get(".for").textContent = typed === null ? "on your log" : c.missing ? "missing from this stub" : "missing. It adds up.";
-    get("[role=status]").innerHTML = c.shifts.length === 0 ? "No shifts in these dates. Try others." : typed === null
+    get("[role=status]").innerHTML = backwards ? "“To” is before “From”." : c.shifts.length === 0 ? "No shifts in these dates. Try others." : typed === null
       ? "Type the hours on your stub."
       : `Your log says <span data-content>${total(c.log)}</span>.`;
     get(".panels").innerHTML = c.shifts.map((s) => panel(s, says)).join("");
@@ -46,7 +48,8 @@ export async function showPayday(root: HTMLElement, book: Book, go: Go, open: Go
   form.oninput = () => {
     if (value("start") && value("end")) {
       const next = { start: midnight(value("start"), zone), end: midnight(dateIn(midnight(value("end"), zone) + 1.5 * 86_400, zone), zone) };
-      if (next.end > next.start) period = next;
+      backwards = next.end <= next.start;
+      if (!backwards) period = next;
     }
     paid = parseHours(value("paid")) ?? paid;
     stub = value("stub");

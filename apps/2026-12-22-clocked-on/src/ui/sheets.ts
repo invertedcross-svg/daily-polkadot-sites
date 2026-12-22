@@ -16,7 +16,7 @@ const field = (name: string) => `<label class="field full"><span>Your name</span
 const fact = (label: string, value: string) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
 
 /** `known` is whoever backed her up before: the question goes straight to that phone, and only if it can't does this open. */
-export async function askSheet(root: HTMLElement, book: Book, known: string | null): Promise<void> {
+export async function askSheet(root: HTMLElement, book: Book, known: string | null, someoneNew = false): Promise<void> {
   const name = await book.name();
   if (known && name) {
     await book.ask(name);
@@ -30,6 +30,8 @@ export async function askSheet(root: HTMLElement, book: Book, known: string | nu
   const input = box.querySelector("input")!, status = box.querySelector<HTMLElement>("[role=status]")!;
   box.querySelector<HTMLButtonElement>("[data-does=copy]")!.onclick = async () => {
     if (!input.value.trim()) { status.textContent = "Add your name first."; return input.focus(); }
+    if (book.d.sample) { status.textContent = "A sample link can’t be sent."; return; }
+    if (someoneNew) { await book.d.backup.forget(); someoneNew = false; }
     await book.ask(input.value.trim());
     const hash = book.page.get().asked?.hash;
     status.textContent = hash && (await copy(itemUrl(hash))) ? `Copied. Send it to ${known ?? "one coworker"}.` : "The link didn’t copy. Try again.";
