@@ -2,7 +2,8 @@
 // It opens on Friday, December 18, 2026, at 12:46 pm, on her 20th weekday shift since November 23.
 // Devon Clarke works the same ward. Anita Whitlow in payroll opens the record.
 
-import { hexToBytes } from "viem";
+import { getPublicKey, secretFromSeed, sign } from "@scure/sr25519";
+import { bytesToHex, hexToBytes } from "viem";
 import type { Pair, Signal } from "../chain/backup.ts";
 import { ChainError } from "../chain/errors.ts";
 import { rules, writeCall, type LogState } from "../chain/log.ts";
@@ -10,7 +11,7 @@ import type { FakeContract } from "../chain/fake.ts";
 import type { Period } from "../domain/payday.ts";
 import type { Sealed } from "../domain/seal.ts";
 import type { Kind, Yes } from "../domain/shifts.ts";
-import { sayYes } from "../domain/yes.ts";
+import { letter, type Account, type Lunch } from "../domain/yes.ts";
 import type { Scenario } from "./scenario.ts";
 
 export const MARISOL = "0x00000000000000000000000000000000004b0a01";
@@ -20,6 +21,12 @@ export const ZONE = "America/New_York";
 /** Made-up secrets for made-up phones. */
 export const SECRET = hexToBytes(`0x${"4b".repeat(32)}`);
 export const DEVON_SEED = hexToBytes(`0x${"0d".repeat(32)}`);
+const DEVON_KEY = secretFromSeed(DEVON_SEED);
+/** The same signature every time, so every visit shows the same log. */
+const devonSigns = (bytes: Uint8Array) => sign(DEVON_KEY, bytes, new Uint8Array(32));
+/** Devon's made-up account. */
+export const DEVON: Account = { key: getPublicKey(DEVON_KEY), sign: async (bytes) => devonSigns(bytes) };
+export const devonsYes = (lunch: Lunch): Yes => ({ name: NAMES.devon, key: bytesToHex(DEVON.key), sig: bytesToHex(devonSigns(letter(lunch, NAMES.devon))), account: true });
 export const PAIR: Pair = { secret: "4b".repeat(16), name: NAMES.devon };
 
 export const STAGES = ["start", "refused", "empty", "late", "payday", "record", "expired", "ask", "offline", "alone"] as const;
@@ -38,6 +45,8 @@ export const STUB = "80";
 
 // One letter a shift: n worked through lunch, y got it. 3, 4 and 3 lunches worked.
 const EARLIER = ["nynyn", "nnynn", "ynnyn"];
+/** Lunches Devon saw in the stub's two weeks, as week and day: Thursday, December 3 and Wednesday, December 9. */
+const SEEN = ["1 3", "2 2"];
 
 /** Her log up to a moment. Everything after `until` has not happened yet. */
 const story = (until: number) => (c: FakeContract<LogState>, random: () => number) => {
@@ -48,7 +57,7 @@ const story = (until: number) => (c: FakeContract<LogState>, random: () => numbe
   /** Devon's yes to the lunch she just wrote. */
   const devon = (): Yes | null => {
     const last = c.peek<Sealed[]>("linesOf", [MARISOL, index - 1, 1])[0];
-    return last ? sayYes({ who: MARISOL, index: index - 1, print: last.print }, NAMES.devon, DEVON_SEED) : null;
+    return last ? devonsYes({ who: MARISOL, index: index - 1, print: last.print }) : null;
   };
   const about = (hhmm: string, spread: number) => clock(hhmm) + Math.floor(random() * spread) * 60;
   c.as(MARISOL);
@@ -56,7 +65,7 @@ const story = (until: number) => (c: FakeContract<LogState>, random: () => numbe
     const day = FIRST + (w * 7 + d) * DAY;
     write(day + about("06:51", 9), "in");
     write(day + about("12:20", 45), lunch === "n" ? "no-lunch" : "got-lunch");
-    write(day + about("15:30", 9), "out");
+    write(day + about("15:30", 9), "out", null, SEEN.includes(`${w} ${d}`) ? devon() : null);
   }));
   write(MON + clock("06:55"), "in"); write(MON + clock("12:40"), "no-lunch"); write(MON + clock("15:33"), "out", null, devon());
   write(TUE + clock("06:54"), "in"); write(TUE + clock("12:31"), "got-lunch"); write(TUE + clock("15:30"), "out");

@@ -2,11 +2,15 @@
   "timezone": "America/New_York",
   "states": [
     { "name": "start", "hash": "" },
-    { "name": "no-lunch", "hash": "", "clicks": [".main button"], "wait": 1800, "motion": true },
-    { "name": "backed", "hash": "", "clicks": [".main button", ".rest button:not(:disabled)"], "wait": 2200 },
-    { "name": "refused", "hash": "#demo=refused", "clicks": [".main button"], "wait": 1800 },
+    { "name": "no-lunch", "hash": "", "clicks": [".main button"], "wait": 2200, "motion": true },
+    { "name": "backed", "hash": "", "clicks": [".main button", "[data-does=ask]:not(:disabled)"], "wait": 2200 },
+    { "name": "clocked-out", "hash": "", "clicks": [".main button", ".main [data-does=out]:not(:disabled)"], "wait": 2400 },
+    { "name": "keep-copy", "hash": "", "clicks": ["[data-take=keep]"] },
+    { "name": "refused", "hash": "#demo=refused", "clicks": [".main button"], "wait": 2200 },
     { "name": "empty", "hash": "#demo=empty" },
     { "name": "offline", "hash": "#demo=offline" },
+    { "name": "offline-held", "hash": "#demo=offline", "clicks": [".main button"], "wait": 1200 },
+    { "name": "offline-sent", "hash": "#demo=offline", "clicks": [".main button", ".main [data-does=again]:not(:disabled)"], "wait": 2600 },
     { "name": "add-late", "hash": "#demo=late" },
     { "name": "payday", "hash": "#demo=payday" },
     { "name": "send-review", "hash": "#demo=payday", "clicks": ["[data-does=send]"] },
@@ -14,8 +18,9 @@
     { "name": "record", "hash": "#demo=record" },
     { "name": "record-expired", "hash": "#demo=expired" },
     { "name": "coworker", "hash": "#demo=ask" },
-    { "name": "no-lunch-alone", "hash": "#demo=alone", "clicks": [".main button"], "wait": 1800 },
-    { "name": "ask-sheet", "hash": "#demo=alone", "clicks": [".main button", ".rest button:not(:disabled)"], "wait": 1800 },
+    { "name": "coworker-yes", "hash": "#demo=ask", "clicks": [".main button"], "wait": 900 },
+    { "name": "no-lunch-alone", "hash": "#demo=alone", "clicks": [".main button"], "wait": 2200 },
+    { "name": "ask-sheet", "hash": "#demo=alone", "clicks": [".main button", "[data-does=ask]:not(:disabled)"], "wait": 2200 },
     { "name": "more", "hash": "", "clicks": ["[data-go=more]"] }
   ]
 }

@@ -33,14 +33,15 @@ export function fitName(name: string): string {
   return s.trim();
 }
 
-export function pack({ kind, about, yes }: Entry): Uint8Array {
+export function pack({ kind, about, yes, held }: Entry): Uint8Array {
   const out = new Uint8Array(PLAIN);
   const view = new DataView(out.buffer);
   out[0] = VERSION;
   out[1] = KINDS.indexOf(kind);
   view.setUint32(2, about === null ? NONE : Math.floor(about / 60));
+  if (held && about !== null) out[7] = 1;
   if (yes) {
-    out[6] = 1;
+    out[6] = yes.account ? 2 : 1;
     out.set(hexToBytes(yes.sig as Hex), 8);
     out.set(hexToBytes(yes.key as Hex), 72);
     out.set(stringToBytes(yes.name), 104);
@@ -50,20 +51,20 @@ export function pack({ kind, about, yes }: Entry): Uint8Array {
 
 /** Null for anything pack() did not write. */
 export function unpack(b: Uint8Array): Entry | null {
-  if (b.length !== PLAIN || b[0] !== VERSION || b[7] !== 0 || b[6]! > 1) return null;
+  if (b.length !== PLAIN || b[0] !== VERSION || b[7]! > 1 || b[6]! > 2) return null;
   const kind = KINDS[b[1]!];
   const minutes = new DataView(b.buffer, b.byteOffset).getUint32(2);
-  if (!kind || (minutes !== NONE && !isLunch(kind))) return null;
+  if (!kind || (minutes !== NONE && !isLunch(kind)) || (b[7] === 1 && minutes === NONE)) return null;
   let yes: Yes | null = null;
-  if (b[6] === 1) {
+  if (b[6] !== 0) {
     try {
       const end = b.indexOf(0, 104);
       const name = dec.decode(b.slice(104, end < 0 ? PLAIN : end));
       if (name === "" || fitName(name) !== name) return null;
-      yes = { sig: bytesToHex(b.slice(8, 72)), key: bytesToHex(b.slice(72, 104)), name };
+      yes = { sig: bytesToHex(b.slice(8, 72)), key: bytesToHex(b.slice(72, 104)), name, ...(b[6] === 2 ? { account: true as const } : {}) };
     } catch { return null; }
   }
-  return { kind, about: minutes === NONE ? null : minutes * 60, yes };
+  return { kind, about: minutes === NONE ? null : minutes * 60, yes, ...(b[7] === 1 ? { held: true as const } : {}) };
 }
 
 /** The key of one line. Without her secret it tells nothing about the other keys. */

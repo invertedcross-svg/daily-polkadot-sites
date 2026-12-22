@@ -13,7 +13,10 @@ test("property: a question and its answer reach only the pair, in the store's si
   fc.assert(fc.property(fc.string({ unit: "grapheme", minLength: 1, maxLength: 60 }), (raw) => {
     const a = ask(fitName(raw) || "M"), pair = newPair(), other = newPair();
     const answer = { index: a.index, yes: sayYes(a, a.name, DEVON_SEED)! };
-    for (const s of [askSignal(pair, a), answerSignal(pair, answer)]) {
+    const signed = { ...answer, yes: { ...answer.yes, account: true as const } };
+    assert.deepEqual(answerIn(pair, answerSignal(pair, signed)), signed);
+    assert.deepEqual(readYesHash(yesHash(signed)), signed);
+    for (const s of [askSignal(pair, a), answerSignal(pair, answer), answerSignal(pair, signed)]) {
       const envelope = { v: 1, who: "guest", at: 1_797_619_560, s };
       assert.ok(JSON.stringify(envelope).length <= MAX_PAYLOAD);
       assert.deepEqual(parseEnvelope(envelope, signals)?.s, s);

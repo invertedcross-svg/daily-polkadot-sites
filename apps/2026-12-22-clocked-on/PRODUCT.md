@@ -44,7 +44,7 @@ The sample opens on Friday, December 18, 2026, payday, on Marisol's 20th weekday
 - **Mon:** in at 6:55. "No lunch" at 12:40. Devon Clarke, an aide on the ward, backs her up at 12:52.
 - **Tue:** got lunch.
 - **Wed:** a fall on the ward, and she forgets. At 4:10 pm she adds "no lunch, about 12:30". It is marked late.
-- **Thu:** no lunch at 12:58. Devon backs her up.
+- **Thu:** no lunch at 12:58. Devon backs her up. He also backed December 3 and 9.
 - **Fri:** in at 6:52. "No lunch" at 12:46 makes 7 h. Her stub for November 30 to December 11 says 80 h. Her log says 83 h 30, because 7 of those 10 lunches were worked. At 3:40 pm she sends the record to Anita Whitlow in payroll, who opens all ten shifts, the 3 lunches she got included.
 
 ## Scope
@@ -85,7 +85,7 @@ The sample opens on Friday, December 18, 2026, payday, on Marisol's 20th weekday
 
 **`statements`: back me up**
 - Can do: get a coworker's yes while both remember.
-- Core step: after "no lunch", a sealed request reaches Devon's phone live. His signed yes comes back and goes into her next contract entry, so it carries that day's time.
+- Core step: after "no lunch", a sealed request reaches Devon's phone live. His yes, signed by his own account when he is signed in, comes back and goes into her next contract entry, so it carries that day's time.
 - On a server: its owner would know who backs whom, and could invent a yes.
 
 **`bulletin`: the record**
@@ -99,7 +99,7 @@ The sample opens on Friday, December 18, 2026, payday, on Marisol's 20th weekday
 
 | Capability | Package and call | Permission | Without it |
 |---|---|---|---|
-| Log | `Revive.call`, `ReviveApi.call` | `ChainSubmit` | Kept on the phone, marked "not sent"; the time counts from sending |
+| Log | `Revive.call`, `ReviveApi.call` | `ChainSubmit` | A lunch waits on the phone, then goes out with both times |
 | Account | `product-sdk-signer` | `ChainSubmit` | The sample |
 | Chat | `getChatManager` | none | The page has every action |
 | Reminder | `getNotificationManager` | asked when set | The chat asks |

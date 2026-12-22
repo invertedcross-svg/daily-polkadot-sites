@@ -8,6 +8,7 @@ import { FakeFiles } from "../chain/files.ts";
 import { localStore } from "../chain/host.ts";
 import { rules } from "../chain/log.ts";
 import { readAskHash, type Signal } from "../chain/backup.ts";
+import { DEVON } from "../demo/sample.ts";
 import { toFile } from "../domain/record.ts";
 import { owed, worked } from "../domain/shifts.ts";
 import { Backup } from "./backup.ts";
@@ -30,7 +31,7 @@ function phone(over: Partial<Deps> & { contract?: FakeContract<ReturnType<typeof
     sample: true, zone: "UTC", kv, tx: createTx(async () => contract), files, now, backup: new Backup(kv, live, now),
     bell: { ring: async (_t, at) => { rings.push(at); return 7; }, cancel: async (id) => { rings.push(`cancel ${id}`); } }, bellText: "",
     reader: async () => { if (!net.up) throw new ChainError({ code: "timeout", during: "connect" }); return contract; },
-    signIn: async () => undefined, secret: async () => new Uint8Array(32).fill(over.secret ?? 1), seed: async () => new Uint8Array(32).fill(9),
+    signIn: async () => undefined, secret: async () => new Uint8Array(32).fill(over.secret ?? 1), seed: async () => new Uint8Array(32).fill(9), account: async () => null,
     username: async () => null, openRoom: async () => false, ...over,
   });
   return { book, contract, live, kv, files, net, rings, p: () => book.page.get(), owed: () => owed(shown(book.page.get())) };
@@ -200,14 +201,14 @@ test("a record opens from its link and from its file, and a changed one says so"
   const r = (await a.book.record(period, "Ana"))!;
   const link = await a.book.send(r);
   const opened = await a.book.open(link.hash);
-  assert.ok(opened.state === "open" && opened.fault === null && opened.checked && opened.shifts.filter(worked).length === 1);
+  assert.ok(opened.state === "open" && opened.fault === null && opened.checked === "yes" && opened.shifts.filter(worked).length === 1);
   assert.equal((await a.book.openFile(toFile(r, "words"))).state, "open");
   const forged = await a.book.openFile(toFile({ ...r, name: "Ana", lines: r.lines.map((l) => ({ ...l, at: l.at - 1 })) }, ""));
   assert.ok(forged.state === "open" && forged.fault === "changed");
   for (const cut of [link.hash.slice(0, 30), "#record=", link.hash.replace(/\.[\w-]{43}\./, ".x.")]) assert.equal((await a.book.open(cut)).state, "cut");
   a.net.up = false;
   const alone = await a.book.open(link.hash);
-  assert.ok(alone.state === "open" && !alone.checked && alone.fault === null);
+  assert.ok(alone.state === "open" && alone.checked === "no" && alone.fault === null);
   a.contract.advance(30 * 86_400);
   assert.equal((await a.book.open(link.hash.replace("sample1", "sample9"))).state, "gone");
 });
@@ -307,4 +308,139 @@ test("she can ask someone else, and the first one can still answer", async () =>
   await settle();
   assert.equal(shown(ana.p()).at(-1)?.backed?.name, "Ben");
   assert.deepEqual(await ana.book.d.backup.pair(), { ...first.pair, name: "Ben" });
+});
+
+test("a lunch tapped with no signal waits on the phone, and goes out once with both times", async () => {
+  const a = phone();
+  await a.book.load();
+  await a.book.write("in");
+  a.contract.advance(18_000);
+  const tapped = a.contract.now();
+  a.net.up = false;
+  await a.book.load();
+  assert.equal(await a.book.write("no-lunch"), false);
+  assert.deepEqual([a.p().held, a.owed(), a.p().written.length], [{ kind: "no-lunch", at: tapped }, 0, 1]);
+  await a.book.write("got-lunch"); // one lunch a shift, held or not
+  assert.equal(a.p().held?.kind, "no-lunch");
+  // The page is closed in the basement and opened again there.
+  const again = phone({ contract: a.contract, kv: a.kv });
+  again.net.up = false;
+  await again.book.load();
+  assert.equal(again.p().held?.at, tapped);
+  a.contract.advance(1440);
+  again.net.up = true;
+  await again.book.load();
+  await settle();
+  const line = again.p().written.at(-1)!;
+  assert.deepEqual([line.kind, line.about, line.held, line.at], ["no-lunch", Math.floor(tapped / 60) * 60, true, tapped + 1440]);
+  assert.deepEqual([again.p().held, again.owed(), await a.kv.get("unsent")], [null, 30, null]);
+  await again.book.refresh();
+  await settle();
+  assert.equal(again.p().written.length, 2);
+});
+
+test("the signal goes in the middle of a tap: it is held too, and a quick return is not late", async () => {
+  const a = phone();
+  await a.book.load();
+  await a.book.write("in");
+  a.contract.advance(18_000);
+  a.net.up = false;
+  assert.equal(await a.book.write("no-lunch"), false);
+  assert.equal(a.p().held?.kind, "no-lunch");
+  a.contract.advance(120);
+  a.net.up = true;
+  await a.book.refresh();
+  await settle();
+  assert.deepEqual([a.p().written.at(-1)?.kind, a.p().written.at(-1)?.about, a.p().written.at(-1)?.held], ["no-lunch", null, undefined]);
+});
+
+test("a held lunch that is turned down waits for a tap, and one logged elsewhere is let go", async () => {
+  const a = phone();
+  await a.book.load();
+  await a.book.write("in");
+  a.contract.advance(18_000);
+  a.net.up = false;
+  await a.book.write("no-lunch");
+  a.contract.advance(1440);
+  a.net.up = true;
+  a.contract.failNext = new ChainError({ code: "declined" });
+  await a.book.refresh();
+  await settle();
+  assert.equal(a.p().problem?.what, "not-sent");
+  await a.book.refresh(); // it never asks twice by itself
+  await settle();
+  assert.deepEqual([a.p().written.length, a.p().problem?.what], [1, "unsent"]);
+  assert.equal(await a.book.write("no-lunch"), true);
+  assert.equal(a.p().written.at(-1)?.held, true);
+
+  await a.book.write("out");
+  a.contract.advance(60_000);
+  await a.book.write("in");
+  a.net.up = false;
+  await a.book.write("got-lunch");
+  const chat = phone({ contract: a.contract });
+  await chat.book.load();
+  await chat.book.write("no-lunch");
+  a.net.up = true;
+  await a.book.refresh();
+  await settle();
+  assert.deepEqual([a.p().held, a.p().written.at(-1)?.kind, await a.kv.get("unsent")], [null, "no-lunch", null]);
+});
+
+test("signed in, his account signs the yes; when it does not, nothing goes out until he says so", async () => {
+  const live = new FakeLive<Signal>();
+  const ana = phone({ live });
+  await ana.book.load();
+  await ana.book.write("in");
+  await ana.book.write("no-lunch");
+  await ana.book.ask("Ana");
+  const q = { ...readAskHash(ana.p().asked!.hash)!, answered: false };
+  const shy = phone({ live, who: BEN, account: async () => ({ key: DEVON.key, sign: async () => new Uint8Array() }) });
+  assert.equal(await shy.book.answer(q, "Ben"), "unsigned");
+  await settle();
+  assert.equal(shown(ana.p()).at(-1)?.backed, null);
+  const ben = phone({ live, who: BEN, account: async () => DEVON });
+  assert.ok(await ben.book.answer(q, "Ben"));
+  await settle();
+  assert.equal(shown(ana.p()).at(-1)?.backed?.account, true);
+  await ana.book.write("out");
+  assert.equal(ana.p().written.at(-1)?.yes?.account, true); // and the log keeps which kind it was
+});
+
+test("a question names a line the network has, or he is told not to answer", async () => {
+  const ana = phone();
+  await ana.book.load();
+  await ana.book.write("in");
+  await ana.book.write("no-lunch");
+  await ana.book.ask("Ana");
+  const q = { ...readAskHash(ana.p().asked!.hash)!, answered: false };
+  const ben = phone({ contract: ana.contract });
+  assert.equal(await ben.book.loggedAt(q), ana.p().written.at(-1)!.at);
+  assert.equal(await ben.book.loggedAt({ ...q, ask: { ...q.ask, index: 9 } }), null);
+  ben.net.up = false;
+  assert.equal(await ben.book.loggedAt(q), undefined);
+});
+
+test("a copy from a log that was wiped says it can't be checked, not that it was changed", async () => {
+  const a = phone();
+  await a.book.load();
+  await a.book.write("in");
+  await a.book.write("no-lunch");
+  const r = (await a.book.record({ start: START - 10, end: START + 86_400 }, "Ana"))!;
+  await a.book.keep();
+  assert.equal(await a.book.kept(), 2);
+  const fresh = phone(); // the same product on an empty network
+  const got = await fresh.book.openFile(toFile(r, "words"));
+  assert.ok(got.state === "open" && got.fault === null && got.checked === "gone" && got.until === null);
+});
+
+test("the reminder turned on mid-shift asks today, and off takes it back", async () => {
+  const a = phone();
+  await a.book.load();
+  await a.book.write("in");
+  const minute = 12 * 60 + 45;
+  await a.book.remind(minute);
+  assert.deepEqual(a.rings, [nextAt(START, minute, 0)]);
+  await a.book.remind(null);
+  assert.deepEqual([a.rings.at(-1), await a.kv.get("remind")], ["cancel 7", null]);
 });

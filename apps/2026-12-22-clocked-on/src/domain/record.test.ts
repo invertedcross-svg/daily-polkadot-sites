@@ -3,13 +3,15 @@ import { before, test } from "node:test";
 import fc from "fast-check";
 import { FakeContract } from "../chain/fake.ts";
 import { readChain, readLog, rules, writeCall, type Log, type LogState } from "../chain/log.ts";
-import { DEVON_SEED, MARISOL, NAMES, PERIOD, sample, SECRET, ZONE } from "../demo/sample.ts";
+import { DEVON, DEVON_SEED, MARISOL, NAMES, PERIOD, sample, SECRET, ZONE } from "../demo/sample.ts";
 import { openStage } from "../demo/scenario.ts";
 import { check, inPeriod, parseHours } from "./payday.ts";
 import { checkRecord, fromFile, makeRecord, openRecord, parseRecord, reach, sealRecord, toFile, type Record } from "./record.ts";
 import { keyOf, unseal, type Sealed } from "./seal.ts";
 import { shifts, worked, type Entry } from "./shifts.ts";
-import { isYes, sayYes, withTrueYes } from "./yes.ts";
+import { addressOf, isYes, sayYes, sayYesAs, withTrueYes } from "./yes.ts";
+import { getPublicKey, secretFromSeed, sign } from "@scure/sr25519";
+import { bytesToHex, stringToBytes, concat } from "viem";
 
 let contract: FakeContract<LogState>, log: Log, record: Record;
 before(async () => {
@@ -99,10 +101,26 @@ test("a yes fits one lunch, one name and one account", () => {
   assert.equal(sayYes(lunch, "  ", DEVON_SEED), null);
 });
 
-test("Devon's yes stands on Monday and Thursday, and a false one is dropped", () => {
+test("an account's yes fits one lunch and name, as the app signs it, and never her own account", async () => {
+  const lunch = { who: MARISOL, index: 3, print: log.sealed[3]!.print };
+  const secret = secretFromSeed(DEVON_SEED), key = getPublicKey(secret);
+  const app = { key, sign: async (b: Uint8Array) => sign(secret, concat([stringToBytes("<Bytes>"), b, stringToBytes("</Bytes>")])) };
+  for (const by of [DEVON, app]) {
+    const yes = (await sayYesAs(lunch, "Devon Clarke", by))!;
+    assert.ok(yes.account && isYes(lunch, yes));
+    assert.ok(!isYes({ ...lunch, index: 4 }, yes) && !isYes(lunch, { ...yes, name: "Someone Else" }));
+    const { account: _, ...bare } = yes;
+    assert.ok(!isYes(lunch, bare)); // one kind can't pass for the other
+  }
+  assert.ok(!isYes(lunch, { ...sayYes(lunch, "Devon", DEVON_SEED)!, account: true }));
+  assert.equal(await sayYesAs({ ...lunch, who: addressOf(bytesToHex(key)) }, "Marisol", DEVON), null);
+});
+
+test("Devon's yes stands in the stub's weeks and on Monday and Thursday, and a false one is dropped", async () => {
+  assert.deepEqual(checkRecord(record, await chain()).shifts.map((s) => s.backed?.name ?? null), [null, null, null, NAMES.devon, null, null, null, NAMES.devon, null, null]);
   const week = shifts(log.lines).slice(15);
   assert.deepEqual(week.map((s) => s.backed?.name ?? null), [NAMES.devon, null, null, NAMES.devon, null]);
-  const carrier = log.lines.findIndex((l) => l.yes);
+  const carrier = log.lines.findIndex((l) => l.yes && l.at > PERIOD.end);
   const forged = log.lines.map((l, i) => (i === carrier ? { ...l, yes: { ...l.yes!, name: "Someone Else" } } : l));
   assert.deepEqual(shifts(withTrueYes(forged, MARISOL, log.sealed)).slice(15).map((s) => s.backed?.name ?? null), [null, null, null, NAMES.devon, null]);
 });

@@ -10,10 +10,18 @@ export type Lunch = "no-lunch" | "got-lunch";
 export const isLunch = (kind: Kind): kind is Lunch => kind === "no-lunch" || kind === "got-lunch";
 
 /** A coworker's signed yes to the last "no lunch" written before the line that carries it (yes.ts). */
-export interface Yes { name: string; key: string; sig: string }
+export interface Yes {
+  name: string; key: string; sig: string;
+  /** Signed by his own Polkadot account. Without it, only a key made on whatever phone said yes. */
+  account?: true;
+}
 
 /** One line as she wrote it. `about` is when a late line says it happened, in Unix seconds on a whole minute. */
-export interface Entry { kind: Kind; about: number | null; yes: Yes | null }
+export interface Entry {
+  kind: Kind; about: number | null; yes: Yes | null;
+  /** A late line she tapped on time, with no signal. Her phone says so; the network only knows when it arrived. */
+  held?: true;
+}
 /** The same line with its place in the log and the time the network put on it, in Unix seconds. */
 export interface Line extends Entry { index: number; at: number }
 

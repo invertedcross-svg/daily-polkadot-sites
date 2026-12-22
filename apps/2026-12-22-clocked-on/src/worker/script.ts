@@ -6,6 +6,7 @@ import { readLog, writeCall, type Log } from "../chain/log.ts";
 import type { Contract, KV } from "../chain/ports.ts";
 import { dateIn, lastPeriod, midnight } from "../domain/days.ts";
 import { check, parseHours, type Period } from "../domain/payday.ts";
+import type { Account } from "../domain/yes.ts";
 import { canAdd, current, isLunch, open, owed, shifts, worked, type Kind, type Shift } from "../domain/shifts.ts";
 import { LABEL } from "../site.ts";
 import type { Backup } from "../state/backup.ts";
@@ -42,6 +43,8 @@ export interface Desk {
   backup: Backup;
   secret(): Promise<Uint8Array>;
   seed(): Promise<Uint8Array>;
+  /** The signed-in account, for a yes that says more than a typed name. Null when there is none. */
+  account(): Account | null;
   bell: Bell;
   /** Her zone, or undefined for the phone's own. */
   zone?: string;
@@ -158,8 +161,10 @@ export function makeScript(d: Desk): Script {
         if (option.id === "pass") { await d.backup.pass(i); return { say: words.dropped }; }
         const name = await d.kv.get<string>("name");
         if (!name) { await d.openPage(""); return { say: "Open Clocked On to add your name." }; }
-        const sent = await d.backup.answer(i, name, await d.seed());
-        return { say: sent?.reached ? `${i.ask.name} has your yes.` : "Your yes didn’t send. Open Clocked On for a link." };
+        const account = d.account();
+        const sent = await d.backup.answer(i, name, account ?? (await d.seed()));
+        if (!sent) return { say: "That wasn’t signed, so nothing was sent." };
+        return { say: sent.reached ? `${i.ask.name} has your yes.` : "Your yes didn’t send. Open Clocked On for a link." };
       }
       return writeLine(contract, option.id as Kind, null);
     },

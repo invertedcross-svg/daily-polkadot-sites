@@ -28,7 +28,7 @@ function phone(over: Partial<Deps> = {}, who = ANA, live = new FakeLive<Signal>(
   const log = new Log();
   const backup = new Backup(store, live, () => contract.now());
   const script = makeScript({
-    kv: store, backup, zone: ZONE, secret: async () => SECRET, seed: async () => new Uint8Array(32).fill(9),
+    kv: store, backup, zone: ZONE, secret: async () => SECRET, seed: async () => new Uint8Array(32).fill(9), account: () => null,
     bell: { ring: async () => 1, cancel: async () => undefined }, openPage: async (hash) => { opened.push(hash); },
   });
   const make = () => new Bot({

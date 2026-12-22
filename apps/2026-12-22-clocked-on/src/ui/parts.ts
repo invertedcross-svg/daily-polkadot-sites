@@ -1,24 +1,38 @@
 // Pieces that more than one screen uses.
 
-import { CRUMBS, WHOLE } from "./sandwich.ts";
-import { worked, type Shift } from "../domain/shifts.ts";
-import { esc, lunchOf, type Says } from "../words.ts";
+import { BACKED, BITTEN, LATE, WHOLE } from "./sandwich.ts";
+import { late, worked, type Shift } from "../domain/shifts.ts";
+import { backedBy, esc, lunchOf, type Says } from "../words.ts";
 
 export const header = (title: string, sample: boolean, back = false): string =>
   `<header><h1>${title}</h1>${sample ? "<p>Sample log</p>" : ""}${back ? '<button type="button" class="back">Back</button>' : ""}</header>`;
 
-export const balloon = (big: string, line: string, label: string): string =>
-  `<section class="balloon" aria-label="${label}"><p class="total" data-content>${big}</p><p class="for">${line}</p>${TAIL}</section>`;
-export const TAIL = '<svg class="tail" viewBox="0 0 40 24" aria-hidden="true"><path class="fill" d="M4 -1H34V2L29 18L4 2Z"/><path class="line" d="M0 2H4L29 18L34 2H38"/></svg>';
+/** `side` is where the thing it talks about stands on a wide screen. */
+export const balloon = (big: string, line: string, label: string, side: "left" | "right" = "left"): string =>
+  `<section class="balloon" data-side="${side}" aria-label="${label}"><p class="total" data-content>${big}</p><p class="for">${line}</p>${TAIL}${SIDE_TAIL}</section>`;
+const TAIL = '<svg class="tail" viewBox="0 0 40 24" aria-hidden="true"><path class="fill" d="M4 -1H34V2L29 18L4 2Z"/><path class="line" d="M0 2H4L29 18L34 2H38"/></svg>';
 
-/** On a wide screen the balloon stands beside the panels and points at them. */
-export const SIDE_TAIL = '<svg class="tail wide" viewBox="0 0 44 70" aria-hidden="true"><path class="fill" d="M45 12H42L4 62L42 48H45Z"/><path class="line" d="M42 6V12L4 62L42 48V54"/></svg>';
+/** On a wide screen the balloon stands beside what it talks about, and points at it. */
+const SIDE_TAIL = '<svg class="tail wide" viewBox="0 0 44 70" aria-hidden="true"><path class="fill" d="M45 12H42L4 62L42 48H45Z"/><path class="line" d="M42 6V12L4 62L42 48V54"/></svg>';
 
-/** One shift as a picture with its date: the same panels as the first screen, not to be tapped. */
-export function panel(s: Shift, says: Says): string {
-  const state = worked(s) ? "worked" : s.lunch ? "ate" : "waiting";
-  return `<li><div class="panel" data-state="${state}" role="img" aria-label="${esc(`${says.day(s.at)}. ${lunchOf(s, says)}`)}">${state === "worked" ? WHOLE : state === "ate" ? CRUMBS : ""}<span class="strip" data-content aria-hidden="true">${says.date(s.at)}</span></div></li>`;
-}
+/** "worked", "ate", or "waiting" for a shift with no lunch logged. */
+export const stateOf = (s: Shift): "worked" | "ate" | "waiting" => (worked(s) ? "worked" : s.lunch ? "ate" : "waiting");
+/** What a shift's panel holds: the sandwich, and a small mark when it was logged late or is backed up. */
+export const picture = (s: Shift): string => (worked(s) ? WHOLE : s.lunch ? BITTEN : "") + (late(s) ? LATE : "") + (s.backed ? BACKED : "");
+
+/** One shift as a picture: the same panels as the first screen, not to be tapped. */
+export const tile = (s: Shift, says: Says, inside = ""): string =>
+  `<div class="panel" data-state="${stateOf(s)}" role="img" aria-label="${esc(`${says.day(s.at)}. ${lunchOf(s, says)}. ${backedBy(s)}`.trim())}">${picture(s)}${inside}</div>`;
+/** The same with its date. `now` gives it the heavy outline. */
+export const panel = (s: Shift, says: Says, now = false): string =>
+  `<li${now ? " data-now" : ""}>${tile(s, says, `<span class="strip" data-content aria-hidden="true">${says.date(s.at)}</span>`)}</li>`;
+
+/** Shifts in the grid of the first screen: the newest in the last panel, blank ones ahead of the first. */
+export const PANELS = 20;
+export const board = (all: readonly Shift[], says: Says, now: Shift | null = null): string => {
+  const seen = all.slice(-PANELS);
+  return '<li><div class="panel"></div></li>'.repeat(PANELS - seen.length) + seen.map((s) => panel(s, says, s === now)).join("");
+};
 
 export async function copy(text: string): Promise<boolean> {
   try { await navigator.clipboard.writeText(text); return true; } catch { /* the frame may block it */ }

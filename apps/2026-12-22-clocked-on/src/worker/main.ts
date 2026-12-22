@@ -9,7 +9,7 @@
 import { getChatManager } from "@parity/product-sdk-host";
 import { ADDRESS } from "../chain/contract.ts";
 import { signals, type Signal } from "../chain/backup.ts";
-import { cancelNotification, connect, hostInfo, notify, openLink, openStore, secretFor, timeout } from "../chain/host.ts";
+import { accountOf, cancelNotification, connect, hostInfo, notify, openLink, openStore, secretFor, timeout, type Session } from "../chain/host.ts";
 import { PaseoContract } from "../chain/paseo.ts";
 import type { Hex } from "../chain/ports.ts";
 import { LiveChannel } from "../chain/statements.ts";
@@ -54,11 +54,12 @@ async function main() {
   const log = new Log();
   const store = await openStore(true);
   let contract: PaseoContract | null = null;
+  let session: Session | null = null;
   const live = new LiveChannel<Signal>(signals, () => null);
   const backup = new Backup(store, live, () => contract?.now() ?? Math.floor(Date.now() / 1000));
   const script = makeScript({
     kv: store, backup,
-    secret: () => secretFor(store, "log"), seed: () => secretFor(store, "yes"),
+    secret: () => secretFor(store, "log"), seed: () => secretFor(store, "yes"), account: () => accountOf(session?.signing() ?? null),
     bell: { ring: (text, at) => notify(text, APP_URL, at), cancel: cancelNotification },
     openPage: (hash) => openLink(APP_URL + hash),
   });
@@ -101,7 +102,7 @@ async function main() {
     await store.set("home-room", home);
   }
 
-  const session = await connect();
+  session = await connect();
   const theContract = async () => {
     contract ??= await PaseoContract.open();
     const signing = session?.signing() ?? null;

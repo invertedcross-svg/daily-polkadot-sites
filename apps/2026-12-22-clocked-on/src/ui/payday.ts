@@ -4,7 +4,7 @@ import { parseHours } from "../domain/payday.ts";
 import type { Book } from "../state/book.ts";
 import type { Go, GoLink } from "./go.ts";
 import { dateIn, lastPeriod, midnight } from "../domain/days.ts";
-import { balloon, header, panel, SIDE_TAIL } from "./parts.ts";
+import { balloon, header, panel } from "./parts.ts";
 import { sendSheet } from "./sheets.ts";
 import { clockIn, esc, total } from "../words.ts";
 
@@ -18,7 +18,7 @@ export async function showPayday(root: HTMLElement, book: Book, go: Go, open: Go
 
   root.innerHTML = `
     ${header("Check a pay stub", sample, true)}
-    ${balloon("", "", "This stub").replace("</section>", `${SIDE_TAIL}</section>`)}
+    ${balloon("", "", "This stub")}
     <ol class="panels" aria-label="Shifts on this stub"></ol>
     <form class="stub">
       <label class="field"><span>From</span><input type="date" name="start" value="${dateIn(period.start, zone)}" required></label>
@@ -39,7 +39,7 @@ export async function showPayday(root: HTMLElement, book: Book, go: Go, open: Go
     const typed = c.shifts.length ? parseHours(stub) : null;
     get(".total").textContent = total(typed === null ? c.log : c.missing);
     get(".for").textContent = typed === null ? "on your log" : c.missing ? "missing from this stub" : "missing. It adds up.";
-    get("[role=status]").innerHTML = backwards ? "“To” is before “From”." : c.shifts.length === 0 ? "No shifts in these dates. Try others." : typed === null
+    get("[role=status]").innerHTML = backwards ? "“To” is before “From”." : c.shifts.length === 0 ? "No shifts in these dates." : typed === null
       ? "Type the hours on your stub."
       : `Your log says <span data-content>${total(c.log)}</span>.`;
     get(".panels").innerHTML = c.shifts.map((s) => panel(s, says)).join("");

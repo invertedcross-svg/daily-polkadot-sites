@@ -8,6 +8,18 @@ import type { Problem } from "./state/book.ts";
 /** The notification at her usual lunch time. */
 export const BELL = "Clocked On: did you get your lunch?";
 
+/** Lines more than one screen says. */
+export const SAY = {
+  name: "Add your name first.",
+  copied: "Copied. Paste it in an email.",
+  uncopied: "That didn’t copy. Try again.",
+  saved: "Look for clocked-on.txt in your downloads.",
+  asks: "You’ll be asked on days you clock in.",
+  wiped: "This test log can be wiped",
+  save: "Save a copy",
+  open: "Open clocked-on.txt",
+} as const;
+
 export const LABELS = { "no-lunch": "No lunch", "got-lunch": "Got lunch", out: "Clock out", in: "Clock in" } as const;
 
 /** 390 is "6 h 30". No-break spaces, so it never splits. */
@@ -53,9 +65,18 @@ export function lunchOf(shift: Shift, says: Says): string {
   if (lunch.about === null) return `${what} at ${says.time(lunch.at)}`;
   // A line added on another day needs that day too.
   const when = says.day(lunch.at) === says.day(lunch.about) ? says.time(lunch.at) : `${says.time(lunch.at)}, ${says.date(lunch.at)}`;
-  return `${what} about ${says.time(lunch.about)}, added late at ${when}`;
+  return `${what} about ${says.time(lunch.about)}, ${lunch.held ? "no signal, logged" : "added late"} at ${when}`;
 }
 export const backedBy = (shift: Shift): string => (shift.backed ? `${shift.backed.name} backs this up.` : "");
+export const first = (name: string): string => name.split(" ")[0]!;
+
+/** What each coworker's yes proves, and what it doesn't. One line for each name, for whoever reads a record. */
+export function vouched(all: readonly Shift[], owner: string): string[] {
+  const seen = new Map(all.flatMap((s) => (s.backed ? [[`${s.backed.name} ${s.backed.account ?? ""}`, s.backed] as const] : [])));
+  return [...seen.values()].map(({ name, account }) => (account
+    ? `${name} signed with a Polkadot account that isn’t ${first(owner)}’s. The name was typed, so ask ${first(name)} too.`
+    : `“${name}” is only a typed name. This can’t show who said yes, so ask ${first(name)}.`));
+}
 
 /** Text from a person, safe inside markup. */
 export const esc = (text: string): string => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -64,11 +85,11 @@ export const esc = (text: string): string => text.replace(/[&<>"']/g, (c) => `&#
 export function failed(failure: Failure, sent: Sent, kind?: Kind): string {
   if (sent === "unknown") return "That may still go through. Look again in a minute.";
   switch (failure.code) {
-    case "no-account": return "You’re signed out. Sign in to the Polkadot app, then try again.";
+    case "no-account": return "Sign in to the Polkadot app, then try again.";
     case "not-allowed": return "The Polkadot app needs your yes to send this. Try again.";
-    case "fees-short": return "There’s not enough test money to send this. Top up, then try again.";
-    case "no-host": return "This doesn’t send from here. Open Clocked On in the Polkadot app.";
-    case "reverted": return "Your other phone just logged something. Check it, then try again.";
+    case "fees-short": return "Not enough test money. Top up, then try again.";
+    case "no-host": return "Open Clocked On in the Polkadot app to send.";
+    case "reverted": return "Your other phone just logged something. Look, then try again.";
     default: return !kind || !isLunch(kind) ? "That didn’t send. Try again." : "That didn’t send. Try again now, or it’ll be marked late.";
   }
 }
@@ -76,27 +97,27 @@ export function failed(failure: Failure, sent: Sent, kind?: Kind): string {
 export function problem(p: Problem, says: Says): string {
   if (p.what === "unsent") return `${LABELS[p.kind]} at ${says.time(p.at)} didn’t send. Tap it again.`;
   if (p.what === "offline") return "No signal. This is what your phone last saw.";
-  if (p.what === "locked") return "This log is from your other phone. Its password opens it here.";
+  if (p.what === "locked") return "This log is from your other phone. Enter its password.";
   return failed(p.failure, p.sent, p.late ? undefined : p.kind);
 }
 
 /** What a check found wrong with a record. */
 export const FAULTS: Record<Fault, string> = {
   changed: "This copy was changed. Don’t rely on it.",
-  differs: "This copy doesn’t match the log it came from. Don’t rely on it.",
+  differs: "This copy doesn’t match its log. Don’t rely on it.",
   shut: "Some lines here don’t open. Ask for a new copy.",
-  "left-out": "Some lines from these dates are missing. Ask for a full copy.",
+  "left-out": "Some dates are missing. Ask for a full copy.",
 };
 
-/** The plain words at the top of a saved copy. */
-export function copyText(name: string, all: readonly Shift[], start: number, end: number, says: Says): string {
+/** The plain words at the top of a saved copy, or on their own to paste somewhere. Only the file can be checked. */
+export function copyText(name: string, all: readonly Shift[], start: number, end: number, says: Says, file = true): string {
   return [
     `Clocked On: ${name}, ${day(says, start, end)}`,
     `${total(owed(all))} taken off for lunches worked, over ${all.length} shifts`,
-    "Each time is when it was logged.",
     "",
     ...all.map((s) => [`${says.day(s.at)}: ${lunchOf(s, says)}`, backedBy(s)].filter(Boolean).join(". ")),
     "",
-    "To check that nothing was changed, open this file in Clocked On.",
+    ...vouched(all, name),
+    file ? "To check this file, open it in Clocked On." : "Text only: nobody can check it.",
   ].join("\n");
 }

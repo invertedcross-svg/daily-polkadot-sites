@@ -1,5 +1,6 @@
 // The interface. Decides whose log to open and which screen shows it.
 
+import "@fontsource/londrina-solid/latin-400.css";
 import "@fontsource/londrina-solid/latin-900.css";
 import "@fontsource-variable/overpass/wght.css";
 import "./ui/tokens.css";
@@ -41,7 +42,7 @@ async function ownBook(app: App): Promise<Book> {
     bellText: BELL,
     reader: async () => (contract = await app.reader()),
     signIn: () => app.signer(),
-    secret: () => secretFor(kv, "log"), seed: () => secretFor(kv, "yes"),
+    secret: () => secretFor(kv, "log"), seed: () => secretFor(kv, "yes"), account: app.account,
     username: app.username,
     openRoom: async () => { const id = await kv.get<string>("home-room"); return id !== null && openRoom(id); },
   });
@@ -129,8 +130,11 @@ export function start(app: App): void {
     close();
     const seen = () => { if (document.visibilityState === "visible") void book.refresh(); };
     document.addEventListener("visibilitychange", seen);
+    // A lunch tapped with no signal goes out as soon as there is one. Not every phone says when that is.
+    window.addEventListener("online", seen);
+    const poll = setInterval(() => { if (book.page.get().held) seen(); }, 30_000);
     let deaf: () => void = () => undefined;
-    close = () => { document.removeEventListener("visibilitychange", seen); deaf(); book.close(); };
+    close = () => { document.removeEventListener("visibilitychange", seen); window.removeEventListener("online", seen); clearInterval(poll); deaf(); book.close(); };
     const { go, record, ask, arrive } = screens(book);
     here = base = "home";
     const kind = linkIn(hash);
@@ -139,7 +143,7 @@ export function start(app: App): void {
     if (asked) { void book.load(); return ask({ ...asked, answered: false }); }
     if (hash === "#payday" || hash === "#late") { await book.load(); here = base = hash.slice(1); return go(here as Place); }
     const cut = kind === "ask" || (kind === "yes" && !readYesHash(hash));
-    go("home", cut ? "Part of that link is missing. Ask for it again." : undefined);
+    go("home", cut ? "That link is cut off. Ask again." : undefined);
     const loaded = book.load();
     // Someone this phone backed up before may be asking right now.
     void book.d.backup.listen(arrive).then((stop) => { deaf = stop; });
@@ -147,7 +151,7 @@ export function start(app: App): void {
       await loaded;
       const fits = await book.takeYes(hash);
       const mine = (await book.d.kv.get("asked")) !== null;
-      if (here === "home") go("home", fits ? undefined : mine ? "That yes is for a different lunch. Ask again." : "Open this link where you asked for it.");
+      if (here === "home") go("home", fits ? undefined : mine ? "That yes is for another lunch." : "Open this link where you asked for it.");
     }
   }
 

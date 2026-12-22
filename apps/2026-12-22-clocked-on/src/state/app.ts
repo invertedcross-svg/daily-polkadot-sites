@@ -3,10 +3,11 @@
 
 import { signals, type Signal } from "../chain/backup.ts";
 import { BulletinFiles } from "../chain/files.ts";
-import { connect, followTheme, insideHost, openStore, type Session, type Theme } from "../chain/host.ts";
+import { accountOf, connect, followTheme, insideHost, openStore, type Session, type Theme } from "../chain/host.ts";
 import type { PaseoContract } from "../chain/paseo.ts";
 import type { Files, KV, Live } from "../chain/ports.ts";
 import { LiveChannel } from "../chain/statements.ts";
+import type { Account } from "../domain/yes.ts";
 import { createStore, type Store } from "./store.ts";
 import { createTx, type Tx } from "./tx.ts";
 
@@ -36,6 +37,8 @@ export interface App {
   tx: Tx;
   live: Live<Signal>;
   files: Files;
+  /** The signed-in account, for signing words and not a transaction. It prompts, like signer(). */
+  account(): Promise<Account | null>;
   /** Her name in the app. It opens a permission prompt, so ask only where the name shows. */
   username(): Promise<string | null>;
 }
@@ -94,6 +97,7 @@ export function boot(): App {
     // No account in a signal: it would tell anyone watching who asks whom.
     live: new LiveChannel<Signal>(signals, () => null),
     files: new BulletinFiles(() => signing()),
+    account: async () => accountOf((await session())?.signing() ?? null),
     username: async () => (await session())?.username() ?? null,
   };
 }

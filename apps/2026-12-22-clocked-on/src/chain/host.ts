@@ -5,6 +5,7 @@
 // - Nothing here prompts on load. connect() and askToSend() do, so call them when a screen needs them.
 
 import type { DerivationIndex } from "@parity/product-sdk-host";
+import type { Account } from "../domain/yes.ts";
 import type { Signing } from "./paseo.ts";
 import type { KV } from "./ports.ts";
 import { APP_URL, LABEL, SITE_NAME } from "../site.ts";
@@ -123,7 +124,7 @@ async function open(): Promise<Session | null> {
       if (mine !== round) return current;
       asking = null;
       // The product account's signer goes through the host, which adds the free-fee extension (AsPgas).
-      set(a ? { address: a.address, h160: a.h160Address.toLowerCase(), signer: a.getSigner(), pgas: true } : null);
+      set(a ? { address: a.address, h160: a.h160Address.toLowerCase(), key: a.publicKey, signer: a.getSigner(), pgas: true } : null);
       return current;
     })();
     asking = p;
@@ -158,6 +159,17 @@ async function open(): Promise<Session | null> {
       return r?.ok ? r.value.primaryUsername : null;
     },
   };
+}
+
+/**
+ * The account as something that signs words. The app shows them and asks first.
+ * UNPROVEN on a phone: signing.signRaw with the product's account. A refusal, no answer or a signature
+ * that does not check out all count as "not signed", and the caller says so.
+ */
+export function accountOf(s: Signing | null): Account | null {
+  const signer = s?.signer as { signBytes?: (b: Uint8Array) => Promise<Uint8Array> } | null | undefined;
+  if (!s || !signer?.signBytes) return null;
+  return { key: s.key, sign: (bytes) => timeout(signer.signBytes!(bytes), 90_000, new Uint8Array()) };
 }
 
 /** One request per allowance: Android nightlies 1106 and 1107 time out when asked for several at once. */

@@ -36,7 +36,7 @@ const openChain = () => createChainClient({ chains: { assetHub: paseo_asset_hub 
 type Chain = Awaited<ReturnType<typeof openChain>>;
 
 /** The connected account, from host.ts connect(). */
-export interface Signing { address: string; h160: string; signer: unknown; pgas: boolean }
+export interface Signing { address: string; h160: string; key: Uint8Array; signer: unknown; pgas: boolean }
 
 interface Dry { data: Hex; weight: { ref_time: bigint; proof_size: bigint }; deposit: bigint }
 interface Token { input: Hex; dry: Dry | null; approve: bigint }

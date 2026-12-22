@@ -5,7 +5,7 @@ import { answerIn, answerSignal, askHash, askIn, askSignal, newPair, roomOf, yes
 import type { KV, Live } from "../chain/ports.ts";
 import type { Sealed } from "../domain/seal.ts";
 import type { Line, Yes } from "../domain/shifts.ts";
-import { isYes, sayYes, type Lunch } from "../domain/yes.ts";
+import { isYes, sayYes, sayYesAs, type Account, type Lunch } from "../domain/yes.ts";
 
 /** A question on this phone from someone it has backed up before, or from a link. */
 export interface Incoming { pair: Pair; ask: Ask; answered: boolean }
@@ -89,9 +89,12 @@ export class Backup {
     return i;
   }
 
-  /** Signs his yes and sends it. `hash` is the same yes as a link, for when it did not get through. */
-  async answer(i: Incoming, name: string, seed: Uint8Array): Promise<{ yes: Yes; reached: boolean; hash: string } | null> {
-    const yes = sayYes(i.ask, name, seed);
+  /**
+   * Signs his yes, with his account or else with a key from this phone's `seed`, and sends it. `hash` is
+   * the same yes as a link, for when it did not get through. Null when there is no name, or no signature.
+   */
+  async answer(i: Incoming, name: string, by: Uint8Array | Account): Promise<{ yes: Yes; reached: boolean; hash: string } | null> {
+    const yes = by instanceof Uint8Array ? sayYes(i.ask, name, by) : await sayYesAs(i.ask, name, by).catch(() => null);
     if (!yes) return null;
     const a: Answer = { index: i.ask.index, yes };
     const reached = await this.live.publish(roomOf(i.pair), answerSignal(i.pair, a));

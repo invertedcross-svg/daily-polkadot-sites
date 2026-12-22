@@ -1,17 +1,17 @@
 /* Every screen after the first. Same strokes, sizes and squares as first.css. */
 h2:focus { outline: none; }
-h2 { font: 900 var(--shout)/1.15 var(--talk); word-spacing: 0.08em; }
+h2 { font: 400 var(--shout)/1.15 var(--talk); letter-spacing: 0.012em; word-spacing: 0.03em; }
 .back { height: 44px; margin: -10px -8px -10px 0; padding: 0 8px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 header p + .back { margin-left: 8px; }
 header p { margin-left: auto; }
 
-.also { display: flex; flex-wrap: wrap; justify-content: space-between; margin: 12px -8px 0; }
+.also { display: flex; flex-wrap: wrap; justify-content: space-between; margin: 4px -8px 0; }
 .also button { min-height: 48px; padding: 4px 8px 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* ---- fields ---- */
 .field { display: grid; gap: 4px; min-width: 0; }
 input { font: inherit; color: inherit; border-radius: 0; }
-.field input, .with input { width: 100%; min-width: 0; min-height: 48px; padding: 4px 10px 0; border: var(--stroke) solid var(--ink); background: var(--ground); appearance: none; -webkit-appearance: none; font-variant-numeric: tabular-nums; }
+.field input, .with input, .offer input { width: 100%; min-width: 0; min-height: 48px; padding: 4px 10px 0; border: var(--stroke) solid var(--ink); background: var(--ground); appearance: none; -webkit-appearance: none; font-variant-numeric: tabular-nums; }
 .tall input { min-height: 80px; font-size: var(--shout); font-weight: 700; border-width: 4px; }
 input::placeholder { color: var(--ink); opacity: 0.6; }
 input:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
@@ -35,24 +35,41 @@ input:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .days input:focus-visible + span { outline: 4px solid var(--ink); outline-offset: 3px; }
 
 /* ---- the record ---- */
-.sum { margin-top: 36px; }
+.sum, .why { margin-top: 12px; }
+.balloon + .sum { margin-top: 36px; }
 .verdict { margin-top: 8px; font-weight: 700; }
 .rows { margin-top: 20px; border-top: var(--stroke) solid var(--ink); }
-.rows li > :first-child { flex: 0 0 7.5em; }
+.rows li > :first-child { width: 44px; border-width: 2px; }
+.rows li > :nth-child(2) { flex: 0 0 5.9em; }
 .rows li > :last-child { flex: 1 1 9em; }
-.rows li { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 12px 0 8px; border-bottom: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
-.rows + .sum { margin-top: 20px; }
+.rows li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; padding: 6px 0; border-bottom: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
+.notes { display: grid; gap: 12px; margin-top: 20px; }
+summary { min-height: 44px; padding-top: 12px; font-weight: 700; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+summary:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+.notes dd { overflow-wrap: anywhere; }
+
+/* ---- one picture, and what is said about it ---- */
+.side { display: contents; }
+.one { display: flex; align-items: end; gap: 14px; margin-top: 36px; }
+.offer input { width: 7.4em; flex: none; }
+.one .panel { flex: none; width: 118px; }
+.one .panel svg * { stroke-width: 1.8; }
 
 /* the balloon here is someone speaking, so it points at the words under it */
-[data-screen="record"] .tail:not(.wide), [data-screen="ask"] .tail:not(.wide) { right: auto; left: 20px; transform: scaleX(-1); }
+[data-screen="record"] .tail:not(.wide), [data-screen="ask"] .tail:not(.wide) { right: auto; left: 40px; transform: scaleX(-1); }
 [data-screen="ask"] .field { margin-top: 16px; }
 
 /* A short task keeps its buttons under the thumb. */
 @media (max-width: 899px) {
   [data-screen="late"], [data-screen="ask"], [data-screen="record"]:has(.main) { min-height: 100svh; align-content: start; }
+  header { order: -2; }
+  .side .balloon { order: -1; }
+  [data-screen="late"] .pic { display: none; }
   [data-screen="late"] { grid-template-rows: auto auto auto 1fr; }
   [data-screen="ask"] { grid-template-rows: auto auto auto auto 1fr; }
-  [data-screen="record"]:has(.main) { grid-template-rows: auto auto 1fr; }
+  [data-screen="record"]:has(.main) { grid-template-rows: auto auto auto 1fr; }
+  /* the last week is enough here */
+  [data-screen="more"] .pic li:nth-child(-n + 15) { display: none; }
   [data-screen="late"] .say, [data-screen="ask"] .say, [data-screen="record"]:has(.main) .say { align-items: end; padding-bottom: 8px; }
 }
 
@@ -80,7 +97,7 @@ button:disabled { cursor: default; }
 .with input { width: 9em; max-width: 100%; }
 
 @media (min-width: 900px) {
-  .also { grid-area: 6 / 1 / 7 / 3; justify-content: flex-start; gap: 24px; }
+  .also { grid-area: 6 / 1; justify-content: flex-start; gap: 24px; }
   dialog { margin: auto; border: 4px solid var(--ink); padding: 28px; }
   #app:not([data-screen="home"]) { grid-template-rows: none; align-items: start; }
   /* payday: the shifts on the left, the stub and the difference on the right */
@@ -89,16 +106,17 @@ button:disabled { cursor: default; }
   [data-screen="payday"] .stub { grid-area: 3 / 2; margin-top: 28px; }
   [data-screen="payday"] .say { grid-area: 4 / 2; }
   [data-screen="payday"] .main { grid-area: 5 / 2; margin-top: 4px; }
-  /* the record: the hours stay beside the days */
-  [data-screen="record"] .balloon { grid-area: 2 / 1; margin-top: 40px; }
-  [data-screen="record"] .sum, [data-screen="record"] .verdict { grid-column: 1; }
-  [data-screen="record"] .sum { margin-top: 24px; }
-  [data-screen="record"] .rows { grid-area: 2 / 2 / 8 / 3; margin-top: 40px; }
-  [data-screen="record"] .main { grid-area: auto / 1; }
-  [data-screen="record"] .say { grid-area: auto / 1; }
-  /* one short task: one column, starting where the page starts */
-  #app[data-screen="late"], #app[data-screen="ask"], #app[data-screen="more"] { grid-template-columns: minmax(0, 560px); }
-  [data-screen="late"] > *, [data-screen="ask"] > *, [data-screen="more"] > * { grid-area: auto / 1; }
-  [data-screen="ask"] .balloon { margin-top: 28px; }
-  [data-screen="late"] .rest, [data-screen="ask"] .rest { min-height: 48px; margin-top: 12px; }
+  /* everything else: the picture on the left, what is said and done about it on the right */
+  .side { display: block; grid-area: 2 / 2; margin-top: 40px; }
+  .side > :first-child { margin-top: 0; }
+  .side .rest { min-height: 48px; margin-top: 12px; }
+  .pic { grid-area: 2 / 1; margin-top: 40px; }
+  .one { display: grid; gap: 12px; align-items: start; }
+  .one .panel { width: 100%; max-width: 460px; }
+  .one .panel svg * { stroke-width: 1.2; }
+  /* payroll reads the days, so the hours point at them */
+  [data-screen="record"]:has(.rows) .side { grid-area: 2 / 1; }
+  [data-screen="record"] .rows { grid-area: 2 / 2 / 4 / 3; margin-top: 40px; }
+  [data-screen="record"] .notes { grid-area: 3 / 1; }
+  [data-screen="record"]:has(.rows) { grid-template-rows: auto auto 1fr; }
 }

@@ -41,11 +41,11 @@ function readAsk(x: unknown): Ask | null {
   const [who, index, print, at, name] = x as unknown[];
   return isHex(who, 20) && isPlace(index) && isHex(print, 32) && isPlace(at) && isName(name) ? { who, index, print, at, name } : null;
 }
-const packAnswer = (a: Answer) => [a.index, a.yes.name, a.yes.key, a.yes.sig];
+const packAnswer = (a: Answer) => [a.index, a.yes.name, a.yes.key, a.yes.sig, ...(a.yes.account ? [1] : [])];
 function readAnswer(x: unknown): Answer | null {
   if (!Array.isArray(x)) return null;
-  const [index, name, key, sig] = x as unknown[];
-  return isPlace(index) && isName(name) && isHex(key, 32) && isHex(sig, 64) ? { index, yes: { name, key, sig } } : null;
+  const [index, name, key, sig, account] = x as unknown[];
+  return isPlace(index) && isName(name) && isHex(key, 32) && isHex(sig, 64) ? { index, yes: { name, key, sig, ...(account === 1 ? { account: true as const } : {}) } } : null;
 }
 
 const json = (b: Uint8Array): unknown => { try { return JSON.parse(bytesToString(b)); } catch { return null; } };
