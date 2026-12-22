@@ -44,6 +44,7 @@ h1 { font: 700 var(--line)/1.35 var(--plain); }
 .panels .shade { fill: var(--ink); }
 .strip { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ground); border-top: var(--stroke) solid var(--ink); line-height: 1.125; text-align: center; }
 .panels button:has(.strip) svg, .panel:has(.strip) svg { inset: 0 auto auto 50%; width: 68%; height: 68%; translate: -50% 0; }
+.panels button:has(.strip) svg { width: 42%; height: 42%; }
 
 .main button, .rest button { padding-top: 4px; }
 

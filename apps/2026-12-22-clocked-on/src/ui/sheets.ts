@@ -15,24 +15,24 @@ const field = (name: string) => `<label class="field full"><span>Your name</span
 
 const fact = (label: string, value: string) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
 
-/** `known` is true when someone has backed her up before: then the question goes straight to that phone. */
-export async function askSheet(root: HTMLElement, book: Book, known: boolean): Promise<void> {
+/** `known` is whoever backed her up before: the question goes straight to that phone, and only if it can't does this open. */
+export async function askSheet(root: HTMLElement, book: Book, known: string | null): Promise<void> {
   const name = await book.name();
   if (known && name) {
     await book.ask(name);
     if (book.page.get().asked?.reached) return;
   }
-  const { box, closed } = sheet(root, "Ask a coworker", `
+  const { box, closed } = sheet(root, `Link for ${known ? esc(known) : "a coworker"}`, `
     ${field(name)}
-    <dl class="facts">${fact("They see", "Your name, this lunch, and the time of every line in your log")}${fact("Their yes", "Stays in your log for good, on a public test network called Paseo")}${fact("Cost", "Free")}</dl>
-    <p role="status"></p>
+    <dl class="facts">${fact("They see", "Your name, this lunch, and the times you log")}${fact("Their yes", "Locked in your log for good, on a public test network")}${fact("Cost", "Free")}</dl>
+    <p role="status">${known && name ? `That didn’t reach ${esc(known)}. Send this link instead.` : ""}</p>
     <button type="button" class="big" data-does="copy">Copy the link</button><button type="button" class="plain" data-close>Close</button>`);
   const input = box.querySelector("input")!, status = box.querySelector<HTMLElement>("[role=status]")!;
   box.querySelector<HTMLButtonElement>("[data-does=copy]")!.onclick = async () => {
     if (!input.value.trim()) { status.textContent = "Add your name first."; return input.focus(); }
     await book.ask(input.value.trim());
     const hash = book.page.get().asked?.hash;
-    status.textContent = hash && (await copy(itemUrl(hash))) ? "Copied. Send it to one coworker." : "The link didn’t copy. Try again.";
+    status.textContent = hash && (await copy(itemUrl(hash))) ? `Copied. Send it to ${known ?? "one coworker"}.` : "The link didn’t copy. Try again.";
   };
   return closed;
 }
@@ -43,16 +43,15 @@ export async function sendSheet(root: HTMLElement, book: Book, period: Period, a
   const { box, closed } = sheet(root, `Link to ${all.length} shifts`, `
     ${field(await book.name())}
     <dl class="facts">
-      ${fact("Who sees it", "Anyone with the link, nobody else")}
-      ${fact("Shifts", `${day(says, period.start, period.end)}, lunch or not`)}
-      ${fact("Kept", "About 2 weeks, on a public test network called Paseo")}
-      ${fact("Also shows", "The time of every line in your log, even new ones")}
+      ${fact("With the link", `Your name and every shift, ${day(says, period.start, period.end)}`)}
+      ${fact("Without it", "The times you log, now and later, but no name. The link shows they’re yours.")}
+      ${fact("Kept", "About 2 weeks, on a public test network")}
       ${fact("Cost", "Free")}
     </dl>
     <p class="final">You can’t take it back.</p>
     <p role="status"></p>
     <button type="button" class="big" data-does="link">Make the link</button>
-    <div class="pair"><button type="button" class="plain" data-does="file">Save as a file</button><button type="button" class="plain" data-close>Cancel</button></div>`);
+    <div class="pair"><button type="button" class="plain" data-does="file">Save a file instead</button><button type="button" class="plain" data-close>Cancel</button></div>`);
   const input = box.querySelector("input")!, status = box.querySelector<HTMLElement>("[role=status]")!;
   const big = box.querySelector<HTMLButtonElement>(".big")!;
   let hash: string | null = null; // the link, once it is made

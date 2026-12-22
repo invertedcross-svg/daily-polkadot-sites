@@ -63,7 +63,7 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
       const state = !shift ? "blank" : worked(shift) ? "worked" : shift.lunch ? "ate" : "waiting";
       const mark = state === "worked" ? WHOLE : state === "ate" ? CRUMBS : "";
       const isNow = i === now || (all.length === 0 && i === 0);
-      const strip = shift && late(shift) ? "late" : isNow && shift && state !== "worked" && state !== "ate" ? "today" : "";
+      const strip = shift && late(shift) ? "added late" : "";
       if (panel.dataset.state !== state || panel.dataset.strip !== strip) panel.innerHTML = mark + (strip ? `<span class="strip" data-content>${strip}</span>` : "");
       panel.dataset.state = state;
       panel.dataset.strip = strip;
@@ -84,7 +84,7 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     const lead: Kind = next ? "in" : can.includes("no-lunch") || sending ? "no-lunch" : "out";
     const over = next && book.d.sample && today;
     const does = problem?.what === "locked" ? "code" : problem?.what === "offline" ? "again" : over ? "restart" : lead;
-    main.textContent = does === "code" ? "Enter the code" : does === "again" ? (loading ? "Reconnecting…" : "Reconnect") : does === "restart" ? "Start over" : LABELS[lead];
+    main.textContent = does === "code" ? "Enter the password" : does === "again" ? (loading ? "Reconnecting…" : `Reconnect to ${lead === "in" ? "clock in" : lead === "out" ? "clock out" : "log lunch"}`) : does === "restart" ? "Start over" : LABELS[lead];
     main.dataset.does = does;
     main.disabled = quiet || (does === lead ? !ready || sending !== null || !can.includes(lead) : does === "again" && loading);
 
@@ -93,7 +93,7 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     const { asked } = book.page.get();
     const asking = !!lunch && lunch.kind === "no-lunch" && !today?.backed;
     const isAsked = asking && asked?.index === lunch.index && asked.reached;
-    left.textContent = !asking ? LABELS["got-lunch"] : isAsked ? `Asked ${first(asked.name)}` : who ? `Ask ${first(who)} to confirm` : "Ask a coworker";
+    left.textContent = !asking ? LABELS["got-lunch"] : isAsked ? `Asked ${first(asked.name)}` : who ? `Ask ${first(who)} to confirm` : "Link for a coworker";
     left.dataset.does = asking ? "ask" : "got-lunch";
     left.hidden = does === "again" || !(asking || can.includes("got-lunch"));
     right.textContent = LABELS.out;
@@ -107,6 +107,9 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     const side = get<HTMLButtonElement>(".also button");
     side.textContent = away ? "Open my log" : "Log a past lunch";
     side.dataset.go = away ? "find" : "late";
+    // Offered only when they can do something: a late lunch needs a signal, a pay stub needs shifts.
+    side.hidden = does === "again";
+    get("[data-go=payday]").hidden = all.length === 0;
 
     get(".week").innerHTML = seen.slice(-5).map((s) => `<li data-content><span>${says.weekday(s.at)}</span> <span>${esc(`${lunchOf(s, says)}${s.backed ? `. ${backedBy(s)}` : ""}`)}</span></li>`).join("");
   }
@@ -115,11 +118,11 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
   const first = (name: string | null) => (name ?? "").split(" ")[0]!;
 
   function line(today: Shift | undefined): string {
-    if (!today) return "Each square is a shift. Clock in to start today’s.";
+    if (!today) return "Each square is a shift.";
     if (book.page.get().sending !== null) return "Sending…";
     if (today.out) return `Out at ${data(says.time(today.out.at))}. Nobody can change that.`;
     if (!today.lunch) return "";
-    if (today.backed) return data(`${esc(today.backed.name)} backs you up.`);
+    if (today.backed) return data(`${esc(first(today.backed.name))} backs you up.`);
     if (late(today)) return data(`${lunchOf(today, says)}.`);
     if (worked(today)) return `No lunch at ${data(says.time(today.lunch.at))}.`;
     return `Got lunch at ${data(says.time(today.lunch.at))}.`;
@@ -159,7 +162,7 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     if (does === "code") return go("more");
     if (does === "again") return void book.load();
     looking = null;
-    if (does === "ask") return void askSheet(root, book, who !== null).then(draw);
+    if (does === "ask") return void askSheet(root, book, who === null ? null : first(who)).then(draw);
     landed = false;
     quiet = true;
     void book.write(does as Kind).finally(() => setTimeout(() => { quiet = false; draw(); }, 700));

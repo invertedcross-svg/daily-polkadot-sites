@@ -24,7 +24,7 @@ export async function showPayday(root: HTMLElement, book: Book, go: Go, open: Go
       <label class="field"><span>From</span><input type="date" name="start" value="${dateIn(period.start, zone)}" required></label>
       <label class="field"><span>To</span><input type="date" name="end" value="${dateIn(period.end - 1, zone)}" required></label>
       <label class="field"><span>Hours on the stub</span><input name="stub" inputmode="decimal" autocomplete="off" placeholder="80" value="${esc(stub)}"></label>
-      <label class="field"><span>Shift minus lunch</span><input name="paid" inputmode="decimal" autocomplete="off" value="${hours(paid)}"></label>
+      <label class="field"><span>Hours paid a shift</span><input name="paid" inputmode="decimal" autocomplete="off" value="${hours(paid)}"></label>
     </form>
     <div class="say"><p role="status"></p></div>
     <div class="main"><button type="button" data-does="send">Make a payroll link</button></div>`;

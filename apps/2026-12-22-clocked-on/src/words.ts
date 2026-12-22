@@ -76,7 +76,7 @@ export function failed(failure: Failure, sent: Sent, kind?: Kind): string {
 export function problem(p: Problem, says: Says): string {
   if (p.what === "unsent") return `${LABELS[p.kind]} at ${says.time(p.at)} didn’t send. Tap it again.`;
   if (p.what === "offline") return "No signal. This is what your phone last saw.";
-  if (p.what === "locked") return "This log is from your other phone. Its code opens it here.";
+  if (p.what === "locked") return "This log is from your other phone. Its password opens it here.";
   return failed(p.failure, p.sent, p.kind);
 }
 

@@ -22,10 +22,10 @@ Read `design/copy.md` first. It is one page.
 
 6. **Push, fetch, check** (on a laptop, `local.mjs`: `recipe/ref/environment.md`). `copy.md` and the copy rules in `tells.md` must both be clear. Each finding names its fix. Notes never block: leave one when the label is right. The exit check still fails here, on the missing `reviews/reader.md`: that is step 7.
 
-7. **Fresh reader.** Start a new agent with `recipe/prompts/reader.md` and the phone screenshots of every state, in order, and nothing else. Save its reply unedited as `reviews/reader.md`. Cut every word it lists as not needed. Fix every place where it guessed wrong about what a control does, by changing the control or its label, not by adding a sentence.
+7. **Fresh reader.** Start a new agent with `recipe/prompts/reader.md` and the phone screenshots of every state, in order, and nothing else. Save its reply unedited as `reviews/reader.md`. Cut every word it lists as not needed. Fix every place where it guessed wrong about what a control does, by changing the control or its label, not by adding a sentence. When its last line names more than three screens, your new labels are guesses too: take fresh screenshots, start one more new reader the same way and save its reply as `reviews/reader-2.md`. Fix what it still gets wrong. There is no third reader: stage 6 judges what is left. When a reader lists as unneeded a word that an earlier reviewer asked for, the job that word did must still be done, by position, weight or a mark: say in `LOG.md` how.
 
 ## Exit check
 
 `node tools/recipe/check.mjs apps/<dir> copy`
 
-It runs `copy` and the copy rules of `tells` with blocking on, and looks for the reader's reply in `reviews/reader.md`, ending in its `Unneeded:` line.
+It runs `copy` and the copy rules of `tells` with blocking on, and looks for the reader's reply in `reviews/reader.md`, ending in its `Unneeded:` line, and for `reviews/reader-2.md` when the first reader was unsure on more than three screens.

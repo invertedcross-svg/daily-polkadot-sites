@@ -1,6 +1,6 @@
 // Add a lunch she forgot: which day, about when, and whether she got it.
 
-import { shifts, worked, type Lunch } from "../domain/shifts.ts";
+import { shifts, type Lunch } from "../domain/shifts.ts";
 import type { Book } from "../state/book.ts";
 import type { Go } from "./go.ts";
 import { dateIn, midnight } from "../domain/days.ts";
@@ -25,8 +25,7 @@ export function showLate(root: HTMLElement, book: Book, go: Go): () => void {
   root.innerHTML = `
     ${header("Log a past lunch", sample, true)}
     <fieldset class="days" aria-label="Which day?">${days.map((d, i) => {
-      const s = of(d);
-      return `<label><input type="radio" name="day" value="${i}" ${free(d) ? "" : "disabled"} ${i === picked ? "checked" : ""} aria-label="${says.day(d)}"><span data-state="${s?.lunch ? (worked(s) ? "worked" : "ate") : "blank"}" data-content>${says.weekday(d)}</span></label>`;
+      return `<label><input type="radio" name="day" value="${i}" ${free(d) ? "" : "disabled"} ${i === picked ? "checked" : ""} aria-label="${says.day(d)}"><span data-content>${says.weekday(d)}</span></label>`;
     }).join("")}</fieldset>
     <label class="field full tall"><span>About when?</span><input type="time" name="time" value="12:30" required></label>
     <div class="say"><p role="status"></p></div>

@@ -74,6 +74,13 @@ const CAPABILITIES = ["contract", "signer", "statement-store", "bulletin", "host
 const SURFACES = ["notifications", "pocket", "payments", "contacts", "username", "trusted-products"];
 
 // Each stage returns rows: { ok, what, detail, note }
+/** How many screens the reader's last line names: "Wrong guesses: 2 (Ask Devon), 6 (Try again)" is 2. */
+export function wrongGuesses(reply) {
+  const line = (String(reply).replace(/[*`_]/g, "").match(/^Wrong guesses:(.*)$/im) ?? [])[1] ?? "";
+  if (/^\s*(none|0|no)\b/i.test(line)) return 0;
+  return (line.replace(/\([^)]*\)/g, "").match(/\d+/g) ?? []).length;
+}
+
 const stages = {};
 const row = (ok, what, detail = "") => ({ ok: !!ok, what, detail });
 const note = (what, detail = "") => ({ ok: true, note: true, what, detail });
@@ -305,6 +312,12 @@ stages.copy = () => {
   void results;
   const reader = read(A("reviews", "reader.md")) ?? "";
   rows.push(row(/^Unneeded:/im.test(reader.replace(/[*`_]/g, "")) && words(reader) >= 30, "reviews/reader.md holds the fresh reader's reply, with its \"Unneeded:\" line", reader ? `${words(reader)} words` : "missing: recipe/5-copy.md step 7"));
+  // Relabeled controls are guesses until someone new reads them: over three wrong guesses asks for a second reader.
+  const guesses = wrongGuesses(reader);
+  if (guesses > 3) {
+    const second = read(A("reviews", "reader-2.md")) ?? "";
+    rows.push(row(/^Unneeded:/im.test(second.replace(/[*`_]/g, "")) && words(second) >= 30, `the first reader was unsure on ${guesses} screens, so a second fresh reader read the fixed screens (reviews/reader-2.md)`, second ? `${words(second)} words, unsure on ${wrongGuesses(second)}` : "missing: recipe/5-copy.md step 7"));
+  }
   return rows;
 };
 

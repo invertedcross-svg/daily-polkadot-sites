@@ -84,7 +84,7 @@ export function makeScript(d: Desk): Script {
 
   async function writeLine(contract: Contract, kind: Kind, about: number | null): Promise<Reply> {
     const { l, yes, all, now } = await view(contract);
-    if (l.shut > 0 && l.lines.length === 0) return { say: "This log is from your other phone. Open Clocked On to enter its code." };
+    if (l.shut > 0 && l.lines.length === 0) return { say: "This log is from your other phone. Open Clocked On to enter its password." };
     if (about !== null ? !canAdd(l.lines, about, now) : !open(all, now).includes(kind)) {
       return { say: about !== null && about > now ? "That’s still to come. Say an earlier time." : about !== null ? "That day already has its lunch." : kind === "in" ? "You’re already in." : current(all, now) ? "Lunch is already logged." : "You’re not in yet. Say “in” first." };
     }
@@ -132,7 +132,7 @@ export function makeScript(d: Desk): Script {
         events.push({ key: `ask ${question.ask.print}`, text, catchUp: true, notify: `Clocked On: ${question.ask.name} wants you to back up a lunch.` });
       }
       const options: Option[] = [
-        ...(question ? [{ id: "yes", title: "Yes, I saw it" }, { id: "pass", title: "Don’t answer" }] : []),
+        ...(question ? [{ id: "yes", title: "Yes, I saw it" }, { id: "pass", title: "Say nothing" }] : []),
         ...(l.shut > 0 && l.lines.length === 0 ? [] : open(all, now).map((k) => ({ id: k, title: { in: "In", out: "Out", "no-lunch": "No lunch", "got-lunch": "Got lunch" }[k] }))),
         ...(shift && worked(shift) && !shift.backed && pair?.name && asked?.index !== shift.lunch!.index ? [{ id: "ask", title: `Ask ${first(pair.name)}` }] : []),
         ...(all.length ? [{ id: "payday", title: "Check a pay stub" }] : []),

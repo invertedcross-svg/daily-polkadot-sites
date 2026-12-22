@@ -17,7 +17,7 @@ export async function showAsk(root: HTMLElement, book: Book, go: Go, i: Incoming
     <label class="field full"><span>Your name</span><input name="name" autocomplete="name" maxlength="28" value="${esc(name)}"></label>
     <div class="say"><p role="status">You can’t undo this. Payroll may see your name.</p></div>
     <div class="main"><button type="button" data-does="yes">Yes, I saw it</button></div>
-    <div class="rest"><button type="button" data-does="pass">Don’t answer</button></div>`;
+    <div class="rest"><button type="button" data-does="pass">Say nothing</button></div>`;
   const status = root.querySelector<HTMLElement>("[role=status]")!;
   const input = root.querySelector("input")!;
   const [yes, pass] = [...root.querySelectorAll<HTMLButtonElement>(".main button, .rest button")] as [HTMLButtonElement, HTMLButtonElement];
