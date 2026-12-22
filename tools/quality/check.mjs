@@ -28,6 +28,13 @@ const cfgPath = path.join(appDir, "quality.json");
 const cfg = fs.existsSync(cfgPath) ? JSON.parse(fs.readFileSync(cfgPath, "utf8")) : { states: [{ name: "start", hash: "" }] };
 // The same reader on every machine: a laptop set to British dates showed 30/11/2026 in a product
 // written for the United States (22 Dec 2026). quality.json may give "locale" and "timezone".
+// QUALITY_ONLY=start,payday shoots just those states (local.mjs --only): a quick look after a fix.
+if (process.env.QUALITY_ONLY) {
+  const want = process.env.QUALITY_ONLY.split(",").map((s) => s.trim());
+  const missing = want.filter((w) => !cfg.states.some((s) => s.name === w));
+  if (missing.length) { console.error(`No state named ${missing.join(", ")} in quality.json. States: ${cfg.states.map((s) => s.name).join(", ")}`); process.exit(2); }
+  cfg.states = cfg.states.filter((s) => want.includes(s.name));
+}
 const place = { locale: cfg.locale ?? "en-US", ...(cfg.timezone ? { timezoneId: cfg.timezone } : {}) };
 const sizes = [
   { name: "phone", width: 390, height: 844, isMobile: true, hasTouch: true },
@@ -243,10 +250,25 @@ if (motionStates.length) {
     else await page.waitForFunction(() => document.documentElement.classList.contains("ready"), null, { timeout: 4000 }).catch(() => undefined);
     // A moment that follows a tap: press the state's clicks, and start the clock at the last one,
     // so the frames show what the tap sets off. With no clicks the frames show the screen arriving.
+    // Where every control sits at each frame. A control that moves and comes back is the layout
+    // jumping under the person's thumb: a critic saw the bottom links move 56 px and return while a
+    // line was sending, and no check did (22 Dec 2026).
+    const places = () => {
+      const out = {};
+      for (const el of document.querySelectorAll("button, a[href], input, select, textarea, [role=button]")) {
+        const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+        if (r.width < 2 || r.height < 2 || cs.visibility === "hidden" || el.closest("[aria-hidden=true]")) continue;
+        const key = `${el.tagName.toLowerCase()} "${(el.innerText || el.getAttribute("aria-label") || el.getAttribute("name") || el.type || "").replace(/\s+/g, " ").trim().slice(0, 30)}"`;
+        if (!(key in out)) out[key] = [Math.round(r.left), Math.round(r.top)];
+      }
+      return out;
+    };
+    let before = null;
     const clicks = st.clicks ?? [];
     if (clicks.length) {
       await page.waitForTimeout(st.wait ?? 400);
       for (const [i, sel] of clicks.entries()) {
+        if (i === clicks.length - 1) before = await page.evaluate(places).catch(() => null);
         await page.locator(sel).first().click({ timeout: 5000, noWaitAfter: true }).catch((e) => console.warn(`motion ${st.name}: click ${sel}: ${e.message.split("\n")[0]}`));
         if (i < clicks.length - 1) await page.waitForTimeout(250);
       }
@@ -255,16 +277,25 @@ if (motionStates.length) {
     // what is animating at that moment, for the motion tells
     let animations = [];
     try { animations = await probeMotion(page); } catch (e) { console.warn(`motion probe ${st.name}: ${String(e).slice(0, 200)}`); }
-    const frames = [];
+    const frames = [], where = [];
     for (const t of FRAMES) {
       const wait = t - (Date.now() - t0);
       if (wait > 0) await page.waitForTimeout(wait);
       frames.push(await page.screenshot({ path: path.join(outDir, `motion-${st.name}-${String(t).padStart(4, "0")}ms.png`) }));
+      where.push(await page.evaluate(places).catch(() => ({})));
+    }
+    const jumps = [];
+    // Measured from just before the tap: a control that is in the same place when the moment is over.
+    for (const [key, at] of Object.entries(before ?? {})) {
+      const end = where.at(-1)[key];
+      if (!end || Math.abs(end[0] - at[0]) > 2 || Math.abs(end[1] - at[1]) > 2) continue; // gone, or moved for good
+      const far = Math.max(...where.map((w) => (w[key] ? Math.hypot(w[key][0] - at[0], w[key][1] - at[1]) : 0)));
+      if (far > 8) jumps.push({ on: key, px: Math.round(far) });
     }
     const started = await page.evaluate(() => window.__started ?? []).catch(() => []);
     const still = frames.every((f) => f.equals(frames[0]));
     fs.mkdirSync(path.join(outDir, "dom"), { recursive: true });
-    fs.writeFileSync(path.join(outDir, "dom", `motion-${st.name}.json`), JSON.stringify({ state: st.name, animations, started, still }));
+    fs.writeFileSync(path.join(outDir, "dom", `motion-${st.name}.json`), JSON.stringify({ state: st.name, animations, started, still, jumps }));
     await page.close();
   }
   await ctx.close();

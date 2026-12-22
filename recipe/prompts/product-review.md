@@ -1,6 +1,6 @@
 # Product review
 
-Give the reviewer: this prompt; the preview link if it can open links; phone screenshots of every state; `PRODUCT.md` sections "Person", "Problem", "Today" and "Scenario"; any capture from inside the Polkadot app; and `recipe/prompts/owner.md`.
+Give the reviewer: this prompt; the preview link if it can open links; phone screenshots of every state; `PRODUCT.md` sections "Person", "Problem", "Today" and "Scenario"; `chat-transcript.md` (the chat played on the sample by the product's own code, which is not a capture); any capture from inside the Polkadot app; and `recipe/prompts/owner.md`.
 
 ```
 You are reviewing a finished small web product that runs inside the Polkadot mobile app. You did
@@ -16,8 +16,9 @@ Answer in plain words:
 3. The other people: does the product show what others did, and does it matter that they are there?
 4. The chain: name one thing the person gets because this runs on Polkadot that a normal web app
    could not give them. Is it visible to them in plain words?
-5. The app: can the core action be done from the product's chat room? Is there a capture that
-   shows it? If there is none, say "no proof".
+5. The app: can the core action be done from the product's chat room? Read the chat transcript:
+   is it a conversation a person would have? Is there a capture that shows it inside the app? If
+   there is none, say "no proof".
 6. Next week: what brings the person back?
 
 Toy tests. Answer yes or no to each, with one sentence. Any "yes" is a hard fail.

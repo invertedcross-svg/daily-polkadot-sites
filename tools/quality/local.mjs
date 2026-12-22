@@ -2,7 +2,9 @@
 // page probe, then every lint script that exists. Needs a browser that Playwright can drive, so it
 // is for a laptop; the cloud builder gets the same output from the "Quality checks" workflow and
 // the shots/<app> branch.
-// Usage: node tools/quality/local.mjs apps/<dir> [--no-build] [--out <dir>]
+// Usage: node tools/quality/local.mjs apps/<dir> [--no-build] [--out <dir>] [--only <state,state>]
+// --only shoots just those states into <out>/only/, runs no design checks and leaves the full
+// results alone: a look after a fix in under a minute. The full pass is still the one that counts.
 import fs from "node:fs";
 import path from "node:path";
 import net from "node:net";
@@ -12,9 +14,10 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const appDir = args.find((a) => !a.startsWith("--"));
-if (!appDir || !fs.existsSync(path.join(appDir, "package.json"))) { console.error("Usage: local.mjs apps/<dir> [--no-build] [--out <dir>]"); process.exit(2); }
+if (!appDir || !fs.existsSync(path.join(appDir, "package.json"))) { console.error("Usage: local.mjs apps/<dir> [--no-build] [--out <dir>] [--only <state,state>]"); process.exit(2); }
 const flag = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
-const outDir = path.resolve(flag("--out") ?? path.join(appDir, ".quality"));
+const only = flag("--only");
+const outDir = path.resolve(flag("--out") ?? path.join(appDir, ".quality"), only ? "only" : "");
 const run = (cmd, argv, cwd) => { const r = spawnSync(cmd, argv, { cwd, stdio: "inherit" }); if (r.status !== 0) { console.error(`${cmd} ${argv.join(" ")} failed in ${cwd}`); process.exit(r.status ?? 1); } };
 
 if (!fs.existsSync(path.join(here, "node_modules"))) run("npm", ["install", "--no-audit", "--no-fund"], here);
@@ -32,9 +35,10 @@ for (let i = 0; i < 40 && !up; i++) { await new Promise((r) => setTimeout(r, 250
 if (!up) { console.error("vite preview did not start"); process.exit(1); }
 
 fs.rmSync(outDir, { recursive: true, force: true });
-const check = spawnSync("node", [path.join(here, "check.mjs"), `http://localhost:${port}`, appDir, outDir], { stdio: "inherit" });
+const check = spawnSync("node", [path.join(here, "check.mjs"), `http://localhost:${port}`, appDir, outDir], { stdio: "inherit", env: { ...process.env, ...(only ? { QUALITY_ONLY: only } : {}) } });
 stop();
 let failed = check.status !== 0;
+if (only) { console.log(`\nOnly ${only}: screenshots in ${outDir}. No design checks ran.`); process.exit(failed ? 1 : 0); }
 for (const lint of ["tells.mjs", "copy.mjs", "type.mjs", "sameness.mjs"]) {
   const file = path.join(here, lint);
   if (!fs.existsSync(file)) continue;
@@ -42,5 +46,8 @@ for (const lint of ["tells.mjs", "copy.mjs", "type.mjs", "sameness.mjs"]) {
   if (r.status !== 0) failed = true;
 }
 if (fs.existsSync(path.join(here, "contact.mjs"))) spawnSync("node", [path.join(here, "contact.mjs"), appDir, outDir], { stdio: "inherit" });
+spawnSync("node", [path.join(here, "..", "recipe", "inputs.mjs"), appDir, outDir], { stdio: "inherit" });
+// The chat played on the fakes by the product's own worker code, when the app has the script.
+spawnSync("npm", ["run", "chat-sample", "--if-present", "--", path.join(outDir, "chat-transcript.md")], { cwd: appDir, stdio: "inherit" });
 console.log(`\nOutput in ${outDir}`);
 process.exit(failed ? 1 : 0);

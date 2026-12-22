@@ -25,6 +25,8 @@ Names belong to the deploy tool's shared testnet account unless someone signs in
 |---|---|
 | One statement per account per channel; a new one replaces the old. At least one topic each | from docs |
 | Bulletin content lasts about two weeks. Keep anything permanent in a contract, and plan to upload again: renewing from a product is unclear | from docs |
+| A page can ask the app to sign plain bytes with the product's account (`signer.signBytes`, `signRaw` underneath, which wraps them in `<Bytes>`). What the person sees, and whether a refusal comes back as an error, is not known: treat no answer as a no after 90 s | from the SDK's type files; unproven on a phone |
+| The test network can be reset, and then every contract and log is gone. A product that checks a saved file against the chain must tell "the network has nothing" apart from "this file was changed" | from docs; found the hard way, 22 Dec 2026 |
 | Data is at most 512 bytes per statement in the SDK. Small allowance per account: signals, not storage | from the SDK source |
 | The app signs statements with the product's allowance key, not the person's contract account. Put the account in the payload. A signer equal to it is verified; otherwise pin the first signer heard for that account (`apps/2026-12-16-fair-shake/src/domain/rollcall.ts`), or store the statement key in the contract | from the SDK source (15 Dec 2026), untested on a phone |
 

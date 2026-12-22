@@ -37,5 +37,6 @@ for (const lint of ["sameness", "tells", "type", "copy"]) {
   const md = path.join(out, "lint", `${lint}.md`);
   if (fs.existsSync(md)) console.log(`  ${lint}: ${fs.readFileSync(md, "utf8").split("\n").filter((l) => l.trim()).slice(0, 2).join(" ").replace(/[#*]/g, "").trim().slice(0, 200)}`);
 }
+sh(process.execPath, [path.join(ROOT, "tools", "recipe", "inputs.mjs"), appDir, out]);
 const shots = fs.readdirSync(out).filter((f) => f.endsWith(".png"));
 console.log(`\n${shots.length} screenshots in ${path.relative(ROOT, out)}/. Look at the phone ones first, then read ${path.relative(ROOT, out)}/report.md and lint/*.md.`);

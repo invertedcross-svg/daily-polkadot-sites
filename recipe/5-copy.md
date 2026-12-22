@@ -16,7 +16,7 @@ Read `design/copy.md` first. It is one page.
    - Where a control still needs a sentence, change the control: a better label, a visible example, a default that is already right.
    - Numbers, names and times instead of adjectives.
 
-4. **Write the chat.** The worker's messages follow the same voice and the 300-word budget for the whole chat. Read `lint/chat.md` from top to bottom as the conversation it is.
+4. **Write the chat.** The worker's messages follow the same voice and the 300-word budget for the whole chat. Read `.quality/chat-transcript.md`, the conversation as it plays, and `lint/chat.md` for the lines the sample never reaches.
 
 5. **Write the hard strings**: every error says what happened and what to do next, in 16 words or fewer. Every empty state says what will appear here and offers the first action. The review step before signing says what will happen, what it costs and whether it can be undone: write those facts as short labeled rows ("Who sees it: anyone with the link"), which pass where sentences under a field read as helper text. A screen made for a second person (the one who gets the link) says in one plain sentence why they can believe it and how they can check: they did not choose this product and owe it no trust. When a sheet or an error in `lint/unseen.md` matters, add a state for it in `quality.json` so step 7's reader sees it.
 

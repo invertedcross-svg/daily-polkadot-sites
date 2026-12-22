@@ -15,7 +15,7 @@ Start a new agent with `recipe/prompts/design-critic.md` and:
 - phone and desktop screenshots of every state (light, and dark if `schemes` is `"two"`);
 - the motion filmstrips (`.quality/motion-*.png`);
 - `.quality/contact.png`, the first screen beside the nearest and newest earlier builds;
-- the rows of `design/tells.md` that only a person can judge, saved to a file: `grep "| critic |" design/tells.md > apps/<dir>/.quality/critic-rows.md`.
+- `.quality/critic-rows.md`: the rows of `design/tells.md` that only a person can judge. The fetch writes it each time.
 
 Save its reply unedited as `reviews/design.md`. For round two and three, name the files `design-2.md`, `design-3.md`.
 
@@ -24,7 +24,8 @@ Save its reply unedited as `reviews/design.md`. For round two and three, name th
 Start a second new agent with `recipe/prompts/product-review.md` and:
 - `recipe/prompts/owner.md`;
 - the preview link with `#demo=<first state>`, if it can open it, and the phone screenshots of every state. Tell it that the bare address is the real product with nothing in it yet;
-- `PRODUCT.md` sections "Person", "Problem", "Today" and "Scenario" only;
+- `.quality/product-sections.md`: `PRODUCT.md`'s "Person", "Problem", "Today" and "Scenario" and nothing else. The fetch writes it each time;
+- `.quality/chat-transcript.md`, the chat played on the sample by the product's own worker code. Tell it this is not a capture;
 - the capture from inside the Polkadot app, when one exists (`proof/`).
 
 Save its reply unedited as `reviews/product.md` (then `product-2.md`, `product-3.md`).
@@ -34,6 +35,7 @@ Save its reply unedited as `reviews/product.md` (then `product-2.md`, `product-3
 - A verdict is `pass` when every score is 4 or more and no hard fail is named.
 - On `rework`, fix what the reviewer names. Fix the thing, not its description: a reviewer who could not tell what the product is for needs a clearer first screen, not a sentence.
 - Three rounds each at most. Each round is a new agent with the same prompt and fresh screenshots. Do not tell it what changed.
+- A fix may add a state, or change the sample story so a screen shows what the reviewer could not see (a coworker's yes inside the pay period). It may not change `PRODUCT.md`'s person, problem or scenario to fit the product. When a fix costs words, cut them elsewhere: the budgets still hold.
 - If a reviewer says the first screen is close to an earlier build, treat it as a `sameness` block: back to stage 2 step 5 for the next dealt direction, with the veto reason `sameness: <the build it named>`, then stages 3 to 5 again for the screens that change.
 - After three rounds without `pass`, stop. The product ships for review with the failing scores at the top of the report.
 

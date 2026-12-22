@@ -27,7 +27,7 @@ button, input, select, textarea { font: inherit; }
 
 - Running text at 14 to 23 px: 0. `body-tracking`
 - Caps and small caps below 24 px: 0.05 to 0.12em. Above 48 px: 0.03em at most. `caps-tracking`
-- Large mixed case: -0.01em at 28 px, -0.02em at 40 px, -0.03em above 80 px. Never positive at 40 px and up. `display-tracking`
+- Large mixed case: -0.01em at 28 px, -0.02em at 40 px, -0.03em above 80 px. Never positive at 40 px and up. The exception is a heavy face drawn tight (weight 800 and up: comic, poster, compressed): look at its largest setting at twice the size and, where two letters fuse, open it up to +0.05em at most. `display-tracking`
 - Stop at -0.045em. Below -0.06em letters touch. `tight-tracking`
 - Under 14 px: 0 to 0.03em, never negative. `small-tracking`
 - Script, blackletter and pixel faces: 0. Tracking breaks the joins and the grid. `script-tracking`

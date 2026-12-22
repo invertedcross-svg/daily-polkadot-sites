@@ -193,7 +193,7 @@ export function checkDump(d, L, home) {
         if (b.fs < 24 && (b.ls < L["caps-tracking-min"] || b.ls > L["caps-tracking-max"])) hit("caps-tracking", b, r3(b.ls), `${L["caps-tracking-min"]} to ${L["caps-tracking-max"]}em`);
         if (b.fs >= 48 && b.ls > L["caps-tracking-large"]) hit("caps-tracking", b, `${r3(b.ls)} at ${b.fs} px`, `${L["caps-tracking-large"]}em at most`);
       } else {
-        if (b.fs >= L["display-size"] && b.ls > L["display-tracking"]) hit("display-tracking", b, `${r3(b.ls)} at ${b.fs} px`, "0 or less");
+        if (b.fs >= L["display-size"] && b.ls > (b.fw >= 800 ? 0.05 : L["display-tracking"])) hit("display-tracking", b, `${r3(b.ls)} at ${b.fs} px`, "0 or less");
         if (b.ls < L["tight-tracking"] && letters(b.t).length > 1) hit("tight-tracking", b, r3(b.ls), `${L["tight-tracking"]}em at least`, b.ls / L["tight-tracking"]);
         if (b.fs < L["small-size"] && b.ls < -0.002) hit("small-tracking", b, `${r3(b.ls)} at ${b.fs} px`, "0 to 0.03em");
         if (long && b.fs < 24 && b.fs >= L["small-size"] && Math.abs(b.ls) > L["body-tracking"]) hit("body-tracking", b, r3(b.ls), `${L["body-tracking"]}em either way`);

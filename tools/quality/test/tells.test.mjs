@@ -89,6 +89,8 @@ test("M11 fires on an animation too short to see, M12 on a motion state that sta
   assert.ok(ids(run(screen(), { motion: [dump({ still: true })] })).has("M12"));
   assert.ok(!ids(run(screen(), { motion: [dump({ still: true })], contract: { axes: { motion: "cut" } } })).has("M12"));
   assert.ok(!ids(run(screen(), { motion: [{ state: "home", animations: [] }] })).has("M12"), "older dumps carry no frames flag");
+  assert.ok(ids(run(screen(), { motion: [dump({ jumps: [{ on: 'a "More"', px: 56 }] })] })).has("M13"));
+  assert.ok(!ids(run(screen(), { motion: [dump({ jumps: [] })] })).has("M13"));
 });
 test("lineTells finds the copy rules one line can break", async () => {
   const { lineTells } = await import("../tells.mjs");

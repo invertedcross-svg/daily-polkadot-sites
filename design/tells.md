@@ -137,6 +137,7 @@ A choice made in `direction.json` is not counted, except R1 and R2. Excuse a rea
 | M10 | No reduced-motion rule | `prefers-reduced-motion` swaps movement for an instant change | script |
 | M11 | An animation too short to see (under 40 ms) | At least 80 ms. A script that reads a time from CSS parses both `ms` and `s`: the build rewrites `100ms` as `.1s` | script, block |
 | M12 | The state marked `motion` does not move: its six frames are identical | The moment plays in the built page. Waived for the `instant` and `cut` personalities | script, block |
+| M13 | A control moves and comes back while the core moment plays | Keep the space of anything that hides for a moment, so nothing under the thumb moves | script, block |
 
 After removing motion, check that each tool still has one state change that visibly answers a tap.
 

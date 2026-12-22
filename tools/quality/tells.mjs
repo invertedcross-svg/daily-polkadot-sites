@@ -112,6 +112,7 @@ export const RULES = {
   M09: ["count", "loop", "Endless decorative animation", "Stop it. Start movement from a tap or a state change."],
   M11: ["block", "states", "Animation too short to see", "Give it at least 80 ms. If a script reads the time from CSS, parse both ms and s: the build rewrites 100ms as .1s."],
   M12: ["block", "states", "The core moment does not move", "Nothing changed in two seconds of frames. Make the state marked motion play its moment in the built page, or pick the instant or cut personality and mark no state as motion."],
+  M13: ["block", "states", "The layout jumps during the core moment", "A control moved and came back while the moment played. Keep the space of anything that hides for a moment (visibility, not display), so nothing under the thumb moves."],
   M10: ["count", "states", "No reduced-motion handling", "Add a prefers-reduced-motion rule that swaps movement for an instant change."],
 
   I01: ["count", "mock", "Mock of the product drawn inside the page", "Embed the live component and let people use it there."],
@@ -736,6 +737,8 @@ function motionRules(m) {
   const blink = (m.started ?? []).find((a) => a.ms > 0 && a.ms < 40);
   if (blink) add("M11", blink, `${blink.kind} runs for ${Math.round(blink.ms * 100) / 100}ms`);
   if (m.still) add("M12", { on: "page" }, "six frames over two seconds are identical");
+  const jump = [...(m.jumps ?? [])].sort((a, b) => b.px - a.px)[0];
+  if (jump) add("M13", { on: jump.on }, `${jump.on} moved ${jump.px}px and came back${m.jumps.length > 1 ? `, with ${m.jumps.length - 1} more` : ""}`);
   return out;
 }
 
@@ -830,7 +833,7 @@ function main(argv) {
   }
   const src = readSource(appDir), quality = json(path.join(appDir, "quality.json")) ?? {}, contract = json(path.join(appDir, "direction.json"));
   if (!dumps.length) skipped.push("screen rules (no page dumps)");
-  if (!motion.length) skipped.push("motion rules M01, M09, M11 and M12 (no motion dumps)");
+  if (!motion.length) skipped.push("motion rules M01, M09 and M11 to M13 (no motion dumps)");
   if (!src.present) skipped.push("source rules (no src or index.html)");
   if (!fs.existsSync(path.join(appDir, "dist"))) skipped.push("built HTML (no dist)");
   const r = lint({ dumps, motion, src, contract, quality });
