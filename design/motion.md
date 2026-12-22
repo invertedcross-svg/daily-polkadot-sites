@@ -10,7 +10,7 @@ The draw deals one motion personality with each direction. This file says what e
 4. **One signature moment.** The core action finishing (the seal, the payment, the result) is the one sequence designed in full: what moves, in what order, for how long. At most 900 ms, and a tap skips it. Mark its state `"motion": true` in `quality.json` so CI films it.
 5. **Reduced motion.** Under `prefers-reduced-motion: reduce` every movement becomes an instant swap or a fade of 150 ms or less, and anything continuous stops on a composed frame. CI takes its screenshots in this mode.
 6. **Cheap properties.** Animate `transform`, `opacity` and `clip-path`. Move layout with view transitions, not by animating width, height or margins.
-7. **Name what you animate.** `transition: transform 180ms`, never `transition: all`. Durations and curves live in the tokens file, at most four of each.
+7. **Name what you animate.** `transition: transform 180ms`, never `transition: all`. Durations and curves live in the tokens file, at most four of each. A script that reads one back with `getComputedStyle` parses both `ms` and `s`: the build rewrites `100ms` as `.1s`, and an animation that ran for a tenth of a millisecond once passed every check. Tells M11 and M12 now fail it.
 8. **Use the platform first.** View transitions for a change of screen or state, `@starting-style` for things that enter, `linear()` for springs, the Web Animations API for anything interrupted or reversed. Motion mini (3.3 kB) when a spring must keep its speed through an interruption. `design/mediums.md` lists the floor for each.
 
 ## The seven personalities

@@ -8,7 +8,8 @@
 // a 2x phone screenshot of its first screen (hero-<state>.png), with "heroScroll": a selector to
 // scroll to first, "heroHide": selectors to hide for the shot, and "heroSchemes": ["light", "dark"]
 // for a dark version too (hero-<state>-dark.png). A top-level "timezone" (an IANA name) sets the
-// browser's time zone, so a form that reads the reader's zone shows the one the sample lives in.
+// browser's time zone, so a form that reads the reader's zone shows the one the sample lives in,
+// and "locale" (default en-US) its language and date order.
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -25,6 +26,9 @@ if (!base || !appDir || !outDir) { console.error("Usage: check.mjs <base-url> <a
 fs.mkdirSync(outDir, { recursive: true });
 const cfgPath = path.join(appDir, "quality.json");
 const cfg = fs.existsSync(cfgPath) ? JSON.parse(fs.readFileSync(cfgPath, "utf8")) : { states: [{ name: "start", hash: "" }] };
+// The same reader on every machine: a laptop set to British dates showed 30/11/2026 in a product
+// written for the United States (22 Dec 2026). quality.json may give "locale" and "timezone".
+const place = { locale: cfg.locale ?? "en-US", ...(cfg.timezone ? { timezoneId: cfg.timezone } : {}) };
 const sizes = [
   { name: "phone", width: 390, height: 844, isMobile: true, hasTouch: true },
   { name: "desktop", width: 1280, height: 800, isMobile: false, hasTouch: false },
@@ -95,12 +99,46 @@ const cutText = () => {
     const over = el.scrollWidth - el.clientWidth;
     if (over > 1) out.push(`${name(el)} "${el.textContent.trim().slice(0, 30)}": text is ${over}px wider than its box`);
   }
-  return out.slice(0, 5);
+  // A field that cuts what is typed in it. Found by eye on a desktop, 22 Dec 2026: a name field
+  // 44 px wide passed every check.
+  const shown = (el) => { const cs = getComputedStyle(el); const r = el.getBoundingClientRect(); return cs.display !== "none" && cs.visibility !== "hidden" && Number(cs.opacity) > 0 && r.width > 1 && r.height > 1; };
+  const controls = [...document.body.querySelectorAll("input, textarea, select, button")].filter((el) => shown(el) && !["hidden", "checkbox", "radio", "range", "color", "file"].includes(el.type));
+  for (const el of controls) {
+    if (!/^(INPUT|TEXTAREA)$/.test(el.tagName) || !el.value) continue;
+    const over = el.scrollWidth - el.clientWidth;
+    if (over > 1 && el.tagName === "INPUT") out.push(`${name(el)} "${el.value.slice(0, 30)}": the field is ${over}px too narrow for what is in it`);
+  }
+  // Words drawn on top of a field or a button they are not part of.
+  const boxes = controls.map((el) => [el, el.getBoundingClientRect()]);
+  // the element in front at a point; undefined below the fold, where nothing can be asked
+  const at = (x, y) => (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight ? undefined : document.elementFromPoint(x, y));
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let n = walker.nextNode(); n && out.length < 8; n = walker.nextNode()) {
+    const words = n.textContent.trim();
+    if (!/\w{3}/.test(words) || !n.parentElement || !shown(n.parentElement)) continue;
+    if (n.parentElement.closest("input, textarea, select, button, [aria-hidden=true]")) continue;
+    range.selectNodeContents(n);
+    for (const r of range.getClientRects()) {
+      const hit = boxes.find(([el, b]) => !el.contains(n) && !n.parentElement.contains(el) && Math.min(r.right, b.right) - Math.max(r.left, b.left) > 3 && Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top) > 3);
+      if (!hit) continue;
+      // Both must be in view at once: a sheet's words lie over the page's fields without touching them.
+      const [el, b] = hit;
+      const x = (Math.max(r.left, b.left) + Math.min(r.right, b.right)) / 2, y = (Math.max(r.top, b.top) + Math.min(r.bottom, b.bottom)) / 2;
+      const top = at(x, y);
+      if (top !== undefined && !(top && n.parentElement.contains(top))) continue;
+      const corners = [[b.left + 3, b.top + 3], [b.right - 3, b.top + 3], [b.left + 3, b.bottom - 3], [b.right - 3, b.bottom - 3], [(b.left + b.right) / 2, (b.top + b.bottom) / 2]].map(([px, py]) => at(px, py));
+      if (!corners.some((c) => c === undefined || (c && el.contains(c)))) continue;
+      out.push(`"${words.slice(0, 30)}" is drawn on top of ${name(el)}`);
+      break;
+    }
+  }
+  return [...new Set(out)].slice(0, 6);
 };
 
 for (const size of sizes) {
   for (const scheme of schemes) {
-    const ctx = await browser.newContext({ ...(cfg.timezone ? { timezoneId: cfg.timezone } : {}), viewport: { width: size.width, height: size.height }, isMobile: size.isMobile, hasTouch: size.hasTouch, colorScheme: scheme, reducedMotion: "reduce", deviceScaleFactor: 1 });
+    const ctx = await browser.newContext({ ...place, viewport: { width: size.width, height: size.height }, isMobile: size.isMobile, hasTouch: size.hasTouch, colorScheme: scheme, reducedMotion: "reduce", deviceScaleFactor: 1 });
     for (const st of cfg.states) {
       const page = await ctx.newPage();
       const errors = [];
@@ -130,7 +168,9 @@ for (const size of sizes) {
       // straddle the left or right edge, outside any sideways-scrolling container. Elements wholly
       // off screen (skip links, closed drawers) and fixed ones are left alone.
       const wide = await page.evaluate(pastEdge);
+      const cut = await page.evaluate(cutText).catch(() => []);
       if (wide.length) errors.push(...wide.map((w) => `past the screen edge: ${w}`));
+      errors.push(...cut);
       const file = `${st.name}-${size.name}-${scheme}.png`;
       await page.screenshot({ path: path.join(outDir, file), fullPage: true });
       // The page as data (probe.mjs), for the lint scripts: tells, copy, type and sameness.
@@ -169,7 +209,31 @@ for (const size of sizes) {
 const FRAMES = [0, 150, 300, 600, 1200, 2000];
 const motionStates = cfg.states.filter((s) => s.motion);
 if (motionStates.length) {
-  const ctx = await browser.newContext({ ...(cfg.timezone ? { timezoneId: cfg.timezone } : {}), viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: "light", reducedMotion: "no-preference", deviceScaleFactor: 1 });
+  const ctx = await browser.newContext({ ...place, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: "light", reducedMotion: "no-preference", deviceScaleFactor: 1 });
+  // Every animation that starts, with its length. One that ran for 0.3 ms (a script read "0.1s" as
+  // 0.1 ms) was over before any frame or probe saw it, and passed every check (22 Dec 2026).
+  await ctx.addInitScript(() => {
+    const log = (window.__started = []);
+    const name = (el) => !el || !el.tagName ? "" : el.tagName.toLowerCase() + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : "");
+    const ms = (t) => (/ms$/.test(t) ? parseFloat(t) : parseFloat(t) * 1000) || 0;
+    const list = (v) => String(v).split(",").map((x) => x.trim());
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (...args) {
+      const a = animate.apply(this, args);
+      try { log.push({ on: name(this), kind: "Animation", name: null, ms: Number(a.effect.getTiming().duration) || 0 }); } catch { /* no timing */ }
+      return a;
+    };
+    document.addEventListener("animationstart", (e) => {
+      const cs = getComputedStyle(e.target), names = list(cs.animationName), times = list(cs.animationDuration);
+      const i = Math.max(0, names.indexOf(e.animationName));
+      log.push({ on: name(e.target), kind: "CSSAnimation", name: e.animationName, ms: ms(times[i % times.length]) });
+    }, true);
+    document.addEventListener("transitionrun", (e) => {
+      const cs = getComputedStyle(e.target), props = list(cs.transitionProperty), times = list(cs.transitionDuration);
+      const i = Math.max(0, props.indexOf(e.propertyName));
+      log.push({ on: name(e.target), kind: "CSSTransition", name: e.propertyName, ms: ms(times[i % times.length]) });
+    }, true);
+  });
   for (const st of motionStates) {
     const page = await ctx.newPage();
     await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "load" });
@@ -189,15 +253,18 @@ if (motionStates.length) {
     }
     const t0 = Date.now();
     // what is animating at that moment, for the motion tells
-    try {
-      fs.mkdirSync(path.join(outDir, "dom"), { recursive: true });
-      fs.writeFileSync(path.join(outDir, "dom", `motion-${st.name}.json`), JSON.stringify({ state: st.name, animations: await probeMotion(page) }));
-    } catch (e) { console.warn(`motion probe ${st.name}: ${String(e).slice(0, 200)}`); }
+    let animations = [];
+    try { animations = await probeMotion(page); } catch (e) { console.warn(`motion probe ${st.name}: ${String(e).slice(0, 200)}`); }
+    const frames = [];
     for (const t of FRAMES) {
       const wait = t - (Date.now() - t0);
       if (wait > 0) await page.waitForTimeout(wait);
-      await page.screenshot({ path: path.join(outDir, `motion-${st.name}-${String(t).padStart(4, "0")}ms.png`) });
+      frames.push(await page.screenshot({ path: path.join(outDir, `motion-${st.name}-${String(t).padStart(4, "0")}ms.png`) }));
     }
+    const started = await page.evaluate(() => window.__started ?? []).catch(() => []);
+    const still = frames.every((f) => f.equals(frames[0]));
+    fs.mkdirSync(path.join(outDir, "dom"), { recursive: true });
+    fs.writeFileSync(path.join(outDir, "dom", `motion-${st.name}.json`), JSON.stringify({ state: st.name, animations, started, still }));
     await page.close();
   }
   await ctx.close();
@@ -212,7 +279,7 @@ const heroStates = cfg.states.filter((s) => s.hero);
 for (const scheme of ["light", "dark"]) {
   const wanted = heroStates.filter((s) => (s.heroSchemes ?? ["light"]).includes(scheme));
   if (!wanted.length) continue;
-  const ctx = await browser.newContext({ ...(cfg.timezone ? { timezoneId: cfg.timezone } : {}), viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: scheme, reducedMotion: "reduce", deviceScaleFactor: 2 });
+  const ctx = await browser.newContext({ ...place, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: scheme, reducedMotion: "reduce", deviceScaleFactor: 2 });
   for (const st of wanted) {
     const page = await ctx.newPage();
     await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "networkidle" });
@@ -234,7 +301,7 @@ for (const scheme of ["light", "dark"]) {
 // The narrowest phone still common is 360 wide (design/type/rules.md). No screenshots here, only
 // what stops fitting: a label that touched its frame at 360 was found by hand on 22 Dec 2026.
 {
-  const ctx = await browser.newContext({ ...(cfg.timezone ? { timezoneId: cfg.timezone } : {}), viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, colorScheme: schemes[0], reducedMotion: "reduce", deviceScaleFactor: 1 });
+  const ctx = await browser.newContext({ ...place, viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, colorScheme: schemes[0], reducedMotion: "reduce", deviceScaleFactor: 1 });
   for (const st of cfg.states) {
     const page = await ctx.newPage();
     await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "networkidle" }).catch(() => undefined);
@@ -244,6 +311,44 @@ for (const scheme of ["light", "dark"]) {
     const errors = [...(await page.evaluate(pastEdge)).map((w) => `past the edge: ${w}`), ...(await page.evaluate(cutText))];
     if (overflow > 1 || errors.length) failed = true;
     report.push({ state: st.name, size: "narrow-360", scheme: schemes[0], loadMs: 0, overflow, errors, violations: [] });
+    await page.screenshot({ path: path.join(outDir, `narrow-${st.name}.jpg`), type: "jpeg", quality: 70 });
+    await page.close();
+  }
+  await ctx.close();
+}
+
+// Text at twice the size (recipe/4-build.md, "Touch"): the phone with the reader's text size set
+// to 200%. The page must still fit its width, and its own text must have grown: sizes set in px
+// ignore the setting. Four screens ran past the edge at 200% while every check passed (22 Dec 2026).
+{
+  const ctx = await browser.newContext({ ...place, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: schemes[0], reducedMotion: "reduce", deviceScaleFactor: 1 });
+  const bodySize = () => {
+    // the size most of the page's words are set in
+    const by = new Map();
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const el = n.parentElement, len = n.textContent.trim().length;
+      if (!len || !el || getComputedStyle(el).display === "none") continue;
+      const px = parseFloat(getComputedStyle(el).fontSize);
+      by.set(px, (by.get(px) ?? 0) + len);
+    }
+    return [...by].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 0;
+  };
+  for (const st of cfg.states) {
+    const page = await ctx.newPage();
+    await page.goto(base + "/" + (st.hash ?? ""), { waitUntil: "networkidle" }).catch(() => undefined);
+    for (const sel of st.clicks ?? []) { await page.locator(sel).first().click({ timeout: 5000 }).catch(() => undefined); await page.waitForTimeout(250); }
+    await settled(page);
+    const before = await page.evaluate(bodySize);
+    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    await page.waitForTimeout(150);
+    const after = await page.evaluate(bodySize);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const errors = (await page.evaluate(pastEdge)).map((w) => `past the edge: ${w}`);
+    if (before && after < before * 1.5) errors.push(`text stays ${after}px when the reader asks for twice the size: set sizes in rem, not px`);
+    if (overflow > 1 || errors.length) failed = true;
+    report.push({ state: st.name, size: "text-200", scheme: schemes[0], loadMs: 0, overflow, errors, violations: [] });
+    await page.screenshot({ path: path.join(outDir, `text200-${st.name}.jpg`), type: "jpeg", quality: 70 });
     await page.close();
   }
   await ctx.close();

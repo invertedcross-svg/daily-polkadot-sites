@@ -9,7 +9,12 @@ import { LABEL } from "../site.ts";
 import type { Script, Words } from "./bot.ts";
 
 /** The product's own room. Registered first, because "Proceed in chat" opens the first room it finds. */
-export const HOME = { source: `${LABEL}/home`, name: "[Product name]" };
+/**
+ * The worker's own room. `acts: false`: it only reports status, and each group gets a room of its
+ * own. `acts: true`, for a product with one room: what a person types here goes to `read` (give
+ * `look` a view whose source is HOME.source), and typing "status" gets the status line.
+ */
+export const HOME: { source: string; name: string; acts: boolean } = { source: `${LABEL}/home`, name: "[Product name]", acts: false };
 
 export interface Status { signedIn: boolean; account: boolean; rooms: number; problem: string | null; build: string; app: string }
 export const homeWords = {

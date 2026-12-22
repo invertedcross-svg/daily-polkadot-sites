@@ -82,6 +82,20 @@ test("M01 and M09 fire on motion dumps", () => {
   assert.ok(got.has("M01") && got.has("M09"));
   assert.ok(!ids(run(screen(), { motion: [{ state: "home", animations: [a({ name: "spin", iterations: "infinite" })] }] })).has("M09"));
 });
+test("M11 fires on an animation too short to see, M12 on a motion state that stays still", () => {
+  const dump = (o) => ({ state: "home", animations: [], started: [], still: false, ...o });
+  assert.ok(ids(run(screen(), { motion: [dump({ started: [{ on: "svg", kind: "Animation", ms: 0.3 }] })] })).has("M11"));
+  assert.ok(!ids(run(screen(), { motion: [dump({ started: [{ on: "svg", kind: "Animation", ms: 100 }, { on: "a", kind: "CSSTransition", ms: 0 }] })] })).has("M11"));
+  assert.ok(ids(run(screen(), { motion: [dump({ still: true })] })).has("M12"));
+  assert.ok(!ids(run(screen(), { motion: [dump({ still: true })], contract: { axes: { motion: "cut" } } })).has("M12"));
+  assert.ok(!ids(run(screen(), { motion: [{ state: "home", animations: [] }] })).has("M12"), "older dumps carry no frames flag");
+});
+test("lineTells finds the copy rules one line can break", async () => {
+  const { lineTells } = await import("../tells.mjs");
+  assert.deepEqual(lineTells("No shifts yet. Say in when you start.").map((x) => x.id), ["W17"]);
+  assert.deepEqual(lineTells("Got it. In at 6:52, and nobody can change that."), []);
+  assert.ok(lineTells("Something went wrong").some((x) => x.id === "W18"));
+});
 
 // ---- retired looks ----
 const paper = () => screen({ page: { ground: CREAM }, blocks: [H("Tonight's tab", { ff: "Lora" }), block({ t: "Total", y: 200, ff: "IBM Plex Mono" })], boxes: [box({ cls: ["receipt"], fill: [255, 253, 248, 1], sides: "t", bs: "dashed", bw: 1 })] });

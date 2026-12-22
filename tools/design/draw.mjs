@@ -11,6 +11,7 @@
 // Zero dependencies. The same seed, eligible lists and ledger always give the same deal.
 import fs from "node:fs";
 import { groundBand, parseColor, RETIRED_GROUNDS } from "../quality/sameness.mjs";
+import { lineTells } from "../quality/tells.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -285,6 +286,9 @@ if (isMain) {
     if (words(dir.motion) < 5) problems.push(`"motion" needs one sentence.`);
     if (!Array.isArray(dir.bans) || dir.bans.length > 5) problems.push(`"bans" holds at most 5 entries. More than five makes the build worse.`);
     if (!Array.isArray(dir.voice) || dir.voice.length !== 5 || dir.voice.some((v) => words(v) > 12)) problems.push(`"voice" needs exactly 5 sample lines of 12 words or fewer.`);
+    // The interface copies these lines, and stage 5 lints it: a voice line that breaks a copy rule
+    // was approved here and had to be broken there ("No shifts yet", 22 Dec 2026).
+    for (const v of Array.isArray(dir.voice) ? dir.voice : []) for (const t of lineTells(v)) problems.push(`"voice": "${v}" breaks copy rule ${t.id} (${t.what}). Rewrite the line: design/tells.md has the rule.`);
     if (words(dir.first_screen) < 25) problems.push(`"first_screen" must say what sits where at 390 by 844, with positions and sizes (25 words or more).`);
     if (problems.length) fail("direction.json:\n- " + problems.join("\n- "));
     console.log(`direction.json holds: direction ${idx + 1} of 3 (${key(dealt.directions[idx])}).`);

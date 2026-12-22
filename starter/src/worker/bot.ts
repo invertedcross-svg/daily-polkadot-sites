@@ -29,8 +29,12 @@ export interface RoomView {
 
 export type Reply =
   | { say: string }
-  /** A contract call. The bot checks it, posts `review` with a yes and a no, and sends it after the yes. */
-  | { call: Call; review: string; done: string; /** The event that `done` already tells. */ tells?: string };
+  /**
+   * A contract call. With `review`, the bot posts it with a yes and a no, and sends after the yes:
+   * always give one when money moves or something is given up. Without, the call only records what
+   * the person just said (a vote, a log line), so their message is itself the yes.
+   */
+  | { call: Call; review?: string; done: string; /** The event that `done` already tells. */ tells?: string };
 
 export interface Script {
   /** The rooms this person should have, from the contract as it is now. */
@@ -118,7 +122,11 @@ export class Bot {
 
   constructor(d: Deps) { this.d = d; }
 
-  async start() { this.memory = loadMemory(await this.d.store.get(this.d.memoryKey).catch(() => null)); }
+  /** `home`: the worker's own room, when the script acts there (HOME.acts), so it answers before anyone signs in. */
+  async start(home?: { source: string; id: string }) {
+    this.memory = loadMemory(await this.d.store.get(this.d.memoryKey).catch(() => null));
+    if (home) this.memory.rooms[home.source] = home.id;
+  }
 
   /** Saves go through one chain, so an older one never lands on top of a newer one. */
   private save(): Promise<void> {
@@ -210,6 +218,7 @@ export class Bot {
         await this.d.openPage();
         return;
       }
+      if (reply.review === undefined) return await this.run(contract, me, roomId, room, reply);
       await contract.prepare(reply.call); // a call that would fail never gets as far as the question
       await this.post(roomId, reply.review, [{ id: YES, title: script.words.yes }, { id: NO, title: script.words.no }]);
       this.waiting.set(roomId, { ...reply, at: contract.now() });
@@ -222,7 +231,7 @@ export class Bot {
     }
   }
 
-  private async run(contract: Contract, me: string, roomId: string, room: RoomView, w: Waiting): Promise<void> {
+  private async run(contract: Contract, me: string, roomId: string, room: RoomView, w: Pick<Waiting, "call" | "done" | "tells">): Promise<void> {
     const prepared = await contract.prepare(w.call); // again, because state may have moved since the question
     await this.post(roomId, this.d.script.words.sending, []);
     await contract.send(prepared);

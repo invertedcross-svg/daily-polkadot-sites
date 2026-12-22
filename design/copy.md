@@ -31,7 +31,7 @@ Earlier builds reached 460 words on a first screen and 4,100 across the interfac
 5. **Numbers, names and times, not adjectives.** "Closes Friday 6 pm", not "closing soon". "3 of 5 have paid", not "almost there".
 6. **One voice.** The five voice lines in `direction.json` belong to a person: a quiz host, a baker, a shift manager. Every string sounds like them.
 7. **Say hard things plainly.** An error says what happened and what to do next in 16 words or fewer. No apology, no "Oops", no "Something went wrong".
-8. **Chain words live on the review step only.** Before anything is signed, say in plain words what will happen, what it costs and whether it can be undone. "Paseo", "contract", "account" and "testnet" appear there and nowhere else. Where a chain term must appear, explain it in the same sentence: "Paseo, a public test network".
+8. **Chain words live on the review step only.** Before anything is signed, say in plain words what will happen, what it costs and whether it can be undone. "Paseo", "contract", "account" and "testnet" appear there and nowhere else. Where a chain term must appear, explain it in the same sentence: "Paseo, a public test network". A risk the person runs anywhere else (the test network can be reset, so their log can vanish) is said where it bites, in plain words with no chain word: "This is a test. Your log can be wiped: save a copy."
 9. **Tell the truth about what people get.** A sample says it is a sample. Test money is called test money. When the product could not do something, it says so and says why.
 10. **Write once.** A line that appears on three screens is furniture. Say it where it matters.
 

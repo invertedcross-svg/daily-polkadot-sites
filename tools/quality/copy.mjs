@@ -443,6 +443,19 @@ export function lintCopy(appDir, outDir, budgets) {
     grade !== null && `Reading grade ${grade}.`, table.length && `Left out as data: ${dataWords} of ${words + dataWords} words over ${table.length} screens.`,
   ].filter(Boolean).join(" ");
   if (table.length) extra.push("Most words per screen: " + [...table].sort((a, b) => b.words - a.words).slice(0, 6).map((r) => `${r.screen} ${r.words}${r.dataWords ? ` (+${r.dataWords} data)` : ""}${r.pages ? `, ${r.pages} screens tall` : ""}`).join("; ") + ".");
+  // Two lists for the person writing the words and for the fresh reader: the chat's lines, which no
+  // screenshot shows, and the page's lines that no state reaches (errors, sheets). Both were only
+  // readable in source, so nobody read them as a person would (22 Dec 2026).
+  if (strings.length) {
+    const seen = dumps.flatMap((d) => d.blocks.map((b) => b.t)).join("\n").toLowerCase();
+    const shown = (t) => t.toLowerCase().split("{…}").map((x) => x.trim()).filter((x) => x.length >= 4).every((x) => seen.includes(x));
+    const rows = (list) => list.map((x) => `- ${x.text}  (${x.file}:${x.line})`).join("\n");
+    const chat = strings.filter((x) => x.area === "chat"), unseen = dumps.length ? strings.filter((x) => x.area === "ui" && x.words >= 2 && !shown(x.text)) : [];
+    fs.mkdirSync(path.join(outDir, "lint"), { recursive: true });
+    fs.writeFileSync(path.join(outDir, "lint", "chat.md"), `# What the chat says\n\n${chat.length} lines, ${sum.chat ?? 0} words, in source order.\n\n${rows(chat)}\n`);
+    fs.writeFileSync(path.join(outDir, "lint", "unseen.md"), `# Lines no state shows\n\n${unseen.length} lines of the page are in no phone screenshot. Read them here, and give each sheet or error a state in quality.json when it matters.\n\n${rows(unseen)}\n`);
+    extra.push(`Chat lines: lint/chat.md (${chat.length}). Page lines no state shows: lint/unseen.md (${unseen.length}).`);
+  }
   return writeReport({ name: "copy", outDir, rules: RULES, findings, summary, extra, skipped, excuses, countLimit: L.countLimit,
     data: { home, screens: table, readingGrade: grade, interface: sum, docs, longestStrings: strings.filter((s) => s.area === "ui").sort((a, b) => b.words - a.words).slice(0, 25) } });
 }

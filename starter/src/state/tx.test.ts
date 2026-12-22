@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import fc from "fast-check";
 import { ChainError } from "../chain/errors.ts";
-import { putCall, rules, takeCall } from "../chain/example.ts";
+import { putCall, rules, takeCall } from "../testing/jar.ts";
 import { FakeContract } from "../chain/fake.ts";
 import type { Contract, Finality, Landed, Prepared } from "../chain/ports.ts";
 import { canRetry, createTx, txReduce, underway, type TxEvent, type TxPhase } from "./tx.ts";

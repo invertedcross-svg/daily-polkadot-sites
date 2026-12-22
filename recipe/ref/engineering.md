@@ -40,7 +40,7 @@ Changed with host 0.38.1, not yet confirmed on a phone (Android nightly 1103 and
 
 ## Transactions
 
-Never rely on the app to ask. Its approval prompt is proven on a phone (18 Dec 2026), but truapi 0.34 may sign with the site's own account without one (from the SDK source; sources conflict). Take a separate confirming tap, in the page and in the chat.
+Never rely on the app to ask. Its approval prompt is proven on a phone (18 Dec 2026), but truapi 0.34 may sign with the site's own account without one (from the SDK source; sources conflict). So when money moves or something is given up, take a separate confirming tap, in the page and in the chat, after the review sheet. A write that only records what the person just said (a vote, a log line) needs no second tap: the labelled button, or the message in the chat, is the confirmation.
 
 1. **Review sheet first:** an intent line; what it does in plain words; from (the product account); each recipient or contract by name with a short address; each amount and the total; network fee and storage deposit; what becomes public; that it can't be undone. Cancel is always visible.
 2. **Dry run first.** Stop with a plain message when it would fail.

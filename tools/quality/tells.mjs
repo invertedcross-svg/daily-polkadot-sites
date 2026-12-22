@@ -109,6 +109,8 @@ export const RULES = {
   M07: ["count", "loop", "Headline types itself", "Print the line."],
   M08: ["count", "loop", "Numbers count up on load", "Show the number. Animate only between two values the user caused."],
   M09: ["count", "loop", "Endless decorative animation", "Stop it. Start movement from a tap or a state change."],
+  M11: ["block", "states", "Animation too short to see", "Give it at least 80 ms. If a script reads the time from CSS, parse both ms and s: the build rewrites 100ms as .1s."],
+  M12: ["block", "states", "The core moment does not move", "Nothing changed in two seconds of frames. Make the state marked motion play its moment in the built page, or pick the instant or cut personality and mark no state as motion."],
   M10: ["count", "states", "No reduced-motion handling", "Add a prefers-reduced-motion rule that swaps movement for an instant change."],
 
   I01: ["count", "mock", "Mock of the product drawn inside the page", "Embed the live component and let people use it there."],
@@ -161,7 +163,7 @@ const WAIVE = {
   type: {
     bitmap: ["S11", "S12", "S29", "T10"], system: ["T01"], serif: ["T04", "T06"], comic: ["S21"], lettering: ["S21", "S24"],
   },
-  motion: { spring: ["M05"], continuous: ["M09"] },
+  motion: { spring: ["M05"], continuous: ["M09"], instant: ["M12"], cut: ["M12"] },
   explain: { E3: ["M09"] },
   language: {
     B04: ["T01"], B09: ["S09", "S23"], B13: ["S21"], B14: ["S10"], B20: ["I05"], B23: ["S11", "S12", "S29", "K08"], B24: ["S10", "S13", "C11"],
@@ -240,6 +242,20 @@ const shared = (a, b) => { const A = bag(a), B = bag(b), hit = [...A].filter((w)
 const wc = (t) => (t.match(/[\p{L}\p{N}][\p{L}\p{N}'\u2019.-]*/gu) || []).length;
 
 // ---------- color ----------
+/**
+ * The copy rules that one line can break on its own, for lines written before any screen exists
+ * (the voice lines of direction.json). Returns [{ id, what }].
+ */
+export function lineTells(text) {
+  const t = String(text).trim(), out = [];
+  const hit = (id, re) => { if (re.test(t)) out.push({ id, what: RULES[id][2] }); re.lastIndex = 0; };
+  hit("W13", PAT.reveal); hit("W14", PAT.cta); hit("W15", PAT.arrow); hit("W16", PAT.smallPrint);
+  hit("W17", PAT.empty); hit("W18", PAT.vagueError); hit("W28", PAT.quip); hit("W32", PAT.range); hit("W33", PAT.ing);
+  if (PAT.selfTalk.test(t)) out.push({ id: "W20", what: RULES.W20[2] });
+  if (/\u2014/.test(t)) out.push({ id: "W05", what: RULES.W05[2] });
+  return out;
+}
+
 export function color([r, g, b]) {
   const R = r / 255, G = g / 255, B = b / 255, M = Math.max(R, G, B), m = Math.min(R, G, B), l = (M + m) / 2, d = M - m;
   let H = 0;
@@ -619,7 +635,7 @@ function copyRules(own, d, add, heads) {
   const titled = [...heads, ...acts].filter((b) => wc(b.t) >= 3), cap = titled.filter((b) => { const w = b.t.match(/[A-Za-z]{4,}/g) || []; return !b.tt && w.length >= 2 && w.filter((x) => /^[A-Z][a-z]/.test(x)).length / w.length >= 0.8; });
   if (titled.length >= 4 && cap.length > titled.length / 2) add("W19", cap[0], `${cap.length} of ${titled.length} labels`);
   const fields = d.controls.filter((c) => /^(input|select|textarea)$/.test(c.tag) && !/radio|checkbox/.test(c.type || ""));
-  const notes = prose.filter((b) => b.tag !== "label" && b.tag !== "legend" && wc(b.t) >= 4 && b.fs <= 16 && fields.some((c) => b.y >= c.y + c.h - 2 && b.y - c.y - c.h <= 24 && Math.abs(b.x - c.x) < 24));
+  const notes = prose.filter((b) => b.tag !== "label" && b.tag !== "legend" && wc(b.t) >= 4 && b.fs <= 16 && fields.some((c) => (c.land ?? "") === (b.land ?? "") && b.y >= c.y + c.h - 2 && b.y - c.y - c.h <= 24 && Math.abs(b.x - c.x) < 24));
   const talk = own.find((b) => PAT.selfTalk.test(b.t));
   if (notes.length >= 2 || talk) add("W20", talk ?? notes[0], talk ? "text about the interface" : `${notes.length} helper lines under fields`);
   for (const h of heads) {
@@ -706,6 +722,9 @@ function motionRules(m) {
   for (const [k, l] of by) if (l.length >= 3) { add("M01", l[0], `${l.length} elements enter with ${k || "the same keyframes"}`); break; }
   const loop = m.animations.find((a) => a.iterations === "infinite" && !/spin|load|skel|shimmer|progress|wait|caret|cursor/i.test(`${a.name} ${a.on}`));
   if (loop) add("M09", loop, `runs forever, ${Math.round(loop.ms)}ms a cycle`);
+  const blink = (m.started ?? []).find((a) => a.ms > 0 && a.ms < 40);
+  if (blink) add("M11", blink, `${blink.kind} runs for ${Math.round(blink.ms * 100) / 100}ms`);
+  if (m.still) add("M12", { on: "page" }, "six frames over two seconds are identical");
   return out;
 }
 
@@ -800,7 +819,7 @@ function main(argv) {
   }
   const src = readSource(appDir), quality = json(path.join(appDir, "quality.json")) ?? {}, contract = json(path.join(appDir, "direction.json"));
   if (!dumps.length) skipped.push("screen rules (no page dumps)");
-  if (!motion.length) skipped.push("motion rules M01 and M09 (no motion dumps)");
+  if (!motion.length) skipped.push("motion rules M01, M09, M11 and M12 (no motion dumps)");
   if (!src.present) skipped.push("source rules (no src or index.html)");
   if (!fs.existsSync(path.join(appDir, "dist"))) skipped.push("built HTML (no dist)");
   const r = lint({ dumps, motion, src, contract, quality });

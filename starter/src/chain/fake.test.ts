@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ChainError } from "./errors.ts";
-import { putCall, readJar, rules, takeCall } from "./example.ts";
+import { putCall, readJar, rules, takeCall } from "../testing/jar.ts";
 import { FakeContract, FakeLive } from "./fake.ts";
 
 const [ANA, BEN] = ["0xA1", "0xB2"];

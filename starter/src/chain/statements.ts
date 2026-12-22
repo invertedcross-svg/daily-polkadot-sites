@@ -15,7 +15,7 @@ import type { Live, SignalFrom } from "./ports.ts";
 /** How long a statement lives, in seconds. */
 export const LIVE_TTL = 4 * 3600;
 /** Longer payloads (as JSON) are never sent, and ignored when received. */
-export const MAX_PAYLOAD = 1024;
+export const MAX_PAYLOAD = 512; // the SDK's limit for one statement (recipe/ref/known-facts.md)
 const RETRY_MS = 30_000;
 
 export const topicOf = (room: string) => `${LABEL}/v1/live/${room}`;

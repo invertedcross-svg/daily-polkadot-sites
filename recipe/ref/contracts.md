@@ -20,7 +20,7 @@ CI compiles with solc 0.8.28 (optimizer, 200 runs, `cancun`, no viaIR) and deplo
 
 ## Test it (must)
 
-Tests go in `contracts/test/<Name>.t.sol` with `contracts/foundry.toml` from `starter/contracts/`. Cover every function, every custom error, zero, one and many users, and deadlines on both sides (`vm.warp`). Mock precompiles with `vm.mockCall`.
+Tests go in `contracts/test/<Name>.t.sol` with `contracts/foundry.toml` from `starter/contracts/`. CI runs them. To run them yourself where Foundry is installed: `git clone --depth 1 https://github.com/foundry-rs/forge-std contracts/lib/forge-std`, then `forge test` in `contracts/` (`lib/` is not committed). Cover every function, every custom error, zero, one and many users, and deadlines on both sides (`vm.warp`). Mock precompiles with `vm.mockCall`.
 
 Attack list, one test each:
 
@@ -82,6 +82,8 @@ gh api -X POST $R/actions/workflows/contracts.yml/dispatches \
 Paseo Next refuses constructor arguments in the call's data, so `tools/contracts/deploy.mjs` appends them to the code (proven in CI, 15 Dec 2026).
 
 ### `contracts/smoke.mjs`
+
+When the core write takes an argument too long to type into `send_args` (a sealed body, a signature), leave `send_fn` empty and let this file make the write.
 
 The default export, `async ({ read, send, deployer, balance, assetBalance, assetAt, fund, ensureMapped, viem, address }) => { ... }`, plays one real round.
 

@@ -72,6 +72,16 @@ test("an amount is reviewed, then sent only after a yes", async () => {
   assert.deepEqual(p.last(), { text: "[Put in 5]", options: ["see", "take"] });
 });
 
+test("a call with no review is sent at once: the message was the yes", async () => {
+  const p = phone({ script: { ...script, read: async () => ({ call: putCall(2n * UNIT), done: "[Noted]" }) } });
+  const bot = p.make();
+  await bot.tick();
+  await bot.onText(ROOM, "2");
+  assert.equal((await readJar(p.contract)).mine, 2n * UNIT);
+  assert.equal(p.last()?.text, "[Noted]");
+  assert.ok(!p.said.some((s) => s.options.includes("confirm:yes")));
+});
+
 test("a no, or another message, closes the question", async () => {
   const p = phone();
   const bot = p.make();

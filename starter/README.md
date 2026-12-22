@@ -15,11 +15,11 @@ Everything below the interface of a new product, working and tested. It has no H
 ## You write these
 
 1. `site.json` and `polkadot-app-deploy.config.ts`: the name and description, the same in both. Add `icon.png`, 256 by 256, at most 64 KiB.
-2. `contracts/`: your contract, its tests and `smoke.mjs`. The deploy workflow writes `build/` and `deployments.json`. Then change the import and `NAME` in `src/chain/contract.ts`.
+2. `contracts/`: your contract, its tests and `smoke.mjs`. The deploy workflow writes `build/` and `deployments.json`. Then change the import and `NAME` in `src/chain/contract.ts`. The page imports `build/<Name>.json` for the ABI, so nothing typechecks until that file exists: before the first deploy, write it with `forge build` and copy the `abi` array from `out/<Name>.sol/<Name>.json` into `build/<Name>.json` as `{ "abi": [...] }`. The deploy replaces it.
 3. `src/domain/`: the rules, pure, with a property test per promise. Delete `example.ts`; keep `cash.ts`.
-4. `src/chain/example.ts`: rename it. Calls, views, the fake's rules, live signals. Update its imports in `src/state/app.ts`, `src/demo/sample.ts`, `src/worker/script.ts` and the tests.
+4. `src/chain/example.ts`: rename it. Calls, views, the fake's rules, live signals. Update its imports in `src/state/app.ts`, `src/demo/sample.ts`, `src/worker/script.ts`. Four tests are about the example and get rewritten for your product: `chain/contract.test.ts`, `chain/statements.test.ts`, `worker/bot.test.ts`, `demo/scenario.test.ts`. The engine's own tests (`chain/fake.test.ts`, `state/tx.test.ts`) use the small fixture in `src/testing/jar.ts`: keep it.
 5. `src/demo/sample.ts`: the sample data, and one stage per state worth showing. List the stages in `quality.json`. `stageFor(hash, place)` there decides what opens: the bare address opens the first stage in a plain browser and the person's own data in the Polkadot app, and `#demo=<stage>` opens a stage anywhere.
-6. `src/worker/script.ts`: what the chat says. Every line in [brackets] is a placeholder.
+6. `src/worker/script.ts`: what the chat says. Every line in [brackets] is a placeholder. Leave `review` off a reply whose call only records what the person just said. Set `HOME.acts` to true when the product has one room.
 7. `src/start.ts` and everything it imports: the interface. Remove `data-wait` from `<html>` when the first screen has painted; screenshots and the motion filmstrip wait for it. Set the title in `index.html` and link an icon there: a missing favicon logs a console error, which fails the quality check.
 
 ## What is here

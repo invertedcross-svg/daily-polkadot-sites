@@ -77,7 +77,7 @@ async function main() {
     const typed = typedMessage(action);
     if (!typed) return;
     void ready
-      .then((bot) => (typed.roomId === home ? say(status()) : bot.onText(typed.roomId, typed.text)))
+      .then((bot) => (typed.roomId === home && (!HOME.acts || /^\s*status\s*$/i.test(typed.text)) ? say(status()) : bot.onText(typed.roomId, typed.text)))
       .catch((e: unknown) => log.note("reply", e));
   });
   if (SWITCHES.cardButtons) {
@@ -116,7 +116,7 @@ async function main() {
     registerRoom: (source, name) => registerRoom(chat, log, source, name),
     notify: (text) => (home ? notify(text) : Promise.resolve(null)),
   });
-  await bot.start();
+  await bot.start(home && HOME.acts ? { source: HOME.source, id: home } : undefined);
   const info = await hostInfo();
   const app = info ? `${info.name} ${info.version} (${info.platform})` : "unknown app";
   status = () => homeWords.status({ signedIn: !!session?.signing(), account: !!contract?.watching, rooms: bot.seen, problem: log.last(), build: __BUILD__, app });
