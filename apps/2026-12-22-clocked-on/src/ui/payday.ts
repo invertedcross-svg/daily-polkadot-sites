@@ -46,17 +46,17 @@ export async function showPayday(root: HTMLElement, book: Book, go: Go, open: Go
   const draw = () => {
     const c = book.check(period, paid, parseHours(stub));
     const typed = c.shifts.length && !first ? parseHours(stub) : null; // nothing is missing until both dates are in
-    get(".total").textContent = total(typed === null ? c.log : c.missing);
-    get(".for").textContent = typed === null ? "on your log" : c.missing ? "missing from this stub" : "missing. It adds up.";
-    get(".dates").innerHTML = first ? `<b data-content>From ${says.date(first.at)}</b> Now tap the last day.` : `<b data-content>${day(says, period.start, period.end)}</b> Wrong dates? Tap the first day.`;
-    get(".say p").innerHTML = first ? "" : c.shifts.length === 0 ? "No shifts in these dates." : typed === null
+    get(".total").textContent = first ? says.date(first.at) : total(typed === null ? c.log : c.missing);
+    get(".for").textContent = first ? "to which day?" : typed === null ? "on your log" : c.missing ? "missing from this stub" : "missing. It adds up.";
+    get(".dates").innerHTML = first ? `<b data-content>From ${says.date(first.at)}</b><span>Pick the last day.</span>` : `<b data-content>${day(says, period.start, period.end)}</b><span>Wrong dates? Pick the first day.</span>`;
+    get(".say p").innerHTML = c.shifts.length === 0 ? "No shifts in these dates." : typed === null && !first
       ? "Type the hours on your stub."
       : `Your log says <span data-content>${total(c.log)}</span>.`;
     const seen = all().slice(-shows), blank = (PANELS - (seen.length % PANELS)) % PANELS;
     const edge = [c.shifts[0]?.at, c.shifts.at(-1)?.at];
     get(".panels").innerHTML = newestFirst([...Array<string>(blank).fill('<li><div class="panel"></div></li>'), ...seen.map((s) => {
       const inside = s.at >= period.start && s.at < period.end;
-      return `<li><button type="button" class="panel" data-at="${s.at}" data-state="${stateOf(s)}"${inside ? "" : " data-out"}${edge.includes(s.at) ? " data-on" : ""}${s === seen.at(-1) ? " data-now" : ""} aria-pressed="${inside}" aria-label="${spelled(s, says)}">${picture(s)}${strip(says.number(s.at), marks(s))}</button></li>`;
+      return `<li><button type="button" class="panel" data-at="${s.at}" data-state="${stateOf(s)}"${inside || first ? "" : " data-out"}${edge.includes(s.at) ? " data-on" : ""}${s === seen.at(-1) ? " data-now" : ""} aria-pressed="${inside}" aria-label="${spelled(s, says)}">${picture(s)}${strip(says.number(s.at), marks(s))}</button></li>`;
     })]).join("");
     get("[data-does=older]").hidden = all().length <= shows;
     root.querySelector<HTMLButtonElement>("[data-does=send]")!.disabled = first !== null || c.shifts.length === 0 || !book.page.get().ready;

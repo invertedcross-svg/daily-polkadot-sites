@@ -6,6 +6,9 @@
   --lettuce: oklch(0.78 0.15 140);
   --ham: oklch(0.74 0.14 10);
 
+  /* a control that can't be used now: its words, its dashed edge */
+  --off: color-mix(in oklch, var(--ink) 60%, var(--ground));
+
   --talk: "Londrina Solid", "Arial Narrow", sans-serif;
   --plain: "Overpass Variable", "Helvetica Neue", Arial, sans-serif;
   --line: 1rem;

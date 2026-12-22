@@ -33,12 +33,12 @@ export async function showRecord(root: HTMLElement, book: Book, go: Go, find: ()
       ${balloon(total(owed(all)), `of lunches worked by <span class="together" data-content>${esc(r.name)}</span>`, "Lunches worked through", "right").replace("</p><svg", `</p>
         <p class="sum"><span data-content>${all.filter(worked).length} of ${all.length}</span> lunches${backed ? `, <span data-content>${backed}</span> backed up` : ""}</p><p class="verdict" role="status"></p><svg`)}
       <div class="list">
-        <ol class="rows" aria-label="Every shift">${all.map((s) => `<li data-content>${tile(s)}<span>${says.day(s.at)}</span> <span>${told(s, says, " <br>")}</span></li>`).join("")}</ol>
+        <ol class="rows" aria-label="Every shift">${all.map((s) => `<li data-content>${tile(s)}<span>${says.day(s.at)}</span> <span>${told(s, says, "<br> ")}</span></li>`).join("")}</ol>
         ${vouched(all, r.name).map((line) => `<p data-content>${esc(line)}</p>`).join("")}
         ${all.some((s) => late(s) || s.in?.held) ? `<p>“About” times are ${who}’s own.</p>` : ""}
       </div>
       <div class="proof">
-        <p class="why">A public test network set each time as it came in. ${who} can’t change one, and neither can we.</p>
+        <p class="why">A public test network set each time. ${who} can’t change one, and neither can we.</p>
         ${got.until === null ? "" : `<p>This link ends <span data-content>${says.date(got.until)}</span>. A saved copy stays.</p>`}
         <div class="main"><button type="button" data-does="keep">${SAY.save}</button></div>
         <div class="rest"><button type="button" data-does="check">Check again</button></div>
@@ -71,7 +71,7 @@ export async function showRecord(root: HTMLElement, book: Book, go: Go, find: ()
     return () => undefined;
   }
 
-  const [big, line, next] = got.state === "gone" ? [says.date(got.until), "was this link’s last day", "Ask for a new one."]
+  const [big, line, next] = got.state === "gone" ? [says.date(got.until), "was this link’s last day", ""]
     : got.state === "cut" ? ["Cut off", "Part of this link is missing", "Copy the whole link."]
     : ["Offline", "The record didn’t load", "Check your connection."];
   root.innerHTML = `
@@ -79,7 +79,7 @@ export async function showRecord(root: HTMLElement, book: Book, go: Go, find: ()
     ${large("blank", GONE)}
     <div class="side">
       ${balloon(big, line, "This link").replace("data-content", "")}
-      <div class="say"><p role="status">${next}</p></div>
+      ${next ? `<div class="say"><p role="status">${next}</p></div>` : `<dl class="told"><div><dt>New link</dt><dd>Ask the sender</dd></div><div><dt>Saved copy</dt><dd>Still opens here</dd></div></dl>`}
       ${got.state === "offline" ? '<div class="main"><button type="button" data-does="again">Try again</button></div>' : ""}
       <div class="${got.state === "offline" ? "rest" : "main"}"><button type="button" data-does="file">${SAY.open}</button></div>
     </div>`;

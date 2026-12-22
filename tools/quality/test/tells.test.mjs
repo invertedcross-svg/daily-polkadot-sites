@@ -122,6 +122,7 @@ test("K20 fires on a disabled button drawn like an enabled one; K21 on a label s
   assert.ok(ids(run(screen({ controls: [time], blocks: [block({ t: "12:00 pm", act: "button", x: 71.1, y: 612, w: 70.4 })] }))).has("K21"));
   assert.ok(!ids(run(screen({ controls: [{ ...time, w: 120 }], blocks: [block({ t: "12:00 pm", act: "button", x: 90.9, y: 612, w: 70.4 })] }))).has("K21"));
   assert.ok(!ids(run(screen({ controls: [{ ...time, bs: "none" }], blocks: [block({ t: "12:00 pm", act: "button", x: 71.1, y: 612, w: 70.4 })] }))).has("K21"), "a bare text link has no edge to crowd");
+  assert.ok(!ids(run(screen({ controls: [{ ...time, land: "dialog" }], blocks: [block({ t: "Pay stub", act: "a", x: 71.1, y: 612, w: 70.4 })] }))).has("K21"), "a link of the page behind a sheet is not the sheet button's label");
 });
 
 test("L18 fires on a desktop that is the phone column, not on a composed one or under a sheet", () => {

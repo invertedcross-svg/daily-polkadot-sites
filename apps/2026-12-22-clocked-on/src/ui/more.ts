@@ -1,28 +1,29 @@
 // The rest: her copies, the reminder and her other phone.
 
-import { shifts } from "../domain/shifts.ts";
 import type { Book } from "../state/book.ts";
 import type { Go } from "./go.ts";
-import { board, copy, header, pickFile } from "./parts.ts";
+import { copy, header, pickFile } from "./parts.ts";
 import { keepSheet, remindSheet } from "./sheets.ts";
-import { clockIn, SAY } from "../words.ts";
+import { SAY } from "../words.ts";
 
 export async function showMore(root: HTMLElement, book: Book, go: Go, openCopy: (text: string) => void): Promise<() => void> {
-  const says = clockIn(book.d.zone);
   const locked = book.page.get().problem?.what === "locked";
   root.innerHTML = `
     ${header("More", book.d.sample, true)}
-    <ol class="panels pic" aria-label="Your last shifts, newest week first">${board(shifts(book.page.get().written), says)}</ol>
-    <div class="side"><ul class="things">
-      <li><span>${SAY.wiped}</span><button type="button" class="plain" data-does="save">${SAY.save}</button></li>
-      <li><span>Check a saved copy</span><button type="button" class="plain" data-does="open">${SAY.open}</button></li>
-      <li><span>Get asked at lunchtime</span><button type="button" class="plain" data-does="remind">${SAY.remind}</button></li>
-      <li><span>Use another phone</span><button type="button" class="plain" data-does="code">Copy log password</button></li>
-      <li><label for="code">Log password</label><span class="with"><input id="code" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="plain" data-does="use">Open the log</button></span></li>
-    </ul>
-    <div class="say"><p role="status"></p></div></div>`;
+    <div class="things">
+      <section><div><h2>Keep your log</h2><p>${SAY.wiped}.</p></div>
+        <div class="does"><button type="button" class="plain" data-does="save">${SAY.save}</button><button type="button" class="plain" data-does="open">${SAY.open}</button></div></section>
+      <section><div><h2>Lunchtime</h2><p>Get asked each shift.</p></div>
+        <div class="does"><button type="button" class="plain" data-does="remind">${SAY.remind}</button></div></section>
+      <section><div><h2>Another device</h2></div>
+        <div class="does"><button type="button" class="plain" data-does="code">Copy log password</button>
+        <label for="code">Log password</label><span class="with"><input id="code" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="plain" data-does="use" disabled>Open the log</button></span></div></section>
+    </div>
+    <div class="say"><p role="status"></p></div>`;
   const status = root.querySelector<HTMLElement>("[role=status]")!;
   const code = root.querySelector<HTMLInputElement>("#code")!;
+  const use = root.querySelector<HTMLButtonElement>("[data-does=use]")!;
+  code.oninput = () => { use.disabled = !code.value.trim(); };
   if (locked) code.focus();
   root.onclick = async (e) => {
     const button = (e.target as Element).closest("button");

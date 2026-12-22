@@ -407,7 +407,8 @@ function screenRules(d, ctx) {
   const twin = (d.off ?? []).filter((o) => o.t && (o.op ?? 1) > 0.85).find((o) => d.controls.some((c) => /^(button|a)$/.test(c.tag) === /^(button|a)$/.test(o.tag) && c.c && near(c.c, o.c) && near(c.fill, o.fill) && c.bs === o.bs && (c.td ?? "none") === (o.td ?? "none")));
   if (twin) add("K20", twin, `"${twin.t}" is off and drawn like a control that is on`, twin.t);
   const tight = d.blocks.filter((b) => b.act && !b.svg && b.n >= 2 && b.lines === 1).map((b) => {
-    const c = [...d.controls, ...(d.off ?? [])].find((k) => /^(button|a)$/.test(k.tag) && k.bs && k.bs !== "none" && inside({ ...b, h: b.hgt }, k, 1));
+    // Same layer only: a link of the page behind an open sheet is not the label of the sheet's button drawn over it.
+    const c = [...d.controls, ...(d.off ?? [])].find((k) => /^(button|a)$/.test(k.tag) && k.bs && k.bs !== "none" && (k.land === "dialog") === (b.land === "dialog") && inside({ ...b, h: b.hgt }, k, 1));
     return c ? { b, room: Math.min(b.x - c.x, c.x + c.w - (b.x + b.w)) } : null;
   }).filter((x) => x && x.room < 8).sort((a, b) => a.room - b.room);
   if (tight.length) add("K21", tight[0].b, `${Math.round(tight[0].room * 10) / 10}px from the label to the button's edge${tight.length > 1 ? `, and ${tight.length - 1} more` : ""}`);

@@ -32,12 +32,11 @@ const DISH = `
 export const PLATE = svg("plate", DISH);
 // All that is left of a link that ran out: crumbs, a scrap of cheese and the pick.
 export const GONE = svg("gone", `${DISH}
-  <path d="M20 38L34 22"/><circle class="lettuce" cx="36" cy="19.6" r="3.4"/>
-  <path class="crumb" d="M19 24L25 21L28 26L22 29Z"/>
-  <path class="crumb" d="M31 37L36 35L38 39L33 41Z"/>
-  <path class="crumb" d="M25 40L28.4 39.4L28.6 42.4L25.6 42.8Z"/>
-  <path class="cheese" d="M36 27L43 29L38 33Z"/>
-  <path class="ham" d="M18 31L22 32.6L19.4 35Z"/>`);
+  <path d="M23 41L34 21"/><circle class="lettuce" cx="35.6" cy="18" r="3.4"/>
+  <path class="crumb" d="M17 21Q22 15 27 19L26.4 26L18.6 28Z"/>
+  <path class="crumb" d="M30 36L36.4 33.6L38.4 39L32.6 41.6Z"/>
+  <path class="cheese" d="M34.6 25.4L45 28.6L37 32.4Z"/>
+  <path class="ham" d="M14.6 31.4Q18 29.6 23 32.4Q22 37 18 37.4Z"/>`);
 
 const mark = (name: string, body: string) => `<svg class="mark ${name}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">${body}</svg>`;
 /** Something went wrong: a burst, as comics draw a bang. */
@@ -46,5 +45,7 @@ export const BANG = `<svg class="bang" viewBox="0 0 60 60" aria-hidden="true" fo
 export const LATE = mark("late", '<circle cx="10" cy="10" r="8.4"/><path d="M10 5.2V10.4L13.4 12.4"/>');
 /** On a lunch whose answer she changed: two arrows, one each way. */
 export const CHANGED = mark("late", '<circle cx="10" cy="10" r="8.4"/><path d="M5.6 8H13.6L11.2 5.6M14.4 12.2H6.4L8.8 14.6"/>');
+/** On a lunch that waits on the phone for a signal: an arrow on its way out. */
+export const HELD = mark("held", '<circle cx="10" cy="10" r="8.4"/><path d="M10 14.6V5.8M6.4 9.2L10 5.6L13.6 9.2"/>');
 /** On a lunch a coworker backs up: a tick. */
 export const BACKED = mark("backed", '<path d="M1.6 1.6H18.4V18.4H1.6Z"/><path d="M5.4 10.4L8.8 13.8L14.8 6.4"/>');

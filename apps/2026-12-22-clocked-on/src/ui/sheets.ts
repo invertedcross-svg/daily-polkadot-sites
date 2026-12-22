@@ -6,7 +6,7 @@ import { toChainError } from "../chain/errors.ts";
 import type { Period } from "../domain/payday.ts";
 import { toFile } from "../domain/record.ts";
 import { other, shifts, type Lunch, type Shift } from "../domain/shifts.ts";
-import type { Book } from "../state/book.ts";
+import { KEPT, type Book } from "../state/book.ts";
 import type { GoLink } from "./go.ts";
 import { reminder } from "../state/reminder.ts";
 import { copy, saveFile, sheet, times } from "./parts.ts";
@@ -119,7 +119,7 @@ export async function sendSheet(root: HTMLElement, book: Book, period: Period, a
     <dl class="facts">
       ${fact("They read", `All ${all.length} shifts, <span data-content>${day(says, period.start, period.end)}</span>`)}
       ${fact("After that", "They can see when you log, but not what, and you can’t turn that off")}
-      ${fact("Works for", "About 2 weeks, on a public test network")}
+      ${fact("Works until", `<span data-content>${says.date(book.now() + KEPT)}</span>, on a public test network`)}
       ${fact("Cost", "Free")}
       ${fact("As text", "Only these dates, but it can’t be checked")}
     </dl>

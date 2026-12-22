@@ -6,7 +6,7 @@ export default {
   description: "Send \"no lunch\" when you work through it, and check your pay stub against your own record.",
   icon: { path: "./icon.png", format: "png" },
   executables: [
-    { kind: "app", path: "./dist", appVersion: [1, 0, 5] },
-    { kind: "worker", path: "./dist-worker", appVersion: [1, 0, 5], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
+    { kind: "app", path: "./dist", appVersion: [1, 0, 6] },
+    { kind: "worker", path: "./dist-worker", appVersion: [1, 0, 6], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
   ],
 };

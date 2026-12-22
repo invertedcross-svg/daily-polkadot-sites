@@ -227,7 +227,7 @@ const PROBE = () => {
     for (let n = el; n && n !== document.documentElement; n = n.parentElement) op *= Number(styleOf(n).opacity) || 1;
     const look = { c: rgba(cs.color).slice(0, 3), fill: rgba(cs.backgroundColor), bs: (px(cs.borderTopWidth) ?? 0) > 0 ? cs.borderTopStyle : "none", td: cs.textDecorationLine, op: r3(op) };
     if (el.disabled || el.getAttribute("aria-disabled") === "true") {
-      off.push({ tag: el.tagName.toLowerCase(), t: (el.innerText || el.getAttribute("aria-label") || el.value || "").replace(/\s+/g, " ").trim().slice(0, 48), x: r1(r.left + sx), y: r1(r.top + sy), w: r1(r.width), h: r1(r.height), ...look });
+      off.push({ tag: el.tagName.toLowerCase(), t: (el.innerText || el.getAttribute("aria-label") || el.value || "").replace(/\s+/g, " ").trim().slice(0, 48), x: r1(r.left + sx), y: r1(r.top + sy), w: r1(r.width), h: r1(r.height), land: landOf(el), ...look });
       if (el.disabled) continue;
     }
     controls.push({ ...look, tag: el.tagName.toLowerCase(), role: el.getAttribute("role") ?? undefined, type: el.getAttribute("type") ?? undefined, t: (el.innerText || el.getAttribute("aria-label") || el.value || "").replace(/\s+/g, " ").trim().slice(0, 48), x: r1(r.left + sx), y: r1(r.top + sy), w: r1(r.width), h: r1(r.height), land: landOf(el), cls: cls(el) });

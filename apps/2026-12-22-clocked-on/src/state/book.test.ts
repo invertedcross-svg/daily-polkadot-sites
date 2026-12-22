@@ -417,6 +417,26 @@ test("a whole shift with no signal goes out in order, each line with its own tim
   assert.deepEqual([shift!.at, shift!.out?.about, more.length, a.owed(), a.p().held], [minute(began), minute(left), 0, 30, []]);
 });
 
+test("a past lunch added with no signal waits on the phone, stays there if it is turned down, and goes out as added late", async () => {
+  const a = phone();
+  await a.book.load();
+  a.net.up = false;
+  await a.book.load();
+  const noon = Math.floor((a.contract.now() - 2 * 86_400) / 60) * 60;
+  assert.ok(await a.book.addLate("no-lunch", noon));
+  assert.equal(await a.book.addLate("got-lunch", noon + 1800), false); // that day has its lunch, held or not
+  assert.deepEqual([a.p().held, a.owed()], [[{ kind: "no-lunch", at: noon, late: true }], 0]);
+  a.net.up = true;
+  a.contract.failNext = new ChainError({ code: "declined" });
+  await a.book.refresh();
+  await settle();
+  assert.deepEqual([a.p().written.length, a.p().held.length], [0, 1]);
+  await a.book.refresh();
+  await settle();
+  const [line, ...more] = a.p().written;
+  assert.deepEqual([line!.kind, line!.about, line!.held, more.length, a.owed(), a.p().held], ["no-lunch", noon, undefined, 0, 30, []]);
+});
+
 test("signed in, his account signs the yes; when it does not, nothing goes out until he says so", async () => {
   const live = new FakeLive<Signal>();
   const ana = phone({ live });

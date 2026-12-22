@@ -19,7 +19,7 @@ export const SAY = {
   start: "Start my log",
   mine: "Open my log",
   wiped: "This test log can be wiped",
-  wrong: "Wrong tap?",
+  wrong: "Mistake?",
   save: "Save a copy",
   open: "Open clocked-on.txt",
 } as const;
@@ -76,7 +76,9 @@ export function lunchOf(shift: Shift, says: Says): string {
   const { lunch } = shift;
   if (!lunch) return shift.in ? stamp("In", shift.in, says) : "";
   const said = stamp(LABELS[lunch.kind as Lunch], lunch, says);
-  return shift.fixed ? `${said}, changed from “${LABELS[other(lunch.kind)].toLowerCase()}” at ${since(lunch, shift.fixed.at, says)}` : said;
+  if (!shift.fixed) return said;
+  const then = since(lunch, shift.fixed.at, says);
+  return `${said}, changed from “${LABELS[other(lunch.kind)].toLowerCase()}”${then === says.time(lunch.at) ? "" : ` at ${then}`}`;
 }
 export const backedBy = (shift: Shift): string => (shift.backed ? `${shift.backed.name} backs it up` : "");
 export const first = (name: string): string => name.split(" ")[0]!;
@@ -97,7 +99,7 @@ export function failed(failure: Failure, sent: Sent, kind?: Kind): string {
   if (sent === "unknown") return "That may still go through. Look again in a minute.";
   switch (failure.code) {
     case "no-account": return "Sign in to the Polkadot app first.";
-    case "not-allowed": return "The Polkadot app needs your yes to send this. Try again.";
+    case "not-allowed": return "The app needs your yes to send this. Try again.";
     case "fees-short": return "Not enough test money. Top up first.";
     case "no-host": return "Open Clocked On in the Polkadot app to send.";
     case "reverted": return "Your other phone just logged something. Try again.";
@@ -106,8 +108,8 @@ export function failed(failure: Failure, sent: Sent, kind?: Kind): string {
 }
 
 export function problem(p: Problem, says: Says): string {
-  if (p.what === "unsent") return `${LABELS[p.kind]} at ${says.time(p.at)} didn’t send. Tap it again.`;
-  if (p.what === "offline") return "No signal.<br>Taps send later.";
+  if (p.what === "unsent") return `${LABELS[p.kind]} at ${says.time(p.at)} didn’t send. Press it again.`;
+  if (p.what === "offline") return "No signal. What you log sends later.";
   if (p.what === "locked") return "This log is from your other phone. Enter its password.";
   return failed(p.failure, p.sent, p.late ? undefined : p.kind);
 }

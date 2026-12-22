@@ -1,7 +1,7 @@
 // Add a lunch she forgot: which day, about when, and whether she got it.
 
-import { shifts, type Lunch } from "../domain/shifts.ts";
-import type { Book } from "../state/book.ts";
+import type { Lunch } from "../domain/shifts.ts";
+import { ahead, type Book } from "../state/book.ts";
 import type { Go } from "./go.ts";
 import { dateIn, midnight } from "../domain/days.ts";
 import { header, large, picture, stateOf, strip, times } from "./parts.ts";
@@ -15,7 +15,7 @@ export function showLate(root: HTMLElement, book: Book, go: Go): () => void {
   const says = clockIn(zone);
   const today = midnight(dateIn(book.now(), zone), zone);
   const days = Array.from({ length: DAYS }, (_, i) => midnight(dateIn(today - (DAYS - 1 - i) * 86_400 + 43_200, zone), zone));
-  const all = shifts(book.page.get().written);
+  const all = ahead(book.page.get());
   const of = (day: number) => all.filter((s) => s.at >= day && s.at < day + 86_400).at(-1);
   const free = (day: number) => !of(day)?.lunch;
   // The newest day that has a shift and no answer, or today.
@@ -60,10 +60,11 @@ export function showLate(root: HTMLElement, book: Book, go: Go): () => void {
     const day = root.querySelector<HTMLElement>(".large")!;
     day.dataset.state = !sending ? "blank" : sending.kind === "no-lunch" ? "worked" : "ate";
     day.innerHTML = (!sending ? PLATE : sending.kind === "no-lunch" ? WHOLE : BITTEN) + (picked < 0 ? "" : strip(says.day(days[picked]!)));
-    status.innerHTML = p && p.what !== "unsent" ? problem(p, says) : sending ? "Sending…" : at !== null && !fits
+    const offline = p?.what === "offline";
+    status.innerHTML = p && p.what !== "unsent" && !offline ? problem(p, says) : sending ? "Sending…" : at !== null && !fits
       ? at > book.now() ? "Pick an earlier time." : "That day already has its lunch."
-      : at === null ? "Every day here has its lunch." : "It’ll be marked late.";
-    for (const b of buttons) b.disabled = !fits || !!sending || !ready;
+      : at === null ? "Every day has its lunch." : offline ? "No signal. It sends later, marked late." : "It’ll be marked late.";
+    for (const b of buttons) b.disabled = !fits || !!sending || !(ready || offline);
   };
   root.onchange = (e) => { const t = e.target as HTMLInputElement; if (t.name === "day") { picked = Number(t.value); clock(); draw(); } };
   root.onclick = async (e) => {
@@ -71,7 +72,8 @@ export function showLate(root: HTMLElement, book: Book, go: Go): () => void {
     if (button?.classList.contains("back")) return go("home");
     const at = about();
     if (!button?.dataset.does || button.disabled || at === null) return;
-    if (await book.addLate(button.dataset.does as Lunch, at)) go("home", `${says.weekday(at)}: ${LABELS[button.dataset.does as Lunch].toLowerCase()}, added late.`);
+    const { problem: p } = book.page.get();
+    if (await book.addLate(button.dataset.does as Lunch, at)) go("home", p?.what === "offline" ? undefined : `${says.weekday(at)}: ${LABELS[button.dataset.does as Lunch].toLowerCase()}, added late.`);
   };
   const stop = book.page.subscribe(draw);
   clock();

@@ -14,7 +14,7 @@ For `REVIEW.md`, "Weak spots". Stage 7 copies them.
 - The payroll link lasts about two weeks.
 - The network shows when a line was written, not whether it is true. Nothing stops a false "no lunch".
 - "About" times, and "no signal", are what her phone says. Only the logged time comes from the network.
-- With no signal, "Clock in", a lunch and "Clock out" wait on the phone and go out in order, only while Clocked On is open with a signal. If one is refused, the ones after it wait for her tap. The chat doesn't hold any.
+- With no signal, "Clock in", a lunch, a past lunch and "Clock out" wait on the phone and go out in order, only while Clocked On is open with a signal. If one is refused, the ones after it wait for her tap. A refused past lunch stays on the phone and is tried again when the log is next read. The chat doesn't hold any.
 
 ## A coworker's yes
 
@@ -28,7 +28,7 @@ For `REVIEW.md`, "Weak spots". Stage 7 copies them.
 
 ## Mistakes
 
-- "Wrong tap?" changes a lunch to the other answer once, or opens a shift again after an early "Clock out". Both lines stay, and it fits in the sealed line, so the contract did not change. A second change to the same lunch isn't possible.
+- "Mistake?" changes a lunch to the other answer once, or opens a shift again after an early "Clock out". Both lines stay, and it fits in the sealed line, so the contract did not change. A second change to the same lunch isn't possible.
 - A wrong "Clock in" can't be taken back, and the correction is on the page only: the chat says where to go.
 - A record covers a correction made before it was created. One made later doesn't reach a link that was already sent.
 
@@ -46,6 +46,7 @@ For `REVIEW.md`, "Weak spots". Stage 7 copies them.
 
 ## Finish, left as is
 
-- The balloon's tail points at today's panel while the balloon states a total for all of them (start through offline-sent, no-lunch-alone, empty). That is the dealt idea: today's panel speaks. On the pay stub screen it touches the newest shift for the same reason.
-- "More" on desktop: the list ends about 50 px above the bottom of the squares (it was about 270). Stretching five rows to fill it only moved the gap between them.
+- The balloon's tail points at today's panel while the balloon states a total for all of them (start through offline-sent, no-lunch-alone, empty). That is the dealt idea: today's panel speaks. The pay stub's balloon has no tail: its dates are chosen in the squares under it.
+- "Log a past lunch": a day that already has its lunch shows the picture without its check or clock. On a phone the square is 45 px wide, and the mark would touch the number.
+- "Check a pay stub" and "More" on a wide screen leave the bottom fifth of an 800 px window empty. Both now fill their two columns; stretching them further would only spread a short form out.
 - On a 360 px phone, "Devon Clarke backs it up" still breaks before "it up" in payroll's list. At 390 px it fits on one line.

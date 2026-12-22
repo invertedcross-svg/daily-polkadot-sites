@@ -4,7 +4,7 @@ import { canReopen, current, isLunch, late, open, owed, shifts, worked, type Kin
 import { ahead, shown, type Book, type Held } from "../state/book.ts";
 import type { Go } from "./go.ts";
 import { balloon, header, marks, newestFirst, PANELS, picture, spelled, stateOf, strip, told as inWords } from "./parts.ts";
-import { BANG, BITTEN, WHOLE } from "./sandwich.ts";
+import { BANG, BITTEN, HELD, WHOLE } from "./sandwich.ts";
 import { askSheet, fixSheet, keepSheet, remindSheet } from "./sheets.ts";
 import { offerFor, type Known, type Offer } from "../state/offer.ts";
 import { reminder } from "../state/reminder.ts";
@@ -20,11 +20,11 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     ${balloon("", "of lunches worked through", "Lunches worked through")}
     <ol class="panels" aria-label="Your last ${PANELS} shifts, newest week first">${'<li><button type="button" class="panel"></button></li>'.repeat(PANELS)}</ol>
     <ol class="week" aria-label="The shifts before"></ol>
-    <div class="say"><p role="status"></p><button type="button" class="wrong"></button></div>
+    <ul class="key" hidden><li>${WHOLE}Whole: no lunch</li><li>${BITTEN}Bitten: got lunch</li></ul>
+    <div class="say"><span class="day" data-content aria-hidden="true"></span><p role="status"></p><button type="button" class="wrong"></button></div>
     <div class="main"><button type="button"></button></div>
     <div class="slot">
       <div class="rest"><button type="button"></button><button type="button"></button></div>
-      <ul class="key" hidden><li><span class="panel" data-state="worked">${WHOLE}</span>${LABELS["no-lunch"]}</li><li><span class="panel" data-state="ate">${BITTEN}</span>${LABELS["got-lunch"]}</li></ul>
       <div class="offer" hidden></div>
     </div>
     <nav class="also" aria-label="More to do"><button type="button" data-go="late"></button><button type="button" data-go="payday">Pay stub</button><button type="button" data-go="more">More</button></nav>`;
@@ -64,22 +64,20 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     const { all, seen, now } = view();
     const can = open(all, book.now());
     const today = all.at(-1);
-    const next = can.includes("in"); // no shift is open
     const reading = loading && written.length === 0 && !ready;
     const offline = problem?.what === "offline"; // whatever she taps waits on the phone
     const failed = problem !== null && (problem.what === "not-sent" ? !problem.late && isLunch(problem.kind) : problem.what === "unsent" && isLunch(problem.kind));
 
     get(".total").textContent = reading ? "\u00a0" : total(owed(sending && !landed ? shifts(written) : shown(page)));
-    get(".for").innerHTML = all.length || reading ? "of lunches worked through" : "of lunches worked through.<br>Nobody can edit the times.";
-
+    
     panels.forEach((panel, i) => {
       const shift = seen[i];
       const isNow = i === now;
       // A lunch that waits for a signal shows with no color: it isn't in the log yet.
-      const waits = held.length > 0 && !!shift?.lunch && shift.lunch !== sending && shift.lunch.index >= written.length;
+      const waits = !!shift && waiting(shift);
       const missed = isNow && failed && !!shift && !shift.lunch;
       const state = !shift ? "blank" : waits ? "held" : stateOf(shift);
-      const inside = (missed ? BANG : shift ? picture(shift) : "") + (shift ? strip(says.number(shift.at), marks(shift)) : isNow && !reading ? strip(says.number(book.now())) : "");
+      const inside = (missed ? BANG : shift ? picture(shift) : "") + (shift ? strip(says.number(shift.at), waits ? HELD : marks(shift)) : isNow && !reading ? strip(says.number(book.now())) : "");
       const looks = `${state} ${inside.length} ${shift?.at}`;
       if (panel.dataset.looks !== looks) panel.innerHTML = inside;
       panel.dataset.state = state;
@@ -87,19 +85,23 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
       panel.toggleAttribute("data-now", isNow);
       panel.toggleAttribute("data-on", looking === i);
       panel.setAttribute("aria-pressed", String(looking === i));
-      panel.setAttribute("aria-label", shift ? `${isNow ? "today, " : ""}${spelled(shift, says)}` : isNow ? `today, ${says.day(book.now())}. No shift yet` : "No shift yet");
+      panel.setAttribute("aria-label", shift ? `${isNow ? "today, " : ""}${spelled(shift, says)}${waits ? ". Not sent yet" : ""}` : isNow ? `today, ${says.day(book.now())}. No shift yet` : "No shift yet");
       panel.disabled = !shift;
     });
 
     const picked = looking === null ? undefined : seen[looking];
     const bad = problem !== null && !picked && note === null;
     const say = get(".say");
-    say.toggleAttribute("data-bad", bad);
-    const words = note !== null && !picked ? esc(note) : picked ? about(picked) : sending ? "Sending…" : held.length && (offline || !problem) ? waiting(held.at(-1)!) : problem ? problemWords(problem, says) : reading ? "Opening your log…" : line(today);
-    if (say.dataset.words !== words + bad) {
-      say.dataset.words = words + bad;
-      say.querySelector(".bang")?.remove();
-      if (bad) say.insertAdjacentHTML("afterbegin", BANG);
+    const saved = held.length > 0 && !picked && note === null && !sending && (offline || !problem); // safe on the phone, so not drawn as a failure
+    say.toggleAttribute("data-bad", bad && !saved);
+    const words = note !== null && !picked ? esc(note) : picked ? about(picked) : sending ? "Sending…" : saved ? savedHere(held.at(-1)!) : problem ? problemWords(problem, says) : reading ? "Opening your log…" : line(today);
+    const sign = saved ? HELD : bad ? BANG : "";
+    // On a wide screen the line is the list's last row, so it starts with its day too.
+    get(".day").textContent = sign || (note !== null && !picked) || !(picked ?? today) ? "" : says.weekday((picked ?? today)!.at);
+    if (say.dataset.words !== words + sign.length) {
+      say.dataset.words = words + sign.length;
+      say.querySelector(":scope > svg")?.remove();
+      say.insertAdjacentHTML("afterbegin", sign);
       const p = say.querySelector("p")!;
       p.innerHTML = words;
       p.toggleAttribute("data-content", words.startsWith("<span data-content>") && words.endsWith("</span>")); // all of it is from her log
@@ -115,16 +117,40 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     wrong.style.visibility = quiet && !offline ? "hidden" : ""; // its place is kept, so the line beside it breaks once
     wrong.hidden = !offline && (!ready || sending !== null || problem !== null || (note !== null && !picked) || !shift || !(shift.lunch ? !shift.fixed : shift === today && canReopen(all, book.now())));
 
+    // From a tap until its line is in, the buttons wait as they were. Then they change once.
+    const waitsOn = (quiet || sending !== null) && main.dataset.words !== undefined;
+    if (waitsOn) for (const b of root.querySelectorAll<HTMLButtonElement>(".main button, .slot button")) b.disabled = true;
+    else buttons();
+
+    // Every link is there in every state. One that can't do anything yet is off.
+    const away = !book.d.sample && !page.who && !loading; // someone with a log and a new phone signs in here
+    const side = get<HTMLButtonElement>(".also button");
+    side.textContent = away ? SAY.mine : "Past lunch";
+    side.dataset.go = away ? "find" : "late";
+    get<HTMLButtonElement>("[data-go=payday]").disabled = all.length === 0;
+
+    // Today is in the line under the list, so the list has the shifts before it.
+    const week = all.slice(-5, -1);
+    get(".week").hidden = week.length === 0;
+    get(".week").innerHTML = week.map((s) => `<li data-content><span>${says.weekday(s.at)}</span> <span>${inWords(s, says)}</span></li>`).join("");
+    get(".key").hidden = all.length > 0 || reading || offline;
+  }
+
+  function buttons() {
+    const page = book.page.get();
+    const { written, sending, problem, ready, held } = page;
+    const { all } = view();
+    const can = open(all, book.now()), today = all.at(-1), offline = problem?.what === "offline";
     // The main button is always the next thing to log, and stays off for a moment after each line.
-    const lead: Kind = next ? "in" : can.includes("no-lunch") || sending ? "no-lunch" : "out";
+    const lead: Kind = can.includes("in") ? "in" : can.includes("no-lunch") || sending ? "no-lunch" : "out";
     const does = problem?.what === "locked" ? "code" : lead;
     face(main, does === "code" ? "Enter the password" : LABELS[lead], does === "no-lunch" ? WHOLE : "");
     main.dataset.does = does;
-    main.disabled = quiet || (does === lead && (!(ready || offline) || sending !== null || !can.includes(lead)));
+    main.disabled = (does === lead && (!(ready || offline) || sending !== null || !can.includes(lead)));
 
     // Once lunch is in, the left button asks someone to back it up.
     const lunch = current(all, book.now())?.lunch;
-    const { asked } = book.page.get();
+    const { asked } = page;
     const asking = !sending && !offline && !!lunch && lunch.kind === "no-lunch" && !today?.backed;
     const isAsked = asking && asked?.index === lunch.index && asked.reached;
     const askWords = isAsked ? "Link for someone else" : who ? `Ask ${first(who)} to confirm` : "Link for a coworker";
@@ -134,34 +160,25 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     right.textContent = LABELS.out;
     right.dataset.does = "out";
     right.hidden = lead === "out" || !can.includes("out");
-    left.disabled = right.disabled = quiet || !(ready || offline) || sending !== null;
+    left.disabled = right.disabled = !(ready || offline) || sending !== null;
     const answers = !left.hidden || !right.hidden;
     get(".rest").hidden = !answers;
-    get(".key").hidden = all.length > 0 || reading || offline;
-
-    // Someone with a log and a new phone signs in here. Nobody is asked to before they tap.
-    const away = !book.d.sample && !book.page.get().who && !loading;
-    const side = get<HTMLButtonElement>(".also button");
-    side.textContent = away ? SAY.mine : "Past lunch";
-    side.dataset.go = away ? "find" : "late";
-    // Offered only when they can do something: a late lunch needs a signal, a pay stub needs shifts. The others keep their places.
-    side.style.visibility = offline ? "hidden" : "";
-    get("[data-go=payday]").style.visibility = all.length === 0 ? "hidden" : "";
 
     // One thing at a time under the main button: her answers, or what helps next.
-    if (!sending) offer(held.length ? "held" : known && ready ? offerFor(all, written.length, book.now(), known) : null);
+    offer(held.length ? "held" : known && ready ? offerFor(all, written.length, book.now(), known) : null);
     if (answers) get(".offer").hidden = true;
     for (const x of get(".offer").querySelectorAll<HTMLButtonElement>("button")) x.disabled = sending !== null;
-
-    // Today is in the line under the panels, so the list has the shifts before it.
-    const week = all.slice(-5, -1);
-    get(".week").hidden = week.length === 0;
-    get(".week").innerHTML = week.map((s) => `<li data-content><span>${says.weekday(s.at)}</span> <span>${inWords(s, says)}</span></li>`).join("");
   }
 
   const data = (text: string) => `<span data-content>${text}</span>`;
-  const about = (s: Shift) => data(`${says.day(s.at)}. ${inWords(s, says)}.`);
-  const waiting = (h: Held) => `${LABELS[h.kind]} at ${data(says.time(h.at))} is saved here.`;
+  /** The weekday is left out where the line already starts with it. */
+  const about = (s: Shift) => data(`<span class="weekday-too">${says.weekday(s.at)}, </span>${says.date(s.at)}. ${waiting(s) ? `${LABELS[s.lunch!.kind]} is saved here.` : inWords(s, says)}`);
+  /** A lunch that waits for a signal: it isn't in the log yet. */
+  const waiting = (s: Shift) => {
+    const { held, sending, written } = book.page.get();
+    return held.length > 0 && !!s.lunch && s.lunch !== sending && s.lunch.index >= written.length;
+  };
+  const savedHere = (h: Held) => `${LABELS[h.kind]} ${h.late ? `on <span class="together" data-content>${says.day(h.at)}</span>` : `at ${data(says.time(h.at))}`} is saved here.`;
   /** A button's words, with the picture its tap puts in today's panel. */
   const face = (button: HTMLElement, words: string, mark: string) => {
     if (button.dataset.words === words) return;
@@ -176,7 +193,7 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     if (box.dataset.shows === shows) return;
     box.dataset.shows = shows;
     const one = (words: string, take: Offer, label: string) => `<p>${words}</p><button type="button" class="plain" data-take="${take}">${label}</button>`;
-    box.innerHTML = told ? `<p role="status">${told}</p>` : what === "held" ? "<p>It sends while Clocked On is open and you have a signal.</p>"
+    box.innerHTML = told ? `<p role="status">${told}</p>` : what === "held" ? "<p>Open this with a signal to send it.</p>"
       : what === "chat" ? one("Next time, text “no lunch”", what, "Find the chat")
       : what === "remind" ? one("Get asked at lunchtime", what, SAY.remind)
       : what === "keep" ? one(SAY.wiped, what, SAY.save) : "";
@@ -185,17 +202,17 @@ export function showFirst(root: HTMLElement, book: Book, go: Go, note: string | 
     if (what === "keep") await keepSheet(root, book);
     else if (what === "remind") { if (await remindSheet(root, book)) told = SAY.asks; }
     else {
-      if (!(await book.d.openRoom())) told = book.d.sample ? "That works in the Polkadot app." : "Find Clocked On in your Polkadot app’s chats.";
+      if (!(await book.d.openRoom())) told = book.d.sample ? "That works in the Polkadot app." : "Find Clocked On in the app’s chats.";
       await book.d.kv.set("chat-shown", true);
     }
     return learn();
   }
 
   function line(today: Shift | undefined): string {
-    if (!today) return "Each square is a shift. Clock in to start today’s.";
+    if (!today) return "Each square is a shift nobody can edit. Clock in to start today’s.";
     if (today.out) return `${data(stamp("Out", today.out, says))}. Payroll can’t edit that.`;
     if (!today.lunch) return about(today);
-    if (today.backed || late(today) || today.fixed) return data(`${inWords(today, says)}.`);
+    if (today.backed || late(today) || today.fixed) return data(inWords(today, says));
     const { asked } = book.page.get();
     if (asked?.index === today.lunch.index && asked.reached) return data(`Asked ${esc(first(asked.name ?? ""))}.`);
     if (worked(today)) return `No lunch at ${data(says.time(today.lunch.at))}. Payroll can’t edit that.`;

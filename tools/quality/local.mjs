@@ -21,6 +21,14 @@ const outDir = path.resolve(flag("--out") ?? path.join(appDir, ".quality"), only
 const run = (cmd, argv, cwd) => { const r = spawnSync(cmd, argv, { cwd, stdio: "inherit" }); if (r.status !== 0) { console.error(`${cmd} ${argv.join(" ")} failed in ${cwd}`); process.exit(r.status ?? 1); } };
 
 if (!fs.existsSync(path.join(here, "node_modules"))) run("npm", ["install", "--no-audit", "--no-fund"], here);
+// One run at a time for an app: two runs empty and fill the same folder, and both reports come out
+// wrong without saying so (a builder's run and the supervisor's overlapped on 22 Dec 2026).
+const lock = path.join(appDir, ".quality.lock");
+const other = fs.existsSync(lock) ? Number(fs.readFileSync(lock, "utf8")) : 0;
+const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+if (other && other !== process.pid && alive(other)) { console.error(`Another run of local.mjs is at work on ${appDir} (process ${other}). Wait for it to finish.`); process.exit(3); }
+fs.writeFileSync(lock, String(process.pid));
+process.on("exit", () => { try { if (Number(fs.readFileSync(lock, "utf8")) === process.pid) fs.rmSync(lock); } catch { /* gone already */ } });
 if (!args.includes("--no-build")) {
   if (fs.existsSync(path.join(appDir, "direction.json")) && fs.existsSync(path.join(here, "..", "fonts", "fetch.mjs"))) run("node", [path.join(here, "..", "fonts", "fetch.mjs"), appDir], process.cwd());
   if (!fs.existsSync(path.join(appDir, "node_modules"))) run("npm", ["ci", "--no-audit", "--no-fund"], appDir);

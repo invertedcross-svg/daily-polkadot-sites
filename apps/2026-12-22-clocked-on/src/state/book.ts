@@ -44,7 +44,11 @@ export interface Page {
   /** What she tapped with no signal, in order. It is on this phone only, and goes out when the log can be reached. */
   held: Held[];
 }
-export interface Held { kind: Kind; at: number }
+export interface Held {
+  kind: Kind; at: number;
+  /** A past lunch. `at` is when she says it was, and it goes out as added late. */
+  late?: true;
+}
 
 /** A tap, kept from before it is sent until the network has it. A refresh in between loses nothing, and a second try can say when the first one was. */
 interface Unsent {
@@ -55,7 +59,7 @@ interface Unsent {
 /** Sent this much later than the tap, a line says both times. */
 const PROMPT = 600;
 /** Bulletin keeps files for about two weeks. The link says a day less. */
-const KEPT = 13 * 86_400;
+export const KEPT = 13 * 86_400;
 
 export interface Link { hash: string; until: number }
 export type Opened =
@@ -101,7 +105,8 @@ export function shown(p: Page): Shift[] {
 }
 
 /** The same once everything that waits for a signal is in: what decides which button comes next. */
-export const ahead = (p: Page): Shift[] => (p.held.length === 0 ? shown(p) : shifts([...p.written, ...(p.sending ? [p.sending] : []), ...p.held.map(({ kind, at }, i): Line => ({ kind, at, about: null, yes: null, index: p.written.length + (p.sending ? 1 : 0) + i }))]));
+export const ahead = (p: Page): Shift[] => (p.held.length === 0 ? shown(p) : shifts(withHeld(p)));
+const withHeld = (p: Page): Line[] => [...p.written, ...(p.sending ? [p.sending] : []), ...p.held.map(({ kind, at, late }, i): Line => ({ kind, at, about: late ? at : null, yes: null, index: p.written.length + (p.sending ? 1 : 0) + i }))];
 
 export class Book {
   readonly page: Store<Page> = createStore<Page>({ who: null, written: [], sealed: [], sending: null, problem: null, ready: false, loading: true, asked: null, yes: null, held: [] });
@@ -156,6 +161,12 @@ export class Book {
     // One that was refused keeps its place: the lines after it wait for her tap.
     if (!next || sending || this.waiting(written)) return;
     await this.keepHeld(rest);
+    if (next.late) {
+      // Turned down, or the signal went again: it stays on the phone until the log is next read.
+      if (canAdd(written, next.at, this.now())) void this.write(next.kind, next.at).then((ok) => (ok ? undefined : this.keepHeld([next, ...this.page.get().held])));
+      else await this.sendHeld();
+      return;
+    }
     // Logged some other way since, from the chat or another phone.
     const counts = isLunch(next.kind) ? canAdd(written, next.at, this.now()) : open(shifts(written), next.at).includes(next.kind);
     if (!counts) return this.sendHeld();
@@ -286,8 +297,15 @@ export class Book {
     return Math.round((wall.getTime() - new Date(at.toLocaleString("en-US", { timeZone: "UTC" })).getTime()) / 60_000);
   }
 
-  canAdd(about: number): boolean { return canAdd(this.page.get().written, about, this.now()); }
-  addLate(kind: Lunch, about: number): Promise<boolean> { return this.write(kind, about); }
+  canAdd(about: number): boolean { return canAdd(withHeld(this.page.get()), about, this.now()); }
+  /** A past lunch. True once the network has it, or once it is on this phone to go out later. */
+  async addLate(kind: Lunch, about: number): Promise<boolean> {
+    const p = this.page.get();
+    if (p.problem?.what !== "offline") return this.write(kind, about);
+    if (!this.canAdd(about)) return false;
+    await this.keepHeld([...p.held, { kind, at: about, late: true }]);
+    return true;
+  }
 
   // ---------------------------------------------------------------- back me up
 

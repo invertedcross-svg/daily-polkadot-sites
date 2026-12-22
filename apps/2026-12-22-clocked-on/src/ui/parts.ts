@@ -24,12 +24,12 @@ export const marks = (s: Shift): string => (s.fixed ? CHANGED : late(s) ? LATE :
 /** The date under a panel's picture. Every square in the product has the same one: the day of the month. */
 export const strip = (date: string, beside = ""): string => `<span class="strip" data-content aria-hidden="true">${date}${beside}</span>`;
 
-/** The same in words, with each small mark ahead of the words it stands for. That is where the marks are explained. */
-export function told(s: Shift, says: Says, between = ". "): string {
+/** The same in whole sentences, with each small mark ahead of the words it stands for. That is where the marks are explained. */
+export function told(s: Shift, says: Says, between = " "): string {
   const said = esc(lunchOf(s, says));
   const beside = (mark: string, word: string) => `, <span class="together">${mark} ${word}</span>`; // a mark never ends a line alone
   const marked = s.fixed ? said.replace(", changed", beside(CHANGED, "changed")) : said.replace(/, (added late|no signal,?)/, (_, word: string) => beside(LATE, word));
-  return s.backed ? `${marked}${between}<span class="together">${BACKED} ${esc(backedBy(s)).replace(/ |$/, "</span>$&")}` : marked;
+  return s.backed ? `${marked}.${between}<span class="together">${BACKED} ${esc(backedBy(s)).replace(/ |$/, "</span>$&")}.` : `${marked}.`;
 }
 
 /** A shift in words, for someone who can't see its panel. */
@@ -43,28 +43,20 @@ const ROW = 5;
 /** Rows of five with the newest on top, so the balloon's tail touches today. Done twice, it undoes itself. */
 export const newestFirst = <T>(cells: readonly T[]): T[] =>
   Array.from({ length: Math.ceil(cells.length / ROW) }, (_, i) => cells.slice(i * ROW, i * ROW + ROW)).reverse().flat();
-/** Her last shifts, to look at: blank ones ahead of the first, the heavy outline on the last. */
-export const board = (all: readonly Shift[], says: Says): string => {
-  const seen = all.slice(-PANELS);
-  return newestFirst([...Array<string>(PANELS - seen.length).fill('<li><div class="panel"></div></li>'), ...seen.map((s, i) =>
-    `<li><div class="panel" data-state="${stateOf(s)}"${i === seen.length - 1 ? " data-now" : ""} role="img" aria-label="${spelled(s, says)}">${picture(s)}${strip(says.number(s.at), marks(s))}</div></li>`)]).join("");
-};
-
 /** One day drawn large: the thing the screen is about. */
 export const large = (state: string, inside: string, date = ""): string =>
   `<div class="pic large panel" data-state="${state}">${inside}${date && strip(date)}</div>`;
 
-const arrow = (d: string) => `<svg viewBox="0 0 12 20" aria-hidden="true"><path d="${d}"/></svg>`;
-/** A row of times to tap, half an hour apart, written as the log writes them. The arrows bring the ones before and after. */
+/** Three times to pick from, half an hour apart, written as the log writes them, and the way to the ones before and after. */
 export function times(box: HTMLElement, o: { at: number; label(minute: number): string; fits?(minute: number): boolean; on(minute: number): void }): void {
   const STEP = 30;
   let at = o.at, middle = o.at;
   const fits = (m: number) => o.fits?.(m) ?? true;
   const draw = () => {
-    box.innerHTML = `<button type="button" class="plain" data-move="-3" aria-label="Earlier">${arrow("M9 3L3 10L9 17")}</button>${[-1, 0, 1].map((n) => {
+    box.innerHTML = `${[-1, 0, 1].map((n) => {
       const m = middle + n * STEP;
       return `<button type="button" class="plain" data-at="${m}" aria-pressed="${m === at}"${fits(m) ? "" : " disabled"}><span data-content>${o.label(m)}</span></button>`;
-    }).join("")}<button type="button" class="plain" data-move="3" aria-label="Later"${fits(middle + 2 * STEP) ? "" : " disabled"}>${arrow("M3 3L9 10L3 17")}</button>`;
+    }).join("")}<button type="button" class="plain" data-move="-3">Earlier</button><button type="button" class="plain" data-move="3"${fits(middle + 2 * STEP) ? "" : " disabled"}>Later</button>`;
   };
   box.onclick = (e) => {
     const button = (e.target as Element).closest<HTMLButtonElement>("button");

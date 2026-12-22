@@ -15,8 +15,7 @@ export async function showAsk(root: HTMLElement, book: Book, go: Go, i: Incoming
     ${header("Back up a coworker", book.d.sample, true)}
     ${large("worked", WHOLE, says.day(i.ask.at))}
     <div class="side">
-      ${balloon(says.time(i.ask.at), `<span data-content>${esc(i.ask.name)}</span>:<br>“I worked through lunch”`, "The question")}
-      <p class="logged"></p>
+      ${balloon(says.time(i.ask.at), `<span data-content>${esc(i.ask.name)}</span>:<br>“I worked through lunch”`, "The question").replace("</p><svg", '</p><p class="logged"></p><svg')}
       <label class="field full"><span>Your name</span><input name="name" autocomplete="name" maxlength="28" value="${esc(name)}"></label>
       <div class="say"><p role="status">You can’t undo this. Payroll may see your name.</p></div>
       <div class="main"><button type="button" data-does="yes">Yes, I saw it</button></div>
@@ -32,7 +31,7 @@ export async function showAsk(root: HTMLElement, book: Book, go: Go, i: Incoming
 
   const refuse = (why: string) => { off = true; yes.disabled = input.disabled = true; status.textContent = why; };
   // Her own link opened on her own phone. Another phone or browser can't be told apart, and the yes says so.
-  const own = () => { if (!off && !book.d.sample && book.page.get().who === i.ask.who) refuse("This is your own lunch. A coworker has to say yes."); };
+  const own = () => { if (!off && !book.d.sample && book.page.get().who === i.ask.who) refuse("This is your lunch. A coworker has to say yes."); };
   const stop = book.page.subscribe(own);
   own();
   // The link only claims a time. The network has the real one.
@@ -69,11 +68,13 @@ export async function showAsk(root: HTMLElement, book: Book, go: Go, i: Incoming
     if (sent.reached) {
       done = true;
       root.querySelector<HTMLElement>(".rest")!.hidden = true;
-      root.querySelector(".field")!.remove();
+      // What went out, line by line: his receipt.
+      const row = (what: string, is: string) => `<div><dt>${what}</dt><dd data-content>${is}</dd></div>`;
+      root.querySelector(".field")!.outerHTML = `<dl class="told">${row("Lunch", `${says.date(i.ask.at)}, ${says.time(i.ask.at)}`)}${row("Name", esc(sent.yes.name))}${row("Signed by", sent.yes.account ? "Your account" : "Nobody")}</dl>`;
       root.querySelector(".logged")!.remove();
       root.querySelector(".total")!.textContent = "Sent";
       root.querySelector(".for")!.innerHTML = `<span data-content>${esc(first(i.ask.name))}</span> has your yes`;
-      status.innerHTML = `${sent.yes.account ? "Your account signed it" : "It went out unsigned"}, as <span data-content>${esc(sent.yes.name)}</span>. Do you lose lunches too?`;
+      status.textContent = "Do you lose lunches too?";
       yes.textContent = onward;
       yes.disabled = false;
       return;

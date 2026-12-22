@@ -3,6 +3,7 @@ dist/
 *.bulletin.car
 dist-worker/
 .quality/
+.quality.lock
 # fonts fetched at build time (tools/fonts/fetch.mjs): never committed
 apps/*/public/fonts/
 apps/*/src/fonts.gen.css

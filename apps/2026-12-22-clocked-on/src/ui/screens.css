@@ -5,9 +5,10 @@ h2 { font: 400 var(--shout)/1.15 var(--talk); letter-spacing: 0.012em; word-spac
 header p + .back { margin-left: 8px; }
 header p { margin-left: auto; }
 
-/* Three places that never move, whichever links are there. */
+/* Three links that never move. One that can't do anything yet is off. */
 .also { display: flex; flex-wrap: wrap; justify-content: space-between; margin: 4px -8px 0; }
 .also button { min-height: 48px; padding: 4px 8px 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.also button:disabled { text-decoration-style: dashed; }
 
 /* ---- fields ---- */
 .field { display: grid; gap: 4px; min-width: 0; }
@@ -17,25 +18,31 @@ input::placeholder { color: var(--ink); opacity: 0.6; }
 input:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .stub { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(50% - 7px, 9rem), 1fr)); gap: 12px var(--pair); margin-top: 16px; }
 .full { grid-column: 1 / -1; }
-.dates { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.dates > * { display: block; }
+/* the days it talks about are chosen in the squares, so no single one speaks */
+[data-screen="payday"] .tail { display: none; }
+[data-screen="payday"] .say { min-height: 48px; }
+[data-screen="payday"] .stub { margin-top: 12px; }
 
 /* ---- which day, and about when ---- */
 .days { border: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(max((100% - 6 * var(--gutter) - 1px) / 7, 2.5rem), 1fr)); gap: var(--gutter); margin-top: 16px; }
 .days label { position: relative; }
 .days input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .days .panel { aspect-ratio: 0.72; }
+.days .panel > svg { padding: 3px; }
+.days .strip, .large .strip { justify-content: center; padding-left: 0; padding-right: 0; }
 .weekday { position: absolute; inset: 0 0 var(--strip); display: grid; place-items: center; padding-top: 3px; }
 .days input:checked + .panel, .days input:checked + .panel .strip { background: var(--ink); color: var(--ground); font-weight: 700; }
 /* a day that already has its lunch shows it, and can't be pressed */
 .days input:disabled { cursor: default; }
-.days input:disabled + .panel { border-width: 1px; }
+.days input:disabled + .panel { border-color: var(--off); }
+.days input:disabled + .panel .strip { color: var(--off); }
 .days input:focus-visible + .panel { outline: 4px solid var(--ink); outline-offset: 3px; }
 .when { margin-top: 16px; }
-.times { display: grid; grid-template-columns: 44px repeat(3, minmax(0, 1fr)) 44px; gap: var(--gutter); margin-top: 4px; }
-.times .plain { min-height: 52px; padding-left: 0; padding-right: 0; font-variant-numeric: tabular-nums; }
+.times { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gutter); margin-top: 4px; }
+.times .plain { grid-column: span 2; padding-left: 0; padding-right: 0; font-variant-numeric: tabular-nums; }
+.times [data-move] { grid-column: span 3; }
 .times [aria-pressed="true"] { background: var(--ink); color: var(--ground); }
-.times svg { width: 12px; height: 20px; margin-top: -2px; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 3; }
-.times :disabled { border-width: 1px; opacity: 0.6; }
 
 /* ---- one day drawn large, and what is said and done about it ---- */
 .side { display: contents; }
@@ -45,8 +52,15 @@ input:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .large .strip { font: 400 var(--shout)/1 var(--talk); letter-spacing: 0.012em; word-spacing: 0.03em; border-top-width: var(--stroke); }
 .balloon ~ .large, .balloon + .list { margin-top: 26px; }
 [data-screen="ask"] .field { margin-top: 12px; }
+.logged { margin: 12px 0 0 -2px; }
 .logged:empty { display: none; }
-.logged { margin-top: 12px; }
+[data-screen="ask"] .for { margin-top: 18px; }
+/* what went out, or what is left to do: a word and its answer on each line */
+.told { margin-top: 16px; border-top: var(--stroke) solid var(--ink); }
+.told div { display: flex; align-items: center; min-height: 40px; padding-top: 3px; border-bottom: 1px solid var(--ink); }
+.told + .main { margin-top: 16px; }
+.told dt { flex: 0 0 6.4em; }
+.told dd { flex: 1; font-weight: 700; }
 
 /* ---- the record ---- */
 .sum { margin-top: 12px; }
@@ -54,15 +68,17 @@ input:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .verdict { margin-top: 2px; font-weight: 700; text-wrap: balance; }
 .rows { border-top: var(--stroke) solid var(--ink); }
 .rows .panel { flex: none; width: 40px; aspect-ratio: 1; border-width: 2px; }
+.rows .panel > svg { padding: 2px; }
 .rows li > :nth-child(2) { flex: 0 0 6.2em; }
 .rows li > :last-child { flex: 1 1 9em; }
 .rows li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; padding: 6px 0; border-bottom: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
-.list > p { margin-top: 12px; text-wrap: balance; }
-.proof { margin-top: 20px; }
+.list > p { margin-top: 12px; text-wrap: pretty; }
+.proof { margin-top: 12px; }
 .proof > p { margin-bottom: 12px; text-wrap: balance; }
 .proof .rest { margin-top: 12px; }
 .proof details { margin-top: 8px; }
-summary { min-height: 44px; padding-top: 12px; font-weight: 700; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+summary::-webkit-details-marker { display: none; }
+summary { list-style: none; width: fit-content; min-height: 44px; padding-top: 12px; font-weight: 700; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 summary:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .proof dd { overflow-wrap: anywhere; }
 
@@ -73,16 +89,18 @@ summary:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 @media (max-width: 899px) {
   [data-screen="late"], [data-screen="ask"], [data-screen="record"]:has(.large) { min-height: 100svh; }
   header { order: -4; }
+  .balloon ~ .large, .side .balloon + .large { margin-top: 32px; }
   .days { order: -3; }
   .side .balloon { order: -2; }
   .large { order: -1; }
+  /* the sheet covers these */
+  #app:has(dialog[open]) :is(.also, .stub) { visibility: hidden; }
+  /* the same sandwich before and after his yes */
+  [data-screen="ask"] .large > svg { height: min(180px, 100% - var(--strip)); top: calc((100% - var(--strip) - min(180px, 100% - var(--strip))) / 2); }
   .side .rest { margin-top: 12px; }
   [data-screen="late"], [data-screen="ask"], [data-screen="record"]:has(.large) { grid-template-rows: auto auto 1fr; }
   .side .say { min-height: 60px; }
 }
-
-/* the narrowest phones: the times still fit their boxes */
-@media (max-width: 379px) { .times { grid-template-columns: 40px repeat(3, minmax(0, 1fr)) 40px; gap: 4px; } }
 
 /* ---- the sheet ---- */
 dialog { width: 100%; max-width: 460px; max-height: 100dvh; margin: auto auto 0; padding: 20px var(--edge) calc(20px + env(safe-area-inset-bottom)); border: 0; border-top: 4px solid var(--ink); background: var(--ground); color: var(--ink); overflow: auto; }
@@ -94,18 +112,22 @@ dialog .big { margin-top: 20px; }
 .facts { margin-top: 16px; display: grid; gap: 8px; }
 .facts div { display: flex; flex-wrap: wrap; gap: 0 12px; }
 .facts dt { flex: 0 0 6em; }
-.facts dd { flex: 1 1 9em; margin: 0; font-weight: 700; text-wrap: balance; }
+.facts dd { flex: 1 1 9em; margin: 0; font-weight: 700; text-wrap: pretty; }
 .big { width: 100%; min-height: 80px; padding-top: 4px; border: 4px solid var(--ink); font-size: var(--shout); font-weight: 700; }
 .plain { min-height: 48px; padding: 4px 14px 0; border: var(--stroke) solid var(--ink); background: var(--ground); font-weight: 700; }
 dialog > .plain { width: 100%; margin-top: 12px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pair); margin-top: 12px; }
 .pair > :only-child { grid-column: 1 / -1; }
-button:disabled { cursor: default; }
 
-/* ---- more ---- */
-.things { list-style: none; margin-top: 20px; border-top: var(--stroke) solid var(--ink); }
-.things li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--ink); }
-.things li > :first-child { flex: 1 1 9em; padding-top: 4px; text-wrap: balance; }
+/* ---- more: three things, each a third of the phone ---- */
+[data-screen="more"] { min-height: 100svh; grid-template-rows: auto 1fr auto; }
+.things { display: grid; margin-top: 12px; border-top: var(--stroke) solid var(--ink); }
+.things section { display: grid; align-content: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--ink); }
+.things h2 + p { margin-top: 2px; }
+.does { display: flex; flex-wrap: wrap; gap: var(--pair); }
+.does > .plain { flex: 1 1 calc(50% - var(--pair)); padding-left: 10px; padding-right: 10px; white-space: nowrap; }
+.does label { flex: 1 0 100%; margin: 4px 0 -4px; }
+[data-screen="more"] .say { min-height: 48px; }
 .with { display: flex; flex: 1 0 100%; min-width: 0; gap: var(--gutter); }
 .with input { flex: 1; }
 
@@ -115,24 +137,34 @@ button:disabled { cursor: default; }
   #app:not([data-screen="home"]) { grid-template-rows: none; }
   .side { display: flex; flex-direction: column; grid-area: 2 / 2; margin-top: 40px; }
   .side > :first-child { margin-top: 0; }
+  .things { grid-column: 1 / -1; margin-top: 40px; grid-auto-rows: minmax(180px, auto); }
+  .things section { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 60px; align-items: center; padding: 20px 0; }
+  #app[data-screen="more"] { min-height: 0; }
+  [data-screen="more"] .say { grid-column: 2; }
+  /* three times and the way past them, on one row */
+  [data-screen="late"] .times { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  [data-screen="late"] .times .plain { grid-column: auto; }
+  [data-screen="late"] [data-move="-3"] { order: -1; }
   .side .say { margin-top: auto; }
   .side .rest { margin-top: 12px; }
   .pic { grid-area: 2 / 1; margin-top: 40px; }
   .pic .panels { margin-top: 0; }
   .panels.pic { align-self: start; }
   /* the picture and what is said about it start and end together */
-  .large { --strip: 3.5rem; min-height: 560px; }
+  .large { --strip: 3.5rem; min-height: 500px; }
+  [data-screen="record"] .large { min-height: 444px; }
+  [data-screen="ask"] .large { min-height: 560px; }
+  .told { flex: 1; display: grid; grid-auto-rows: 1fr; margin-top: 24px; }
   .balloon ~ .large { margin-top: 40px; }
-  .side .balloon { grid-area: auto; flex: 1; justify-content: center; }
-  .side .balloon ~ .say { margin-top: 0; }
+  .side .balloon { grid-area: auto; }
   .large > svg * { stroke-width: 1.3; }
-  [data-screen="late"] .when { margin-top: 28px; }
-  /* payday: the shifts on the left, the stub and the difference on the right */
-  [data-screen="payday"] .pic { grid-area: 2 / 1 / 6 / 2; }
-  [data-screen="payday"] .balloon { grid-area: 2 / 2; }
-  [data-screen="payday"] .stub { grid-area: 3 / 2; margin-top: 24px; }
+  [data-screen="late"] .when { margin-top: auto; }
+  /* payday: the shifts and the button stand where they do on the first screen, the stub is the list beside them */
+  #app[data-screen="payday"] { grid-template-rows: auto auto 1fr auto auto; }
+  [data-screen="payday"] .pic { grid-area: 2 / 1 / 5 / 2; }
+  [data-screen="payday"] .stub { grid-area: 3 / 2; grid-template-columns: 1fr; grid-template-rows: auto 1fr 1fr; gap: 0; margin-top: 24px; border-top: var(--stroke) solid var(--ink); }
+  .stub > * { display: grid; grid-template-columns: 11em 1fr; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--ink); }
   [data-screen="payday"] .say { grid-area: 4 / 2; }
-  [data-screen="payday"] .main { grid-area: 5 / 2; align-self: end; }
   /* payroll reads the days, so the balloon points at the first of them */
   #app[data-screen="record"]:has(.rows) { grid-template-rows: auto auto 1fr; }
   [data-screen="record"]:has(.rows) .balloon { grid-area: 2 / 1; }
