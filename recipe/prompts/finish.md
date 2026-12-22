@@ -46,4 +46,12 @@ Finish with exactly this line:
 Faults: N
 ```
 
-Save the reply unedited as `reviews/finish.md` (then `finish-2.md`). Fix every row. A row you leave goes in `reviews/weak-spots.md` with the reason.
+Save the reply unedited as `reviews/finish.md` (then `finish-2.md`). Fix every row. A row you leave goes in `reviews/weak-spots.md` under "Finish, left as is", with the reason.
+
+For the second pass, give the new finisher two more things and add this paragraph to the end of the prompt: the first list (`reviews/finish.md`) and the "Finish, left as is" lines. Without them the second pass pulled the opposite way on four parts the first had settled.
+
+```
+You also have the list an earlier checker made of an earlier build, and the rows the maker chose
+to leave, each with a reason. Those were fixed or decided. Do not ask for one to be undone: if a
+fix made something else loose, name the new fault. Do not repeat a row that was left with a reason.
+```
