@@ -5,7 +5,7 @@ Scoring: a hit marked **block** stops the build alone. Other hits count per scre
 The build stops at 3 causes in the first phone viewport, 5 on any one screen, or 5 found only in source. Rows marked *note* never count.
 Read the rows marked **block** before you write a screen. Use the rest to repair, not to plan: look up the id from the report, make the change in the third column, build again.
 Repair the ground, the layout and the headline first. They clear several rows at once.
-A choice made in `direction.json` is not counted, except R1 and R2. Excuse a real exception in `quality.json` under `lint.allow`, with the reason.
+A choice made in `direction.json` is not counted, except R1 and R2: the dealt language, type class, layout and motion each waive the rows that are theirs (comic panels keep S10's solid shadows; `WAIVE` in `tools/quality/tells.mjs` is the list, and the report names what it left out). Excuse a real exception in `quality.json` under `lint.allow`, with the reason.
 
 ## Retired looks
 
@@ -121,6 +121,8 @@ A choice made in `direction.json` is not counted, except R1 and R2. Excuse a rea
 | K16 | Sparkline, dot row or donut with no label or source | The one chart that answers a question, with units | critic |
 | K17 | Row with tag, title, meta, quote and thumbnail all at once | Title, one deciding fact, one action | critic |
 | K18 | "Sent" or "Saved" with nothing behind it | Wire it, or remove it | critic |
+| K20 | A control that cannot be used now, or is waiting on a send, drawn like one that can: same ink, same fill, same edge | Its own look while it is off: lighter ink and a lighter or dashed edge, words still readable | script, block |
+| K21 | A label with under 8px to its button's edge | Narrow what sits beside it, shorten the label, or let the row wrap | script, block |
 | K19 | The browser's own date or time field (`input type=date`, `time`). It draws in the device's format, which will not match the dates the product writes | The product's own control: its squares, a strip of days, a row of times. A date years away is excused in `quality.json`, `lint.allow` | script, block |
 
 ## Motion

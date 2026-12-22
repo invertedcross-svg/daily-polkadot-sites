@@ -36,6 +36,7 @@ Save its reply unedited as `reviews/product.md` (then `product-2.md`, `product-3
 - A verdict is `pass` when every score is 4 or more and no hard fail is named.
 - On `rework`, fix what the reviewer names. Fix the thing, not its description: a reviewer who could not tell what the product is for needs a clearer first screen, not a sentence.
 - Three rounds each at most. Each round is a new agent with the same prompt and fresh screenshots. Do not tell it what changed.
+- Before a fix, read what earlier replies said about the same part. Two reviewers can pull opposite ways: one said the links at the bottom move when one is missing, the next said the missing one leaves a hole. The answer was a third thing: every link stays in every state, and one that cannot be used is drawn as off (tell K20). A fix that undoes an earlier fix buys a round of nothing.
 - Look at every fix at both sizes, and on every state that draws the changed part. A fix made for the phone changed the order of the weeks there and left the desktop as it was, and the next critic marked consistency down for it.
 - Before round three of the design critic, run the finish pass once more (`reviews/finish-2.md`): two rounds of fixes leave loose ends of their own.
 - A fix may rearrange a screen inside the dealt layout. When it changes what `first_screen` in `direction.json` describes, rewrite that sentence to match and say so in `LOG.md`. Sizes, faces, colors and the motion sentence do not move.

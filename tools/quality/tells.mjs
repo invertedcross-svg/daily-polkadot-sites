@@ -102,6 +102,8 @@ export const RULES = {
   K09: ["count", "chips", "Chip soup", "Write the state as plain text in the row and mark only the one that needs action."],
   K13: ["count", "heroPair", "Filled and outlined button pair in the hero", "Keep one action. Load the sample into the tool so no second button is needed."],
   K14: ["count", "states", "No focus or pressed style", "Add :focus-visible and :active styles to every control."],
+  K20: ["block", "offLook", "A control that cannot be used looks like one that can", "Give it a look of its own while it is off: lighter ink and a lighter or dashed edge. The same goes for a button that is waiting on a send. Keep its words readable."],
+  K21: ["block", "cramped", "A label squeezed into its button", "Leave 8px or more between a label and its button's edge on each side: narrow what sits beside it, shorten the label, or let the row wrap."],
   K19: ["block", "nativeField", "The browser's own date or time field", "The browser draws it in the device's format (30/11/2026, 14:30), which will not match the dates the product writes beside it. Use the product's own control: the squares it already draws, a strip of days, a row of times. A date years away is excused in quality.json, lint.allow, with the reason."],
 
   M01: ["count", "entrance", "Same fade-and-rise on many elements", "Show content at once. Animate only the thing the person just changed."],
@@ -399,6 +401,16 @@ function screenRules(d, ctx) {
     for (const [a, b] of spans) { if (a - end > worst) { worst = a - end; at = end; } end = Math.max(end, b); }
     if (worst > vh * 0.3) add("L19", { y: at, el: "page" }, `${Math.round(worst)}px of nothing from ${Math.round(at)}px down, ${Math.round((worst / vh) * 100)}% of the screen`, d.state);
   }
+  // A disabled button drawn exactly like the secondary buttons beside it, and a label with 5 px
+  // to its button's edge: the fourth critic's reasons for finish 3 (22 Dec 2026).
+  const near = (a, b) => a && b && a.length >= 3 && b.length >= 3 && Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < 40 && Math.abs((a[3] ?? 1) - (b[3] ?? 1)) < 0.2;
+  const twin = (d.off ?? []).filter((o) => o.t && (o.op ?? 1) > 0.85).find((o) => d.controls.some((c) => /^(button|a)$/.test(c.tag) === /^(button|a)$/.test(o.tag) && c.c && near(c.c, o.c) && near(c.fill, o.fill) && c.bs === o.bs && (c.td ?? "none") === (o.td ?? "none")));
+  if (twin) add("K20", twin, `"${twin.t}" is off and drawn like a control that is on`, twin.t);
+  const tight = d.blocks.filter((b) => b.act && !b.svg && b.n >= 2 && b.lines === 1).map((b) => {
+    const c = [...d.controls, ...(d.off ?? [])].find((k) => /^(button|a)$/.test(k.tag) && k.bs && k.bs !== "none" && inside({ ...b, h: b.hgt }, k, 1));
+    return c ? { b, room: Math.min(b.x - c.x, c.x + c.w - (b.x + b.w)) } : null;
+  }).filter((x) => x && x.room < 8).sort((a, b) => a.room - b.room);
+  if (tight.length) add("K21", tight[0].b, `${Math.round(tight[0].room * 10) / 10}px from the label to the button's edge${tight.length > 1 ? `, and ${tight.length - 1} more` : ""}`);
   const native = d.controls.filter((c) => c.tag === "input" && /^(date|time|datetime-local|month|week)$/.test(c.type || ""));
   if (native.length) add("K19", native[0], `${native.length} field${native.length > 1 ? "s" : ""} of type ${[...new Set(native.map((c) => c.type))].join(", ")}`, d.state);
   const heads = own.filter((b) => b.h >= 1 && b.h <= 3);
@@ -506,7 +518,7 @@ function screenRules(d, ctx) {
   // Eyebrow: a short, much smaller line that sits straight above a heading and shares its left edge or center.
   for (const h of heads) {
     if (h.fs < 18) continue;
-    const e = own.filter((b) => b !== h && !b.h && !b.act && b.y + b.hgt <= h.y + 2 && h.y - (b.y + b.hgt) <= 36 && (Math.abs(b.x - h.x) <= 6 || Math.abs(b.x + b.w / 2 - h.x - h.w / 2) <= 6) && !/^(time|label|dt|dd|li|td|th|legend)$/.test(b.tag) && b.land !== "nav").sort((a, b) => b.y - a.y)[0];
+    const e = own.filter((b) => b !== h && !b.h && !b.act && b.y + b.hgt <= h.y + 2 && h.y - (b.y + b.hgt) <= 36 && (Math.abs(b.x - h.x) <= 6 || Math.abs(b.x + b.w / 2 - h.x - h.w / 2) <= 6) && !/^(time|label|dt|dd|li|td|th|legend)$/.test(b.tag) && b.land !== "nav" && (b.land === "dialog") === (h.land === "dialog")).sort((a, b) => b.y - a.y)[0]; // a sheet's heading is not labeled by a line of the page behind it
     if (!e || e.fs > h.fs * 0.62 || wc(e.t) > 9 || wc(e.t) < 1 || /[.?!]$/.test(e.t) || (e.land === "header" && !h.land)) continue;
     if (e.lines > 2 || /^[\d\s:.,/$\u20ac\u00a3]+$/.test(e.t)) continue;
     add("T09", { ...e, t: `${e.t} / ${h.t}` }, `${e.fs}px line above a ${h.fs}px heading`);

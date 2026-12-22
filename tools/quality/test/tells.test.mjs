@@ -110,6 +110,20 @@ test("L19 fires on a phone screen with a hole in its middle; K19 on the browser'
   assert.ok(!ids(run(screen({ controls: [ctl({ tag: "input", type: "text", t: "" })] }))).has("K19"));
 });
 
+test("K20 fires on a disabled button drawn like an enabled one; K21 on a label squeezed into its button", () => {
+  const ink = { c: [20, 20, 20], fill: [255, 255, 255, 1], bs: "solid", td: "none", op: 1 };
+  const on = ctl({ t: "Close", y: 600, ...ink }), off = { tag: "button", t: "Make a payroll link", x: 16, y: 520, w: 358, h: 64, ...ink };
+  assert.ok(ids(run(screen({ controls: [on] }), {})).has("K20") === false);
+  assert.ok(ids(run({ ...screen({ controls: [on] }), off: [off] })).has("K20"));
+  assert.ok(!ids(run({ ...screen({ controls: [on] }), off: [{ ...off, c: [150, 150, 150] }] })).has("K20"), "lighter ink is a look of its own");
+  assert.ok(!ids(run({ ...screen({ controls: [on] }), off: [{ ...off, bs: "dashed" }] })).has("K20"), "so is a dashed edge");
+  assert.ok(!ids(run({ ...screen({ controls: [on] }), off: [{ ...off, op: 0.5 }] })).has("K20"));
+  const time = ctl({ t: "12:00 pm", x: 66, y: 600, w: 80.7, h: 48, ...ink });
+  assert.ok(ids(run(screen({ controls: [time], blocks: [block({ t: "12:00 pm", act: "button", x: 71.1, y: 612, w: 70.4 })] }))).has("K21"));
+  assert.ok(!ids(run(screen({ controls: [{ ...time, w: 120 }], blocks: [block({ t: "12:00 pm", act: "button", x: 90.9, y: 612, w: 70.4 })] }))).has("K21"));
+  assert.ok(!ids(run(screen({ controls: [{ ...time, bs: "none" }], blocks: [block({ t: "12:00 pm", act: "button", x: 71.1, y: 612, w: 70.4 })] }))).has("K21"), "a bare text link has no edge to crowd");
+});
+
 test("L18 fires on a desktop that is the phone column, not on a composed one or under a sheet", () => {
   const wide = (blocks, o = {}) => screen({ size: "desktop", page: { vw: 1280, vh: 800 }, controls: [], blocks, ...o });
   const col = [block({ t: "Which day?", x: 64, y: 100, w: 500 }), block({ t: "About when?", x: 64, y: 300, w: 560 })];

@@ -3,7 +3,7 @@
 // is for a laptop; the cloud builder gets the same output from the "Quality checks" workflow and
 // the shots/<app> branch.
 // Usage: node tools/quality/local.mjs apps/<dir> [--no-build] [--out <dir>] [--only <state,state>]
-// --only shoots just those states into <out>/only/, runs no design checks and leaves the full
+// --only shoots just those states into <out>/only/, runs tells, copy and type on them and leaves the full
 // results alone: a look after a fix, at about 15 seconds a state. The full pass is still the one that counts.
 import fs from "node:fs";
 import path from "node:path";
@@ -38,7 +38,17 @@ fs.rmSync(outDir, { recursive: true, force: true });
 const check = spawnSync("node", [path.join(here, "check.mjs"), `http://localhost:${port}`, appDir, outDir], { stdio: "inherit", env: { ...process.env, ...(only ? { QUALITY_ONLY: only } : {}) } });
 stop();
 let failed = check.status !== 0;
-if (only) { console.log(`\nOnly ${only}: screenshots in ${outDir}. No design checks ran.`); process.exit(failed ? 1 : 0); }
+if (only) {
+  // The three checks that read one screen at a time run on these states too, so a block shows now
+  // and not after the next full run. Sameness needs the first screen, and the motion rules the
+  // motion state: both wait for the full pass.
+  for (const lint of ["tells.mjs", "copy.mjs", "type.mjs"]) {
+    const r = spawnSync("node", [path.join(here, lint), appDir, outDir, "--enforce"], { stdio: "ignore" });
+    if (r.status !== 0) { failed = true; console.log(`BLOCKED on these states: ${lint.replace(".mjs", "")} (${path.join(outDir, "lint", lint.replace(".mjs", ".md"))})`); }
+  }
+  console.log(`\nOnly ${only}: screenshots and three design checks in ${outDir}. The full pass is the one that counts.`);
+  process.exit(failed ? 1 : 0);
+}
 for (const lint of ["tells.mjs", "copy.mjs", "type.mjs", "sameness.mjs"]) {
   const file = path.join(here, lint);
   if (!fs.existsSync(file)) continue;

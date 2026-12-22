@@ -65,11 +65,17 @@ export const srOnly = (b) => (b.cw <= 2 && b.w > 6) || (b.cls ?? []).some((c) =>
 
 export const selectorOf = (b) => b.tag + (b.cls ?? []).slice(0, 2).map((c) => "." + c).join("");
 
-// The state people land on: no hash, else named home or start, else the first in quality.json, else the first dump.
+// The state people land on: the first state in quality.json with no hash and no clicks, else one
+// named home or start, else the first listed, else the first dump. Dumps come in file-name order,
+// so "the first dump with no hash" was once a state three clicks in ("backed" sorts before
+// "start"), and the first-screen word limit was measured on it (22 Dec 2026).
 export function defaultState(dumps, quality) {
   const names = [...new Set(dumps.map((d) => d.state))];
-  const listed = (quality?.states ?? []).map((s) => s.name).filter((n) => names.includes(n));
-  return dumps.find((d) => d.hash === "")?.state ?? names.find((n) => /^(home|start|landing)$/.test(n)) ?? listed[0] ?? names[0];
+  const states = (quality?.states ?? []).filter((s) => names.includes(s.name));
+  const listed = states.map((s) => s.name);
+  const landing = states.find((s) => !(s.hash ?? "") && !(s.clicks ?? []).length)?.name;
+  const bare = states.length ? undefined : dumps.find((d) => d.hash === "")?.state;
+  return landing ?? bare ?? names.find((n) => /^(home|start|landing)$/.test(n)) ?? listed[0] ?? names[0];
 }
 
 // Excuses from quality.json: at most five, each with a rule and a reason.
@@ -205,7 +211,10 @@ export function checkScreens(dumps, L, home) {
   const own = [];
   for (const dump of dumps) for (const s of screensOf(dump, dumps)) {
     const mine = s.blocks.filter((b) => !b.data), data = s.blocks.filter((b) => b.data);
-    const words = mine.reduce((n, b) => n + wordCount(b.t), 0), dataWords = data.reduce((n, b) => n + wordCount(b.t), 0);
+    // `dt` is the part of a block's text that sits in a data-content element of its own: a name
+    // or an amount inside a sentence the product wrote.
+    const inData = mine.reduce((n, b) => n + (b.dt ? wordCount(b.dt) : 0), 0);
+    const words = mine.reduce((n, b) => n + wordCount(b.t), 0) - inData, dataWords = data.reduce((n, b) => n + wordCount(b.t), 0) + inData;
     const add = (rule, measured, limit, o = {}) => findings.push({ rule, state: s.name, where: s.name, measured, limit, ...o });
     const at = (b) => ({ where: `${s.name} ${selectorOf(b)}`, selector: selectorOf(b), text: b.t });
     const pages = dump.page.scrollH / dump.page.vh;

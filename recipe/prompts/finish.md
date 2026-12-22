@@ -23,17 +23,22 @@ Walk this list on every screenshot:
    written twice on one screen; a word that names the wrong device ("on this phone" on a desktop).
 4. Pictures: covered by a tag or a badge; cropped; one drawn with less care than the rest.
 5. Controls and states: something that looks pressable and is not, or still looks editable after
-   it is done; a failure drawn like an ordinary line; a pointer, tail or arrow aimed at the wrong
+   it is done; a control that cannot be used now but looks like one that can; a failure drawn like
+   an ordinary line; a pointer, tail or arrow aimed at the wrong
    thing; the main action no stronger than the ones beside it.
 6. Between screens: an order, a label style or a position that changes between two screens, or
-   between phone and desktop, with no reason you can see.
-7. Space: a desktop screen that leaves half of itself empty, or is the phone screen made wider.
+   between phone and desktop, with no reason you can see; a row that leaves a hole where one of
+   its items is missing.
+7. Space: a desktop screen that leaves half of itself empty, or is the phone screen made wider; a
+   box much larger than the words in it.
 
 Reply with one table and nothing before it:
 
 | state | size | where on the screen | what is loose |
 
-One row per fault. A fault on several screens gets one row that names them all. Then one line for
+One row per fault. A fault on several screens gets one row that names them all. Put first the
+faults that come from one part drawn on many screens (a tile, the main button, a sheet, the space
+under a button), then the faults of single screens in the order of the states. Then one line for
 each state you found nothing on: "<state>: clean". Do not suggest adding explanatory text. Do not
 soften: "slightly", "a bit" and "could" are not needed.
 

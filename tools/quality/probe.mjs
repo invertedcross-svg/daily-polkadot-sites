@@ -11,6 +11,7 @@
 //           typed or the sample's rows (names, amounts, answers), as opposed to the product's own words
 //   boxes   every visible element that draws an edge, a fill, a shadow or a blur
 //   media   images, video, canvas, large svg and CSS background images
+//   off     controls that cannot be used now (disabled, aria-disabled), with how they are drawn
 //   sections  the top-level pieces of the page, each with the order of what is inside it
 // Coordinates are page coordinates in CSS px (y grows down from the top of the document).
 
@@ -151,6 +152,7 @@ const PROBE = () => {
       t: text.slice(0, 600), n: text.length, tag: box.tagName.toLowerCase(), cls: cls(box),
       h: hTag ? Number(hTag[1]) : roleH ? Number(roleH.getAttribute("aria-level")) || 2 : 0,
       act: actOf(box), land: landOf(box), svg: box instanceof SVGElement || undefined, data: box.closest("[data-content]") ? true : undefined,
+      dt: box.closest("[data-content]") ? undefined : nodes.filter((n) => n.parentElement?.closest("[data-content]")).map((n) => n.nodeValue).join(" ").replace(/\s+/g, " ").trim().slice(0, 300) || undefined,
       x: r1(left + sx), y: r1(top + sy), w: r1(right - left), hgt: r1(bottom - top), cw: r1(Math.max(0, inner.width - padL - padR)), lines: tops.length,
       ff: base.ff, fs: r1(fs), fw: base.fw, fst: cs.fontStyle === "normal" ? undefined : cs.fontStyle,
       lh: cs.lineHeight === "normal" ? null : r3((px(cs.lineHeight) ?? 0) / fs), ls: cs.letterSpacing === "normal" ? 0 : r3((px(cs.letterSpacing) ?? 0) / fs),
@@ -214,12 +216,21 @@ const PROBE = () => {
   for (const b of boxes) if (b.img === "url") media.push({ kind: "bg", x: b.x, y: b.y, w: b.w, h: b.h });
 
   // ---- controls in the first viewport ----
-  const controls = [];
+  const controls = [], off = [];
   for (const el of document.body.querySelectorAll("button,[role=button],a[href],input:not([type=hidden]),select,textarea,[role=tab],[role=slider],[role=spinbutton],[contenteditable=true],canvas[tabindex],svg[tabindex]")) {
-    if (!shown(el) || el.disabled) continue;
+    if (!shown(el)) continue;
     const r = el.getBoundingClientRect();
     if (r.width < 8 || r.height < 8 || r.bottom <= 0 || r.top + sy >= vh || r.right <= 0 || r.left >= vw) continue;
-    controls.push({ tag: el.tagName.toLowerCase(), role: el.getAttribute("role") ?? undefined, type: el.getAttribute("type") ?? undefined, t: (el.innerText || el.getAttribute("aria-label") || el.value || "").replace(/\s+/g, " ").trim().slice(0, 48), x: r1(r.left + sx), y: r1(r.top + sy), w: r1(r.width), h: r1(r.height), land: landOf(el), cls: cls(el) });
+    // How it is drawn, to tell a control that cannot be used from one that can (tell K20).
+    const cs = styleOf(el);
+    let op = 1;
+    for (let n = el; n && n !== document.documentElement; n = n.parentElement) op *= Number(styleOf(n).opacity) || 1;
+    const look = { c: rgba(cs.color).slice(0, 3), fill: rgba(cs.backgroundColor), bs: (px(cs.borderTopWidth) ?? 0) > 0 ? cs.borderTopStyle : "none", td: cs.textDecorationLine, op: r3(op) };
+    if (el.disabled || el.getAttribute("aria-disabled") === "true") {
+      off.push({ tag: el.tagName.toLowerCase(), t: (el.innerText || el.getAttribute("aria-label") || el.value || "").replace(/\s+/g, " ").trim().slice(0, 48), x: r1(r.left + sx), y: r1(r.top + sy), w: r1(r.width), h: r1(r.height), ...look });
+      if (el.disabled) continue;
+    }
+    controls.push({ ...look, tag: el.tagName.toLowerCase(), role: el.getAttribute("role") ?? undefined, type: el.getAttribute("type") ?? undefined, t: (el.innerText || el.getAttribute("aria-label") || el.value || "").replace(/\s+/g, " ").trim().slice(0, 48), x: r1(r.left + sx), y: r1(r.top + sy), w: r1(r.width), h: r1(r.height), land: landOf(el), cls: cls(el) });
   }
 
   // ---- sections: the page's top-level pieces and what each holds, in order ----
@@ -262,6 +273,6 @@ const PROBE = () => {
       fonts: [...document.fonts].filter((f) => f.status === "loaded").map((f) => `${f.family.replace(/^["']|["']$/g, "")}|${f.weight}|${f.style}`).filter((v, i, a) => a.indexOf(v) === i),
       viewportMeta: document.querySelector("meta[name=viewport]")?.content ?? null, anim: document.getAnimations().length,
     },
-    blocks, boxes, media, controls, sections,
+    blocks, boxes, media, controls, off, sections,
   };
 };
