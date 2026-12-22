@@ -27,7 +27,7 @@ Do them in order. A stage is done when its exit check passes. Run the check, rea
 | 3 | First screen | `recipe/3-first-screen.md` | The first screen, working, and `reviews/first-screen.md` | `... first-screen` |
 | 4 | Build | `recipe/4-build.md` | Every screen and state, the chain flows, the chat, tests | `... build` |
 | 5 | Copy | `recipe/5-copy.md` | Every word, cut to budget and in one voice | `... copy` |
-| 6 | Critique | `recipe/6-critique.md` | `reviews/design.md`, `reviews/product.md` | `... critique` |
+| 6 | Critique | `recipe/6-critique.md` | `reviews/finish.md`, `reviews/design.md`, `reviews/product.md` | `... critique` |
 | 7 | Ship | `recipe/7-ship.md` | The deploy, `README.md`, `REVIEW.md`, the ledger line | `... ship` |
 | 8 | Retro | `recipe/8-retro.md` | `RETRO.md`, proposals for this recipe, the report to the owner | `... retro` |
 

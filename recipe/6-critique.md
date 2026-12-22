@@ -1,6 +1,6 @@
 # Stage 6: critique
 
-Time: 60 to 90 minutes. Two fresh reviewers judge the finished product from evidence. Neither sees your notes, the contract or the other's verdict.
+Time: 75 to 120 minutes. A fresh finisher lists every loose detail, then two fresh reviewers judge the finished product from evidence. None of them sees your notes, the contract or another's reply.
 
 ## Before the reviewers
 
