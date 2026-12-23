@@ -1,0 +1,5 @@
+{
+  "network": "paseo-next-v2",
+  "rpc": "wss://paseo-asset-hub-next-rpc.polkadot.io",
+  "contracts": {}
+}

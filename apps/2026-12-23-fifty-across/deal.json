@@ -1,0 +1,116 @@
+{
+ "seed": "2026-12-23-fifty-across",
+ "ledger_length": 17,
+ "layouts": [
+  "A03",
+  "A10",
+  "A11",
+  "A14",
+  "A19",
+  "A20",
+  "A34",
+  "A35"
+ ],
+ "languages": [
+  "B01",
+  "B02",
+  "B03",
+  "B09",
+  "B11",
+  "B12",
+  "B13",
+  "B14",
+  "B15",
+  "B16",
+  "B18",
+  "B19",
+  "B23",
+  "B24",
+  "B25",
+  "B29"
+ ],
+ "slack": 0,
+ "directions": [
+  {
+   "layout": "A19",
+   "layout_group": "quantity",
+   "language": "B24",
+   "language_kind": "S",
+   "medium": "sprite",
+   "ground": "scene",
+   "type": "humanist",
+   "explain": "E4",
+   "motion": "instant",
+   "density": "medium",
+   "hue": "150-180",
+   "fonts": {
+    "display": [
+     "Synonym",
+     "Atkinson Hyperlegible Next",
+     "Ysabeau",
+     "Inclusive Sans"
+    ],
+    "text": [
+     "Neco",
+     "Albert Sans",
+     "Frank Ruhl Libre",
+     "Ronzino"
+    ]
+   }
+  },
+  {
+   "layout": "A20",
+   "layout_group": "sequence",
+   "language": "B25",
+   "language_kind": "S",
+   "medium": "dom",
+   "ground": "coolpale",
+   "type": "system",
+   "explain": "E6",
+   "motion": "spring",
+   "density": "sparse",
+   "hue": "0-30",
+   "fonts": {
+    "display": [
+     "System serif",
+     "System sans",
+     "System rounded",
+     "System typewriter"
+    ],
+    "text": [
+     "Old Standard TT",
+     "Alegreya Sans",
+     "Sentient",
+     "Inclusive Sans"
+    ]
+   }
+  },
+  {
+   "layout": "A03",
+   "layout_group": "object",
+   "language": "B18",
+   "language_kind": "M",
+   "medium": "sprite",
+   "ground": "midtone",
+   "type": "rounded",
+   "explain": "E5",
+   "motion": "spring",
+   "density": "dense",
+   "hue": "30-60",
+   "fonts": {
+    "display": [
+     "Fredoka",
+     "Bagel Fat One",
+     "Sniglet",
+     "Pilcrow Rounded"
+    ],
+    "text": [
+     "National Park",
+     "Schibsted Grotesk",
+     "Golos Text",
+     "Chivo"
+    ]
+   }
+  }
+ ]
+}

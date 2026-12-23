@@ -1,0 +1,2 @@
+2026-12-23 orient done. Last retro: Clocked On, 12 faults caught late, most in stage 4 (desktop halves empty, controls that jumped, off buttons that looked on). Untried shapes: open-public, creator, chat-first.
+2026-12-23 pitch done. Round 1: no pitch got build. Round 2: Fifty Across got build (19 of 25). Its limits: the lock can be got round by a programmer because contract storage is public, so no screen may claim otherwise; the list is of finishers, not proof of unaided solving. Next: stage 2.

@@ -1,0 +1,12 @@
+{
+  "name": "fifty-across-dec23.paseo",
+  "displayName": "Fifty Across",
+  "description": "One crossword at a time: solve the corner, open the rest for 50 cents, straight to its maker.",
+  "category": "making things",
+  "bar": {
+    "depth": ["crypto", "storage"],
+    "stack": ["contracts", "assets", "bulletin", "app"],
+    "capabilities": ["contract", "signer", "assets", "bulletin", "encryption", "host-storage", "chat", "notifications", "username"]
+  },
+  "originality": { "shape": "creator", "nearest": ["the-usual-dec20", "sign-off-dec16", "pens-down-dec19"] }
+}
