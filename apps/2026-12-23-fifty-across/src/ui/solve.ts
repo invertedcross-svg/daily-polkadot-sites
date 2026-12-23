@@ -7,6 +7,7 @@ import { boardFor } from "../state/library.ts";
 import type { Shop } from "../state/shop.ts";
 import { data, h, put, type Kid } from "./dom.ts";
 import { frame } from "./frame.ts";
+import { chatDialog, cluesDialog } from "./clues.ts";
 import { clueLists, gridRows, type Rows } from "./grid.ts";
 import { payDialog } from "./pay.ts";
 import { art } from "./pixels.ts";
@@ -20,7 +21,7 @@ const KEYS = ["QWERTYUIOP", "ASDFGHJKL", "?ZXCVBNM<"];
 /** The hand stays where it was when the halves join, and when the puzzle is opened again. */
 const hands = new Map<number, Hand>();
 
-export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void): Screen {
+export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void, openChat: () => Promise<boolean>): Screen {
   const el = h("div.solve");
   let board: Board, hand: Hand, rows: Rows[] = [], lists: ReturnType<typeof clueLists>[] = [];
   let clue: HTMLElement, gap: HTMLElement, flagged: ReadonlySet<number> = new Set(), gapKey = "", whole: boolean | null = null, sheet = false;
@@ -52,7 +53,7 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void)
     board = b;
     hand = hands.get(l.id) ?? pickUp(b, marks());
     if (whole && inHand(b, hand).cells.some((i) => i >= front.cut * b.width)) hand = enter(b, marks(), inHand(b, hand));
-    clue = h("p.clue", { "aria-live": "polite" });
+    clue = h("button.clue", { "aria-live": "polite", "data-does": "clues", onclick: () => { sheet = true; cluesDialog(l.title, board, marks(), hand, front.cut, book.whole, pick, () => { sheet = false; }); } });
     gap = h("div.gap");
     gapKey = "";
     const onTap = (cell: number) => go(tap(board, hand, cell));
@@ -121,7 +122,8 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void)
     } else if (bad) {
       put(gap, h("p.note", { role: "status" }, count(bad, "square is", "squares are"), " wrong."),
         flagged.size === 0 && h("button.go", { "data-does": "wrong", onclick: () => { flagged = new Set(wrongs(board, marks())); gapKey = ""; patch(); } }, bad === 1 ? "Show it" : "Show them"));
-    } else put(gap, h("p.note", {}, `${answersIn(board, m)} of ${count(board.answers.length, "answer")} in`));
+    } else put(gap, h("p.note", {}, `${answersIn(board, m)} of ${count(board.answers.length, "answer")} in`),
+      h("button", { "data-does": "chat", onclick: () => { sheet = true; chatDialog(openChat, () => { sheet = false; }); } }, "Carry on in the chat"));
   }
 
   function patch() {

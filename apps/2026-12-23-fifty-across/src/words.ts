@@ -11,7 +11,9 @@ export function money(units: bigint): string {
   return `$${/\.\d$/.test(s) ? `${s}0` : s}`;
 }
 /** "Dev" from "Dev Malhotra". Any other shape of name stays whole. */
-export const first = (name: string): string => (/^\p{Lu}[\p{L}’'-]+ \p{Lu}[\p{L}’'.-]*$/u.test(name) ? name.split(" ")[0]! : name);
+export const first = (name: string): string => (TWO_NAMES.test(name) ? name.split(" ")[0]! : name);
+// From a string, because the worker's bundle has to be ASCII and a pattern written as one is not escaped.
+const TWO_NAMES = new RegExp("^\\p{Lu}[\\p{L}’'-]+ \\p{Lu}[\\p{L}’'.-]*$", "u");
 const ENDS: Record<number, string> = { 1: "st", 2: "nd", 3: "rd" };
 export const nth = (n: number): string => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ENDS[n % 10] ?? "th"}`;
 export const count = (n: number, one: string, many = `${one}s`): string => `${n} ${n === 1 ? one : many}`;

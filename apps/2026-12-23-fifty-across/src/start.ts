@@ -47,7 +47,7 @@ async function open(app: App, root: HTMLElement, sky: ReturnType<typeof makeSky>
     screen = to === "shelf" ? shelfScreen(shop, sky, go)
       : to === "desk" ? deskScreen(shop, sky, go)
       : to === "put-up" ? putUpScreen(shop, sky, go)
-      : id > 0 && shop.state.get().books[id]?.file === "here" ? solveScreen(shop, shop.listing(id)!, sky, () => go("shelf"))
+      : id > 0 && shop.state.get().books[id]?.file === "here" ? solveScreen(shop, shop.listing(id)!, sky, () => go("shelf"), stage ? async () => false : app.openChat)
       : messageScreen(shop, id, sky, go, () => show(to));
     main.className = to.replace(/=.*/, "");
     put(main, screen.el);

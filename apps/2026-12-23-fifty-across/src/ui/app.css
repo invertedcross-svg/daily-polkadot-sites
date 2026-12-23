@@ -15,13 +15,13 @@ b { font-weight: 700; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; }
 
 /* A pressed thing sinks two pixels at once. An off thing is flat, pale and dashed. */
-button { min-height: 44px; padding: 0 14px; background: var(--metal); border: 0; font-weight: 700; box-shadow: var(--raised); cursor: pointer; touch-action: manipulation; }
-button:active:not(:disabled) { box-shadow: var(--sunk); translate: 2px 2px; }
+button, .button { min-height: 44px; padding: 0 14px; background: var(--metal); border: 0; font-weight: 700; box-shadow: var(--raised); cursor: pointer; touch-action: manipulation; }
+button:active:not(:disabled), .button:active { box-shadow: var(--sunk); translate: 2px 2px; }
 button:disabled { box-shadow: none; outline: 2px dashed var(--shade); outline-offset: -2px; color: var(--soft); cursor: default; }
-button.go { background: var(--signal); color: #fff; box-shadow: var(--raised-green); }
-button.go:active:not(:disabled) { box-shadow: var(--sunk-green); }
+.go { background: var(--signal); color: #fff; box-shadow: var(--raised-green); }
+.go:active:not(:disabled) { box-shadow: var(--sunk-green); }
 button.go:disabled { background: var(--metal); color: var(--soft); box-shadow: none; }
-button.go:focus-visible { outline-color: #fff; }
+.go:focus-visible { outline-color: #fff; }
 
 /* The strip of sky at the top. The app's own menu covers its first 72 px. */
 .top { display: flex; align-items: center; gap: 12px; padding: calc(env(safe-area-inset-top) + 4px) 8px 4px 72px; min-height: 52px; color: #fff; }
@@ -58,7 +58,7 @@ button.go:focus-visible { outline-color: #fff; }
 
 .bar2 { display: grid; grid-template-columns: 44px 1fr 44px; align-items: stretch; margin-bottom: 4px; gap: 2px; }
 .bar2 button { padding: 0; display: grid; place-items: center; }
-.clue { min-height: 44px; display: flex; flex-wrap: wrap; align-content: center; gap: 0 6px; padding: 2px 8px; background: #fff; box-shadow: var(--well); line-height: 1.2; }
+.bar2 .clue { display: block; text-align: left; font-weight: 400; min-height: 44px; padding: 2px 8px; background: #fff; box-shadow: var(--well); line-height: 1.2; }
 .lists { display: none; }
 
 /* The gap, where the morning shows */
@@ -101,6 +101,45 @@ input { min-height: 44px; border: 0; padding: 0 10px; background: #fff; box-shad
 .alone { margin: auto 9px; max-width: 460px; }
 .alone .body { padding: 14px 12px 12px; display: grid; gap: 12px; }
 
+.button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
+.button.go { color: #fff; }
+
+/* The clue sheet on a phone */
+.clues .lists { display: grid; gap: 12px; max-height: 66dvh; overflow: auto; background: #fff; box-shadow: var(--well); padding: 8px; }
+.clues .lists button, .clues .sealed { width: 100%; min-height: 44px; padding: 6px; background: none; box-shadow: none; font-weight: 400; text-align: left; display: flex; gap: 8px; align-items: center; line-height: 1.25; }
+.clues .lit button { background: var(--sun); }
+.clues .full button { color: var(--soft); }
+.sealed b, .clues button b { min-width: 1.4em; text-align: right; }
+.sealed i { height: 14px; width: calc(var(--n) * 14px); background: var(--dither); image-rendering: pixelated; outline: 1px solid var(--ink); }
+
+/* The maker's side */
+.desk { padding: 0 9px 24px; display: grid; gap: 14px; }
+.desk .body { padding: 12px 8px 8px; display: grid; gap: 12px; }
+.sums { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
+.sums .pic { padding: 6px; background: none; box-shadow: none; }
+.copy { display: flex; gap: 8px; }
+.copy input { flex: 1; text-overflow: ellipsis; }
+.put-up-screen { flex: 1; display: flex; flex-direction: column; padding: 0 9px 16px; }
+#file { position: absolute; width: 1px; height: 1px; min-height: 0; opacity: 0; }
+.mine, .theirs { padding: 12px 8px 8px; display: grid; gap: 10px; }
+.title { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 10px; }
+.title b { font-size: 1.625rem; line-height: 1.15; }
+.title .button { grid-column: 2; grid-row: 1 / 3; }
+.steps { display: grid; grid-template-columns: 1fr 48px 5.5em 48px; align-items: center; text-align: center; }
+.steps span { text-align: left; }
+.steps output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.steps button { padding: 0; font-size: 1.625rem; line-height: 1; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+summary::before { content: "+"; width: 1.2em; }
+details[open] summary::before { content: "−"; }
+details[open] { display: grid; gap: 8px; }
+.put-up-screen .gap { flex: 0 0 auto; }
+.go.wide { min-width: 60%; min-height: 56px; font-size: 1.625rem; }
+.preview { --cell: min(30px, calc((100vw - 60px) / var(--w))); display: grid; gap: 10px; }
+.halves { width: calc(var(--cell) * var(--w) + 1px); margin: 0 auto; }
+.seam { min-height: 40px; display: flex; gap: 10px; align-items: center; }
+.seam b { font-size: 1.625rem; }
+
 @media (min-width: 900px) {
   .top { padding: 14px max(24px, 6vw) 10px; }
   .browser .top { padding-left: max(24px, 6vw); }
@@ -114,7 +153,7 @@ input { min-height: 44px; border: 0; padding: 0 10px; background: #fff; box-shad
   .lists h3 { padding: 6px 2px; }
   .lists ol { flex: 1; min-height: 0; overflow-y: auto; background: #fff; box-shadow: var(--well); position: relative; scrollbar-color: var(--metal) var(--shade); }
   .lists button, .sealed { width: 100%; min-height: 0; padding: 4px 8px; background: none; box-shadow: none; font-weight: 400; text-align: left; display: flex; gap: 8px; line-height: 1.25; }
-  .lists button:active:not(:disabled) { box-shadow: none; translate: none; }
+  .lists button:active:not(:disabled), .button:active { box-shadow: none; translate: none; }
   .lists button b, .sealed b { min-width: 1.4em; text-align: right; }
   .lists .full button { color: var(--soft); }
   .lists .lit button { background: var(--sun); color: var(--ink); }
@@ -134,4 +173,13 @@ input { min-height: 44px; border: 0; padding: 0 10px; background: #fff; box-shad
 .shelf .how { font-weight: 700; }
 .shelf .none { padding: 12px; display: grid; gap: 10px; }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; }
-.tools button { flex: 1; display: flex; gap: 10px; align-items: center; justify-content: center; }
+.tools button { flex: 1; display: flex; gap: 10px; align-items: center; justify-content: center;   .shelf-screen, .desk, .put-up-screen { padding-inline: max(24px, 6vw); }
+  .shelf-screen { grid-template-columns: 1fr 240px; align-items: start; }
+  .shelf-screen .tools { flex-direction: column; }
+  .desk { grid-template-columns: 1fr 1fr; align-items: start; }
+  .put-up-screen { display: grid; grid-template-columns: 1fr 220px 1fr; align-items: center; gap: 24px; }
+  .put-up-screen .gap { padding: 0; justify-content: center; }
+  .put-up-screen .go.wide { width: 100%; }
+  .clues .lists { contain: none; min-height: 50dvh; }
+  .clues { width: min(90vw, 760px); }
+}
