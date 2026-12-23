@@ -67,6 +67,7 @@ button.go:disabled { background: var(--metal); color: var(--soft); box-shadow: n
 .bar2 { display: grid; grid-template-columns: 44px 1fr 44px; align-items: stretch; margin-bottom: 4px; gap: 2px; }
 .bar2 button { padding: 0; display: grid; place-items: center; }
 .clue { display: flex; align-items: center; min-height: 48px; padding: 4px 8px; background: #fff; box-shadow: var(--well); line-height: 1.2; }
+.done .bar2 { grid-template-columns: 1fr; }
 .done .bar2 button { display: none; }
 .lists { display: none; }
 
