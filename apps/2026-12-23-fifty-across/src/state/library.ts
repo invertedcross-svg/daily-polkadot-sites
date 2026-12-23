@@ -4,6 +4,7 @@
 
 import { readKey, type Listing } from "../chain/fifty.ts";
 import type { Contract, Files, KV } from "../chain/ports.ts";
+import { clean } from "../domain/clean.ts";
 import { open, readFront } from "../domain/lock.ts";
 import { boardOf, blank, loadMarks, type Board, type Marks } from "../domain/play.ts";
 import { faultOf, matches, type Front, type Puzzle } from "../domain/puzzle.ts";
@@ -39,7 +40,7 @@ async function kept(kv: KV, l: Listing): Promise<Kept | null> {
   if (typeof k?.text !== "string") return null;
   const front = readFront(new TextEncoder().encode(k.text), l.maker);
   if (!front) return null;
-  const whole = k.whole && faultOf(k.whole) === null && matches(front, k.whole) ? k.whole : null;
+  const whole = k.whole && faultOf(k.whole) === null && matches(front, { ...k.whole, title: clean(k.whole.title), by: clean(k.whole.by) }) ? k.whole : null;
   return { front, whole, text: k.text };
 }
 

@@ -9,6 +9,7 @@
 
 import { secp256k1 } from "@noble/curves/secp256k1";
 import { bytesToHex, encodeAbiParameters, hexToBytes, keccak256, stringToHex } from "viem";
+import { clean } from "./clean.ts";
 import { faultOf, frontOf, matches, type Front, type Puzzle } from "./puzzle.ts";
 
 type Hex = `0x${string}`;
@@ -86,7 +87,7 @@ export function readFront(bytes: Uint8Array, maker: string): Front | null {
     if (f.shape.length < 5 || f.shape.length > 15 || f.width < 5 || f.width > 15 || f.cut < 1 || f.cut >= f.shape.length || f.free.length !== f.cut) return null;
     if (!f.shape.every((r) => typeof r === "string" && r.length === f.width && /^[.#]+$/.test(r))) return null;
     if (!f.free.every((r, i) => typeof r === "string" && r.length === f.width && /^[A-Z#]+$/.test(r) && r.replace(/[A-Z]/g, ".") === f.shape![i])) return null;
-    return { title: f.title, by: f.by, width: f.width, shape: f.shape, cut: f.cut, free: f.free, clues: f.clues, ...(isText(f.helper, 32) ? { helper: f.helper } : {}) };
+    return { title: clean(f.title), by: clean(f.by), width: f.width, shape: f.shape, cut: f.cut, free: f.free, clues: f.clues, ...(isText(f.helper, 32) ? { helper: clean(f.helper) } : {}) };
   } catch { return null; }
 }
 
@@ -96,6 +97,6 @@ export async function open(bytes: Uint8Array, key: Hex, front: Front): Promise<P
     const box = from64((JSON.parse(new TextDecoder().decode(bytes)) as FileBody).box);
     const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: box.slice(0, 12) }, await aes(key, "decrypt"), box.slice(12));
     const p = JSON.parse(new TextDecoder().decode(plain)) as Puzzle;
-    return faultOf(p) === null && matches(front, p) ? p : null;
+    return faultOf(p) === null && matches(front, { ...p, title: clean(p.title), by: clean(p.by) }) ? p : null;
   } catch { return null; }
 }

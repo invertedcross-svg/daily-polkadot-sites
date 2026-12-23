@@ -4,6 +4,7 @@ import { ADDRESS } from "./contract.ts";
 import { ChainError } from "./errors.ts";
 import type { Rules } from "./fake.ts";
 import type { Call, Contract, Hex } from "./ports.ts";
+import { clean } from "../domain/clean.ts";
 import { signerOf, toSign, type Signature } from "../domain/lock.ts";
 
 export const MIN_PRICE = 10_000n;
@@ -52,7 +53,7 @@ const reverted = (name: string) => new ChainError({ code: "reverted", name, args
 interface Raw { maker: Hex; price: bigint; shelved: boolean; helper: Hex; share: bigint; grid: Hex; sold: number; finished: number; published: bigint; file: Hex; title: string; by: string }
 const low = (h: Hex): Hex => h.toLowerCase() as Hex;
 const listing = (id: number, r: Raw): Listing => ({
-  id, maker: low(r.maker), title: r.title, by: r.by, price: BigInt(r.price), helper: low(r.helper) === ZERO ? null : low(r.helper), share: BigInt(r.share),
+  id, maker: low(r.maker), title: clean(r.title), by: clean(r.by), price: BigInt(r.price), helper: low(r.helper) === ZERO ? null : low(r.helper), share: BigInt(r.share),
   shelved: r.shelved, sold: Number(r.sold), finished: Number(r.finished), published: Number(r.published), file: low(r.file), grid: low(r.grid),
 });
 
@@ -71,7 +72,7 @@ export const readSigned = (c: Contract, id: number, who: string): Promise<boolea
 export const readKey = (c: Contract, id: number, who: string): Promise<Hex> => c.read<Hex>("keyOf", [BigInt(id), who]);
 export async function readFinishers(c: Contract, id: number, from = 0, max = 60): Promise<Finisher[]> {
   const list = await c.read<readonly { who: Hex; name: string; opened: bigint; finished: bigint; shown: number }[]>("finishers", [BigInt(id), BigInt(from), BigInt(max)]);
-  return list.map((f) => ({ who: low(f.who), name: f.name, opened: Number(f.opened), finished: Number(f.finished), shown: Number(f.shown) }));
+  return list.map((f) => ({ who: low(f.who), name: clean(f.name), opened: Number(f.opened), finished: Number(f.finished), shown: Number(f.shown) }));
 }
 
 // ---------------------------------------------------------------- the same rules, in memory
