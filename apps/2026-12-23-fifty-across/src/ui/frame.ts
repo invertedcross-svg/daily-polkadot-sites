@@ -4,11 +4,11 @@ import { art } from "./pixels.ts";
 import { h, type Kid } from "./dom.ts";
 
 export interface Frame { el: HTMLElement; body: HTMLElement; title: HTMLElement }
-interface Options { name: string; label: string; close?: { label: string; run: () => void }; level?: 1 | 2 }
+interface Options { name: string; label: string; close?: { label: string; run: () => void }; tool?: HTMLElement; level?: 1 | 2 }
 
-export function frame({ name, label, close, level = 2 }: Options, title: Kid[], ...body: Kid[]): Frame {
+export function frame({ name, label, close, tool, level = 2 }: Options, title: Kid[], ...body: Kid[]): Frame {
   const words = h(level === 1 ? "h1.name" : "h2.name", {}, ...title);
-  const bar = h("header.bar", {}, words, close && h("button.close", { "aria-label": close.label, onclick: close.run }, art("close")));
+  const bar = h("header.bar", {}, words, tool, close && h("button.close", { "aria-label": close.label, onclick: close.run }, art("close")));
   const inside = h("div.body", {}, ...body);
   const el = h("section.win", { "aria-label": label, "data-win": name }, bar, inside);
   drag(el, bar, name);

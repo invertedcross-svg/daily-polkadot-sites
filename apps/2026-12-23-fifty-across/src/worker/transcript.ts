@@ -44,11 +44,10 @@ async function play(): Promise<void> {
   await bot.tick();
   await say("leads");
   await press("Another clue");
-  await say("menu");
-  await say("9 across");
+  await say("5a menu");
+  await say("10 across");
   await press("Show a letter");
   await say("axes");
-  await say("10a axes");
   await say("13a ore");
   await say("14a eats");
   contract.advance(19 * 60);

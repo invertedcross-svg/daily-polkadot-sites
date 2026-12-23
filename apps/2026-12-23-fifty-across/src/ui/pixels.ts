@@ -4,6 +4,7 @@ const ART = {
   close: ["xx...xx", ".xx.xx.", "..xxx..", ".xx.xx.", "xx...xx"],
   left: ["...x", "..xx", ".xxx", "xxxx", ".xxx", "..xx", "...x"],
   right: ["x...", "xx..", "xxx.", "xxxx", "xxx.", "xx..", "x..."],
+  list: ["xx.xxxxxxx", "..........", "xx.xxxxxxx", "..........", "xx.xxxxxxx"],
   up: ["...x...", "..xxx..", ".xxxxx.", "xxxxxxx"],
   down: ["xxxxxxx", ".xxxxx.", "..xxx..", "...x..."],
   erase: ["...xxxxxxx", "..xx.xx.xx", ".xxxx..xxx", "xxxxxxxxxx", ".xxxx..xxx", "..xx.xx.xx", "...xxxxxxx"],

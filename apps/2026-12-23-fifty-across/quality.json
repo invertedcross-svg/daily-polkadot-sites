@@ -9,7 +9,6 @@
     {"name": "clues", "hash": "", "clicks": ["[data-does=clues]"], "wait": 300},
     {"name": "wrong", "hash": "#demo=wrong", "clicks": ["[data-does=wrong]"]},
     {"name": "finished", "hash": "#demo=finished"},
-    {"name": "sign", "hash": "#demo=finished", "clicks": ["[data-does=sign]"], "wait": 500},
     {"name": "signed", "hash": "#demo=signed"},
     {"name": "names", "hash": "#demo=signed", "clicks": ["[data-does=names]"], "wait": 600},
     {"name": "chat", "hash": "#demo=opened", "clicks": ["[data-does=chat]"], "wait": 400},

@@ -26,8 +26,8 @@ export function shelfScreen(shop: Shop, sky: Sky, go: (to: string) => void): Scr
     if (book?.file === "gone") return ["File ran out"];
     if (s.signed.includes(l.id)) return ["Signed"];
     if (b && m && isDone(b, m)) return ["Finished"];
-    if (s.opened.includes(l.id)) return ["Opened"];
     if (s.made.includes(l.id)) return ["Yours"];
+    if (s.opened.includes(l.id) || book?.whole) return ["Opened"];
     if (b && m && filled(m) > 0) return ["Begun"];
     return [data(money(l.price))];
   };

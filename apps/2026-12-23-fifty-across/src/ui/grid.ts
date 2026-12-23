@@ -12,8 +12,8 @@ export function gridRows(b: Board, from: number, to: number, label: string, onTa
   for (let i = from * w; i < to * w; i++) {
     if (!isWhite(b, i)) { el.append(h("i.black")); continue; }
     const n = numbers.get(i), locked = i >= b.open;
-    const inside = [n !== undefined && h("small", { "data-content": true }, n), !locked && h("b", { "data-content": true })];
-    const cell = locked || !onTap ? h("span.cell", {}, ...inside) : h("button.cell", { tabindex: -1, onclick: () => onTap(i) }, ...inside);
+    const letter = !locked && h("b", { "data-content": true });
+    const cell = locked || !onTap ? h("span.cell", { "data-n": n }, letter) : h("button.cell", { "data-n": n, tabindex: -1, onclick: () => onTap(i) }, letter);
     if (locked) { cell.classList.add("locked"); cell.setAttribute("aria-hidden", "true"); }
     cells.set(i, cell);
     el.append(cell);
@@ -38,7 +38,7 @@ export function gridRows(b: Board, from: number, to: number, label: string, onTa
         if (cell instanceof HTMLButtonElement) {
           cell.tabIndex = here ? 0 : -1;
           const n = numbers.get(i);
-          cell.setAttribute("aria-label", `Row ${Math.floor(i / w) + 1}, column ${(i % w) + 1}${n ? `, number ${n}` : ""}: ${letter || "empty"}${wrong.has(i) ? ", wrong" : ""}`);
+          cell.setAttribute("aria-label", `${letter || "Empty"}${wrong.has(i) ? ", wrong" : ""}, row ${Math.floor(i / w) + 1}, column ${(i % w) + 1}${n ? `, number ${n}` : ""}`);
         }
       }
     },

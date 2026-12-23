@@ -70,14 +70,13 @@ export function deskScreen(shop: Shop, sky: Sky, go: (to: string) => void): Scre
 
 export const row = (name: Kid, value: string, big = false): HTMLElement => h(big ? "div.row.big" : "div.row", {}, h("dt", {}, name), h("dd", { "data-content": true }, value));
 
-/** A text to copy. Where copying is refused, the text is there to select. */
+/** A text to copy. Where copying is refused, the text is marked, ready to copy by hand. */
 export function copyRow(text: string): HTMLElement {
-  const box = h("input", { readonly: true, value: text, "aria-label": "Text to copy", "data-content": true, onfocus: () => box.select() });
+  const words = h("p", { "data-content": true }, text);
   const button = h("button", { "data-does": "copy", onclick: () => {
-    box.select();
-    void (navigator.clipboard?.writeText(text) ?? Promise.reject(new Error("none"))).then(() => { button.textContent = "Copied"; }, () => { button.textContent = "Select it"; box.focus(); });
+    void (navigator.clipboard?.writeText(text) ?? Promise.reject(new Error("none"))).then(() => { button.textContent = "Copied"; }, () => { getSelection()?.selectAllChildren(words); button.textContent = "Marked"; });
   } }, "Copy");
-  return h("div.copy", {}, box, button);
+  return h("div.copy", {}, words, button);
 }
 
 function linkDialog(l: Listing) {

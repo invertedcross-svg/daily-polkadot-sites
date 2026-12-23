@@ -97,15 +97,18 @@ export function putUpScreen(shop: Shop, sky: Sky, go: (to: string) => void): Scr
 /** The puzzle as somebody who has not paid will find it. */
 function preview(n: NewPuzzle | null): HTMLElement {
   const rows = n?.puzzle.rows ?? [".......", ".......", ".......", ".......", ".......", ".......", "......."], cut = n?.cut ?? 3;
-  const shape = shapeOf(rows), w = shape[0]!.length, answers = answersOf(shape), numbers = new Map(answers.map((a) => [a.cells[0]!, a.n]));
+  const shape = shapeOf(rows), w = shape[0]!.length, answers = answersOf(shape);
   const on = new Set(n ? answers.filter((a) => runsOn(a, w, cut)).flatMap((a) => a.cells) : []);
   const part = (from: number, to: number) => h("div.grid", { style: `--w:${w}`, "aria-hidden": "true" }, ...shape.slice(from, to).flatMap((r, y) => [...r].map((c, x) => {
     const i = (from + y) * w + x;
-    return c === "#" ? h("i.black") : h(`span.cell${from + y >= cut ? ".locked" : ""}${on.has(i) ? ".lit" : ""}` as "span.cell", {}, numbers.has(i) && h("small", { "data-content": true }, numbers.get(i)));
+    return c === "#" ? h("i.black") : h(`span.cell${from + y >= cut ? ".locked" : ""}${on.has(i) ? ".lit" : ""}` as "span.cell", {});
   })));
   const clues = n ? Object.keys(frontOf(n.puzzle, cut).clues).length : 0;
   return h("div.preview", { style: `--w:${w}` },
-    h("div.halves", {}, part(0, cut), h("p.seam", {}, n ? [h("b", { "data-content": true }, money(n.price)), n.helper ? h("span", {}, `${money(n.price - n.helper.share)} to you, ${money(n.helper.share)} to `, data(first(n.helper.name))) : h("span", {}, "all of it to you")] : ""), part(cut, rows.length)),
+    h("div.halves", {}, part(0, cut),
+      n ? h("p.seam", {}, h("b", { "data-content": true }, money(n.price)), "Open the rest") : h("p.seam", {}, "Open the rest"),
+      n && h("p.to", {}, "The rest: ", money(n.price - (n.helper?.share ?? 0n)), " to ", data(first(n.puzzle.by)), n.helper && `, ${money(n.helper.share)} to `, n.helper && data(first(n.helper.name))),
+      part(cut, rows.length)),
     n && h("p.facts", {}, `${count(clues, "clue")} free, ${answers.length - clues} locked. ${count(new Set(answers.filter((a) => runsOn(a, w, cut))).size, "answer runs", "answers run")} across the cut.`));
 }
 

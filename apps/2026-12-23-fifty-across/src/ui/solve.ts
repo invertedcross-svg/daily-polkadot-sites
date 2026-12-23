@@ -12,7 +12,7 @@ import { clueLists, gridRows, type Rows } from "./grid.ts";
 import { payDialog } from "./pay.ts";
 import { art } from "./pixels.ts";
 import type { Sky } from "./sky.ts";
-import { finishersDialog, signDialog } from "./sign.ts";
+import { finishersDialog, signForm } from "./sign.ts";
 import { first, lasted, money, nth, count } from "../words.ts";
 
 export interface Screen { el: HTMLElement; stop(): void }
@@ -53,7 +53,9 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
     board = b;
     hand = hands.get(l.id) ?? pickUp(b, marks());
     if (whole && inHand(b, hand).cells.some((i) => i >= front.cut * b.width)) hand = enter(b, marks(), inHand(b, hand));
-    clue = h("button.clue", { "aria-live": "polite", "data-does": "clues", onclick: () => { sheet = true; cluesDialog(l.title, board, marks(), hand, front.cut, book.whole, pick, () => { sheet = false; }); } });
+    hands.set(l.id, hand);
+    clue = h("p.clue", { "aria-live": "polite" });
+    const all = h("button.tool", { "aria-label": "All the clues", "data-does": "clues", onclick: () => { sheet = true; cluesDialog(l.title, board, marks(), hand, front.cut, book.whole, pick, () => { sheet = false; }); } }, art("list"));
     gap = h("div.gap");
     gapKey = "";
     const onTap = (cell: number) => go(tap(board, hand, cell));
@@ -62,7 +64,7 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
     const beside = clueLists(b, whole ? "all" : "free", front.cut, pick);
     rows = [top];
     lists = [beside];
-    const upper = frame({ name: "top", label: l.title, close: { label: "Back to the puzzles", run: leave }, level: 1 }, [data(l.title), ", by ", data(l.by)],
+    const upper = frame({ name: "top", label: l.title, close: { label: "Back to the puzzles", run: leave }, tool: all, level: 1 }, [data(l.title), ", by ", data(l.by)],
       h("div.play", {},
         h("div.board", {},
           h("div.bar2", {},
@@ -116,14 +118,14 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
       put(gap, h("p.note", { role: "status" }, "Signed. ", place > 0 && ["You’re the ", nth(place), " to finish."].join("")),
         h("button", { "data-does": "names", onclick: () => { sheet = true; finishersDialog(shop, now, () => { sheet = false; }); } }, "See who finished"));
     } else if (done) {
-      const since = s.since[l.id] ?? 0;
-      put(gap, h("p.note", { role: "status" }, "Finished", since > 0 && ` in ${lasted(shop.now() - since)}`, "."),
-        s.made.includes(l.id) || l.helper === s.me ? null : h("button.go", { "data-does": "sign", onclick: () => { sheet = true; signDialog(shop, now, () => { sheet = false; }); } }, "Sign it"));
+      const since = s.since[l.id] ?? 0, words = ["Finished", since > 0 && ` in ${lasted(shop.now() - since)}`];
+      if (s.made.includes(l.id) || l.helper === s.me) put(gap, h("p.note", { role: "status" }, ...words, "."));
+      else put(gap, signForm(shop, now, words));
     } else if (bad) {
       put(gap, h("p.note", { role: "status" }, count(bad, "square is", "squares are"), " wrong."),
         flagged.size === 0 && h("button.go", { "data-does": "wrong", onclick: () => { flagged = new Set(wrongs(board, marks())); gapKey = ""; patch(); } }, bad === 1 ? "Show it" : "Show them"));
     } else put(gap, h("p.note", {}, `${answersIn(board, m)} of ${count(board.answers.length, "answer")} in`),
-      h("button", { "data-does": "chat", onclick: () => { sheet = true; chatDialog(openChat, () => { sheet = false; }); } }, "Carry on in the chat"));
+      h("button", { "data-does": "chat", onclick: () => { sheet = true; chatDialog(openChat, () => { sheet = false; }); } }, "Solve by chat"));
   }
 
   function patch() {
@@ -131,14 +133,17 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
     for (const r of rows) r.update(board, m, hand, flagged);
     for (const x of lists) x.update(board, m, hand);
     const key = `${a.id} ${board.clues[a.id] ?? ""}`;
-    if (clue.dataset.id !== key) { clue.dataset.id = key; put(clue, h("b", { "data-content": true }, a.id), " ", data(board.clues[a.id] ?? "")); }
+    if (clue.dataset.id !== key) { clue.dataset.id = key; put(clue, h("span", {}, data(a.id, "b"), " ", data(board.clues[a.id] ?? ""))); }
     fillGap();
     light();
   }
   const light = () => {
     if (!el.isConnected) return;
     const box = gap.getBoundingClientRect(), wide = innerWidth >= 900;
-    sky.set(morning(board, marks()), { x: box.left + box.width * (wide ? 0.8 : 0.84), y: box.top + scrollY + box.height * 0.62 });
+    const m = morning(board, marks()), px = wide ? 3 : 2;
+    // The sun stays in the gap: it climbs from the gap's lower edge to its middle, and the land falls away under it.
+    const sun = box.top + scrollY + Math.min(box.height, 180) * (0.74 - 0.24 * m);
+    sky.set(m, { x: box.left + box.width * (wide ? 0.8 : 0.84), y: sun + (62 * m - 14) * px });
   };
 
   const draw = () => {

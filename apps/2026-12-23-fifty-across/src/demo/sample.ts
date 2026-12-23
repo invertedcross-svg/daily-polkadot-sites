@@ -117,7 +117,7 @@ export const sample: Scenario<FiftyState, Stage> = {
     opened: ruth(opened),
     /** 8:55, one square empty. */
     last: ruth(async (s) => { const all = await full(s); await letters(s, all[1]!, (i) => i !== 80); }),
-    wrong: ruth((s) => full(s, { 67: "R", 76: "A" })),
+    wrong: ruth((s) => full(s, { 57: "O", 80: "Y" })),
     finished: ruth((s) => full(s)),
     signed: ruth(async (s) => { const all = await full(s), m = all[1]!; sign(s.contract, 2, m, gridKey(m.p.rows.join(""), m.maker), PEOPLE.ruth, NAMES[PEOPLE.ruth]!, 0); }),
     /** Wednesday: June has put one up. */
