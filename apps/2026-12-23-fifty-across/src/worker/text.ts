@@ -9,12 +9,12 @@ export const withOptions = (text: string, options: readonly Option[], ask: strin
 
 const plain = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}$. ]+/gu, "").replace(/\s+/g, " ").replace(/[. ]+$/, "").trim();
 
-/** The option a message picks: "2", "2." or the option's words, whole or from their start. */
+/** The option a message picks: "2", "2." or all of the option's words. A part is not enough: "show" and "open" can be answers. */
 export function pick(text: string, options: readonly Option[]): Option | null {
   const said = plain(text);
   if (/^\d{1,2}$/.test(said)) return options[Number(said) - 1] ?? null;
   if (said === "") return null;
-  return options.find((o) => plain(o.title) === said) ?? (said.length >= 4 ? options.find((o) => plain(o.title).startsWith(said)) : undefined) ?? null;
+  return options.find((o) => plain(o.title) === said) ?? null;
 }
 
 /** One line for the chat list. The host refuses control and direction characters. */

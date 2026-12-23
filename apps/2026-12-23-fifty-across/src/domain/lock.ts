@@ -62,12 +62,12 @@ interface FileBody { v: number; maker: string; front: Front; box: string }
 export interface Sealed { bytes: Uint8Array<ArrayBuffer>; key: Hex; grid: Hex }
 
 /** Seals a puzzle for its maker. `random` gives fresh random bytes; the sample passes fixed ones. */
-export async function seal(p: Puzzle, cut: number, maker: string, random: (n: number) => Uint8Array = (n) => crypto.getRandomValues(new Uint8Array(n))): Promise<Sealed> {
+export async function seal(p: Puzzle, cut: number, maker: string, helper = "", random: (n: number) => Uint8Array = (n) => crypto.getRandomValues(new Uint8Array(n))): Promise<Sealed> {
   const key = bytesToHex(random(32)), iv = Uint8Array.from(random(12));
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aes(key, "encrypt"), text.encode(JSON.stringify({ title: p.title, by: p.by, rows: p.rows, clues: p.clues }))));
   const box = new Uint8Array(iv.length + ct.length);
   box.set(iv); box.set(ct, iv.length);
-  const body: FileBody = { v: VERSION, maker: maker.toLowerCase(), front: frontOf(p, cut), box: to64(box) };
+  const body: FileBody = { v: VERSION, maker: maker.toLowerCase(), front: { ...frontOf(p, cut), ...(helper ? { helper } : {}) }, box: to64(box) };
   return { bytes: text.encode(JSON.stringify(body)) as Uint8Array<ArrayBuffer>, key, grid: gridAddress(gridKey(p.rows.join(""), maker)) };
 }
 
@@ -86,7 +86,7 @@ export function readFront(bytes: Uint8Array, maker: string): Front | null {
     if (f.shape.length < 5 || f.shape.length > 15 || f.width < 5 || f.width > 15 || f.cut < 1 || f.cut >= f.shape.length || f.free.length !== f.cut) return null;
     if (!f.shape.every((r) => typeof r === "string" && r.length === f.width && /^[.#]+$/.test(r))) return null;
     if (!f.free.every((r, i) => typeof r === "string" && r.length === f.width && /^[A-Z#]+$/.test(r) && r.replace(/[A-Z]/g, ".") === f.shape![i])) return null;
-    return { title: f.title, by: f.by, width: f.width, shape: f.shape, cut: f.cut, free: f.free, clues: f.clues };
+    return { title: f.title, by: f.by, width: f.width, shape: f.shape, cut: f.cut, free: f.free, clues: f.clues, ...(isText(f.helper, 32) ? { helper: f.helper } : {}) };
   } catch { return null; }
 }
 

@@ -1,7 +1,7 @@
 {
   "name": "fifty-across-dec23.paseo",
   "displayName": "Fifty Across",
-  "description": "One crossword at a time: solve the corner, open the rest for 50 cents, straight to its maker.",
+  "description": "One crossword at a time: the top half is free, the rest is 50 cents, straight to its maker.",
   "category": "making things",
   "bar": {
     "depth": ["crypto", "storage"],

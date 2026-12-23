@@ -55,8 +55,8 @@ export async function hostInfo(): Promise<HostInfo | null> {
 
 const FIRST: DerivationIndex = { tag: "Index", value: 0 };
 const FEES = { tag: "SmartContractAllowance", value: FIRST } as const;
-/** Free allowances asked for with the account. Drop the second when the product sends no live signals. */
-const ALLOWANCES = [FEES, { tag: "StatementStoreAllowance", value: undefined }] as const;
+/** Free allowances asked for with the account. */
+const ALLOWANCES = [FEES] as const;
 
 export interface Session {
   /** The connected account, or null until the app hands it over. */

@@ -1,0 +1,35 @@
+// The morning behind the windows, on one small canvas that CSS scales by whole pixels.
+
+import { colors, paint } from "./scene.ts";
+
+/** Where the sun should show, in CSS pixels from the top left. */
+export interface Gap { x: number; y: number }
+export interface Sky { set(morning: number, gap: Gap): void }
+
+export function makeSky(canvas: HTMLCanvasElement): Sky {
+  let last = "", queued = false;
+  let want: (Gap & { m: number }) | null = null;
+  const draw = () => {
+    queued = false;
+    if (!want) return;
+    const vw = document.documentElement.clientWidth, vh = Math.max(window.innerHeight, 320), px = vw >= 900 ? 3 : 2;
+    const width = Math.ceil(vw / px), height = Math.ceil(vh / px), step = Math.round(want.m * 40) / 40;
+    const horizon = Math.min(height - 24, Math.max(40, Math.round(want.y / px) + 10)), sunX = Math.round(want.x / px);
+    const key = [width, height, horizon, sunX, step].join();
+    if (key === last) return;
+    last = key;
+    canvas.width = width;
+    canvas.height = height;
+    canvas.style.width = `${width * px}px`;
+    canvas.style.height = `${height * px}px`;
+    canvas.getContext("2d")?.putImageData(new ImageData(colors(paint({ width, height, horizon, sunX }, step)), width, height), 0, 0);
+  };
+  return {
+    set(m, { x, y }) {
+      const first = want === null;
+      want = { m, x, y };
+      if (first) { draw(); return; }
+      if (!queued) { queued = true; setTimeout(draw, 30); } // after the letter is on the screen
+    },
+  };
+}

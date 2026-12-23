@@ -1,13 +1,12 @@
 // The deployed contract's address and ABI, and what its bytes mean. Pure: no network.
-// When you replace the example contract, change the two imports and NAME.
 
 import { decodeErrorResult, decodeEventLog, bytesToHex, type Abi } from "viem";
-import artifact from "../../contracts/build/Example.json" with { type: "json" };
+import artifact from "../../contracts/build/FiftyAcross.json" with { type: "json" };
 import book from "../../contracts/deployments.json" with { type: "json" };
 import { ChainError } from "./errors.ts";
 import type { ContractEvent, Hex } from "./ports.ts";
 
-const NAME = "Example";
+const NAME = "FiftyAcross";
 const ZERO = "0x0000000000000000000000000000000000000000";
 
 export const ABI = artifact.abi as unknown as Abi;

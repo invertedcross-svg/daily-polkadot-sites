@@ -1,9 +1,9 @@
-// The contract, the live signals and their clock in memory, for tests and the demo. A product writes
+// The contract and its clock in memory, for tests and the demo. A product writes
 // its contract's rules once as a `Rules` object, and prepare(), send() and read() behave as Paseo
 // would: a call that would revert fails in prepare() with the same error name, and changes nothing.
 
 import { ChainError } from "./errors.ts";
-import type { Call, Contract, ContractEvent, Landed, Live, Prepared, SignalFrom, Step } from "./ports.ts";
+import type { Call, Contract, ContractEvent, Landed, Prepared, Step } from "./ports.ts";
 
 /** What a rule can see and do while it runs. */
 export interface Ctx {
@@ -35,6 +35,8 @@ export class FakeContract<S> implements Contract {
   delay = 0;
   /** Makes the next send fail this way, for error states. */
   failNext: ChainError | null = null;
+  /** False acts as if the network cannot be reached. */
+  works = true;
   private rules: Rules<S>;
   private world: World<S>;
   private who: string | null = null;
@@ -56,15 +58,17 @@ export class FakeContract<S> implements Contract {
 
   me() { return this.who; }
   now() { return this.clock; }
-  async cash() { return this.who === null ? null : this.world.cash.get(this.who) ?? 0n; }
+  async cash() { return this.who === null || !this.works ? null : this.world.cash.get(this.who) ?? 0n; }
 
   async read<T>(fn: string, args: readonly unknown[] = []): Promise<T> {
+    if (!this.works) throw new ChainError({ code: "timeout", during: fn });
     const view = this.rules.views[fn];
     if (!view) throw new Error(`the fake has no view "${fn}"`);
     return structuredClone(view(this.world.state, args, this.clock)) as T;
   }
 
   async prepare(call: Call): Promise<Prepared> {
+    if (!this.works) throw new ChainError({ code: "timeout", during: call.fn });
     const have = await this.cash();
     if (have === null) throw new ChainError({ code: "no-account" });
     const takes = call.takes ?? 0n;
@@ -116,26 +120,5 @@ export class FakeContract<S> implements Contract {
     const { world, events } = this.attempt(call);
     this.world = world;
     return events;
-  }
-}
-
-/** Live signals in memory. Phones that share one hear each other. */
-export class FakeLive<S> implements Live<S> {
-  /** False acts as if the statement store cannot be reached. */
-  works = true;
-  /** Whose signals publish() sends. */
-  from: SignalFrom = { who: "guest", at: 0 };
-  private rooms = new Map<string, Set<(s: S, from: SignalFrom) => void>>();
-
-  live() { return this.works; }
-  async publish(room: string, signal: S): Promise<boolean> {
-    if (!this.works) return false;
-    for (const f of [...(this.rooms.get(room) ?? [])]) f(structuredClone(signal), { ...this.from });
-    return true;
-  }
-  subscribe(room: string, on: (s: S, from: SignalFrom) => void): () => void {
-    const set = this.rooms.get(room) ?? new Set();
-    this.rooms.set(room, set.add(on));
-    return () => { set.delete(on); };
   }
 }

@@ -1,39 +1,27 @@
 // Everything below the interface, wired together. boot() returns at once: the state fills in as the
 // host answers, and the chain client loads on first use.
 
-import { signals, type Signal } from "../chain/example.ts";
-import { connect, followTheme, insideHost, openStore, type Session, type Theme } from "../chain/host.ts";
+import { BulletinFiles } from "../chain/files.ts";
+import { connect, insideHost, openStore, type Session } from "../chain/host.ts";
 import type { PaseoContract } from "../chain/paseo.ts";
-import type { KV, Live } from "../chain/ports.ts";
-import { LiveChannel } from "../chain/statements.ts";
+import type { Hex, KV } from "../chain/ports.ts";
+import { createShop, type Shop } from "./shop.ts";
 import { createStore, type Store } from "./store.ts";
-import { createTx, type Tx } from "./tx.ts";
 
 export interface AppState {
-  /** Where this runs. "app" is the Polkadot app or dot.li. In a plain "browser" only the demo works. */
+  /** Where this runs. "app" is the Polkadot app or dot.li. In a plain "browser" only the sample works. */
   place: "looking" | "app" | "browser";
-  /**
-   * "none": nobody asked yet. "waiting": the app has not handed the account over (a prompt may be
-   * open, or the person is signed out). "ready": it has.
-   */
+  /** "waiting": the app has not handed the account over (a prompt may be open, or the person is signed out). */
   account: { status: "none" | "waiting" } | { status: "ready"; address: string; h160: string };
-  /** The app's mode, or null outside it: follow the device there. */
-  theme: Theme | null;
 }
 
 export interface App {
   state: Store<AppState>;
-  /** Storage shared with the chat worker. */
-  kv: Promise<KV>;
-  /** The contract for reading. It never prompts. */
-  reader(): Promise<PaseoContract>;
-  /** The contract with the person's account. It prompts, so call it from the screens that write. */
-  signer(): Promise<PaseoContract>;
+  /** The product on the person's own data. */
+  shop(): Promise<Shop>;
   /** Asks the app for the account again. */
   retryAccount(): Promise<void>;
-  /** The one write in progress. Make another with createTx() when a screen needs its own. */
-  tx: Tx;
-  live: Live<Signal>;
+  openChat(): Promise<boolean>;
 }
 
 /** Runs `make` once and keeps its answer, but tries again after a failure. */
@@ -45,14 +33,17 @@ function lazy<T>(make: () => Promise<T>): () => Promise<T> {
   };
 }
 
+/** The product's own puzzles travel with the page, each in a file named by its fingerprint. */
+const own = async (digest: Hex): Promise<Uint8Array | null> => {
+  const r = await fetch(`./puzzles/${digest.slice(2)}.json`);
+  return r.ok && !/html/.test(r.headers.get("content-type") ?? "") ? new Uint8Array(await r.arrayBuffer()) : null;
+};
+
 export function boot(): App {
-  const state = createStore<AppState>({ place: "looking", account: { status: "none" }, theme: null });
+  const state = createStore<AppState>({ place: "looking", account: { status: "none" } });
   const place = insideHost();
-  const kv = place.then(openStore);
-  void place.then((inHost) => {
-    state.set({ place: inHost ? "app" : "browser" });
-    if (inHost) void followTheme((theme) => state.set({ theme }));
-  });
+  const kv: Promise<KV> = place.then(openStore);
+  void place.then((inHost) => state.set({ place: inHost ? "app" : "browser" }));
 
   const reader = lazy(async () => (await import("../chain/paseo.ts")).PaseoContract.open());
   const session = lazy(async (): Promise<Session | null> => {
@@ -62,24 +53,38 @@ export function boot(): App {
     const show = () => {
       const a = s.signing();
       state.set({ account: a ? { status: "ready", address: a.address, h160: a.h160 } : { status: "waiting" } });
-      // The worker reads this when the app gives it no account of its own.
+      // The page and the chat worker read as this account when the app gives them none.
       if (a) void kv.then((k) => k.set("account", { h160: a.h160 }));
     };
     s.onChange(show);
     show();
     return s;
   });
-  const signer = lazy(async () => {
+  const signer = lazy(async (): Promise<PaseoContract> => {
     const [contract, s] = await Promise.all([reader(), session()]);
     if (s) { contract.setSigning(s.signing()); s.onChange((a) => contract.setSigning(a)); }
     return contract;
   });
+  const watched = lazy(async () => {
+    const c = await reader(), saved = await (await kv).get<{ h160?: unknown }>("account");
+    if (typeof saved?.h160 === "string" && /^0x[0-9a-f]{40}$/.test(saved.h160)) c.watching = saved.h160;
+    return c;
+  });
+  let signing: Session | null = null;
+  void state.subscribe((s) => { if (s.account.status === "ready") void session().then((x) => { signing = x; }); });
 
-  const h160 = () => { const { account } = state.get(); return account.status === "ready" ? account.h160 : null; };
   return {
-    state, kv, reader, signer,
+    state,
+    shop: lazy(async () => createShop({
+      sample: false, reader: watched, signer, kv: await kv,
+      files: new BulletinFiles(() => signing?.signing()?.signer ?? null, own),
+      username: async () => (await session())?.username() ?? null,
+    })),
     retryAccount: async () => { await (await session())?.retry(); },
-    tx: createTx(signer),
-    live: new LiveChannel<Signal>(signals, h160),
+    openChat: async () => {
+      const { openRoom } = await import("../chain/host.ts");
+      const room = await (await kv).get<string>("home-room");
+      return room ? openRoom(room) : false;
+    },
   };
 }

@@ -53,6 +53,17 @@ export const readable = (b: Board): Answer[] => b.answers.filter((a) => a.cells[
 /** The first empty square of an answer that can be typed in, else its first square. */
 export const enter = (b: Board, m: Marks, a: Answer): Hand => ({ cell: a.cells.find((i) => canType(b, i) && !m.letters[i]) ?? a.cells[0]!, dir: a.dir });
 
+/**
+ * Where the hand starts. On an empty grid, the first clue. Otherwise the answer that runs on into the
+ * locked half and has the fewest squares left to fill, because that is where the rest begins.
+ */
+export function pickUp(b: Board, m: Marks): Hand {
+  const list = readable(b), left = (a: Answer) => a.cells.filter((i) => canType(b, i) && !m.letters[i]).length;
+  if (m.letters.every((ch) => !ch)) return enter(b, m, list[0]!);
+  const on = list.filter((a) => a.cells.some((i) => i >= b.open) && left(a) > 0).sort((x, y) => left(x) - left(y));
+  return enter(b, m, on[0] ?? list.find((a) => left(a) > 0) ?? list[0]!);
+}
+
 /** Tapping the square in hand turns the corner; tapping another keeps the direction where it can. */
 export function tap(b: Board, h: Hand, cell: number): Hand {
   if (!canType(b, cell)) return h;

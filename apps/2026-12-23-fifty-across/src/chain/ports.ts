@@ -7,7 +7,7 @@ export type Hex = `0x${string}`;
 
 // ---------------------------------------------------------------- the contract
 
-/** One contract write, before any check. Build these in one typed file per product (see example.ts). */
+/** One contract write, before any check. Build these in one typed file per product (see fifty.ts). */
 export interface Call {
   fn: string;
   args: readonly unknown[];
@@ -72,20 +72,14 @@ export interface Contract {
   send(prepared: Prepared, onStep?: (step: Step) => void): Promise<Landed>;
 }
 
-// ---------------------------------------------------------------- live signals
+// ---------------------------------------------------------------- files
 
-export interface SignalFrom {
-  /** The account the sender claims. Anyone can write any name here. */
-  who: string;
-  at: number;
-}
-
-/** Messages between phones that are open now. Never authoritative: the contract is. */
-export interface Live<S> {
-  live(): boolean;
-  /** Replaces this account's last signal of the same kind in the room. False when it could not. */
-  publish(room: string, signal: S): Promise<boolean>;
-  subscribe(room: string, on: (signal: S, from: SignalFrom) => void): () => void;
+/** Files named by their fingerprint: the 32-byte hash of what is in them. */
+export interface Files {
+  /** Stores bytes and returns their fingerprint. Needs the signed-in account. */
+  put(bytes: Uint8Array): Promise<Hex>;
+  /** The bytes with that fingerprint, checked, or null when nobody keeps them any more. */
+  get(digest: Hex): Promise<Uint8Array | null>;
 }
 
 // ---------------------------------------------------------------- storage on this device

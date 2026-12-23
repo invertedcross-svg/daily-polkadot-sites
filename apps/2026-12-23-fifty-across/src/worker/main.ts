@@ -8,6 +8,7 @@
 
 import { getChatManager } from "@parity/product-sdk-host";
 import { ADDRESS } from "../chain/contract.ts";
+import { BulletinFiles } from "../chain/files.ts";
 import { connect, hostInfo, notify, openLink, openStore, timeout } from "../chain/host.ts";
 import { PaseoContract } from "../chain/paseo.ts";
 import type { Hex } from "../chain/ports.ts";
@@ -16,7 +17,7 @@ import { APP_URL } from "../site.ts";
 import { Bot } from "./bot.ts";
 import { CARD_TYPE, drawCards, encodeCard, type ChatManager } from "./card.ts";
 import { Log } from "./log.ts";
-import { HOME, homeWords, script } from "./script.ts";
+import { HOME, homeWords, makeScript } from "./script.ts";
 import { listLine, typedMessage, withOptions, type Option } from "./text.ts";
 
 declare const __ROOM_ICON__: Hex | ""; // build-worker.mjs: icon.png as hex
@@ -31,6 +32,12 @@ const within = <T>(p: Promise<T>, ms: number, what: string) => new Promise<T>((r
   const timer = setTimeout(() => reject(new Error(`no answer to ${what}`)), ms);
   p.then((v) => { clearTimeout(timer); resolve(v); }, (e: unknown) => { clearTimeout(timer); reject(e); });
 });
+
+/** The product's own puzzles, from the page's address. The worker may be refused: then Bulletin serves them. */
+const ownPuzzle = async (digest: Hex): Promise<Uint8Array | null> => {
+  const r = await fetch(`${APP_URL}puzzles/${digest.slice(2)}.json`);
+  return r.ok ? new Uint8Array(await r.arrayBuffer()) : null;
+};
 
 async function registerRoom(chat: ChatManager, log: Log, source: string, name: string): Promise<string> {
   const ask = async (icon?: Hex) => {
@@ -51,6 +58,11 @@ async function main() {
   if (!chat) return; // not inside the app
   const log = new Log();
   const store = await openStore(true);
+  let session: Awaited<ReturnType<typeof connect>> = null;
+  const script = makeScript({
+    kv: store, files: new BulletinFiles(() => session?.signing()?.signer ?? null, ownPuzzle),
+    username: async () => (await session?.username()) ?? null,
+  });
 
   const sendText = async (roomId: string, text: string) => {
     await within(chat.sendMessage(roomId, { tag: "Text", value: { text } }, { alt: listLine(text) }), 10_000, "a message");
@@ -95,7 +107,7 @@ async function main() {
     await store.set("build", __BUILD__);
   }
 
-  const session = await connect();
+  session = await connect();
   let contract: PaseoContract | null = null;
   const theContract = async () => {
     contract ??= await PaseoContract.open();

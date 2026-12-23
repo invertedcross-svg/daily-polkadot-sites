@@ -2,13 +2,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ChainError } from "../chain/errors.ts";
-import { putCall, readJar, rules } from "../chain/example.ts";
+import { jarScript as script, putCall, readJar, rules } from "../testing/jar.ts";
 import { FakeContract } from "../chain/fake.ts";
 import { localStore } from "../chain/host.ts";
 import { UNIT } from "../domain/cash.ts";
 import { Bot, loadMemory, type Deps } from "./bot.ts";
 import { Log } from "./log.ts";
-import { script } from "./script.ts";
 
 const [ANA, BEN] = ["0xa1", "0xb2"];
 const ROOM = "room-1";
@@ -69,16 +68,16 @@ test("an amount is reviewed, then sent only after a yes", async () => {
   assert.equal((await readJar(p.contract)).mine, 0n);
   await bot.onText(ROOM, "1");
   assert.equal((await readJar(p.contract)).mine, 5n * UNIT);
-  assert.deepEqual(p.last(), { text: "[Put in 5]", options: ["see", "take"] });
+  assert.deepEqual(p.last(), { text: "Put in", options: ["see", "take"] });
 });
 
 test("a call with no review is sent at once: the message was the yes", async () => {
-  const p = phone({ script: { ...script, read: async () => ({ call: putCall(2n * UNIT), done: "[Noted]" }) } });
+  const p = phone({ script: { ...script, read: async () => ({ call: putCall(2n * UNIT), done: "Noted" }) } });
   const bot = p.make();
   await bot.tick();
   await bot.onText(ROOM, "2");
   assert.equal((await readJar(p.contract)).mine, 2n * UNIT);
-  assert.equal(p.last()?.text, "[Noted]");
+  assert.equal(p.last()?.text, "Noted");
   assert.ok(!p.said.some((s) => s.options.includes("confirm:yes")));
 });
 
@@ -106,7 +105,7 @@ test("news waits while a question is open, so a typed 1 still means yes", async 
   assert.deepEqual(p.last()?.options, ["confirm:yes", "confirm:no"]);
   p.contract.advance(301);
   await bot.tick();
-  assert.equal(p.last()?.text, "[The jar reached 10 CASH]");
+  assert.equal(p.last()?.text, "The jar reached 10");
 });
 
 test("failures get the product's words, before and after the yes", async () => {
@@ -114,7 +113,7 @@ test("failures get the product's words, before and after the yes", async () => {
   const bot = p.make();
   await bot.tick();
   await bot.onText(ROOM, "500");
-  assert.match(p.last()?.text ?? "", /Not enough CASH/);
+  assert.match(p.last()?.text ?? "", /cash-short/);
   await bot.onText(ROOM, "5");
   p.contract.failNext = new ChainError({ code: "unconfirmed" }, "unknown");
   await bot.onText(ROOM, "1");
@@ -171,4 +170,15 @@ test("a message that could not be posted is tried again", async () => {
 test("damaged memory is read as far as it makes sense", () => {
   assert.deepEqual(loadMemory({ rooms: { a: "r", b: 1 }, posted: { "a x": 5, y: "no" }, offers: { r: [{ id: "1", title: "t" }], s: [1] } }), { rooms: { a: "r" }, posted: { "a x": 5 }, offers: { r: [{ id: "1", title: "t" }] } });
   for (const x of [null, 3, "x", { rooms: null }]) assert.deepEqual(loadMemory(x), { rooms: {}, posted: {}, offers: {} });
+});
+
+test("a product can say what a failure means for its money, and a done line can be read from the chain", async () => {
+  const p = phone({ script: { ...script, read: async () => ({ call: putCall(2n * UNIT), done: async () => `now ${(await readJar(p.contract)).mine}`, failed: (sent) => `Two stayed (${sent})` }) } });
+  const bot = p.make();
+  await bot.tick();
+  p.contract.failNext = new ChainError({ code: "declined" });
+  await bot.onText(ROOM, "go");
+  assert.equal(p.last()?.text, "Two stayed (no) (declined)");
+  await bot.onText(ROOM, "go");
+  assert.equal(p.last()?.text, `now ${2n * UNIT}`);
 });

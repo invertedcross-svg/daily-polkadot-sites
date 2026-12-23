@@ -32,6 +32,8 @@ export interface Front {
   /** The free rows, filled. */
   free: string[];
   clues: Record<string, string>;
+  /** The name of whoever gets a share, in the maker's words. */
+  helper?: string;
 }
 
 export const MIN_SIDE = 5;

@@ -1,41 +1,88 @@
-// EXAMPLE, rewrite it: the chat's sample. It plays the scenario through the real bot on the fake
-// chain and writes the conversation, so you, the fresh reader and the reviewers can read the chat
-// before anyone holds a phone. Keep the frame; replace what is said in `play` with your scenario's
-// lines, in its order and with its names. Nothing here may be typed-in product text: every line the
-// product says comes out of the bot.
+// The chat's sample. It plays PRODUCT.md's story through the real bot on the fake chain and writes the
+// conversation, so it can be read before anyone holds a phone. Every line the product says comes out
+// of the bot.
 // Run: npm run chat-sample -- <file>     (the checks write .quality/chat-transcript.md)
-import { putCall, rules } from "../chain/example.ts";
-import { FakeContract } from "../chain/fake.ts";
-import { localStore } from "../chain/host.ts";
-import { UNIT } from "../domain/cash.ts";
+import { publishCall } from "../chain/fifty.ts";
+import { COLD_CASE, ICE_CREAM_VAN, SHORT_DAYS } from "../demo/puzzles.ts";
+import { NAMES, PEOPLE, sample, SUNDAY } from "../demo/sample.ts";
+import { openStage } from "../demo/scenario.ts";
+import { seal } from "../domain/lock.ts";
+import { answersOf, shapeOf } from "../domain/puzzle.ts";
 import { Bot } from "./bot.ts";
 import { Log } from "./log.ts";
-import { HOME, script } from "./script.ts";
+import { HOME, homeWords, makeScript } from "./script.ts";
+import type { Option } from "./text.ts";
 
-const [ME, OTHER] = ["0xa1", "0xb2"];
-const ROOM = "room-1";
+const ROOM = "room-1", RUTH = "Ruth";
 const lines: string[] = [];
-const contract = new FakeContract(rules, 1000).fund(ME, 50n * UNIT).fund(OTHER, 50n * UNIT).as(ME);
+let offered: readonly Option[] = [];
+const { contract, files, kv } = await openStage(sample, "start", 0);
 const bot = new Bot({
-  script, store: localStore(null), log: new Log(), memoryKey: "chat",
+  script: makeScript({ kv, files, username: async () => NAMES[PEOPLE.ruth]! }), store: kv, log: new Log(), memoryKey: "chat",
   contract: async () => contract, canSign: () => true, registerRoom: async () => ROOM,
   openPage: async () => { lines.push("  (the page opens)"); },
-  post: async (_room, text, options) => { lines.push(`${HOME.name}: ${text}`); if (options.length) lines.push(`  buttons: ${options.map((o) => o.title).join(" | ")}`); },
+  post: async (_room, text, options) => {
+    offered = options;
+    lines.push(`${HOME.name}: ${text.replace(/\n+/g, "\n    ")}`);
+    if (options.length) lines.push(`  buttons: ${options.map((o, i) => `${i + 1}. ${o.title}`).join(" | ")}`);
+  },
   notify: async (text) => { lines.push(`  (notification: ${text})`); },
 });
-const say = async (who: string, text: string) => { lines.push(`${who}: ${text}`); await bot.onText(ROOM, text); };
+const say = async (text: string) => { lines.push(`${RUTH}: ${text}`); await bot.onText(ROOM, text); };
+const press = async (title: string) => {
+  const o = offered.find((x) => x.title.startsWith(title));
+  if (!o) throw new Error(`the chat does not offer "${title}"`);
+  lines.push(`${RUTH} presses: ${o.title}`);
+  await bot.onPress(ROOM, o.id);
+};
+const time = (t: string) => lines.push("", `## ${t}`, "");
 
 async function play(): Promise<void> {
-  await bot.start();
+  time("Sunday, 8:12 am");
+  lines.push(`${HOME.name}: ${homeWords.hello}`);
+  await bot.start({ source: HOME.source, id: ROOM });
   await bot.tick();
-  await say("[Person]", "5");
-  await say("[Person]", "1");
-  contract.as(OTHER).run(putCall(3n * UNIT)).as(ME); // someone else acts, and the room hears of it
-  await bot.tick();
+  await say("leads");
+  await press("Another clue");
+  await say("menu");
+  await say("9 across");
+  await press("Show a letter");
+  await say("axes");
+  await say("10a axes");
+  await say("13a ore");
+  await say("14a eats");
+  contract.advance(19 * 60);
+  time("8:31 am");
+  await press("Open the rest");
+  await press("Not now");
+  await press("Open the rest");
+  await press("Yes");
+  contract.advance(24 * 60);
+  time("8:55 am");
+  for (const a of answersOf(shapeOf(SHORT_DAYS.rows)).filter((x) => x.dir === "across" && x.cells[0]! >= 36)) {
+    await say(`${a.id.toLowerCase()} ${a.cells.map((i) => SHORT_DAYS.rows.join("")[i]).join("").toLowerCase()}`);
+  }
+  await press("Sign it");
+  await press("Yes");
+  await say("thanks");
+  // June puts one up, and Dev too, whose puzzle Ruth has paid for before.
+  time("Wednesday, 8 am");
+  contract.advance(SUNDAY + 3 * 86_400 - 12 * 60 - contract.clock);
+  let n = 0;
+  const up = async (p: typeof ICE_CREAM_VAN, maker: `0x${string}`, title: string) => {
+    const s = await seal({ ...p, title }, 3, maker, "", (len) => Uint8Array.from({ length: len }, () => (++n * 7) & 255));
+    contract.as(maker).run(publishCall({ title, by: p.by, file: files.seed(s.bytes), lockKey: s.key, grid: s.grid, price: 500_000n, helper: null, share: 0n })).as(PEOPLE.ruth);
+    await bot.tick();
+  };
+  await up(ICE_CREAM_VAN, PEOPLE.june, "Ice Cream Van");
+  await say("say");
+  time("Christmas Eve");
+  contract.advance(86_400);
+  await up(COLD_CASE, PEOPLE.dev, "Colder Case");
 }
 
 await play();
-const text = `# The chat, played on the sample\n\nNot a capture from the Polkadot app: this is the product's own worker code on the fake chain.\n\n${lines.join("\n")}\n`;
+const text = `# The chat, played on the sample\n\nNot a capture from the Polkadot app: this is the product's own worker code on the fake chain.\n${lines.join("\n")}\n`;
 // Node only, and the page's tsconfig has no Node types: hence the two small declarations.
 declare const process: { argv: string[]; stdout: { write(s: string): void } };
 const file = process.argv[2];

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ChainError } from "./errors.ts";
 import { putCall, readJar, rules, takeCall } from "../testing/jar.ts";
-import { FakeContract, FakeLive } from "./fake.ts";
+import { FakeContract } from "./fake.ts";
 
 const [ANA, BEN] = ["0xA1", "0xB2"];
 const make = () => new FakeContract(rules, 1000).fund(ANA, 10n).fund(BEN, 10n).as(ANA);
@@ -42,15 +42,11 @@ test("the permission step shows once, and a planned failure fails one send", asy
   assert.deepEqual(steps, ["permission", "approval", "approval", "sending"]);
 });
 
-test("live signals reach the room, and fail like an unreachable store", async () => {
-  const live = new FakeLive<number>();
-  const heard: number[] = [];
-  const stop = live.subscribe("a", (n) => heard.push(n));
-  assert.equal(await live.publish("a", 1), true);
-  await live.publish("b", 2);
-  stop();
-  await live.publish("a", 3);
-  live.works = false;
-  assert.equal(await live.publish("a", 4), false);
-  assert.deepEqual(heard, [1]);
+test("with no network nothing is read or sent", async () => {
+  const c = make();
+  c.works = false;
+  assert.equal(await code(readJar(c)), "timeout");
+  assert.equal(await code(c.prepare(putCall(1n))), "timeout");
+  c.works = true;
+  assert.equal(await c.cash(), 10n);
 });

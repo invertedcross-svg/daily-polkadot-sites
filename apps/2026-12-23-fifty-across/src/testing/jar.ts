@@ -1,9 +1,11 @@
-// KEEP THIS FILE. A tiny contract that holds money, for testing the engine under every product: the
+// A tiny contract that holds money, for testing the engine under every product: the
 // checks, the phases of a send and the refusals work the same for any contract. The product itself
-// never uses it, so the engine's tests keep passing when you delete the EXAMPLE files.
+// never uses it, it only tests the engine.
 
 import type { Rules } from "../chain/fake.ts";
 import type { Call, Contract } from "../chain/ports.ts";
+import { parseCash } from "../domain/cash.ts";
+import type { Script } from "../worker/bot.ts";
 
 export const putCall = (amount: bigint): Call => ({ fn: "put", args: [amount], takes: amount });
 export const takeCall = (): Call => ({ fn: "take", args: [] });
@@ -32,5 +34,33 @@ export const rules: Rules<{ jar: Map<string, bigint> }> = {
       ctx.pay(ctx.me, mine);
       ctx.emit("Taken", { who: ctx.me, amount: mine });
     },
+  },
+};
+
+/** A chat for the jar, for testing the chat's engine. */
+export const jarScript: Script = {
+  words: {
+    ask: "Reply with a number:", yes: "Yes", no: "No", dropped: "Dropped", sending: "Approve it", expired: "Expired", busy: "Busy", offline: "Offline", landed: "Landed", noAccount: "No account",
+    failure: (f, sent, first = sent === "unknown" ? "It may still go through" : "Nothing changed") => `${first} (${f.code})`,
+  },
+  async look(contract) {
+    const jar = await readJar(contract);
+    return [{
+      source: "jar", name: "Jar",
+      events: [
+        { key: "ready", text: "The jar is ready", catchUp: true },
+        ...(jar.total >= 10_000_000n ? [{ key: "ten", text: "The jar reached 10", catchUp: false, notify: "The jar reached 10" }] : []),
+      ],
+      options: [{ id: "see", title: "See the jar" }, ...(jar.mine > 0n ? [{ id: "take", title: "Take it out" }] : [])],
+    }];
+  },
+  async act(contract, _me, _room, option) {
+    const jar = await readJar(contract);
+    return option.id === "take" ? { call: takeCall(), review: `Take out ${jar.mine}?`, done: "Took it out" } : { say: `The jar holds ${jar.total}` };
+  },
+  async read(_contract, _me, _room, text) {
+    const amount = parseCash(text);
+    if (amount === null || amount === 0n) return { say: "Type an amount" };
+    return { call: putCall(amount), review: `Put in ${amount}?`, done: "Put in" };
   },
 };

@@ -9,7 +9,7 @@ test("options are numbered, and a number or the words pick one", () => {
   assert.equal(withOptions("Hi", OPTIONS, "Reply:"), "Hi\n\nReply:\n1. See the jar\n2. Take out $2.50");
   assert.equal(withOptions("Hi", [], "Reply:"), "Hi");
   const id = (t: string) => pick(t, OPTIONS)?.id ?? null;
-  assert.deepEqual(["1", " 2. ", "SEE THE JAR!", "take out", "3", "0", "", "see", "5.00", "\u2705"].map(id), ["see", "take", "see", "take", null, null, null, null, null, null]);
+  assert.deepEqual(["1", " 2. ", "SEE THE JAR!", "take out", "3", "0", "", "see", "5.00", "\u2705"].map(id), ["see", "take", "see", null, null, null, null, null, null, null]);
 });
 
 test("words in any script can be picked", () => {

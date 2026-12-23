@@ -34,7 +34,16 @@ export type Reply =
    * always give one when money moves or something is given up. Without, the call only records what
    * the person just said (a vote, a log line), so their message is itself the yes.
    */
-  | { call: Call; review?: string; done: string; /** The event that `done` already tells. */ tells?: string };
+  | {
+    call: Call;
+    review?: string;
+    /** Said once it has landed. */
+    done: string | (() => Promise<string>);
+    /** Said first when it fails, in place of the usual line about what was sent. */
+    failed?(sent: Sent): string;
+    /** The event that `done` already tells. */
+    tells?: string;
+  };
 
 export interface Script {
   /** The rooms this person should have, from the contract as it is now. */
@@ -61,8 +70,10 @@ export interface Words {
   /** A call is already waiting for approval in this room. */
   busy: string;
   offline: string;
+  /** It landed, and the reading after it failed. */
+  landed: string;
   noAccount: string;
-  failure(failure: Failure, sent: Sent): string;
+  failure(failure: Failure, sent: Sent, first?: string): string;
 }
 
 export interface Deps {
@@ -212,7 +223,7 @@ export class Bot {
       const current = option && room.options.find((o) => o.id === option.id);
       if (option && !current) return await this.post(roomId, script.words.expired, room.options);
       const reply = current ? await script.act(contract, me, room, current) : await script.read(contract, me, room, text);
-      if ("say" in reply) return await this.post(roomId, reply.say, room.options);
+      if ("say" in reply) return await this.post(roomId, reply.say, (await this.again(contract, me, room)).options); // an answer can change what applies
       if (!this.d.canSign()) {
         await this.post(roomId, script.words.noAccount, room.options);
         await this.d.openPage();
@@ -231,13 +242,22 @@ export class Bot {
     }
   }
 
-  private async run(contract: Contract, me: string, roomId: string, room: RoomView, w: Pick<Waiting, "call" | "done" | "tells">): Promise<void> {
+  private async run(contract: Contract, me: string, roomId: string, room: RoomView, w: Pick<Waiting, "call" | "done" | "tells" | "failed">): Promise<void> {
     const prepared = await contract.prepare(w.call); // again, because state may have moved since the question
     await this.post(roomId, this.d.script.words.sending, []);
-    await contract.send(prepared);
+    try { await contract.send(prepared); } catch (e) {
+      if (!w.failed) throw e;
+      const known = toChainError(e);
+      return this.post(roomId, this.d.script.words.failure(known.failure, known.sent, w.failed(known.sent)), room.options);
+    }
     if (w.tells) this.memory.posted[`${room.source} ${w.tells}`] = contract.now();
     // The call has landed: from here on, trouble with a read must not read as a failed call.
-    const fresh = await this.d.script.look(contract, me).then((v) => v.find((x) => x.source === room.source) ?? room, () => room);
-    await this.post(roomId, w.done, fresh.options);
+    const done = typeof w.done === "string" ? w.done : await w.done().catch(() => this.d.script.words.landed);
+    await this.post(roomId, done, (await this.again(contract, me, room)).options);
+  }
+
+  /** The room as it is now, or as it was when it cannot be read. */
+  private again(contract: Contract, me: string, room: RoomView): Promise<RoomView> {
+    return this.d.script.look(contract, me).then((v) => v.find((x) => x.source === room.source) ?? room, () => room);
   }
 }

@@ -11,7 +11,7 @@ export const APP_URL = `https://${LABEL}.paseo/`;
 /** Opens the product in any browser. */
 export const WEB_URL = `https://${LABEL}.paseo.li/`;
 
-/** A link to one item: itemLink("jar", 12) ends in "#jar=12". */
+/** A link to one item: itemLink("p", 12) ends in "#p=12". */
 export const itemLink = (key: string, id: number) => `${APP_URL}#${key}=${id}`;
 
 /** The id in "#<key>=<id>"; "bad" when the link was cut or mangled; null when the hash is something else. */

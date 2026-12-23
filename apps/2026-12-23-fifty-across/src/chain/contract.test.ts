@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { encodeAbiParameters, encodeErrorResult, encodeEventTopics, hexToBytes } from "viem";
+import { encodeAbiParameters, encodeErrorResult, encodeEventTopics, encodeFunctionData, hexToBytes } from "viem";
 import { ABI, eventsOf, revertOf } from "./contract.ts";
 import { submitFailure } from "./errors.ts";
-import { putCall, takeCall } from "./example.ts";
+import { buyCall, publishCall, shelveCall, signCall } from "./fifty.ts";
 
 const HERE = `0x${"ab".repeat(20)}` as const;
 const WHO = `0x${"01".repeat(20)}` as const;
@@ -14,19 +14,23 @@ test("a revert carries the contract error's name", () => {
 });
 
 test("finds this contract's events and skips everything else", () => {
-  const topics = encodeEventTopics({ abi: ABI, eventName: "Put", args: { who: WHO } } as never) as `0x${string}`[];
-  const data = hexToBytes(encodeAbiParameters([{ type: "uint256" }], [5n]));
+  const topics = encodeEventTopics({ abi: ABI, eventName: "Opened", args: { id: 7n, who: WHO } } as never) as `0x${string}`[];
+  const data = hexToBytes(encodeAbiParameters([{ type: "uint64" }], [500_000n]));
   const emitted = (contract: string, d: unknown = data) => ({ type: "Revive", value: { type: "ContractEmitted", value: { contract, data: d, topics } } });
   const found = eventsOf([{ type: "System", value: { type: "ExtrinsicSuccess" } }, emitted(WHO), emitted(HERE, "junk"), emitted(HERE)], HERE);
   assert.equal(found.length, 1);
-  assert.equal(found[0].name, "Put");
-  assert.equal(found[0].args.amount, 5n);
+  assert.equal(found[0].name, "Opened");
+  assert.deepEqual([found[0].args.id, found[0].args.price], [7n, 500_000n]);
   assert.deepEqual(eventsOf(undefined), []);
 });
 
-test("the example's calls exist in the ABI", () => {
-  const names = ABI.flatMap((x) => (x.type === "function" ? [x.name] : []));
-  for (const c of [putCall(1n), takeCall()]) assert.ok(names.includes(c.fn));
+test("every call encodes against the deployed contract's ABI", () => {
+  const h32 = `0x${"01".repeat(32)}` as const;
+  const calls = [
+    publishCall({ title: "Short Days", by: "Dev Malhotra", file: h32, lockKey: h32, grid: WHO, price: 500_000n, helper: null, share: 0n }),
+    buyCall(async () => { throw new Error("not read here"); }, { id: 1, price: 500_000n }), signCall(1, "Ruth", 0, { v: 27, r: h32, s: h32 }), shelveCall(1, true),
+  ];
+  for (const c of calls) assert.match(encodeFunctionData({ abi: ABI, functionName: c.fn, args: c.args }), /^0x[0-9a-f]{8}/);
 });
 
 test("a refusal in the app is told apart from an error, and an error after broadcast is never called unsent", () => {

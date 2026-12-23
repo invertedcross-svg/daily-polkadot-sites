@@ -1,8 +1,10 @@
 {
   "timezone": "America/New_York",
   "states": [
-    { "name": "start", "hash": "" },
-    { "name": "demo-start", "hash": "#demo=start", "wait": 1000 },
-    { "name": "demo-error", "hash": "#demo=refused", "wait": 1000 }
+    { "name": "start", "hash": "", "hero": true },
+    { "name": "pay", "hash": "", "clicks": ["[data-does=open]"], "wait": 500 },
+    { "name": "opened", "hash": "", "clicks": ["[data-does=open]", "[data-does=pay]:not(:disabled)"], "wait": 2400 },
+    { "name": "pay-declined", "hash": "#demo=refused", "clicks": ["[data-does=open]", "[data-does=pay]:not(:disabled)"], "wait": 1600 },
+    { "name": "shelf", "hash": "#demo=shelf" }
   ]
 }

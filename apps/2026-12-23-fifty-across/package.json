@@ -12,11 +12,13 @@
     "chat-sample": "node --experimental-transform-types --disable-warning=ExperimentalWarning src/worker/transcript.ts"
   },
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "5.3.1",
+    "@noble/curves": "1.9.7",
     "@parity/product-sdk-chain-client": "0.14.4",
+    "@parity/product-sdk-cloud-storage": "0.14.4",
     "@parity/product-sdk-descriptors": "0.18.0",
     "@parity/product-sdk-host": "0.38.1",
     "@parity/product-sdk-signer": "0.18.2",
-    "@parity/product-sdk-statement-store": "0.7.17",
     "polkadot-api": "3.3.2",
     "viem": "2.58.14"
   },
