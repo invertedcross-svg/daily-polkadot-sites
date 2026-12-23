@@ -28,8 +28,12 @@ export function payDialog(shop: Shop, l: Listing, gone: () => void): void {
     h("div.buttons", {}, pay, no));
   d.el.classList.add("pay");
 
+  let slow: ReturnType<typeof setTimeout> | undefined;
   function show() {
     const s = shop.tx.state.get();
+    clearTimeout(slow);
+    // The app can take a while to hand the account over. Say so only when it does.
+    if (s.phase === "checking") slow = setTimeout(() => put(say, h("p", {}, "Waiting for your account.")), 700);
     const busy = underway(s) || s.phase === "checking" || s.phase === "idle";
     pay.disabled = busy;
     no.disabled = underway(s);
@@ -38,7 +42,9 @@ export function payDialog(shop: Shop, l: Listing, gone: () => void): void {
     if (s.phase === "in-block" || s.phase === "finalized") { d.close(); return; }
     if (s.phase === "failed") {
       const unsure = s.sent === "unknown";
-      put(say, h("p.bad", {}, art("warn"), h("span", {}, h("b", {}, outcome(l, s.sent)), " ", why(s.failure))));
+      put(say, h("p.bad", {}, art("warn"), s.at === "checking"
+        ? h("b", {}, why(s.failure), s.failure.code === "cash-short" && ` You need ${money(l.price)}.`) // nothing was tried, so nothing is said about the money
+        : h("span", {}, h("b", {}, outcome(l, s.sent)), " ", why(s.failure))));
       pay.textContent = unsure ? "Look again" : "Try again";
       pay.onclick = () => { if (unsure) { void shop.look().then(() => { if (shop.state.get().opened.includes(l.id)) { void shop.bring(l.id, true); d.close(); } }); } else void shop.checkBuy(l.id); };
       return;

@@ -2,6 +2,7 @@
 
 import type { Failure, Sent } from "./chain/errors.ts";
 import type { Listing } from "./chain/fifty.ts";
+import site from "../site.json" with { type: "json" };
 import { formatCash, UNIT } from "./domain/cash.ts";
 
 /** "50¢", "$1.25", "$18.45". Fractions of a cent are written out. */
@@ -11,7 +12,7 @@ export function money(units: bigint): string {
   return `$${/\.\d$/.test(s) ? `${s}0` : s}`;
 }
 /** "Dev" from "Dev Malhotra". Any other shape of name stays whole. */
-export const first = (name: string): string => (TWO_NAMES.test(name) ? name.split(" ")[0]! : name);
+export const first = (name: string): string => (TWO_NAMES.test(name) && name !== site.displayName ? name.split(" ")[0]! : name);
 // From a string, because the worker's bundle has to be ASCII and a pattern written as one is not escaped.
 const TWO_NAMES = new RegExp("^\\p{Lu}[\\p{L}’'-]+ \\p{Lu}[\\p{L}’'.-]*$", "u");
 const ENDS: Record<number, string> = { 1: "st", 2: "nd", 3: "rd" };
