@@ -3,14 +3,14 @@
   "rpc": "wss://paseo-asset-hub-next-rpc.polkadot.io",
   "contracts": {
     "FiftyAcross": {
-      "address": "0xd9207af8b636659d995074c4a53e875c41d56861",
-      "block": 4794167,
-      "blockHash": "0x0c16aa24265f9f46290841c84ee14403cf3c6fbccf08258601dbcb6c4d7eb0af",
-      "txHash": "0x45bf3fdc9815114233077a2c77b8ae9f1eb5091d943b98d4890ba281e2c848e4",
+      "address": "0x927c0fadb3811de6ef2f3ef672c8acc613f7d016",
+      "block": 4794956,
+      "blockHash": "0x16c857843798ca5b7f855b4149b7f8cce1f0903413c3c4e1cc0e6b9a92773dca",
+      "txHash": "0xb7cde0816fceba9e554a13dceabd8860559247c18a5f8c02642431d2c6c7d39a",
       "deployer": "0x9621dde636de098b43efb0fa9b61facfe328f99d",
-      "salt": "0xd0c069b18a39a63a9457fa8a7c3b1b02d395ab33b32a6ae5fb4daf371a0142b6",
+      "salt": "0x8ab21672c8951216a5d3b3dd4f74615598364e6d4733f3103de359667f0ed228",
       "solc": "0.8.28+commit.7893614a.Emscripten.clang",
-      "deployedAt": "2026-12-23T12:17:09.871Z"
+      "deployedAt": "2026-12-23T12:43:26.962Z"
     }
   }
 }
