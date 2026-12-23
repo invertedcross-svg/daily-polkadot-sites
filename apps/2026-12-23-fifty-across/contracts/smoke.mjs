@@ -1,10 +1,7 @@
 // One tiny real round on Paseo, run by the "Deploy contract to Paseo" workflow right after deploying.
 // Alice puts a 1 cent test puzzle up with a share for Charlie, and takes it off the shelf at the
 // end. Bob pays for it, gets the key, and signs with the key a finished grid would give.
-import { privateKeyToAccount } from "viem/accounts";
-import { parseSignature } from "viem";
-
-export default async function smoke({ read, send, deployer, assetAt, assetBalance, ensureMapped, address, viem }) {
+export default async function smoke({ read, send, deployer, assetAt, assetBalance, ensureMapped, address, viem, viemAccounts }) {
   const CASH_ID = 50000413;
   const cash = assetAt(CASH_ID);
   const alice = deployer("Alice"), bob = deployer("Bob"), charlie = deployer("Charlie");
@@ -13,7 +10,7 @@ export default async function smoke({ read, send, deployer, assetAt, assetBalanc
 
   const PRICE = 10_000n, SHARE = 1_000n;
   if ((await assetBalance(CASH_ID, bob)) < PRICE) throw new Error("Bob holds less than 1 cent of test CASH");
-  const grid = privateKeyToAccount(viem.keccak256(viem.toHex("fifty-across smoke test grid")));
+  const grid = viemAccounts.privateKeyToAccount(viem.keccak256(viem.toHex("fifty-across smoke test grid")));
   const key = viem.keccak256(viem.toHex("a test key"));
   const id = (await read("puzzleCount")) + 1n;
   await send("publish", [{ title: "Test, not for sale", by: "Paseo smoke test", file: viem.keccak256(viem.toHex("a test file")), lockKey: key, grid: grid.address, price: PRICE, helper: charlie.h160, share: SHARE }], alice);
@@ -30,7 +27,7 @@ export default async function smoke({ read, send, deployer, assetAt, assetBalanc
   if ((await assetBalance(CASH_ID, charlie)) !== c + SHARE) throw new Error("the helper did not get the share");
   if ((await read("keyOf", [id, bob.h160])) !== key) throw new Error("the buyer did not get the key");
 
-  const { v, r, s } = parseSignature(await grid.sign({ hash: await read("toSign", [id, bob.h160]) }));
+  const { v, r, s } = viem.parseSignature(await grid.sign({ hash: await read("toSign", [id, bob.h160]) }));
   await send("sign", [id, "Bob", 0, Number(v), r, s], bob);
   const list = await read("finishers", [id, 0n, 10n]);
   if (list.length !== 1 || list[0].name !== "Bob") throw new Error("the finisher's name is not on the list");
