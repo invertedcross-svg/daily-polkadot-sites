@@ -41,6 +41,8 @@ export function gridRows(b: Board, from: number, to: number, label: string, onTa
           cell.setAttribute("aria-label", `${letter || "Empty"}${wrong.has(i) ? ", wrong" : ""}, row ${Math.floor(i / w) + 1}, column ${(i % w) + 1}${n ? `, number ${n}` : ""}`);
         }
       }
+      // The keyboard's place goes with the hand, so the ring is never left on an old square.
+      if (hand && el.contains(document.activeElement)) cells.get(hand.cell)?.focus({ preventScroll: true });
     },
   };
 }
