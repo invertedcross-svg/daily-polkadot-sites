@@ -182,3 +182,17 @@ test("a product can say what a failure means for its money, and a done line can 
   await bot.onText(ROOM, "go");
   assert.equal(p.last()?.text, `now ${2n * UNIT}`);
 });
+
+test("a menu that has not changed is not repeated after every answer, and its numbers go on working", async () => {
+  const p = phone(), bot = p.make();
+  await bot.tick();
+  assert.deepEqual(p.last()?.options, ["see"]);
+  await bot.onText(ROOM, "hello");
+  assert.deepEqual(p.last(), { text: "Type an amount", options: [] });
+  await bot.onText(ROOM, "1");
+  assert.equal(p.last()?.text, "The jar holds 0");
+  await bot.onText(ROOM, "?");
+  assert.deepEqual(p.last()?.options, ["see"]);
+  for (let i = 0; i < 7; i++) await bot.onText(ROOM, "hello");
+  assert.deepEqual(p.last()?.options, ["see"]);
+});

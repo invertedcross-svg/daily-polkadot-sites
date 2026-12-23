@@ -207,7 +207,13 @@ details[open] { display: grid; gap: 8px; }
   .put-up-screen .go.wide { width: 100%; }
   .preview { --cell: 46px; }
   .clues .lists { contain: none; min-height: 50dvh; }
-  .gap .win { flex: 0 1 560px; }
+  /* A finished grid stands beside what comes next, in place of its clues */
+  .solve.done { display: grid; grid-template-columns: auto minmax(320px, 1fr); gap: 0 28px; align-items: start; align-content: start; }
+  .solve.done .lists { display: none; }
+  .solve.done .play { display: block; }
+  .solve.done .gap { padding: 0; align-content: start; gap: 14px; }
+  .solve.done .gap .note:first-child { flex-basis: 100%; font-size: 1.625rem; line-height: 1.2; padding: 16px 18px; }
 }
+
 
 .lists b, .clues b, .names { font-variant-numeric: tabular-nums; }

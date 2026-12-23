@@ -45,7 +45,8 @@ export function shelfScreen(shop: Shop, sky: Sky, go: (to: string) => void): Scr
     if (key === drawn) return;
     drawn = key;
     if (on.length === 0) {
-      put(list, h("li.none", {}, h("p", {}, s.net === "looking" ? "Fetching the puzzles." : s.net === "offline" ? "The network isn’t answering." : "Nobody has put one up yet. Yours would be the first."),
+      put(list, h("li.none", {}, h("p", {}, s.net === "looking" ? "Fetching the puzzles." : s.net === "offline" ? "The network isn’t answering." : "One crossword at a time. The top half is free, and the rest is paid straight to whoever made it."),
+        s.net === "ready" && h("p", {}, "None are up yet. Yours would be the first."),
         s.net === "offline" && h("button.go", { "data-does": "again", onclick: () => void shop.look() }, "Try again")));
     } else put(list, s.net === "offline" && h("li.none", {}, h("p", {}, "No network. These are on your phone."), h("button", { "data-does": "again", onclick: () => void shop.look() }, "Try again")), ...on.map(row));
     for (const l of on.slice(0, 12)) if (!s.books[l.id]) void shop.bring(l.id);

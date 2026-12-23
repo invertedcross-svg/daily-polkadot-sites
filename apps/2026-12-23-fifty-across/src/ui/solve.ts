@@ -145,7 +145,8 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
     const box = gap.getBoundingClientRect(), wide = innerWidth >= 900;
     const m = morning(board, marks()), px = wide ? 3 : 2;
     // The sun stays in the gap: it climbs from the gap's lower edge to its middle, and the land falls away under it.
-    const sun = box.top + scrollY + Math.min(box.height, 180) * (0.74 - 0.24 * m);
+    const beside = wide && el.classList.contains("done");
+    const sun = beside ? innerHeight * 0.62 : box.top + scrollY + Math.min(box.height, 180) * (0.74 - 0.24 * m);
     sky.set(m, { x: box.left + box.width * (wide ? 0.8 : 0.9), y: sun + (62 * m - 14) * px });
   };
 

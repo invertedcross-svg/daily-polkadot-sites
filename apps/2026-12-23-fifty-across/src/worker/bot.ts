@@ -106,6 +106,8 @@ const YES = "confirm:yes";
 const NO = "confirm:no";
 /** Seconds a question stays open. News for its room waits, or a typed "1" would answer the news instead. */
 const QUESTION = 300;
+/** The menu comes back after this many answers without it. */
+const MENU_EVERY = 6;
 const record = (x: unknown): [string, unknown][] => (typeof x === "object" && x !== null ? Object.entries(x) : []);
 const isOption = (o: unknown): o is Option => typeof (o as Option | null)?.id === "string" && typeof (o as Option).title === "string";
 
@@ -130,6 +132,7 @@ export class Bot {
   private saving: Promise<void> = Promise.resolve();
   private waiting = new Map<string, Waiting & { at: number }>(); // room id to the call its yes would send
   private busy = new Set<string>();
+  private left = new Map<string, number>(); // room id to how many messages went out without the menu
 
   constructor(d: Deps) { this.d = d; }
 
@@ -146,8 +149,16 @@ export class Bot {
     return this.saving;
   }
 
-  private async post(roomId: string, text: string, options: readonly Option[]) {
-    await this.d.post(roomId, text, options);
+  /**
+   * Posts a message with what can be done next. After a plain answer, a menu that has not changed is
+   * left out, because the person has just seen it: its numbers go on working. It comes back every few
+   * messages, and for "?".
+   */
+  private async post(roomId: string, text: string, options: readonly Option[], plain = false) {
+    const same = plain && JSON.stringify(this.memory.offers[roomId] ?? []) === JSON.stringify(options), left = this.left.get(roomId) ?? 0;
+    const hide = same && options.length > 0 && left < MENU_EVERY;
+    await this.d.post(roomId, text, hide ? [] : options);
+    this.left.set(roomId, hide ? left + 1 : 0);
     this.memory.offers[roomId] = [...options];
     await this.save(); // right after each message, so a restart never repeats one
   }
@@ -223,7 +234,7 @@ export class Bot {
       const current = option && room.options.find((o) => o.id === option.id);
       if (option && !current) return await this.post(roomId, script.words.expired, room.options);
       const reply = current ? await script.act(contract, me, room, current) : await script.read(contract, me, room, text);
-      if ("say" in reply) return await this.post(roomId, reply.say, (await this.again(contract, me, room)).options); // an answer can change what applies
+      if ("say" in reply) return await this.post(roomId, reply.say, (await this.again(contract, me, room)).options, text.trim() !== "?"); // an answer can change what applies
       if (!this.d.canSign()) {
         await this.post(roomId, script.words.noAccount, room.options);
         await this.d.openPage();

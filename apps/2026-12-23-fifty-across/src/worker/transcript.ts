@@ -22,7 +22,7 @@ const bot = new Bot({
   contract: async () => contract, canSign: () => true, registerRoom: async () => ROOM,
   openPage: async () => { lines.push("  (the page opens)"); },
   post: async (_room, text, options) => {
-    offered = options;
+    if (options.length) offered = options; // a menu that has not changed is not repeated
     lines.push(`${HOME.name}: ${text.replace(/\n+/g, "\n    ")}`);
     if (options.length) lines.push(`  buttons: ${options.map((o, i) => `${i + 1}. ${o.title}`).join(" | ")}`);
   },
