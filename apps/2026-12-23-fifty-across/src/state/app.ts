@@ -79,6 +79,7 @@ export function boot(): App {
       sample: false, reader: watched, signer, kv: await kv,
       files: new BulletinFiles(() => signing?.signing()?.signer ?? null, own),
       username: async () => (await session())?.username() ?? null,
+      allowNews: async () => (await import("../chain/host.ts")).allowNotifications(),
     })),
     retryAccount: async () => { await (await session())?.retry(); },
     openChat: async () => {

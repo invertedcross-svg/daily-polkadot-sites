@@ -7,7 +7,7 @@ import { boardFor } from "../state/library.ts";
 import type { Shop } from "../state/shop.ts";
 import { data, h, put, type Kid } from "./dom.ts";
 import { frame } from "./frame.ts";
-import { chatDialog, cluesDialog } from "./clues.ts";
+import { chatDialog, cluesDialog, followDialog } from "./clues.ts";
 import { clueLists, gridRows, type Rows } from "./grid.ts";
 import { payDialog } from "./pay.ts";
 import { art } from "./pixels.ts";
@@ -102,9 +102,9 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
   function fillGap() {
     const s = shop.state.get(), m = marks(), done = isDone(board, m), bad = isPacked(board, m) && !done && whole ? wrongs(board, m).length : 0;
     const signed = s.signed.includes(l.id), place = (s.finishers[l.id] ?? []).findIndex((f) => f.who === s.me) + 1;
-    const now = shop.listing(l.id) ?? l;
+    const now = shop.listing(l.id) ?? l, follows = s.following.includes(l.maker);
     const paid = !whole && s.opened.includes(l.id);
-    const key = paid ? "paid" : !whole ? `buy ${now.shelved}` : done ? `done ${signed} ${place}` : bad ? `bad ${bad} ${flagged.size > 0}` : `in ${answersIn(board, m)}`;
+    const key = paid ? "paid" : !whole ? `buy ${now.shelved}` : done ? `done ${signed} ${place} ${follows}` : bad ? `bad ${bad} ${flagged.size > 0}` : `in ${answersIn(board, m)}`;
     if (key === gapKey) return;
     gapKey = key;
     el.classList.toggle("done", done && !!whole);
@@ -116,7 +116,8 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
         : h("button.go.price", { "data-does": "open", onclick: () => { sheet = true; payDialog(shop, now, () => { sheet = false; }); } }, h("b", { "aria-label": money(l.price) }, ...priced(l.price)), h("span", {}, "Open the rest")));
     } else if (done && signed) {
       put(gap, h("p.note", { role: "status" }, "Signed. ", place > 0 && ["You’re the ", nth(place), " to finish."].join("")),
-        h("button", { "data-does": "names", onclick: () => { sheet = true; finishersDialog(shop, now, () => { sheet = false; }); } }, "See who finished"));
+        h("button", { "data-does": "names", onclick: () => { sheet = true; finishersDialog(shop, now, () => { sheet = false; }); } }, "See who finished"),
+        follows ? h("p.note", {}, `Following ${first(l.by)}`) : h("button", { "data-does": "follow", onclick: () => { sheet = true; void shop.followMaker(l.maker).then((ok) => followDialog(l.by, ok, () => { sheet = false; })); } }, `Follow ${first(l.by)}`));
     } else if (done) {
       const since = s.since[l.id] ?? 0, words = ["Finished", since > 0 && ` in ${lasted(shop.now() - since)}`];
       if (s.made.includes(l.id) || l.helper === s.me) put(gap, h("p.note", { role: "status" }, ...words, "."));

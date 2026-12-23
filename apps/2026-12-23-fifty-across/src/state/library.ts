@@ -85,3 +85,10 @@ export async function readSeen(kv: KV): Promise<Listing[]> {
   });
 }
 export const saveSeen = (kv: KV, list: readonly Listing[]): Promise<void> => kv.set(SEEN, list.slice(0, 60));
+
+/** The makers this person asked to hear from. The chat reads it. */
+export const FOLLOWING = "following";
+export async function readFollowing(kv: KV): Promise<string[]> {
+  const x = await kv.get<unknown>(FOLLOWING);
+  return Array.isArray(x) ? x.filter((m): m is string => typeof m === "string" && /^0x[0-9a-f]{40}$/.test(m)) : [];
+}

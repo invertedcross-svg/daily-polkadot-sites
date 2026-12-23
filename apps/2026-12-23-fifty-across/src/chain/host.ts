@@ -326,6 +326,14 @@ export async function notify(text: string, deeplink: string = APP_URL, at: numbe
   } catch { return null; }
 }
 
+/** Asks for the notification permission, from something the person just pressed. */
+export async function allowNotifications(): Promise<boolean> {
+  try {
+    const r = await timeout((await sdk()).requestDevicePermission("Notifications"), 60_000, null);
+    return r?.ok === true && r.value === true;
+  } catch { return false; }
+}
+
 export async function cancelNotification(id: number): Promise<void> {
   try {
     const n = await timeout((await sdk()).getNotificationManager(), 2500, null);

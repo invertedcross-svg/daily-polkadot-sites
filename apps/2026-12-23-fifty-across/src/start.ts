@@ -89,5 +89,5 @@ function home(shop: Shop): Place {
 
 async function sampleShop(stage: NonNullable<ReturnType<typeof stageFor>>): Promise<Shop> {
   const { contract, files, kv } = await openStage(sample, stage);
-  return createShop({ sample: true, reader: async () => contract, signer: async () => contract, files, kv, username: async () => NAMES[contract.me() ?? ""] ?? null });
+  return createShop({ sample: true, reader: async () => contract, signer: async () => contract, files, kv, username: async () => NAMES[contract.me() ?? ""] ?? null, allowNews: async () => true });
 }

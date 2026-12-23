@@ -5,11 +5,12 @@ import { readFinishers, readListing } from "../chain/fifty.ts";
 import { sample, PEOPLE, type Stage } from "../demo/sample.ts";
 import { ICE_CREAM_VAN, SHORT_DAYS } from "../demo/puzzles.ts";
 import { openStage } from "../demo/scenario.ts";
+import { readFollowing } from "./library.ts";
 import { createShop } from "./shop.ts";
 
 async function shopAt(stage: Stage) {
   const set = await openStage(sample, stage, 0);
-  const shop = createShop({ sample: true, reader: async () => set.contract, signer: async () => set.contract, files: set.files, kv: set.kv, username: async () => "Ruth Okafor" });
+  const shop = createShop({ sample: true, reader: async () => set.contract, signer: async () => set.contract, files: set.files, kv: set.kv, username: async () => "Ruth Okafor", allowNews: async () => true });
   await shop.look();
   return { ...set, shop };
 }
@@ -72,7 +73,7 @@ test("a puzzle put up can be found, played for half, and bought by someone else"
   await shop.bring(done.id);
   assert.deepEqual(shop.state.get().books[done.id]!.whole, ICE_CREAM_VAN);
   contract.as(PEOPLE.ruth);
-  const other = createShop({ sample: true, reader: async () => contract, signer: async () => contract, files, kv: (await openStage(sample, "empty", 0)).kv, username: async () => null });
+  const other = createShop({ sample: true, reader: async () => contract, signer: async () => contract, files, kv: (await openStage(sample, "empty", 0)).kv, username: async () => null, allowNews: async () => false });
   await other.look();
   await other.bring(done.id);
   assert.deepEqual([other.state.get().books[done.id]!.file, other.state.get().books[done.id]!.whole], ["here", null]);
@@ -100,4 +101,12 @@ test("a file that ran out, a dead link and no network are told apart", async () 
   assert.deepEqual(off.shop.state.get().books[2]!.whole, SHORT_DAYS);
   await off.shop.bring(1);
   assert.equal(off.shop.state.get().books[1]!.file, "unreachable");
+});
+
+test("following a maker is kept where the chat reads it, once", async () => {
+  const { shop, kv } = await shopAt("signed");
+  await shop.followMaker(PEOPLE.dev);
+  assert.equal(await shop.followMaker(PEOPLE.dev), true);
+  assert.deepEqual(await readFollowing(kv), [PEOPLE.dev]);
+  assert.deepEqual(shop.state.get().following, [PEOPLE.dev]);
 });

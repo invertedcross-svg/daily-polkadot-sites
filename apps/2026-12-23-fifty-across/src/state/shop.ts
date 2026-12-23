@@ -8,7 +8,7 @@ import type { Contract, Files, Hex, KV } from "../chain/ports.ts";
 import { gridKey, readFront, seal, signWith, toSign } from "../domain/lock.ts";
 import type { Marks } from "../domain/play.ts";
 import type { Puzzle } from "../domain/puzzle.ts";
-import { boardFor, findBook, keepOwn, keptText, looking, readMarks, readSeen, saveMarks, saveSeen, type Book } from "./library.ts";
+import { boardFor, findBook, FOLLOWING, readFollowing, keepOwn, keptText, looking, readMarks, readSeen, saveMarks, saveSeen, type Book } from "./library.ts";
 import { createStore, type Store } from "./store.ts";
 import { createTx, type Tx } from "./tx.ts";
 
@@ -22,6 +22,8 @@ export interface Ports {
   kv: KV;
   /** The person's name in the app, or null. May prompt. */
   username(): Promise<string | null>;
+  /** Asks the app if it may notify. May prompt. */
+  allowNews(): Promise<boolean>;
 }
 
 export interface ShopState {
@@ -41,6 +43,8 @@ export interface ShopState {
   finishers: Record<number, Finisher[]>;
   /** Numbers that no puzzle has. */
   missing: number[];
+  /** Makers whose next puzzle this person asked to hear about. */
+  following: string[];
 }
 /** Putting a puzzle up takes two sends: its file, then its listing. */
 export type PutUp = { at: "idle" } | { at: "file" | "listing" } | { at: "done"; id: number } | { at: "failed"; during: "file" | "listing"; failure: Failure; sent: Sent };
@@ -65,6 +69,8 @@ export interface Shop {
   checkShelve(id: number, shelved: boolean): Promise<void>;
   putUp(n: NewPuzzle): Promise<void>;
   putBack(id: number): Promise<"back" | Failure>;
+  /** Asks to hear when this maker puts up another. False when the app may not notify: the chat still says it. */
+  followMaker(maker: string): Promise<boolean>;
   /** Whether the puzzle's file can be fetched now. */
   fileThere(id: number): Promise<boolean | null>;
   names(id: number): Promise<void>;
@@ -75,7 +81,8 @@ const without = (xs: readonly number[], x: number) => xs.filter((y) => y !== x);
 const withOne = (xs: readonly number[], x: number) => [...without(xs, x), x];
 
 export function createShop(p: Ports): Shop {
-  const state = createStore<ShopState>({ net: "looking", list: [], me: null, cash: null, opened: [], made: [], signed: [], books: {}, marks: {}, since: {}, finishers: {}, missing: [] });
+  const state = createStore<ShopState>({ net: "looking", list: [], me: null, cash: null, opened: [], made: [], signed: [], books: {}, marks: {}, since: {}, finishers: {}, missing: [], following: [] });
+  void readFollowing(p.kv).then((following) => state.set({ following }));
   const putting = createStore<PutUp>({ at: "idle" });
   let clock: Contract | null = null;
   void p.reader().then((c) => { clock = c; }, () => undefined);
@@ -200,6 +207,12 @@ export function createShop(p: Ports): Shop {
         await bring(id, true);
         return "back";
       } catch (e) { return toChainError(e).failure; }
+    },
+    async followMaker(maker) {
+      const following = [...new Set([...(await readFollowing(p.kv)), maker])];
+      state.set({ following });
+      await p.kv.set(FOLLOWING, following);
+      return p.allowNews();
     },
     async fileThere(id) {
       const l = listing(id);

@@ -9,7 +9,7 @@ import { gridKey, signWith, toSign } from "../domain/lock.ts";
 import { answersIn, canType, inHand, isDone, isPacked, pickUp, turn, wrongs, type Board, type Marks } from "../domain/play.ts";
 import { asked, clueName, handFor, hear, writeIn } from "../domain/talk.ts";
 import { LABEL } from "../site.ts";
-import { boardFor, findBook, readMarks, saveMarks, type Book } from "../state/library.ts";
+import { boardFor, findBook, readFollowing, readMarks, saveMarks, type Book } from "../state/library.ts";
 import { count, first, lasted, money, outcome, why } from "../words.ts";
 import type { Reply, Script, Words } from "./bot.ts";
 import type { Option } from "./text.ts";
@@ -98,10 +98,10 @@ export function makeScript(d: Needs): Script {
       const events = [];
       const l = on[0];
       if (l && l.maker !== me) {
-        const makers = new Set((await Promise.all(shelf.opened.map((id) => on.find((x) => x.id === id) ?? readListing(contract, id)))).map((x) => x.maker));
+        const makers = new Set<string>([...(await readFollowing(d.kv)), ...(await Promise.all(shelf.opened.map((id) => on.find((x) => x.id === id) ?? readListing(contract, id)))).map((x) => x.maker)]);
         const mine = h?.l.id === l.id;
         const text = `“${l.title}” by ${l.by} is up. The top half is free, the rest is ${money(l.price)}.${mine ? `\n\n${ask(h)}` : ""}`;
-        // A notification only for a maker whose puzzle this person has paid for.
+        // A notification only for a maker this person has paid or follows.
         events.push({ key: `new-${l.id}`, text, catchUp: true, ...(makers.has(l.maker) ? { notify: `Fifty Across: a new puzzle by ${l.by}, “${l.title}”` } : {}) });
       }
       for (const id of shelf.made) {

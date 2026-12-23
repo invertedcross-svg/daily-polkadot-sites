@@ -27,3 +27,9 @@ export function chatDialog(open: () => Promise<boolean>, gone: () => void): void
       h("p", {}, "When someone whose puzzle you’ve opened puts up another, it tells you."));
   });
 }
+
+export function followDialog(by: string, notified: boolean, gone: () => void): void {
+  dialog("follow", ["Following ", data(by)], `Following ${by}`, gone,
+    h("p", {}, notified ? "You’ll get a notification when the next puzzle goes up." : "The app isn’t allowed to notify you, so look in Chats: the next puzzle shows up there."),
+    h("p", {}, "Its first clue will be waiting in Chats, under Fifty Across."));
+}
