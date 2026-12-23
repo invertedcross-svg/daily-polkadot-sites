@@ -2,7 +2,7 @@
 @import "./tokens.css";
 
 * { box-sizing: border-box; margin: 0; }
-html { font-synthesis: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: only light; background: linear-gradient(var(--ground) 50%, #dfe8ea 50%); }
+html { font-synthesis: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: only light; background: linear-gradient(transparent 50%, #dfe8ea 50%), var(--ground); }
 small { font-size: 0.75rem; }
 body { font: 1rem/1.35 var(--face-type); color: var(--ink); overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
 button, input { font: inherit; color: inherit; border-radius: 0; }
@@ -85,7 +85,7 @@ button.go:disabled { background: var(--metal); color: var(--soft); box-shadow: n
 .price span { white-space: nowrap; }
 .price.due { box-shadow: var(--raised-green), 0 0 0 6px var(--sun); }
 /* What the program says is a flat dark plate: nothing on it can be pressed. */
-.note { background: var(--ink); color: #fff; padding: 8px 12px; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.note { background: var(--ink); color: #fff; padding: 8px 12px; font-weight: 700; min-height: 44px; display: flex; align-items: center; text-wrap: balance; }
 
 /* Keys */
 .keys { margin: 14px -7px 0; padding-bottom: calc(env(safe-area-inset-bottom) + 6px); display: grid; gap: 4px; position: sticky; bottom: 0; }
@@ -242,7 +242,7 @@ details[open] { display: grid; gap: 8px; }
   .preview { --cell: clamp(32px, calc((100dvh - 300px) / var(--rows)), 64px); }
   .clues .lists { contain: none; min-height: 50dvh; }
   /* A finished grid stands beside what comes next, in place of its clues */
-  .solve.done { display: grid; grid-template-columns: auto minmax(320px, 460px); gap: 0 28px; align-items: start; align-content: start; }
+  .solve.done { display: grid; grid-template-columns: auto minmax(320px, 460px); justify-content: start; gap: 0 28px; align-items: start; align-content: start; }
   .solve.done .lists { display: none; }
   .solve.done .play { display: block; }
   .solve.done .gap { padding: 0; align-content: start; gap: 8px; }

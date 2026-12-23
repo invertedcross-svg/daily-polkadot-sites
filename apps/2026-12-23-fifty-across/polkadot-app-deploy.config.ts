@@ -6,7 +6,7 @@ export default {
   description: "One crossword at a time: the top half is free, the rest is 50 cents, straight to its maker.",
   icon: { path: "./icon.png", format: "png" },
   executables: [
-    { kind: "app", path: "./dist", appVersion: [1, 0, 4] },
-    { kind: "worker", path: "./dist-worker", appVersion: [1, 0, 4], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
+    { kind: "app", path: "./dist", appVersion: [1, 0, 5] },
+    { kind: "worker", path: "./dist-worker", appVersion: [1, 0, 5], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
   ],
 };

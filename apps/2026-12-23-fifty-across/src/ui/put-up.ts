@@ -90,7 +90,7 @@ export function putUpScreen(shop: Shop, sky: Sky, go: (to: string) => void): Scr
     gap,
     frame({ name: "theirs", label: "What solvers see" }, ["What solvers see"], theirs).el);
   if (shop.sample && !draft && shop.state.get().made.length === 0 && location.hash === "#demo=put-up") take(ICE_CREAM_VAN); else draw();
-  sky.set(0.7, { x: innerWidth * 0.84, y: innerHeight * 0.5 });
+  sky.set(0.7, { x: innerWidth * 0.84, y: innerHeight * (innerWidth >= 900 ? 0.8 : 0.5) });
   return { el, stop: () => undefined };
 }
 
