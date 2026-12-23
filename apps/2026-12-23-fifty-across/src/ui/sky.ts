@@ -27,9 +27,10 @@ export function makeSky(canvas: HTMLCanvasElement): Sky {
   };
   return {
     set(m, gap) {
-      const first = want === null;
+      // A new layout changes in the same frame as its windows. A new letter only lifts the sun.
+      const moved = want === null || Math.abs(want.y - gap.y) > 40 || want.house !== gap.house;
       want = { m, ...gap };
-      if (first) { draw(); return; }
+      if (moved) { draw(); return; }
       if (!queued) { queued = true; setTimeout(draw, 30); } // after the letter is on the screen
     },
   };
