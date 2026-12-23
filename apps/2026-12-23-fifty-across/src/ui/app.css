@@ -150,7 +150,7 @@ details[open] { display: grid; gap: 8px; }
 .halves .to { background: var(--idle); color: #fff; padding: 3px 6px; line-height: 1.2; }
 
 @media (min-width: 900px) {
-  .top { padding: 14px max(24px, 6vw) 10px; }
+  .top { padding: 14px max(24px, 6vw) 10px max(76px, 6vw); }
   .browser .top { padding-left: max(24px, 6vw); }
   .solve { padding: 0 max(24px, 6vw) 28px; --cell: clamp(34px, calc((100dvh - 250px) / 11), 52px); }
   .keys { display: none; }

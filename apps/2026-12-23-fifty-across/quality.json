@@ -3,7 +3,7 @@
   "states": [
     {"name": "start", "hash": "", "hero": true},
     {"name": "pay", "hash": "", "clicks": ["[data-does=open]"], "wait": 500},
-    {"name": "opened", "hash": "", "clicks": ["[data-does=open]", "[data-does=pay]:not(:disabled)"], "wait": 2400},
+    {"name": "opened", "hash": "", "hero": true, "clicks": ["[data-does=open]", "[data-does=pay]:not(:disabled)"], "wait": 2400},
     {"name": "pay-declined", "hash": "#demo=refused", "clicks": ["[data-does=open]", "[data-does=pay]:not(:disabled)"], "wait": 1600},
     {"name": "shelf", "hash": "#demo=shelf"},
     {"name": "clues", "hash": "", "clicks": ["[data-does=clues]"], "wait": 300},
