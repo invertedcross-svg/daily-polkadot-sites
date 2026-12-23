@@ -10,7 +10,7 @@
     {"name": "wrong", "hash": "#demo=wrong", "clicks": ["[data-does=wrong]"]},
     {"name": "finished", "hash": "#demo=finished"},
     {"name": "signed", "hash": "#demo=signed"},
-    {"name": "names", "hash": "#demo=signed", "clicks": ["[data-does=names]"], "wait": 600},
+    {"name": "names", "hash": "#demo=signed", "clicks": ["[data-does=names]:visible, .beside .names:visible"], "wait": 600},
     {"name": "follow", "hash": "#demo=signed", "clicks": ["[data-does=follow]"], "wait": 500},
     {"name": "chat", "hash": "#demo=opened", "clicks": ["[data-does=chat]"], "wait": 400},
     {"name": "desk", "hash": "#demo=desk", "wait": 900},

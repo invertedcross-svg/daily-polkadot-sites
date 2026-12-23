@@ -21,9 +21,8 @@ export function payDialog(shop: Shop, l: Listing, gone: () => void): void {
     h("dl.rows", {},
       row("You pay", money(l.price), true),
       row(h("span", {}, "To ", data(first(l.by))), money(l.price - l.share)),
-      l.share > 0n && row(h("span", {}, "To ", helper ? data(first(helper)) : "their helper"), money(l.share)),
-      row("Fee", "Free in the app")),
-    h("p", {}, "It can’t be taken back. Anyone can see that this account opened it."),
+      l.share > 0n && row(h("span", {}, "To ", helper ? data(first(helper)) : "their helper"), money(l.share))),
+    h("p", {}, "There’s no fee, and it can’t be taken back. Others can see your account’s number, not your name."),
     say,
     h("div.buttons", {}, pay, no));
   d.el.classList.add("pay");
@@ -37,15 +36,17 @@ export function payDialog(shop: Shop, l: Listing, gone: () => void): void {
     const busy = underway(s) || s.phase === "checking" || s.phase === "idle";
     pay.disabled = busy;
     no.disabled = underway(s);
+    pay.classList.add("go");
     pay.textContent = `Pay ${money(l.price)}`;
     pay.onclick = () => void shop.tx.confirm();
     if (s.phase === "in-block" || s.phase === "finalized") { d.close(); return; }
     if (s.phase === "failed") {
-      const unsure = s.sent === "unknown";
+      const unsure = s.sent === "unknown", short = s.failure.code === "cash-short" ? s.failure : null;
+      pay.classList.toggle("go", !short);
       put(say, h("p.bad", {}, art("warn"), s.at === "checking"
-        ? h("b", {}, why(s.failure), s.failure.code === "cash-short" && ` You need ${money(l.price)}.`) // nothing was tried, so nothing is said about the money
+        ? h("b", {}, short ? `You have ${money(short.have)} here. Add ${money(short.need - short.have)} and check again.` : why(s.failure)) // nothing was tried, so nothing is said about the money
         : h("span", {}, h("b", {}, outcome(l, s.sent)), " ", why(s.failure))));
-      pay.textContent = unsure ? "Look again" : "Try again";
+      pay.textContent = short || unsure ? "Check again" : "Try again";
       pay.onclick = () => { if (unsure) { void shop.look().then(() => { if (shop.state.get().opened.includes(l.id)) { void shop.bring(l.id, true); d.close(); } }); } else void shop.checkBuy(l.id); };
       return;
     }

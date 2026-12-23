@@ -3,3 +3,4 @@
 2026-12-23 direction done. Direction 1 of 3 taken, no vetoes, slack 0: split diptych, desktop nostalgia, sprites, scene ground, Atkinson Hyperlegible Next. The deal's halves led the free part to be the top half of the grid, not a corner. On desktop the halves stay stacked, because two answers have to run across the seam. Next: stage 3.
 - First screen, round 1: commit 71a7c87, 24 of 30, rework (typography 3: the button's label broke in two, a number under the active square's border). Fixed: one-line button, June's role named, the ? key says Show, the desktop clue list opens at the clue in hand.
 - First screen, round 2: commit 2a618a3, 25 of 30, pass (purpose 4, first action 4, typography 4, composition 4, distinct 5, economy 4). Tokens frozen in src/ui/tokens.css.
+- Copy and finish: fresh reader 110 unneeded words, unsure on 8 screens; finish pass 69 rows. All fixed but five, listed in reviews/weak-spots.md.

@@ -17,3 +17,11 @@ What a hostile or confused person can do, what stands in the way, and what does 
 **Two tabs, or the page and the chat.** Both write whole grids to the same place, and the later one wins, so typing in both within the same second can lose a letter.
 
 **The sample carries its answers.** "Short Days", "Cold Case" and "Ice Cream Van" are in the page's own code, so they are not sold on the live shelf. The live puzzle is another one, and only its sealed file is here.
+
+## Finish, left as is
+
+- The green button between the two windows stops short of their edge on a phone: the sunrise shows beside it, and that gap is the picture's only place on that screen.
+- On a wide screen the two buttons under the shelf keep their size and do not stretch to the window's edge: a 560 px button for four words is worse.
+- A list of clues can cut its last row at the bottom edge: it scrolls, and a cut row says so. The top row is always whole.
+- In a screenshot of a page taller than the screen, the picture ends and flat blue follows. On a real screen the picture stays put while the page scrolls over it.
+- The maker's window and the solver's preview differ in height on a wide screen: one is a form, the other is the puzzle, and a 15 by 15 puzzle makes the preview taller still.

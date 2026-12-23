@@ -12,7 +12,7 @@ import { clueLists, gridRows, type Rows } from "./grid.ts";
 import { payDialog } from "./pay.ts";
 import { art } from "./pixels.ts";
 import type { Sky } from "./sky.ts";
-import { finishersDialog, signForm } from "./sign.ts";
+import { finishersDialog, namesWindow, signForm } from "./sign.ts";
 import { first, lasted, money, nth, count } from "../words.ts";
 
 export interface Screen { el: HTMLElement; stop(): void }
@@ -104,7 +104,7 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
     const signed = s.signed.includes(l.id), place = (s.finishers[l.id] ?? []).findIndex((f) => f.who === s.me) + 1;
     const now = shop.listing(l.id) ?? l, follows = s.following.includes(l.maker);
     const paid = !whole && s.opened.includes(l.id);
-    const key = paid ? "paid" : !whole ? `buy ${now.shelved}` : done ? `done ${signed} ${place} ${follows}` : bad ? `bad ${bad} ${flagged.size > 0}` : `in ${answersIn(board, m)}`;
+    const key = paid ? "paid" : !whole ? `buy ${now.shelved}` : done ? `done ${signed} ${place} ${follows}` : bad ? `bad ${bad} ${flagged.size > 0}` : `in ${answersIn(board, m)} ${s.net}`;
     if (key === gapKey) return;
     gapKey = key;
     el.classList.toggle("done", done && !!whole);
@@ -116,8 +116,9 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
         : h("button.go.price", { "data-does": "open", onclick: () => { sheet = true; payDialog(shop, now, () => { sheet = false; }); } }, h("b", { "aria-label": money(l.price) }, ...priced(l.price)), h("span", {}, "Open the rest")));
     } else if (done && signed) {
       put(gap, h("p.note", { role: "status" }, "Signed. ", place > 0 && ["You’re the ", nth(place), " to finish."].join("")),
-        h("button", { "data-does": "names", onclick: () => { sheet = true; finishersDialog(shop, now, () => { sheet = false; }); } }, "See who finished"),
-        follows ? h("p.note", {}, `Following ${first(l.by)}`) : h("button", { "data-does": "follow", onclick: () => { sheet = true; void shop.followMaker(l.maker).then((ok) => followDialog(l.by, ok, () => { sheet = false; })); } }, `Follow ${first(l.by)}`));
+        h("div.beside", {}, namesWindow(shop, now)),
+        h("button", { "data-does": "names", onclick: () => { sheet = true; finishersDialog(shop, now, () => { sheet = false; }); } }, "Who finished"),
+        follows ? h("p.note", {}, `Following ${first(l.by)}`) : h("button.go", { "data-does": "follow", onclick: () => { sheet = true; void shop.followMaker(l.maker).then((ok) => followDialog(first(l.by), ok, () => { sheet = false; })); } }, `Follow ${first(l.by)}`));
     } else if (done) {
       const since = s.since[l.id] ?? 0, words = ["Finished", since > 0 && ` in ${lasted(shop.now() - since)}`];
       if (s.made.includes(l.id) || l.helper === s.me) put(gap, h("p.note", { role: "status" }, ...words, "."));
@@ -125,16 +126,16 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
     } else if (bad) {
       put(gap, h("p.note", { role: "status" }, count(bad, "square is", "squares are"), " wrong."),
         flagged.size === 0 && h("button.go", { "data-does": "wrong", onclick: () => { flagged = new Set(wrongs(board, marks())); gapKey = ""; patch(); } }, bad === 1 ? "Show it" : "Show them"));
-    } else put(gap, h("p.note", {}, `${answersIn(board, m)} of ${count(board.answers.length, "answer")} in`),
-      h("button", { "data-does": "chat", onclick: () => { sheet = true; chatDialog(openChat, () => { sheet = false; }); } }, "Solve by chat"));
+    } else put(gap, h("p.note", {}, `${answersIn(board, m)} of ${count(board.answers.length, "answer")} in.`),
+      h("button", { "data-does": "chat", disabled: s.net === "offline", onclick: () => { sheet = true; chatDialog(openChat, () => { sheet = false; }); } }, "Solve by chat"));
   }
 
   function patch() {
-    const m = marks(), a = inHand(board, hand);
-    for (const r of rows) r.update(board, m, hand, flagged);
-    for (const x of lists) x.update(board, m, hand);
-    const key = `${a.id} ${board.clues[a.id] ?? ""}`;
-    if (clue.dataset.id !== key) { clue.dataset.id = key; put(clue, h("span", {}, data(a.id, "b"), " ", data(board.clues[a.id] ?? ""))); }
+    const m = marks(), a = inHand(board, hand), over = !!whole && isDone(board, m), held = over ? null : hand;
+    for (const r of rows) r.update(board, m, held, flagged);
+    for (const x of lists) x.update(board, m, held, flagged);
+    const key = over ? "over" : `${a.id} ${board.clues[a.id] ?? ""}`;
+    if (clue.dataset.id !== key) { clue.dataset.id = key; put(clue, over ? "Every answer is in." : h("span", {}, data(a.id, "b"), " ", data(board.clues[a.id] ?? ""))); }
     fillGap();
     // Everything free in this answer is in, and it goes on under the lock.
     gap.querySelector(".price")?.classList.toggle("due", a.cells.some((i) => i >= board.open) && a.cells.every((i) => i >= board.open || m.letters[i]));
@@ -147,7 +148,7 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
     // The sun stays in the gap: it climbs from the gap's lower edge to its middle, and the land falls away under it.
     const beside = wide && el.classList.contains("done");
     const sun = beside ? innerHeight * 0.62 : box.top + scrollY + Math.min(box.height, 180) * (0.74 - 0.24 * m);
-    sky.set(m, { x: box.left + box.width * (wide ? 0.8 : 0.9), y: sun + (62 * m - 14) * px });
+    sky.set(m, { x: box.left + box.width * (wide ? 0.8 : 0.9), y: sun + (62 * m - 14) * px, sun, house: beside });
   };
 
   const draw = () => {
@@ -165,7 +166,7 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
 }
 
 /** The price as a poster sets it: the sign small beside the figure. */
-function priced(units: bigint): Kid[] {
+export function priced(units: bigint): Kid[] {
   const s = money(units);
   return s.endsWith("¢") ? [s.slice(0, -1), h("sup", {}, "¢")] : [h("sup", {}, "$"), s.slice(1)];
 }

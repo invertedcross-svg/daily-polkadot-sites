@@ -19,6 +19,6 @@
   --raised: inset 2px 2px 0 var(--lit), inset -2px -2px 0 var(--shade);
   --sunk: inset 2px 2px 0 var(--shade), inset -2px -2px 0 var(--lit);
   --well: inset 2px 2px 0 var(--shade), inset -2px -2px 0 var(--lit);
-  --raised-green: inset 2px 2px 0 #5cb8a0, inset -2px -2px 0 #003d31, 0 0 0 2px var(--ink);
-  --sunk-green: inset 2px 2px 0 #003d31, inset -2px -2px 0 #5cb8a0, 0 0 0 2px var(--ink);
+  --raised-green: inset 0 0 0 2px var(--ink), inset 4px 4px 0 #5cb8a0, inset -4px -4px 0 #003d31;
+  --sunk-green: inset 0 0 0 2px var(--ink), inset 4px 4px 0 #003d31, inset -4px -4px 0 #5cb8a0;
 }

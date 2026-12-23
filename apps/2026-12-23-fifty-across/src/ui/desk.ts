@@ -28,7 +28,7 @@ export function deskScreen(shop: Shop, sky: Sky, go: (to: string) => void): Scre
           l.share > 0n && row(mine ? h("span", {}, "To ", helper ? data(first(helper)) : "your helper") : "To you", money(BigInt(l.sold) * l.share)),
           row("Opened by", String(l.sold)),
           row("Finished by", String(l.finished)))),
-      gone && h("div.say", {}, h("p.bad", {}, art("warn"), h("span", {}, h("b", {}, "Its file ran out."), " Nobody new can open it until it’s back."))),
+      gone && h("div.say", {}, h("p.bad", {}, art("warn"), h("span", {}, h("b", {}, "Expired."), " Nobody new can open it until it’s back."))),
       said.has(l.id) && h("div.say", { role: "status" }, h("p", {}, said.get(l.id))),
       h("div.buttons", {},
         gone ? h("button.go", { "data-does": "put-back", disabled: busy.has(l.id), onclick: () => void back(l) }, busy.has(l.id) ? "Putting it back" : "Put it back")
@@ -41,7 +41,7 @@ export function deskScreen(shop: Shop, sky: Sky, go: (to: string) => void): Scre
     busy.add(l.id); said.delete(l.id); draw();
     const r = await shop.putBack(l.id);
     busy.delete(l.id);
-    if (r === "back") { there.set(l.id, true); said.set(l.id, "It’s back, for about two weeks."); } else said.set(l.id, `It’s still out. ${why(r)}`);
+    if (r === "back") { there.set(l.id, true); said.set(l.id, "It’s back, for two weeks or so."); } else said.set(l.id, `It isn’t back. ${why(r)}`);
     draw();
   }
   function draw() {
@@ -51,12 +51,13 @@ export function deskScreen(shop: Shop, sky: Sky, go: (to: string) => void): Scre
     drawn = key;
     const none = mine.length + helped.length === 0;
     put(el,
-      none && frame({ name: "desk", label: "Your puzzles", level: 1 }, ["Your puzzles"],
+      none && frame({ name: "desk", label: "Made by you", level: 1 }, ["Made by you"],
         h("div.say", {}, h("p", {}, art("file", 3), h("span", {}, s.net === "looking" ? "Fetching your puzzles." : s.net === "offline" ? "The network isn’t answering." : "You haven’t put one up yet."))),
         h("div.buttons", {}, h("button.go", { "data-go": "put-up", onclick: () => go("put-up") }, "Put up a puzzle"))).el,
       ...mine.map((l) => card(l, true)), ...helped.map((l) => card(l, false)),
       s.me !== null && frame({ name: "code", label: "Your code" }, ["Your code"],
-        h("p", {}, "A maker who wants to share a sale with you needs this."), copyRow(s.me)).el);
+        h("p", {}, "Give this to a maker who wants to share a sale with you. It’s safe to give out."), copyRow(s.me)).el);
+    el.lastElementChild?.classList.toggle("code", s.me !== null);
     for (const l of [...mine, ...helped]) {
       if (!s.books[l.id]) void shop.bring(l.id);
       if (!there.has(l.id)) { there.set(l.id, null); void shop.fileThere(l.id).then((x) => { there.set(l.id, x); draw(); }); }
@@ -88,7 +89,7 @@ function shelveDialog(shop: Shop, l: Listing) {
   const yes = h("button.go", { "data-does": "shelve-yes", onclick: () => void shop.tx.confirm() }, l.shelved ? "Sell it again" : "Stop selling");
   const stop = shop.tx.state.subscribe(() => show());
   const d = dialog("shelve", [l.shelved ? "Sell " : "Stop selling ", data(l.title)], l.title, () => { stop(); shop.tx.reset(); },
-    h("p", {}, l.shelved ? `Anyone can open it for ${money(l.price)} again.` : `Nobody new can open it. The ${count(l.sold, "person", "people")} who did keep it.`), say, h("div.buttons", {}, yes));
+    h("p", {}, l.shelved ? `Anyone can open it for ${money(l.price)} again.` : `Nobody new can open it until you sell it again. The ${count(l.sold, "person", "people")} who did keep it.`), say, h("div.buttons", {}, yes, h("button", { onclick: () => d.close() }, "Not now")));
   function show() {
     const s = shop.tx.state.get();
     yes.disabled = s.phase !== "review" && s.phase !== "failed";

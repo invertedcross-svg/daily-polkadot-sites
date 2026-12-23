@@ -45,8 +45,15 @@ export function gridRows(b: Board, from: number, to: number, label: string, onTa
   };
 }
 
+/** Scrolls a list so that a row is near its middle and the row at the top is whole. */
+export function scrollToRow(list: HTMLElement, row: HTMLElement): void {
+  const want = row.offsetTop - list.clientHeight / 2;
+  const top = [...list.querySelectorAll<HTMLElement>("li")].find((x) => x.offsetTop >= want);
+  list.scrollTop = want <= 0 || !top ? 0 : top.offsetTop - (list.querySelector("h3") ? 34 : 2);
+}
+
 /** The clues as two lists. A locked one shows its number and how long its answer is. */
-export function clueLists(b: Board, part: "free" | "rest" | "all", cut: number, pick: (id: string) => void): { el: HTMLElement; update(b: Board, m: Marks, hand: Hand | null): void; /** Scrolls the clue in hand into its list. Never scrolls the page. */ reveal(): void } {
+export function clueLists(b: Board, part: "free" | "rest" | "all", cut: number, pick: (id: string) => void): { el: HTMLElement; update(b: Board, m: Marks, hand: Hand | null, wrong?: ReadonlySet<number>): void; /** Scrolls the clue in hand into its list. Never scrolls the page. */ reveal(): void } {
   const items = new Map<string, HTMLElement>();
   const list = (dir: "across" | "down") => {
     const own = b.answers.filter((a) => a.dir === dir && (part === "all" || (a.cells[0]! < cut * b.width) === (part === "free")));
@@ -63,12 +70,12 @@ export function clueLists(b: Board, part: "free" | "rest" | "all", cut: number, 
   let at = "";
   const reveal = () => {
     const now = items.get(at), ol = now?.closest("ol");
-    if (now && ol && (now.offsetTop < ol.scrollTop || now.offsetTop + now.offsetHeight > ol.scrollTop + ol.clientHeight)) ol.scrollTop = now.offsetTop - ol.clientHeight / 2;
+    if (now && ol && (now.offsetTop < ol.scrollTop || now.offsetTop + now.offsetHeight > ol.scrollTop + ol.clientHeight)) scrollToRow(ol, now);
   };
   return {
     el, reveal,
-    update(board, m, hand) {
-      for (const a of board.answers) items.get(a.id)?.classList.toggle("full", a.cells.every((i) => m.letters[i]));
+    update(board, m, hand, wrong) {
+      for (const a of board.answers) items.get(a.id)?.classList.toggle("full", a.cells.every((i) => m.letters[i] && !wrong?.has(i)));
       const id = hand ? inHand(board, hand).id : "";
       if (id === at) return;
       items.get(at)?.classList.remove("lit");

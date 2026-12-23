@@ -40,7 +40,7 @@ function drag(el: HTMLElement, bar: HTMLElement, name: string) {
 }
 
 /** A dialog in the same frame. Escape and the close button both close it, and then `gone` runs. */
-export function dialog(name: string, title: Kid[], label: string, gone: () => void, ...body: Kid[]): { el: HTMLDialogElement; body: HTMLElement; close(): void } {
+export function dialog(name: string, title: Kid[], label: string, gone: () => void, ...body: Kid[]): { el: HTMLDialogElement; title: HTMLElement; body: HTMLElement; close(): void } {
   const el = h("dialog", { "aria-label": label });
   const f = frame({ name, label, close: { label: "Close", run: () => el.close() } }, title, ...body);
   el.append(f.el);
@@ -49,5 +49,5 @@ export function dialog(name: string, title: Kid[], label: string, gone: () => vo
   el.addEventListener("click", (e) => { if (e.target === el) el.close(); });
   document.body.append(el);
   el.showModal();
-  return { el, body: f.body, close: () => el.close() };
+  return { el, title: f.title, body: f.body, close: () => el.close() };
 }

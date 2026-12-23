@@ -43,12 +43,14 @@ async function open(app: App, root: HTMLElement, sky: ReturnType<typeof makeSky>
     screen?.stop();
     shown = to;
     const id = to.startsWith("p=") ? Number(to.slice(2)) : 0;
-    puzzles.hidden = to === "shelf";
+    // Kept in its place, so the strip never changes height. A message has its own way back.
+    puzzles.style.visibility = to === "shelf" ? "hidden" : "";
     screen = to === "shelf" ? shelfScreen(shop, sky, go)
       : to === "desk" ? deskScreen(shop, sky, go)
       : to === "put-up" ? putUpScreen(shop, sky, go)
       : id > 0 && shop.state.get().books[id]?.file === "here" ? solveScreen(shop, shop.listing(id)!, sky, () => go("shelf"), stage ? async () => false : app.openChat)
       : messageScreen(shop, id, sky, go, () => show(to));
+    root.classList.toggle("lost", screen.el.classList.contains("alone"));
     main.className = `at-${to.replace(/=.*/, "")}`;
     put(main, screen.el);
     if (id > 0) void shop.bring(id);

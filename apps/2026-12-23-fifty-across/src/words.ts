@@ -55,7 +55,7 @@ export function why(f: Failure): string {
     case "dry-run":
     case "dispatch":
     case "submit":
-    case "unexpected": return "Something went wrong on the way.";
+    case "unexpected": return "The app or the network gave an answer we can’t read.";
   }
 }
 /** What a failed payment means for the money. */

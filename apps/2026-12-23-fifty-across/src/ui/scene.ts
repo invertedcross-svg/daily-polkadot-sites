@@ -23,10 +23,10 @@ const dither = (level: number, x: number, y: number): number => Math.floor(level
 /** A number in [0, 1) that is always the same for the same x. */
 const hash = (n: number): number => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 
-export interface Scene { width: number; height: number; /** The row where sky meets land. */ horizon: number; /** The sun's column. */ sunX: number }
+export interface Scene { width: number; height: number; /** The row where sky meets land. */ horizon: number; /** The sun's column. */ sunX: number; /** The sun's row, where it must stay in view. */ sunY?: number; /** False where windows would cut the cottage in half. */ house?: boolean }
 
 /** Palette indexes, row by row. `morning` runs from 0, before dawn, to 1. */
-export function paint({ width: w, height: h, horizon, sunX }: Scene, morning: number): Uint8Array {
+export function paint({ width: w, height: h, horizon, sunX, sunY, house = true }: Scene, morning: number): Uint8Array {
   const px = new Uint8Array(w * h);
   const put = (x: number, y: number, c: number) => { if (x >= 0 && y >= 0 && x < w && y < h) px[y * w + x] = c; };
   const m = Math.min(1, Math.max(0, morning));
@@ -43,6 +43,7 @@ export function paint({ width: w, height: h, horizon, sunX }: Scene, morning: nu
   // stars go out from the bottom up
   for (let k = 0; k < w / 6; k++) {
     const y = Math.floor(hash(k * 3 + 1) * horizon * 0.7);
+    if (y < 26 && hash(k * 3) * w < 100) continue; // the product's name is there
     if (y / horizon < 0.62 - m * 1.1) put(Math.floor(hash(k * 3) * w), y, STAR);
   }
   // three long clouds, lit from below
@@ -54,7 +55,7 @@ export function paint({ width: w, height: h, horizon, sunX }: Scene, morning: nu
     }
   }
   // the sun
-  const r = 13, sy = Math.round(horizon + 7 - m * 62);
+  const r = 13, sy = Math.round(sunY ?? horizon + 7 - m * 62);
   for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
     const d = Math.hypot(x, y);
     if (d <= r) put(sunX + x, sy + y, d < r - 3 ? FACE : SUN);
@@ -81,6 +82,7 @@ export function paint({ width: w, height: h, horizon, sunX }: Scene, morning: nu
     const depth = (y - field(x)) / Math.max(1, h - horizon);
     put(x, y, y === field(x) ? LIGHT : dither(lit, x, y) ? GLOW : dither(SHADE + Math.min(1.9, 0.25 + depth * 1.5 + m * 0.7), x, y));
   }
+  if (!house) return px;
   // a cottage with somebody already up
   const hx = Math.round(w * 0.24), hy = field(hx) + 2;
   for (let y = 0; y < 13; y++) for (let x = 0; x < 24; x++) put(hx + x, hy - y, x === 0 || x === 23 || y === 12 ? DARK : WALL);
