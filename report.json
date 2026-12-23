@@ -1,0 +1,1352 @@
+[
+  {
+    "state": "start",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1536,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pay",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1930,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "opened",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 4080,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pay-declined",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3281,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "shelf",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1562,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "clues",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1706,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "wrong",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1813,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "finished",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1509,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "signed",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1532,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "names",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2044,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "follow",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1949,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "chat",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1813,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2051,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-link",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1857,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-stop",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2046,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "file-expired",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2062,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1569,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up-review",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1850,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up-done",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 5363,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1532,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-shelf",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2252,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "gone-expired",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1918,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1726,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "shelf-empty",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1349,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "short-error",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2110,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1519,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pay",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1902,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "opened",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 4087,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pay-declined",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3285,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "shelf",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1566,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "clues",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1722,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "wrong",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1806,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "finished",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1517,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "signed",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1552,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "names",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2041,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "follow",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1938,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "chat",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1803,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2065,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-link",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1860,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-stop",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2090,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "file-expired",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2054,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1559,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up-review",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1861,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up-done",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 5334,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1534,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-shelf",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2252,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "gone-expired",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1906,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1734,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "shelf-empty",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1345,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "short-error",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2111,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1520,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pay",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1909,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "opened",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 4080,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pay-declined",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3279,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "shelf",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1557,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "clues",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1711,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "wrong",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1811,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "finished",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1513,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "signed",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1533,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "names",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2036,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "follow",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1939,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "chat",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1805,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2057,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-link",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1871,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-stop",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2053,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "file-expired",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2075,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1568,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up-review",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1855,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up-done",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 5353,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1534,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-shelf",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2244,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "gone-expired",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1913,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1741,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "shelf-empty",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1355,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "short-error",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2114,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1522,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pay",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1907,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "opened",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 4086,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pay-declined",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3288,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "shelf",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1550,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "clues",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1707,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "wrong",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1802,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "finished",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1521,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "signed",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1549,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "names",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2039,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "follow",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1947,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "chat",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1797,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2069,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-link",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1863,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-stop",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2065,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "file-expired",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2054,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1558,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up-review",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1848,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up-done",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 5348,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1531,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-shelf",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2248,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "gone-expired",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1924,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1718,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "shelf-empty",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1353,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "short-error",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2128,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pay",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "opened",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pay-declined",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "shelf",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "clues",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "wrong",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "finished",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "signed",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "names",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "follow",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "chat",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-link",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-stop",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "file-expired",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up-review",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up-done",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-shelf",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "gone-expired",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "shelf-empty",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "short-error",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pay",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "opened",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pay-declined",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "shelf",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "clues",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "wrong",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "finished",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "signed",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "names",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "follow",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "chat",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-link",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-stop",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "file-expired",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up-review",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "put-up-done",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline-shelf",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "gone-expired",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "shelf-empty",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "short-error",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  }
+]

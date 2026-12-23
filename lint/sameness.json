@@ -1,0 +1,67 @@
+{
+ "app": "2026-12-23-fifty-across",
+ "state": "start",
+ "fingerprint": {
+  "display": "atkinson hyperlegible next",
+  "displayPx": 48,
+  "body": "atkinson hyperlegible next",
+  "ground": "#3f6c8c",
+  "groundBand": "scene",
+  "groundLCh": [
+   0.513,
+   0.071,
+   241
+  ],
+  "accent": 91,
+  "radius": "0",
+  "mediaShare": 1,
+  "mediaBand": "most",
+  "skeleton": "scene btn t btn t btn h btn",
+  "words": 30,
+  "controls": 36,
+  "sil": "(present)"
+ },
+ "nearest": [
+  {
+   "app": "2026-12-22-clocked-on",
+   "shared": [
+    "accent hue (91 and 100)",
+    "corner radius 0"
+   ],
+   "silhouette": 0.13
+  },
+  {
+   "app": "2026-12-19-pens-down",
+   "shared": [
+    "scene ground",
+    "image share (most)"
+   ],
+   "silhouette": 0.04
+  },
+  {
+   "app": "2026-12-13-same-page",
+   "shared": [
+    "accent hue (91 and 82)"
+   ],
+   "silhouette": 0.07
+  },
+  {
+   "app": "2026-12-20-the-usual",
+   "shared": [
+    "corner radius 0"
+   ],
+   "silhouette": 0.04
+  }
+ ],
+ "findings": [
+  {
+   "id": "contract-hue",
+   "level": "count",
+   "where": "first screen",
+   "got": "signal color hue is 91",
+   "limit": "hue 150-180, give or take 15",
+   "fix": "Move the color that covers the most screen into the dealt hue sector."
+  }
+ ],
+ "blocking": 0
+}

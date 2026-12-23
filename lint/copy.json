@@ -1,0 +1,434 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 0,
+  "note": 2
+ },
+ "home": "start",
+ "screens": [
+  {
+   "screen": "chat (dialog)",
+   "words": 26,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "clues (dialog)",
+   "words": 2,
+   "dataWords": 40,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "desk-link (dialog)",
+   "words": 6,
+   "dataWords": 3,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "desk",
+   "words": 49,
+   "dataWords": 6,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "desk-stop (dialog)",
+   "words": 22,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "file-expired",
+   "words": 69,
+   "dataWords": 6,
+   "first": null,
+   "pages": 1.2,
+   "longBlocks": 3
+  },
+  {
+   "screen": "finished",
+   "words": 22,
+   "dataWords": 71,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "follow",
+   "words": 26,
+   "dataWords": 71,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "gone-expired",
+   "words": 23,
+   "dataWords": 3,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "link-broken",
+   "words": 20,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "names (dialog)",
+   "words": 3,
+   "dataWords": 45,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "offline",
+   "words": 12,
+   "dataWords": 48,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "offline-shelf",
+   "words": 27,
+   "dataWords": 9,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "opened",
+   "words": 13,
+   "dataWords": 26,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "pay-declined (dialog)",
+   "words": 40,
+   "dataWords": 2,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "pay (dialog)",
+   "words": 32,
+   "dataWords": 2,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "put-up-done (dialog)",
+   "words": 9,
+   "dataWords": 3,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "put-up",
+   "words": 33,
+   "dataWords": 7,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "put-up-review (dialog)",
+   "words": 33,
+   "dataWords": 2,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "shelf-empty",
+   "words": 37,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "shelf",
+   "words": 22,
+   "dataWords": 16,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "short-error (dialog)",
+   "words": 42,
+   "dataWords": 2,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "signed",
+   "words": 18,
+   "dataWords": 71,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "start",
+   "words": 12,
+   "dataWords": 31,
+   "first": 26,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "wrong",
+   "words": 10,
+   "dataWords": 76,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  }
+ ],
+ "readingGrade": 2.7,
+ "interface": {
+  "chain": 13,
+  "domain": 9,
+  "ui": 776,
+  "chat": 299
+ },
+ "docs": {
+  "README.md": 251,
+  "PRODUCT.md": 1072
+ },
+ "longestStrings": [
+  {
+   "text": "In the Polkadot app, go to Chats and open Fifty Across. It gives you a clue at a time, and your answers land in this grid.",
+   "words": 26,
+   "file": "src/ui/clues.ts",
+   "line": 26,
+   "area": "ui"
+  },
+  {
+   "text": "The price and the clues can’t be changed later. It expires in about two weeks, and you can put it back as often as you like.",
+   "words": 26,
+   "file": "src/ui/put-up.ts",
+   "line": 125,
+   "area": "ui"
+  },
+  {
+   "text": "It’s saved for you, and no clue in it can change. The payment can’t be undone, and others can see that this account opened it.",
+   "words": 25,
+   "file": "src/ui/pay.ts",
+   "line": 25,
+   "area": "ui"
+  },
+  {
+   "text": "Give this to a maker who wants to share a sale with you. It’s safe to give out.",
+   "words": 18,
+   "file": "src/ui/desk.ts",
+   "line": 59,
+   "area": "ui"
+  },
+  {
+   "text": "One crossword at a time, its top half free. The rest is paid straight to whoever made it.",
+   "words": 18,
+   "file": "src/ui/shelf.ts",
+   "line": 51,
+   "area": "ui"
+  },
+  {
+   "text": "Nobody new can open it until you sell it again. The {…} who opened it still have it.",
+   "words": 17,
+   "file": "src/ui/desk.ts",
+   "line": 93,
+   "area": "ui"
+  },
+  {
+   "text": "This file is locked in Across Lite. Unlock it there, then save it again.",
+   "words": 14,
+   "file": "src/ui/put-up.ts",
+   "line": 23,
+   "area": "ui"
+  },
+  {
+   "text": "Bring a puzzle from your crossword program, as a .puz or .ipuz file.",
+   "words": 13,
+   "file": "src/ui/put-up.ts",
+   "line": 59,
+   "area": "ui"
+  },
+  {
+   "text": "can put it back, and so can anyone who opened it.",
+   "words": 11,
+   "file": "src/ui/message.ts",
+   "line": 28,
+   "area": "ui"
+  },
+  {
+   "text": "2 of 2: putting it on the shelf. Approve it in the app.",
+   "words": 11,
+   "file": "src/ui/put-up.ts",
+   "line": 132,
+   "area": "ui"
+  },
+  {
+   "text": "The app or the network gave an answer we can’t read.",
+   "words": 11,
+   "file": "src/words.ts",
+   "line": 58,
+   "area": "ui"
+  },
+  {
+   "text": "Your account in the app has {…}. It needs {…} more.",
+   "words": 9,
+   "file": "src/ui/pay.ts",
+   "line": 47,
+   "area": "ui"
+  },
+  {
+   "text": "Every square takes one letter from A to Z.",
+   "words": 9,
+   "file": "src/ui/put-up.ts",
+   "line": 27,
+   "area": "ui"
+  },
+  {
+   "text": "No answer runs across a cut in this grid.",
+   "words": 9,
+   "file": "src/ui/put-up.ts",
+   "line": 85,
+   "area": "ui"
+  },
+  {
+   "text": "1 of 2: storing the file. Approve it in the app.",
+   "words": 9,
+   "file": "src/ui/put-up.ts",
+   "line": 131,
+   "area": "ui"
+  },
+  {
+   "text": "Following {…}. You’ll hear when the next one is up.",
+   "words": 9,
+   "file": "src/ui/solve.ts",
+   "line": 127,
+   "area": "ui"
+  },
+  {
+   "text": "The share has to be less than the price.",
+   "words": 9,
+   "file": "src/words.ts",
+   "line": 37,
+   "area": "ui"
+  },
+  {
+   "text": "The app isn’t allowed to send for this site.",
+   "words": 9,
+   "file": "src/words.ts",
+   "line": 45,
+   "area": "ui"
+  },
+  {
+   "text": "Nobody new can open it until it’s back.",
+   "words": 8,
+   "file": "src/ui/desk.ts",
+   "line": 31,
+   "area": "ui"
+  },
+  {
+   "text": "The app’s free fee allowance has run out.",
+   "words": 8,
+   "file": "src/words.ts",
+   "line": 50,
+   "area": "ui"
+  },
+  {
+   "text": "the file is not on this phone",
+   "words": 7,
+   "file": "src/state/shop.ts",
+   "line": 203,
+   "area": "ui"
+  },
+  {
+   "text": "This isn’t the file its maker listed.",
+   "words": 7,
+   "file": "src/ui/message.ts",
+   "line": 29,
+   "area": "ui"
+  },
+  {
+   "text": "That isn’t a .puz or .ipuz file.",
+   "words": 7,
+   "file": "src/ui/put-up.ts",
+   "line": 22,
+   "area": "ui"
+  },
+  {
+   "text": "This file has no answers in it.",
+   "words": 7,
+   "file": "src/ui/put-up.ts",
+   "line": 24,
+   "area": "ui"
+  },
+  {
+   "text": "Grids run from 5 to 15 squares a side.",
+   "words": 7,
+   "file": "src/ui/put-up.ts",
+   "line": 25,
+   "area": "ui"
+  }
+ ],
+ "excuses": [],
+ "skipped": [
+  "design-words: no DESIGN.md."
+ ],
+ "findings": [
+  {
+   "rule": "label-long",
+   "state": "offline-shelf",
+   "where": "offline-shelf button.up",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.up",
+   "text": "Put up a puzzle",
+   "over": 1,
+   "states": [
+    "offline-shelf",
+    "shelf"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "shelf-empty",
+   "where": "shelf-empty button.up.go",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.up.go",
+   "text": "Put up a puzzle",
+   "over": 1,
+   "states": [
+    "shelf-empty"
+   ],
+   "level": "note"
+  }
+ ]
+}
