@@ -26,7 +26,7 @@ The task: sell, or buy, one crossword for 50 cents.
 
 ## Why this wins
 
-First minute in a subscription app: pick a plan. First minute here: Ruth is already solving Dev's free corner. The answers she has filled run on into squares that are still locked, and one tap opens them for 50 cents.
+First minute in a subscription app: pick a plan. First minute here: Ruth is already solving the free top half. The answers she has filled run on into squares that are still locked, and one tap opens them for 50 cents.
 
 Polkadot is the reason. The contract moves the 50 cents from Ruth to Dev, and 5 of them to the friend who tested it, in one step, with no company taking a share and Dev asleep. It fixes the grid and clues by fingerprint, so nobody can swap one. And a finished grid makes a key: it signs Ruth's name on the finishers' list without showing an answer to anyone.
 
@@ -43,7 +43,7 @@ Polkadot is the reason. The contract moves the 50 cents from Ruth to Dev, and 5 
 The sample opens on Sunday, December 20, 2026, at 8:12 am.
 
 - **Fri:** Dev puts up "Short Days", 9 by 9, 50 cents. June Abara tested it and gets 5 cents of each sale.
-- **Sun, 8:12:** Ruth fills Dev's free corner. At 8:31 she opens the rest. At 8:55 the last letter goes in. She signs, the 24th to finish, 24 minutes after opening.
+- **Sun, 8:12:** Ruth fills the free top half. At 8:31 she opens the rest. At 8:55 the last letter goes in. She signs, the 24th to finish, 24 minutes after opening.
 - **Sun, 9 pm:** Dev sees 41 sold: $18.45 to him, $2.05 to June.
 - **Wed:** June puts up "Ice Cream Van", 7 by 7. Ruth's chat gives her the first clue.
 - **Before that:** Ruth finished Dev's "Cold Case" on December 13 in 9 minutes.
@@ -52,11 +52,11 @@ The sample opens on Sunday, December 20, 2026, at 8:12 am.
 
 **Core action:** open the rest of a crossword you have already begun.
 
-1. A free corner, playable at once with no account. (asked to subscribe before solving)
+1. A free top half, playable at once with no account. (asked to subscribe before solving)
 2. Open the rest for the maker's price, once, kept on the phone. (micropayments)
 3. Put your name on it: the finished grid signs. The list says who finished and how many letters they had shown.
 4. Solve and buy in the chat, a clue at a time.
-5. Put up a puzzle: a file from a crossword program, a corner, a price, a share for a helper. (rights, residuals)
+5. Put up a puzzle: a file from a crossword program, where to cut it, a price, a share for a helper. (rights, residuals)
 6. Your puzzles: sold, earned, finished, and putting one back when its file runs out.
 
 **Largest thing on screen:** the grid.
@@ -79,7 +79,7 @@ The sample opens on Sunday, December 20, 2026, at 8:12 am.
 - Can do: buy from someone who is asleep, and sign the list without giving answers away.
 - Core step: "Open the rest", then "Sign it". The contract checks payment before giving the key, and checks a signature made by the finished grid.
 - On a server: its owner takes a share, can change a clue, and can add names.
-- `Revive.call`, `ReviveApi.call`. Needs `ChainSubmit`. Without it: the free corner still plays.
+- `Revive.call`, `ReviveApi.call`. Needs `ChainSubmit`. Without it: the free half still plays.
 
 **`assets`: 50 cents in CASH**
 - Can do: pay 50 cents and have 50 cents arrive, split with a helper.

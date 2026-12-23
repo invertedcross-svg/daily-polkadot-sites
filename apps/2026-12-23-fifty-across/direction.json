@@ -1,0 +1,27 @@
+{
+  "seed": "2026-12-23-fifty-across",
+  "axes": {"layout":"A19","layout_group":"quantity","language":"B24","language_kind":"S","medium":"sprite","ground":"scene","type":"humanist","explain":"E4","motion":"instant","density":"medium","hue":"150-180"},
+  "vetoed": [],
+  "fact": "The free half's answers run on into squares that are still locked, so a person pays with the puzzle already begun.",
+  "fuse": {
+    "on_screen": "One crossword sawn into two windows. The upper half is open, the lower half is locked, and two answers run off the upper edge, across the gap, into locked squares. The button in the gap costs 50 cents and joins the halves.",
+    "first_thumb": "Tap a white square and its answer lights up, across the gap too when it runs on. Type, and the sun behind the windows comes up a step."
+  },
+  "reference": { "name": "Across Lite, the crossword program of 1990s Windows, with its grid, clue bar and tool bar in one gray window", "url": "https://www.crosswordunclued.com/2009/10/across-lite-for-interactive-crosswords.html?m=0", "take": "The clue in a bar above the grid, the square in hand lit inside its lit answer, bevels that say what can be pressed, a title bar that names the file." },
+  "schemes": "one",
+  "palette": [
+    { "name": "ground", "value": "#3f6c8c", "job": "the winter morning behind the windows, before the sun is up" },
+    { "name": "face", "value": "#c6ccc8", "job": "window faces, keys and every plain button" },
+    { "name": "ink", "value": "#0d1a1c", "job": "letters, clues, black squares" },
+    { "name": "title", "value": "#23307c", "job": "the title bar of the window in hand" },
+    { "name": "signal", "value": "#00705a", "job": "the one main action on a screen" },
+    { "name": "sun", "value": "#ffd75e", "job": "the answer in hand, and the sun" }
+  ],
+  "fonts": [ { "family": "Atkinson Hyperlegible Next", "role": "display" }, { "family": "Atkinson Hyperlegible Next", "role": "text" } ],
+  "sizes": [12, 16, 26, 48],
+  "radius": [0],
+  "motion": "Nothing travels: the halves join in one frame when the rest opens, a pressed key sinks 2 px at once, and the sun stands one step higher with each letter.",
+  "bans": ["a serif on a black and white newspaper grid", "pastel rounded word-game tiles", "drawn objects on a white ground", "a photograph across the top", "a yellow main button"],
+  "voice": ["Open the rest", "16 of 32 answers in", "The 50¢ didn’t go. Nothing left your account.", "Open one. The top half is free.", "Signed. You’re the 24th to finish."],
+  "first_screen": "From the top: 48 px of dawn sky with the word Puzzles at the right. The upper window from y 48 to 312, 374 wide: a title bar with the puzzle’s name and a close button, the clue in hand with arrows, then rows 1 to 4 of the grid in 40 px squares, five letters in. A 72 px gap at y 312 where the sun shows, holding the green button Open the rest with 50¢ at 48 px and who gets it. The lower window from y 384 to 616: rows 5 to 9, locked, as dithered gray squares with the two run-on answers lit. Letter keys from y 628 to the bottom."
+}
