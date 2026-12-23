@@ -17,11 +17,11 @@ export function signForm(shop: Shop, l: Listing, title: Kid[]): HTMLElement {
   const go = h("button.go", { type: "submit", "data-does": "put-name" }, "Sign it");
   const say = h("div.say", { role: "status" });
   const shown = shop.state.get().marks[l.id]?.shown.length ?? 0;
-  const el = frame({ name: "sign", label: "Sign it" }, ["Sign it"],
+  const el = frame({ name: "sign", label: "Sign the list" }, ["Sign the list"],
     h("h2.big", { role: "status" }, ...title),
     h("form", { onsubmit: (e: Event) => { e.preventDefault(); if (fits(name.value.trim())) void shop.sign(l.id, name.value.trim()); } },
       h("label", { for: "name" }, "Your name, for anyone to read"), name,
-      shown > 0 && h("p", {}, `The list also says ${count(shown, "letter was", "letters were")} shown to you.`),
+      shown > 0 && h("p", {}, `The list also says you took ${count(shown, "hint")}.`),
       say, h("div.buttons", {}, go))).el;
   // The page takes this window away once the name is on the list.
   const stop = shop.tx.state.subscribe(() => { if (el.isConnected) show(); else stop(); });
@@ -62,7 +62,7 @@ function namesList(shop: Shop, l: Listing): { el: HTMLElement; show(): void; sto
     drawn = all;
     if (!all) { put(list, h("li", {}, "Fetching the list.")); return; }
     if (all.length === 0) { put(list, h("li", {}, "Nobody yet.")); return; }
-    put(list, ...all.map((f, i) => h(f.who === s.me ? "li.me" : "li", {}, h("i", { "data-content": true }, i + 1), h("b", { "data-content": true }, f.name), h("small", {}, f.shown > 0 && `${count(f.shown, "letter")} shown`), h("span", { "data-content": true }, lasted(f.finished - f.opened)))));
+    put(list, ...all.map((f, i) => h(f.who === s.me ? "li.me" : "li", {}, h("i", { "data-content": true }, i + 1), h("b", { "data-content": true }, f.name), h("small", {}, f.shown > 0 && count(f.shown, "hint")), h("span", { "data-content": true }, lasted(f.finished - f.opened)))));
     const me = list.querySelector<HTMLElement>(".me");
     if (me) scrollToRow(list, me);
   }

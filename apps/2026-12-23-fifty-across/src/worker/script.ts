@@ -100,7 +100,7 @@ export function makeScript(d: Needs): Script {
       if (l && l.maker !== me) {
         const makers = new Set<string>([...(await readFollowing(d.kv)), ...(await Promise.all(shelf.opened.map((id) => on.find((x) => x.id === id) ?? readListing(contract, id)))).map((x) => x.maker)]);
         const mine = h?.l.id === l.id;
-        const text = `“${l.title}” by ${l.by} is up. The top half is free, the rest is ${money(l.price)}.${mine ? `\n\n${ask(h)}` : ""}`;
+        const text = `“${l.title}” by ${l.by} is up. The top half is free, the rest is ${money(l.price)}.${mine ? `\n\n${ask(h)}` : h && !isDone(h.b, h.m) ? `\n\nStill on “${h.l.title}”:\n${ask(h)}` : ""}`;
         // A notification only for a maker this person has paid or follows.
         events.push({ key: `new-${l.id}`, text, catchUp: true, ...(makers.has(l.maker) ? { notify: `Fifty Across: a new puzzle by ${l.by}, “${l.title}”` } : {}) });
       }

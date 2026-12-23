@@ -4,3 +4,6 @@
 - First screen, round 1: commit 71a7c87, 24 of 30, rework (typography 3: the button's label broke in two, a number under the active square's border). Fixed: one-line button, June's role named, the ? key says Show, the desktop clue list opens at the clue in hand.
 - First screen, round 2: commit 2a618a3, 25 of 30, pass (purpose 4, first action 4, typography 4, composition 4, distinct 5, economy 4). Tokens frozen in src/ui/tokens.css.
 - Copy and finish: fresh reader 110 unneeded words, unsure on 8 screens; finish pass 69 rows. All fixed but five, listed in reviews/weak-spots.md.
+- Reviews, round 1: fresh reader 2 found 71 unneeded words (110 before) and 6 unsure controls (8). Product review: pass, every score 4, needs in-app proof. Design critic: rework, motion 3 and finish 3, the rest 4 and 5.
+- After it: the rest now loses its gray row by row, each row at once, so "nothing travels" still holds. Dealt motion "instant" stays. The sample waits half as long for its pretend approval, so the film shows it.
+- After it: clue lists fit without scrolling at 1280 by 800, "Put it up" sits under the maker's window, Show became Hint, following a maker needs no dialog, the pay window says what the buyer keeps.

@@ -58,9 +58,13 @@ async function play(): Promise<void> {
   await press("Yes");
   contract.advance(24 * 60);
   time("8:55 am");
+  let slip = true;
   for (const a of answersOf(shapeOf(SHORT_DAYS.rows)).filter((x) => x.dir === "across" && x.cells[0]! >= 36)) {
-    await say(`${a.id.toLowerCase()} ${a.cells.map((i) => SHORT_DAYS.rows.join("")[i]).join("").toLowerCase()}`);
+    const right = a.cells.map((i) => SHORT_DAYS.rows.join("")[i]).join("").toLowerCase();
+    if (slip && a.id === "25A") { slip = false; await say("25a nean"); } // a slip, found at the end
+    else await say(`${a.id.toLowerCase()} ${right}`);
   }
+  await say("25a neon");
   await press("Sign it");
   await press("Yes");
   await say("thanks");
@@ -74,7 +78,7 @@ async function play(): Promise<void> {
     await bot.tick();
   };
   await up(ICE_CREAM_VAN, PEOPLE.june, "Ice Cream Van");
-  await say("say");
+  await say("has");
   time("Christmas Eve");
   contract.advance(86_400);
   await up(COLD_CASE, PEOPLE.dev, "Colder Case");

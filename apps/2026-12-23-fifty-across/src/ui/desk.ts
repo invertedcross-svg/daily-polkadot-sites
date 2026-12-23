@@ -25,7 +25,7 @@ export function deskScreen(shop: Shop, sky: Sky, go: (to: string) => void): Scre
         h("button.pic", { "aria-label": `Open ${l.title}`, onclick: () => go(`p=${l.id}`) }, b ? thumb(b.shape, b.width, b.open, s.marks[l.id]?.letters ?? [], 4) : art("file", 6)),
         h("dl.rows", {},
           row(mine ? "To you" : `To ${first(l.by)}`, money(BigInt(l.sold) * (l.price - l.share)), true),
-          l.share > 0n && row(mine ? h("span", {}, "To ", helper ? data(first(helper)) : "your helper") : "To you", money(BigInt(l.sold) * l.share)),
+          l.share > 0n && row(mine ? h("span", {}, "To ", helper ? data(first(helper.split(",")[0]!)) : "your helper") : "To you", money(BigInt(l.sold) * l.share)),
           row("Opened by", String(l.sold)),
           row("Finished by", String(l.finished)))),
       gone && h("div.say", {}, h("p.bad", {}, art("warn"), h("span", {}, h("b", {}, "Expired."), " Nobody new can open it until it’s back."))),
@@ -86,10 +86,10 @@ function linkDialog(l: Listing) {
 
 function shelveDialog(shop: Shop, l: Listing) {
   const say = h("div.say", { role: "status" });
-  const yes = h("button.go", { "data-does": "shelve-yes", onclick: () => void shop.tx.confirm() }, l.shelved ? "Sell it again" : "Stop selling");
+  const yes = h("button", { "data-does": "shelve-yes", onclick: () => void shop.tx.confirm() }, l.shelved ? "Sell it again" : "Stop selling");
   const stop = shop.tx.state.subscribe(() => show());
   const d = dialog("shelve", [l.shelved ? "Sell " : "Stop selling ", data(l.title)], l.title, () => { stop(); shop.tx.reset(); },
-    h("p", {}, l.shelved ? `Anyone can open it for ${money(l.price)} again.` : `Nobody new can open it until you sell it again. The ${count(l.sold, "person", "people")} who did keep it.`), say, h("div.buttons", {}, yes, h("button", { onclick: () => d.close() }, "Not now")));
+    h("p", {}, l.shelved ? `Anyone can open it for ${money(l.price)} again.` : `Nobody new can open it until you sell it again. The ${count(l.sold, "person", "people")} who opened it still have it.`), say, h("div.buttons", {}, yes, h("button", { onclick: () => d.close() }, "Not now")));
   function show() {
     const s = shop.tx.state.get();
     yes.disabled = s.phase !== "review" && s.phase !== "failed";

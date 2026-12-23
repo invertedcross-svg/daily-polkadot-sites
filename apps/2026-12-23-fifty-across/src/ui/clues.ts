@@ -26,8 +26,3 @@ export function chatDialog(open: () => Promise<boolean>, gone: () => void): void
       h("p", {}, "In the Polkadot app, go to Chats and open Fifty Across. It gives you a clue at a time, and your answers land in this grid."));
   });
 }
-
-export function followDialog(by: string, notified: boolean, gone: () => void): void {
-  dialog("follow", ["Following ", data(by)], `Following ${by}`, gone,
-    h("p", {}, notified ? `You’ll be told when ${by} puts up another.` : `Look in Chats, under Fifty Across: ${by}’s next one will be there.`));
-}

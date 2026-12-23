@@ -68,7 +68,7 @@ export function putUpScreen(shop: Shop, sky: Sky, go: (to: string) => void): Scr
     const share = [1n, 2n, 5n, 10n, 15n, 20n, 25n, 50n].map((c) => c * CENT).filter((x) => x < d.price), k = share.indexOf(d.share);
     const name = h("input", { id: "helper", value: d.helper, maxlength: MAX_NAME, "data-content": true, oninput: () => { draft!.helper = name.value; again(); } });
     const code = h("input", { id: "code", value: d.code, placeholder: "0x", spellcheck: "false", autocomplete: "off", "data-content": true, oninput: () => { draft!.code = code.value; again(); } });
-    const helped = h("details", { open: d.helper !== "" || d.code !== "" }, h("summary", {}, "Split it with a helper"),
+    const helped = h("details", { open: d.helper !== "" || d.code !== "" }, h("summary", {}, "Split the money"),
       h("label", { for: "helper" }, "Who they are"), name, h("label", { for: "code" }, "Their code, from “Made by you”"), code,
       steps("Their share", money(d.share), k > 0 ? () => change({ share: share[k - 1]! }) : null, k >= 0 && k < share.length - 1 ? () => change({ share: share[k + 1]! }) : null));
     put(mine,
@@ -104,7 +104,7 @@ function preview(n: NewPuzzle | null): HTMLElement {
     return c === "#" ? h("i.black") : h(`span.cell${from + y >= cut ? ".locked" : ""}${on.has(i) ? ".lit" : ""}` as "span.cell", {});
   })));
   const clues = n ? Object.keys(frontOf(n.puzzle, cut).clues).length : 0;
-  return h("div.preview", { style: `--w:${w}` },
+  return h("div.preview", { style: `--w:${w};--rows:${rows.length}` },
     h("div.halves", {}, part(0, cut),
       n ? h("p.seam", {}, h("b", { "data-content": true }, ...priced(n.price)), "Open the rest") : h("p.seam", {}, "Open the rest"),
       n && h("p.to", {}, money(n.price - (n.helper?.share ?? 0n)), " to ", data(first(n.puzzle.by)), n.helper && `, ${money(n.helper.share)} to `, n.helper && data(first(n.helper.name))),
@@ -121,7 +121,7 @@ function confirmDialog(shop: Shop, n: NewPuzzle, go: (to: string) => void) {
   const rows = h("dl.rows", {},
     row("To you", `${money(n.price - (n.helper?.share ?? 0n))} a sale`, true),
     n.helper && row(h("span", {}, "To ", data(first(n.helper.name))), money(n.helper.share)));
-  const small = h("p", {}, "The price and the clues can’t be changed later. New people can open it for about two weeks, until you put it back.");
+  const small = h("p", {}, "The price and the clues can’t be changed later. It expires in about two weeks, and you can put it back as often as you like.");
   const d = dialog("put-up", ["Put up ", data(n.puzzle.title)], `Put up ${n.puzzle.title}`, () => { stop(); shop.putting.set(() => ({ at: "idle" })); }, rows, small, say, body);
   function show() {
     const s = shop.putting.get();
@@ -138,7 +138,7 @@ function confirmDialog(shop: Shop, n: NewPuzzle, go: (to: string) => void) {
       small.remove();
       put(d.title, data(n.puzzle.title), " is up");
       put(say);
-      say.after(h("div.plain", { role: "status" }, "This link opens the free rows."), copyRow(itemLink("p", s.id)));
+      say.after(h("div.plain", { role: "status" }, "This link opens the free half."), copyRow(itemLink("p", s.id)));
       put(body, h("button.go", { "data-does": "see", onclick: () => { d.close(); go("desk"); } }, "See it"));
     } else put(say);
   }

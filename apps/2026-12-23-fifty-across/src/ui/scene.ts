@@ -47,7 +47,7 @@ export function paint({ width: w, height: h, horizon, sunX, sunY, house = true }
     if (y / horizon < 0.62 - m * 1.1) put(Math.floor(hash(k * 3) * w), y, STAR);
   }
   // three long clouds, lit from below
-  for (let k = 0; k < 4; k++) {
+  if (house) for (let k = 0; k < 4; k++) { // behind windows only their ends would show
     const cy = Math.floor(horizon * (0.34 + 0.15 * k)), cx = Math.floor(w * hash(k + 40)), half = 26 + Math.floor(hash(k + 50) * 34);
     for (let x = -half; x <= half; x++) {
       const thick = Math.round((1 - (x / half) ** 2) * (4 + hash(k + 60) * 4) * (0.7 + 0.3 * Math.sin(x / 7 + k * 2)) + 0.3);
@@ -91,7 +91,7 @@ export function paint({ width: w, height: h, horizon, sunX, sunY, house = true }
   for (const wx of [4, 14]) for (let y = 0; y < 5; y++) for (let x = 0; x < 6; x++) put(hx + wx + x, hy - 4 - y, x === 3 || y === 2 ? DARK : LAMP);
   for (let k = 0; k < 26; k++) { const x = hx + 19 + Math.round(Math.sin(k / 4 + m * 9) * (k / 9) - k / 7); if (hash(k + Math.round(m * 60)) > k / 34) { put(x, hy - 28 - k, SMOKE); put(x + 1, hy - 28 - k, SMOKE); } }
   // a fence running toward us
-  for (let k = 0; k < 9; k++) {
+  for (let k = 0; k < 24; k++) {
     const x = hx + 34 + Math.round(k * k * 1.7 + k * 7), y = field(Math.min(w - 1, x)) + 3 + Math.round(k * k * 0.8), tall = 5 + k;
     for (let i = 0; i < tall; i++) for (let j = 0; j <= (k > 4 ? 1 : 0); j++) put(x + j, y - i, i === tall - 1 ? LIGHT : PINE);
     const nx = hx + 34 + Math.round((k + 1) ** 2 * 1.7 + (k + 1) * 7), ny = field(Math.min(w - 1, nx)) + 3 + Math.round((k + 1) ** 2 * 0.8);

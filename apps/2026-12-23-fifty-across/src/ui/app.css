@@ -2,7 +2,7 @@
 @import "./tokens.css";
 
 * { box-sizing: border-box; margin: 0; }
-html { font-synthesis: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: only light; background: var(--ground); }
+html { font-synthesis: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: only light; background: linear-gradient(var(--ground) 50%, #dfe8ea 50%); }
 small { font-size: 0.75rem; }
 body { font: 1rem/1.35 var(--face-type); color: var(--ink); overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
 button, input { font: inherit; color: inherit; border-radius: 0; }
@@ -59,6 +59,12 @@ button.go:disabled { background: var(--metal); color: var(--soft); box-shadow: n
 .cell.shown b { color: var(--signal); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .cell.wrong { background: linear-gradient(to top right, transparent calc(50% - 1.5px), var(--ink) 0 calc(50% + 1.5px), transparent 0), #fff; }
 .cell.wrong b { color: var(--shade); }
+/* The rest opens: each row stays gray for its own time, then is white at once. */
+.cell.lifts { animation: gray var(--after) step-end; image-rendering: pixelated; }
+.cell.lifts.lit { animation-name: gray-lit; }
+.cell.lifts.here { animation: none; }
+@keyframes gray { from, to { background: var(--dither); } }
+@keyframes gray-lit { from, to { background: var(--dither-sun); } }
 .cell.locked { background: var(--dither); image-rendering: pixelated; }
 .cell.locked[data-n]::before { background: var(--metal); padding: 0 2px; left: 1px; }
 .cell.locked.lit { background: var(--dither-sun); }
@@ -67,8 +73,7 @@ button.go:disabled { background: var(--metal); color: var(--soft); box-shadow: n
 .bar2 { display: grid; grid-template-columns: 44px 1fr 44px; align-items: stretch; margin-bottom: 4px; gap: 2px; }
 .bar2 button { padding: 0; display: grid; place-items: center; }
 .clue { display: flex; align-items: center; min-height: 48px; padding: 4px 8px; background: #fff; box-shadow: var(--well); line-height: 1.2; }
-.done .bar2 { grid-template-columns: 1fr; }
-.done .bar2 button { display: none; }
+.done .bar2 { display: none; }
 .lists { display: none; }
 
 /* The gap, where the morning shows */
@@ -139,6 +144,7 @@ input { min-height: 44px; border: 0; padding: 0 10px; background: #fff; box-shad
 
 /* The maker's side */
 .desk { padding: 0 9px 24px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; }
+.desk .code:not(:first-child) { margin-top: 14px; }
 .desk .body { padding: 12px 8px 8px; display: grid; gap: 12px; }
 .sums { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; }
 .sums .pic { padding: 0; background: none; box-shadow: none; align-items: start; }
@@ -179,15 +185,15 @@ details[open] { display: grid; gap: 8px; }
   .board { margin: 4px 0 0; }
   .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-height: 0; contain: size; padding: 4px 4px 0 0; }
   .lists section { display: flex; flex-direction: column; min-height: 0; }
-  .lists h3 { padding: 6px 2px; }
-  .lists ol { flex: 1; min-height: 0; overflow-y: auto; padding: 2px 2px 6px; background: #fff; box-shadow: var(--well); position: relative; scrollbar-color: var(--metal) var(--shade); }
-  .lists button, .sealed { width: 100%; min-height: 0; padding: 4px 8px; background: none; box-shadow: none; font-weight: 400; text-align: left; display: flex; gap: 8px; line-height: 1.25; }
+  .lists h3 { padding: 2px 2px 4px; }
+  .lists ol { flex: 1; min-height: 0; overflow-y: auto; padding: 2px; background: #fff; box-shadow: var(--well); position: relative; scrollbar-color: var(--metal) var(--shade); }
+  .lists button, .sealed { width: 100%; min-height: 24px; padding: 2px 8px; background: none; box-shadow: none; font-weight: 400; text-align: left; display: flex; gap: 8px; line-height: 1.25; }
   .lists button:active:not(:disabled), .button:active { box-shadow: none; translate: none; }
   .lists button b, .sealed b { min-width: 1.4em; text-align: right; }
   .lists button span { text-wrap: balance; }
   .lists .full button { color: var(--soft); }
   .lists .lit button { background: var(--sun); color: var(--ink); }
-  .sealed { align-items: center; padding-block: 3px; }
+  .sealed { align-items: center; }
   .sealed i { height: 14px; width: calc(var(--n) * 14px); background: var(--dither); image-rendering: pixelated; outline: 1px solid var(--ink); }
   .gap { min-height: 96px; }
   .solve.whole .gap { flex: 0 0 auto; }
@@ -216,11 +222,11 @@ details[open] { display: grid; gap: 8px; }
   .alone { margin: 12vh auto 0; width: 520px; }
   /* Large icons, as a wide file window shows them */
   .shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .shelf button[data-open] { flex-direction: column; text-align: center; padding: 26px 12px 20px; border: 0; height: 100%; }
+  .shelf button[data-open] { flex-direction: column; align-items: flex-start; padding: 22px; border: 0; height: 100%; }
   .shelf .pic { width: auto; }
   .shelf .pic svg { width: auto; height: 150px; }
-  .shelf .what { flex: none; justify-items: center; }
-  .shelf .how { justify-items: center; }
+  .shelf .what { flex: none; }
+  .shelf .how { justify-items: start; }
   .shelf .none { grid-column: 1 / -1; padding: 22px; }
   .shelf .none .pitch { max-width: 30em; }
   .shelf .none.line { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; }
@@ -229,20 +235,20 @@ details[open] { display: grid; gap: 8px; }
   .desk .code:not(:first-child) { grid-column: 1 / -1; }
   .code .copy { grid-template-columns: 1fr auto; }
   .desk .win > .body { flex: 1; grid-template-rows: 1fr; align-content: end; }
-  .put-up-screen { display: grid; grid-template-columns: minmax(0, 1fr) 210px minmax(0, 1fr); align-items: start; gap: 22px; }
+  .put-up-screen { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; align-items: start; gap: 16px 22px; }
+  .put-up-screen > .win:last-child { grid-area: 1 / 2 / 3 / 3; }
   .put-up-screen .gap { padding: 0; flex-direction: column; justify-content: flex-start; }
   .put-up-screen .go.wide { width: 100%; }
-  .preview { --cell: 46px; }
+  .preview { --cell: clamp(32px, calc((100dvh - 300px) / var(--rows)), 64px); }
   .clues .lists { contain: none; min-height: 50dvh; }
   /* A finished grid stands beside what comes next, in place of its clues */
-  .solve.done { display: grid; grid-template-columns: auto minmax(320px, 1fr); gap: 0 28px; align-items: start; align-content: start; }
+  .solve.done { display: grid; grid-template-columns: auto minmax(320px, 460px); gap: 0 28px; align-items: start; align-content: start; }
   .solve.done .lists { display: none; }
   .solve.done .play { display: block; }
   .solve.done .gap { padding: 0; align-content: start; gap: 8px; }
   .tool, .solve.done [data-does=names] { display: none; }
   .solve.done .beside { display: block; flex: 1 0 100%; order: 3; margin-top: 12px; }
   .solve.done .beside .names { max-height: calc(100dvh - 300px); }
-  .solve.done .gap .win { max-width: 460px; }
   .solve.done .gap .note:first-child { flex-basis: 100%; font-size: 1.625rem; line-height: 1.2; padding: 16px 18px; }
 }
 
@@ -252,4 +258,5 @@ details[open] { display: grid; gap: 8px; }
 /* Nothing here travels. With less motion asked for, a pressed key changes its bevel and stays where it is. */
 @media (prefers-reduced-motion: reduce) {
   button:active:not(:disabled), .button:active { translate: none; }
+  .cell.lifts { animation: none; }
 }

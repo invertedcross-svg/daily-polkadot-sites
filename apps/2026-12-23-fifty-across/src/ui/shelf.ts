@@ -42,7 +42,7 @@ export function shelfScreen(shop: Shop, sky: Sky, go: (to: string) => void): Scr
   };
   function draw() {
     const s = shop.state.get(), on = s.list.filter((l) => !l.shelved || s.opened.includes(l.id) || s.made.includes(l.id));
-    const key = JSON.stringify([s.net, s.opened, s.signed, on.map((l) => [l.id, l.price.toString(), l.shelved, s.books[l.id]?.file, !!s.books[l.id]?.whole, s.marks[l.id]?.letters.join("")])]);
+    const key = JSON.stringify([s.net, s.made, s.opened, s.signed, on.map((l) => [l.id, l.price.toString(), l.shelved, s.books[l.id]?.file, !!s.books[l.id]?.whole, s.marks[l.id]?.letters.join("")])]);
     if (key === drawn) return;
     drawn = key;
     tools.querySelector(".up")?.classList.toggle("go", s.net === "ready" && on.length === 0);
@@ -51,7 +51,7 @@ export function shelfScreen(shop: Shop, sky: Sky, go: (to: string) => void): Scr
         ? [h("p.pitch", {}, "One crossword at a time, its top half free. The rest is paid straight to whoever made it."), h("p", {}, "Yours would be the first.")]
         : h("p", {}, s.net === "looking" ? "Fetching the puzzles." : [art("warn"), h("b", {}, "The network isn’t answering.")]),
         s.net === "offline" && h("button.go", { "data-does": "again", onclick: () => void shop.look() }, "Try again")));
-    } else put(list, s.net === "offline" && h("li.none.line", {}, h("p", {}, art("warn"), h("span", {}, h("b", {}, "No network."), " Saved puzzles still open.")), h("button", { "data-does": "again", onclick: () => void shop.look() }, "Try again")), ...on.map(row));
+    } else put(list, s.net === "offline" && h("li.none.line", {}, h("p", {}, art("warn"), h("span", {}, h("b", {}, "No network."), " Saved puzzles still open.")), h("button", { "data-does": "again", onclick: () => void shop.look() }, "Try again")), s.net === "ready" && s.opened.length + s.made.length === 0 && h("li.none", {}, h("p", {}, "One crossword at a time, its top half free. The rest is paid straight to whoever made it.")), ...on.map(row));
     for (const l of on.slice(0, 12)) if (!s.books[l.id]) void shop.bring(l.id);
   }
   const stop = shop.state.subscribe(draw);

@@ -1,5 +1,5 @@
 // The puzzle in hand. Until the rest is opened it is one crossword in two windows, with the price in
-// the gap between them. Then the halves are one window, in one frame.
+// the gap between them. Then the halves are one window, in one frame, and the gray comes off row by row.
 
 import type { Listing } from "../chain/fifty.ts";
 import { answersIn, enter, erase, inHand, isDone, isPacked, morning, pickUp, show as showLetter, step, tap, turn, type as typeIn, wrongs, type Board, type Hand, type Marks } from "../domain/play.ts";
@@ -7,7 +7,7 @@ import { boardFor } from "../state/library.ts";
 import type { Shop } from "../state/shop.ts";
 import { data, h, put, type Kid } from "./dom.ts";
 import { frame } from "./frame.ts";
-import { chatDialog, cluesDialog, followDialog } from "./clues.ts";
+import { chatDialog, cluesDialog } from "./clues.ts";
 import { clueLists, gridRows, type Rows } from "./grid.ts";
 import { payDialog } from "./pay.ts";
 import { art } from "./pixels.ts";
@@ -49,6 +49,7 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
   /** Builds the windows. Runs when the puzzle arrives and when the halves join. */
   function build(b: Board) {
     const book = shop.state.get().books[l.id]!, front = book.front!, height = b.shape.length / b.width;
+    const joins = whole === false && !!book.whole;
     whole = !!book.whole;
     board = b;
     hand = hands.get(l.id) ?? pickUp(b, marks());
@@ -89,13 +90,18 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
     put(el, ...parts);
     el.classList.toggle("whole", whole);
     el.style.setProperty("--w", String(b.width));
+    if (joins) {
+      // Half a second to a second in all, however tall the grid.
+      const step = Math.min(190, 950 / (height - front.cut));
+      [...top.el.children].forEach((x, i) => { const y = Math.floor(i / b.width) - front.cut; if (y >= 0 && x.classList.contains("cell")) { x.classList.add("lifts"); (x as HTMLElement).style.setProperty("--after", `${Math.round((y + 1) * step)}ms`); } });
+    }
     patch();
   }
 
   function keyboard(): HTMLElement {
-    const named: Record<string, string> = { "?": "Show this letter", "<": "Erase" };
+    const named: Record<string, string> = { "?": "Hint: show this letter", "<": "Erase" };
     return h("div.keys", { role: "group", "aria-label": "Letters" }, ...KEYS.map((r) => h("div", {}, ...[...r].map((k) =>
-      h(k === "?" ? "button.wide.word" : k in named ? "button.wide" : "button", { "data-k": k === "<" ? "" : k === "?" ? "Show" : k, "aria-label": named[k] ?? k, onclick: () => press(k) }, k === "<" && art("erase"))))));
+      h(k === "?" ? "button.wide.word" : k in named ? "button.wide" : "button", { "data-k": k === "<" ? "" : k === "?" ? "Hint" : k, "aria-label": named[k] ?? k, onclick: () => press(k) }, k === "<" && art("erase"))))));
   }
 
   /** What the gap says. It is rebuilt only when that changes, so a button is never swapped under a thumb. */
@@ -118,7 +124,7 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
       put(gap, h("p.note", { role: "status" }, "Signed. ", place > 0 && ["You’re the ", nth(place), " to finish."].join("")),
         h("div.beside", {}, namesWindow(shop, now)),
         h("button", { "data-does": "names", onclick: () => { sheet = true; finishersDialog(shop, now, () => { sheet = false; }); } }, "Who finished"),
-        follows ? h("p.note", {}, `Following ${first(l.by)}`) : h("button.go", { "data-does": "follow", onclick: () => { sheet = true; void shop.followMaker(l.maker).then((ok) => followDialog(first(l.by), ok, () => { sheet = false; })); } }, `Follow ${first(l.by)}`));
+        follows ? h("p.note", { role: "status" }, `Following ${first(l.by)}. You’ll hear when the next one is up.`) : h("button.go", { "data-does": "follow", onclick: () => void shop.followMaker(l.maker) }, `Follow ${first(l.by)}`));
     } else if (done) {
       const since = s.since[l.id] ?? 0, words = ["Finished", since > 0 && ` in ${lasted(shop.now() - since)}`];
       if (s.made.includes(l.id) || l.helper === s.me) put(gap, h("p.note", { role: "status" }, ...words, "."));
@@ -126,8 +132,8 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
     } else if (bad) {
       put(gap, h("p.note", { role: "status" }, count(bad, "square is", "squares are"), " wrong."),
         flagged.size === 0 && h("button.go", { "data-does": "wrong", onclick: () => { flagged = new Set(wrongs(board, marks())); gapKey = ""; patch(); } }, bad === 1 ? "Show it" : "Show them"));
-    } else put(gap, h("p.note", {}, `${answersIn(board, m)} of ${count(board.answers.length, "answer")} in.`),
-      h("button", { "data-does": "chat", disabled: s.net === "offline", onclick: () => { sheet = true; chatDialog(openChat, () => { sheet = false; }); } }, "Solve by chat"));
+    } else put(gap, h("p.note", {}, `${answersIn(board, m)} of ${count(board.answers.length, "answer")} in.${s.net === "offline" ? " No network." : ""}`),
+      s.net !== "offline" && h("button", { "data-does": "chat", onclick: () => { sheet = true; chatDialog(openChat, () => { sheet = false; }); } }, "Solve by chat"));
   }
 
   function patch() {

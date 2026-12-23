@@ -21,8 +21,8 @@ export function payDialog(shop: Shop, l: Listing, gone: () => void): void {
     h("dl.rows", {},
       row("You pay", money(l.price), true),
       row(h("span", {}, "To ", data(first(l.by))), money(l.price - l.share)),
-      l.share > 0n && row(h("span", {}, "To ", helper ? data(first(helper)) : "their helper"), money(l.share))),
-    h("p", {}, "There’s no fee, and it can’t be taken back. Others can see your account’s number, not your name."),
+      l.share > 0n && row(h("span", {}, "To ", helper ? data(first(helper.split(",")[0]!)) : "their helper"), money(l.share))),
+    h("p", {}, "It’s saved for you, and no clue in it can change. The payment can’t be undone, and others can see that this account opened it."),
     say,
     h("div.buttons", {}, pay, no));
   d.el.classList.add("pay");
@@ -44,8 +44,8 @@ export function payDialog(shop: Shop, l: Listing, gone: () => void): void {
       const unsure = s.sent === "unknown", short = s.failure.code === "cash-short" ? s.failure : null;
       pay.classList.toggle("go", !short);
       put(say, h("p.bad", {}, art("warn"), s.at === "checking"
-        ? h("b", {}, short ? `You have ${money(short.have)} here. Add ${money(short.need - short.have)} and check again.` : why(s.failure)) // nothing was tried, so nothing is said about the money
-        : h("span", {}, h("b", {}, outcome(l, s.sent)), " ", why(s.failure))));
+        ? h("b", {}, short ? `Your account in the app has ${money(short.have)}. It needs ${money(short.need - short.have)} more.` : why(s.failure)) // nothing was tried, so nothing is said about the money
+        : h("span", {}, h("b", {}, outcome(l, s.sent)), s.failure.code !== "declined" && ` ${why(s.failure)}`)));
       pay.textContent = short || unsure ? "Check again" : "Try again";
       pay.onclick = () => { if (unsure) { void shop.look().then(() => { if (shop.state.get().opened.includes(l.id)) { void shop.bring(l.id, true); d.close(); } }); } else void shop.checkBuy(l.id); };
       return;

@@ -17,7 +17,7 @@ export interface Scenario<S, Stage extends string> {
 }
 
 /** Opens one stage. `delay` is the pause between the steps of a send, in milliseconds. */
-export async function openStage<S, Stage extends string>(s: Scenario<S, Stage>, stage: Stage, delay = 400): Promise<Set<S>> {
+export async function openStage<S, Stage extends string>(s: Scenario<S, Stage>, stage: Stage, delay = 200): Promise<Set<S>> {
   const set = { contract: new FakeContract(s.rules, s.start), files: new FakeFiles(), kv: localStore(null) };
   await s.stages[stage].play(set);
   set.contract.as(s.stages[stage].as);
