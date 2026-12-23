@@ -14,7 +14,8 @@ export function cluesDialog(title: string, b: Board, m: Marks, hand: Hand, cut: 
   const d = dialog("clues", [data(title), ": clues"], `Clues of ${title}`, () => { if (file) URL.revokeObjectURL(file); gone(); }, free.el,
     file && h("div.buttons", {}, h("a.button", { href: file, download: `${title}.ipuz`, "data-does": "save" }, "Save as a file")));
   d.el.classList.add("clues");
-  d.el.querySelector(".lit")?.scrollIntoView({ block: "center" });
+  const lit = free.el.querySelector<HTMLElement>(".lit");
+  if (lit) free.el.scrollTop = lit.offsetTop - free.el.clientHeight / 2; // only the list scrolls, never the window
 }
 
 /** The chat fills the same grid. Where the app cannot open the room by itself, this says where it is. */

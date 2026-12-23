@@ -46,7 +46,7 @@ export function gridRows(b: Board, from: number, to: number, label: string, onTa
 }
 
 /** The clues as two lists. A locked one shows its number and how long its answer is. */
-export function clueLists(b: Board, part: "free" | "rest" | "all", cut: number, pick: (id: string) => void): { el: HTMLElement; update(b: Board, m: Marks, hand: Hand | null): void } {
+export function clueLists(b: Board, part: "free" | "rest" | "all", cut: number, pick: (id: string) => void): { el: HTMLElement; update(b: Board, m: Marks, hand: Hand | null): void; /** Scrolls the clue in hand into its list. Never scrolls the page. */ reveal(): void } {
   const items = new Map<string, HTMLElement>();
   const list = (dir: "across" | "down") => {
     const own = b.answers.filter((a) => a.dir === dir && (part === "all" || (a.cells[0]! < cut * b.width) === (part === "free")));
@@ -61,8 +61,12 @@ export function clueLists(b: Board, part: "free" | "rest" | "all", cut: number, 
   };
   const el = h("div.lists", { tabindex: -1 }, list("across"), list("down"));
   let at = "";
+  const reveal = () => {
+    const now = items.get(at), ol = now?.closest("ol");
+    if (now && ol && (now.offsetTop < ol.scrollTop || now.offsetTop + now.offsetHeight > ol.scrollTop + ol.clientHeight)) ol.scrollTop = now.offsetTop - ol.clientHeight / 2;
+  };
   return {
-    el,
+    el, reveal,
     update(board, m, hand) {
       for (const a of board.answers) items.get(a.id)?.classList.toggle("full", a.cells.every((i) => m.letters[i]));
       const id = hand ? inHand(board, hand).id : "";
@@ -72,10 +76,8 @@ export function clueLists(b: Board, part: "free" | "rest" | "all", cut: number, 
       const now = items.get(id);
       now?.classList.add("lit");
       now?.querySelector("button")?.setAttribute("aria-current", "true");
-      // Scroll the list, never the page.
-      const ol = now?.closest("ol");
-      if (now && ol && (now.offsetTop < ol.scrollTop || now.offsetTop + now.offsetHeight > ol.scrollTop + ol.clientHeight)) ol.scrollTop = now.offsetTop - 40;
       at = id;
+      reveal();
     },
   };
 }

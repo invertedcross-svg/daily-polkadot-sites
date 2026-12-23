@@ -6,7 +6,7 @@
     {"name": "opened", "hash": "", "hero": true, "clicks": ["[data-does=open]", "[data-does=pay]:not(:disabled)"], "wait": 2400},
     {"name": "pay-declined", "hash": "#demo=refused", "clicks": ["[data-does=open]", "[data-does=pay]:not(:disabled)"], "wait": 1600},
     {"name": "shelf", "hash": "#demo=shelf"},
-    {"name": "clues", "hash": "", "clicks": ["[data-does=clues]"], "wait": 300},
+    {"name": "clues", "hash": "", "clicks": ["[data-does=clues]:visible, .lists li:nth-child(6) button:visible"], "wait": 300},
     {"name": "wrong", "hash": "#demo=wrong", "clicks": ["[data-does=wrong]"]},
     {"name": "finished", "hash": "#demo=finished"},
     {"name": "signed", "hash": "#demo=signed"},

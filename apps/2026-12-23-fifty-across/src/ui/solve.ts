@@ -80,7 +80,7 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
       lists.push(sealed);
       const helper = front.helper;
       const lower = frame({ name: "rest", label: "The rest of the puzzle, locked" },
-        ["The rest: ", money(l.price - l.share), " to ", data(first(l.by)), l.share > 0n && [", ", money(l.share), " to ", helper ? data(first(helper)) : "a helper"]].flat(),
+        [money(l.price - l.share), " to ", data(first(l.by)), l.share > 0n && [", ", money(l.share), " to ", helper ? data(first(helper)) : "a helper"]].flat(),
         h("div.play", {}, h("div.board", {}, below.el), sealed.el));
       lower.el.classList.add("locked");
       parts.push(lower.el);
@@ -95,7 +95,7 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
   function keyboard(): HTMLElement {
     const named: Record<string, string> = { "?": "Show this letter", "<": "Erase" };
     return h("div.keys", { role: "group", "aria-label": "Letters" }, ...KEYS.map((r) => h("div", {}, ...[...r].map((k) =>
-      h(k in named ? "button.wide" : "button", { "data-k": k === "<" ? "" : k, "aria-label": named[k] ?? k, onclick: () => press(k) }, k === "<" && art("erase"))))));
+      h(k === "?" ? "button.wide.word" : k in named ? "button.wide" : "button", { "data-k": k === "<" ? "" : k === "?" ? "Show" : k, "aria-label": named[k] ?? k, onclick: () => press(k) }, k === "<" && art("erase"))))));
   }
 
   /** What the gap says. It is rebuilt only when that changes, so a button is never swapped under a thumb. */
@@ -135,6 +135,8 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
     const key = `${a.id} ${board.clues[a.id] ?? ""}`;
     if (clue.dataset.id !== key) { clue.dataset.id = key; put(clue, h("span", {}, data(a.id, "b"), " ", data(board.clues[a.id] ?? ""))); }
     fillGap();
+    // Everything free in this answer is in, and it goes on under the lock.
+    gap.querySelector(".price")?.classList.toggle("due", a.cells.some((i) => i >= board.open) && a.cells.every((i) => i >= board.open || m.letters[i]));
     light();
   }
   const light = () => {
@@ -143,7 +145,7 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
     const m = morning(board, marks()), px = wide ? 3 : 2;
     // The sun stays in the gap: it climbs from the gap's lower edge to its middle, and the land falls away under it.
     const sun = box.top + scrollY + Math.min(box.height, 180) * (0.74 - 0.24 * m);
-    sky.set(m, { x: box.left + box.width * (wide ? 0.8 : 0.84), y: sun + (62 * m - 14) * px });
+    sky.set(m, { x: box.left + box.width * (wide ? 0.8 : 0.9), y: sun + (62 * m - 14) * px });
   };
 
   const draw = () => {
@@ -153,7 +155,7 @@ export function solveScreen(shop: Shop, l: Listing, sky: Sky, leave: () => void,
   };
   const stops = [shop.state.subscribe(draw), shop.follow(l.id)];
   document.addEventListener("keydown", onKey);
-  const size = new ResizeObserver(light);
+  const size = new ResizeObserver(() => { for (const x of lists) x.reveal(); light(); });
   size.observe(el);
   draw();
   if (shop.state.get().signed.includes(l.id)) void shop.names(l.id);

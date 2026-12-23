@@ -45,7 +45,7 @@ test("a typed answer lands in the page's grid, and the next clue follows", async
 test("the rest is bought in the chat, after one yes", async () => {
   const c = await chat("top"), cash = (await c.contract.cash())!;
   await c.type("Open the rest for 50¢");
-  assert.match(c.last().text, /45¢ to Dev, 5¢ to June/);
+  assert.match(c.last().text, /45¢ to Dev, 5¢ to June, who tested it/);
   assert.equal(await c.contract.cash(), cash);
   await c.type("yes");
   assert.equal(await c.contract.cash(), cash - 500_000n);

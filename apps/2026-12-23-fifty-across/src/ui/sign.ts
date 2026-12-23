@@ -50,7 +50,8 @@ export function finishersDialog(shop: Shop, l: Listing, gone: () => void): void 
     if (!all) { put(list, h("li", {}, "Fetching the list.")); return; }
     if (all.length === 0) { put(list, h("li", {}, "Nobody yet.")); return; }
     put(list, ...all.map((f) => h(f.who === s.me ? "li.me" : "li", {}, h("b", { "data-content": true }, f.name), h("span", { "data-content": true }, lasted(f.finished - f.opened)), f.shown > 0 && h("small", {}, `${f.shown} shown`))));
-    list.querySelector(".me")?.scrollIntoView({ block: "center" });
+    const me = list.querySelector<HTMLElement>(".me");
+    if (me) list.scrollTop = me.offsetTop - list.clientHeight / 2;
   }
   show();
   void shop.names(l.id);

@@ -35,7 +35,7 @@ const buyer = (n: number) => who((0xb0000 + n).toString(16));
 interface Made { p: Puzzle; maker: Hex; cut: number; bytes: Uint8Array; key: Hex; grid: Hex; helper: string }
 let made: Promise<Made[]> | null = null;
 /** Seals the three puzzles once. The bytes that would be random are fixed here. */
-const sealAll = (): Promise<Made[]> => (made ??= Promise.all(([[COLD_CASE, PEOPLE.dev, ""], [SHORT_DAYS, PEOPLE.dev, "June Abara"], [ICE_CREAM_VAN, PEOPLE.june, ""]] as const).map(async ([p, maker, helper], k) => {
+const sealAll = (): Promise<Made[]> => (made ??= Promise.all(([[COLD_CASE, PEOPLE.dev, ""], [SHORT_DAYS, PEOPLE.dev, "June, who tested it"], [ICE_CREAM_VAN, PEOPLE.june, ""]] as const).map(async ([p, maker, helper], k) => {
   const cut = usualCut(p.rows);
   let n = 0;
   const s = await seal(p, cut, maker, helper, (len) => Uint8Array.from({ length: len }, () => (31 * ++n + 17 * k + 5) & 255));

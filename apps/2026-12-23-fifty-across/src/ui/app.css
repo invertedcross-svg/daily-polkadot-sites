@@ -52,9 +52,10 @@ button.go:disabled { background: var(--metal); color: var(--soft); box-shadow: n
 .cell b { font-size: min(1.625rem, calc(var(--cell) * 0.65)); line-height: 1; padding-top: calc(var(--cell) * 0.14); }
 .cell.lit { background: var(--pale-sun); }
 .cell.here { background: var(--sun); box-shadow: inset 0 0 0 3px var(--ink); }
+.cell.here[data-n]::before { left: 5px; top: 4px; }
 .cell:active:not(:disabled) { translate: none; box-shadow: inset 0 0 0 3px var(--ink); }
 .cell.shown b { color: var(--signal); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.cell.wrong { background: var(--ink); color: #fff; }
+.cell.wrong { background: linear-gradient(to top right, transparent calc(50% - 1.5px), var(--title) 0 calc(50% + 1.5px), transparent 0), #fff; }
 .cell.locked { background: var(--dither); image-rendering: pixelated; }
 .cell.locked[data-n]::before { background: var(--metal); padding: 0 2px; left: 1px; }
 .cell.locked.lit { background: var(--dither-sun); }
@@ -67,10 +68,11 @@ button.go:disabled { background: var(--metal); color: var(--soft); box-shadow: n
 
 /* The gap, where the morning shows */
 .gap { flex: 1 0 auto; min-height: 88px; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 8px 12px; padding: 10px 0; }
-.price { display: flex; align-items: center; gap: 12px; padding: 4px 18px 6px 14px; min-height: 64px; font-size: 1.625rem; line-height: 1.05; }
+.price { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; padding: 4px 14px 6px 12px; min-height: 64px; font-size: 1.625rem; line-height: 1.05; }
 .price b { font-size: 3rem; line-height: 1; letter-spacing: -0.02em; display: flex; }
 .price sup { font-size: 1.625rem; line-height: 1.1; vertical-align: top; }
-.price span { max-width: 4.6em; text-align: left; }
+.price span { white-space: nowrap; }
+.price.due { box-shadow: var(--raised-green), 0 0 0 6px var(--sun); }
 .note { background: var(--metal); padding: 8px 12px; box-shadow: var(--raised); font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 
 /* Keys */
@@ -80,12 +82,13 @@ button.go:disabled { background: var(--metal); color: var(--soft); box-shadow: n
 .keys button::before { content: attr(data-k); line-height: 1; }
 .keys button[data-k=""]::before { content: none; }
 .keys button.wide { flex-basis: calc(15% - 3px); }
+.keys button.word { font-size: min(1rem, 4.2vw); }
 .done .keys { display: none; }
 
 /* The finished puzzle asks for a name where the keys were */
 .gap .win { flex: 1; }
 .gap .win .body { padding: 14px 10px 10px; }
-.gap h2.big { font-size: 1.625rem; line-height: 1.15; }
+.gap h2.big { font-size: 1.625rem; line-height: 1.15; margin-bottom: 14px; }
 
 /* Dialogs */
 dialog { border: 0; padding: 8px; background: none; margin: auto; width: min(100vw, 460px); max-width: none; max-height: 100dvh; color: inherit; }
@@ -114,6 +117,7 @@ input { min-height: 44px; border: 0; padding: 0 10px; background: #fff; box-shad
 .button.go { color: #fff; }
 
 /* The clue sheet on a phone */
+.names, .clues .lists { position: relative; }
 .clues .lists { display: grid; gap: 12px; max-height: 66dvh; overflow: auto; background: #fff; box-shadow: var(--well); padding: 8px; }
 .clues .lists button, .clues .sealed { width: 100%; min-height: 44px; padding: 6px; background: none; box-shadow: none; font-weight: 400; text-align: left; display: flex; gap: 8px; align-items: center; line-height: 1.25; }
 .clues .lit button { background: var(--sun); }
