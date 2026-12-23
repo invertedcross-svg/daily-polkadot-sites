@@ -48,7 +48,7 @@ export function shelfScreen(shop: Shop, sky: Sky, go: (to: string) => void): Scr
     tools.querySelector(".up")?.classList.toggle("go", s.net === "ready" && on.length === 0);
     if (on.length === 0) {
       put(list, h("li.none", {}, s.net === "ready"
-        ? [h("p.pitch", {}, "One crossword at a time. The top half is free. The rest is paid straight to whoever made it."), h("p", {}, "Yours would be the first.")]
+        ? [h("p.pitch", {}, "One crossword at a time, its top half free. The rest is paid straight to whoever made it."), h("p", {}, "Yours would be the first.")]
         : h("p", {}, s.net === "looking" ? "Fetching the puzzles." : [art("warn"), h("b", {}, "The network isn’t answering.")]),
         s.net === "offline" && h("button.go", { "data-does": "again", onclick: () => void shop.look() }, "Try again")));
     } else put(list, s.net === "offline" && h("li.none.line", {}, h("p", {}, art("warn"), h("span", {}, h("b", {}, "No network."), " Saved puzzles still open.")), h("button", { "data-does": "again", onclick: () => void shop.look() }, "Try again")), ...on.map(row));

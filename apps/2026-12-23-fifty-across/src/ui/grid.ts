@@ -47,9 +47,15 @@ export function gridRows(b: Board, from: number, to: number, label: string, onTa
 
 /** Scrolls a list so that a row is near its middle and the row at the top is whole. */
 export function scrollToRow(list: HTMLElement, row: HTMLElement): void {
-  const want = row.offsetTop - list.clientHeight / 2;
-  const top = [...list.querySelectorAll<HTMLElement>("li")].find((x) => x.offsetTop >= want);
-  list.scrollTop = want <= 0 || !top ? 0 : top.offsetTop - (list.querySelector("h3") ? 34 : 2);
+  list.style.paddingBottom = "";
+  const under = list.querySelector("h3") ? 34 : 2;
+  const end = list.scrollHeight - list.clientHeight;
+  const want = Math.min(row.offsetTop - list.clientHeight / 2, end);
+  const top = [...list.querySelectorAll<HTMLElement>("li")].find((x) => x.offsetTop - under >= want);
+  const to = want <= 0 || !top ? 0 : top.offsetTop - under;
+  // At the very end of a list, a little room below keeps the top row whole.
+  if (to > end) list.style.paddingBottom = `${parseFloat(getComputedStyle(list).paddingBottom) + to - end}px`;
+  list.scrollTop = to;
 }
 
 /** The clues as two lists. A locked one shows its number and how long its answer is. */

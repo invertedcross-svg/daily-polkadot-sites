@@ -22,6 +22,7 @@ button, .button { min-height: 44px; padding: 0 14px; background: var(--metal); b
 button:active:not(:disabled), .button:active { box-shadow: var(--sunk); translate: 2px 2px; }
 button:disabled { box-shadow: none; outline: 2px dashed var(--shade); outline-offset: -2px; color: var(--soft); cursor: default; }
 .go { background: var(--signal); color: #fff; box-shadow: var(--raised-green); }
+.go svg { color: var(--ink); }
 .go:active:not(:disabled) { box-shadow: var(--sunk-green); }
 button.go:disabled { background: var(--metal); color: var(--soft); box-shadow: none; }
 .go:focus-visible { outline-color: #fff; }
@@ -66,7 +67,7 @@ button.go:disabled { background: var(--metal); color: var(--soft); box-shadow: n
 .bar2 { display: grid; grid-template-columns: 44px 1fr 44px; align-items: stretch; margin-bottom: 4px; gap: 2px; }
 .bar2 button { padding: 0; display: grid; place-items: center; }
 .clue { display: flex; align-items: center; min-height: 48px; padding: 4px 8px; background: #fff; box-shadow: var(--well); line-height: 1.2; }
-.done .bar2 button { visibility: hidden; }
+.done .bar2 button { display: none; }
 .lists { display: none; }
 
 /* The gap, where the morning shows */
@@ -112,9 +113,10 @@ dialog p, .alone p { text-wrap: balance; }
 form { display: grid; gap: 10px; }
 input { min-height: 44px; border: 0; padding: 0 10px; background: #fff; box-shadow: var(--well); min-width: 0; width: 100%; }
 .names { max-height: 55dvh; overflow: auto; background: #fff; box-shadow: var(--well); }
-.names li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto 5.6em; align-items: baseline; gap: 0 8px; padding: 8px 10px; border-bottom: 1px solid var(--shade); }
+.names li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; align-items: baseline; gap: 0 8px; padding: 8px 10px; border-bottom: 1px solid var(--shade); }
 .names i { font-style: normal; text-align: right; }
 .names span { text-align: right; }
+.names small { grid-area: 2 / 2; }
 .names li.me { background: var(--sun); }
 
 /* A message with nothing else on the screen */

@@ -121,7 +121,7 @@ function confirmDialog(shop: Shop, n: NewPuzzle, go: (to: string) => void) {
   const rows = h("dl.rows", {},
     row("To you", `${money(n.price - (n.helper?.share ?? 0n))} a sale`, true),
     n.helper && row(h("span", {}, "To ", data(first(n.helper.name))), money(n.helper.share)));
-  const small = h("p", {}, "There’s no fee. The price and the clues can’t be changed later. New people can open it for about two weeks, until you put it back. Whoever paid keeps it.");
+  const small = h("p", {}, "The price and the clues can’t be changed later. New people can open it for about two weeks, until you put it back.");
   const d = dialog("put-up", ["Put up ", data(n.puzzle.title)], `Put up ${n.puzzle.title}`, () => { stop(); shop.putting.set(() => ({ at: "idle" })); }, rows, small, say, body);
   function show() {
     const s = shop.putting.get();
