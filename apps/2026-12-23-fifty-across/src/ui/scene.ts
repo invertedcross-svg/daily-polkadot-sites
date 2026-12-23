@@ -50,8 +50,9 @@ export function paint({ width: w, height: h, horizon, sunX, sunY, house = true }
   if (house) for (let k = 0; k < 4; k++) { // behind windows only their ends would show
     const cy = Math.floor(horizon * (0.34 + 0.15 * k)), cx = Math.floor(w * hash(k + 40)), half = 26 + Math.floor(hash(k + 50) * 34);
     for (let x = -half; x <= half; x++) {
-      const thick = Math.round((1 - (x / half) ** 2) * (4 + hash(k + 60) * 4) * (0.7 + 0.3 * Math.sin(x / 7 + k * 2)) + 0.3);
-      for (let y = 0; y < thick; y++) { const at = Math.min(h - 1, cy + y) * w + (((cx + x) % w) + w) % w; px[at] = Math.min(8, px[at]! + (y >= thick - 1 ? 2 : dither(0.75, x, cy + y))); }
+      const t = x / half, lump = Math.max(Math.sqrt(Math.max(0, 1 - ((t + 0.3) / 0.45) ** 2)), 0.72 * Math.sqrt(Math.max(0, 1 - ((t - 0.35) / 0.5) ** 2)), 0.3 * (1 - t * t));
+      const thick = Math.round(lump * (6 + hash(k + 60) * 4));
+      for (let y = 0; y < thick; y++) { const at = Math.max(0, cy - y) * w + (((cx + x) % w) + w) % w; px[at] = Math.min(8, px[at]! + (y >= thick - 1 ? 2 : dither(1.7 - y / 6, x, cy + y))); }
     }
   }
   // the sun

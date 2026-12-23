@@ -98,10 +98,11 @@ export function putUpScreen(shop: Shop, sky: Sky, go: (to: string) => void): Scr
 function preview(n: NewPuzzle | null): HTMLElement {
   const rows = n?.puzzle.rows ?? [".......", ".......", ".......", ".......", ".......", ".......", "......."], cut = n?.cut ?? 3;
   const shape = shapeOf(rows), w = shape[0]!.length, answers = answersOf(shape);
-  const on = new Set(n ? answers.filter((a) => runsOn(a, w, cut)).flatMap((a) => a.cells) : []);
+  // One answer in hand that runs on into the locked half, as a solver finds it.
+  const on = new Set(n ? answers.find((a) => runsOn(a, w, cut))?.cells : []), numbers = new Map(n ? answers.map((a) => [a.cells[0]!, a.n]) : []);
   const part = (from: number, to: number) => h("div.grid", { style: `--w:${w}`, "aria-hidden": "true" }, ...shape.slice(from, to).flatMap((r, y) => [...r].map((c, x) => {
     const i = (from + y) * w + x;
-    return c === "#" ? h("i.black") : h(`span.cell${from + y >= cut ? ".locked" : ""}${on.has(i) ? ".lit" : ""}` as "span.cell", {});
+    return c === "#" ? h("i.black") : h(`span.cell${from + y >= cut ? ".locked" : ""}${on.has(i) ? ".lit" : ""}` as "span.cell", { "data-n": numbers.get(i) });
   })));
   const clues = n ? Object.keys(frontOf(n.puzzle, cut).clues).length : 0;
   return h("div.preview", { style: `--w:${w};--rows:${rows.length}` },

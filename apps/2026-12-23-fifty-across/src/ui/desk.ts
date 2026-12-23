@@ -65,7 +65,8 @@ export function deskScreen(shop: Shop, sky: Sky, go: (to: string) => void): Scre
   }
   const stop = shop.state.subscribe(draw);
   draw();
-  sky.set(0.9, { x: innerWidth * 0.82, y: innerHeight * 0.8 });
+  sky.set(0.9, { x: innerWidth * 1.2, // behind windows the sun would show as a yellow slice
+    y: innerHeight * 0.8 });
   return { el, stop };
 }
 

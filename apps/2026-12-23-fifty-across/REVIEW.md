@@ -1,6 +1,6 @@
 # Fifty Across: review
 
-SCORES
+The reviewers' replies are in `reviews/`, unedited. Design passed in round 2 (idea 5, layout 4, typography 4, color 4, imagery 4, motion 4, consistency 5, economy 4, distinct 5, finish 4) after failing round 1 on motion and finish, 3 each. Product passed in round 1, 4 on every line, and "needs in-app proof". Small fixes after round 2 were not judged again.
 
 ## Promises and their tests
 
@@ -21,7 +21,7 @@ Every screen ran on the sample in a browser. Not run in the app: signing in, pay
 
 ## Weak spots
 
-REVIEWERS
+What the reviewers would fix first: money can't be added from here when an account is short, "Solve by chat" only gives directions, and the live shelf has one puzzle.
 
 - The lock is a shop door, not a safe: someone who digs in the contract's storage can read a key without paying, and a buyer can pass answers on.
 - The finishers' list shows who holds the finished grid, not who solved it.
