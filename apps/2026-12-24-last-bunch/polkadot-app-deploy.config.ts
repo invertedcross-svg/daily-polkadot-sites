@@ -6,7 +6,7 @@ export default {
   description: "One falling price for the last bunches on a market stall. Everyone who says yes pays the last price.",
   icon: { path: "./icon.png", format: "png" },
   executables: [
-    { kind: "app", path: "./dist", appVersion: [1, 0, 9] },
-    { kind: "worker", path: "./dist-worker", appVersion: [1, 0, 9], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
+    { kind: "app", path: "./dist", appVersion: [1, 0, 10] },
+    { kind: "worker", path: "./dist-worker", appVersion: [1, 0, 10], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
   ],
 };

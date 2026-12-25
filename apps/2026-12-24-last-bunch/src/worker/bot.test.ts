@@ -290,7 +290,7 @@ test("a message that could not be posted is tried again", async () => {
 test("a new sale by someone never bought from says nothing", async () => {
   const p = phone("empty", {}, "Nora", []);
   p.contract.clock = NEXT_WEEK;
-  p.contract.as(WREN).run(openCall(saturday(NEXT_WEEK, 9))).as(PEOPLE.newcomer);
+  p.contract.as(WREN).run(openCall(saturday(NEXT_WEEK, 9))).as(PEOPLE.sam);
   const bot = await p.make();
   await bot.tick();
   assert.equal(p.said.length, 0);

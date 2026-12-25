@@ -30,7 +30,7 @@ export class Home {
     this.visit = visit;
     const wide = matchMedia("(min-width: 900px)").matches;
     this.clay.edge = wide ? 40 : 16;
-    this.clay.least = 1.64;
+    this.clay.least = wide ? 0 : 1.64;
     this.clay.onPlace = ({ x, y, w: width }) => { for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", width]] as const) this.el.style.setProperty(k, `${v}px`); };
     this.clay.el.onclick = () => this.entry.click();
     this.slab = h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: open }, "Open your stall");

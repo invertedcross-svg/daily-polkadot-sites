@@ -13,7 +13,7 @@ export const PEOPLE = {
   wren: who(1), nora: who(2), theo: who(3), ana: who(4), joss: who(5), marguerite: who(6),
   bea: who(7), idris: who(8), hollis: who(9), june: who(10), omar: who(11), pilar: who(12), kit: who(13), wendell: who(14),
   /** Someone who walks past when it is over, and someone who opens the app for the first time. */
-  passer: who(15), newcomer: who(16),
+  ruth: who(15), sam: who(16),
 } as const;
 
 /** Saturday, December 19, 2026, 1:00 pm in Los Angeles. */
@@ -86,12 +86,12 @@ export const sample: Scenario<Market, Signal, Stage> = {
     served: { as: PEOPLE.nora, play: (c) => { toStop(c); at(c, 41, 0, PEOPLE.theo, collectCall(1)); at(c, 43, 20, PEOPLE.ana, collectCall(1)); until(c, 45); } },
     /** The next send is turned down in the app. */
     refused: { as: PEOPLE.nora, play: (c) => { toHalfPast(c); c.failNext = new ChainError({ code: "declined" }); } },
-    "gone-closed": { as: PEOPLE.passer, play: toStop },
+    "gone-closed": { as: PEOPLE.ruth, play: toStop },
     /** Rain at ten to two. */
     off: { as: PEOPLE.nora, play: (c) => { toHalfPast(c); at(c, 26, 50, PEOPLE.nora, yes("Nora")); at(c, 29, 0, PEOPLE.wren, callOffCall(1)); until(c, 29, 30); } },
-    "off-missed": { as: PEOPLE.passer, play: (c) => { toHalfPast(c); at(c, 29, 0, PEOPLE.wren, callOffCall(1)); until(c, 29, 30); } },
-    home: { as: PEOPLE.newcomer, play: toHalfPast },
-    empty: { as: PEOPLE.newcomer, play: () => undefined },
+    "off-missed": { as: PEOPLE.ruth, play: (c) => { toHalfPast(c); at(c, 29, 0, PEOPLE.wren, callOffCall(1)); until(c, 29, 30); } },
+    home: { as: PEOPLE.sam, play: toHalfPast },
+    empty: { as: PEOPLE.sam, play: () => undefined },
     stall: { as: PEOPLE.wren, play: toHalfPast },
     "stall-stopped": { as: PEOPLE.wren, play: toStop },
     /** 2:35. One buyer never came. */
