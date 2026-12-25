@@ -27,7 +27,7 @@ test("finds this contract's events and skips everything else", () => {
 
 test("every call and view of the fake exists in the ABI, with as many arguments", () => {
   const inputs = new Map(ABI.flatMap((x) => (x.type === "function" ? [[x.name, x.inputs.length] as const] : [])));
-  const terms = { stall: "a", what: "b", count: 1, from: 2n, floor: 1n, step: 1n, every: 60, closesAt: 9, collectBy: 9 };
+  const terms = { stall: "a", place: "c", what: "b", count: 1, from: 2n, floor: 1n, step: 1n, every: 60, closesAt: 9, collectBy: 9 };
   for (const c of [openCall(terms), yesCall(new FakeContract(rules, 0), 1, 2n, "A"), byHandCall(1), callOffCall(1), collectCall(1), nobodyCall(1), settleCall(1), withdrawCall()]) assert.equal(inputs.get(c.fn), c.args.length, c.fn);
   for (const fn of [...Object.keys(rules.calls), ...Object.keys(rules.views)]) assert.ok(inputs.has(fn), fn);
 });

@@ -3,6 +3,8 @@
 
 export interface Terms {
   stall: string;
+  /** Where it stands, in the grower's words. */
+  place: string;
   what: string;
   count: number;
   /** The price starts here, loses `step` every `every` seconds, and never goes under `floor`. */
@@ -25,6 +27,8 @@ export interface Sale extends Terms {
   /** When the last bunch went. 0 while there are bunches left. */
   stoppedAt: number;
   lastPrice: bigint;
+  /** When a buyer last said they had their flowers. 0 before the first. */
+  handedAt: number;
   /** Bunches sold for coins at the stall. */
   byHand: number;
   collected: number;
@@ -37,13 +41,15 @@ export interface Sale extends Terms {
 /** The contract's refusals, by its own error names. */
 export type No =
   | "BadWords" | "BadCount" | "BadPrice" | "BadTimes" | "NotYours" | "OwnStall" | "NotRunning" | "StillFalling" | "OneEach"
-  | "PriceMoved" | "NotThatMany" | "NoYes" | "AlreadyDone" | "TooLate" | "TooEarly" | "NothingToSettle";
+  | "PriceMoved" | "NotThatMany" | "NoYes" | "AlreadyDone" | "TooLate" | "TooEarly" | "SomebodyThere" | "NothingToSettle";
 /** A move's outcome: the sale after it and the CASH it hands out, or the name of the refusal. */
 export type Moved = { sale: Sale; pays: readonly { to: string; amount: bigint }[] } | No;
 
 const HALF_DAY = 12 * 3600;
 export const MOST_BUNCHES = 60;
-export const [STALL_BYTES, WHAT_BYTES, NAME_BYTES] = [40, 60, 24];
+export const [STALL_BYTES, PLACE_BYTES, WHAT_BYTES, NAME_BYTES] = [40, 48, 60, 24];
+/** One hand-over is the sign that the grower is there, for this long. */
+export const THERE = 900;
 export const bytes = (text: string) => new TextEncoder().encode(text).length;
 const fits = (text: string, max: number) => { const n = bytes(text); return n > 0 && n <= max; };
 
@@ -95,12 +101,12 @@ export const canSettle = (s: Sale, now: number) => (s.off || now > s.collectBy) 
 // ---------------------------------------------------------------- the moves
 
 export function open(t: Terms, id: number, grower: string, now: number): Sale | No {
-  if (!fits(t.stall, STALL_BYTES) || !fits(t.what, WHAT_BYTES)) return "BadWords";
+  if (!fits(t.stall, STALL_BYTES) || !fits(t.place, PLACE_BYTES) || !fits(t.what, WHAT_BYTES)) return "BadWords";
   if (t.count < 1 || t.count > MOST_BUNCHES) return "BadCount";
   if (t.floor <= 0n || t.from < t.floor || t.step <= 0n) return "BadPrice";
   if (t.every < 60 || t.closesAt <= now || t.closesAt > now + HALF_DAY) return "BadTimes";
   if (t.collectBy < t.closesAt || t.collectBy > t.closesAt + HALF_DAY) return "BadTimes";
-  return { ...t, id, grower, openedAt: now, stoppedAt: 0, lastPrice: 0n, byHand: 0, collected: 0, settled: 0, off: false, yeses: [] };
+  return { ...t, id, grower, openedAt: now, stoppedAt: 0, handedAt: 0, lastPrice: 0n, byHand: 0, collected: 0, settled: 0, off: false, yeses: [] };
 }
 
 const stopIfEmpty = (s: Sale, now: number): Sale => (left(s) === 0 ? { ...s, stoppedAt: now, lastPrice: priceAt(s, now) } : s);
@@ -143,14 +149,15 @@ export function collect(s: Sale, who: string, now: number): Moved {
   const c = claim(s, who, now, "collected");
   if (typeof c === "string") return c;
   const last = lastPrice(s);
-  return { sale: { ...c.sale, collected: s.collected + 1 }, pays: [{ to: s.grower, amount: last }, { to: who, amount: c.yes.paid - last }] };
+  return { sale: { ...c.sale, collected: s.collected + 1, handedAt: now }, pays: [{ to: s.grower, amount: last }, { to: who, amount: c.yes.paid - last }] };
 }
 
-/** "Nobody was at the stall": everything back, and this account can never say yes there again. */
+/** "Nobody was at the stall": everything back, and this account can never say yes there again. Not while others are being served. */
 export function nobodyThere(s: Sale, who: string, now: number): Moved {
   const c = claim(s, who, now, "returned");
   if (typeof c === "string") return c;
   if (now > s.collectBy) return "TooLate";
+  if (now < s.handedAt + THERE) return "SomebodyThere";
   return { sale: c.sale, pays: [{ to: who, amount: c.yes.paid }] };
 }
 

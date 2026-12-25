@@ -46,8 +46,8 @@ const CLAIMS: readonly Claim[] = ["waiting", "collected", "returned"];
 export async function readSale(c: Contract, id: number): Promise<Sale> {
   const [v, list] = await Promise.all([c.read<SaleView>("sale", [BigInt(id)]), c.read<YesView[]>("yeses", [BigInt(id), 0n, BigInt(sale.MOST_BUNCHES)])]);
   return {
-    id, grower: v.grower.toLowerCase(), stall: v.stall, what: v.what, count: v.count, from: v.from, floor: v.floor, step: v.step,
-    every: v.every, closesAt: v.closesAt, collectBy: v.collectBy, openedAt: v.openedAt, stoppedAt: v.stoppedAt, lastPrice: v.lastPrice,
+    id, grower: v.grower.toLowerCase(), stall: v.stall, place: v.place, what: v.what, count: v.count, from: v.from, floor: v.floor, step: v.step,
+    every: v.every, closesAt: v.closesAt, collectBy: v.collectBy, openedAt: v.openedAt, stoppedAt: v.stoppedAt, handedAt: v.handedAt, lastPrice: v.lastPrice,
     byHand: v.byHand, collected: v.collected, settled: v.settled, off: v.off,
     yeses: list.map((y): Yes => ({ who: y.who.toLowerCase(), paid: y.paid, at: y.at, state: CLAIMS[y.state] ?? "waiting", name: y.name })),
   };

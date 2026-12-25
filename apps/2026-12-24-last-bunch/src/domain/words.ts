@@ -54,6 +54,7 @@ const refusals: Record<string, string> = {
   AlreadyDone: "That’s already done.",
   TooLate: "Collecting is over for this sale.",
   TooEarly: "Collecting isn’t over yet.",
+  SomebodyThere: "Someone was just served, so the stall is there. Refunds open 15 minutes after the last one.",
   NotThatMany: "There aren’t that many left.",
   NothingToSettle: "Everyone has been paid.",
   NoCash: "There isn’t enough test CASH. Your money never moved.",

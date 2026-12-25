@@ -107,7 +107,7 @@ contract LastBunchTest is Test {
 
     /// Wren's Saturday: from $12.00, 50 cents every 3 minutes, never under $4.00, closes at 2, collect by 2:30.
     function _terms(uint16 count) private pure returns (LastBunch.Terms memory) {
-        return LastBunch.Terms("Halloran Flowers", "Paperwhites and eucalyptus", count, 12e6, 4e6, 5e5, 180, ONE + 3600, ONE + 5400);
+        return LastBunch.Terms("Halloran Flowers", "Alder Street market", "Paperwhites and eucalyptus", count, 12e6, 4e6, 5e5, 180, ONE + 3600, ONE + 5400);
     }
 
     function _open(uint16 count) private returns (uint256) {
@@ -370,6 +370,25 @@ contract LastBunchTest is Test {
         vm.prank(theo);
         uint256 other = market.open(_terms(5));
         _yes(other, nora);
+    }
+
+    function test_a_refund_waits_while_others_are_collecting() public {
+        uint256 id = _open(3);
+        _yes(id, nora);
+        _yes(id, theo);
+        _yes(id, ana);
+        vm.warp(ONE + 41 minutes);
+        vm.prank(theo);
+        market.collect(id);
+        vm.startPrank(nora);
+        vm.warp(ONE + 56 minutes - 1);
+        vm.expectRevert(abi.encodeWithSelector(LastBunch.SomebodyThere.selector, uint40(ONE + 41 minutes)));
+        market.nobodyThere(id);
+        // a quarter of an hour with nobody served, and the money is Nora's to take
+        vm.warp(ONE + 56 minutes);
+        market.nobodyThere(id);
+        vm.stopPrank();
+        assertEq(cash.balanceOf(nora), 100e6);
     }
 
     function test_nobody_there_ends_with_collecting() public {

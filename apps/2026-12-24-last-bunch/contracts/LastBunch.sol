@@ -9,7 +9,8 @@ pragma solidity ^0.8.28;
 // - soldByHand: the grower, while it runs. Takes bunches sold for coins off the count.
 // - collect: a buyer, once the price has stopped. Pays the grower the last price, returns the rest.
 // - nobodyThere: a buyer, between the stop and the end of collecting. Full refund; that account can
-//   never say yes at that grower's stall again.
+//   never say yes at that grower's stall again. Refused while others are collecting: somebody who got
+//   their flowers in the last 15 minutes is the sign that the stall is there.
 // - callOff: the grower, until the first bunch is collected. Everybody gets everything back.
 // - settle: anyone. After a call-off it pays refunds. After collecting has ended it pays what is left:
 //   the last price to the grower, the difference to each buyer. A few claims at a time.
@@ -29,6 +30,7 @@ contract LastBunch {
 
     struct Terms {
         string stall;
+        string place;
         string what;
         uint16 count;
         uint64 from;
@@ -43,6 +45,7 @@ contract LastBunch {
         address grower;
         uint40 openedAt;
         uint40 stoppedAt;
+        uint40 handedAt;
         uint16 byHand;
         uint16 settled;
         uint16 collected;
@@ -61,6 +64,8 @@ contract LastBunch {
 
     uint256 public constant MOST_BUNCHES = 60;
     uint256 public constant LONGEST = 12 hours;
+    /// How long one hand-over counts as the sign that the grower is at the stall.
+    uint256 public constant THERE = 15 minutes;
 
     /// Passed in, so tests can use a mock token. On Paseo: 0x02faf21d00000000000000000000000001200000.
     ICash public immutable cash;
@@ -105,6 +110,7 @@ contract LastBunch {
     error AlreadyDone();
     error TooLate();
     error TooEarly();
+    error SomebodyThere(uint40 handedAt);
     error NothingToSettle();
     error NoCash();
     error NothingOwed();
@@ -117,7 +123,7 @@ contract LastBunch {
     // ------------------------------------------------------------ the grower
 
     function open(Terms calldata t) external returns (uint256 id) {
-        if (!_fits(t.stall, 40) || !_fits(t.what, 60)) revert BadWords();
+        if (!_fits(t.stall, 40) || !_fits(t.place, 48) || !_fits(t.what, 60)) revert BadWords();
         if (t.count == 0 || t.count > MOST_BUNCHES) revert BadCount();
         if (t.floor == 0 || t.from < t.floor || t.step == 0) revert BadPrice();
         if (t.every < 60 || t.closesAt <= block.timestamp || t.closesAt > block.timestamp + LONGEST) revert BadTimes();
@@ -176,6 +182,7 @@ contract LastBunch {
         uint64 last = _lastPrice(s);
         y.state = Claim.Collected;
         s.collected += 1;
+        s.handedAt = uint40(block.timestamp);
         emit Collected(id, msg.sender, last, y.paid - last);
         _pay(s.grower, last);
         _pay(msg.sender, y.paid - last);
@@ -184,6 +191,7 @@ contract LastBunch {
     function nobodyThere(uint256 id) external {
         (Sale storage s, Yes storage y) = _waiting(id);
         if (block.timestamp > s.terms.collectBy) revert TooLate();
+        if (block.timestamp < s.handedAt + THERE) revert SomebodyThere(s.handedAt);
         y.state = Claim.Returned;
         parted[s.grower][msg.sender] = true;
         nobodyCount[s.grower] += 1;
@@ -228,6 +236,7 @@ contract LastBunch {
         uint256 id;
         address grower;
         string stall;
+        string place;
         string what;
         uint16 count;
         uint16 left;
@@ -243,6 +252,7 @@ contract LastBunch {
         uint40 closesAt;
         uint40 collectBy;
         uint40 stoppedAt;
+        uint40 handedAt;
         uint64 lastPrice;
         bool off;
     }
@@ -253,6 +263,7 @@ contract LastBunch {
         v.id = id;
         v.grower = s.grower;
         v.stall = t.stall;
+        v.place = t.place;
         v.what = t.what;
         v.count = t.count;
         v.left = _left(id, s);
@@ -268,6 +279,7 @@ contract LastBunch {
         v.closesAt = t.closesAt;
         v.collectBy = t.collectBy;
         v.stoppedAt = s.stoppedAt;
+        v.handedAt = s.handedAt;
         v.lastPrice = s.lastPrice;
         v.off = s.off;
     }

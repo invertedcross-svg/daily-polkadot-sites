@@ -16,7 +16,7 @@ export default async function smoke({ read, send, deployer, assetAt, assetBalanc
 
   await send("approve", [address, 3n], alice, 0n, cash);
   const now = Math.floor(Date.now() / 1000);
-  await send("open", [{ stall: "Smoke test", what: "Two bunches", count: 2, from: 3n, floor: 1n, step: 1n, every: 60, closesAt: now + 1200, collectBy: now + 1800 }], bob);
+  await send("open", [{ stall: "Smoke test", place: "Paseo", what: "Two bunches", count: 2, from: 3n, floor: 1n, step: 1n, every: 60, closesAt: now + 1200, collectBy: now + 1800 }], bob);
   const id = await read("saleCount");
   await send("yes", [id, 3n, "Alice"], alice);
   const [mine] = await read("yeses", [id, 0n, 1n]);

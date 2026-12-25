@@ -8,7 +8,7 @@ import type { Moved, Sale, Terms } from "./sale.ts";
 const ONE = 1_797_714_000; // Wren's Saturday, 1:00 pm
 const at = (min: number) => ONE + min * 60;
 const usd = (n: number) => BigInt(Math.round(n * 100)) * (UNIT / 100n);
-const terms: Terms = { stall: "Halloran Flowers", what: "Paperwhites", count: 14, from: usd(12), floor: usd(4), step: usd(0.5), every: 180, closesAt: at(60), collectBy: at(90) };
+const terms: Terms = { stall: "Halloran Flowers", place: "Alder Street market", what: "Paperwhites", count: 14, from: usd(12), floor: usd(4), step: usd(0.5), every: 180, closesAt: at(60), collectBy: at(90) };
 const ok = <T>(x: T | string): T => { assert.notEqual(typeof x, "string", String(x)); return x as T; };
 const wren = (over: Partial<Terms> = {}) => ok<Sale>(sale.open({ ...terms, ...over }, 1, "wren", ONE));
 const yes = (s: Sale, who: string, min: number) => ok(sale.sayYes(s, who, usd(12), who, at(min))).sale;
@@ -41,6 +41,15 @@ test("the last bunch stops the price, and everybody pays it", () => {
   assert.deepEqual(sale.takings((paid as Exclude<Moved, string>).sale), { got: usd(6.5), coming: usd(13), byHandFrom: 0 });
 });
 
+test("a refund waits a quarter of an hour after anyone was served", () => {
+  let s = wren({ count: 2 });
+  s = yes(s, "nora", 24);
+  s = yes(s, "theo", 27);
+  s = (ok(sale.collect(s, "theo", at(41))) as Exclude<Moved, string>).sale;
+  assert.equal(sale.nobodyThere(s, "nora", at(55.9)), "SomebodyThere");
+  assert.deepEqual((ok(sale.nobodyThere(s, "nora", at(56))) as Exclude<Moved, string>).pays, [{ to: "nora", amount: usd(8) }]);
+});
+
 test("a move out of turn is refused by name", () => {
   const s = yes(wren({ count: 2 }), "nora", 0);
   const said = (x: unknown) => (typeof x === "string" ? x : "done");
@@ -55,7 +64,7 @@ test("a move out of turn is refused by name", () => {
   assert.equal(said(sale.sellByHand(s, "nora", 1, at(1))), "NotYours");
   assert.equal(said(sale.settle(s, 60, at(90))), "TooEarly");
   assert.equal(said(sale.callOff(s, "wren", at(91))), "TooLate");
-  for (const bad of [{ count: 0 }, { count: 61 }, { floor: 0n }, { from: usd(3) }, { step: 0n }, { every: 59 }, { closesAt: ONE }, { collectBy: at(59) }, { stall: "" }]) assert.equal(typeof sale.open({ ...terms, ...bad }, 1, "wren", ONE), "string");
+  for (const bad of [{ count: 0 }, { count: 61 }, { floor: 0n }, { from: usd(3) }, { step: 0n }, { every: 59 }, { closesAt: ONE }, { collectBy: at(59) }, { stall: "" }, { place: "" }]) assert.equal(typeof sale.open({ ...terms, ...bad }, 1, "wren", ONE), "string");
 });
 
 test("calling it off gives everybody everything back", () => {

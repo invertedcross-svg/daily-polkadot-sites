@@ -21,7 +21,7 @@ export const ONE = 1_797_714_000;
 export const NEXT_WEEK = ONE + 7 * 86_400;
 const cents = (n: number) => BigInt(n) * (UNIT / 100n);
 export const saturday = (opens: number, count: number): Terms => ({
-  stall: "Halloran Flowers", what: "Paperwhites and eucalyptus", count,
+  stall: "Halloran Flowers", place: "Alder Street market", what: "Paperwhites and eucalyptus", count,
   from: cents(1200), floor: cents(400), step: cents(50), every: 180, closesAt: opens + 3600, collectBy: opens + 5400,
 });
 
@@ -69,7 +69,7 @@ function toTheEnd(c: C) {
 
 export const STAGES = [
   "start", "in", "stopped", "refused", "gone-closed", "off", "home", "empty",
-  "stall", "stall-stopped", "stall-end", "again", "next",
+  "stall", "stall-stopped", "stall-end", "stall-short", "again", "next",
 ] as const;
 export type Stage = (typeof STAGES)[number];
 
@@ -93,6 +93,8 @@ export const sample: Scenario<Market, Signal, Stage> = {
     "stall-stopped": { as: PEOPLE.wren, play: toStop },
     /** 2:35. One buyer never came. */
     "stall-end": { as: PEOPLE.wren, play: toTheEnd },
+    /** A slower Saturday: two o'clock comes with three bunches still on the table. */
+    "stall-short": { as: PEOPLE.wren, play: (c) => { toHalfPast(c); at(c, 26, 50, PEOPLE.nora, yes("Nora")); at(c, 44, 5, PEOPLE.theo, yes("Theo")); until(c, 60, 20); } },
     /** Next Saturday, one o'clock: Wren opens again. */
     again: { as: PEOPLE.wren, play: (c) => { toTheEnd(c); c.clock = NEXT_WEEK; } },
     /** Next Saturday, two past one, on Nora's phone. */
@@ -114,7 +116,7 @@ export const sample: Scenario<Market, Signal, Stage> = {
 export const FIRST: Record<Stage, { at: "home" } | { at: "stall"; id: number } | { at: "open" }> = {
   start: { at: "stall", id: 1 }, in: { at: "stall", id: 1 }, stopped: { at: "stall", id: 1 }, refused: { at: "stall", id: 1 },
   "gone-closed": { at: "stall", id: 1 }, off: { at: "stall", id: 1 }, home: { at: "home" }, empty: { at: "home" },
-  stall: { at: "stall", id: 1 }, "stall-stopped": { at: "stall", id: 1 }, "stall-end": { at: "stall", id: 1 }, again: { at: "open" }, next: { at: "stall", id: 2 },
+  stall: { at: "stall", id: 1 }, "stall-stopped": { at: "stall", id: 1 }, "stall-end": { at: "stall", id: 1 }, "stall-short": { at: "stall", id: 1 }, again: { at: "open" }, next: { at: "stall", id: 2 },
 };
 
 /** The stage in "#demo=<stage>", the first one for "#demo", or null for any other hash. */
