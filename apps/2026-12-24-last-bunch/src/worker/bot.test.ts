@@ -110,7 +110,7 @@ test("collecting, or finding nobody there, can be done from the chat", async () 
   const other = await q.make();
   await other.tick();
   await other.onText(ROOM, "2");
-  assert.match(q.last()?.text ?? "", /closed to you/);
+  assert.match(q.last()?.text ?? "", /can’t buy from/);
   await other.onText(ROOM, "1");
   assert.equal(yesOf(await readSale(q.contract, 1), NORA)?.state, "returned");
 });
@@ -129,7 +129,7 @@ test("the grower takes bunches off, hears each yes, and is paid out at the end",
   const p = phone("stall", {}, "Wren", []);
   const bot = await p.make();
   await bot.tick();
-  await bot.onText(ROOM, "Sold one for coins");
+  await bot.onText(ROOM, "Sold one in person");
   await bot.onText(ROOM, "1");
   assert.equal((await readSale(p.contract, 1)).byHand, 2);
   p.rest();
@@ -182,7 +182,7 @@ test("news waits while a question is open, so a typed 1 still means yes", async 
   const p = phone("stall", {}, "Wren", []);
   const bot = await p.make();
   await bot.tick();
-  await bot.onText(ROOM, "Sold one for coins");
+  await bot.onText(ROOM, "Sold one in person");
   p.contract.advance(44).as(REST[0].by).run(REST[0].call).as(WREN);
   await bot.tick();
   assert.deepEqual(p.last()?.options, ["confirm:yes", "confirm:no"]);

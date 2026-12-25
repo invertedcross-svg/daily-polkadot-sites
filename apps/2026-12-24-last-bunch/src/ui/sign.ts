@@ -25,5 +25,5 @@ export function signScreen(s: Sale, back: () => void): HTMLElement {
   return h("main", { class: "sign" },
     h("header", { class: "top" }, h("h1", { data: true }, s.stall), h("button", { class: "quiet", type: "button", "data-key": "back", onclick: back }, "Back")),
     h("p", { class: "count" }, "Scan for the price now"), h("div", { class: "code" }, svg),
-    h("div", { class: "under" }, copy, shown, h("p", { class: "line" }, "Print it once. It always opens your newest sale.")));
+    h("div", { class: "under" }, copy, shown, h("p", { class: "line" }, "It always opens your newest sale.")));
 }

@@ -55,6 +55,8 @@ button.number:focus-visible { outline-offset: -6px; }
 
 .slab { display: grid; place-items: center; min-height: 60px; padding: 10px 18px; border-radius: var(--round); font: 700 var(--size-head)/1.1 var(--big); letter-spacing: -0.01em; text-align: center; text-wrap: balance; width: 100%; transition: transform var(--settle) var(--spring); }
 .price .slab { width: calc(100% - 2 * var(--edge)); margin: 0 var(--edge); }
+.said { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 0 var(--edge); font: 700 var(--size-head)/1.1 var(--big); letter-spacing: -0.01em; }
+.said img { width: 52px; height: 52px; margin: 0 -4px 0 -10px; }
 .slab:active, button.number:active .slab { transform: scaleY(0.88); transition-duration: var(--press); }
 .coral { background: var(--coral); }
 .yolk { background: var(--yolk); }
@@ -140,7 +142,8 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
   .stall > :not(.price) { grid-column: 2; }
   .stall .price .slab { margin-right: 0; width: calc(100% - var(--edge)); }
   /* the button stands at the number's shoulder, under the cents */
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="selling"], [data-part="missed"], .opening) .price .slab { position: absolute; left: var(--sx); top: calc(var(--sy) + 48px); width: max(260px, calc(var(--sw) - 20px)); margin: 0; }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="selling"], [data-part="missed"], .opening) .price :is(.slab, .said) { position: absolute; left: var(--sx); top: calc(var(--sy) + 48px); width: max(260px, calc(var(--sw) - 20px)); margin: 0; }
+  .stall .price .said { padding: 0; }
   .stall.opening .price .slab { top: calc(var(--sy) + 84px); }
   .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"]) .under { grid-column: 1; grid-row: 1 / -1; align-self: start; margin: calc(var(--sy) + 126px) 0 0 calc(var(--sx) - var(--edge)); }
   /* and the flowers get the room beside it, four and three in turn */

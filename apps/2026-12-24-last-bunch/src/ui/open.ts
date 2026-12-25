@@ -3,7 +3,7 @@
 import { openCall } from "../chain/market.ts";
 import { UNIT } from "../domain/cash.ts";
 import { bytes, fallFor, MOST_BUNCHES, priceAt, STALL_BYTES, WHAT_BYTES, type Sale, type Terms } from "../domain/sale.ts";
-import { clock, step, usd } from "../domain/words.ts";
+import { bunches, clock, step, usd } from "../domain/words.ts";
 import { Bunches } from "./bunches.ts";
 import { Clay } from "./clay.ts";
 import { fill, h } from "./h.ts";
@@ -80,12 +80,12 @@ export class Opening {
         h("div", { class: "shoulder nudges" }, nudge("lower", "Start 50 cents lower", "−", a.from <= HALF, () => this.change({ from: a.from - HALF }, true)), nudge("higher", "Start 50 cents higher", "+", a.from >= 99n * UNIT, () => this.change({ from: a.from + HALF }, true))),
         this.slab)),
       h("div", { class: "under" },
-        this.field("stall", "Your stall", "Halloran Flowers, Alder Street", STALL_BYTES),
+        this.field("stall", "Stall name", "Halloran Flowers, Alder Street", STALL_BYTES),
         this.field("what", "In a bunch", "Paperwhites and eucalyptus", WHAT_BYTES),
         h("div", { class: "field" }, h("span", null, `Never under ${usd(a.floor)}`),
           h("div", { class: "nudges" }, nudge("floor-down", "Lowest price 50 cents lower", "−", a.floor <= HALF, () => this.change({ floor: a.floor - HALF })), nudge("floor-up", "Lowest price 50 cents higher", "+", a.floor + HALF > a.from, () => this.change({ floor: a.floor + HALF })))),
-        h("fieldset", { class: "walk" }, h("legend", null, "Until"), CLOSES.map((m) => h("button", { class: `chip${m === a.minutes ? " on" : ""}`, type: "button", "data-key": `m-${m}`, "aria-pressed": String(m === a.minutes), onclick: () => this.change({ minutes: m }) }, clock(this.w.now() + m * 60)))),
-        h("p", { class: "line" }, a.from === a.floor ? "The price won’t fall." : `Falls ${step(t.step)} every 3 minutes, down to ${usd(a.floor)} by ${clock(this.w.now() + lowest)}.`)));
+        h("fieldset", { class: "walk" }, h("legend", null, "Sell until"), CLOSES.map((m) => h("button", { class: `chip${m === a.minutes ? " on" : ""}`, type: "button", "data-key": `m-${m}`, "aria-pressed": String(m === a.minutes), onclick: () => this.change({ minutes: m }) }, clock(this.w.now() + m * 60)))),
+        h("p", { class: "line" }, a.from === a.floor ? "The price won’t fall." : `Falls ${step(t.step)} every 3 minutes, until ${clock(this.w.now() + lowest)}.`)));
     this.clay.onPlace = ({ x, y, w }) => { const p = this.el.querySelector<HTMLElement>(".price"); for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", w]] as const) p?.style.setProperty(k, `${v}px`); };
     this.clay.foot = matchMedia("(min-width: 900px)").matches ? 0.52 : 0.34;
     this.clay.replace();
@@ -97,10 +97,10 @@ export class Opening {
     this.go.ask({
       name: "open", title: `Open ${this.a.stall.trim()}`, tone: "coral",
       rows: () => { const t = this.terms(); return [
-        ["You sell", `${t.count} at one price, where the last bunch stops it`],
+        ["You sell", `${bunches(t.count)}, all at the last price`],
         ["You promise", `To be there until ${clock(t.collectBy)}`],
-        ["You’re paid", "When each buyer says they have theirs"],
-        ["If they don’t come", `You take it after ${clock(t.collectBy)}`],
+        ["You’re paid", "As each buyer collects"],
+        ["If they don’t come", `Their money is yours after ${clock(t.collectBy)}`],
         ["Who sees it", "Anyone. It’s kept by a contract on Paseo, a test network"],
       ]; },
       button: () => `Open at ${usd(this.a.from)}`, call: () => openCall(this.terms()), done: () => this.onOpened(),

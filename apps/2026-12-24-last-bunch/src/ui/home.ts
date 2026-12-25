@@ -38,13 +38,13 @@ export class Home {
     this.slab.className = `slab ${n ? "paper" : "coral"}`;
     refill(this.lists,
       yours.length ? this.list("Yours", yours, seen.me) : null,
-      others.length ? this.list("Selling now", others, seen.me) : null,
-      n === 0 ? h("p", { class: "line" }, "Growers put what’s left here at a falling price. Everyone who says yes pays the last one.") : null,
+      others.length ? this.list(yours.length ? "Selling now" : null, others, seen.me) : null,
+      n === 0 ? h("p", { class: "line" }, "Growers put what’s left here at a falling price. Everyone pays the price it stops at.") : null,
       this.slab);
     await this.clay.show({ text: String(n), height: 0.5, tint: "coral" });
   }
 
-  private list(title: string, sales: Sale[], me: string | null): HTMLElement {
+  private list(title: string | null, sales: Sale[], me: string | null): HTMLElement {
     const now = this.w.now();
     const note = (s: Sale) => {
       if (running(s, now)) return h("span", { class: "now" }, h("b", null, usd(priceNow(s, now))), ` ${left(s)} left`);
@@ -52,7 +52,7 @@ export class Home {
       if (part === "collect") return now <= s.collectBy ? `Pick up by ${clock(s.collectBy)}` : `${usd(yesOf(s, me)?.paid ?? 0n)} to settle`;
       return s.off ? "Called off" : `Stopped at ${usd(priceNow(s, now))}`;
     };
-    return h("section", { class: "people" }, h("h2", null, title), h("ul", null, sales.map((s) => h("li", null,
+    return h("section", { class: "people" }, title ? h("h2", null, title) : null, h("ul", null, sales.map((s) => h("li", null,
       h("button", { type: "button", class: "entry", "data-key": `sale-${s.id}`, "data-content": true, onclick: () => this.visit(s.id) }, h("span", null, s.stall), h("span", null, note(s)))))));
   }
 }

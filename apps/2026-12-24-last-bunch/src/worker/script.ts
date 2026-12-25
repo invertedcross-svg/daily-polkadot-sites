@@ -89,7 +89,7 @@ export function makeScript(kept: Kept): Script {
       if (on) return [o("low", "How low is it now?")];
       return s.off || now > s.collectBy ? (canSettle(s, now) ? [o("settle", s.off ? "Send my money back" : `Send me my ${usd(back(s, yesOf(s, me)!))}`)] : []) : [o("have", "I have them"), o("nobody", "Nobody’s at the stall")];
     }
-    if (role === "grower") return on ? [o("hand", "Sold one for coins"), o("who", "Who’s in?")] : canSettle(s, now) ? [o("settle", s.off ? "Send everyone’s money back" : "Take the last money")] : [];
+    if (role === "grower") return on ? [o("hand", "Sold one in person"), o("who", "Who’s in?")] : canSettle(s, now) ? [o("settle", s.off ? "Send everyone’s money back" : "Take the last money")] : [];
     return on ? [o("yes", `Take one at ${usd(priceNow(s, now))}`), o("low", "What’s left?")] : [];
   }
 
@@ -132,8 +132,8 @@ export function makeScript(kept: Kept): Script {
       case "yes": return review(c, me, s);
       case "have": return { call: collectCall(s.id), review: `You have the flowers? ${s.stall} gets ${usd(lastPrice(s))}${mine && back(s, mine) > 0n ? ` and ${usd(back(s, mine))} comes back to you` : ""}. It can’t be undone.`,
         done: "Enjoy them. I’ll say when they open again." };
-      case "nobody": return { call: nobodyCall(s.id), review: `Take back all ${usd(mine?.paid ?? 0n)}? ${s.stall} is closed to you from then on.`, done: "It’s back with you." };
-      case "hand": return { call: byHandCall(s.id), review: `One bunch gone for coins? That leaves ${left(s) - 1}${left(s) === 1 ? `, and the price stops at ${usd(priceNow(s, now))}` : ""}.`, done: `Done. ${left(s) - 1} left.` };
+      case "nobody": return { call: nobodyCall(s.id), review: `Take back all ${usd(mine?.paid ?? 0n)}? You can’t buy from ${s.stall} again.`, done: "It’s back with you." };
+      case "hand": return { call: byHandCall(s.id), review: `One bunch sold in person? That leaves ${left(s) - 1}${left(s) === 1 ? `, and the price stops at ${usd(priceNow(s, now))}` : ""}.`, done: `Done. ${left(s) - 1} left.` };
       case "settle": return { call: settleCall(s.id), review: s.off ? "Send everyone’s money back?" : "Pay out what nobody came for?", done: "Done." };
       case "who": return { say: s.yeses.length ? s.yeses.map((y) => `${y.name}, ${usd(y.paid)}`).join("\n") : "Nobody yet." };
       default: return { say: state(s, now) };

@@ -35,7 +35,7 @@ export function trouble(f: Failure, sent: Sent = "no"): string {
     case "reverted": return refusals[f.name] ?? "The sale just changed. Check it, then try again.";
     case "cash-short": return `You have ${usd(f.have)} and this takes ${usd(f.need)}. Add test CASH first.`;
     case "fees-short": return "There’s no fee allowance left. Try again in a minute.";
-    case "declined": return "You turned it down. Your money never moved.";
+    case "declined": return "Your money never moved. You can still take one.";
     case "not-allowed": return "The app isn’t letting us send. Allow it, then try again.";
     case "no-account": return "Sign in to the Polkadot app, then try again.";
     case "no-host": return "Open this in the Polkadot app to pay.";
