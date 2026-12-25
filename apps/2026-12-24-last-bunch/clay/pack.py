@@ -21,11 +21,11 @@ def soften(im,r=34):
 def save(im,key,q=82): soften(im).save(f'{out}/{key}.webp',quality=q,alpha_quality=100,method=5)
 total=0
 for f in sorted(os.listdir('out')):
-    key=f[:-4]; im=pam('out/'+f); g={'dollar':'$','dot':'.','ask':'?'}.get(key.split('-')[-1],key.split('-')[-1])
-    if key=='c-dollar' or key=='g-dollar' or key=='g-dot': continue
+    key=f[:-4]; im=pam('out/'+f); g={'dollar':'$','dot':'.','ask':'?'}.get(key.split('-')[-1],key.split('-')[-1][0])
+    if key=='g-dot': continue
     if key[0]=='f': soften(im,14).resize((180,int(180*im.height/im.width)),Image.LANCZOS).save(f'{out}/{key}.webp',quality=84,method=6); continue
     if key=='b': soften(im).save(f'{out}/bunch.webp',quality=82,method=6); continue
-    k=find(g,im.width,im.height); ppu=420 if key=='m' else 260 if key[0]=='g' else 380
+    k=find(g,im.width,im.height); ppu=420 if key=='m' else 260 if key[0]=='g' or key=='c-dollar' else 380
     # the pieces are drawn at most about 260 px a unit, twice that on a sharp phone
     save(im,key); table[key]={"w":im.width,"h":im.height,"base":float(k[3]),"left":float(k[4]),"adv":float(k[5]),"tall":float(k[6]),"ppu":ppu}
 json.dump(table,open(sys.argv[2],'w'),separators=(',',':'))

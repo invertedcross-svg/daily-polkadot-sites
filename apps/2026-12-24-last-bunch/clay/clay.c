@@ -40,7 +40,7 @@ static void glyph(char g){
  case '7':P(.05,1.53,.93,1.53) C(.93,1.53,.66,.98,.44,.46,.34,.0)break;
  case '8':ell(.5,1.2,.3,.35);ell(.5,.42,.4,.42);break;
  case '9':C(.22,.0,.58,.3,.86,.78,.91,1.14,.72,1.49,.4,1.56,.12,1.32,.12,.94,.38,.7,.7,.78,.88,1.06)break;
- case '$':C(.88,1.26,.66,1.46,.34,1.44,.14,1.2,.3,.94,.7,.72,.86,.42,.66,.16,.34,.12,.1,.34) P(.5,1.72,.5,-.12)break;
+ case '$':PW=1;C(.9,1.26,.68,1.5,.3,1.48,.1,1.2,.28,.92,.72,.7,.9,.4,.68,.1,.3,.08,.08,.34) P(.5,1.86,.5,1.52) P(.5,.06,.5,-.28)break;
  case 'm':PW=.5;P(.25,.25,.251,.25)break;
  case '?':C(.08,1.2,.3,1.52,.72,1.46,.82,1.12,.56,.82,.48,.5) P(.48,.04,.481,.04)break;
  case '.':PW=.24;P(.12,.02,.121,.02)break;
@@ -87,10 +87,10 @@ int main(int ac,char**av){char g=av[1][0];SQ=atof(av[2]);float cr=lin(atof(av[3]
  if(g=='f'||g=='b'){MODE=g;PW=g=='f'?1:1.24f;PH=g=='f'?1:1.9f;}else glyph(g);
  // squash: 1 is tall and round, 0 is pressed short, fat and flat
  float hy=mixf(.80f,1.25f,SQ),wx=mixf(1.20f,.90f,SQ);RW=mixf(.208f,.172f,SQ);RZ=mixf(.095f,.155f,SQ);
- if(g=='.'){hy=1;wx=1;RW*=1.12f;} if(g=='$'){RW=.105f;RZ=.11f;} if(g=='m'){hy=wx=1;PH=.5f;RW=.25f;RZ=.085f;}
+ if(g=='.'){hy=1;wx=1;RW*=1.12f;} if(g=='$'){hy=1.05f;wx=1;RW=.165f;RZ=.13f;} if(g=='m'){hy=wx=1;PH=.5f;RW=.25f;RZ=.085f;}
  if(MODE)hy=wx=1; for(int i=0;i<n;i++){SX[i]*=wx;SY[i]*=hy;}PW*=wx;PH*=hy;
  srand(seed*31+g); int want=g=='.'||g=='m'?1:(int)mixf(3.6f,1.6f,SQ); if(!MODE)for(int i=0;i<want;i++){int k=(int)((i+.35f+.3f*(rand()/(float)RAND_MAX))*n/want);k=k%n;TX[nt]=SX[k];TY[nt]=SY[k];TR[nt]=RW*(.78f+.14f*(rand()/(float)RAND_MAX));TA[nt]=3.14f*(rand()/(float)RAND_MAX);nt++;}
- float pad=RW+.13f; float x0=-pad,x1=PW+pad+.06f,y0=-pad-.14f,y1=PH+pad; if(g=='b'){x1+=.16f;y0-=.12f;} if(g=='$'){y0-=.1f;y1+=.12f;}
+ float pad=RW+.13f; float x0=-pad,x1=PW+pad+.06f,y0=-pad-.14f,y1=PH+pad; if(g=='b'){x1+=.16f;y0-=.12f;} if(g=='$'){y0-=.24f;y1+=.32f;}
  int W=(int)((x1-x0)*ppu),Hh=(int)((y1-y0)*ppu);unsigned char*im=calloc(W*Hh,4);
  grids(x0,y0,x1,y1); V L=norm(v(-.74f,.70f,.62f)); float tilt=.26f; V dir=norm(v(0,tilt,-1)); 
  for(int j=0;j<Hh;j++)for(int i=0;i<W;i++){float R=0,G=0,B=0,A=0;for(int s=0;s<4;s++){float px=x0+(i+.25f+.5f*(s&1))/ppu,py=y1-(j+.25f+.5f*(s>>1))/ppu;

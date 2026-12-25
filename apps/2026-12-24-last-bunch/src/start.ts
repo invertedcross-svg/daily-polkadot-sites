@@ -147,5 +147,5 @@ function torn(home: () => void): HTMLElement {
   return h("main", { class: "stall" }, h("header", { class: "top" }, h("h1", null, "Last Bunch")),
     h("div", { class: "tally" }, h("p", { class: "count" }, "No stall here")),
     h("div", { class: "price" }, h("div", { class: "number", role: "group" }, clay.el, h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: home }, "See all stalls"))),
-    h("div", { class: "under" }, h("p", { class: "line" }, "The link is broken, or the stall never opened. Scan the sign again.")));
+    h("div", { class: "under" }, h("p", { class: "line" }, "The link is broken. Scan the sign again.")));
 }

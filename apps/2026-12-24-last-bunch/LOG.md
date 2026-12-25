@@ -4,3 +4,6 @@
 2026-12-25 first screen, round 1: commit 9105459, total 22, rework (typography, composition and economy 3). Fixing: the deal in the button, sample said beside the name, the seller link below the fold, desktop controls beside the figure, flowers with paperwhite petals.
 2026-12-25 direction.json: first_screen and the first voice line now say "Take one at $8.00" and "if it stops lower, you pay the lower price". The critic could not tell from "Yes at $8.00" what a yes buys.
 2026-12-25 reader 1: 95 words unneeded, unsure on 7 screens, so a second reader follows. Kept against it: the price inside the buttons (it says what will be signed), "14 left" on the opening form (it is how many are left on the table).
+
+First screen, round 2 (b9d5fea): total 24, rework. Purpose 3: the rule about the final price was hard to follow, the unit was not named, and 8 00 beside a countdown read as a time. Changed: a clay dollar sign, "Take a bunch at $8.00", "Everyone pays the final price: $8.00 or less.", "Tell me when lower" beside the clock, no two pieces with the same thumbprint.
+Reader 2 (b9d5fea): 92 unneeded, unsure on 9 screens. Changed: the sample links, the yes sheet's rows, the refund link, the grower's lists and totals, home says what it is.

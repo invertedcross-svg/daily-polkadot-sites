@@ -61,7 +61,7 @@ export class Opening {
   private act(): void {
     const ok = this.a.stall.trim() !== "" && this.a.what.trim() !== "";
     this.slab.className = `slab ${ok ? "coral" : "paper"}`;
-    this.slab.textContent = ok ? `Open at ${usd(this.a.from)}` : this.a.stall.trim() === "" ? "Name your stall" : "Say what’s in a bunch";
+    this.slab.textContent = ok ? `Open at ${usd(this.a.from)}` : this.a.stall.trim() === "" ? "Name your stall first" : "Say what’s in a bunch";
   }
 
   private draw(): void {
@@ -73,7 +73,7 @@ export class Opening {
     this.act();
     fill(this.el,
       h("header", { class: "top" }, h("div", { class: "who" }, h("h1", null, this.again ? "Same again?" : "Open your stall"), this.w.stage ? h("span", { class: "tag" }, "Sample") : null), h("button", { class: "quiet", type: "button", "data-key": "home", onclick: () => this.go.home() }, "All stalls")),
-      h("div", { class: "tally" }, h("p", { class: "count" }, `${a.count} left`),
+      h("div", { class: "tally" }, h("p", { class: "count" }, `${bunches(a.count)}`),
         h("div", { class: "nudges" }, nudge("less", "One bunch fewer", "−", a.count <= 1, () => this.change({ count: a.count - 1 })), nudge("more", "One bunch more", "+", a.count >= MOST_BUNCHES, () => this.change({ count: a.count + 1 }))),
         this.flowers.el),
       h("div", { class: "price" }, h("div", { class: "number", role: "group", "aria-label": `Starts at ${usd(a.from)}` }, this.clay.el,
@@ -85,7 +85,7 @@ export class Opening {
         h("div", { class: "field" }, h("span", null, `Never under ${usd(a.floor)}`),
           h("div", { class: "nudges" }, nudge("floor-down", "Lowest price 50 cents lower", "−", a.floor <= HALF, () => this.change({ floor: a.floor - HALF })), nudge("floor-up", "Lowest price 50 cents higher", "+", a.floor + HALF > a.from, () => this.change({ floor: a.floor + HALF })))),
         h("fieldset", { class: "walk" }, h("legend", null, "Sell until"), CLOSES.map((m) => h("button", { class: `chip${m === a.minutes ? " on" : ""}`, type: "button", "data-key": `m-${m}`, "aria-pressed": String(m === a.minutes), onclick: () => this.change({ minutes: m }) }, clock(this.w.now() + m * 60)))),
-        h("p", { class: "line" }, a.from === a.floor ? "The price won’t fall." : `Falls ${step(t.step)} every 3 minutes, until ${clock(this.w.now() + lowest)}.`)));
+        h("p", { class: "line" }, a.from === a.floor ? "The price won’t fall." : `Falls ${step(t.step)} every 3 minutes. Down to ${usd(a.floor)} at ${clock(this.w.now() + lowest)}.`)));
     this.clay.onPlace = ({ x, y, w }) => { const p = this.el.querySelector<HTMLElement>(".price"); for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", w]] as const) p?.style.setProperty(k, `${v}px`); };
     this.clay.foot = matchMedia("(min-width: 900px)").matches ? 0.52 : 0.34;
     this.clay.replace();
@@ -97,11 +97,11 @@ export class Opening {
     this.go.ask({
       name: "open", title: `Open ${this.a.stall.trim()}`, tone: "coral",
       rows: () => { const t = this.terms(); return [
-        ["You sell", `${bunches(t.count)}, all at the last price`],
-        ["You promise", `To be there until ${clock(t.collectBy)}`],
+        ["You sell", `${bunches(t.count)}, everyone at the final price`],
+        ["You promise", `To stay until ${clock(t.collectBy)} for pick-ups`],
         ["You’re paid", "As each buyer collects"],
         ["If they don’t come", `Their money is yours after ${clock(t.collectBy)}`],
-        ["Who sees it", "Anyone. It’s kept by a contract on Paseo, a test network"],
+        ["Who sees it", "Anyone. The money is test money, held on Paseo"],
       ]; },
       button: () => `Open at ${usd(this.a.from)}`, call: () => openCall(this.terms()), done: () => this.onOpened(),
     });

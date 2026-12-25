@@ -37,10 +37,12 @@ export interface Figure {
   tint: Tint;
 }
 interface Placed { key: string; x: number; y: number; size: number }
-interface Row { glyphs: Placed[]; width: number; tall: number; shoulder: number; cents: number }
+/** `first` is the figure a thumb is pressed into. */
+interface Row { glyphs: Placed[]; first: Placed | null; width: number; tall: number; shoulder: number; cents: number }
 
 const GAP = 0.17;
 const CENTS = 0.43;
+const DOLLAR = 0.37;
 
 /** Where each piece goes, in units: x to the right, y up from the line the number stands on. */
 function lay(f: Figure): Row {
@@ -48,12 +50,27 @@ function lay(f: Figure): Row {
   const key = (c: string) => (c === "?" ? "c-ask" : f.tint === "leaf" ? `g-${c}` : `c${level}-${c}`);
   const [whole, cents = ""] = f.text.split(".");
   const glyphs: Placed[] = [];
-  let x = 0, tall = 0;
-  for (const c of whole) { const p = PIECES[key(c)]; if (!p) continue; glyphs.push({ key: key(c), x, y: 0, size: 1 }); x += p.adv + GAP; tall = Math.max(tall, p.tall); }
+  let x = 0, tall = 0, first: Placed | null = null;
+  for (const c of whole) tall = Math.max(tall, PIECES[key(c)]?.tall ?? 0);
+  if (cents) {
+    // Without its sign, 8.00 beside a countdown reads as a time.
+    const sign = f.tint === "leaf" ? "g-dollar" : "c-dollar", p = PIECES[sign];
+    glyphs.push({ key: sign, x: 0.05, y: tall - p.tall * DOLLAR - 0.02, size: DOLLAR });
+    x = p.adv * DOLLAR + 0.11;
+  }
+  for (const c of whole) { const p = PIECES[key(c)]; if (!p) continue; const at = { key: key(c), x, y: 0, size: 1 }; first ??= at; glyphs.push(at); x += p.adv + GAP; }
   const shoulder = x + 0.05;
   x = shoulder;
-  for (const c of cents) { const p = PIECES[key(c)]; if (!p) continue; glyphs.push({ key: key(c), x, y: tall - p.tall * CENTS, size: CENTS }); x += (p.adv + GAP) * CENTS; }
-  return { glyphs, width: x, tall, shoulder, cents: cents ? tall * CENTS : 0 };
+  let was = "";
+  for (const c of cents) {
+    // The second 0 of 00 was rolled by itself: no two pieces carry the same thumbprint.
+    const twin = `${key(c)}b`, own = c === was && twin in PIECES ? twin : key(c), p = PIECES[own];
+    was = c;
+    if (!p) continue;
+    glyphs.push({ key: own, x, y: tall - p.tall * CENTS, size: CENTS });
+    x += (p.adv + GAP) * CENTS;
+  }
+  return { glyphs, first, width: x, tall, shoulder, cents: cents ? tall * CENTS : 0 };
 }
 
 /** A spring that passes its mark by 6% and settles in `ms`. */
@@ -184,12 +201,12 @@ export class Clay {
     this.draw(g, this.now.set, x, line, scale, tall);
     if (this.mark) {
       const p = PIECES.m, img = ready.get("m"), age = t - this.mark.since;
-      const first = PIECES[this.now.set.glyphs[0].key];
-      if (img && first) {
+      const at = this.now.set.first, first = at && PIECES[at.key];
+      if (img && at && first) {
         const pop = age < RISE ? 1.5 - 0.5 * spring(age, RISE) : 1;
         busy ||= age < RISE;
         const k = (scale * 1.05 * pop) / p.ppu;
-        const [cx, cy] = [x + first.adv * 0.52 * scale, line - first.tall * 0.52 * scale * tall];
+        const [cx, cy] = [x + (at.x + first.adv * 0.52) * scale, line - first.tall * 0.52 * scale * tall];
         g.drawImage(img, cx - (p.w * k) / 2, cy - (p.h * k) / 2, p.w * k, p.h * k);
       }
     }

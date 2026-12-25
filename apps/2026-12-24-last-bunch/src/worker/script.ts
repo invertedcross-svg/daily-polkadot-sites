@@ -90,7 +90,7 @@ export function makeScript(kept: Kept): Script {
       return s.off || now > s.collectBy ? (canSettle(s, now) ? [o("settle", s.off ? "Send my money back" : `Send me my ${usd(back(s, yesOf(s, me)!))}`)] : []) : [o("have", "I have them"), o("nobody", "Nobody’s at the stall")];
     }
     if (role === "grower") return on ? [o("hand", "Sold one in person"), o("who", "Who’s in?")] : canSettle(s, now) ? [o("settle", s.off ? "Send everyone’s money back" : "Take the last money")] : [];
-    return on ? [o("yes", `Take one at ${usd(priceNow(s, now))}`), o("low", "What’s left?")] : [];
+    return on ? [o("yes", `Take a bunch at ${usd(priceNow(s, now))}`), o("low", "What’s left?")] : [];
   }
 
   const review = async (c: Contract, me: string, s: Sale, typed = ""): Promise<Reply> => {
@@ -98,7 +98,7 @@ export function makeScript(kept: Kept): Script {
     if (!name) return { say: "Type it with your name: yes Nora" };
     const price = priceNow(s, c.now());
     return { call: yesCall(c, s.id, price, name), tells: `in-${s.id}`,
-      review: `Pay ${usd(price)} now for one bunch at ${s.stall}, as ${name}? You end up paying the last price, never more. Pick up by ${clock(s.collectBy)}, or it’s still paid.`,
+      review: `Pay ${usd(price)} now for one bunch at ${s.stall}, as ${name}? Everyone pays the final price, never more than this. Pick up by ${clock(s.collectBy)}, or it’s still paid.`,
       done: `You’re in at ${usd(price)}. I’ll say when it stops.` };
   };
 
@@ -113,7 +113,7 @@ export function makeScript(kept: Kept): Script {
       const now = c.now(), found = await find(c, me);
       const open = found.find((f) => running(f.sale, now));
       const yes = /^\s*yes[,:]?\s+(\p{L}[\p{L}' -]{0,22})\s*$/iu.exec(text);
-      if (open?.role === "looker" && (yes || /^\s*yes\b/i.test(text))) return review(c, me, open.sale, yes?.[1].trim());
+      if (open?.role === "looker" && (yes || /^\s*(yes|take)\b/i.test(text))) return review(c, me, open.sale, yes?.[1].trim());
       const mine = found[0]?.role === "buyer" ? found[0] : null;
       if (mine && options(mine, me, now).some((o) => o.id.startsWith("have")) && /\b(got|have|picked)\b.*\b(them|it|flowers|up)\b/i.test(text)) return act(c, me, { id: `have:${mine.sale.id}`, title: "" });
       const price = /^\s*\$?\s*\d+(\.\d{1,2})?\s*$/.test(text) ? parseCash(text) : null;

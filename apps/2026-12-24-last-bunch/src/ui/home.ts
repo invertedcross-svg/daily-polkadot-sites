@@ -39,7 +39,7 @@ export class Home {
     refill(this.lists,
       yours.length ? this.list("Yours", yours, seen.me) : null,
       others.length ? this.list(yours.length ? "Selling now" : null, others, seen.me) : null,
-      n === 0 ? h("p", { class: "line" }, "Growers put what’s left here at a falling price. Everyone pays the price it stops at.") : null,
+      h("p", { class: "line" }, "A stall’s last flowers, at a price that falls until they’re gone. Everyone pays the final price."),
       this.slab);
     await this.clay.show({ text: String(n), height: 0.5, tint: "coral" });
   }

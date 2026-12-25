@@ -33,14 +33,14 @@ h2 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; }
 .bunches[data-size="10"] { --across: 10; }
 .bunches[data-size="15"] { --across: 15; }
 .bunches li { aspect-ratio: 1; position: relative; }
-.bunches i, .bunches li::before { position: absolute; inset: -6% -9% -14% -9%; background: center / contain no-repeat; transform: rotate(var(--turn)); }
-.bunches li::before { content: ""; background-image: url("/clay/dent.webp"); opacity: 0; }
-.bunches li.gone::before { opacity: 1; }
+.bunches i, .bunches b { position: absolute; inset: -6% -9% -14% -9%; background: center / contain no-repeat; transform: rotate(var(--turn)); }
+.bunches b { background-image: url("/clay/dent.webp"); opacity: 0; }
+.bunches .gone b { opacity: 1; }
 .bunches i { background-image: url("/clay/f1.webp"); }
 .bunches .f1 i { background-image: url("/clay/f2.webp"); }
 .bunches .f2 i { background-image: url("/clay/f3.webp"); }
 .bunches .gone i { opacity: 0; }
-.bunches .mine::before { background-image: url("/clay/m.webp"); inset: 4%; }
+.bunches .mine b { background-image: url("/clay/m.webp"); inset: 4%; }
 
 /* ---------------------------------------------------------------- the price */
 .price { --high: clamp(250px, 46dvh, 390px); margin: 0 calc(var(--edge) * -1); }
@@ -49,6 +49,8 @@ h2 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; }
 .number.live canvas { cursor: pointer; touch-action: manipulation; }
 .price { position: relative; }
 .shoulder { position: absolute; pointer-events: none; left: var(--sx, 55%); top: calc(var(--sy, 45%)); width: var(--sw, 40%); padding: 0 14px 0 0; font: 600 var(--size-text)/1.2 var(--text); text-wrap: balance; }
+.shoulder .quiet { pointer-events: auto; min-height: 48px; }
+.shoulder .chip { pointer-events: auto; margin-top: 8px; text-align: left; }
 .home .shoulder { top: 34px; font: 700 var(--size-head)/1.1 var(--big); letter-spacing: -0.01em; }
 
 .hand { position: absolute; right: 9%; bottom: 2%; height: 47%; transform: rotate(16deg); pointer-events: none; }
@@ -117,6 +119,7 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
 .sheet::backdrop { background: color-mix(in oklab, var(--ink) 45%, transparent); }
 .sheet h2 { font-size: var(--size-head); line-height: 1.1; letter-spacing: -0.01em; }
 .facts { display: grid; grid-template-columns: minmax(6.6em, auto) 1fr; gap: 9px 14px; line-height: 1.3; }
+.facts:empty { display: none; }
 .facts dt { font-weight: 400; }
 .facts dd { font-weight: 600; }
 .foot { display: grid; gap: 10px; justify-items: center; }
@@ -144,8 +147,11 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
   /* the button stands at the number's shoulder, under the cents */
   .stall:is([data-part="looking"], [data-part="in"], [data-part="selling"], [data-part="missed"], .opening) .price :is(.slab, .said) { position: absolute; left: var(--sx); top: calc(var(--sy) + 48px); width: max(260px, calc(var(--sw) - 20px)); margin: 0; }
   .stall .price .said { padding: 0; }
+  /* a buyer can ask to be told, between the clock and the button */
+  .stall[data-part="looking"] .price .slab { top: calc(var(--sy) + 88px); }
   .stall.opening .price .slab { top: calc(var(--sy) + 84px); }
   .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"]) .under { grid-column: 1; grid-row: 1 / -1; align-self: start; margin: calc(var(--sy) + 126px) 0 0 calc(var(--sx) - var(--edge)); }
+  .stall[data-part="looking"] .under { margin-top: calc(var(--sy) + 166px); }
   /* and the flowers get the room beside it, four and three in turn */
   .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"]) .bunches[data-size="7"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"]) .bunches[data-size="7"] li { grid-column: span 2; }
