@@ -51,7 +51,7 @@ button.number:focus-visible { outline-offset: -6px; }
 .shoulder { position: absolute; pointer-events: none; left: var(--sx, 55%); top: calc(var(--sy, 45%)); width: var(--sw, 40%); padding: 0 14px 0 0; font: 600 var(--size-text)/1.2 var(--text); text-wrap: balance; }
 .home .shoulder { top: 34px; font: 700 var(--size-head)/1.1 var(--big); letter-spacing: -0.01em; }
 
-.hand { position: absolute; right: 9%; bottom: 3%; height: 42%; transform: rotate(16deg); pointer-events: none; }
+.hand { position: absolute; right: 9%; bottom: 2%; height: 47%; transform: rotate(16deg); pointer-events: none; }
 
 .slab { display: grid; place-items: center; min-height: 60px; padding: 10px 18px; border-radius: var(--round); font: 700 var(--size-head)/1.1 var(--big); letter-spacing: -0.01em; text-align: center; text-wrap: balance; width: 100%; transition: transform var(--settle) var(--spring); }
 .price .slab { width: calc(100% - 2 * var(--edge)); margin: 0 var(--edge); }
@@ -65,7 +65,7 @@ button.number:focus-visible { outline-offset: -6px; }
 .slab:disabled:active { transform: none; }
 
 /* ---------------------------------------------------------------- under the price */
-.under { display: grid; gap: 12px; justify-items: start; align-content: start; }
+.under { position: relative; z-index: 1; display: grid; gap: 12px; justify-items: start; align-content: start; }
 .line { font-size: var(--size-text); line-height: 1.35; max-width: 30em; text-wrap: pretty; }
 .quiet { min-height: 44px; padding: 8px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-align: left; }
 .quiet:disabled { text-decoration: none; font-weight: 400; cursor: default; }
@@ -77,7 +77,7 @@ button.number:focus-visible { outline-offset: -6px; }
 .chip.on { background: var(--yolk); }
 .walk { width: 100%; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .walk legend { padding-bottom: 8px; font-weight: 600; }
-.walk .chip { flex: 1 1 auto; }
+.walk .chip { flex: 1 1 0; min-width: max-content; padding-inline: 8px; }
 
 .people { width: 100%; }
 .people ul { margin-top: 6px; }
@@ -142,10 +142,15 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
   /* the button stands at the number's shoulder, under the cents */
   .stall:is([data-part="looking"], [data-part="in"], [data-part="selling"], [data-part="missed"], .opening) .price .slab { position: absolute; left: var(--sx); top: calc(var(--sy) + 48px); width: max(260px, calc(var(--sw) - 20px)); margin: 0; }
   .stall.opening .price .slab { top: calc(var(--sy) + 84px); }
-  .stall[data-part="looking"] .under, .stall[data-part="in"] .under { align-self: end; padding-bottom: 60px; }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"]) .under { grid-column: 1; grid-row: 1 / -1; align-self: start; margin: calc(var(--sy) + 126px) 0 0 calc(var(--sx) - var(--edge)); }
+  /* and the flowers get the room beside it, four and three in turn */
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"]) .bunches[data-size="7"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"]) .bunches[data-size="7"] li { grid-column: span 2; }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"]) .bunches[data-size="7"] li:nth-child(7n + 5) { grid-column: 2 / span 2; }
   .sample { margin-top: 0 !important; }
-  .stall[data-part="sold"] .price { grid-row: 1 / 3; }
-  .stall[data-part="sold"] .under { grid-column: 1; grid-row: 3; }
+  .stall[data-part="sold"] { grid-template-rows: auto auto 1fr auto; }
+  .stall[data-part="sold"] .price { grid-row: 1 / 4; }
+  .stall[data-part="sold"] .under { grid-column: 1; grid-row: 4; }
   .stall[data-part="sold"] .people ul { columns: 2; column-gap: 40px; }
   .stall[data-part="sold"] .people li { break-inside: avoid; }
   .stall .line:only-child, .lost > * { grid-column: 1; }

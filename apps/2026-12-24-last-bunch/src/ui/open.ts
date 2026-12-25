@@ -87,6 +87,7 @@ export class Opening {
         h("fieldset", { class: "walk" }, h("legend", null, "Until"), CLOSES.map((m) => h("button", { class: `chip${m === a.minutes ? " on" : ""}`, type: "button", "data-key": `m-${m}`, "aria-pressed": String(m === a.minutes), onclick: () => this.change({ minutes: m }) }, clock(this.w.now() + m * 60)))),
         h("p", { class: "line" }, a.from === a.floor ? "The price won’t fall." : `Falls ${step(t.step)} every 3 minutes, down to ${usd(a.floor)} by ${clock(this.w.now() + lowest)}.`)));
     this.clay.onPlace = ({ x, y, w }) => { const p = this.el.querySelector<HTMLElement>(".price"); for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", w]] as const) p?.style.setProperty(k, `${v}px`); };
+    this.clay.foot = matchMedia("(min-width: 900px)").matches ? 0.52 : 0.34;
     this.clay.replace();
   }
 

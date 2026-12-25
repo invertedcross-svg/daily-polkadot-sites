@@ -47,7 +47,7 @@ async function play(): Promise<void> {
   await n.at(ONE + 34 * 60);
   await n.bot.tick();
   await n.at(ONE + 41 * 60);
-  await n.say("got them, thanks!");
+  await n.say("got them");
   await n.say("1");
   await n.at(NEXT_WEEK + 125);
   n.contract.clock = NEXT_WEEK;

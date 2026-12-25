@@ -60,7 +60,7 @@ export class Stall {
     this.el.append(
       h("header", { class: "top" }, h("div", null, h("div", { class: "who" }, this.name, w.stage ? h("span", { class: "tag" }, "Sample stall") : null), this.what), h("button", { class: "quiet", type: "button", "data-key": "home", onclick: () => go.home() }, "All stalls")),
       h("div", { class: "tally" }, this.count, this.beside, this.flowers.el), this.price, this.under);
-    this.clay.onPlace = ({ x, y, w: width }) => { for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", width]] as const) this.price.style.setProperty(k, `${v}px`); };
+    this.clay.onPlace = ({ x, y, w: width }) => { for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", width]] as const) this.el.style.setProperty(k, `${v}px`); };
     if (w.stage) void w.name().then((n) => { this.name0 ||= n; });
   }
 
@@ -145,7 +145,8 @@ export class Stall {
         : { class: "number" }, this.clay.el, slabEl);
       fill(this.price, box, this.shoulder, part === "has" ? h("img", { class: "hand", src: "./clay/bunch.webp", alt: `A bunch of ${s.what.toLowerCase()}` }) : null);
     }
-    this.clay.foot = act || label ? 0.34 : 0.52;
+    // On a wide screen the button stands beside the number, so the shadow has the floor to itself.
+    this.clay.foot = (act || label) && (part === "collect" || over || !matchMedia("(min-width: 900px)").matches) ? 0.34 : 0.52;
     const slabNow = this.price.querySelector(".slab");
     const text = act?.[0] ?? label;
     if (slabNow && text && slabNow.textContent !== text) slabNow.textContent = text;
@@ -184,7 +185,7 @@ export class Stall {
         : open ? quiet("tell", "Tell me when lower", () => this.tell()) : null);
     }
     if (part === "in" || (part === "collect" && now <= s.collectBy)) {
-      parts.push(part === "in" ? line(`Pick up by ${by}.`) : line(back(s, mine!) > 0n ? `It stopped at ${usd(lastPrice(s))}, so ${usd(back(s, mine!))} comes back to you.` : `You set the price for everybody. Pick up by ${by}.`),
+      parts.push(part === "in" ? line(`Pick up by ${by}. Your Last Bunch chat says when it stops.`) : line(back(s, mine!) > 0n ? `It stopped at ${usd(lastPrice(s))}, so ${usd(back(s, mine!))} comes back to you.` : `You set the price for everybody. Pick up by ${by}.`),
         h("fieldset", { class: "walk" }, h("legend", null, "How far away are you?"),
           WALKS.map((m) => h("button", { class: `chip${eta && Math.round((eta - now) / 60) === m ? " on" : ""}`, type: "button", "data-key": `walk-${m}`, "aria-pressed": String(!!eta && Math.round((eta - now) / 60) === m), onclick: () => void this.w.walk(m) }, `${m} min`))));
     }
