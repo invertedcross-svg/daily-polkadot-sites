@@ -112,3 +112,12 @@ test("property: the computed minute is the first one at that price", () => {
     assert.ok(t === s.openedAt || sale.priceAt(s, t - 1) > usd(price));
   }));
 });
+
+test("property: a stall opened from three answers reaches its lowest price before it closes", () => {
+  assert.deepEqual(sale.fallFor(usd(12), usd(4), 60), { every: 180, step: usd(0.5) });
+  fc.assert(fc.property(fc.integer({ min: 1, max: 800 }), fc.integer({ min: 0, max: 800 }), fc.constantFrom(30, 45, 60, 90, 120), (low, more, minutes) => {
+    const [floor, from] = [BigInt(low) * 50_000n, BigInt(low + more) * 50_000n];
+    const s = wren({ from, floor, ...sale.fallFor(from, floor, minutes), closesAt: at(minutes), collectBy: at(minutes + 30) });
+    assert.equal(sale.priceAt(s, s.closesAt - 1), floor);
+  }));
+});

@@ -1,0 +1,106 @@
+// Opening a stall: four answers and one tap. The falling is worked out from them.
+
+import { openCall } from "../chain/market.ts";
+import { UNIT } from "../domain/cash.ts";
+import { bytes, fallFor, MOST_BUNCHES, priceAt, STALL_BYTES, WHAT_BYTES, type Sale, type Terms } from "../domain/sale.ts";
+import { clock, step, usd } from "../domain/words.ts";
+import { Bunches } from "./bunches.ts";
+import { Clay } from "./clay.ts";
+import { fill, h } from "./h.ts";
+import type { Ways } from "./stall.ts";
+import type { World } from "./world.ts";
+
+const HALF = UNIT / 2n;
+const CLOSES = [30, 45, 60, 90] as const;
+const TO_COLLECT = 30 * 60;
+
+export class Opening {
+  readonly el = h("main", { class: "stall opening" });
+  private w: World;
+  private go: Ways;
+  private onOpened: () => void;
+  private clay = new Clay();
+  private flowers = new Bunches();
+  private a = { stall: "", what: "", count: 10, from: 10n * UNIT, floor: 4n * UNIT, minutes: 60 };
+  private again: Sale | null = null;
+
+  constructor(w: World, go: Ways, onOpened: () => void) { this.w = w; this.go = go; this.onOpened = onOpened; }
+
+  /** Starts from the last stall this person opened, so the same again is one tap. */
+  async start(like: Sale | null): Promise<void> {
+    this.again = like;
+    if (like) this.a = { stall: like.stall, what: like.what, count: like.count, from: like.from, floor: like.floor, minutes: CLOSES.reduce((b, m) => (Math.abs(m * 60 - (like.closesAt - like.openedAt)) < Math.abs(b * 60 - (like.closesAt - like.openedAt)) ? m : b), 60) };
+    this.draw();
+    await this.clay.show(this.figure());
+  }
+
+  private figure() { return { text: usd(this.a.from).slice(1).replace(/,/g, ""), height: Math.min(1, Math.max(0.25, Number(this.a.from / UNIT) / 12)), tint: "coral" as const }; }
+  terms(): Terms {
+    const { stall, what, count, from, floor, minutes } = this.a;
+    const now = this.w.now();
+    return { stall: stall.trim(), what: what.trim(), count, from, floor, ...fallFor(from, floor, minutes), closesAt: now + minutes * 60, collectBy: now + minutes * 60 + TO_COLLECT };
+  }
+
+  private change(next: Partial<typeof this.a>, drop = false): void {
+    this.a = { ...this.a, ...next };
+    if (this.a.floor > this.a.from) this.a.floor = this.a.from;
+    this.draw();
+    if (next.from !== undefined) void this.clay.show(this.figure(), drop);
+  }
+
+  private field(id: "stall" | "what", label: string, example: string, max: number): HTMLElement {
+    const input = h("input", { id, type: "text", placeholder: example, value: this.a[id], "data-key": id, "data-content": true, autocomplete: "off" });
+    input.addEventListener("input", () => {
+      while (bytes(input.value) > max) input.value = [...input.value].slice(0, -1).join("");
+      this.a[id] = input.value;
+      this.act();
+    });
+    return h("label", { class: "field", for: id }, label, input);
+  }
+  private slab = h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: () => this.review() });
+  private act(): void {
+    const ok = this.a.stall.trim() !== "" && this.a.what.trim() !== "";
+    this.slab.disabled = !ok;
+    this.slab.textContent = ok ? `Open at ${usd(this.a.from)}` : this.a.stall.trim() === "" ? "Name your stall" : "Say what’s in a bunch";
+  }
+
+  private draw(): void {
+    const { a } = this;
+    const t = this.terms();
+    const lowest = (() => { for (let at = 0; at <= a.minutes * 60; at += t.every) if (priceAt({ ...t, openedAt: 0 }, at) === a.floor) return at; return a.minutes * 60; })();
+    const nudge = (key: string, label: string, sign: "+" | "−", off: boolean, f: () => void) => h("button", { class: "nudge", type: "button", "data-key": key, "aria-label": label, disabled: off, onclick: f }, sign);
+    this.flowers.set(a.count, a.count, -1);
+    this.act();
+    fill(this.el,
+      h("header", { class: "top" }, h("h1", null, this.again ? "Same again?" : "Open your stall"), h("button", { class: "quiet", type: "button", "data-key": "home", onclick: () => this.go.home() }, "All stalls")),
+      h("div", { class: "tally" }, h("p", { class: "count" }, `${a.count} left`),
+        h("div", { class: "nudges" }, nudge("less", "One bunch fewer", "−", a.count <= 1, () => this.change({ count: a.count - 1 })), nudge("more", "One bunch more", "+", a.count >= MOST_BUNCHES, () => this.change({ count: a.count + 1 }))),
+        this.flowers.el),
+      h("div", { class: "price" }, h("div", { class: "number", role: "group", "aria-label": `Starts at ${usd(a.from)}` }, this.clay.el,
+        h("div", { class: "shoulder nudges" }, nudge("lower", "Start 50 cents lower", "−", a.from <= HALF, () => this.change({ from: a.from - HALF }, true)), nudge("higher", "Start 50 cents higher", "+", a.from >= 99n * UNIT, () => this.change({ from: a.from + HALF }, true))),
+        this.slab)),
+      h("div", { class: "under" },
+        this.field("stall", "Your stall", "Halloran Flowers, Alder Street", STALL_BYTES),
+        this.field("what", "In a bunch", "Paperwhites and eucalyptus", WHAT_BYTES),
+        h("div", { class: "field" }, h("span", null, `Never under ${usd(a.floor)}`),
+          h("div", { class: "nudges" }, nudge("floor-down", "Lowest price 50 cents lower", "−", a.floor <= HALF, () => this.change({ floor: a.floor - HALF })), nudge("floor-up", "Lowest price 50 cents higher", "+", a.floor + HALF > a.from, () => this.change({ floor: a.floor + HALF })))),
+        h("fieldset", { class: "walk" }, h("legend", null, "Until"), CLOSES.map((m) => h("button", { class: `chip${m === a.minutes ? " on" : ""}`, type: "button", "data-key": `m-${m}`, "aria-pressed": String(m === a.minutes), onclick: () => this.change({ minutes: m }) }, clock(this.w.now() + m * 60)))),
+        h("p", { class: "line" }, a.from === a.floor ? "The price won’t fall." : `Falls ${step(t.step)} every 3 minutes, down to ${usd(a.floor)} by ${clock(this.w.now() + lowest)}.`)));
+    this.clay.onPlace = ({ x, y, w }) => { const p = this.el.querySelector<HTMLElement>(".price"); for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", w]] as const) p?.style.setProperty(k, `${v}px`); };
+    this.clay.replace();
+  }
+
+  private review(): void {
+    this.go.ask({
+      name: "open", title: `Open ${this.a.stall.trim()}`, tone: "coral",
+      rows: () => { const t = this.terms(); return [
+        ["You sell", `${t.count} at one price, where the last bunch stops it`],
+        ["You promise", `To be there until ${clock(t.collectBy)}`],
+        ["You’re paid", "When each buyer says they have theirs"],
+        ["If they don’t come", `You take it after ${clock(t.collectBy)}`],
+        ["Who sees it", "Anyone. It’s kept by a contract on Paseo, a test network"],
+      ]; },
+      button: () => `Open at ${usd(this.a.from)}`, call: () => openCall(this.terms()), done: () => this.onOpened(),
+    });
+  }
+}

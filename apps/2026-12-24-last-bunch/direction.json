@@ -21,7 +21,7 @@
     { "name": "leaf", "value": "#1f5a2e", "job": "money coming back, and a bunch in the hand" },
     { "name": "ink", "value": "#21194a", "job": "words" }
   ],
-  "fonts": [ { "family": "Pally", "role": "display" }, { "family": "Chivo", "role": "text" } ],
+  "fonts": [ { "family": "Pally", "role": "display", "weights": [700] }, { "family": "Chivo", "role": "text" } ],
   "sizes": [16, 20, 28, 64],
   "radius": [18],
   "motion": "The number pressed goes to 88% of its height and springs back past full by 6% in 420 ms; when the price drops the old number flattens in 120 ms and the next springs up in 380 ms.",

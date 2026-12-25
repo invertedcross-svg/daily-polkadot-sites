@@ -166,3 +166,18 @@ export function settle(s: Sale, most: number, now: number): Moved {
     pays: [...due.map((y) => ({ to: y.who, amount: y.paid - last })), { to: s.grower, amount: last * BigInt(due.length) }],
   };
 }
+
+// ---------------------------------------------------------------- opening a stall
+
+const EVERY = 180;
+const NICKEL = 50_000n;
+/**
+ * The fall a grower gets from three answers: every three minutes, in whole nickels, reaching the
+ * lowest price about four fifths of the way through, so it stays there for the last few minutes.
+ */
+export function fallFor(from: bigint, floor: bigint, minutes: number): { every: number; step: bigint } {
+  const falls = BigInt(Math.max(1, Math.floor((minutes * 60 * 0.8) / EVERY)));
+  const exact = from > floor ? (from - floor + falls - 1n) / falls : 0n;
+  const step = ((exact + NICKEL - 1n) / NICKEL) * NICKEL;
+  return { every: EVERY, step: step > 0n ? step : NICKEL };
+}

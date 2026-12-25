@@ -110,6 +110,13 @@ export const sample: Scenario<Market, Signal, Stage> = {
   },
 };
 
+/** The screen each stage opens on. */
+export const FIRST: Record<Stage, { at: "home" } | { at: "stall"; id: number } | { at: "open" }> = {
+  start: { at: "stall", id: 1 }, in: { at: "stall", id: 1 }, stopped: { at: "stall", id: 1 }, refused: { at: "stall", id: 1 },
+  "gone-closed": { at: "stall", id: 1 }, off: { at: "stall", id: 1 }, home: { at: "home" }, empty: { at: "home" },
+  stall: { at: "stall", id: 1 }, "stall-stopped": { at: "stall", id: 1 }, "stall-end": { at: "stall", id: 1 }, again: { at: "open" }, next: { at: "stall", id: 2 },
+};
+
 /** The stage in "#demo=<stage>", the first one for "#demo", or null for any other hash. */
 export function stageFromHash(hash: string): Stage | null {
   const m = /^#demo(?:=(.*))?$/.exec(hash);

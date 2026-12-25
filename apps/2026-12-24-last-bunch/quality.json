@@ -1,8 +1,29 @@
 {
   "timezone": "America/Los_Angeles",
   "states": [
-    { "name": "start", "hash": "" },
-    { "name": "demo-start", "hash": "#demo=start", "wait": 1000 },
-    { "name": "demo-error", "hash": "#demo=refused", "wait": 1000 }
+    { "name": "start", "hash": "", "hero": true },
+    { "name": "yes-sheet", "hash": "#demo=start", "clicks": ["button.number"], "wait": 500 },
+    { "name": "tell-sheet", "hash": "#demo=start", "clicks": ["[data-key=tell]"], "wait": 500 },
+    { "name": "yes-declined", "hash": "#demo=refused", "clicks": ["button.number", ".sheet [data-key=go]"], "wait": 1200 },
+    { "name": "in", "hash": "#demo=in", "wait": 600 },
+    { "name": "last-bunch", "hash": "#demo=in", "clicks": ["[data-key=play]"], "motion": true, "hero": true, "wait": 3200 },
+    { "name": "stopped", "hash": "#demo=stopped", "wait": 600 },
+    { "name": "collect-sheet", "hash": "#demo=stopped", "clicks": ["[data-key=act]"], "wait": 500 },
+    { "name": "collected", "hash": "#demo=stopped", "clicks": ["[data-key=act]", ".sheet [data-key=go]"], "wait": 1500 },
+    { "name": "nobody-sheet", "hash": "#demo=stopped", "clicks": ["[data-key=nobody]"], "wait": 500 },
+    { "name": "gone-closed", "hash": "#demo=gone-closed", "wait": 600 },
+    { "name": "called-off", "hash": "#demo=off", "wait": 600 },
+    { "name": "grower", "hash": "#demo=stall", "wait": 2200 },
+    { "name": "grower-hand-sheet", "hash": "#demo=stall", "clicks": ["[data-key=act]"], "wait": 500 },
+    { "name": "grower-off-sheet", "hash": "#demo=stall", "clicks": ["[data-key=off]"], "wait": 500 },
+    { "name": "grower-sign", "hash": "#demo=stall", "clicks": ["[data-key=sign]"], "wait": 500 },
+    { "name": "grower-stopped", "hash": "#demo=stall-stopped", "wait": 1600 },
+    { "name": "grower-end", "hash": "#demo=stall-end", "wait": 600 },
+    { "name": "open-again", "hash": "#demo=again", "wait": 600 },
+    { "name": "open-sheet", "hash": "#demo=again", "clicks": ["[data-key=act]"], "wait": 500 },
+    { "name": "open-new", "hash": "#demo=empty", "clicks": ["[data-key=act]"], "wait": 700 },
+    { "name": "home", "hash": "#demo=home", "wait": 600 },
+    { "name": "home-empty", "hash": "#demo=empty", "wait": 600 },
+    { "name": "link-broken", "hash": "#stall=0x12", "wait": 600 }
   ]
 }

@@ -1,0 +1,210 @@
+// The price, rolled from clay. Each figure was modeled in 3D and lit ahead of time (clay/), at five
+// heights from tall to pressed flat. This draws them on one canvas: the whole number large, the
+// cents at its shoulder, and it moves only when the price or a thumb does.
+
+import plan from "./clay.json" with { type: "json" };
+import { still } from "./h.ts";
+
+/** Width, height, baseline, left edge and advance in px, and px per unit of figure size. */
+type Piece = { w: number; h: number; base: number; left: number; adv: number; tall: number; ppu: number };
+const PIECES = plan as Record<string, Piece>;
+const LEVELS = [0, 25, 50, 75, 100] as const;
+
+const cache = new Map<string, Promise<HTMLImageElement>>();
+const ready = new Map<string, HTMLImageElement>();
+function load(key: string): Promise<HTMLImageElement> {
+  let p = cache.get(key);
+  if (!p) {
+    p = (async () => {
+      const img = new Image();
+      img.src = `./clay/${key}.webp`;
+      await img.decode();
+      ready.set(key, img);
+      return img;
+    })();
+    cache.set(key, p);
+    p.catch(() => cache.delete(key));
+  }
+  return p;
+}
+
+export type Tint = "coral" | "leaf";
+export interface Figure {
+  /** "8.00", or "?" */
+  text: string;
+  /** 1 stands tall, 0 is pressed flat. */
+  height: number;
+  tint: Tint;
+}
+interface Placed { key: string; x: number; y: number; size: number }
+interface Row { glyphs: Placed[]; width: number; tall: number; shoulder: number; cents: number }
+
+const GAP = 0.17;
+const CENTS = 0.43;
+
+/** Where each piece goes, in units: x to the right, y up from the line the number stands on. */
+function lay(f: Figure): Row {
+  const level = LEVELS[Math.round(Math.min(1, Math.max(0, f.height)) * 4)];
+  const key = (c: string) => (c === "?" ? "c-ask" : f.tint === "leaf" ? `g-${c}` : `c${level}-${c}`);
+  const [whole, cents = ""] = f.text.split(".");
+  const glyphs: Placed[] = [];
+  let x = 0, tall = 0;
+  for (const c of whole) { const p = PIECES[key(c)]; if (!p) continue; glyphs.push({ key: key(c), x, y: 0, size: 1 }); x += p.adv + GAP; tall = Math.max(tall, p.tall); }
+  const shoulder = x + 0.05;
+  x = shoulder;
+  for (const c of cents) { const p = PIECES[key(c)]; if (!p) continue; glyphs.push({ key: key(c), x, y: tall - p.tall * CENTS, size: CENTS }); x += (p.adv + GAP) * CENTS; }
+  return { glyphs, width: x, tall, shoulder, cents: cents ? tall * CENTS : 0 };
+}
+
+/** A spring that passes its mark by 6% and settles in `ms`. */
+function spring(t: number, ms: number): number {
+  const s = Math.min(1, t / ms) * 4;
+  return t >= ms ? 1 : 1 - Math.exp(-s) * (Math.cos(s * 1.117) + 0.895 * Math.sin(s * 1.117));
+}
+const FLATTEN = 120, RISE = 380, RELEASE = 420, PRESS = 80;
+
+export class Clay {
+  readonly el: HTMLCanvasElement;
+  private now: { fig: Figure; set: Row } | null = null;
+  private next: { fig: Figure; set: Row } | null = null;
+  private back: { fig: Figure; set: Row; since: number } | null = null;
+  private mark: { since: number } | null = null;
+  private changed = -1e9;
+  /** The next price has its pieces and its drop has begun. */
+  private dropping = false;
+  private released = -1e9;
+  private pressed = -1e9;
+  private down = false;
+  private frame = 0;
+  private place: { scale: number; x: number; line: number } = { scale: 1, x: 0, line: 0 };
+  /** Called when the shoulder moves, so words can sit under the cents. px. */
+  onPlace: (at: { x: number; y: number; w: number }) => void = () => undefined;
+
+  constructor() {
+    this.el = document.createElement("canvas");
+    this.el.setAttribute("aria-hidden", "true");
+    new ResizeObserver(() => { this.measure(); this.paint(); }).observe(this.el);
+  }
+
+  /** Shows a price once its pieces have arrived. With `drop`, the old one is flattened and the next springs up. */
+  async show(fig: Figure, drop = false): Promise<void> {
+    if (this.now && !this.next && same(this.now.fig, fig)) return;
+    const set = lay(fig);
+    this.next = { fig, set };
+    await Promise.all(set.glyphs.map((g) => load(g.key)));
+    if (this.next?.fig !== fig) return; // a newer price overtook this one
+    if (!drop || still() || !this.now) { this.now = this.next; this.next = null; this.dropping = false; this.changed = -1e9; this.measure(); this.paint(); return; }
+    this.changed = performance.now();
+    this.dropping = true;
+    this.run();
+  }
+
+  /** The money that comes back, in green under the cents. null takes it away. */
+  async change(text: string | null, spring = false): Promise<void> {
+    if (text === (this.back?.fig.text ?? null)) return;
+    if (text === null) { this.back = null; this.paint(); return; }
+    const fig: Figure = { text, height: 0.3, tint: "leaf" };
+    const set = lay(fig);
+    await Promise.all(set.glyphs.map((g) => load(g.key)));
+    this.back = { fig, set, since: spring && !still() ? performance.now() : -1e9 };
+    this.run();
+  }
+
+  /** Your own thumb, in yellow, where you said yes. */
+  async thumb(on: boolean, press = false): Promise<void> {
+    if (!on) { this.mark = null; this.paint(); return; }
+    if (this.mark) return;
+    await load("m");
+    this.mark = { since: press && !still() ? performance.now() : -1e9 };
+    this.run();
+  }
+
+  /** Tells the page again where the shoulder is, after the box around the canvas was rebuilt. */
+  replace(): void { this.measure(); this.paint(); }
+
+  press(on: boolean): void {
+    if (on === this.down || still()) return;
+    this.down = on;
+    if (on) this.pressed = performance.now(); else this.released = performance.now();
+    this.run();
+  }
+
+  /** Fetches the pieces of a price that is about to be needed. */
+  prepare(fig: Figure): void { for (const g of lay(fig).glyphs) load(g.key).catch(() => undefined); }
+
+  private measure(): void {
+    const { clientWidth: w, clientHeight: hh } = this.el;
+    if (!w || !hh || !this.now) return;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    const [cw, ch] = [Math.round(w * dpr), Math.round(hh * dpr)];
+    if (this.el.width !== cw || this.el.height !== ch) { this.el.width = cw; this.el.height = ch; }
+    const s = this.now.set;
+    // The first figure runs off the left edge. 0.2 units below the line are for the shadow.
+    const crop = 0.02;
+    const scale = Math.min(w / (s.width - crop + 0.12), (hh - 8) / (s.tall + 0.52));
+    this.place = { scale, x: -crop * scale, line: hh - 0.3 * scale };
+    const x = this.place.x + (s.shoulder - 0.1) * scale;
+    this.onPlace({ x: Math.round(x), y: Math.round(this.place.line - (s.tall - s.cents - 0.2) * scale), w: Math.round(w - x) });
+  }
+
+  private run(): void {
+    if (this.frame) return;
+    const step = () => { this.frame = 0; if (this.paint()) this.frame = requestAnimationFrame(step); };
+    step();
+  }
+
+  /** Draws one frame. True while something still moves. */
+  private paint(): boolean {
+    const t = performance.now();
+    const g = this.el.getContext("2d");
+    if (!g || !this.now) return false;
+    let tall = 1, busy = false;
+    const since = t - this.changed;
+    if (this.dropping && this.next && since >= FLATTEN) { this.now = this.next; this.next = null; this.dropping = false; this.measure(); }
+    if (since < FLATTEN + RISE) {
+      tall = since < FLATTEN ? 1 - 0.86 * (since / FLATTEN) ** 2 : 0.14 + 0.86 * spring(since - FLATTEN, RISE);
+      busy = true;
+    }
+    if (this.down) { tall *= 1 - 0.12 * Math.min(1, (t - this.pressed) / PRESS); busy ||= t - this.pressed < PRESS; }
+    else if (t - this.released < RELEASE) { tall *= 0.88 + 0.12 * spring(t - this.released, RELEASE); busy = true; }
+    const dpr = this.el.width / (this.el.clientWidth || 1);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, this.el.clientWidth, this.el.clientHeight);
+    g.imageSmoothingQuality = "high";
+    const { scale, x, line } = this.place;
+    this.draw(g, this.now.set, x, line, scale, tall);
+    if (this.mark) {
+      const p = PIECES.m, img = ready.get("m"), age = t - this.mark.since;
+      const first = PIECES[this.now.set.glyphs[0].key];
+      if (img && first) {
+        const pop = age < RISE ? 1.5 - 0.5 * spring(age, RISE) : 1;
+        busy ||= age < RISE;
+        const k = (scale * 1.05 * pop) / p.ppu;
+        const [cx, cy] = [x + first.adv * 0.52 * scale, line - first.tall * 0.52 * scale * tall];
+        g.drawImage(img, cx - (p.w * k) / 2, cy - (p.h * k) / 2, p.w * k, p.h * k);
+      }
+    }
+    if (this.back) {
+      const age = t - this.back.since, s = this.now.set, b = this.back.set;
+      const room = { w: this.el.clientWidth - (x + (s.shoulder + 0.02) * scale), h: (s.tall - s.cents) * scale };
+      const k = Math.min(room.w / (b.width + 0.25), (room.h * 0.7) / b.tall);
+      this.draw(g, b, x + (s.shoulder + 0.12) * scale, line, k, age < RISE ? spring(age, RISE) : 1);
+      busy ||= age < RISE;
+    }
+    return busy;
+  }
+
+  private draw(g: CanvasRenderingContext2D, set: Row, x: number, line: number, scale: number, tall: number): void {
+    const wide = 1 + (1 - tall) * 0.12; // clay that is pressed down goes outward
+    for (const p of set.glyphs) {
+      const m = PIECES[p.key], img = ready.get(p.key);
+      if (!m || !img) continue;
+      const k = (scale * p.size) / m.ppu;
+      const mid = x + (p.x + (m.adv * p.size) / 2) * scale;
+      const w = m.w * k * wide;
+      g.drawImage(img, mid - ((m.left + (m.adv * m.ppu) / 2) / m.w) * w, line - p.y * scale * tall - m.base * k * tall, w, m.h * k * tall);
+    }
+  }
+}
+
+const same = (a: Figure, b: Figure) => a.text === b.text && a.tint === b.tint && a.height === b.height;

@@ -1,0 +1,24 @@
+/* The table and what lies on it. Every value a screen may use. */
+:root {
+  --ground: #9896d6; /* the table */
+  --coral: #f25c3d; /* the price, and yes to it */
+  --paperwhite: #f7f3ea; /* a sheet over the table, a bunch still left */
+  --yolk: #f7b529; /* your own mark */
+  --leaf: #1f5a2e; /* money coming back, a bunch in the hand */
+  --ink: #21194a;
+
+  --big: "Pally", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --text: "Chivo Variable", "Chivo", system-ui, sans-serif;
+  --size-note: 1rem;
+  --size-text: 1.25rem;
+  --size-head: 1.75rem;
+  --size-count: 4rem;
+
+  --round: 18px;
+  --edge: 16px;
+
+  /* passes its mark by 6% and settles */
+  --settle: 420ms;
+  --press: 80ms;
+  --spring: linear(0, 0.24 8%, 0.62 18%, 0.9 28%, 1.03 38%, 1.06 46%, 1.04 58%, 1.01 72%, 1);
+}
