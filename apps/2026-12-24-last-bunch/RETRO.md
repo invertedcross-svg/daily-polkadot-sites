@@ -13,11 +13,15 @@
 - 67 loose details in the first finish list: stage 4, finish pass.
 
 ## Rounds
-ROUNDS
+- Pitch: 1 round. First screen: 3 rounds, 22, 24 and 24 of 30, no pass.
+- Fresh readers: 2, with 95 and 92 unneeded words. Finish pass: 2, with 67 and 44 rows.
+- DESIGN
+- Product reviewer: 2 rounds, 20 and 24 of 30, lowest 3 and 4. Pass in round 2, "needs in-app proof".
 
 ## Deal
 - A31 type as image, B18 clay 3D, midtone violet ground, spring motion. No veto.
 - The entries were enough to build from. The medium took a renderer of its own, which the menu does not warn about.
 
 ## Time
-TIME
+- By the commit log: pitch, direction and contract 17 minutes, first full build 16, first screen and its rounds 60, readers and the first finish list 45, reviews and their fixes TIMEREV.
+- Most waiting was for the check run, 8 to 12 minutes each. The two renders of clay took 20.

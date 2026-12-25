@@ -15,3 +15,8 @@ Finish pass (2728ee3): 67 rows. Most are fixed; the ones left are in reviews/wea
 
 Design critic, round 1 (547cdb6): 41 of 50, lowest finish 3 and layout 3. Product reviewer, round 1: 20 of 30, lowest 3 (better, chain, app, return). Both said rework.
 Changed: a stall has a place, shown before and after paying and in the chat (a new contract field). A refund waits 15 minutes after anyone was served, so taking flowers and asking for the money back is harder. The home screen is the stall that is selling, with its flowers and its price. A sale can end with bunches left over. The page says who just took one. The words wait for the clay. Wide screens put what follows a wide button under it.
+
+Design critic, round 2 (bf81dd1): 41 of 50, lowest layout 3 and finish 3. Product reviewer, round 2: 24 of 30, every score 4, pass, needs in-app proof.
+Changed: the empty table is one large place where a flower stood, cut by a small program of its own (clay/hole.py). The bouquet is rougher and as large as a price. A buyer's button and what follows it stay under the number on a wide screen from the yes on. The grower's list runs in two columns there. The opening form ends with its button. The refund link asks "Nobody there?", and the grower is told what to ask for before handing over.
+Finish pass, second (c8b3fed): 44 rows. Fixed, or in reviews/weak-spots.md with the reason.
+Walk of preview 1.0.9 at 1280 px: a fall on the home screen, a yes, the stop and a collect, by mouse and by keyboard. "Newcomer" stood as a first name in the sample; the two visitors have names now.
