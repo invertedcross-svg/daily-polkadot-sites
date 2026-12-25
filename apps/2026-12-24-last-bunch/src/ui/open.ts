@@ -73,7 +73,7 @@ export class Opening {
     this.act();
     fill(this.el,
       h("header", { class: "top" }, h("div", { class: "who" }, h("h1", null, this.again ? "Same again?" : "Open your stall"), this.w.stage ? h("span", { class: "tag" }, "Sample") : null), h("button", { class: "quiet", type: "button", "data-key": "home", onclick: () => this.go.home() }, "All stalls")),
-      h("div", { class: "tally" }, h("p", { class: "count" }, `${bunches(a.count)}`),
+      h("div", { class: "tally" }, h("p", { class: "count" }, `Sell ${a.count}`),
         h("div", { class: "nudges" }, nudge("less", "One bunch fewer", "−", a.count <= 1, () => this.change({ count: a.count - 1 })), nudge("more", "One bunch more", "+", a.count >= MOST_BUNCHES, () => this.change({ count: a.count + 1 }))),
         this.flowers.el),
       h("div", { class: "price" }, h("div", { class: "number", role: "group", "aria-label": `Starts at ${usd(a.from)}` }, this.clay.el,

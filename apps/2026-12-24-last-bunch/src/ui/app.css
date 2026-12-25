@@ -145,7 +145,7 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
   .stall > :not(.price) { grid-column: 2; }
   .stall .price .slab { margin-right: 0; width: calc(100% - var(--edge)); }
   /* the button stands at the number's shoulder, under the cents */
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="selling"], [data-part="missed"], .opening) .price :is(.slab, .said) { position: absolute; left: var(--sx); top: calc(var(--sy) + 48px); width: max(260px, calc(var(--sw) - 20px)); margin: 0; }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="selling"], [data-part="missed"], .opening) .price :is(.slab, .said) { position: absolute; left: var(--sx); top: calc(var(--sy) + 48px); width: max(300px, calc(var(--sw) - 20px)); padding-inline: 12px; margin: 0; }
   .stall .price .said { padding: 0; }
   /* a buyer can ask to be told, between the clock and the button */
   .stall[data-part="looking"] .price .slab { top: calc(var(--sy) + 88px); }

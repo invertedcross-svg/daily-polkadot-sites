@@ -94,8 +94,8 @@ export class Clay {
   private down = false;
   private frame = 0;
   private place: { scale: number; x: number; line: number } = { scale: 1, x: 0, line: 0 };
-  /** On a screen where the price has settled, the canvas is only as high as the number. */
-  snug = false;
+  /** The canvas is as high as a number this tall needs, so the button stays put while the price falls. 0 for the number itself. */
+  least = 0;
   /** Room for the shadow under the number, in units: less when a button stands right below. */
   foot = 0.34;
   /** Called when the shoulder moves, so words can sit under the cents. px. */
@@ -158,7 +158,7 @@ export class Clay {
     const { set } = this.now;
     const w = this.el.clientWidth;
     this.el.style.height = "";
-    if (this.snug && w) this.el.style.height = `${Math.min(this.el.clientHeight, Math.ceil((w / (set.width + 0.1)) * (set.tall + this.foot + 0.22) + 8))}px`;
+    if (w) this.el.style.height = `${Math.min(this.el.clientHeight, Math.ceil((w / (set.width + 0.1)) * (Math.max(set.tall, this.least) + this.foot + 0.22) + 8))}px`;
     const hh = this.el.clientHeight;
     if (!w || !hh) return;
     const dpr = Math.min(2, devicePixelRatio || 1);

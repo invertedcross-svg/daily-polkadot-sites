@@ -1,5 +1,6 @@
 {
   "timezone": "America/Los_Angeles",
+  "lint": { "allow": [{ "rule": "L18", "match": "page open-", "why": "The price stands in the left 57% of the screen as a drawn canvas, which the check does not count. With it the screen runs from edge to edge, controls beside it." }] },
   "states": [
     { "name": "start", "hash": "", "hero": true },
     { "name": "yes-sheet", "hash": "#demo=start", "clicks": [".number .slab"], "wait": 500 },

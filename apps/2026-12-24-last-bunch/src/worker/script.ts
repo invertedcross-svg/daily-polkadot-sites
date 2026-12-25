@@ -90,7 +90,7 @@ export function makeScript(kept: Kept): Script {
       return s.off || now > s.collectBy ? (canSettle(s, now) ? [o("settle", s.off ? "Send my money back" : `Send me my ${usd(back(s, yesOf(s, me)!))}`)] : []) : [o("have", "I have them"), o("nobody", "Nobody’s at the stall")];
     }
     if (role === "grower") return on ? [o("hand", "Sold one in person"), o("who", "Who’s in?")] : canSettle(s, now) ? [o("settle", s.off ? "Send everyone’s money back" : "Take the last money")] : [];
-    return on ? [o("yes", `Take a bunch at ${usd(priceNow(s, now))}`), o("low", "What’s left?")] : [];
+    return on ? [o("yes", `Take a bunch, ${usd(priceNow(s, now))}`), o("low", "What’s left?")] : [];
   }
 
   const review = async (c: Contract, me: string, s: Sale, typed = ""): Promise<Reply> => {

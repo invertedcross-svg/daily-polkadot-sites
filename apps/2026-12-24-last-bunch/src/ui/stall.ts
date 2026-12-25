@@ -89,7 +89,7 @@ export class Stall {
     this.last = { id: s.id, part, figure: figure.text };
     // The screen has a new thing to say, so it is read from its first word.
     if (was && was.id === s.id && was.part !== part) scrollTo({ top: 0, behavior: still() ? "auto" : "smooth" });
-    this.clay.snug = part !== "looking" && part !== "in" && part !== "selling" && part !== "collect";
+    this.clay.least = part === "looking" || part === "in" || part === "selling" ? 1.64 : 0;
     this.drawPrice(s, part);
     this.drawUnder(s, part, mine, seen);
     this.tick();
@@ -128,7 +128,7 @@ export class Stall {
     const price = usd(priceNow(s, this.w.now()));
     const mine = yesOf(s, this.w.state.get().me);
     const slab: Partial<Record<Part, [string, string, () => void]>> = {
-      looking: [`Take a bunch at ${price}`, "coral", () => this.yes()],
+      looking: [`Take a bunch, ${price}`, "coral", () => this.yes()],
       collect: ["I have them", "leaf", () => this.collect()],
       selling: ["Sold one in person", "paper", () => this.byHand()],
       missed: this.w.state.get().follows ? ["You’ll hear next time", "yolk", () => void this.w.follow(s, false)] : ["Tell me next time", "paper", () => void this.w.follow(s, true)],
@@ -136,7 +136,7 @@ export class Stall {
     const over = part === "sold" || part === "called-off" || part === "off" || part === "refunded" || part === "has";
     const left0 = s.yeses.filter((y) => y.state === "waiting");
     const settles = canSettle(s, this.w.now());
-    const act = slab[part] ?? (settles ? [s.off ? (mine ? `Get my ${usd(mine.paid)} back` : "Send the money back") : `Take ${usd(lastPrice(s) * BigInt(left0.length))} from ${left0.length === 1 ? left0[0].name : "no-shows"}`, "leaf", () => this.settle()] as const
+    const act = slab[part] ?? (settles ? [s.off ? (mine ? `Get my ${usd(mine.paid)} back` : "Send the money back") : `Take ${left0.length === 1 ? `${left0[0].name}’s` : "the last"} ${usd(lastPrice(s) * BigInt(left0.length))}`, "leaf", () => this.settle()] as const
       : over && s.grower === this.w.state.get().me && (s.off || s.yeses.every((y) => y.state !== "waiting")) ? ["Open again", "coral", () => this.go.openLike(s)] as const : null);
     const sig = `${part} ${act?.[0].replace(/\$.*/, "") ?? ""} ${act?.[1] ?? ""}`;
     const label = part === "in" ? `You’re in at ${usd(yesOf(s, this.w.state.get().me)?.paid ?? 0n)}` : null;
@@ -177,7 +177,7 @@ export class Stall {
     else if (part === "collect") say(mine && back(s, mine) > 0n ? "" : "You took the last one");
     else if (part === "has") say(mine && back(s, mine) > 0n ? "came back" : "what you paid");
     else if (part === "refunded" || part === "off") say(part === "refunded" ? "came back" : canSettle(s, now) ? "to get back" : "came back");
-    else if (part === "sold" && total(s) > 0n) say(s.yeses.some((y) => y.state === "waiting") ? `${usd(takings(s).got)} paid so far` : "all paid");
+    else if (part === "sold" && total(s) > 0n) say(s.yeses.some((y) => y.state === "waiting") ? `${usd(takings(s).got)} paid` : "all paid");
     else say("");
   }
 
@@ -201,7 +201,7 @@ export class Stall {
         h("fieldset", { class: "walk" }, h("legend", null, "Tell the stall how far you are"),
           WALKS.map((m) => h("button", { class: `chip${m === said ? " on" : ""}`, type: "button", "data-key": `walk-${m}`, "aria-pressed": String(m === said), onclick: () => void this.w.walk(m) }, `${m} min`))));
     }
-    if (part === "collect") parts.push(now <= s.collectBy ? quiet("nobody", "Stall empty? Get a refund", () => this.nobody()) : line(`Collecting ended at ${by}. The bunch was kept for you, so it’s paid for.`));
+    if (part === "collect") parts.push(now <= s.collectBy ? quiet("nobody", "Get a refund", () => this.nobody()) : line(`Collecting ended at ${by}. The bunch was kept for you, so it’s paid for.`));
     if (part === "has") parts.push(line(`You paid ${usd(lastPrice(s))}, like everybody.`), this.followChip(s, seen));
     if (part === "refunded") parts.push(line("You can’t buy from this stall again."));
     if (part === "off" && mine) parts.push(line("The stall called it off. Everyone gets all their money back."));
@@ -241,7 +241,7 @@ export class Stall {
   private sampleBar(part: Part): HTMLElement {
     const wren = part === "selling" || part === "sold" || part === "called-off";
     return h("p", { class: "sample" }, 
-      part === "in" ? h("button", { class: "quiet", type: "button", "data-key": "play", disabled: this.w.playing, onclick: () => void this.w.play(460) }, "Skip to the last bunch") : null,
+      part === "in" ? h("button", { class: "quiet", type: "button", "data-key": "play", disabled: this.w.playing, onclick: () => void this.w.play(460) }, "Fast-forward") : null,
       h("button", { class: "quiet", type: "button", "data-key": "swap", onclick: () => void this.w.swap() }, wren ? "Try the buyer’s side" : "Try the seller’s side"));
   }
 
