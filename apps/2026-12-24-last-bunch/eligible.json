@@ -1,0 +1,34 @@
+{
+  "fact": "The price only ever goes down, and whoever takes the last bunch sets it for everybody.",
+  "reflex": ["pastel bouquet photo with a script face", "chalkboard and kraft paper market sign"],
+  "layouts": {
+    "A01": "ok", "A02": "ok", "A03": "no: one price, no parts to annotate",
+    "A04": "no: one stall, location is not the question", "A05": "ok",
+    "A06": "no: no slots to choose from", "A07": "ok",
+    "A08": "no: a sale is one hour, not a cycle", "A09": "no: no true plan of the market exists",
+    "A10": "ok", "A11": "ok", "A12": "ok",
+    "A13": "no: one item, not thirty", "A14": "no: content does not split into numbered pages",
+    "A15": "no: buyers did not agree to be ranked", "A16": "ok",
+    "A17": "no: needs price, count left and time together", "A18": "no: nothing sums to one total by parts",
+    "A19": "ok", "A20": "no: no answer changes the next question",
+    "A21": "no: a live price can't wait behind frames", "A22": "no: one decision, not a queue of ten",
+    "A23": "no: a simple product used in one minute", "A24": "no: one kind of bunch, no series",
+    "A25": "ok", "A26": "no: a form does it in one tap",
+    "A27": "ok", "A28": "no: nothing to recognise with a camera",
+    "A29": "no: a market is a noisy place", "A30": "no: buyers are first-time strangers",
+    "A31": "ok", "A32": "ok",
+    "A33": "no: nobody edits it, one item", "A34": "no: nearness means nothing here",
+    "A35": "no: real money is at risk", "A36": "no: fewer than six functions"
+  },
+  "languages": {
+    "B01": "ok", "B02": "ok", "B03": "no: money is paid on this screen", "B04": "ok",
+    "B05": "no: the point is that it is cheap", "B06": "no: the price needs exact reading",
+    "B07": "ok", "B08": "no: no spatial relation", "B09": "no: a sale between people, not equipment",
+    "B10": "ok", "B11": "ok", "B12": "ok", "B13": "no: proof of payment is on this screen",
+    "B14": "ok", "B15": "ok", "B16": "ok", "B17": "ok", "B18": "ok", "B19": "ok",
+    "B20": "no: no real photos of this grower exist", "B21": "no: no footage of this stall exists",
+    "B22": "ok", "B23": "ok", "B24": "no: it holds strangers' money, trust matters",
+    "B25": "ok", "B26": "no: people pay on it", "B27": "ok", "B28": "ok", "B29": "ok",
+    "B30": "no: the main text changes every three minutes"
+  }
+}

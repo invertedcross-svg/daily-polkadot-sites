@@ -1,0 +1,3 @@
+2026-12-25 orient done. Last retro: Fifty Across, 9 faults caught late, mostly motion with nothing to see and loose details on finished screens. Untried shapes: open-public, chat-first.
+2026-12-25 pitch done. Round 1: Last Bunch got build. Settled from its review: the lowest price is shown, the promise is "never more than your yes", the number left is as visible as the price. Next: stage 2.
+2026-12-25 direction done. A31 type as image, B18 clay 3D, midtone violet ground, springs. Palette seen, fonts Pally and Chivo fetched-checked. The clay is rendered offline by a small ray marcher and drawn on a canvas. Next: contract and stage 3.

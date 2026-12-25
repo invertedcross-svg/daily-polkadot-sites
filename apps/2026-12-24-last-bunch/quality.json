@@ -1,0 +1,8 @@
+{
+  "timezone": "America/Los_Angeles",
+  "states": [
+    { "name": "start", "hash": "" },
+    { "name": "demo-start", "hash": "#demo=start", "wait": 1000 },
+    { "name": "demo-error", "hash": "#demo=refused", "wait": 1000 }
+  ]
+}

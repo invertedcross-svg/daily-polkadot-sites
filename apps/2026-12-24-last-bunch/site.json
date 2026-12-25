@@ -1,0 +1,37 @@
+{
+  "name": "last-bunch-dec24.paseo",
+  "displayName": "Last Bunch",
+  "description": "One falling price for the last bunches on a market stall. Everyone who says yes pays the last price.",
+  "category": "selling",
+  "bar": {
+    "depth": [
+      "algorithm",
+      "multiparty",
+      "realtime"
+    ],
+    "stack": [
+      "contracts",
+      "assets",
+      "statements",
+      "app"
+    ],
+    "capabilities": [
+      "contract",
+      "signer",
+      "assets",
+      "statement-store",
+      "chat",
+      "notifications",
+      "username",
+      "host-storage"
+    ]
+  },
+  "originality": {
+    "shape": "open-public",
+    "nearest": [
+      "the-usual-dec20",
+      "fair-shake-dec16",
+      "reserved-dec18"
+    ]
+  }
+}

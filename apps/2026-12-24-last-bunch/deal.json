@@ -1,0 +1,124 @@
+{
+ "seed": "2026-12-24-last-bunch",
+ "ledger_length": 18,
+ "layouts": [
+  "A01",
+  "A02",
+  "A05",
+  "A07",
+  "A10",
+  "A11",
+  "A12",
+  "A16",
+  "A19",
+  "A25",
+  "A27",
+  "A31",
+  "A32"
+ ],
+ "languages": [
+  "B01",
+  "B02",
+  "B04",
+  "B07",
+  "B10",
+  "B11",
+  "B12",
+  "B14",
+  "B15",
+  "B16",
+  "B17",
+  "B18",
+  "B19",
+  "B22",
+  "B23",
+  "B25",
+  "B27",
+  "B28",
+  "B29"
+ ],
+ "slack": 0,
+ "directions": [
+  {
+   "layout": "A31",
+   "layout_group": "surface",
+   "language": "B18",
+   "language_kind": "M",
+   "medium": "3d",
+   "ground": "midtone",
+   "type": "rounded",
+   "explain": "E5",
+   "motion": "spring",
+   "density": "medium",
+   "hue": "270-300",
+   "fonts": {
+    "display": [
+     "Pally",
+     "Grandstander",
+     "Fredoka",
+     "Zen Maru Gothic"
+    ],
+    "text": [
+     "Synonym",
+     "Ranade",
+     "Amulya",
+     "Chivo"
+    ]
+   }
+  },
+  {
+   "layout": "A27",
+   "layout_group": "language",
+   "language": "B02",
+   "language_kind": "T",
+   "medium": "dom",
+   "ground": "saturated",
+   "type": "grotesque",
+   "explain": "E6",
+   "motion": "mechanical",
+   "density": "dense",
+   "hue": "180-210",
+   "fonts": {
+    "display": [
+     "Sporting Grotesque",
+     "Overpass",
+     "Uncut Sans",
+     "Special Gothic"
+    ],
+    "text": [
+     "Neco",
+     "Alegreya Sans",
+     "Besley",
+     "National Park"
+    ]
+   }
+  },
+  {
+   "layout": "A07",
+   "layout_group": "timeplace",
+   "language": "B22",
+   "language_kind": "L",
+   "medium": "photo",
+   "ground": "midtone",
+   "type": "slab",
+   "explain": "E6",
+   "motion": "spring",
+   "density": "medium",
+   "hue": "240-270",
+   "fonts": {
+    "display": [
+     "Server Mono",
+     "Hepta Slab",
+     "Special Elite",
+     "Holtwood One SC"
+    ],
+    "text": [
+     "Switzer",
+     "B612",
+     "Hanken Grotesk",
+     "Faculty Glyphic"
+    ]
+   }
+  }
+ ]
+}
