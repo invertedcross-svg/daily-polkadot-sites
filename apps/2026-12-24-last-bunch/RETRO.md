@@ -23,5 +23,5 @@
 - The entries were enough to build from. The medium took a renderer of its own, which the menu does not warn about.
 
 ## Time
-- By the commit log: pitch, direction and contract 17 minutes, first full build 16, first screen and its rounds 60, readers and the first finish list 45, reviews and their fixes TIMEREV.
+- By the commit log: pitch, direction and contract 17 minutes, first full build 16, first screen and its rounds 60, readers and the first finish list 45, reviews and their fixes 105.
 - Most waiting was for the check run, 8 to 12 minutes each. The two renders of clay took 20.

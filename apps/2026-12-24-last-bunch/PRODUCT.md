@@ -70,7 +70,7 @@ The sample is Saturday, December 19, 2026, at 1:24 pm.
 **The reviewer's points:**
 
 - **Lowest price.** Wren sets it and it is on the screen. If bunches are left at closing, everybody pays the price the clock ended on, never less than that.
-- **Fake buyers.** A friend of Wren's could take the last bunch early. No screen says she can't. The promise is: never more than the price you said yes to. One bunch per account; one person with two accounts could still take two.
+- **Fake buyers.** A friend of Wren's could take the last bunch early. No screen says she can't. The promise is: never more than the price you said yes to. One bunch per account, so two accounts can take two.
 - **Waiting.** The number left is as visible as the price.
 - **Chat.** The price, the yes, the stop, the change and next Saturday's opening all arrive there.
 
