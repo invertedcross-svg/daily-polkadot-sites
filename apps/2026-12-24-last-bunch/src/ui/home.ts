@@ -18,7 +18,7 @@ export class Home {
   private count = h("p", { class: "count" });
   private shoulder = h("p");
   private price: HTMLElement;
-  private entry = h("button", { class: "entry", type: "button", "data-key": "first", "data-content": true, onclick: () => { if (this.first) this.visit(this.first.id); } });
+  private entry = h("button", { class: "entry coral", type: "button", "data-key": "first", "data-content": true, onclick: () => { if (this.first) this.visit(this.first.id); } });
   private slab: HTMLButtonElement;
   private hole = hole();
   private lists = h("div", { class: "under" });
@@ -31,7 +31,7 @@ export class Home {
     const wide = matchMedia("(min-width: 900px)").matches;
     this.clay.edge = wide ? 40 : 16;
     this.clay.least = 1.64;
-    this.clay.onPlace = ({ x, y, w: width, h: under }) => { for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", width], ["--sh", under]] as const) this.el.style.setProperty(k, `${v}px`); };
+    this.clay.onPlace = ({ x, y, w: width }) => { for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", width]] as const) this.el.style.setProperty(k, `${v}px`); };
     this.clay.el.onclick = () => this.entry.click();
     this.slab = h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: open }, "Open your stall");
     this.price = h("div", { class: "price" }, h("div", { class: "number live", role: "group" }, this.clay.el, this.entry), h("div", { class: "shoulder" }, this.shoulder));
@@ -49,6 +49,7 @@ export class Home {
     this.el.dataset.part = s ? "some" : "none";
     this.price.hidden = this.flowers.el.hidden = !s;
     this.hole.hidden = !!s;
+    this.slab.className = `slab ${s ? "paper" : "coral"}`; // the stall that is selling comes first
     fill(this.count, s ? "Selling now" : "None open");
     if (s) this.flowers.set(s.count, left(s), -1);
     if (s) fill(this.entry, h("span", null, h("span", null, s.stall), h("small", null, s.place)), h("span", null, `${left(s)} left`));

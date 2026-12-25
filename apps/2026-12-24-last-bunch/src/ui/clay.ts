@@ -60,7 +60,9 @@ function lay(f: Figure): Row {
     // 1 and 7 reach out to the left at the height of the sign.
     x = p.adv * DOLLAR + (/^[17]/.test(whole) ? 0.24 : 0.1);
   }
-  for (const c of whole) { const p = PIECES[key(c)]; if (!p) continue; const at = { key: key(c), x, y: 0, size: 1 }; first ??= at; glyphs.push(at); x += p.adv + GAP; }
+  // The arm of a 4 reaches out on both sides, so it stands a little further off.
+  let before = "";
+  for (const c of whole) { const p = PIECES[key(c)]; if (!p) continue; if (before && (c === "4" || before === "4")) x += 0.1; before = c; const at = { key: key(c), x, y: 0, size: 1 }; first ??= at; glyphs.push(at); x += p.adv + GAP; }
   const shoulder = x + 0.08;
   x = shoulder;
   let was = "";
@@ -116,7 +118,7 @@ export class Clay {
   /** Room for the shadow under the number, in units: less when a button stands right below. */
   foot = 0.34;
   /** Called when the shoulder moves, so words can sit under the cents. px. */
-  onPlace: (at: { x: number; y: number; w: number; h: number }) => void = () => undefined;
+  onPlace: (at: { x: number; y: number; w: number; h: number; line: number }) => void = () => undefined;
 
   constructor() {
     this.el = document.createElement("canvas");
@@ -187,7 +189,7 @@ export class Clay {
     const scale = Math.min(wide, (hh - 8) / (s.tall + this.foot + 0.22));
     this.place = { scale, x: this.edge, line: hh - this.foot * scale };
     const x = this.place.x + (s.shoulder - 0.03) * scale;
-    this.onPlace({ x: Math.round(x), y: Math.round(this.place.line - (s.tall - s.cents - 0.2) * scale), w: Math.round(w - x), h: Math.round(hh - (this.place.line - (s.tall - s.cents - 0.2) * scale)) });
+    this.onPlace({ x: Math.round(x), y: Math.round(this.place.line - (s.tall - s.cents - 0.2) * scale), w: Math.round(w - x), h: Math.round(hh - (this.place.line - (s.tall - s.cents - 0.2) * scale)), line: Math.round(this.place.line) });
   }
 
   private run(): void {
@@ -232,8 +234,9 @@ export class Clay {
     if (this.back) {
       const age = t - this.back.since, s = this.now.set, b = this.back.set;
       const room = { w: this.el.clientWidth - (x + (s.shoulder + 0.02) * scale), h: (s.tall - s.cents) * scale };
-      const k = Math.min((room.w - this.edge) / b.width, (room.h * 0.46) / b.tall);
-      this.draw(g, b, x + (s.shoulder - 0.02) * scale, line, k, age < RISE ? spring(age, RISE) : 1);
+      const k = Math.min((room.w - this.edge) / b.width, (room.h - 44) / b.tall);
+      this.draw(g, b, x + (s.shoulder - 0.02) * scale, line - 30, k, // its caption stands under it
+         age < RISE ? spring(age, RISE) : 1);
       busy ||= age < RISE;
     }
     return busy;

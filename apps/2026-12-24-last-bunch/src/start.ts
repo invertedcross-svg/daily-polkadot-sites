@@ -153,5 +153,5 @@ const strip = (p: Place & { sheet?: string }): Place => { const { sheet: _, ...r
 function torn(home: () => void): HTMLElement {
   return h("main", { class: "stall home", "data-part": "none" }, h("header", { class: "top" }, h("h1", null, "Last Bunch")),
     h("div", { class: "tally" }, h("p", { class: "count" }, "No stall here")), hole(),
-    h("div", { class: "under" }, h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: home }, "See all stalls"), h("p", { class: "line" }, "The link is broken. Scan the sign again.")));
+    h("div", { class: "under" }, h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: home }, "See all stalls"), h("p", { class: "line" }, "That link is broken. Scan again.")));
 }

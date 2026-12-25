@@ -68,7 +68,7 @@ export class Stall {
     this.el.append(
       h("header", { class: "top" }, h("div", null, h("div", { class: "who" }, this.name, w.stage ? h("span", { class: "tag" }, "Sample stall") : null), this.what, this.place), h("button", { class: "quiet", type: "button", "data-key": "home", onclick: () => go.home() }, "All stalls")),
       h("div", { class: "tally" }, this.count, this.beside, this.flowers.el), this.price, this.under);
-    this.clay.onPlace = ({ x, y, w: width, h: under }) => { for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", width], ["--sh", under]] as const) this.el.style.setProperty(k, `${v}px`); };
+    this.clay.onPlace = ({ x, y, w: width, line }) => { for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", width], ["--sl", line]] as const) this.el.style.setProperty(k, `${v}px`); };
     if (w.stage) void w.name().then((n) => { this.name0 ||= n; });
   }
 
@@ -138,7 +138,6 @@ export class Stall {
     // The grower sees who is looking. A buyer hears of it only when there are more people than bunches.
     const crowd = seen.watching + 1;
     if (part === "selling" && seen.watching > 0) return `${seen.watching} watching`;
-    if (part === "sold" && takings(s).got > 0n) return s.yeses.some((y) => y.state === "waiting") ? `${usd(takings(s).got)} paid` : "all paid";
     return part === "looking" && crowd > left(s) ? `${crowd} of you here` : null;
   }
 
@@ -189,10 +188,10 @@ export class Stall {
       fill(this.price, box, h("div", { class: "shoulder" }, hand ? null : this.shoulder, this.told));
     }
     // On a wide screen the button stands beside the number, so the shadow has the floor to itself.
-    const beside = matchMedia("(min-width: 900px)").matches && ["looking", "selling", "missed"].includes(part);
+    const beside = matchMedia("(min-width: 900px)").matches && ["looking", "selling"].includes(part);
     this.clay.side = beside ? 320 : 0;
-    this.clay.foot = (act || label) && (part === "in" || part === "collect" || part === "has" || over || !matchMedia("(min-width: 900px)").matches) ? (over ? 0.46 : 0.34) : 0.52;
-    this.clay.edge = part === "has" ? 6 : matchMedia("(min-width: 900px)").matches ? 40 : 16;
+    this.clay.foot = (act || label) && (!beside || !matchMedia("(min-width: 900px)").matches) ? 0.34 : 0.52;
+    this.clay.edge = part === "has" ? 14 : matchMedia("(min-width: 900px)").matches ? 40 : 16;
     const slabNow = this.price.querySelector(".slab, .words");
     const text = act?.[0] ?? label;
     if (slabNow && text && slabNow.textContent !== text) slabNow.textContent = text;
@@ -215,6 +214,7 @@ export class Stall {
     if (part === "looking" || part === "in" || part === "selling") say(next ? `Falls to ${usd(next.price)} in ${countdown(next.at - now)}` : `As low as it goes. Closes at ${clock(s.closesAt)}`);
     else if (part === "collect") say(mine && back(s, mine) > 0n ? "comes back" : "You took the last one");
     else if (part === "has") say(mine && back(s, mine) > 0n ? "came back" : "what you paid");
+    else if (part === "sold" && total(s) > 0n) say(takings(s).got === 0n ? "in all" : s.yeses.some((y) => y.state === "waiting") ? `${usd(takings(s).got)} paid` : "all paid");
     else if (part === "called-off" && s.yeses.length) say(canSettle(s, now) ? "to return" : "returned");
     else if (part === "refunded" || part === "off") say(part === "off" && canSettle(s, now) ? "comes back" : "came back");
     else say("");
@@ -227,7 +227,7 @@ export class Stall {
     // "10 min" stays lit while they walk, and hands over to "5 min" on the way.
     const said = eta && eta > now ? WALKS.find((m) => m * 60 >= eta - now) : undefined;
     const parts: (Node | null)[] = [];
-    const quiet = (key: string, text: string, onclick: () => void) => h("button", { class: "quiet", type: "button", "data-key": key, onclick }, text);
+    const quiet = (key: string, text: string, onclick: () => void) => h("button", { class: key === "off" ? "quiet ends" : "quiet", type: "button", "data-key": key, onclick }, text);
     const line = (...text: (string | Node)[]) => h("p", { class: "line" }, ...text);
     refill(this.told, part === "looking" ? [seen.tell
         ? h("button", { class: "chip on", type: "button", "data-key": "tell", onclick: () => void this.w.forget(s) }, `Telling you at $${bareText(seen.tell.price)}, ${clock(seen.tell.at)}`)
@@ -240,7 +240,7 @@ export class Stall {
     if (part === "collect") parts.push(now <= s.collectBy ? quiet("nobody", "Nobody there?", () => this.nobody()) : line(`Collecting ended at ${by}. The bunch was kept for you, so it’s paid for.`));
     if (part === "has") parts.push(line(`You paid ${usd(lastPrice(s))}, like everybody.`));
     if (part === "refunded") parts.push(line(s.off ? "The stall called it off." : "You can’t buy from this stall again."));
-    if (part === "missed") parts.push(line(s.off ? "Everyone gets everything back." : s.yeses.length === 0 ? "Nobody said yes this time." : `${s.yeses.length} ${s.yeses.length === 1 ? "person" : "people"} paid this.`));
+    if (part === "missed") parts.push(line(s.off ? "Everyone gets everything back." : s.yeses.length === 0 ? "Nobody said yes this time." : `${s.yeses.length} ${s.yeses.length === 1 ? "person" : "people"} paid ${usd(lastPrice(s))}.`));
     if (part === "selling" || part === "sold" || part === "called-off") parts.push(this.people(s, part, seen), h("div", { class: "row" },
       part !== "selling" ? null : s.yeses.length ? quiet("sign", "Show the sign", () => this.go.sign(s)) : quiet("hand", "Sold one in person", () => this.byHand()),
       (part === "selling" || part === "sold") && s.collected === 0 && now <= s.collectBy ? quiet("off", "Call it off", () => this.callOff()) : null));
@@ -265,7 +265,7 @@ export class Stall {
     const coins = s.byHand ? `, ${s.byHand} in person` : "";
     const head = part === "selling" ? `${s.yeses.length} paid${coins}` : part === "sold" ? `${s.yeses.filter((y) => y.state !== "returned").length} at ${usd(lastPrice(s))}${coins}` : `${s.yeses.length} were in`;
     return h("section", { class: "people" }, h("h2", null, head),
-      h("ul", { class: s.yeses.length > 7 ? "two" : null, style: `--rows:${Math.ceil(s.yeses.length / 2)}` }, [...s.yeses].sort((a, b) => rank(a) - rank(b) || (rank(a) ? 0 : seen.walks.get(a.who)! - seen.walks.get(b.who)!) || a.at - b.at).map((y) => h("li", { class: y.state === "waiting" ? null : "over", data: true }, h("span", null, y.name), h("span", { class: say(y) === "never came" ? "tag" : null }, say(y))))),
+      h("ul", { class: s.yeses.length > 7 ? "two" : null, style: `--rows:${Math.ceil(s.yeses.length / 2)}` }, [...s.yeses].sort((a, b) => rank(a) - rank(b) || (rank(a) ? 0 : seen.walks.get(a.who)! - seen.walks.get(b.who)!) || a.at - b.at).map((y) => h("li", { class: y.state === "waiting" ? null : "over", data: true }, h("span", null, y.name), h("span", { class: say(y) === "never came" ? "late" : null }, say(y))))),
       seen.noShows ? h("p", { class: "line" }, `${seen.noShows} took money back because nobody was here.`) : null);
   }
 

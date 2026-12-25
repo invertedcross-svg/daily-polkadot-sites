@@ -39,4 +39,16 @@ What a hostile or a confused person can do, and what holds.
 - **Nora and Theo lead the list while they are walking and not at the end.** Whoever is on the way comes first.
 - **"4 watching" is missing on a stall that just opened.** Nobody is watching yet.
 - **The code on the sign stops short of the column on a desktop.** It is as large as fits the window's height.
-- **The distance tiles are tight beside the price on a desktop.** They keep 8 px at each side.
+- **The two zeros are round beside $8.00 and tall beside $12.00.** The clay is tall when the price is high and flat when it is low. That is the idea of the site.
+- **The digit's shadow falls under the column beside it on a desktop.** The button lies on top of it, as a thing on a table would.
+- **"Try the buyer's side" is on the left on a stall that just opened.** There is no list of names yet, so its links stand under the button.
+- **"Sold one in person" and "Show the sign" trade places.** Before the first buyer the sign is what matters. After it, the count is.
+- **The grower's tray is small beside the form and the list, and large between them.** Both need the column's height.
+- **The headline stands at mid-height beside the empty place on a desktop.** It is one group with its button, and the place is as high as the window.
+- **The left column ends above a long list or form.** The price stays in view while the list scrolls.
+- **The button in the two plain sheets is dark.** The cream it was opened with can't be seen on a cream sheet.
+- **"Sample stall" follows "Same again?".** It marks the screen as the sample, whatever the title is.
+- **The place is in the header and again in the pick-up sentence.** The sentence is the instruction, and it is read alone.
+- **The sign's column is short beside the code on a desktop.** There is nothing more to say there.
+- **"Falls to $11.50 in 2:59" takes three lines beside $12.00 on a phone.** Two wide digits leave 75 px.
+- **The minus sits in the shadow of the 0 on the opening form.** It covers it.

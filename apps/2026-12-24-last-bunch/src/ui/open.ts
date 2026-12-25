@@ -90,7 +90,7 @@ export class Opening {
         h("div", { class: "field" }, h("span", null, `Never under ${usd(a.floor)}`),
           h("div", { class: "nudges" }, nudge("floor-down", "Lowest price 50 cents lower", "−", a.floor <= HALF, () => this.change({ floor: a.floor - HALF })), nudge("floor-up", "Lowest price 50 cents higher", "+", a.floor + HALF > a.from, () => this.change({ floor: a.floor + HALF })))),
         h("fieldset", { class: "walk" }, h("legend", null, "Sell until"), CLOSES.map((m) => h("button", { class: `chip${m === a.minutes ? " on" : ""}`, type: "button", "data-key": `m-${m}`, "aria-pressed": String(m === a.minutes), onclick: () => this.change({ minutes: m }) }, clock(this.base + m * 60)))),
-        h("p", { class: "line" }, a.from === a.floor ? "The price won’t fall." : `Falls ${usd(t.step)} every 3 minutes. Down to ${usd(a.floor)} at ${clock(this.w.now() + lowest)}.`), this.slab));
+        h("p", { class: "line even" }, a.from === a.floor ? "The price won’t fall." : `Falls ${usd(t.step)} every 3 minutes. Down to ${usd(a.floor)} at ${clock(this.w.now() + lowest)}.`), this.slab));
     this.clay.onPlace = ({ x, y, w }) => { const p = this.el.querySelector<HTMLElement>(".price"); for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", w]] as const) p?.style.setProperty(k, `${v}px`); };
     this.clay.foot = 0.34;
     this.clay.side = 128; // the two buttons under the cents
@@ -105,10 +105,10 @@ export class Opening {
       name: "open", title: `Open ${this.a.stall.trim()}`, tone: "coral",
       rows: () => { const t = this.terms(), n = BigInt(t.count); return [
         ["You sell", bunches(t.count)],
-        ["You get", `${t.from === t.floor ? "" : `${usd(t.floor * n)} to `}${usd(t.from * n)}, as buyers collect`],
+        ["You get", `${t.from === t.floor ? "" : `${usd(t.floor * n)} to `}${usd(t.from * n)} in test money, as buyers collect`],
         ["You promise", `To stay until ${clock(t.collectBy)} for pick-ups`],
         ["If they don’t come", `Their money is yours after ${clock(t.collectBy)}`],
-        ["Who sees it", "Anyone. The money is test money, held on Paseo"],
+        ["Anyone can see", "Your stall and every sale"],
       ]; },
       button: () => `Open at ${usd(this.a.from)}`, call: () => openCall(this.terms()), done: () => this.onOpened(),
     });
