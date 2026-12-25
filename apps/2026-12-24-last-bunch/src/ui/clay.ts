@@ -175,7 +175,8 @@ export class Clay {
     const { set } = this.now;
     const w = this.el.clientWidth;
     this.el.style.height = "";
-    const wide = Math.min((w - this.edge) / (set.width + 0.1), (w - this.edge - this.side) / set.shoulder);
+    // The ink of the cents ends on the same margin as the button under them.
+    const wide = Math.min((w - 2 * this.edge) / (set.width - GAP * CENTS), (w - this.edge - this.side) / set.shoulder);
     if (w) this.el.style.height = `${Math.min(this.el.clientHeight, Math.ceil(wide * (Math.max(set.tall, this.least) + this.foot + 0.22) + 8))}px`;
     const hh = this.el.clientHeight;
     if (!w || !hh) return;
@@ -224,13 +225,14 @@ export class Clay {
         busy ||= age < RISE;
         const k = (scale * 0.84 * pop) / p.ppu;
         const [cx, cy] = [x + (at.x + first.adv * 0.52) * scale, line - first.tall * 0.52 * scale * tall];
-        g.drawImage(img, cx - (p.w * k) / 2, cy - (p.h * k) / 2, p.w * k, p.h * k);
+        const lying = 0.3 + 0.7 * Math.min(1, tall); // it tips over with the figure it is pressed into
+        g.drawImage(img, cx - (p.w * k) / 2, cy - (p.h * k * lying) / 2, p.w * k, p.h * k * lying);
       }
     }
     if (this.back) {
       const age = t - this.back.since, s = this.now.set, b = this.back.set;
       const room = { w: this.el.clientWidth - (x + (s.shoulder + 0.02) * scale), h: (s.tall - s.cents) * scale };
-      const k = Math.min((room.w - this.edge) / (b.width + 0.1), (room.h * 0.46) / b.tall);
+      const k = Math.min((room.w - this.edge) / b.width, (room.h * 0.46) / b.tall);
       this.draw(g, b, x + (s.shoulder - 0.02) * scale, line, k, age < RISE ? spring(age, RISE) : 1);
       busy ||= age < RISE;
     }

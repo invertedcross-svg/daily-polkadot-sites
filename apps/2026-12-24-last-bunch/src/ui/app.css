@@ -57,12 +57,19 @@ h1, h2, .slab, .said, .now b, .tag, .quiet, .chip, .field, .walk legend, .should
 .shoulder .chip { pointer-events: auto; margin-top: 8px; text-align: left; }
 
 .stall[data-part="collect"] .shoulder { margin-top: -8px; }
-.hand { position: absolute; left: var(--sx); top: calc(var(--sy) + 34px); width: calc(var(--sw) - var(--edge)); height: calc(var(--sh) - 44px); object-fit: contain; pointer-events: none; }
+/* the bunch in the hand, as large as a price, and the change beside it */
+.got { display: grid; grid-template-columns: 56% minmax(0, 1fr); align-items: center; }
+.got .hand { display: block; width: 100%; padding-left: calc(var(--edge) - 8px); }
+.got .slab { grid-column: 1 / -1; }
+.money { padding-right: 10px; }
+.money p { padding-left: 6px; font: 600 var(--size-text)/1.2 var(--text); word-spacing: 0.08em; }
+.price .number > .line { padding: 0 var(--edge) 4px; }
+.hole { width: min(100%, 44dvh); aspect-ratio: 1; margin: -4px auto; background: url("/clay/hole.webp") center / 112% no-repeat; }
 
 .slab { display: grid; place-items: center; min-height: 60px; padding: 10px 18px; border-radius: var(--round); font: 700 var(--size-head)/1.1 var(--big); letter-spacing: -0.01em; text-align: center; text-wrap: balance; width: 100%; transition: transform var(--settle) var(--spring); }
 .price .slab { width: calc(100% - 2 * var(--edge)); margin: 0 var(--edge); }
 .promise { padding: 0 var(--edge) 10px; font-size: var(--size-text); line-height: 1.3; text-wrap: balance; }
-.said { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 0 var(--edge); font: 700 var(--size-head)/1.1 var(--big); letter-spacing: -0.01em; }
+.said { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 var(--edge); font: 700 var(--size-head)/1.1 var(--big); letter-spacing: -0.01em; }
 .said img { width: 52px; height: 52px; margin: 0 -8px 0 -15px; }
 .slab:active, .number.live:active .slab { transform: scaleY(0.88); transition-duration: var(--press); }
 .coral { background: var(--coral); }
@@ -88,6 +95,7 @@ h1, h2, .slab, .said, .now b, .tag, .quiet, .chip, .field, .walk legend, .should
 .chip { min-height: 48px; padding: 8px 14px; border-radius: var(--round); background: color-mix(in oklab, var(--ground) 72%, var(--paperwhite)); font-weight: 600; transition: transform var(--settle) var(--spring); }
 .chip:active { transform: scaleY(0.88); transition-duration: var(--press); }
 .chip.on { background: var(--yolk); }
+.under > .walk { margin-top: 8px; }
 .walk { width: 100%; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .walk legend { padding-bottom: 8px; font-weight: 600; }
 .walk .chip { flex: 1 1 0; min-width: max-content; padding-inline: 8px; }
@@ -107,10 +115,7 @@ h1, h2, .slab, .said, .now b, .tag, .quiet, .chip, .field, .walk legend, .should
 .entry small { display: block; font-size: var(--size-note); font-weight: 400; }
 .price .entry > span:first-child > span { font-weight: 600; }
 .price .entry > span:last-child { flex: none; font: 700 var(--size-head)/1.1 var(--big); }
-[data-bare] .price canvas, [data-bare] .shoulder { display: none; }
-.stall:is([data-part="none"], [data-bare]) .bunches { --across: 4; margin-top: 8px; }
-.stall:is([data-part="none"], [data-bare]) .bunches li:nth-child(n + 13) { display: none; }
-.stall:is([data-part="none"], [data-bare]) .bunches b { inset: 0; } /* turned, a larger one would reach past the screen */
+[data-bare] :is(canvas, .shoulder, .bunches) { display: none; }
 .now b { margin-right: 10px; font: 700 var(--size-head)/1 var(--big); }
 .sheet h2:focus { outline: none; }
 
@@ -164,12 +169,11 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
   .stall > :not(.price) { grid-column: 2; }
   .stall .price .slab { margin-right: 0; width: calc(100% - var(--edge)); }
   /* the button stands at the number's shoulder, under the cents */
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="selling"], [data-part="missed"]) .price :is(.slab, .said) { position: absolute; left: var(--sx); top: calc(var(--sy) + 48px); width: calc(100% - var(--sx)); padding-inline: 12px; margin: 0; }
-  .stall .price .said { padding: 0 !important; }
+  .stall:is([data-part="looking"], [data-part="selling"], [data-part="missed"]) .price :is(.slab, .said) { position: absolute; left: var(--sx); top: calc(var(--sy) + 48px); width: calc(100% - var(--sx)); padding-inline: 12px; margin: 0; }
   /* a buyer can ask to be told, between the clock and the button */
   .stall[data-part="looking"] .price .slab { top: calc(var(--sy) + 124px); }
   .promise { position: absolute; left: var(--sx); top: calc(var(--sy) + 86px); padding: 0; white-space: nowrap; }
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"], [data-fresh]) .under { grid-column: 1; grid-row: 2 / -1; align-self: start; margin: calc(var(--sy) + 126px) 0 0 calc(var(--sx) - var(--edge)); }
+  .stall:is([data-part="looking"], [data-part="missed"], [data-fresh]) .under { grid-column: 1; grid-row: 2 / -1; align-self: start; margin: calc(var(--sy) + 126px) 0 0 calc(var(--sx) - var(--edge)); }
   .stall[data-part="looking"] .under { margin-top: calc(var(--sy) + 200px); }
   /* and the flowers get the room beside it, four and three in turn */
   .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"], [data-fresh]) .bunches[data-size="7"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
@@ -177,23 +181,30 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
   .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"], [data-fresh]) .bunches[data-size="7"] li:nth-child(7n + 5) { grid-column: 2 / span 2; }
   .under > .sample { margin-top: 0; padding-top: 0; }
   /* what follows a button as wide as the number stands under it, and the flowers keep the right */
-  .stall:is([data-part="collect"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) { grid-template-rows: auto auto 1fr; }
-  .stall:is([data-part="collect"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .price { grid-row: 2; --high: clamp(280px, calc(100dvh - 430px), 500px); }
-  .stall:is([data-part="collect"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .tally { grid-row: 2 / -1; align-self: start; }
-  .stall:is([data-part="collect"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .under { grid-column: 1; grid-row: 3; }
+  .stall:is([data-part="in"], [data-part="collect"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) { grid-template-rows: auto auto 1fr; }
+  .stall:is([data-part="in"], [data-part="collect"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .price { grid-row: 2; --high: clamp(280px, calc(100dvh - 430px), 500px); }
+  .stall:is([data-part="in"], [data-part="collect"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .tally { grid-row: 2 / -1; align-self: start; }
+  .stall:is([data-part="in"], [data-part="collect"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .under { grid-column: 1; grid-row: 3; }
   .price .entry { margin-right: 0; width: calc(100% - var(--edge)); }
-  .stall[data-bare][data-part] .price { grid-column: 2; grid-row: 2; margin: 76px 0 0 calc(var(--edge) * -1); }
-  .stall[data-bare][data-part] .price .slab { position: static; margin: 0 0 0 var(--edge); width: calc(100% - var(--edge)); }
-  .stall[data-bare][data-part] .under { grid-row: 3; margin: 0; }
-  .stall[data-bare][data-part] .bunches[data-size] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .stall[data-bare][data-part] .bunches[data-size] li:nth-child(n) { grid-column: auto; }
-  .stall:is([data-part="none"], [data-bare]) { grid-template-rows: auto auto 1fr; }
-  .stall:is([data-part="none"], [data-bare]) .tally { grid-column: 1; grid-row: 2 / -1; align-self: start; }
-  .stall:is([data-part="none"], [data-bare]) .under { grid-column: 2; grid-row: 2; align-self: start; margin-top: 76px; }
+  /* a table with nothing on it: the place a flower left, and beside it what to do */
+  .stall:is([data-part="none"], [data-bare]) { grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1.2fr); }
+  .stall[data-bare][data-part] :is(.price, .number) { display: contents; }
+  .stall:is([data-part="none"], [data-bare]) .hole { grid-column: 1; grid-row: 2 / -1; align-self: center; margin: 0; width: min(100%, calc(100dvh - 170px)); }
+  .stall:is([data-part="none"], [data-bare]) .tally { grid-column: 2; grid-row: 2; align-self: end; }
+  .stall[data-bare][data-part] .slab { position: static; grid-column: 2; grid-row: 3; margin: 0; width: 100%; }
+  .stall:is([data-part="none"], [data-bare])[data-part] .under { grid-column: 2; grid-row: 4; align-self: start; margin: 0; }
+  .home[data-part="none"] .under { grid-row: 3 / -1 !important; }
+  .got { grid-template-columns: 50% minmax(0, 1fr); }
+  .price .number > .line { padding-right: 0; }
+  /* the grower's price and button stay beside a long list */
+  .stall:is([data-part="selling"], [data-part="sold"], [data-part="called-off"]) .price { position: sticky; top: 40px; }
   .lost > * { grid-column: 1; }
   .prices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .sheet[open] { box-shadow: none; }
   .sheet { margin: auto; border-radius: var(--round); padding: 28px; width: 500px; }
   .sign .code { align-self: start; grid-column: 1; grid-row: 2 / span 4; width: min(100%, calc(100dvh - 150px)); justify-self: start; }
   .sign > :not(.code) { grid-column: 2; }
+}
+@media (min-width: 1180px) {
+  .people .two { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
 }

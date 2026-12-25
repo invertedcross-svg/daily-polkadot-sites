@@ -44,3 +44,6 @@ export function fill(el: Element, ...children: Child[]): void {
 }
 
 export const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** The place a flower has left, large: for a table with nothing on it. */
+export const hole = (): HTMLElement => h("div", { class: "hole", "aria-hidden": "true" });

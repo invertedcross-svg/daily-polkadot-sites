@@ -108,7 +108,7 @@ export function makeScript(kept: Kept): Script {
     if (!name) return { say: "Type it with your name: yes Nora" };
     const price = priceNow(s, c.now());
     return { call: yesCall(c, s.id, price, name), tells: `in-${s.id}`,
-      review: `Pay ${usd(price)} for one bunch at ${s.stall}, as ${name}? Everyone pays the final price, never more than this. Pick up at ${s.place} by ${clock(s.collectBy)}, or it’s still paid.`,
+      review: `Pay ${usd(price)} for one bunch at ${s.stall}, as ${name}? Everyone pays the final price, never more than this. Pick up at ${s.place} by ${clock(s.collectBy)}. If you don’t come, you’ve still paid.`,
       done: `You’re in at ${usd(price)}. I’ll say when it stops.` };
   };
 
@@ -143,7 +143,7 @@ export function makeScript(kept: Kept): Script {
     switch (what) {
       case "yes": return review(c, me, s);
       case "have": return { call: collectCall(s.id), review: `You have the flowers? ${s.stall} gets ${usd(lastPrice(s))}${mine && back(s, mine) > 0n ? ` and ${usd(back(s, mine))} comes back to you` : ""}. It can’t be undone.`,
-        done: "I’ll say when they open again." };
+        done: `${mine && back(s, mine) > 0n ? `${usd(back(s, mine))} is back with you. ` : ""}I’ll say when they open again.` };
       case "nobody": return now < s.handedAt + THERE ? { say: `Someone was served at ${clock(s.handedAt)}. Ask again after ${clock(s.handedAt + THERE)}.` } : { call: nobodyCall(s.id), review: `Take back all ${usd(mine?.paid ?? 0n)}? You can’t buy from ${s.stall} again.`, done: "It’s back with you." };
       case "hand": return { call: byHandCall(s.id), review: `Sold one in person? That leaves ${left(s) - 1}${left(s) === 1 ? `, and the price stops at ${usd(priceNow(s, now))}` : ""}.`, done: `Done. ${left(s) - 1} left.` };
       case "settle": return { call: settleCall(s.id), review: s.off ? "Send everyone’s money back?" : unclaimed(s), done: "Done." };

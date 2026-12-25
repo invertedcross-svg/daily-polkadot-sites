@@ -5,7 +5,7 @@ import { left, nextFall, priceNow, running, yesOf, type Sale } from "../domain/s
 import { clock, countdown, usd } from "../domain/words.ts";
 import { Bunches } from "./bunches.ts";
 import { Clay } from "./clay.ts";
-import { fill, h, refill, still } from "./h.ts";
+import { fill, h, hole, refill, still } from "./h.ts";
 import { figureOf, partOf } from "./stall.ts";
 import type { Seen, World } from "./world.ts";
 
@@ -20,6 +20,7 @@ export class Home {
   private price: HTMLElement;
   private entry = h("button", { class: "entry", type: "button", "data-key": "first", "data-content": true, onclick: () => { if (this.first) this.visit(this.first.id); } });
   private slab: HTMLButtonElement;
+  private hole = hole();
   private lists = h("div", { class: "under" });
   private first: Sale | null = null;
   private shown = "";
@@ -36,7 +37,7 @@ export class Home {
     this.price = h("div", { class: "price" }, h("div", { class: "number live", role: "group" }, this.clay.el, this.entry), h("div", { class: "shoulder" }, this.shoulder));
     this.el.append(
       h("header", { class: "top" }, h("div", { class: "who" }, h("h1", null, "Last Bunch"), w.stage ? h("span", { class: "tag" }, "Sample stalls") : null)),
-      h("div", { class: "tally" }, this.count, this.flowers.el), this.price, this.lists);
+      h("div", { class: "tally" }, this.count, this.flowers.el), this.price, this.hole, this.lists);
   }
 
   async update(seen: Seen): Promise<void> {
@@ -46,9 +47,10 @@ export class Home {
     const yours = [...seen.mine.opened, ...seen.mine.said].sort((a, b) => b.id - a.id).filter((x) => x.id !== s?.id && (running(x, now) || x.yeses.some((y) => y.state === "waiting") || now - x.collectBy < 7 * 86_400));
     const others = seen.open.filter((x) => x.id !== s?.id && !yours.some((y) => y.id === x.id));
     this.el.dataset.part = s ? "some" : "none";
-    this.price.hidden = !s;
+    this.price.hidden = this.flowers.el.hidden = !s;
+    this.hole.hidden = !!s;
     fill(this.count, s ? "Selling now" : "None open");
-    this.flowers.set(s?.count ?? 14, s ? left(s) : 0, -1);
+    if (s) this.flowers.set(s.count, left(s), -1);
     if (s) fill(this.entry, h("span", null, h("span", null, s.stall), h("small", null, s.place)), h("span", null, `${left(s)} left`));
     refill(this.lists,
       yours.length ? this.list("Yours", yours, seen.me) : null,

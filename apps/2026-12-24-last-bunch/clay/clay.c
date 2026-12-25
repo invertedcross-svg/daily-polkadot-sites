@@ -59,15 +59,15 @@ static float caps(V p,V a,V b,float r0,float r1){V pa=v(p.x-a.x,p.y-a.y,p.z-a.z)
 static float D1;static void mat(float d,int m){if(d<D1){D1=d;MAT=m;}}
 static void flower(V p,float cx,float cy,float cz,float R,float rot,int sd){float x=p.x-cx,y=p.y-cy,z=p.z-cz;if(x*x+y*y>R*R*2.1f){mat(sqrtf(x*x+y*y)-R*1.2f,1);return;}float d=1e9;for(int i=0;i<6;i++){float a=rot+i*1.0472f+.10f*sinf(i*5.1f+sd);float ca=cosf(a),sa=sinf(a);float u=x*ca+y*sa,w=-x*sa+y*ca;float lift=.10f*R*sinf(i*2.3f+sd)+.16f*u;V c=v(.58f*R,0,.12f*R+ (i&1)*.07f*R);float e=ellip(v(u,w,z-lift),c,v(.45f*R,mixf(.33f,.20f,sm(.55f,1.0f,u/R))*R,.10f*R));e+=.012f*R*expf(-(w*w)/(R*R*.003f))*sm(.15f,.5f,u/R)*(1-sm(.7f,.9f,u/R));d=smin(d,e,.012f*R);}mat(d,1);
  float rr=sqrtf(x*x+y*y);float cup=sqrtf((rr-.20f*R)*(rr-.20f*R)+(z-.32f*R)*(z-.32f*R))-.075f*R;cup=smin(cup,ellip(v(x,y,z),v(0,0,.2f*R),v(.2f*R,.2f*R,.11f*R)),.04f*R);mat(cup,2);}
-static float scene(V p){D1=1e9;float nz=.0055f*noise(v(p.x*11,p.y*11,p.z*11))+.0020f*noise(v(p.x*36,p.y*36,p.z*36));p.x+=.012f*noise(v(p.x*3,p.y*3,seed));p.y+=.012f*noise(v(p.x*3+7,p.y*3,seed));
+static float scene(V p){D1=1e9;float big=MODE=='b';float nz=(big?.0105f:.0055f)*noise(v(p.x*(big?8:11),p.y*(big?8:11),p.z*(big?8:11)))+(big?.0032f:.0020f)*noise(v(p.x*(big?27:36),p.y*(big?27:36),p.z*(big?27:36)));p.x+=.012f*noise(v(p.x*3,p.y*3,seed));p.y+=.012f*noise(v(p.x*3+7,p.y*3,seed));
  if(MODE=='f')flower(p,.5f,.5f,0,.5f,.3f+seed*.7f,seed);
  if(MODE=='b'){ // a bunch: stems, a tie, round leaves, seven flowers
-  for(int i=0;i<9;i++){float t=(i-4)/4.f;V a=v(.62f+.30f*t,.02f+.05f*fabsf(t),.07f+.03f*(i%3)),m=v(.62f+.05f*t,.52f,.12f+.05f*(i%3)),b=v(.62f-.52f*t*-1.f,1.12f-.12f*t*t,.12f);mat(caps(p,a,m,.034f,.034f),3);mat(caps(p,m,b,.034f,.03f),3);}
+  for(int i=0;i<6;i++){float t=(i-2.5f)/2.5f;V a=v(.62f+.29f*t+.02f*sinf(i*4.f),.04f+.07f*fabsf(t)+.03f*sinf(i*2.7f),.08f+.04f*(i%2)),m=v(.62f+.09f*t,.52f,.13f+.05f*(i%2)),b=v(.62f+.46f*t,1.12f-.12f*t*t,.12f);mat(caps(p,a,m,.056f,.046f),3);mat(caps(p,m,b,.046f,.042f),3);}
   float tie=sqrtf((p.y-.5f)*(p.y-.5f)*1.1f+0);{float x=(p.x-.62f)/.17f,z=(p.z-.12f)/.15f;float r=(sqrtf(x*x+z*z)-1)*.15f;float band=fmaxf(r-.03f,fabsf(p.y-.5f+.03f*x)-.055f);mat(band-.018f,4);}
-  static const float LF[][3]={{.02,.98,.6},{.10,1.2,.9},{1.22,1.0,2.4},{1.13,1.24,2.0},{.28,.80,.3},{.97,.80,2.8},{.36,1.62,1.2},{.88,1.63,1.8},{.62,1.74,1.57}};
-  for(int i=0;i<9;i++){float ca=cosf(LF[i][2]),sa=sinf(LF[i][2]);float x=p.x-LF[i][0],y=p.y-LF[i][1];float u=x*ca+y*sa,w=-x*sa+y*ca;float e=ellip(v(u,w,p.z),v(0,0,.10f+.02f*(i%2)),v(.135f,.105f,.034f));e+=.014f*expf(-w*w/.0006f);mat(e,3);}
-  static const float FL[][4]={{.30,1.06,.15,.21},{.95,1.05,.15,.21},{.62,.98,.20,.22},{.22,1.38,.16,.20},{1.02,1.36,.16,.20},{.62,1.52,.17,.21},{.62,1.25,.27,.23}};
-  for(int i=0;i<7;i++)flower(p,FL[i][0],FL[i][1],FL[i][2],FL[i][3],i*.9f,i+3);
+  static const float LF[][3]={{.06,.92,.5},{.0,1.30,.1},{1.24,1.30,3.0},{1.18,.92,2.6},{.18,1.72,2.3},{1.06,1.72,.85},{.62,1.86,1.57}};
+  for(int i=0;i<7;i++){float ca=cosf(LF[i][2]),sa=sinf(LF[i][2]);float x=p.x-LF[i][0],y=p.y-LF[i][1];float u=x*ca+y*sa,w=-x*sa+y*ca;float e=ellip(v(u,w,p.z),v(0,0,.09f+.02f*(i%2)),v(.20f,.105f,.045f));e+=.016f*expf(-w*w/.0010f);mat(e,3);}
+  static const float FL[][4]={{.27,1.10,.15,.27},{.97,1.08,.15,.27},{.62,.90,.19,.24},{.33,1.55,.17,.27},{.92,1.55,.17,.27},{.62,1.28,.27,.31}};
+  for(int i=0;i<6;i++)flower(p,FL[i][0],FL[i][1],FL[i][2],FL[i][3],i*1.3f+.3f,i+3);
  }
  return D1+nz;}
 static float map(V p){ if(MODE)return scene(p);

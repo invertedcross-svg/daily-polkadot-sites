@@ -58,7 +58,7 @@ async function play(): Promise<void> {
   await n.bot.tick();
   await n.say("What’s left?");
 
-  lines.push("", "## Wren’s phone, the same Saturday", "", "(1:26 pm)");
+  lines.push("", "## Wren’s phone, on another run of the same Saturday", "", "(1:26 pm)");
   const w = await phone("start", PEOPLE.wren, "Wren");
   await w.bot.tick();
   await w.say("who’s in?");

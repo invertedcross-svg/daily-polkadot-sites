@@ -82,8 +82,7 @@ export class Opening {
         h("div", { class: "nudges" }, nudge("less", "One bunch fewer", "−", a.count <= 1, () => this.change({ count: a.count - 1 })), nudge("more", "One bunch more", "+", a.count >= MOST_BUNCHES, () => this.change({ count: a.count + 1 }))),
         this.flowers.el),
       h("div", { class: "price" }, h("div", { class: "number", role: "group", "aria-label": `Starts at ${usd(a.from)}` }, this.clay.el,
-        h("div", { class: "shoulder nudges" }, nudge("lower", "Start 50 cents lower", "−", a.from <= HALF, () => this.change({ from: a.from - HALF }, true)), nudge("higher", "Start 50 cents higher", "+", a.from >= 99n * UNIT, () => this.change({ from: a.from + HALF }, true))),
-        this.slab)),
+        h("div", { class: "shoulder nudges" }, nudge("lower", "Start 50 cents lower", "−", a.from <= HALF, () => this.change({ from: a.from - HALF }, true)), nudge("higher", "Start 50 cents higher", "+", a.from >= 99n * UNIT, () => this.change({ from: a.from + HALF }, true))))),
       h("div", { class: "under" },
         this.field("stall", "Stall name", "Such as Halloran Flowers", STALL_BYTES),
         this.field("place", "Where to find you", "Such as Alder Street market", PLACE_BYTES),
@@ -91,7 +90,7 @@ export class Opening {
         h("div", { class: "field" }, h("span", null, `Never under ${usd(a.floor)}`),
           h("div", { class: "nudges" }, nudge("floor-down", "Lowest price 50 cents lower", "−", a.floor <= HALF, () => this.change({ floor: a.floor - HALF })), nudge("floor-up", "Lowest price 50 cents higher", "+", a.floor + HALF > a.from, () => this.change({ floor: a.floor + HALF })))),
         h("fieldset", { class: "walk" }, h("legend", null, "Sell until"), CLOSES.map((m) => h("button", { class: `chip${m === a.minutes ? " on" : ""}`, type: "button", "data-key": `m-${m}`, "aria-pressed": String(m === a.minutes), onclick: () => this.change({ minutes: m }) }, clock(this.base + m * 60)))),
-        h("p", { class: "line" }, a.from === a.floor ? "The price won’t fall." : `Falls ${usd(t.step)} every 3 minutes. Down to ${usd(a.floor)} at ${clock(this.w.now() + lowest)}.`)));
+        h("p", { class: "line" }, a.from === a.floor ? "The price won’t fall." : `Falls ${usd(t.step)} every 3 minutes. Down to ${usd(a.floor)} at ${clock(this.w.now() + lowest)}.`), this.slab));
     this.clay.onPlace = ({ x, y, w }) => { const p = this.el.querySelector<HTMLElement>(".price"); for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", w]] as const) p?.style.setProperty(k, `${v}px`); };
     this.clay.foot = 0.34;
     this.clay.side = 128; // the two buttons under the cents

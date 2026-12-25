@@ -108,7 +108,7 @@ export class Sheet {
     }
     refill(this.rows, ask.rows().flatMap(([k, v]) => [h("dt", null, k), h("dd", null, v)]));
     const tone = ask.tone ?? "coral";
-    const no = h("button", { class: "quiet", type: "button", "data-key": "no", onclick: () => this.dismiss() }, "Not now");
+    const no = h("button", { class: "quiet", type: "button", "data-key": "no", onclick: () => this.dismiss() }, ask.button ? "Not now" : "Close");
     if (!ask.button) { refill(this.foot, no); return; }
     if (s.phase === "failed") {
       const again = canRetry(s);
