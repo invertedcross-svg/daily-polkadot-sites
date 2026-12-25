@@ -238,7 +238,7 @@ export class Stall {
     if (part === "has") parts.push(line(`You paid ${usd(lastPrice(s))}, like everybody.`));
     if (part === "refunded") parts.push(line(s.off ? "The stall called it off." : "You can’t buy from this stall again."));
     if (part === "off" && mine) parts.push(line("Everyone gets everything back."));
-    if (part === "missed") parts.push(line(s.off ? "Everyone got everything back." : s.yeses.length === 0 ? "Nobody said yes this time." : `${s.yeses.length} ${s.yeses.length === 1 ? "person" : "people"} paid this.`));
+    if (part === "missed") parts.push(line(s.off ? "Everyone gets everything back." : s.yeses.length === 0 ? "Nobody said yes this time." : `${s.yeses.length} ${s.yeses.length === 1 ? "person" : "people"} paid this.`));
     if (part === "selling" || part === "sold" || part === "called-off") parts.push(part === "sold" && total(s) > 0n && takings(s).got === 0n && now <= s.collectBy ? line("You’re paid as each one collects.") : null, this.people(s, part, seen), h("div", { class: "row" },
       part !== "selling" ? null : s.yeses.length ? quiet("sign", "Show the sign", () => this.go.sign(s)) : quiet("hand", "Sold one in person", () => this.byHand()),
       (part === "selling" || part === "sold") && s.collected === 0 && now <= s.collectBy ? quiet("off", "Call it off", () => this.callOff()) : null));
@@ -261,7 +261,7 @@ export class Stall {
     };
     const rank = (y: Yes) => (y.state !== "waiting" ? 2 : seen.walks.has(y.who) ? 0 : 1);
     const coins = s.byHand ? `, ${s.byHand} in person` : "";
-    const head = part === "selling" ? `${s.yeses.length} here${coins}` : part === "sold" ? `${s.yeses.filter((y) => y.state !== "returned").length} at ${usd(lastPrice(s))}${coins}` : `${s.yeses.length} were in`;
+    const head = part === "selling" ? `${s.yeses.length} paid${coins}` : part === "sold" ? `${s.yeses.filter((y) => y.state !== "returned").length} at ${usd(lastPrice(s))}${coins}` : `${s.yeses.length} were in`;
     return h("section", { class: "people" }, h("h2", null, head),
       h("ul", null, [...s.yeses].sort((a, b) => rank(a) - rank(b) || (rank(a) ? 0 : seen.walks.get(a.who)! - seen.walks.get(b.who)!) || a.at - b.at).map((y) => h("li", { class: y.state === "waiting" ? null : "over", data: true }, h("span", null, y.name), h("span", { class: say(y) === "never came" ? "tag" : null }, say(y))))),
       seen.noShows ? h("p", { class: "line" }, `${seen.noShows} took money back because nobody was here.`) : null);
