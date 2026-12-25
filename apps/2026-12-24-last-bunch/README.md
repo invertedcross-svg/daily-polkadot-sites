@@ -1,7 +1,7 @@
 # Last Bunch
 
 ![A phone with a lilac table on it. "5 left", over two rows of clay flowers where five stand and nine have left only their dents. Under them a price, $8.00, as big as the screen is wide, rolled from orange clay with thumbprints in it, and a slab that reads "Take a bunch, $8.00". Beside the price: "Falls to $7.50 in 0:23".](public/hero/hero-start.png)
-![The same phone a few minutes later. The flowers are gone and the price has stopped at 6.50. A smaller 1.50 in green clay has come up beside it, over a green button, "I have them", and the words "The price stopped at $6.50. Your $1.50 comes back when you collect, by 2:30 pm.".](public/hero/hero-last-bunch.png)
+![The same phone a few minutes later. The flowers are gone and the price has stopped at 6.50. Under it a yellow thumbprint, and beside it a smaller $1.50 in green clay, "comes back". Below, a green button, "I have them", and "The price stopped. Pick up at Alder Street market by 2:30 pm, and the rest comes back.".](public/hero/hero-last-bunch.png)
 
 For a flower grower with a few bunches left at closing time, and whoever is walking past: one price that keeps falling, and everyone who says yes pays the final one.
 
@@ -23,7 +23,7 @@ The contract is `contracts/LastBunch.sol`, on Paseo, a test network. The money i
 
 In the Polkadot app, open `last-bunch-dec24.paseo`. In a browser: [last-bunch-dec24.paseo.li](https://last-bunch-dec24.paseo.li/), or [the sample](https://last-bunch-dec24.paseo.li/#demo=start), which needs no account.
 
-The same sale can be followed, paid and collected in the app's Chats.
+The same sale can be followed, paid and collected in the app's Chats. Type a price there, and the chat speaks up when it comes.
 
 ## Not tested inside the app
 

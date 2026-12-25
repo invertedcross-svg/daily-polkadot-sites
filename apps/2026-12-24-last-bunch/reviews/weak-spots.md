@@ -35,7 +35,6 @@ What a hostile or a confused person can do, and what holds.
 - **The tray is large for a buyer and small for the grower on a desktop.** The grower's column also holds the list of names.
 - **The promise stands above the button on the first screen and other sentences below theirs.** It is the reason to press, so it has to be read first.
 - **$8.00 in clay and again on the button.** The button says what will be taken, also to someone who hears the page.
-- **$6.50 and $1.50 in clay and again in the sentence.** The clay shows them. The sentence says what each one is.
 - **Nora and Theo lead the list while they are walking and not at the end.** Whoever is on the way comes first.
 - **"4 watching" is missing on a stall that just opened.** Nobody is watching yet.
 - **The code on the sign stops short of the column on a desktop.** It is as large as fits the window's height.

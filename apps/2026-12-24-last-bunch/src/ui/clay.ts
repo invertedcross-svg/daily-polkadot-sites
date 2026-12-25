@@ -234,8 +234,8 @@ export class Clay {
     if (this.back) {
       const age = t - this.back.since, s = this.now.set, b = this.back.set;
       const room = { w: this.el.clientWidth - (x + (s.shoulder + 0.02) * scale), h: (s.tall - s.cents) * scale };
-      const k = Math.min((room.w - this.edge) / b.width, (room.h - 44) / b.tall);
-      this.draw(g, b, x + (s.shoulder - 0.02) * scale, line - 30, k, // its caption stands under it
+      const k = Math.min((room.w - this.edge) / b.width, (room.h - 66) / b.tall);
+      this.draw(g, b, x + (s.shoulder - 0.02) * scale, line - 38, k, // its caption stands under it
          age < RISE ? spring(age, RISE) : 1);
       busy ||= age < RISE;
     }
