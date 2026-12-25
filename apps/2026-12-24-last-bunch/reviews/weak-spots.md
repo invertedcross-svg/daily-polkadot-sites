@@ -51,3 +51,4 @@ What a hostile or a confused person can do, and what holds.
 - **The sign's column is short beside the code on a desktop.** There is nothing more to say there.
 - **"Falls to $11.50 in 2:59" takes three lines beside $12.00 on a phone.** Two wide digits leave 75 px.
 - **The minus sits in the shadow of the 0 on the opening form.** It covers it.
+- **The small $1.50 is dark on the violet, about 3.4 to 1.** It is a picture 50 px high, and the sentence under the button says the rest comes back.

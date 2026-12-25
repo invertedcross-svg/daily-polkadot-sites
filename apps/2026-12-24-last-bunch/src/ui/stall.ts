@@ -99,6 +99,8 @@ export class Stall {
     if (was?.id === s.id && !still() && (moved || this.count.textContent !== this.headline(s, part))) { this.quietUntil = performance.now() + 140; setTimeout(words, 150); }
     const change = part === "collect" && mine && back(s, mine) > 0n ? bare(back(s, mine)) : null;
     this.last = { id: s.id, part, figure: figure.text };
+    // The button lands with the last price.
+    if (was?.part === "in" && part === "collect" && !still()) setTimeout(() => this.price.querySelector(".slab")?.animate([{ transform: "scaleY(0.2)", opacity: 0 }, { transform: "scaleY(1.06)", opacity: 1, offset: 0.6 }, { transform: "scaleY(1)", opacity: 1 }], { duration: 420, delay: 120, fill: "backwards", easing: "ease-out" }), 0);
     if (was?.part === "collect" && part === "has" && !still()) setTimeout(() => this.price.querySelector(".hand")?.animate([{ transform: "scale(0.6)", opacity: 0 }, { transform: "scale(1.06)", opacity: 1, offset: 0.6 }, { transform: "scale(1)", opacity: 1 }], { duration: 420, easing: "ease-out" }), 0);
     // The screen has a new thing to say, so it is read from its first word.
     if (was && was.id === s.id && was.part !== part && scrollY > 120) scrollTo({ top: 0, behavior: still() ? "auto" : "smooth" });

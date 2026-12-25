@@ -1,6 +1,10 @@
 # Last Bunch: review
 
-SCORES
+| Review | Rounds | Last scores |
+|---|---|---|
+| Design critic | 3, passed in the third | idea 5, layout 4, typography 4, color 4, imagery 4, motion 4, consistency 5, economy 4, distinct 5, finish 4 |
+| Product reviewer | 2, passed in the second | useful 4, better 4, chain 4, app 4, phone 4, return 4. Needs in-app proof |
+| First-screen critic | 3, none passed | 22, 24, 24 of 30. The third gave composition 3 |
 
 ## Promises and their tests
 
@@ -21,11 +25,9 @@ SCORES
 
 ## Not tested inside the Polkadot app
 
-Every screen ran on the sample in a browser. Not run in the app: signing in, paying, collecting, calling off, the chat and its replies, notifications, reminders set for later, the live count and the walking times. On Paseo, outside the app, one small sale went through: opened, a yes, one in person, stopped, collected, with the change.
+Every screen ran on the sample in a browser. Not run in the app: signing in, paying, collecting, calling off, the chat, notifications, reminders, the live count and walking times. On Paseo, outside the app, one small sale went through, change included.
 
 ## Weak spots
-
-WEAKEST
 
 - The grower can end a sale early by marking bunches as sold in person. Nobody pays more than their yes, but the price stops where the grower likes.
 - A buyer can take the flowers and ask for the money back once a quarter of an hour passes with nobody else served. It works once per stall and account.

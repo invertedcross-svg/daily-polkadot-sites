@@ -64,7 +64,7 @@ static float scene(V p){D1=1e9;float big=MODE=='b';float nz=(big?.0105f:.0055f)*
  if(MODE=='b'){ // a bunch: stems, a tie, round leaves, seven flowers
   for(int i=0;i<6;i++){float t=(i-2.5f)/2.5f;V a=v(.62f+.29f*t+.02f*sinf(i*4.f),.04f+.07f*fabsf(t)+.03f*sinf(i*2.7f),.08f+.04f*(i%2)),m=v(.62f+.09f*t,.52f,.13f+.05f*(i%2)),b=v(.62f+.46f*t,1.12f-.12f*t*t,.12f);mat(caps(p,a,m,.056f,.046f),3);mat(caps(p,m,b,.046f,.042f),3);}
   float tie=sqrtf((p.y-.5f)*(p.y-.5f)*1.1f+0);{float x=(p.x-.62f)/.17f,z=(p.z-.12f)/.15f;float r=(sqrtf(x*x+z*z)-1)*.15f;float band=fmaxf(r-.03f,fabsf(p.y-.5f+.03f*x)-.055f);mat(band-.018f,4);}
-  static const float LF[][3]={{.06,.92,.5},{.0,1.30,.1},{1.24,1.30,3.0},{1.18,.92,2.6},{.18,1.72,2.3},{1.06,1.72,.85},{.62,1.86,1.57}};
+  static const float LF[][3]={{.06,.92,.5},{.0,1.30,.1},{1.24,1.30,3.0},{1.18,.92,2.6},{.18,1.72,2.3},{1.06,1.72,.85},{.62,1.74,1.57}};
   for(int i=0;i<7;i++){float ca=cosf(LF[i][2]),sa=sinf(LF[i][2]);float x=p.x-LF[i][0],y=p.y-LF[i][1];float u=x*ca+y*sa,w=-x*sa+y*ca;float e=ellip(v(u,w,p.z),v(0,0,.09f+.02f*(i%2)),v(.20f,.105f,.045f));e+=.016f*expf(-w*w/.0010f);mat(e,3);}
   static const float FL[][4]={{.27,1.10,.15,.27},{.97,1.08,.15,.27},{.62,.90,.19,.24},{.33,1.55,.17,.27},{.92,1.55,.17,.27},{.62,1.28,.27,.31}};
   for(int i=0;i<6;i++)flower(p,FL[i][0],FL[i][1],FL[i][2],FL[i][3],i*1.3f+.3f,i+3);

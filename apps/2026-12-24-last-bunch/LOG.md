@@ -20,3 +20,5 @@ Design critic, round 2 (bf81dd1): 41 of 50, lowest layout 3 and finish 3. Produc
 Changed: the empty table is one large place where a flower stood, cut by a small program of its own (clay/hole.py). The bouquet is rougher and as large as a price. A buyer's button and what follows it stay under the number on a wide screen from the yes on. The grower's list runs in two columns there. The opening form ends with its button. The refund link asks "Nobody there?", and the grower is told what to ask for before handing over.
 Finish pass, second (c8b3fed): 44 rows. Fixed, or in reviews/weak-spots.md with the reason.
 Walk of preview 1.0.9 at 1280 px: a fall on the home screen, a yes, the stop and a collect, by mouse and by keyboard. "Newcomer" stood as a first name in the sample; the two visitors have names now.
+
+Design critic, round 3 (311dea2): 44 of 50, every score 4 or more, pass. Changed after it: the bouquet's top leaf sits on the flowers, and the green button lands with the last price. The empty lower left beside the grower's form stays (reviews/weak-spots.md).

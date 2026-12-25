@@ -15,7 +15,7 @@
 ## Rounds
 - Pitch: 1 round. First screen: 3 rounds, 22, 24 and 24 of 30, no pass.
 - Fresh readers: 2, with 95 and 92 unneeded words. Finish pass: 2, with 67 and 44 rows.
-- DESIGN
+- Design critic: 3 rounds, 41, 41 and 44 of 50, lowest 3, 3 and 4. Pass in round 3.
 - Product reviewer: 2 rounds, 20 and 24 of 30, lowest 3 and 4. Pass in round 2, "needs in-app proof".
 
 ## Deal
