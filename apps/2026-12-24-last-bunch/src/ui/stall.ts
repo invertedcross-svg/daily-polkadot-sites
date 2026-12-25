@@ -62,7 +62,7 @@ export class Stall {
     this.el.append(
       h("header", { class: "top" }, h("div", null, h("div", { class: "who" }, this.name, w.stage ? h("span", { class: "tag" }, "Sample stall") : null), this.what), h("button", { class: "quiet", type: "button", "data-key": "home", onclick: () => go.home() }, "All stalls")),
       h("div", { class: "tally" }, this.count, this.beside, this.flowers.el), this.price, this.under);
-    this.clay.onPlace = ({ x, y, w: width }) => { for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", width]] as const) this.el.style.setProperty(k, `${v}px`); };
+    this.clay.onPlace = ({ x, y, w: width, h: under }) => { for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", width], ["--sh", under]] as const) this.el.style.setProperty(k, `${v}px`); };
     if (w.stage) void w.name().then((n) => { this.name0 ||= n; });
   }
 

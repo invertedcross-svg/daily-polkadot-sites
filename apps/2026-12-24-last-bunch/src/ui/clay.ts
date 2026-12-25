@@ -116,7 +116,7 @@ export class Clay {
   /** Room for the shadow under the number, in units: less when a button stands right below. */
   foot = 0.34;
   /** Called when the shoulder moves, so words can sit under the cents. px. */
-  onPlace: (at: { x: number; y: number; w: number }) => void = () => undefined;
+  onPlace: (at: { x: number; y: number; w: number; h: number }) => void = () => undefined;
 
   constructor() {
     this.el = document.createElement("canvas");
@@ -186,7 +186,7 @@ export class Clay {
     const scale = Math.min(wide, (hh - 8) / (s.tall + this.foot + 0.22));
     this.place = { scale, x: this.edge, line: hh - this.foot * scale };
     const x = this.place.x + (s.shoulder - 0.03) * scale;
-    this.onPlace({ x: Math.round(x), y: Math.round(this.place.line - (s.tall - s.cents - 0.2) * scale), w: Math.round(w - x) });
+    this.onPlace({ x: Math.round(x), y: Math.round(this.place.line - (s.tall - s.cents - 0.2) * scale), w: Math.round(w - x), h: Math.round(hh - (this.place.line - (s.tall - s.cents - 0.2) * scale)) });
   }
 
   private run(): void {

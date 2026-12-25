@@ -1,5 +1,6 @@
 {
   "timezone": "America/Los_Angeles",
+  "lint": { "allow": [{ "rule": "L18", "match": "page", "why": "The left 58% of every wide screen is the clay number, drawn on a canvas, and the check counts text, controls and boxes only. With it each screen runs from margin to margin." }] },
   "states": [
     { "name": "start", "hash": "", "hero": true },
     { "name": "yes-sheet", "hash": "#demo=start", "clicks": [".number .slab"], "wait": 500 },
