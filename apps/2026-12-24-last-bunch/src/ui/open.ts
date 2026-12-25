@@ -2,7 +2,7 @@
 
 import { openCall } from "../chain/market.ts";
 import { UNIT } from "../domain/cash.ts";
-import { bytes, fallFor, MOST_BUNCHES, priceAt, STALL_BYTES, WHAT_BYTES, type Sale, type Terms } from "../domain/sale.ts";
+import { bytes, fallFor, MOST_BUNCHES, PLACE_BYTES, priceAt, STALL_BYTES, WHAT_BYTES, type Sale, type Terms } from "../domain/sale.ts";
 import { bunches, clock, usd } from "../domain/words.ts";
 import { Bunches } from "./bunches.ts";
 import { Clay } from "./clay.ts";
@@ -23,7 +23,7 @@ export class Opening {
   private onOpened: () => void;
   private clay = new Clay();
   private flowers = new Bunches();
-  private a = { stall: "", what: "", count: 10, from: 10n * UNIT, floor: 4n * UNIT, minutes: 60 };
+  private a = { stall: "", place: "", what: "", count: 10, from: 10n * UNIT, floor: 4n * UNIT, minutes: 60 };
   private again: Sale | null = null;
   /** The five-minute mark the closing times count from, set when they are drawn, so what is read is what is signed. */
   private base = 0;
@@ -33,15 +33,15 @@ export class Opening {
   /** Starts from the last stall this person opened, so the same again is one tap. */
   async start(like: Sale | null): Promise<void> {
     this.again = like;
-    if (like) this.a = { stall: like.stall, what: like.what, count: like.count, from: like.from, floor: like.floor, minutes: CLOSES.reduce((b, m) => (Math.abs(m * 60 - (like.closesAt - like.openedAt)) < Math.abs(b * 60 - (like.closesAt - like.openedAt)) ? m : b), 60) };
+    if (like) this.a = { stall: like.stall, place: like.place, what: like.what, count: like.count, from: like.from, floor: like.floor, minutes: CLOSES.reduce((b, m) => (Math.abs(m * 60 - (like.closesAt - like.openedAt)) < Math.abs(b * 60 - (like.closesAt - like.openedAt)) ? m : b), 60) };
     this.draw();
     await this.clay.show(this.figure());
   }
 
   private figure() { return { text: usd(this.a.from).slice(1).replace(/,/g, ""), height: Math.min(1, Math.max(0.25, Number(this.a.from / UNIT) / 12)), tint: "coral" as const }; }
   terms(): Terms {
-    const { stall, what, count, from, floor, minutes } = this.a;
-    return { stall: stall.trim(), what: what.trim(), count, from, floor, ...fallFor(from, floor, minutes), closesAt: this.base + minutes * 60, collectBy: this.base + minutes * 60 + TO_COLLECT };
+    const { stall, place, what, count, from, floor, minutes } = this.a;
+    return { stall: stall.trim(), place: place.trim(), what: what.trim(), count, from, floor, ...fallFor(from, floor, minutes), closesAt: this.base + minutes * 60, collectBy: this.base + minutes * 60 + TO_COLLECT };
   }
 
   private change(next: Partial<typeof this.a>, drop = false): void {
@@ -51,7 +51,7 @@ export class Opening {
     if (next.from !== undefined) void this.clay.show(this.figure(), drop);
   }
 
-  private field(id: "stall" | "what", label: string, example: string, max: number): HTMLElement {
+  private field(id: "stall" | "place" | "what", label: string, example: string, max: number): HTMLElement {
     const input = h("input", { id, type: "text", placeholder: example, value: this.a[id], "data-key": id, "data-content": true, autocomplete: "off" });
     input.addEventListener("input", () => {
       while (bytes(input.value) > max) input.value = [...input.value].slice(0, -1).join("");
@@ -61,10 +61,11 @@ export class Opening {
     return h("label", { class: "field", for: id }, label, input);
   }
   private slab = h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: () => this.review() });
+  private missing() { return (["stall", "place", "what"] as const).find((k) => this.a[k].trim() === ""); }
   private act(): void {
-    const ok = this.a.stall.trim() !== "" && this.a.what.trim() !== "";
+    const ok = this.missing() === undefined;
     this.slab.className = `slab ${ok ? "coral" : "off"}`;
-    this.slab.textContent = ok ? `Open at ${usd(this.a.from)}` : this.a.stall.trim() === "" ? "Name your stall first" : "Say what’s in a bunch";
+    this.slab.textContent = ok ? `Open at ${usd(this.a.from)}` : { stall: "Name your stall first", place: "Say where you are", what: "Say what’s in a bunch" }[this.missing()!];
   }
 
   private draw(): void {
@@ -85,6 +86,7 @@ export class Opening {
         this.slab)),
       h("div", { class: "under" },
         this.field("stall", "Stall name", "Such as Halloran Flowers", STALL_BYTES),
+        this.field("place", "Where to find you", "Such as Alder Street market", PLACE_BYTES),
         this.field("what", "In a bunch", "Such as tulips and mint", WHAT_BYTES),
         h("div", { class: "field" }, h("span", null, `Never under ${usd(a.floor)}`),
           h("div", { class: "nudges" }, nudge("floor-down", "Lowest price 50 cents lower", "−", a.floor <= HALF, () => this.change({ floor: a.floor - HALF })), nudge("floor-up", "Lowest price 50 cents higher", "+", a.floor + HALF > a.from, () => this.change({ floor: a.floor + HALF })))),
@@ -98,12 +100,13 @@ export class Opening {
   }
 
   private review(): void {
-    const missing = (["stall", "what"] as const).find((k) => this.a[k].trim() === "");
+    const missing = this.missing();
     if (missing) { this.el.querySelector<HTMLInputElement>(`#${missing}`)?.focus(); return; }
     this.go.ask({
       name: "open", title: `Open ${this.a.stall.trim()}`, tone: "coral",
-      rows: () => { const t = this.terms(); return [
-        ["You sell", `${bunches(t.count)}, everyone at the final price`],
+      rows: () => { const t = this.terms(), n = BigInt(t.count); return [
+        ["You sell", `${bunches(t.count)}, at the final price`],
+        ["You get", t.from === t.floor ? `${usd(t.from * n)} if they all go` : `${usd(t.floor * n)} to ${usd(t.from * n)} if they all go`],
         ["You promise", `To stay until ${clock(t.collectBy)} for pick-ups`],
         ["You’re paid", "As each buyer collects"],
         ["If they don’t come", `Their money is yours after ${clock(t.collectBy)}`],

@@ -6,7 +6,7 @@ import type { Sale } from "./domain/sale.ts";
 import { trouble } from "./domain/words.ts";
 import { growerFromHash, idFromHash } from "./site.ts";
 import type { App } from "./state/app.ts";
-import { Clay } from "./ui/clay.ts";
+import { Bunches } from "./ui/bunches.ts";
 import { fill, h } from "./ui/h.ts";
 import { Home } from "./ui/home.ts";
 import { Opening } from "./ui/open.ts";
@@ -88,7 +88,7 @@ async function run(app: App, root: HTMLElement): Promise<void> {
       }
       case "home": {
         const s = new Home(w, (id) => go({ at: "stall", id }), () => { void w.last().catch(() => null).then((x) => { like = x; go({ at: "open" }); }); });
-        screen = { update: () => s.update(w.state.get()) };
+        screen = { update: () => s.update(w.state.get()), tick: () => s.tick() };
         waiting(s.el);
         void w.visit(null);
         break;
@@ -151,11 +151,9 @@ async function run(app: App, root: HTMLElement): Promise<void> {
 const strip = (p: Place & { sheet?: string }): Place => { const { sheet: _, ...rest } = p; return rest as Place; };
 
 function torn(home: () => void): HTMLElement {
-  const clay = new Clay();
-  clay.edge = matchMedia("(min-width: 900px)").matches ? 40 : 16;
-  void clay.show({ text: "?", height: 0.5, tint: "coral" });
-  return h("main", { class: "stall" }, h("header", { class: "top" }, h("h1", null, "Last Bunch")),
-    h("div", { class: "tally" }, h("p", { class: "count" }, "No stall here")),
-    h("div", { class: "price" }, h("div", { class: "number", role: "group" }, clay.el)),
+  const table = new Bunches();
+  table.set(14, 0, -1);
+  return h("main", { class: "stall home", "data-part": "none" }, h("header", { class: "top" }, h("h1", null, "Last Bunch")),
+    h("div", { class: "tally" }, h("p", { class: "count" }, "No stall here"), table.el),
     h("div", { class: "under" }, h("p", { class: "line" }, "The link is broken. Scan the sign again."), h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: home }, "See all stalls")));
 }

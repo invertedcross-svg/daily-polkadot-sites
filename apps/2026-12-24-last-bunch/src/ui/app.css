@@ -20,9 +20,18 @@ main { min-height: 100dvh; padding: calc(20px + env(safe-area-inset-top)) var(--
 h1 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; overflow-wrap: anywhere; }
 h2 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; }
 .what { overflow-wrap: anywhere; margin-top: 4px; }
+.what + .what { margin-top: 0; }
 .held, .held body { overflow: hidden; }
 .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
-.tag { padding: 0 8px; border-radius: var(--round); background: var(--yolk); font-weight: 600; }
+.tag { padding: 0 8px; border-radius: var(--round); background: var(--paperwhite); font-weight: 600; }
+h1, h2, .slab, .said, /* the stall that is selling: its row is the button under its price */
+.price .entry { width: calc(100% - 2 * var(--edge)); margin: 0 var(--edge); }
+.entry small { display: block; font-size: var(--size-note); font-weight: 400; }
+.price .entry > span:first-child > span { font-weight: 600; }
+.price .entry > span:last-child { flex: none; font: 700 var(--size-head)/1.1 var(--big); }
+.home[data-part="none"] .bunches { --across: 4; margin-top: 8px; }
+.home[data-part="none"] .bunches li:nth-child(n + 13) { display: none; }
+.now b { word-spacing: 0.08em; }
 
 .tally { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
 .count { flex: 1 1 auto; font: 700 var(--size-count)/0.95 var(--big); letter-spacing: -0.02em; }
@@ -96,6 +105,13 @@ h2 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; }
 .home .people li { padding: 0; border: 0; margin-top: 8px; }
 .entry { width: 100%; min-height: 64px; padding: 10px 16px; border-radius: var(--round); background: var(--paperwhite); align-items: center; text-align: left; transition: transform var(--settle) var(--spring); }
 .entry:active { transform: scaleY(0.88); transition-duration: var(--press); }
+/* the stall that is selling: its row is the button under its price */
+.price .entry { width: calc(100% - 2 * var(--edge)); margin: 0 var(--edge); }
+.entry small { display: block; font-size: var(--size-note); font-weight: 400; }
+.price .entry > span:first-child > span { font-weight: 600; }
+.price .entry > span:last-child { flex: none; font: 700 var(--size-head)/1.1 var(--big); }
+.home[data-part="none"] .bunches { --across: 4; margin-top: 8px; }
+.home[data-part="none"] .bunches li:nth-child(n + 13) { display: none; }
 .now b { margin-right: 10px; font: 700 var(--size-head)/1 var(--big); }
 .sheet h2:focus { outline: none; }
 
@@ -154,13 +170,22 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
   /* a buyer can ask to be told, between the clock and the button */
   .stall[data-part="looking"] .price .slab { top: calc(var(--sy) + 124px); }
   .promise { position: absolute; left: var(--sx); top: calc(var(--sy) + 86px); padding: 0; white-space: nowrap; }
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"]) .under { grid-column: 1; grid-row: 2 / -1; align-self: start; margin: calc(var(--sy) + 126px) 0 0 calc(var(--sx) - var(--edge)); }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"], [data-fresh]) .under { grid-column: 1; grid-row: 2 / -1; align-self: start; margin: calc(var(--sy) + 126px) 0 0 calc(var(--sx) - var(--edge)); }
   .stall[data-part="looking"] .under { margin-top: calc(var(--sy) + 200px); }
   /* and the flowers get the room beside it, four and three in turn */
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"]) .bunches[data-size="7"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"]) .bunches[data-size="7"] li { grid-column: span 2; }
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"]) .bunches[data-size="7"] li:nth-child(7n + 5) { grid-column: 2 / span 2; }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .bunches[data-size="7"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .bunches[data-size="7"] li { grid-column: span 2; }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .bunches[data-size="7"] li:nth-child(7n + 5) { grid-column: 2 / span 2; }
   .under > .sample { margin-top: 0; padding-top: 0; }
+  /* what follows a button as wide as the number stands under it, and the flowers keep the right */
+  .stall:is([data-part="collect"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) { grid-template-rows: auto auto 1fr; }
+  .stall:is([data-part="collect"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .price { grid-row: 2; --high: clamp(280px, calc(100dvh - 430px), 500px); }
+  .stall:is([data-part="collect"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .tally { grid-row: 2 / -1; align-self: start; }
+  .stall:is([data-part="collect"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .under { grid-column: 1; grid-row: 3; }
+  .price .entry { margin-right: 0; width: calc(100% - var(--edge)); }
+  .home[data-part="none"] { grid-template-rows: auto auto 1fr; }
+  .home[data-part="none"] .tally { grid-column: 1; grid-row: 2 / -1; align-self: start; }
+  .home[data-part="none"] .under { grid-column: 2; grid-row: 2; align-self: start; margin-top: 0; }
   .lost > * { grid-column: 1; }
   .prices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .sheet[open] { box-shadow: none; }

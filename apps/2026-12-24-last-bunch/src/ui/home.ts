@@ -1,45 +1,77 @@
-// All stalls: how many are selling right now, and the ones this person has something at.
+// All stalls. The newest one that is selling lies on the table as it would on its own screen, with
+// its flowers and its price. The others, and the ones this person has something at, are under it.
 
-import { left, priceNow, running, yesOf, type Sale } from "../domain/sale.ts";
-import { clock, usd } from "../domain/words.ts";
+import { left, nextFall, priceNow, running, yesOf, type Sale } from "../domain/sale.ts";
+import { clock, countdown, usd } from "../domain/words.ts";
+import { Bunches } from "./bunches.ts";
 import { Clay } from "./clay.ts";
-import { fill, h, refill } from "./h.ts";
-import { partOf } from "./stall.ts";
+import { fill, h, refill, still } from "./h.ts";
+import { figureOf, partOf } from "./stall.ts";
 import type { Seen, World } from "./world.ts";
 
 export class Home {
   readonly el = h("main", { class: "stall home" });
   private w: World;
+  private visit: (id: number) => void;
   private clay = new Clay();
+  private flowers = new Bunches();
+  private count = h("p", { class: "count" });
+  private shoulder = h("p");
+  private price: HTMLElement;
+  private entry = h("button", { class: "entry", type: "button", "data-key": "first", "data-content": true, onclick: () => { if (this.first) this.visit(this.first.id); } });
   private slab: HTMLButtonElement;
   private lists = h("div", { class: "under" });
+  private first: Sale | null = null;
+  private shown = "";
 
   constructor(w: World, visit: (id: number) => void, open: () => void) {
     this.w = w;
     this.visit = visit;
-    this.clay.foot = 0.52;
-    this.clay.edge = matchMedia("(min-width: 900px)").matches ? 40 : 16;
+    const wide = matchMedia("(min-width: 900px)").matches;
+    this.clay.edge = wide ? 40 : 16;
+    this.clay.least = 1.64;
+    this.clay.onPlace = ({ x, y, w: width, h: under }) => { for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", width], ["--sh", under]] as const) this.el.style.setProperty(k, `${v}px`); };
+    this.clay.el.onclick = () => this.entry.click();
     this.slab = h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: open }, "Open your stall");
+    this.price = h("div", { class: "price" }, h("div", { class: "number live", role: "group" }, this.clay.el, this.entry), h("div", { class: "shoulder" }, this.shoulder));
     this.el.append(
       h("header", { class: "top" }, h("div", { class: "who" }, h("h1", null, "Last Bunch"), w.stage ? h("span", { class: "tag" }, "Sample stalls") : null)),
-      h("div", { class: "tally" }, h("p", { class: "count" }, "Selling now")),
-      h("div", { class: "price" }, h("div", { class: "number" }, this.clay.el)), this.lists);
+      h("div", { class: "tally" }, this.count, this.flowers.el), this.price, this.lists);
   }
-  private visit: (id: number) => void;
 
   async update(seen: Seen): Promise<void> {
     if (!seen.open || !seen.mine) return;
     const now = this.w.now();
-    const yours = [...seen.mine.opened, ...seen.mine.said].sort((a, b) => b.id - a.id).filter((s) => running(s, now) || s.yeses.some((y) => y.state === "waiting") || now - s.collectBy < 7 * 86_400);
-    const others = seen.open.filter((s) => !yours.some((y) => y.id === s.id));
-    const n = seen.open.length;
-    this.el.dataset.part = n ? "some" : "none";
+    const s = this.first = seen.open.find((x) => running(x, now)) ?? null;
+    const yours = [...seen.mine.opened, ...seen.mine.said].sort((a, b) => b.id - a.id).filter((x) => x.id !== s?.id && (running(x, now) || x.yeses.some((y) => y.state === "waiting") || now - x.collectBy < 7 * 86_400));
+    const others = seen.open.filter((x) => x.id !== s?.id && !yours.some((y) => y.id === x.id));
+    this.el.dataset.part = s ? "some" : "none";
+    this.price.hidden = !s;
+    fill(this.count, s ? "Selling now" : "No stalls yet");
+    this.flowers.set(s?.count ?? 14, s ? left(s) : 0, -1);
+    if (s) fill(this.entry, h("span", null, h("span", null, s.stall), h("small", null, s.place)), h("span", null, `${left(s)} left`));
     refill(this.lists,
       yours.length ? this.list("Yours", yours, seen.me) : null,
       others.length ? this.list(yours.length ? "Others" : null, others, seen.me) : null,
       this.slab,
       h("p", { class: "line" }, "A stall’s last flowers, at a price that falls until they’re gone. Everyone pays the final price."));
-    await this.clay.show({ text: String(n), height: 0.5, tint: "coral" });
+    if (!s) return;
+    const figure = figureOf(s, priceNow(s, now)), was = this.shown;
+    this.shown = `${s.id} ${figure.text}`;
+    this.price.firstElementChild?.setAttribute("aria-label", usd(priceNow(s, now)));
+    this.tick();
+    await this.clay.show(figure, was.startsWith(`${s.id} `) && was !== this.shown && !still());
+  }
+
+  /** The price falls here as it does at the stall. */
+  tick(): void {
+    const s = this.first, now = this.w.now();
+    if (!s) return;
+    if (!running(s, now)) { void this.w.read(); return; }
+    if (this.shown !== `${s.id} ${figureOf(s, priceNow(s, now)).text}`) { void this.update(this.w.state.get()); return; }
+    const next = nextFall(s, now);
+    this.clay.sag = next ? 1 - (next.at - now) / s.every : 0;
+    this.shoulder.textContent = next ? `Falls to ${usd(next.price)} in ${countdown(next.at - now)}` : `Closes at ${clock(s.closesAt)}`;
   }
 
   private list(title: string | null, sales: Sale[], me: string | null): HTMLElement {
@@ -54,3 +86,4 @@ export class Home {
       h("button", { type: "button", class: "entry", "data-key": `sale-${s.id}`, "data-content": true, onclick: () => this.visit(s.id) }, h("span", null, s.stall), h("span", null, note(s)))))));
   }
 }
+

@@ -3,7 +3,7 @@
 
 import { byHandCall, callOffCall, collectCall, nobodyCall, settleCall, WALKS, yesCall } from "../chain/market.ts";
 import type { Contract } from "../chain/ports.ts";
-import { back, canSettle, lastPrice, left, nextFall, priceAt, priceNow, running, takings, yesOf, type Sale, type Yes } from "../domain/sale.ts";
+import { back, canSettle, lastPrice, left, nextFall, priceAt, priceNow, running, takings, THERE, yesOf, type Sale, type Yes } from "../domain/sale.ts";
 import { bunches, clock, countdown, usd } from "../domain/words.ts";
 import { Bunches } from "./bunches.ts";
 import { Clay, type Figure } from "./clay.ts";
@@ -34,6 +34,8 @@ export function partOf(s: Sale, me: string | null, now: number): Part {
 
 const bare = (units: bigint) => usd(units).slice(1).replace(/(\.\d\d)\d+$/, "$1").replace(/,/g, "");
 const heightOf = (s: Sale, price: bigint) => (s.from === s.floor ? 0.5 : Number(((price - s.floor) * 1000n) / (s.from - s.floor)) / 1000);
+/** The price in clay, lower and flatter as it falls. */
+export const figureOf = (s: Sale, price: bigint): Figure => ({ text: bare(price), height: s.off ? 0 : heightOf(s, price), tint: "coral" });
 /** The grower's takings from this page: the last price for every bunch that was not refunded. */
 export const total = (s: Sale) => (s.off ? 0n : lastPrice(s) * BigInt(s.yeses.filter((y) => y.state !== "returned").length));
 
@@ -45,6 +47,7 @@ export class Stall {
   private flowers = new Bunches();
   private name = h("h1", { data: true });
   private what = h("p", { class: "what", data: true });
+  private place = h("p", { class: "what", data: true });
   private count = h("p", { class: "count" });
   private beside = h("p", { class: "beside" });
   private price = h("div", { class: "price" });
@@ -55,12 +58,15 @@ export class Stall {
   private sig = { price: "" };
   private last: { id: number; part: Part; figure: string } | null = null;
   private name0 = "";
+  /** Until then the words keep still, so the clay moves first and they follow it. */
+  private quietUntil = 0;
+  private byHandAt = { id: 0, n: 0, at: -1e9 };
 
   constructor(w: World, go: Ways) {
     this.w = w;
     this.go = go;
     this.el.append(
-      h("header", { class: "top" }, h("div", null, h("div", { class: "who" }, this.name, w.stage ? h("span", { class: "tag" }, "Sample stall") : null), this.what), h("button", { class: "quiet", type: "button", "data-key": "home", onclick: () => go.home() }, "All stalls")),
+      h("header", { class: "top" }, h("div", null, h("div", { class: "who" }, this.name, w.stage ? h("span", { class: "tag" }, "Sample stall") : null), this.what, this.place), h("button", { class: "quiet", type: "button", "data-key": "home", onclick: () => go.home() }, "All stalls")),
       h("div", { class: "tally" }, this.count, this.beside, this.flowers.el), this.price, this.under);
     this.clay.onPlace = ({ x, y, w: width, h: under }) => { for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", width], ["--sh", under]] as const) this.el.style.setProperty(k, `${v}px`); };
     if (w.stage) void w.name().then((n) => { this.name0 ||= n; });
@@ -78,14 +84,17 @@ export class Stall {
     this.el.dataset.part = part;
     fill(this.name, s.stall);
     fill(this.what, s.what);
-    fill(this.count, this.headline(s, part));
-    // The grower sees who is looking. A buyer hears of it only when there are more people than bunches.
-    const crowd = seen.watching + 1;
-    fill(this.beside, part === "selling" && seen.watching > 0 ? `${seen.watching} watching` : part === "sold" && total(s) > 0n ? (s.yeses.some((y) => y.state === "waiting") ? `${usd(takings(s).got)} paid` : "all paid") : part === "looking" && crowd > left(s) ? `${crowd} of you here` : null);
+    fill(this.place, s.place);
+    this.el.toggleAttribute("data-fresh", part === "selling" && s.yeses.length === 0);
+    if (this.byHandAt.id !== s.id) this.byHandAt = { id: s.id, n: s.byHand, at: -1e9 };
+    else if (this.byHandAt.n < s.byHand) this.byHandAt = { id: s.id, n: s.byHand, at: now };
     this.flowers.set(s.count, s.off ? 0 : left(s), mine ? s.yeses.indexOf(mine) + s.byHand : -1);
     const figure = this.figure(s, part, mine);
     const was = this.last;
     const moved = was?.id === s.id && was.figure !== figure.text;
+    // The clay and the flower go first, and the words follow.
+    const words = () => { const v = this.w.state.get(); if (v.sale?.id !== s.id) return; const p = partOf(v.sale, v.me, this.w.now()); fill(this.count, this.headline(v.sale, p)); fill(this.beside, this.news(v.sale, p, v)); this.tick(); };
+    if (was?.id === s.id && !still() && (moved || this.count.textContent !== this.headline(s, part))) { this.quietUntil = performance.now() + 140; setTimeout(words, 150); }
     const change = part === "collect" && mine && back(s, mine) > 0n ? bare(back(s, mine)) : null;
     this.last = { id: s.id, part, figure: figure.text };
     // The screen has a new thing to say, so it is read from its first word.
@@ -93,7 +102,7 @@ export class Stall {
     this.clay.least = part === "looking" || part === "in" || part === "selling" ? 1.64 : 0;
     this.drawPrice(s, part);
     this.drawUnder(s, part, mine, seen);
-    this.tick();
+    if (performance.now() >= this.quietUntil) words();
     if (!was && part === "looking" && !still() && priceNow(s, now) < s.from) {
       // The one entrance: the price arrives by falling to where it is, from where it stood before.
       await this.clay.show(this.figure(s, part, mine, priceAt(s, now - s.every)));
@@ -110,7 +119,21 @@ export class Stall {
     if (part === "has" && mine && back(s, mine) > 0n) return { text: bare(back(s, mine)), height: 0.3, tint: "leaf" };
     if ((part === "refunded" || part === "off") && mine) return { text: bare(mine.paid), height: 0.3, tint: "leaf" };
     if (part === "sold" && total(s) > 0n) return { text: bare(total(s)), height: 0.3, tint: "leaf" };
-    return { text: bare(price), height: s.off ? 0 : heightOf(s, price), tint: "coral" };
+    return figureOf(s, price);
+  }
+
+  /** Beside the headline: what just happened, or who is here, or what has been paid. */
+  private news(s: Sale, part: Part, seen: Seen): string | null {
+    const now = this.w.now(), last = s.yeses.at(-1), fresh = 90;
+    if (running(s, now)) {
+      if (last && last.who !== seen.me && now - last.at < fresh && last.at >= this.byHandAt.at) return `${last.name} took one`;
+      if (part !== "selling" && now - this.byHandAt.at < fresh) return "One sold in person";
+    }
+    // The grower sees who is looking. A buyer hears of it only when there are more people than bunches.
+    const crowd = seen.watching + 1;
+    if (part === "selling" && seen.watching > 0) return `${seen.watching} watching`;
+    if (part === "sold" && takings(s).got > 0n) return s.yeses.some((y) => y.state === "waiting") ? `${usd(takings(s).got)} paid` : "all paid";
+    return part === "looking" && crowd > left(s) ? `${crowd} of you here` : null;
   }
 
   private headline(s: Sale, part: Part): string {
@@ -119,7 +142,7 @@ export class Stall {
       case "has": return "All yours";
       case "refunded": return "Money back";
       case "off": case "called-off": return "Called off";
-      case "sold": return left(s) === 0 ? "Sold out" : "Closed";
+      case "sold": return left(s) === 0 ? "Sold out" : `${left(s)} left over`;
       case "collect": return "One is yours";
       case "missed": return s.off ? "Called off" : left(s) === 0 ? "All gone" : "Closed";
     }
@@ -172,6 +195,7 @@ export class Stall {
 
   /** The words that change with the clock. */
   tick(): void {
+    if (performance.now() < this.quietUntil) return;
     const { sale: s, me } = this.w.state.get();
     if (!s) return;
     const now = this.w.now(), part = partOf(s, me, now), mine = yesOf(s, me);
@@ -181,7 +205,7 @@ export class Stall {
     const say = (text: string) => { if (this.shoulder.textContent !== text) this.shoulder.textContent = text; };
     if (this.last && (this.last.part !== part || (running(s, now) && this.last.figure !== this.figure(s, part, mine).text))) { void this.update(this.w.state.get()); return; }
     if (part === "looking" || part === "in" || part === "selling") say(next ? `Falls to ${usd(next.price)} in ${countdown(next.at - now)}` : `As low as it goes. Closes at ${clock(s.closesAt)}`);
-    else if (part === "collect") say(mine && back(s, mine) > 0n ? "" : "You took the last one");
+    else if (part === "collect") say(mine && back(s, mine) > 0n ? "comes back" : "You took the last one");
     else if (part === "has") say(mine && back(s, mine) > 0n ? "came back" : "what you paid");
     else if (part === "refunded" || (part === "off" && !canSettle(s, now))) say("came back");
     else say("");
@@ -200,16 +224,16 @@ export class Stall {
         ? h("button", { class: "chip on", type: "button", "data-key": "tell", onclick: () => void this.w.forget(s) }, `Telling you at $${bareText(seen.tell.price)}, ${clock(seen.tell.at)}`)
         : nextFall(s, now) ? quiet("tell", "Tell me when", () => this.tell()) : null] : []);
     if (part === "in" || (part === "collect" && now <= s.collectBy)) {
-      parts.push(part === "in" ? line(`Pick up by ${by}. You’ll get a message when the price stops.`) : line(back(s, mine!) > 0n ? `The price stopped at ${usd(lastPrice(s))}. Your ${usd(back(s, mine!))} comes back when you collect, by ${by}.` : `You set the price for everybody. Pick up by ${by}.`),
+      parts.push(part === "in" ? line(`Pick up by ${by}. Last Bunch will message you when the price stops.`) : line(back(s, mine!) > 0n ? `The price stopped at ${usd(lastPrice(s))}. Your ${usd(back(s, mine!))} comes back when you collect, by ${by}.` : `You set the price for everybody. Pick up by ${by}.`),
         h("fieldset", { class: "walk" }, h("legend", null, "Tell the stall how far you are"),
           WALKS.map((m) => h("button", { class: `chip${m === said ? " on" : ""}`, type: "button", "data-key": `walk-${m}`, "aria-pressed": String(m === said), onclick: () => void this.w.walk(m) }, `${m} min`))));
     }
     if (part === "collect") parts.push(now <= s.collectBy ? quiet("nobody", "Get a refund", () => this.nobody()) : line(`Collecting ended at ${by}. The bunch was kept for you, so it’s paid for.`));
     if (part === "has") parts.push(line(`You paid ${usd(lastPrice(s))}, like everybody.`));
     if (part === "refunded") parts.push(line("You can’t buy from this stall again."));
-    if (part === "off" && mine) parts.push(line("The stall called it off."));
+    if (part === "off" && mine) parts.push(line("Everyone gets everything back."));
     if (part === "missed") parts.push(line(s.off ? "Everyone got everything back." : s.yeses.length === 0 ? "Nobody said yes this time." : `${s.yeses.length} ${s.yeses.length === 1 ? "person" : "people"} paid this.`));
-    if (part === "selling" || part === "sold" || part === "called-off") parts.push(this.people(s, part, seen), h("div", { class: "row" },
+    if (part === "selling" || part === "sold" || part === "called-off") parts.push(part === "sold" && total(s) > 0n && takings(s).got === 0n && now <= s.collectBy ? line("You’re paid as each one collects.") : null, this.people(s, part, seen), h("div", { class: "row" },
       part !== "selling" ? null : s.yeses.length ? quiet("sign", "Show the sign", () => this.go.sign(s)) : quiet("hand", "Sold one in person", () => this.byHand()),
       (part === "selling" || part === "sold") && s.collected === 0 && now <= s.collectBy ? quiet("off", "Call it off", () => this.callOff()) : null));
     if (this.w.stage) parts.push(this.sampleBar(part));
@@ -261,10 +285,10 @@ export class Stall {
       rows: () => [
         ["You pay", `${usd(price())} at most, in test money`],
         ["If it ends lower", "The rest comes back"],
-        ["Pick up", `By ${clock(this.sale.collectBy)}`],
+        ["Pick up", `${this.sale.place}, by ${clock(this.sale.collectBy)}`],
         ["If you don’t come", "You’ve still paid"],
         ["Anyone can see", "Your first name, price and Polkadot account"],
-        ["Held by", "A contract on Paseo, not the stall, until you collect"],
+        ["Who holds it", "No person or company. Code on Paseo pays the stall when you collect"],
       ],
       button: () => `Pay ${usd(price())}`,
       key: () => `${price()} ${this.name0.trim()}`,
@@ -285,7 +309,12 @@ export class Stall {
   }
   private nobody(): void {
     const s = this.sale, mine = yesOf(s, this.w.state.get().me)!;
-    this.go.ask({
+    // Someone was just handed their flowers, so the stall is there and the money waits.
+    const open = this.sale.handedAt + THERE;
+    this.go.ask(this.w.now() < open ? {
+      name: "served", title: "The stall is there",
+      rows: () => [["Last served", `At ${clock(this.sale.handedAt)}`], ["Nobody there?", `You can take your money back from ${clock(open)}`]],
+    } : {
       name: "nobody", title: "Nobody at the stall?", tone: "leaf",
       rows: () => [["The cost", "You can’t buy from this stall again"], ["Undo", "No"]],
       button: () => `Take back ${usd(mine.paid)}`, call: () => nobodyCall(s.id),
@@ -303,7 +332,7 @@ export class Stall {
     const s = this.sale;
     this.go.ask({
       name: "off", title: "Give everyone their money back?", tone: "paper",
-      rows: () => [["Everyone gets back", `All they paid, ${bunches(this.sale.yeses.length)}`], ["Undo", "No"]],
+      rows: () => [["They get back", `All they paid, ${bunches(this.sale.yeses.length)}`], ["Undo", "No"]],
       button: () => "Call it off", call: () => callOffCall(s.id),
       done: () => { if (this.sale.yeses.length) setTimeout(() => this.settle(), 300); },
     });

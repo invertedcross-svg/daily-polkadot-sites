@@ -68,7 +68,7 @@ function toTheEnd(c: C) {
 }
 
 export const STAGES = [
-  "start", "in", "stopped", "refused", "gone-closed", "off", "home", "empty",
+  "start", "in", "stopped", "served", "refused", "gone-closed", "off", "home", "empty",
   "stall", "stall-stopped", "stall-end", "stall-short", "again", "next",
 ] as const;
 export type Stage = (typeof STAGES)[number];
@@ -82,6 +82,8 @@ export const sample: Scenario<Market, Signal, Stage> = {
     start: { as: PEOPLE.nora, play: toHalfPast },
     in: { as: PEOPLE.nora, play: (c) => { toHalfPast(c); at(c, 26, 50, PEOPLE.nora, yes("Nora")); until(c, 27, 5); } },
     stopped: { as: PEOPLE.nora, play: toStop },
+    /** A quarter to two: Theo and Ana have their flowers, and Nora is still on her way. */
+    served: { as: PEOPLE.nora, play: (c) => { toStop(c); at(c, 41, 0, PEOPLE.theo, collectCall(1)); at(c, 43, 20, PEOPLE.ana, collectCall(1)); until(c, 45); } },
     /** The next send is turned down in the app. */
     refused: { as: PEOPLE.nora, play: (c) => { toHalfPast(c); c.failNext = new ChainError({ code: "declined" }); } },
     "gone-closed": { as: PEOPLE.passer, play: toStop },
@@ -114,7 +116,7 @@ export const sample: Scenario<Market, Signal, Stage> = {
 
 /** The screen each stage opens on. */
 export const FIRST: Record<Stage, { at: "home" } | { at: "stall"; id: number } | { at: "open" }> = {
-  start: { at: "stall", id: 1 }, in: { at: "stall", id: 1 }, stopped: { at: "stall", id: 1 }, refused: { at: "stall", id: 1 },
+  start: { at: "stall", id: 1 }, in: { at: "stall", id: 1 }, stopped: { at: "stall", id: 1 }, served: { at: "stall", id: 1 }, refused: { at: "stall", id: 1 },
   "gone-closed": { at: "stall", id: 1 }, off: { at: "stall", id: 1 }, home: { at: "home" }, empty: { at: "home" },
   stall: { at: "stall", id: 1 }, "stall-stopped": { at: "stall", id: 1 }, "stall-end": { at: "stall", id: 1 }, "stall-short": { at: "stall", id: 1 }, again: { at: "open" }, next: { at: "stall", id: 2 },
 };
