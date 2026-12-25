@@ -47,7 +47,7 @@ export class Home {
     const others = seen.open.filter((x) => x.id !== s?.id && !yours.some((y) => y.id === x.id));
     this.el.dataset.part = s ? "some" : "none";
     this.price.hidden = !s;
-    fill(this.count, s ? "Selling now" : "No stalls yet");
+    fill(this.count, s ? "Selling now" : "None open");
     this.flowers.set(s?.count ?? 14, s ? left(s) : 0, -1);
     if (s) fill(this.entry, h("span", null, h("span", null, s.stall), h("small", null, s.place)), h("span", null, `${left(s)} left`));
     refill(this.lists,
@@ -82,6 +82,7 @@ export class Home {
       if (running(s, now)) return h("span", { class: "now" }, h("b", null, usd(priceNow(s, now))), ` ${left(s)} left`);
       const part = partOf(s, me, now);
       if (part === "collect") return now <= s.collectBy ? `Pick up by ${clock(s.collectBy)}` : `${usd(yesOf(s, me)?.paid ?? 0n)} to settle`;
+      if (part === "refunded") return "Money back";
       return s.off ? "Called off" : `Stopped at ${usd(priceNow(s, now))}`;
     };
     return h("section", { class: "people" }, title ? h("h2", null, title) : null, h("ul", null, sales.map((s) => h("li", null,
