@@ -107,6 +107,8 @@ export class Clay {
     this.slump = s;
     if (!this.frame && s > 0) this.paint();
   }
+  /** px kept free to the right of the whole number, for the button that stands there on a wide screen. */
+  side = 0;
   /** Room for the shadow under the number, in units: less when a button stands right below. */
   foot = 0.34;
   /** Called when the shoulder moves, so words can sit under the cents. px. */
@@ -169,7 +171,8 @@ export class Clay {
     const { set } = this.now;
     const w = this.el.clientWidth;
     this.el.style.height = "";
-    if (w) this.el.style.height = `${Math.min(this.el.clientHeight, Math.ceil((w / (set.width + 0.1)) * (Math.max(set.tall, this.least) + this.foot + 0.22) + 8))}px`;
+    const wide = Math.min(w / (set.width + 0.1), (w - this.side) / set.shoulder);
+    if (w) this.el.style.height = `${Math.min(this.el.clientHeight, Math.ceil(wide * (Math.max(set.tall, this.least) + this.foot + 0.22) + 8))}px`;
     const hh = this.el.clientHeight;
     if (!w || !hh) return;
     const dpr = Math.min(2, devicePixelRatio || 1);
@@ -178,7 +181,7 @@ export class Clay {
     const s = set;
     // The first figure runs off the left edge. 0.2 units below the line are for the shadow.
     const crop = 0.02;
-    const scale = Math.min(w / (s.width - crop + 0.12), (hh - 8) / (s.tall + this.foot + 0.22));
+    const scale = Math.min(w / (s.width - crop + 0.12), wide, (hh - 8) / (s.tall + this.foot + 0.22));
     this.place = { scale, x: -crop * scale, line: hh - this.foot * scale };
     const x = this.place.x + (s.shoulder - 0.03) * scale;
     this.onPlace({ x: Math.round(x), y: Math.round(this.place.line - (s.tall - s.cents - 0.2) * scale), w: Math.round(w - x) });

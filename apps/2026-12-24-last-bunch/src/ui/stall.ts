@@ -157,6 +157,8 @@ export class Stall {
       fill(this.price, box, h("div", { class: "shoulder" }, this.shoulder, this.told), part === "has" ? h("img", { class: "hand", src: "./clay/bunch.webp", alt: `A bunch of ${s.what.toLowerCase()}` }) : null);
     }
     // On a wide screen the button stands beside the number, so the shadow has the floor to itself.
+    const beside = matchMedia("(min-width: 900px)").matches && ["looking", "in", "selling", "missed"].includes(part);
+    this.clay.side = beside ? 320 : 0;
     this.clay.foot = (act || label) && (part === "collect" || over || !matchMedia("(min-width: 900px)").matches) ? 0.34 : 0.52;
     const slabNow = this.price.querySelector(".slab, .words");
     const text = act?.[0] ?? label;

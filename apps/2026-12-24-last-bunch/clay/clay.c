@@ -76,7 +76,7 @@ static float map(V p){ if(MODE)return scene(p);
  float r=RW*(1+.10f*noise(v(x*2.7f+seed,y*2.7f,3)));
  float d=1e9; for(int l=0;l<nl;l++){float a=dg(x,y,l);float zz=(p.z-RZ*.62f-.012f*l)/RZ;float e=(sqrtf((a/r)*(a/r)+zz*zz)-1)*fminf(RW,RZ)*.86f;d=l?smin(d,e,.028f):e;}
  // thumb marks: shallow scoops with ridges
- for(int i=0;i<nt;i++){float dx=x-TX[i],dy=y-TY[i];float ca=cosf(TA[i]),sa=sinf(TA[i]);float u=(dx*ca+dy*sa)/TR[i],w2=(-dx*sa+dy*ca)/(TR[i]*1.3f);float rr=sqrtf(u*u+w2*w2);if(rr<1.7f){float in=1-sm(.0f,1.12f,rr);float q2=sqrtf(u*u*1.5f+(w2-.3f)*(w2-.3f)*.55f);float ridge=OWN?.0011f*sinf(62*q2+3.2f*noise(v(dx*14+i,dy*14,i))+1.2f*noise(v(dx*40,dy*40,i))):.0007f*sinf(46*q2+5.5f*noise(v(dx*9+i,dy*9,i))+1.6f*noise(v(dx*34,dy*34,i)))*(1-sm(.45f,.95f,rr))*sm(-.6f,.7f,noise(v(dx*16,dy*16,i+5))+.5f);float rim=.0032f*expf(-(rr-1.05f)*(rr-1.05f)*40);d+=.2f*RZ*in+ridge-rim;}}
+ for(int i=0;i<nt;i++){float dx=x-TX[i],dy=y-TY[i];float ca=cosf(TA[i]),sa=sinf(TA[i]);float u=(dx*ca+dy*sa)/TR[i],w2=(-dx*sa+dy*ca)/(TR[i]*1.3f);float rr=sqrtf(u*u+w2*w2);if(rr<1.7f){float in=1-sm(.0f,1.12f,rr);float q2=sqrtf(u*u*1.5f+(w2-.3f)*(w2-.3f)*.55f);float ridge=OWN?.0011f*sinf(62*q2+3.2f*noise(v(dx*14+i,dy*14,i))+1.2f*noise(v(dx*40,dy*40,i))):.0007f*sinf(46*q2+5.5f*noise(v(dx*9+i,dy*9,i))+1.6f*noise(v(dx*34,dy*34,i)))*(1-sm(.45f,.95f,rr))*sm(OWN?-1.f:-.6f,OWN?.4f:.7f,noise(v(dx*16,dy*16,i+5))+.5f);float rim=(OWN?.007f:.0032f)*expf(-(rr-1.05f)*(rr-1.05f)*40);d+=(OWN?.27f:.2f)*RZ*in+ridge-rim;}}
  d+=.0045f*noise(v(x*11,y*11,p.z*11))+.0017f*noise(v(x*34,y*34,p.z*34));
  return d;}
 static V nrm(V p){float e=.0022f;return norm(v(map(v(p.x+e,p.y,p.z))-map(v(p.x-e,p.y,p.z)),map(v(p.x,p.y+e,p.z))-map(v(p.x,p.y-e,p.z)),map(v(p.x,p.y,p.z+e))-map(v(p.x,p.y,p.z-e))));}
