@@ -234,8 +234,9 @@ export class World {
     if (!c || !me || this.playing) return;
     this.playing = true;
     for (const r of REST) {
-      const at = ONE + r.min * 60 + r.sec;
-      if (c.clock >= at || (await c.read<bigint>("placeOf", [1n, r.by])) !== 0n) continue;
+      // Whoever looked at the sample for a while before skipping is past some of these times.
+      const at = Math.max(c.clock, ONE + r.min * 60 + r.sec);
+      if ((await c.read<bigint>("placeOf", [1n, r.by])) !== 0n) continue;
       const falls = Math.floor((at - ONE) / 180) > Math.floor((c.clock - ONE) / 180);
       c.clock = at;
       c.as(r.by).run(r.call).as(me);

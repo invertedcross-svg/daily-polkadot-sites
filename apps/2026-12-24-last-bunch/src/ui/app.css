@@ -45,7 +45,7 @@ h2 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; }
 /* ---------------------------------------------------------------- the price */
 .price { --high: clamp(250px, 46dvh, 390px); margin: 0 calc(var(--edge) * -1); }
 .number { display: block; position: relative; width: 100%; text-align: left; }
-.number canvas { display: block; width: 100%; height: var(--high); }
+.number canvas { display: block; width: 100%; height: var(--high); mask-image: linear-gradient(transparent, #000 10px calc(100% - 16px), transparent); }
 .number.live canvas { cursor: pointer; touch-action: manipulation; }
 .price { position: relative; }
 .shoulder { position: absolute; pointer-events: none; left: var(--sx, 55%); top: calc(var(--sy, 45%)); width: var(--sw, 40%); padding: 0 14px 0 0; font: 600 var(--size-text)/1.2 var(--text); text-wrap: balance; }
@@ -114,7 +114,7 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
 .link { overflow-wrap: anywhere; user-select: all; }
 
 /* ---------------------------------------------------------------- the sheet */
-.sheet { width: min(100%, 460px); max-width: none; max-height: min(92dvh, 760px); margin: auto auto 0; padding: 22px 18px calc(16px + env(safe-area-inset-bottom)); border: 0; border-radius: var(--round) var(--round) 0 0; background: var(--paperwhite); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+.sheet { width: 100%; max-width: none; max-height: min(92dvh, 760px); margin: auto auto 0; padding: 22px 18px calc(16px + env(safe-area-inset-bottom)); border: 0; border-radius: var(--round) var(--round) 0 0; background: var(--paperwhite); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
 .sheet[open] { display: grid; gap: 16px; }
 .sheet::backdrop { background: color-mix(in oklab, var(--ink) 45%, transparent); }
 .sheet h2 { font-size: var(--size-head); line-height: 1.1; letter-spacing: -0.01em; }

@@ -87,6 +87,8 @@ export class Stall {
     const moved = was?.id === s.id && was.figure !== figure.text;
     const change = part === "collect" && mine && back(s, mine) > 0n ? bare(back(s, mine)) : null;
     this.last = { id: s.id, part, figure: figure.text };
+    // The screen has a new thing to say, so it is read from its first word.
+    if (was && was.id === s.id && was.part !== part) scrollTo({ top: 0, behavior: still() ? "auto" : "smooth" });
     this.clay.snug = part !== "looking" && part !== "in" && part !== "selling" && part !== "collect";
     this.drawPrice(s, part);
     this.drawUnder(s, part, mine, seen);
@@ -183,6 +185,8 @@ export class Stall {
     const now = this.w.now();
     const by = clock(s.collectBy);
     const eta = seen.walks.get(seen.me ?? "");
+    // "10 min" stays lit while they walk, and hands over to "5 min" on the way.
+    const said = eta && eta > now ? WALKS.find((m) => m * 60 >= eta - now) : undefined;
     const parts: (Node | null)[] = [];
     const quiet = (key: string, text: string, onclick: () => void) => h("button", { class: "quiet", type: "button", "data-key": key, onclick }, text);
     const line = (...text: (string | Node)[]) => h("p", { class: "line" }, ...text);
@@ -195,7 +199,7 @@ export class Stall {
     if (part === "in" || (part === "collect" && now <= s.collectBy)) {
       parts.push(part === "in" ? line(`Pick up by ${by}. You’ll get a message when the price stops.`) : line(back(s, mine!) > 0n ? `The price stopped at ${usd(lastPrice(s))}. Your ${usd(back(s, mine!))} comes back when you collect, by ${by}.` : `You set the price for everybody. Pick up by ${by}.`),
         h("fieldset", { class: "walk" }, h("legend", null, "Tell the stall how far you are"),
-          WALKS.map((m) => h("button", { class: `chip${eta && Math.round((eta - now) / 60) === m ? " on" : ""}`, type: "button", "data-key": `walk-${m}`, "aria-pressed": String(!!eta && Math.round((eta - now) / 60) === m), onclick: () => void this.w.walk(m) }, `${m} min`))));
+          WALKS.map((m) => h("button", { class: `chip${m === said ? " on" : ""}`, type: "button", "data-key": `walk-${m}`, "aria-pressed": String(m === said), onclick: () => void this.w.walk(m) }, `${m} min`))));
     }
     if (part === "collect") parts.push(now <= s.collectBy ? quiet("nobody", "Stall empty? Get a refund", () => this.nobody()) : line(`Collecting ended at ${by}. The bunch was kept for you, so it’s paid for.`));
     if (part === "has") parts.push(line(`You paid ${usd(lastPrice(s))}, like everybody.`), this.followChip(s, seen));
