@@ -27,7 +27,7 @@ export class Sheet {
   ask: Ask | null = null;
   private tx: Tx;
   private checked = "";
-  private title = h("h2", { id: "ask" });
+  private title = h("h2", { id: "ask", tabindex: "-1", autofocus: true });
   private rows = h("dl", { class: "facts" });
   private extra = h("div", { class: "extra" });
   private foot = h("div", { class: "foot" });

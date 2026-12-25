@@ -11,17 +11,18 @@ export class Home {
   readonly el = h("main", { class: "stall home" });
   private w: World;
   private clay = new Clay();
-  private head = h("p", { class: "count" });
+  private head = h("p", { class: "shoulder" });
+  private slab: HTMLButtonElement;
   private lists = h("div", { class: "under" });
 
   constructor(w: World, visit: (id: number) => void, open: () => void) {
     this.w = w;
     this.visit = visit;
+    this.slab = h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: open }, "Open your stall");
+    this.clay.onPlace = ({ x, w: width }) => { this.head.style.setProperty("--sx", `${x}px`); this.head.style.setProperty("--sw", `${width}px`); };
     this.el.append(
       h("header", { class: "top" }, h("h1", null, "Last Bunch")),
-      h("div", { class: "tally" }, this.head),
-      h("div", { class: "price" }, h("div", { class: "number", role: "group" }, this.clay.el, h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: open }, "Open your stall"))),
-      this.lists);
+      h("div", { class: "price" }, h("div", { class: "number" }, this.clay.el), this.head), this.lists);
   }
   private visit: (id: number) => void;
 
@@ -33,17 +34,19 @@ export class Home {
     const n = seen.open.length;
     fill(this.head, n === 1 ? "stall selling now" : "stalls selling now");
     this.el.dataset.part = n ? "some" : "none";
+    this.slab.className = `slab ${n ? "paper" : "coral"}`;
     fill(this.lists,
       yours.length ? this.list("Yours", yours, seen.me) : null,
       others.length ? this.list("Selling now", others, seen.me) : null,
-      n === 0 ? h("p", { class: "line" }, "A stall puts its last bunches here at a price that keeps falling. You say yes when it’s right, and everyone pays the last price.") : null);
-    await this.clay.show({ text: String(n), height: n ? 0.75 : 0.25, tint: "coral" });
+      n === 0 ? h("p", { class: "line" }, "A stall puts its last bunches here at a price that keeps falling. You say yes when it’s right, and everyone pays the last price.") : null,
+      this.slab, this.w.stage ? h("p", { class: "sample" }, "Sample.") : null);
+    await this.clay.show({ text: String(n), height: 0.5, tint: "coral" });
   }
 
   private list(title: string, sales: Sale[], me: string | null): HTMLElement {
     const now = this.w.now();
     const note = (s: Sale) => {
-      if (running(s, now)) return `${usd(priceNow(s, now))}, ${left(s)} left`;
+      if (running(s, now)) return h("span", { class: "now" }, h("b", null, usd(priceNow(s, now))), ` ${left(s)} left`);
       const part = partOf(s, me, now);
       if (part === "collect") return now <= s.collectBy ? `Pick up by ${clock(s.collectBy)}` : `${usd(yesOf(s, me)?.paid ?? 0n)} to settle`;
       return s.off ? "Called off" : `Stopped at ${usd(priceNow(s, now))}`;

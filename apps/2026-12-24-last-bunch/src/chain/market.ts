@@ -104,6 +104,7 @@ export const rules: Rules<Market> = {
     sale: (s, [id]) => { const x = known(s, id); return { ...x, id: BigInt(x.id), left: sale.left(x), yeses: x.yeses.length } satisfies SaleView; },
     yeses: (s, [id, from, max]) => known(s, id).yeses.slice(Number(from), Number(from) + Number(max)).map((y): YesView => ({ ...y, state: CLAIMS.indexOf(y.state) })),
     priceNow: (s, [id], now) => { const x = known(s, id); return [sale.priceNow(x, now), sale.running(x, now)]; },
+    placeOf: (s, [id, who]) => BigInt(known(s, id).yeses.findIndex((y) => y.who === low(who)) + 1),
     openedBy: (s, [who, skip, max]) => newest(s.sales.filter((x) => x.grower === low(who)).map((x) => x.id), skip, max),
     saidYesIn: (s, [who, skip, max]) => newest(s.sales.filter((x) => sale.yesOf(x, low(who))).map((x) => x.id), skip, max),
     saleCount: (s) => BigInt(s.sales.length),

@@ -65,7 +65,7 @@ async function play(): Promise<void> {
   await w.at(ONE + 34 * 60);
   await w.bot.tick();
   await w.at(ONE + 95 * 60);
-  await w.say("Take what’s left");
+  await w.say("Take the last money");
   await w.say("1");
 }
 

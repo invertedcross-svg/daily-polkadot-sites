@@ -60,7 +60,7 @@ export class Opening {
   private slab = h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: () => this.review() });
   private act(): void {
     const ok = this.a.stall.trim() !== "" && this.a.what.trim() !== "";
-    this.slab.disabled = !ok;
+    this.slab.className = `slab ${ok ? "coral" : "paper"}`;
     this.slab.textContent = ok ? `Open at ${usd(this.a.from)}` : this.a.stall.trim() === "" ? "Name your stall" : "Say what’s in a bunch";
   }
 
@@ -91,6 +91,8 @@ export class Opening {
   }
 
   private review(): void {
+    const missing = (["stall", "what"] as const).find((k) => this.a[k].trim() === "");
+    if (missing) { this.el.querySelector<HTMLInputElement>(`#${missing}`)?.focus(); return; }
     this.go.ask({
       name: "open", title: `Open ${this.a.stall.trim()}`, tone: "coral",
       rows: () => { const t = this.terms(); return [

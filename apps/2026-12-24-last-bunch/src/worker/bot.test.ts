@@ -137,7 +137,7 @@ test("the grower takes bunches off, hears each yes, and is paid out at the end",
   assert.ok(p.texts().includes("Marguerite is in at $6.50."));
   const end = phone("stall-end", {}, "Wren", []);
   const late = await end.make();
-  await late.onText(ROOM, "take what’s left");
+  await late.onText(ROOM, "take the last money");
   await late.onText(ROOM, "1");
   assert.ok((await readSale(end.contract, 1)).yeses.every((y) => y.state !== "waiting"));
 });
