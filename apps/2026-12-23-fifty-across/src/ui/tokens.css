@@ -1,0 +1,24 @@
+/* The look, in one place. Sizes used: 12, 16, 26 and 48 px. Corners are square. */
+:root {
+  --ground: #3f6c8c;
+  --metal: #c6ccc8;
+  --ink: #0d1a1c;
+  --title: #23307c;
+  --signal: #00705a;
+  --sun: #ffd75e;
+
+  --lit: #f0f4f1;
+  --shade: #7f8c88;
+  --soft: #4a5855;
+  --idle: #53636a;
+  --pale-sun: #fff0b8;
+
+  --face-type: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+
+  /* Two pixels of light from the top left, two of shade. */
+  --raised: inset 2px 2px 0 var(--lit), inset -2px -2px 0 var(--shade);
+  --sunk: inset 2px 2px 0 var(--shade), inset -2px -2px 0 var(--lit);
+  --well: inset 2px 2px 0 var(--shade), inset -2px -2px 0 var(--lit);
+  --raised-green: inset 0 0 0 2px var(--ink), inset 4px 4px 0 #5cb8a0, inset -4px -4px 0 #003d31;
+  --sunk-green: inset 0 0 0 2px var(--ink), inset 4px 4px 0 #003d31, inset -4px -4px 0 #5cb8a0;
+}

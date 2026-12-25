@@ -13,6 +13,7 @@ Every daily site, with the person it serves, the problem, and its **shape**: the
 | `place` | Tied to a physical place or an in-person moment: a venue, its tables, its door | Used once (Reserved) |
 | `live-game` | Real-time play, with strangers or friends, where the moment itself is the product | Used once (Pens Down) |
 | `agent` | Software acts for the person inside limits they set, and leaves receipts (`lovelaced/mandate`) | Used once (The Usual: a standing order that buys for the regular every week) |
+| `creator` | Someone makes something (a zine, a mix, a map, a guide) and publishes it; others collect, remix or support it | Used once (Fifty Across) |
 
 Shapes not tried yet, as a start (name your own when none fits):
 
@@ -20,7 +21,6 @@ Shapes not tried yet, as a start (name your own when none fits):
 |---|---|
 | `solo-daily` | A tool one person opens every day for their own life or work; other people appear only where they help |
 | `open-public` | Anyone can turn up, strangers included; personhood or rules in code keep it fair without an organiser |
-| `creator` | Someone makes something (a zine, a mix, a map, a guide) and publishes it; others collect, remix or support it |
 | `chat-first` | Lives in the Polkadot app's Chats; the page only opens for detail |
 
 ## Sites
@@ -44,3 +44,4 @@ Shapes not tried yet, as a start (name your own when none fits):
 | 2026-12-19 | `pens-down-dec19` | A freelance host who runs a weekly pub quiz, and the teams who play it | Marking paper sheets for 5 to 10 minutes a round, totals added wrong, close answers ruled on with no record of what was written, phones nobody can police, and a cash entry pot in pubs where nobody carries cash | `live-game` | Pens down: every team's sheet seals at once, then the round falls into groups of matching answers that the host marks with one tap each | games |
 | 2026-12-20 | `the-usual-dec20` | A home microbakery that sells the same loaves to the same neighbours every Saturday, and its regulars | Regulars who forget to re-order every week, tallying forms, DMs and Venmo notes into a bake list, baking before being paid, waiting at the porch for people who don't come, and card fees on a $12 loaf | `agent` | The punch card: the standing order's allowance drawn as a bakery punch card, one slot a week; every Thursday night the order acts and punches that week's hole, a skipped week stays whole, and the receipt lands in the room | selling |
 | 2026-12-22 | `clocked-on-dec22` | A nursing aide on a short-staffed ward, paid by the hour | The timesheet takes 30 minutes off for lunch every shift, whether or not she got one, and by payday it is her word against payroll's | `solo-daily` | Sending "no lunch": today's panel fills with a whole sandwich and the hours owed go up by 30 minutes | work |
+| 2026-12-23 | `fifty-across-dec23` | A solver who wants one crossword with Sunday breakfast, and the maker who sells it | Crosswords come by subscription, and a card fee takes 31 cents of a 50 cent sale, so a maker gives a puzzle away or gives up the rights | `creator` | The free half of the grid runs on into locked squares: one tap in the gap joins the halves | making things |

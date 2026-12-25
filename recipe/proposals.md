@@ -88,3 +88,48 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `tools/quality/check.mjs`, `tools/quality/local.mjs`, `tools/quality/copy.mjs`
 - Change: the pointer is parked before a screenshot; `local.mjs` fails when a design check is blocked and takes a lock; `--only` runs three checks on its states; the landing state is the first in `quality.json` with no hash and no clicks.
 - Kind: script. Done.
+
+## 2026-12-23 Fifty Across: a desktop list opened with its first rows hidden
+- File: `tools/quality/probe.mjs`, `tools/quality/check.mjs`
+- Change: at rest, report every element that scrolls inside itself and has `scrollTop` over 0 or a row cut by its edge, with the state and size.
+- Kind: script
+
+## 2026-12-23 Fifty Across: "instant" motion left the core moment with nothing to see
+- File: `design/` motion entry "instant"
+- Change: add "The core moment still takes 0.5 to 1 second: parts change one after another, each at once. The filmstrip has to show at least one frame in between."
+- Kind: menu
+
+## 2026-12-23 Fifty Across: the main button floated between two windows on a desktop
+- File: `tools/quality/tells.mjs`
+- Change: count a main button on a desktop that shares no edge (within 2 px) with any panel and has over 40 px of ground on both sides.
+- Kind: script
+
+## 2026-12-23 Fifty Across: a finished screen kept the tool for the unfinished one
+- File: `recipe/prompts/finish.md`
+- Change: add to the list "Leftovers: a bar, field or button that has no job in this state."
+- Kind: stage
+
+## 2026-12-23 Fifty Across: a one-word key did not say what it does
+- File: `tools/quality/copy.mjs`
+- Change: note every button whose whole label is a bare verb (Show, Open, Send, Use) and whose accessible name is longer: the longer name is the missing word.
+- Kind: script
+
+## 2026-12-23 Fifty Across: the pay window did not say what the buyer keeps
+- File: `design/copy.md`
+- Change: a window that asks for money says, in two sentences at most, what is theirs afterwards and what can't be undone.
+- Kind: stage
+
+## 2026-12-23 Fifty Across: the chat's sample gave a wrong answer and nobody in the story noticed
+- File: `recipe/4-build.md`
+- Change: where the transcript step is described, add "One of the person's messages is a mistake, and the story shows how it is put right."
+- Kind: stage
+
+## 2026-12-23 Fifty Across: a shared link opened only inside the app
+- File: `starter/src/site.ts`
+- Change: `itemLink` starts from `WEB_URL`, and its test with it. A link to send has to open in any browser.
+- Kind: script
+
+## 2026-12-23 Fifty Across: 69 loose details in the first finish list
+- File: `recipe/4-build.md`
+- Change: at the end of the stage, lay the phone shots of all states on one sheet and check three things by eye: gaps between buttons, inner edges of windows, and labels that change between screens. Those three made up most of the list.
+- Kind: stage

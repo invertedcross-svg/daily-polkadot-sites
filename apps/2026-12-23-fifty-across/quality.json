@@ -1,0 +1,30 @@
+{
+  "timezone": "America/New_York",
+  "states": [
+    {"name": "start", "hash": "", "hero": true},
+    {"name": "pay", "hash": "", "clicks": ["[data-does=open]"], "wait": 500},
+    {"name": "opened", "hash": "", "hero": true, "motion": true, "clicks": ["[data-does=open]", "[data-does=pay]:not(:disabled)"], "wait": 2400},
+    {"name": "pay-declined", "hash": "#demo=refused", "clicks": ["[data-does=open]", "[data-does=pay]:not(:disabled)"], "wait": 1600},
+    {"name": "shelf", "hash": "#demo=shelf"},
+    {"name": "clues", "hash": "", "clicks": ["[data-does=clues]:visible, .lists li:nth-child(6) button:visible"], "wait": 300},
+    {"name": "wrong", "hash": "#demo=wrong", "clicks": ["[data-does=wrong]"]},
+    {"name": "finished", "hash": "#demo=finished"},
+    {"name": "signed", "hash": "#demo=signed"},
+    {"name": "names", "hash": "#demo=signed", "clicks": ["[data-does=names]:visible, .beside .names:visible"], "wait": 600},
+    {"name": "follow", "hash": "#demo=signed", "clicks": ["[data-does=follow]"], "wait": 500},
+    {"name": "chat", "hash": "#demo=opened", "clicks": ["[data-does=chat]"], "wait": 400},
+    {"name": "desk", "hash": "#demo=desk", "wait": 900},
+    {"name": "desk-link", "hash": "#demo=desk", "clicks": ["[data-does=link]"], "wait": 400},
+    {"name": "desk-stop", "hash": "#demo=desk", "clicks": ["[data-does=shelve]"], "wait": 600},
+    {"name": "file-expired", "hash": "#demo=file-gone", "wait": 900},
+    {"name": "put-up", "hash": "#demo=put-up"},
+    {"name": "put-up-review", "hash": "#demo=put-up", "clicks": ["[data-does=put-up]"], "wait": 400},
+    {"name": "put-up-done", "hash": "#demo=put-up", "clicks": ["[data-does=put-up]", "[data-does=put-up-yes]"], "wait": 3600},
+    {"name": "offline", "hash": "#demo=offline"},
+    {"name": "offline-shelf", "hash": "#demo=offline", "clicks": ["[data-go=shelf]"], "wait": 800},
+    {"name": "gone-expired", "hash": "#demo=gone", "wait": 800},
+    {"name": "link-broken", "hash": "#demo=broken", "wait": 600},
+    {"name": "shelf-empty", "hash": "#demo=empty"},
+    {"name": "short-error", "hash": "#demo=short", "clicks": ["[data-does=open]"], "wait": 700}
+  ]
+}
