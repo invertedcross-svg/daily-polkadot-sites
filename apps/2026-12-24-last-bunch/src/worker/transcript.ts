@@ -35,7 +35,7 @@ async function play(): Promise<void> {
   await n.bot.tick();
   await n.say("6");
   await n.say("$6");
-  await n.say("Yes at $8.00");
+  await n.say("Take one at $8.00");
   await n.say("2");
   await n.say("1");
   await n.say("1");

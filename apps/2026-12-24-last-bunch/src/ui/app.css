@@ -20,6 +20,9 @@ main { min-height: 100dvh; padding: calc(20px + env(safe-area-inset-top)) var(--
 h1 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; overflow-wrap: anywhere; }
 h2 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; }
 .what { overflow-wrap: anywhere; }
+.who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.tag { padding: 0 8px; border-radius: var(--round); background: var(--yolk); font-weight: 600; }
+[data-part="sold"] .shoulder { padding-left: 14px; }
 
 .tally { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 6px 12px; }
 .count { font: 700 var(--size-count)/0.95 var(--big); letter-spacing: -0.02em; }
@@ -45,7 +48,7 @@ h2 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; }
 .number canvas { display: block; width: 100%; height: var(--high); }
 button.number:focus-visible { outline-offset: -6px; }
 .price { position: relative; }
-.shoulder { position: absolute; pointer-events: none; left: var(--sx, 55%); top: calc(var(--sy, 45%)); width: var(--sw, 40%); padding: 0 14px 0 4px; font: 600 var(--size-text)/1.2 var(--text); text-wrap: balance; }
+.shoulder { position: absolute; pointer-events: none; left: var(--sx, 55%); top: calc(var(--sy, 45%)); width: var(--sw, 40%); padding: 0 14px 0 0; font: 600 var(--size-text)/1.2 var(--text); text-wrap: balance; }
 .home .shoulder { top: 34px; font: 700 var(--size-head)/1.1 var(--big); letter-spacing: -0.01em; }
 
 .hand { position: absolute; right: 9%; bottom: 3%; height: 42%; transform: rotate(16deg); pointer-events: none; }
@@ -68,6 +71,7 @@ button.number:focus-visible { outline-offset: -6px; }
 .quiet:disabled { text-decoration: none; font-weight: 400; cursor: default; }
 .top .quiet { flex: none; margin-top: -10px; }
 .row, .sample { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: center; }
+.under > .sample { margin-top: 28px; }
 .chip { min-height: 48px; padding: 8px 14px; border-radius: var(--round); background: color-mix(in oklab, var(--ground) 72%, var(--paperwhite)); font-weight: 600; transition: transform var(--settle) var(--spring); }
 .chip:active { transform: scaleY(0.88); transition-duration: var(--press); }
 .chip.on { background: var(--yolk); }
@@ -131,11 +135,15 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
 
 /* ---------------------------------------------------------------- a wide table: the price takes two thirds */
 @media (min-width: 900px) {
-  main { --edge: 40px; padding-top: 40px; column-gap: 40px; grid-template-columns: minmax(0, 1.72fr) minmax(340px, 1fr); grid-template-rows: auto auto 1fr; }
-  .stall .price { grid-column: 1; grid-row: 1 / -1; align-self: start; --high: min(calc(100dvh - 190px), 620px); margin-right: 0; }
+  main { --edge: 40px; padding-top: 40px; column-gap: 40px; grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr); grid-template-rows: auto auto 1fr; }
+  .stall .price { grid-column: 1; grid-row: 1 / -1; align-self: start; --high: min(calc(100dvh - 90px), 700px); margin-right: 0; }
   .stall > :not(.price) { grid-column: 2; }
-  .stall .bunches[data-size="7"] { --across: 5; }
   .stall .price .slab { margin-right: 0; width: calc(100% - var(--edge)); }
+  /* the button stands at the number's shoulder, under the cents */
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="selling"], [data-part="missed"], .opening) .price .slab { position: absolute; left: var(--sx); top: calc(var(--sy) + 48px); width: max(260px, calc(var(--sw) - 20px)); margin: 0; }
+  .stall.opening .price .slab { top: calc(var(--sy) + 84px); }
+  .stall[data-part="looking"] .under, .stall[data-part="in"] .under { align-self: end; padding-bottom: 60px; }
+  .sample { margin-top: 0 !important; }
   .stall[data-part="sold"] .price { grid-row: 1 / 3; }
   .stall[data-part="sold"] .under { grid-column: 1; grid-row: 3; }
   .stall[data-part="sold"] .people ul { columns: 2; column-gap: 40px; }

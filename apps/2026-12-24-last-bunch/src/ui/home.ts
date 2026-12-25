@@ -22,7 +22,7 @@ export class Home {
     this.slab = h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: open }, "Open your stall");
     this.clay.onPlace = ({ x, w: width }) => { this.head.style.setProperty("--sx", `${x}px`); this.head.style.setProperty("--sw", `${width}px`); };
     this.el.append(
-      h("header", { class: "top" }, h("h1", null, "Last Bunch")),
+      h("header", { class: "top" }, h("div", { class: "who" }, h("h1", null, "Last Bunch"), w.stage ? h("span", { class: "tag" }, "Sample") : null)),
       h("div", { class: "price" }, h("div", { class: "number" }, this.clay.el), this.head), this.lists);
   }
   private visit: (id: number) => void;
@@ -40,7 +40,7 @@ export class Home {
       yours.length ? this.list("Yours", yours, seen.me) : null,
       others.length ? this.list("Selling now", others, seen.me) : null,
       n === 0 ? h("p", { class: "line" }, "Growers put what’s left here at a falling price. Everyone who says yes pays the last one.") : null,
-      this.slab, this.w.stage ? h("p", { class: "sample" }, "Sample.") : null);
+      this.slab);
     await this.clay.show({ text: String(n), height: 0.5, tint: "coral" });
   }
 

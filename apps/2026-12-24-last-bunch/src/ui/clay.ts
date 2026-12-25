@@ -152,7 +152,7 @@ export class Clay {
     const crop = 0.02;
     const scale = Math.min(w / (s.width - crop + 0.12), (hh - 8) / (s.tall + this.foot + 0.22));
     this.place = { scale, x: -crop * scale, line: hh - this.foot * scale };
-    const x = this.place.x + (s.shoulder + 0.02) * scale;
+    const x = this.place.x + (s.shoulder - 0.03) * scale;
     this.onPlace({ x: Math.round(x), y: Math.round(this.place.line - (s.tall - s.cents - 0.2) * scale), w: Math.round(w - x) });
   }
 

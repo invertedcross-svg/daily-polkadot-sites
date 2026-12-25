@@ -72,7 +72,7 @@ export class Opening {
     this.flowers.set(a.count, a.count, -1);
     this.act();
     fill(this.el,
-      h("header", { class: "top" }, h("h1", null, this.again ? "Same again?" : "Open your stall"), h("button", { class: "quiet", type: "button", "data-key": "home", onclick: () => this.go.home() }, "All stalls")),
+      h("header", { class: "top" }, h("div", { class: "who" }, h("h1", null, this.again ? "Same again?" : "Open your stall"), this.w.stage ? h("span", { class: "tag" }, "Sample") : null), h("button", { class: "quiet", type: "button", "data-key": "home", onclick: () => this.go.home() }, "All stalls")),
       h("div", { class: "tally" }, h("p", { class: "count" }, `${a.count} left`),
         h("div", { class: "nudges" }, nudge("less", "One bunch fewer", "−", a.count <= 1, () => this.change({ count: a.count - 1 })), nudge("more", "One bunch more", "+", a.count >= MOST_BUNCHES, () => this.change({ count: a.count + 1 }))),
         this.flowers.el),

@@ -1,6 +1,6 @@
 # Last Bunch
 
-![A phone with a lilac table on it. "5 left", over two rows of clay flowers where five stand and nine have left only their dents. Under them a price, 8.00, as big as the screen is wide, rolled from orange clay with thumbprints in it, and a slab that reads "Yes at $8.00". Beside the price: "Falls to $7.50 in 0:22".](public/hero/hero-start.png)
+![A phone with a lilac table on it. "5 left", over two rows of clay flowers where five stand and nine have left only their dents. Under them a price, 8.00, as big as the screen is wide, rolled from orange clay with thumbprints in it, and a slab that reads "Take one at $8.00". Beside the price: "Falls to $7.50 in 0:22".](public/hero/hero-start.png)
 ![The same phone a few minutes later. The flowers are gone and the price has stopped at 6.50. A smaller 1.50 in green clay has come up beside it, over the words "It stopped at $6.50, so $1.50 comes back to you".](public/hero/hero-last-bunch.png)
 
 For a flower grower with a few bunches left at closing time, and whoever is walking past: one price that keeps falling, and everyone who says yes pays the last one.

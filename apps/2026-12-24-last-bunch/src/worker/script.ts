@@ -90,7 +90,7 @@ export function makeScript(kept: Kept): Script {
       return s.off || now > s.collectBy ? (canSettle(s, now) ? [o("settle", s.off ? "Send my money back" : `Send me my ${usd(back(s, yesOf(s, me)!))}`)] : []) : [o("have", "I have them"), o("nobody", "Nobody’s at the stall")];
     }
     if (role === "grower") return on ? [o("hand", "Sold one for coins"), o("who", "Who’s in?")] : canSettle(s, now) ? [o("settle", s.off ? "Send everyone’s money back" : "Take the last money")] : [];
-    return on ? [o("yes", `Yes at ${usd(priceNow(s, now))}`), o("low", "What’s left?")] : [];
+    return on ? [o("yes", `Take one at ${usd(priceNow(s, now))}`), o("low", "What’s left?")] : [];
   }
 
   const review = async (c: Contract, me: string, s: Sale, typed = ""): Promise<Reply> => {
@@ -113,7 +113,7 @@ export function makeScript(kept: Kept): Script {
       const now = c.now(), found = await find(c, me);
       const open = found.find((f) => running(f.sale, now));
       const yes = /^\s*yes[,:]?\s+(\p{L}[\p{L}' -]{0,22})\s*$/iu.exec(text);
-      if (yes && open?.role === "looker") return review(c, me, open.sale, yes[1].trim());
+      if (open?.role === "looker" && (yes || /^\s*yes\b/i.test(text))) return review(c, me, open.sale, yes?.[1].trim());
       const mine = found[0]?.role === "buyer" ? found[0] : null;
       if (mine && options(mine, me, now).some((o) => o.id.startsWith("have")) && /\b(got|have|picked)\b.*\b(them|it|flowers|up)\b/i.test(text)) return act(c, me, { id: `have:${mine.sale.id}`, title: "" });
       const price = /^\s*\$?\s*\d+(\.\d{1,2})?\s*$/.test(text) ? parseCash(text) : null;

@@ -67,7 +67,7 @@ test("a yes is reviewed, then sent only after a yes to the review", async () => 
   const bot = await p.make();
   await bot.tick();
   assert.deepEqual(p.last()?.options, ["yes:1", "low:1"]);
-  await bot.onText(ROOM, "yes at $8.00");
+  await bot.onText(ROOM, "take one at $8.00");
   assert.deepEqual(p.last()?.options, ["confirm:yes", "confirm:no"]);
   assert.match(p.last()?.text ?? "", /Pay \$8\.00 now/);
   assert.equal(await p.paid(), null);
@@ -211,7 +211,7 @@ test("failures get plain words, before and after the yes", async () => {
   assert.match(p.last()?.text ?? "", /may still go through/);
   await bot.onPress(ROOM, "have:1"); // offered by an old card
   assert.equal(p.last()?.text, p.script.words.expired);
-  await bot.onText(ROOM, "Yes at $8.00");
+  await bot.onText(ROOM, "yes");
   for (let i = 0; i < 5; i++) p.contract.as(WREN).run(byHandCall(1));
   p.contract.as(NORA);
   await bot.onText(ROOM, "1");

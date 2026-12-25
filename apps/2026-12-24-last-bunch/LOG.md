@@ -1,3 +1,5 @@
 2026-12-25 orient done. Last retro: Fifty Across, 9 faults caught late, mostly motion with nothing to see and loose details on finished screens. Untried shapes: open-public, chat-first.
 2026-12-25 pitch done. Round 1: Last Bunch got build. Settled from its review: the lowest price is shown, the promise is "never more than your yes", the number left is as visible as the price. Next: stage 2.
 2026-12-25 direction done. A31 type as image, B18 clay 3D, midtone violet ground, springs. Palette seen, fonts Pally and Chivo fetched-checked. The clay is rendered offline by a small ray marcher and drawn on a canvas. Next: contract and stage 3.
+2026-12-25 first screen, round 1: commit 9105459, total 22, rework (typography, composition and economy 3). Fixing: the deal in the button, sample said beside the name, the seller link below the fold, desktop controls beside the figure, flowers with paperwhite petals.
+2026-12-25 direction.json: first_screen and the first voice line now say "Take one at $8.00" and "if it stops lower, you pay the lower price". The critic could not tell from "Yes at $8.00" what a yes buys.

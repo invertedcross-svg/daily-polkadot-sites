@@ -58,7 +58,7 @@ export class Stall {
     this.w = w;
     this.go = go;
     this.el.append(
-      h("header", { class: "top" }, h("div", null, this.name, this.what), h("button", { class: "quiet", type: "button", "data-key": "home", onclick: () => go.home() }, "All stalls")),
+      h("header", { class: "top" }, h("div", null, h("div", { class: "who" }, this.name, w.stage ? h("span", { class: "tag" }, "Sample stall") : null), this.what), h("button", { class: "quiet", type: "button", "data-key": "home", onclick: () => go.home() }, "All stalls")),
       h("div", { class: "tally" }, this.count, this.beside, this.flowers.el), this.price, this.under);
     this.clay.onPlace = ({ x, y, w: width }) => { for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", width]] as const) this.price.style.setProperty(k, `${v}px`); };
     if (w.stage) void w.name().then((n) => { this.name0 ||= n; });
@@ -77,7 +77,9 @@ export class Stall {
     fill(this.name, s.stall);
     fill(this.what, s.what);
     fill(this.count, this.headline(s, part));
-    fill(this.beside, part === "looking" || part === "selling" || part === "in" ? (seen.watching > 0 ? `${seen.watching} watching` : null) : null);
+    // The grower sees who is looking. A buyer hears of it only when there are more people than bunches.
+    const crowd = seen.watching + 1;
+    fill(this.beside, part === "selling" && seen.watching > 0 ? `${seen.watching} watching` : part === "looking" && crowd > left(s) ? `${crowd} of you here` : null);
     this.flowers.set(s.count, s.off ? 0 : left(s), mine ? s.yeses.indexOf(mine) : -1);
     const figure = this.figure(s, part, mine);
     const was = this.last;
@@ -121,7 +123,7 @@ export class Stall {
   private drawPrice(s: Sale, part: Part): void {
     const price = usd(priceNow(s, this.w.now()));
     const slab: Partial<Record<Part, [string, string, () => void]>> = {
-      looking: [`Yes at ${price}`, "coral", () => this.yes()],
+      looking: [`Take one at ${price}`, "coral", () => this.yes()],
       collect: ["I have them", "leaf", () => this.collect()],
       selling: ["Sold one for coins", "paper", () => this.byHand()],
       missed: this.w.state.get().follows ? ["You’ll hear next time", "yolk", () => void this.w.follow(s, false)] : ["Tell me next time", "paper", () => void this.w.follow(s, true)],
@@ -148,7 +150,7 @@ export class Stall {
     const text = act?.[0] ?? label;
     if (slabNow && text && slabNow.textContent !== text) slabNow.textContent = text;
     const num = this.price.firstElementChild;
-    if (part === "looking") num?.setAttribute("aria-label", `Yes at ${price}`);
+    if (part === "looking") num?.setAttribute("aria-label", `Take one at ${price}`);
     else num?.setAttribute("role", "group");
   }
 
@@ -177,7 +179,7 @@ export class Stall {
     const line = (...text: (string | Node)[]) => h("p", { class: "line" }, ...text);
     if (part === "looking") {
       const open = nextFall(s, now);
-      parts.push(line("Everyone pays the last price."), seen.tell
+      parts.push(line("If it stops lower, you pay the lower price."), seen.tell
         ? h("button", { class: "chip on", type: "button", "data-key": "tell", onclick: () => void this.w.forget(s) }, `Telling you at $${bareText(seen.tell.price)}, ${clock(seen.tell.at)}`)
         : open ? quiet("tell", "Tell me when lower", () => this.tell()) : null);
     }
@@ -224,9 +226,9 @@ export class Stall {
 
   private sampleBar(part: Part): HTMLElement {
     const wren = part === "selling" || part === "sold" || part === "called-off";
-    return h("p", { class: "sample" }, "Sample. ",
+    return h("p", { class: "sample" },
       part === "in" ? h("button", { class: "quiet", type: "button", "data-key": "play", disabled: this.w.playing, onclick: () => void this.w.play(460) }, "Play the last bunches") : null,
-      h("button", { class: "quiet", type: "button", "data-key": "swap", onclick: () => void this.w.swap() }, wren ? "See a buyer’s phone" : "See the grower’s phone"));
+      h("button", { class: "quiet", type: "button", "data-key": "swap", onclick: () => void this.w.swap() }, wren ? "See a buyer’s side" : "See the seller’s side"));
   }
 
   // ---------------------------------------------------------------- the sheets
