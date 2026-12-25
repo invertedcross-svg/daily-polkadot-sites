@@ -1,0 +1,1075 @@
+{
+ "app": "2026-12-24-last-bunch",
+ "skipped": [],
+ "blocked": false,
+ "reasons": [],
+ "gate": {
+  "fold": 3,
+  "screen": 5,
+  "source": 5,
+  "maxExcuses": 5
+ },
+ "score": {
+  "fold": 0,
+  "worst": 0,
+  "source": 0,
+  "ids": 0,
+  "blocking": []
+ },
+ "screens": [
+  {
+   "state": "called-off",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "called-off",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "called-off-missed",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "called-off-missed",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "called-off-missed",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "called-off-missed",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "called-off",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "called-off",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "called-off-seller",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "called-off-seller",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "called-off-seller",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "called-off-seller",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "collect-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "collect-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "collect-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "collect-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "collected",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "collected",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "collected",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "collected",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "gone-closed",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "gone-closed",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "gone-closed",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "gone-closed",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-end",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-end",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-end",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-end",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-hand-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-hand-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-hand-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-hand-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-left-over",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-left-over",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-left-over",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-left-over",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-off-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-off-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-off-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-off-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-sign",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-sign",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-sign",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-sign",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-stopped",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-stopped",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-stopped",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "grower-stopped",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "home",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "home",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "home-empty",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "home-empty",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "home-empty",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "home-empty",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "home",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "home",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "in",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "in",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "in",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "in",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "last-bunch",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "last-bunch",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "last-bunch",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "last-bunch",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "link-broken",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "link-broken",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "link-broken",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "link-broken",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "nobody-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "nobody-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "nobody-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "nobody-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "on-the-way",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "on-the-way",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "on-the-way",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "on-the-way",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-again",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-again",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-again",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-again",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-new",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-new",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-new",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-new",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "opened",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "opened",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "opened",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "opened",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "served-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "served-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "served-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "served-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "tell-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "tell-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "tell-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "tell-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "yes-declined",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "yes-declined",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "yes-declined",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "yes-declined",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "yes-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "yes-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "yes-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "yes-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  }
+ ],
+ "findings": [],
+ "excused": [
+  {
+   "rule": "L18",
+   "match": "page",
+   "why": "The left 58% of every wide screen is the clay number, drawn on a canvas, and the check counts text, controls and boxes only. With it each screen runs from margin to margin."
+  }
+ ],
+ "excusesOverLimit": 0,
+ "waived": []
+}

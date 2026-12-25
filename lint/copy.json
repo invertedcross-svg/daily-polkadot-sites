@@ -1,0 +1,549 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 0,
+  "note": 7
+ },
+ "home": "start",
+ "screens": [
+  {
+   "screen": "called-off-missed",
+   "words": 18,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "called-off",
+   "words": 15,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "called-off-seller",
+   "words": 18,
+   "dataWords": 17,
+   "first": null,
+   "pages": 1.3,
+   "longBlocks": 0
+  },
+  {
+   "screen": "collect-sheet (dialog)",
+   "words": 16,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "collected",
+   "words": 20,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "gone-closed",
+   "words": 16,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "grower-end",
+   "words": 16,
+   "dataWords": 47,
+   "first": null,
+   "pages": 1.6,
+   "longBlocks": 0
+  },
+  {
+   "screen": "grower-hand-sheet (dialog)",
+   "words": 16,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "grower-left-over",
+   "words": 29,
+   "dataWords": 38,
+   "first": null,
+   "pages": 1.5,
+   "longBlocks": 1
+  },
+  {
+   "screen": "grower-off-sheet (dialog)",
+   "words": 19,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "grower",
+   "words": 26,
+   "dataWords": 16,
+   "first": null,
+   "pages": 1.5,
+   "longBlocks": 0
+  },
+  {
+   "screen": "grower-sign",
+   "words": 17,
+   "dataWords": 2,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "grower-stopped",
+   "words": 29,
+   "dataWords": 47,
+   "first": null,
+   "pages": 1.6,
+   "longBlocks": 1
+  },
+  {
+   "screen": "home-empty",
+   "words": 26,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "home",
+   "words": 29,
+   "dataWords": 6,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "in",
+   "words": 43,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "last-bunch",
+   "words": 45,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1.2,
+   "longBlocks": 1
+  },
+  {
+   "screen": "link-broken",
+   "words": 14,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "nobody-sheet (dialog)",
+   "words": 19,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "on-the-way",
+   "words": 45,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1.2,
+   "longBlocks": 1
+  },
+  {
+   "screen": "open-again",
+   "words": 33,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1.4,
+   "longBlocks": 1
+  },
+  {
+   "screen": "open-new",
+   "words": 36,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1.3,
+   "longBlocks": 1
+  },
+  {
+   "screen": "open-sheet (dialog)",
+   "words": 45,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 3
+  },
+  {
+   "screen": "opened",
+   "words": 27,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "served-sheet (dialog)",
+   "words": 19,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "start",
+   "words": 26,
+   "dataWords": 8,
+   "first": 26,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "tell-sheet (dialog)",
+   "words": 15,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "yes-declined (dialog)",
+   "words": 67,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 4
+  },
+  {
+   "screen": "yes-sheet (dialog)",
+   "words": 62,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 4
+  }
+ ],
+ "readingGrade": 2.6,
+ "interface": {
+  "chain": 10,
+  "domain": 245,
+  "ui": 580,
+  "chat": 294
+ },
+ "docs": {
+  "README.md": 288,
+  "PRODUCT.md": 1143
+ },
+ "longestStrings": [
+  {
+   "text": "A stall’s last flowers, at a price that falls until they’re gone. Everyone pays the final price.",
+   "words": 17,
+   "file": "src/ui/home.ts",
+   "line": 60,
+   "area": "ui"
+  },
+  {
+   "text": "Collecting ended at {…}. The bunch was kept for you, so it’s paid for.",
+   "words": 13,
+   "file": "src/ui/stall.ts",
+   "line": 242,
+   "area": "ui"
+  },
+  {
+   "text": "Pick up at {…} by {…}. The chat will say when the price stops.",
+   "words": 12,
+   "file": "src/ui/stall.ts",
+   "line": 238,
+   "area": "ui"
+  },
+  {
+   "text": "The price stopped. Pick up at {…} by {…}, and the rest comes back.",
+   "words": 12,
+   "file": "src/ui/stall.ts",
+   "line": 238,
+   "area": "ui"
+  },
+  {
+   "text": "No person or company. Fixed rules pay the stall when you collect",
+   "words": 12,
+   "file": "src/ui/stall.ts",
+   "line": 301,
+   "area": "ui"
+  },
+  {
+   "text": "Ask each buyer to tap “I have them”. That pays you.",
+   "words": 11,
+   "file": "src/ui/stall.ts",
+   "line": 187,
+   "area": "ui"
+  },
+  {
+   "text": "Your phone didn’t allow notes. Allow them in the app’s settings.",
+   "words": 11,
+   "file": "src/ui/stall.ts",
+   "line": 376,
+   "area": "ui"
+  },
+  {
+   "text": "You set the price for everybody. Pick up at {…} by {…}.",
+   "words": 10,
+   "file": "src/ui/stall.ts",
+   "line": 238,
+   "area": "ui"
+  },
+  {
+   "text": "If it falls again, you pay less too.",
+   "words": 8,
+   "file": "src/ui/stall.ts",
+   "line": 213,
+   "area": "ui"
+  },
+  {
+   "text": "As low as it goes. Closes at {…}",
+   "words": 7,
+   "file": "src/ui/stall.ts",
+   "line": 216,
+   "area": "ui"
+  },
+  {
+   "text": "Tell the stall how far you are",
+   "words": 7,
+   "file": "src/ui/stall.ts",
+   "line": 239,
+   "area": "ui"
+  },
+  {
+   "text": "You can’t buy from this stall again.",
+   "words": 7,
+   "file": "src/ui/stall.ts",
+   "line": 244,
+   "area": "ui"
+  },
+  {
+   "text": "{…} took money back because nobody was here.",
+   "words": 7,
+   "file": "src/ui/stall.ts",
+   "line": 271,
+   "area": "ui"
+  },
+  {
+   "text": "Your first name, price and Polkadot account",
+   "words": 7,
+   "file": "src/ui/stall.ts",
+   "line": 300,
+   "area": "ui"
+  },
+  {
+   "text": "You can take your money back from {…}",
+   "words": 7,
+   "file": "src/ui/stall.ts",
+   "line": 326,
+   "area": "ui"
+  },
+  {
+   "text": "You can’t buy from this stall again",
+   "words": 7,
+   "file": "src/ui/stall.ts",
+   "line": 329,
+   "area": "ui"
+  },
+  {
+   "text": "Asking the stall for its price",
+   "words": 6,
+   "file": "src/start.ts",
+   "line": 117,
+   "area": "ui"
+  },
+  {
+   "text": "That link is broken. Scan again.",
+   "words": 6,
+   "file": "src/start.ts",
+   "line": 156,
+   "area": "ui"
+  },
+  {
+   "text": "Falls {…} every 3 minutes. Down to {…} at {…}.",
+   "words": 6,
+   "file": "src/ui/open.ts",
+   "line": 93,
+   "area": "ui"
+  },
+  {
+   "text": "{…}{…} in test money, as buyers collect",
+   "words": 6,
+   "file": "src/ui/open.ts",
+   "line": 108,
+   "area": "ui"
+  },
+  {
+   "text": "It always opens your newest sale.",
+   "words": 6,
+   "file": "src/ui/sign.ts",
+   "line": 28,
+   "area": "ui"
+  },
+  {
+   "text": "Say what’s in a bunch",
+   "words": 5,
+   "file": "src/ui/open.ts",
+   "line": 68,
+   "area": "ui"
+  },
+  {
+   "text": "Such as Alder Street market",
+   "words": 5,
+   "file": "src/ui/open.ts",
+   "line": 88,
+   "area": "ui"
+  },
+  {
+   "text": "Such as tulips and mint",
+   "words": 5,
+   "file": "src/ui/open.ts",
+   "line": 89,
+   "area": "ui"
+  },
+  {
+   "text": "To stay until {…} for pick-ups",
+   "words": 5,
+   "file": "src/ui/open.ts",
+   "line": 109,
+   "area": "ui"
+  }
+ ],
+ "excuses": [],
+ "skipped": [
+  "design-words: no DESIGN.md."
+ ],
+ "findings": [
+  {
+   "rule": "label-long",
+   "state": "called-off-missed",
+   "where": "called-off-missed button.slab.paper",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.slab.paper",
+   "text": "Tell me next time",
+   "over": 1,
+   "states": [
+    "called-off-missed",
+    "collected",
+    "gone-closed"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "called-off-missed",
+   "where": "called-off-missed button.quiet",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.quiet",
+   "text": "Try the seller’s side",
+   "over": 1,
+   "states": [
+    "called-off-missed",
+    "called-off",
+    "collected",
+    "gone-closed",
+    "in",
+    "last-bunch",
+    "on-the-way",
+    "start"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "called-off-seller",
+   "where": "called-off-seller button.slab.leaf",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.slab.leaf",
+   "text": "Send the money back",
+   "over": 1,
+   "states": [
+    "called-off-seller"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "called-off-seller",
+   "where": "called-off-seller button.quiet",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.quiet",
+   "text": "Try the buyer’s side",
+   "over": 1,
+   "states": [
+    "called-off-seller",
+    "grower-end",
+    "grower-left-over",
+    "grower",
+    "grower-stopped",
+    "opened"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "grower",
+   "where": "grower button.slab.paper",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.slab.paper",
+   "text": "Sold one in person",
+   "over": 1,
+   "states": [
+    "grower"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "open-new",
+   "where": "open-new button.slab.off",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.slab.off",
+   "text": "Name your stall first",
+   "over": 1,
+   "states": [
+    "open-new"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "opened",
+   "where": "opened button.quiet",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.quiet",
+   "text": "Sold one in person",
+   "over": 1,
+   "states": [
+    "opened"
+   ],
+   "level": "note"
+  }
+ ]
+}
