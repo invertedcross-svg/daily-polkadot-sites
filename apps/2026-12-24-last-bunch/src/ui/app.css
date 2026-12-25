@@ -110,6 +110,7 @@ h1, h2, .slab, .said, .now b, .tag, .quiet, .chip, .field, .walk legend, .should
 [data-bare] .price canvas, [data-bare] .shoulder { display: none; }
 .stall:is([data-part="none"], [data-bare]) .bunches { --across: 4; margin-top: 8px; }
 .stall:is([data-part="none"], [data-bare]) .bunches li:nth-child(n + 13) { display: none; }
+.stall:is([data-part="none"], [data-bare]) .bunches b { inset: 0; } /* turned, a larger one would reach past the screen */
 .now b { margin-right: 10px; font: 700 var(--size-head)/1 var(--big); }
 .sheet h2:focus { outline: none; }
 
