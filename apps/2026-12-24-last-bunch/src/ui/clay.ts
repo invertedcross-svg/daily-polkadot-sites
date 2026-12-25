@@ -179,14 +179,14 @@ export class Clay {
     this.el.style.height = "";
     // The ink of the cents ends on the same margin as the button under them.
     const wide = Math.min((w - 2 * this.edge) / (set.width - GAP * CENTS), (w - this.edge - this.side) / set.shoulder);
-    if (w) this.el.style.height = `${Math.min(this.el.clientHeight, Math.ceil(wide * (Math.max(set.tall, this.least) + this.foot + 0.22) + 8))}px`;
+    if (w) this.el.style.height = `${Math.min(this.el.clientHeight, Math.ceil(wide * (Math.max(set.tall, this.least) + this.foot + 0.28) + 8))}px`;
     const hh = this.el.clientHeight;
     if (!w || !hh) return;
     const dpr = Math.min(2, devicePixelRatio || 1);
     const [cw, ch] = [Math.round(w * dpr), Math.round(hh * dpr)];
     if (this.el.width !== cw || this.el.height !== ch) { this.el.width = cw; this.el.height = ch; }
     const s = set;
-    const scale = Math.min(wide, (hh - 8) / (s.tall + this.foot + 0.22));
+    const scale = Math.min(wide, (hh - 8) / (s.tall + this.foot + 0.28));
     this.place = { scale, x: this.edge, line: hh - this.foot * scale };
     const x = this.place.x + (s.shoulder - 0.03) * scale;
     this.onPlace({ x: Math.round(x), y: Math.round(this.place.line - (s.tall - s.cents - 0.2) * scale), w: Math.round(w - x), h: Math.round(hh - (this.place.line - (s.tall - s.cents - 0.2) * scale)), line: Math.round(this.place.line) });
