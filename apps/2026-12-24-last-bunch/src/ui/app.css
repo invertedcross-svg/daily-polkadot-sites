@@ -24,14 +24,7 @@ h2 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; }
 .held, .held body { overflow: hidden; }
 .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
 .tag { padding: 0 8px; border-radius: var(--round); background: var(--paperwhite); font-weight: 600; }
-h1, h2, .slab, .said, /* the stall that is selling: its row is the button under its price */
-.price .entry { width: calc(100% - 2 * var(--edge)); margin: 0 var(--edge); }
-.entry small { display: block; font-size: var(--size-note); font-weight: 400; }
-.price .entry > span:first-child > span { font-weight: 600; }
-.price .entry > span:last-child { flex: none; font: 700 var(--size-head)/1.1 var(--big); }
-.home[data-part="none"] .bunches { --across: 4; margin-top: 8px; }
-.home[data-part="none"] .bunches li:nth-child(n + 13) { display: none; }
-.now b { word-spacing: 0.08em; }
+h1, h2, .slab, .said, .now b { word-spacing: 0.08em; }
 
 .tally { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
 .count { flex: 1 1 auto; font: 700 var(--size-count)/0.95 var(--big); letter-spacing: -0.02em; }
@@ -60,6 +53,7 @@ h1, h2, .slab, .said, /* the stall that is selling: its row is the button under 
 .shoulder .quiet { pointer-events: auto; min-height: 48px; }
 .shoulder .chip { pointer-events: auto; margin-top: 8px; text-align: left; }
 
+.stall[data-part="collect"] .shoulder { margin-top: -8px; }
 .hand { position: absolute; left: var(--sx); top: calc(var(--sy) + 34px); width: calc(var(--sw) - var(--edge)); height: calc(var(--sh) - 44px); object-fit: contain; pointer-events: none; }
 
 .slab { display: grid; place-items: center; min-height: 60px; padding: 10px 18px; border-radius: var(--round); font: 700 var(--size-head)/1.1 var(--big); letter-spacing: -0.01em; text-align: center; text-wrap: balance; width: 100%; transition: transform var(--settle) var(--spring); }
@@ -185,7 +179,7 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
   .price .entry { margin-right: 0; width: calc(100% - var(--edge)); }
   .home[data-part="none"] { grid-template-rows: auto auto 1fr; }
   .home[data-part="none"] .tally { grid-column: 1; grid-row: 2 / -1; align-self: start; }
-  .home[data-part="none"] .under { grid-column: 2; grid-row: 2; align-self: start; margin-top: 0; }
+  .home[data-part="none"] .under { grid-column: 2; grid-row: 2; align-self: start; margin-top: 76px; }
   .lost > * { grid-column: 1; }
   .prices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .sheet[open] { box-shadow: none; }

@@ -28,7 +28,7 @@ const words: Words = {
   ask: "Reply with a number:",
   yes: "Yes",
   no: "Not now",
-  dropped: "Fine. Nothing was sent.",
+  dropped: "Nothing was sent.",
   sending: "Approve it in the app.",
   expired: "That’s over.",
   busy: "One moment.",
@@ -37,7 +37,7 @@ const words: Words = {
   failure: (f, sent) => trouble(f, sent),
 };
 
-const tail = (s: Sale, now: number) => { const n = nextFall(s, now); return n ? `Falls to ${usd(n.price)} at ${clock(n.at)}.` : `It closes at ${clock(s.closesAt)}.`; };
+const tail = (s: Sale, now: number) => { const n = nextFall(s, now); return n ? `Falls to ${usd(n.price)} at ${clock(n.at)}.` : `Closes at ${clock(s.closesAt)}.`; };
 const state = (s: Sale, now: number) => (running(s, now) ? `${s.stall}: ${usd(priceNow(s, now))}, ${left(s)} left. ${tail(s, now)}` : s.off ? `${s.stall} was called off.` : `${s.stall} stopped at ${usd(lastPrice(s))}.`);
 
 /** "Take Hollis’s $6.50? They never came." */
@@ -73,7 +73,7 @@ export function makeScript(kept: Kept): Script {
       if (on) out.push({ key: key("in"), catchUp: true, text: `You’re in at ${s.stall}, never over ${usd(y.paid)}. Pick up at ${s.place} by ${clock(s.collectBy)}.` });
       else if (s.off) out.push({ key: key("off"), catchUp: true, text: `${s.stall} called it off. Your ${usd(y.paid)} comes back.`, notify: `Last Bunch: ${s.stall} called it off.` });
       else if (y.state === "waiting" && now <= s.collectBy) {
-        const text = `The last bunch went. It stopped at ${usd(lastPrice(s))}${back(s, y) > 0n ? `, so ${usd(back(s, y))} comes back to you` : ""}. Pick up at ${s.place} by ${clock(s.collectBy)}.`;
+        const text = `The last bunch went. It stopped at ${usd(lastPrice(s))}${back(s, y) > 0n ? `, so ${usd(back(s, y))} comes back` : ""}. Pick up at ${s.place} by ${clock(s.collectBy)}.`;
         out.push({ key: key("stop"), catchUp: true, text: left(s) > 0 ? text.replace("The last bunch went. It stopped", "The stall closed. The price ended") : text, notify: `Last Bunch: it stopped at ${usd(lastPrice(s))}.` });
       }
     }
@@ -124,7 +124,7 @@ export function makeScript(kept: Kept): Script {
         const at = reaches(open.sale, price);
         return { say: at === null ? `It doesn’t go under ${usd(open.sale.floor)}.` : at <= now ? state(open.sale, now) : `${usd(price)} comes at ${clock(at)}, if any are left.` };
       }
-      return { say: found[0] && (open || found[0].role !== "looker") ? state((open ?? found[0]).sale, now) : "No stall you know is selling now. Scan a stall’s sign.", menu: true };
+      return { say: found[0] && (open || found[0].role !== "looker") ? state((open ?? found[0]).sale, now) : "Nothing is selling now. Scan a stall’s sign.", menu: true };
     },
   };
 
@@ -135,7 +135,7 @@ export function makeScript(kept: Kept): Script {
       case "yes": return review(c, me, s);
       case "have": return { call: collectCall(s.id), review: `You have the flowers? ${s.stall} gets ${usd(lastPrice(s))}${mine && back(s, mine) > 0n ? ` and ${usd(back(s, mine))} comes back to you` : ""}. It can’t be undone.`,
         done: "Enjoy them. I’ll say when they open again." };
-      case "nobody": return now < s.handedAt + THERE ? { say: `Someone was served at ${clock(s.handedAt)}, so the stall is there. You can ask again at ${clock(s.handedAt + THERE)}.` } : { call: nobodyCall(s.id), review: `Take back all ${usd(mine?.paid ?? 0n)}? You can’t buy from ${s.stall} again.`, done: "It’s back with you." };
+      case "nobody": return now < s.handedAt + THERE ? { say: `Someone was served at ${clock(s.handedAt)}. Ask again after ${clock(s.handedAt + THERE)}.` } : { call: nobodyCall(s.id), review: `Take back all ${usd(mine?.paid ?? 0n)}? You can’t buy from ${s.stall} again.`, done: "It’s back with you." };
       case "hand": return { call: byHandCall(s.id), review: `One bunch sold in person? That leaves ${left(s) - 1}${left(s) === 1 ? `, and the price stops at ${usd(priceNow(s, now))}` : ""}.`, done: `Done. ${left(s) - 1} left.` };
       case "settle": return { call: settleCall(s.id), review: s.off ? "Send everyone’s money back?" : unclaimed(s), done: "Done." };
       case "who": return { say: s.yeses.length ? s.yeses.map((y) => `${y.name}, ${usd(y.paid)}`).join("\n") : "Nobody yet." };

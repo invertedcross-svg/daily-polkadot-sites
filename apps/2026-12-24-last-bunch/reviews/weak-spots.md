@@ -5,8 +5,11 @@ What a hostile or a confused person can do, and what holds.
 ## Can still happen
 
 - **The grower can stop the price.** Marking the remaining bunches as sold in person ends the sale at the price of that moment. A friend taking the last bunch does the same. The buyers' promise still holds: nobody pays more than the price they said yes to. No screen claims the grower can't.
-- **A buyer can take the flowers and then tap "Get a refund".** The money comes back and the grower is one bunch short. That account can never say yes at that stall again, and the grower sees how often it happened. The contract can't see who holds the flowers.
-- **One person with two accounts can take two bunches.** One each is per account.
+- **A buyer can take the flowers and then tap "Get a refund".** While others are being served the contract refuses: the last hand-over has to be 15 minutes old. In a quiet quarter of an hour it works: the money comes back and the grower is one bunch short. That account can never say yes at that stall again, and the grower sees how often it happened. The contract can't see who holds the flowers.
+- **A buyer who comes when the stall is packed up may have to wait.** If someone was served 10 minutes ago, the refund opens in 5. One buyer who keeps nobody waiting can't hold it shut: each hand-over counts once.
+- **One person with two accounts can take two bunches.** One each is per account, and so is being shut out after a refund.
+- **The place is what the grower typed.** Nothing checks that a stall stands there.
+- **There is no photo of the bunch.** The words say what is in it, and the sign stands beside it.
 - **A first name is whatever someone types.** The account beside it on chain is the real one.
 - **"4 watching" and "5 min away" are claims.** They travel phone to phone, unsigned by the contract, and anyone could send false ones. Nothing about money depends on them.
 - **A reminder can come after the last bunch has gone.** It is set for the exact minute the price gets there, and it says "if any are left".

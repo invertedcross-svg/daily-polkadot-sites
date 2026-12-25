@@ -105,10 +105,9 @@ export class Opening {
     this.go.ask({
       name: "open", title: `Open ${this.a.stall.trim()}`, tone: "coral",
       rows: () => { const t = this.terms(), n = BigInt(t.count); return [
-        ["You sell", `${bunches(t.count)}, at the final price`],
-        ["You get", t.from === t.floor ? `${usd(t.from * n)} if they all go` : `${usd(t.floor * n)} to ${usd(t.from * n)} if they all go`],
+        ["You sell", bunches(t.count)],
+        ["You get", `${t.from === t.floor ? "" : `${usd(t.floor * n)} to `}${usd(t.from * n)}, as buyers collect`],
         ["You promise", `To stay until ${clock(t.collectBy)} for pick-ups`],
-        ["You’re paid", "As each buyer collects"],
         ["If they don’t come", `Their money is yours after ${clock(t.collectBy)}`],
         ["Who sees it", "Anyone. The money is test money, held on Paseo"],
       ]; },

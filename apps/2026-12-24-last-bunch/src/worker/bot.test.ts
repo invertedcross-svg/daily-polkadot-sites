@@ -271,7 +271,7 @@ test("a new sale by someone never bought from says nothing", async () => {
   await bot.tick();
   assert.equal(p.said.length, 0);
   await bot.onText(ROOM, "hi");
-  assert.match(p.last()?.text ?? "", /No stall you know/);
+  assert.match(p.last()?.text ?? "", /Nothing is selling now/);
 });
 
 test("damaged memory is read as far as it makes sense", () => {
