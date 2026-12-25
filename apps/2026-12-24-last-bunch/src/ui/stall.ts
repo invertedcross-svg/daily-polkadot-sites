@@ -138,13 +138,17 @@ export class Stall {
     const label = part === "in" ? `You’re in at ${usd(yesOf(s, this.w.state.get().me)?.paid ?? 0n)}` : null;
     if (sig !== this.sig.price) {
       this.sig.price = sig;
-      const whole = part === "looking";
+      // The number is the button's big twin: a thumb on it presses the clay and does the same.
+      const live = part === "looking";
       const press = (on: boolean) => () => this.clay.press(on);
-      // Someone looking presses the number itself. Everyone else has it to look at, over one button.
-      const slabEl = act ? h(whole ? "span" : "button", { class: `slab ${act[1]}`, ...(whole ? {} : { type: "button", "data-key": "act", onclick: act[2] }) }, act[0]) : label ? h("span", { class: "said" }, h("img", { src: "./clay/m.webp", alt: "" }), h("span", { class: "words" }, label)) : null;
-      const box = h(whole ? "button" : "div", whole
-        ? { class: "number", type: "button", "data-key": "act", onclick: act?.[2], onpointerdown: press(true), onpointerup: press(false), onpointerleave: press(false), onpointercancel: press(false) }
-        : { class: "number" }, this.clay.el, slabEl);
+      const thumb = live ? { onpointerdown: press(true), onpointerup: press(false), onpointerleave: press(false), onpointercancel: press(false) } : {};
+      const canvas = this.clay.el;
+      canvas.onclick = live ? () => act?.[2]() : null;
+      canvas.onpointerdown = live ? press(true) : null;
+      canvas.onpointerup = canvas.onpointerleave = canvas.onpointercancel = live ? press(false) : null;
+      const box = h("div", { class: `number${live ? " live" : ""}` }, canvas, act
+        ? h("button", { class: `slab ${act[1]}`, type: "button", "data-key": "act", onclick: act[2], ...thumb }, act[0])
+        : label ? h("span", { class: "said" }, h("img", { src: "./clay/m.webp", alt: "" }), h("span", { class: "words" }, label)) : null);
       fill(this.price, box, this.shoulder, part === "has" ? h("img", { class: "hand", src: "./clay/bunch.webp", alt: `A bunch of ${s.what.toLowerCase()}` }) : null);
     }
     // On a wide screen the button stands beside the number, so the shadow has the floor to itself.
@@ -153,8 +157,8 @@ export class Stall {
     const text = act?.[0] ?? label;
     if (slabNow && text && slabNow.textContent !== text) slabNow.textContent = text;
     const num = this.price.firstElementChild;
-    if (part === "looking") num?.setAttribute("aria-label", `Take one at ${price}`);
-    else num?.setAttribute("role", "group");
+    num?.setAttribute("role", "group");
+    num?.setAttribute("aria-label", part === "sold" ? usd(total(s)) : part === "off" || part === "refunded" || part === "has" ? usd(mine ? back(s, mine) : 0n) : price);
   }
 
   /** The words that change with the clock. */
