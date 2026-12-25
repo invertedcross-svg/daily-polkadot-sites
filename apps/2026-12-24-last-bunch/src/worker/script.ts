@@ -6,7 +6,7 @@ import { byHandCall, collectCall, newestOf, nobodyCall, readMine, readSale, sett
 import type { Contract } from "../chain/ports.ts";
 import { parseCash } from "../domain/cash.ts";
 import { back, canSettle, lastPrice, left, nextFall, priceNow, reaches, running, yesOf, type Sale } from "../domain/sale.ts";
-import { bunches, clock, step, trouble, usd } from "../domain/words.ts";
+import { bunches, clock, trouble, usd } from "../domain/words.ts";
 import { LABEL } from "../site.ts";
 import type { Happening, Reply, Script, Words } from "./bot.ts";
 import type { Option } from "./text.ts";
@@ -78,7 +78,7 @@ export function makeScript(kept: Kept): Script {
       for (const y of s.yeses) out.push({ key: `${key("yes")}-${y.who}`, catchUp: false, text: `${y.name} is in at ${usd(y.paid)}.${on ? ` ${left(s)} left.` : ""}` });
       if (!on && !s.off) out.push({ key: key("sold"), catchUp: true, text: `${left(s) === 0 ? "Sold out" : "Closed"} at ${usd(lastPrice(s))}. ${bunches(s.yeses.length)} to hand over by ${clock(s.collectBy)}.`, notify: `Last Bunch: ${left(s) === 0 ? "sold out" : "closed"} at ${usd(lastPrice(s))}.` });
     }
-    if (role === "looker" && on) out.push({ key: key("open"), catchUp: true, text: now - s.openedAt < 300 ? `${s.stall} just opened: ${bunches(s.count)}, from ${usd(s.from)}, falling ${step(s.step)} every ${Math.round(s.every / 60)} minutes.` : state(s, now), notify: `Last Bunch: ${s.stall} has ${bunches(s.count)}, from ${usd(s.from)}.` });
+    if (role === "looker" && on) out.push({ key: key("open"), catchUp: true, text: now - s.openedAt < 300 ? `${s.stall} just opened: ${bunches(s.count)}, from ${usd(s.from)}, falling ${usd(s.step)} every ${Math.round(s.every / 60)} minutes.` : state(s, now), notify: `Last Bunch: ${s.stall} has ${bunches(s.count)}, from ${usd(s.from)}.` });
     return out;
   }
 

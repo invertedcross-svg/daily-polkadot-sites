@@ -1,15 +1,13 @@
 // How the page and the chat write money, times and refusals: one voice, one format.
 
 import type { Failure, Sent } from "../chain/errors.ts";
-import { formatCash, UNIT } from "./cash.ts";
+import { formatCash } from "./cash.ts";
 
 /** "$8.00". Always cents, and more places only when an amount has them. */
 export function usd(units: bigint): string {
   const s = formatCash(units);
   return `$${s.includes(".") ? s : `${s}.00`}`;
 }
-/** "50¢", "$1.25": a small step. */
-export const step = (units: bigint) => (units < UNIT && units % 10_000n === 0n ? `${units / 10_000n}¢` : usd(units));
 
 let zone: string | undefined;
 /** The sample is told in its market's own time. Real sales use the phone's. */

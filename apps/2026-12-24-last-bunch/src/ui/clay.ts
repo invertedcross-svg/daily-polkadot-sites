@@ -50,16 +50,18 @@ function lay(f: Figure): Row {
   const key = (c: string) => (c === "?" ? "c-ask" : f.tint === "leaf" ? `g-${c}` : `c${level}-${c}`);
   const [whole, cents = ""] = f.text.split(".");
   const glyphs: Placed[] = [];
-  let x = 0, tall = 0, first: Placed | null = null;
+  // The ink starts at 0. A roll of clay is as wide on each side of its line.
+  let x = cents ? 0 : 0.1, tall = 0, first: Placed | null = null;
   for (const c of whole) tall = Math.max(tall, PIECES[key(c)]?.tall ?? 0);
   if (cents) {
     // Without its sign, 8.00 beside a countdown reads as a time.
     const sign = f.tint === "leaf" ? "g-dollar" : "c-dollar", p = PIECES[sign];
-    glyphs.push({ key: sign, x: 0.13, y: tall - p.tall * DOLLAR - 0.02, size: DOLLAR });
-    x = p.adv * DOLLAR + 0.19;
+    glyphs.push({ key: sign, x: 0.03, y: tall - p.tall * DOLLAR - 0.02, size: DOLLAR });
+    // 1 and 7 reach out to the left at the height of the sign.
+    x = p.adv * DOLLAR + (/^[17]/.test(whole) ? 0.24 : 0.1);
   }
   for (const c of whole) { const p = PIECES[key(c)]; if (!p) continue; const at = { key: key(c), x, y: 0, size: 1 }; first ??= at; glyphs.push(at); x += p.adv + GAP; }
-  const shoulder = x + 0.05;
+  const shoulder = x + 0.08;
   x = shoulder;
   let was = "";
   for (const c of cents) {
@@ -107,6 +109,8 @@ export class Clay {
     this.slump = s;
     if (!this.frame && s > 0) this.paint();
   }
+  /** The margin every line of the screen keeps, px. */
+  edge = 16;
   /** px kept free to the right of the whole number, for the button that stands there on a wide screen. */
   side = 0;
   /** Room for the shadow under the number, in units: less when a button stands right below. */
@@ -171,7 +175,7 @@ export class Clay {
     const { set } = this.now;
     const w = this.el.clientWidth;
     this.el.style.height = "";
-    const wide = Math.min(w / (set.width + 0.1), (w - this.side) / set.shoulder);
+    const wide = Math.min((w - this.edge) / (set.width + 0.1), (w - this.edge - this.side) / set.shoulder);
     if (w) this.el.style.height = `${Math.min(this.el.clientHeight, Math.ceil(wide * (Math.max(set.tall, this.least) + this.foot + 0.22) + 8))}px`;
     const hh = this.el.clientHeight;
     if (!w || !hh) return;
@@ -179,10 +183,8 @@ export class Clay {
     const [cw, ch] = [Math.round(w * dpr), Math.round(hh * dpr)];
     if (this.el.width !== cw || this.el.height !== ch) { this.el.width = cw; this.el.height = ch; }
     const s = set;
-    // The first figure runs off the left edge. 0.2 units below the line are for the shadow.
-    const crop = 0.02;
-    const scale = Math.min(w / (s.width - crop + 0.12), wide, (hh - 8) / (s.tall + this.foot + 0.22));
-    this.place = { scale, x: -crop * scale, line: hh - this.foot * scale };
+    const scale = Math.min(wide, (hh - 8) / (s.tall + this.foot + 0.22));
+    this.place = { scale, x: this.edge, line: hh - this.foot * scale };
     const x = this.place.x + (s.shoulder - 0.03) * scale;
     this.onPlace({ x: Math.round(x), y: Math.round(this.place.line - (s.tall - s.cents - 0.2) * scale), w: Math.round(w - x) });
   }
@@ -220,7 +222,7 @@ export class Clay {
       if (img && at && first) {
         const pop = age < RISE ? 1.5 - 0.5 * spring(age, RISE) : 1;
         busy ||= age < RISE;
-        const k = (scale * 1.05 * pop) / p.ppu;
+        const k = (scale * 0.84 * pop) / p.ppu;
         const [cx, cy] = [x + (at.x + first.adv * 0.52) * scale, line - first.tall * 0.52 * scale * tall];
         g.drawImage(img, cx - (p.w * k) / 2, cy - (p.h * k) / 2, p.w * k, p.h * k);
       }
@@ -228,7 +230,7 @@ export class Clay {
     if (this.back) {
       const age = t - this.back.since, s = this.now.set, b = this.back.set;
       const room = { w: this.el.clientWidth - (x + (s.shoulder + 0.02) * scale), h: (s.tall - s.cents) * scale };
-      const k = Math.min(room.w / (b.width + 0.25), (room.h * 0.76) / b.tall);
+      const k = Math.min((room.w - this.edge) / (b.width + 0.1), (room.h * 0.7) / b.tall);
       this.draw(g, b, x + (s.shoulder + 0.12) * scale, line, k, age < RISE ? spring(age, RISE) : 1);
       busy ||= age < RISE;
     }

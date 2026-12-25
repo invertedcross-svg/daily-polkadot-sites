@@ -7,7 +7,7 @@
     { "name": "yes-declined", "hash": "#demo=refused", "clicks": [".number .slab", ".sheet [data-key=go]"], "wait": 1200 },
     { "name": "in", "hash": "#demo=in", "wait": 600 },
     { "name": "last-bunch", "hash": "#demo=in", "clicks": ["[data-key=play]"], "motion": true, "hero": true, "wait": 3200 },
-    { "name": "stopped", "hash": "#demo=stopped", "wait": 600 },
+    { "name": "on-the-way", "hash": "#demo=stopped", "clicks": ["[data-key=walk-5]"], "wait": 400 },
     { "name": "collect-sheet", "hash": "#demo=stopped", "clicks": ["[data-key=act]"], "wait": 500 },
     { "name": "collected", "hash": "#demo=stopped", "clicks": ["[data-key=act]", ".sheet [data-key=go]"], "wait": 1500 },
     { "name": "nobody-sheet", "hash": "#demo=stopped", "clicks": ["[data-key=nobody]"], "wait": 500 },

@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { clock, countdown, date, step, trouble, usd, useZone, weekday } from "./words.ts";
+import { clock, countdown, date, trouble, usd, useZone, weekday } from "./words.ts";
 
 test("money always shows its cents, and never rounds", () => {
   assert.deepEqual([8_000_000n, 6_500_000n, 1n, 1_234_500_000n].map(usd), ["$8.00", "$6.50", "$0.000001", "$1,234.50"]);
-  assert.deepEqual([500_000n, 1_250_000n].map(step), ["50¢", "$1.25"]);
 });
 
 test("the sample keeps its market's time wherever it is opened", () => {

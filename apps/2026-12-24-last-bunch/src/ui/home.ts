@@ -11,7 +11,6 @@ export class Home {
   readonly el = h("main", { class: "stall home" });
   private w: World;
   private clay = new Clay();
-  private head = h("p", { class: "shoulder" });
   private slab: HTMLButtonElement;
   private lists = h("div", { class: "under" });
 
@@ -19,11 +18,12 @@ export class Home {
     this.w = w;
     this.visit = visit;
     this.clay.foot = 0.52;
+    this.clay.edge = matchMedia("(min-width: 900px)").matches ? 40 : 16;
     this.slab = h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: open }, "Open your stall");
-    this.clay.onPlace = ({ x, w: width }) => { this.head.style.setProperty("--sx", `${x}px`); this.head.style.setProperty("--sw", `${width}px`); };
     this.el.append(
-      h("header", { class: "top" }, h("div", { class: "who" }, h("h1", null, "Last Bunch"), w.stage ? h("span", { class: "tag" }, "Sample") : null)),
-      h("div", { class: "price" }, h("div", { class: "number" }, this.clay.el), this.head), this.lists);
+      h("header", { class: "top" }, h("div", { class: "who" }, h("h1", null, "Last Bunch"), w.stage ? h("span", { class: "tag" }, "Sample stalls") : null)),
+      h("div", { class: "tally" }, h("p", { class: "count" }, "Selling now")),
+      h("div", { class: "price" }, h("div", { class: "number" }, this.clay.el)), this.lists);
   }
   private visit: (id: number) => void;
 
@@ -33,14 +33,12 @@ export class Home {
     const yours = [...seen.mine.opened, ...seen.mine.said].sort((a, b) => b.id - a.id).filter((s) => running(s, now) || s.yeses.some((y) => y.state === "waiting") || now - s.collectBy < 7 * 86_400);
     const others = seen.open.filter((s) => !yours.some((y) => y.id === s.id));
     const n = seen.open.length;
-    fill(this.head, n === 1 ? "stall selling now" : "stalls selling now");
     this.el.dataset.part = n ? "some" : "none";
-    this.slab.className = `slab ${n ? "paper" : "coral"}`;
     refill(this.lists,
       yours.length ? this.list("Yours", yours, seen.me) : null,
-      others.length ? this.list(yours.length ? "Selling now" : null, others, seen.me) : null,
-      h("p", { class: "line" }, "A stall’s last flowers, at a price that falls until they’re gone. Everyone pays the final price."),
-      this.slab);
+      others.length ? this.list(yours.length ? "Others" : null, others, seen.me) : null,
+      this.slab,
+      h("p", { class: "line" }, "A stall’s last flowers, at a price that falls until they’re gone. Everyone pays the final price."));
     await this.clay.show({ text: String(n), height: 0.5, tint: "coral" });
   }
 

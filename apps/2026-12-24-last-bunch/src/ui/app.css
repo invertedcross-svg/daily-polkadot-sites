@@ -19,15 +19,14 @@ main { min-height: 100dvh; padding: calc(20px + env(safe-area-inset-top)) var(--
 .top > div { min-width: 0; }
 h1 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; overflow-wrap: anywhere; }
 h2 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; }
-.what { overflow-wrap: anywhere; }
+.what { overflow-wrap: anywhere; margin-top: 4px; }
+.held, .held body { overflow: hidden; }
 .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
 .tag { padding: 0 8px; border-radius: var(--round); background: var(--yolk); font-weight: 600; }
-[data-part="sold"] .shoulder { padding-left: 14px; }
 
-.tally { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 6px 12px; }
+.tally { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
 .count { flex: 1 1 auto; font: 700 var(--size-count)/0.95 var(--big); letter-spacing: -0.02em; }
 .beside { padding-bottom: 6px; font-size: var(--size-text); line-height: 1.2; }
-.sign .count { font-size: var(--size-head); line-height: 1.1; letter-spacing: -0.01em; }
 
 .bunches { width: 100%; display: grid; grid-template-columns: repeat(var(--across, 7), minmax(0, 1fr)); margin: 0 -2px 0 0; }
 .bunches[data-size="10"] { --across: 10; }
@@ -51,15 +50,14 @@ h2 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; }
 .shoulder { position: absolute; pointer-events: none; left: var(--sx, 55%); top: calc(var(--sy, 45%)); width: var(--sw, 40%); padding: 0 14px 0 0; font: 600 var(--size-text)/1.2 var(--text); text-wrap: balance; }
 .shoulder .quiet { pointer-events: auto; min-height: 48px; }
 .shoulder .chip { pointer-events: auto; margin-top: 8px; text-align: left; }
-.home .shoulder { top: 34px; font: 700 var(--size-head)/1.1 var(--big); letter-spacing: -0.01em; }
 
-.hand { position: absolute; right: 9%; bottom: 2%; height: 47%; transform: rotate(16deg); pointer-events: none; }
+.hand { position: absolute; left: var(--sx); top: calc(var(--sy) + 34px); width: calc(var(--sw) - var(--edge)); height: 42%; object-fit: contain; pointer-events: none; }
 
 .slab { display: grid; place-items: center; min-height: 60px; padding: 10px 18px; border-radius: var(--round); font: 700 var(--size-head)/1.1 var(--big); letter-spacing: -0.01em; text-align: center; text-wrap: balance; width: 100%; transition: transform var(--settle) var(--spring); }
 .price .slab { width: calc(100% - 2 * var(--edge)); margin: 0 var(--edge); }
 .promise { padding: 0 var(--edge) 10px; font-size: var(--size-text); line-height: 1.3; text-wrap: balance; }
 .said { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 0 var(--edge); font: 700 var(--size-head)/1.1 var(--big); letter-spacing: -0.01em; }
-.said img { width: 52px; height: 52px; margin: 0 -4px 0 -10px; }
+.said img { width: 52px; height: 52px; margin: 0 -8px 0 -15px; }
 .slab:active, .number.live:active .slab { transform: scaleY(0.88); transition-duration: var(--press); }
 .coral { background: var(--coral); }
 .yolk { background: var(--yolk); }
@@ -71,6 +69,7 @@ h2 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; }
 
 /* ---------------------------------------------------------------- under the price */
 .under { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.price + .under:has(> .people:first-child, > .field:first-child) { margin-top: 12px; }
 .line { font-size: var(--size-text); line-height: 1.35; max-width: 30em; text-wrap: pretty; }
 .quiet { min-height: 44px; padding: 8px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-align: left; }
 .quiet:disabled { text-decoration: none; font-weight: 400; cursor: default; }
@@ -94,9 +93,9 @@ h2 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; }
 .people li span:last-child { text-align: right; flex: none; }
 .people li.over { font-weight: 400; color: color-mix(in oklab, var(--ink) 86%, var(--ground)); }
 .home .people li { padding: 0; border: 0; margin-top: 8px; }
-.entry { width: 100%; min-height: 64px; padding: 10px 16px; border-radius: var(--round); background: color-mix(in oklab, var(--ground) 72%, var(--paperwhite)); align-items: center; text-align: left; transition: transform var(--settle) var(--spring); }
+.entry { width: 100%; min-height: 64px; padding: 10px 16px; border-radius: var(--round); background: var(--paperwhite); align-items: center; text-align: left; transition: transform var(--settle) var(--spring); }
 .entry:active { transform: scaleY(0.88); transition-duration: var(--press); }
-.now b { font: 700 var(--size-head)/1 var(--big); }
+.now b { margin-right: 10px; font: 700 var(--size-head)/1 var(--big); }
 .sheet h2:focus { outline: none; }
 
 /* ---------------------------------------------------------------- opening a stall */
@@ -105,10 +104,10 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
 .field input { width: 100%; min-height: 52px; padding: 10px 14px; border: 0; border-radius: var(--round); background: var(--paperwhite); font: 400 var(--size-text)/1.2 var(--text); }
 .field input::placeholder { color: color-mix(in oklab, var(--ink) 68%, var(--paperwhite)); opacity: 1; font-weight: 400; }
 .nudges { display: flex; gap: 8px; }
-.nudge { width: 52px; height: 52px; border-radius: var(--round); background: color-mix(in oklab, var(--ground) 72%, var(--paperwhite)); font: 700 var(--size-head)/1 var(--big); transition: transform var(--settle) var(--spring); }
+.nudge { flex: none; width: 52px; height: 52px; border-radius: var(--round); background: color-mix(in oklab, var(--ground) 72%, var(--paperwhite)); font: 700 var(--size-head)/1 var(--big); transition: transform var(--settle) var(--spring); }
 .nudge:active { transform: scaleY(0.88); transition-duration: var(--press); }
 .nudge:disabled { background: none; border: 2px dashed color-mix(in oklab, var(--ink) 60%, var(--ground)); color: color-mix(in oklab, var(--ink) 78%, var(--ground)); cursor: default; }
-.shoulder.nudges { padding-top: 8px; pointer-events: auto; }
+.shoulder.nudges { left: auto; right: var(--edge); width: auto; padding: 8px 0 0; pointer-events: auto; }
 
 /* ---------------------------------------------------------------- the sign */
 .code { justify-self: center; width: min(100%, 52dvh); padding: 7%; border-radius: var(--round); background: var(--paperwhite); }
@@ -121,19 +120,19 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
 .sheet[open] { display: grid; gap: 16px; box-shadow: 0 48px 0 var(--paperwhite); } /* fills under it while the spring passes its mark */
 .sheet::backdrop { background: color-mix(in oklab, var(--ink) 45%, transparent); }
 .sheet h2 { font-size: var(--size-head); line-height: 1.1; letter-spacing: -0.01em; }
-.facts { display: grid; grid-template-columns: minmax(6.6em, auto) 1fr; gap: 9px 14px; line-height: 1.3; }
+.facts { display: grid; grid-template-columns: 8.7em 1fr; gap: 9px 12px; line-height: 1.3; }
 .facts:empty { display: none; }
 .facts dt { font-weight: 400; }
-.facts dd { font-weight: 600; }
+.facts dd { font-weight: 600; text-wrap: balance; }
 .foot { display: grid; gap: 10px; justify-items: center; }
 .sheet .slab.paper { background: var(--ink); color: var(--paperwhite); }
 .sheet .slab:disabled, .sheet .slab.off { color: color-mix(in oklab, var(--ink) 72%, var(--paperwhite)); }
-.sheet .field input { background: color-mix(in oklab, var(--ground) 32%, var(--paperwhite)); }
+.sheet .field input { background: none; box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--ink) 62%, var(--paperwhite)); }
 .sheet .chip { background: color-mix(in oklab, var(--ground) 32%, var(--paperwhite)); }
 .sheet .chip.on { background: var(--yolk); }
-.prices { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6em, 1fr)); gap: 8px; }
+.prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .prices b { font: 700 var(--size-text)/1.2 var(--big); display: block; }
-.trouble { width: 100%; padding: 12px 14px; border-radius: var(--round); background: color-mix(in oklab, var(--coral) 22%, var(--paperwhite)); font-weight: 600; text-wrap: pretty; }
+.trouble { width: 100%; padding-bottom: 8px; font-size: var(--size-text); line-height: 1.3; font-weight: 600; color: color-mix(in oklab, var(--coral) 55%, var(--ink)); text-align: center; text-wrap: balance; }
 
 @media (prefers-reduced-motion: no-preference) {
   .sheet[open] { animation: up var(--settle) var(--spring); }
@@ -144,29 +143,25 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
 /* ---------------------------------------------------------------- a wide table: the price takes two thirds */
 @media (min-width: 900px) {
   main { --edge: 40px; padding-top: 40px; column-gap: 40px; grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr); grid-template-rows: auto auto auto 1fr; }
-  .top { grid-column: 1 / -1 !important; }
+  .top { grid-column: 1 / -1 !important; min-height: 44px; }
   .stall .price { grid-column: 1; grid-row: 2 / -1; align-self: start; --high: min(calc(100dvh - 130px), 700px); margin-right: 0; }
   .stall > :not(.price) { grid-column: 2; }
   .stall .price .slab { margin-right: 0; width: calc(100% - var(--edge)); }
   /* the button stands at the number's shoulder, under the cents */
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="selling"], [data-part="missed"]) .price :is(.slab, .said) { position: absolute; left: var(--sx); top: calc(var(--sy) + 48px); width: 300px; padding-inline: 12px; margin: 0; }
-  .stall .price .said { padding: 0; }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="selling"], [data-part="missed"]) .price :is(.slab, .said) { position: absolute; left: var(--sx); top: calc(var(--sy) + 48px); width: calc(100% - var(--sx)); padding-inline: 12px; margin: 0; }
+  .stall .price .said { padding: 0 !important; }
   /* a buyer can ask to be told, between the clock and the button */
   .stall[data-part="looking"] .price .slab { top: calc(var(--sy) + 124px); }
   .promise { position: absolute; left: var(--sx); top: calc(var(--sy) + 86px); padding: 0; white-space: nowrap; }
   .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"]) .under { grid-column: 1; grid-row: 2 / -1; align-self: start; margin: calc(var(--sy) + 126px) 0 0 calc(var(--sx) - var(--edge)); }
   .stall[data-part="looking"] .under { margin-top: calc(var(--sy) + 200px); }
   /* and the flowers get the room beside it, four and three in turn */
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"]) .bunches[data-size="7"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"]) .bunches[data-size="7"] li { grid-column: span 2; }
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"]) .bunches[data-size="7"] li:nth-child(7n + 5) { grid-column: 2 / span 2; }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"]) .bunches[data-size="7"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"]) .bunches[data-size="7"] li { grid-column: span 2; }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"]) .bunches[data-size="7"] li:nth-child(7n + 5) { grid-column: 2 / span 2; }
   .under > .sample { margin-top: 0; padding-top: 0; }
-  .stall[data-part="sold"] { grid-template-rows: auto auto auto 1fr auto; }
-  .stall[data-part="sold"] .price { grid-row: 2 / 5; }
-  .stall[data-part="sold"] .under { grid-column: 1; grid-row: 5; }
-  .stall[data-part="sold"] .people ul { columns: 2; column-gap: 40px; }
-  .stall[data-part="sold"] .people li { break-inside: avoid; }
-  .stall .line:only-child, .lost > * { grid-column: 1; }
+  .lost > * { grid-column: 1; }
+  .prices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .sheet[open] { box-shadow: none; }
   .sheet { margin: auto; border-radius: var(--round); padding: 28px; width: 500px; }
   .sign .code { align-self: start; grid-column: 1; grid-row: 2 / span 4; width: min(100%, calc(100dvh - 150px)); justify-self: start; }

@@ -5,7 +5,7 @@ import type { Sale } from "../domain/sale.ts";
 import { stallLink } from "../site.ts";
 import { fill, h } from "./h.ts";
 
-export function signScreen(s: Sale, back: () => void): HTMLElement {
+export function signScreen(s: Sale, sample: boolean, back: () => void): HTMLElement {
   const link = stallLink(s.grower);
   const { size, data } = encode(link, { ecc: "M", border: 0 });
   let path = "";
@@ -17,13 +17,13 @@ export function signScreen(s: Sale, back: () => void): HTMLElement {
   const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
   p.setAttribute("d", path);
   svg.append(p);
-  const copy = h("button", { class: "slab paper", type: "button", "data-key": "copy" }, "Copy the link");
+  const copy = h("button", { class: "slab coral", type: "button", "data-key": "copy" }, "Copy the link");
   copy.addEventListener("click", () => {
     navigator.clipboard?.writeText(link).then(() => { fill(copy, "Copied"); }, () => { fill(copy, "Press and hold to copy"); shown.hidden = false; });
   });
   const shown = h("p", { class: "line link", data: true, hidden: true }, link);
   return h("main", { class: "sign" },
-    h("header", { class: "top" }, h("h1", { data: true }, s.stall), h("button", { class: "quiet", type: "button", "data-key": "back", onclick: back }, "Back")),
+    h("header", { class: "top" }, h("div", { class: "who" }, h("h1", { data: true }, s.stall), sample ? h("span", { class: "tag" }, "Sample stall") : null), h("button", { class: "quiet", type: "button", "data-key": "back", onclick: back }, "Back")),
     h("p", { class: "count" }, "Scan for the price now"), h("div", { class: "code" }, svg),
     h("div", { class: "under" }, copy, shown, h("p", { class: "line" }, "It always opens your newest sale.")));
 }

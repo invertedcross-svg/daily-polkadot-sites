@@ -22,6 +22,17 @@ export interface Ask {
   done?: () => void;
 }
 
+/** The page under the sheet stays where it is. */
+let held = 0;
+function lock(on: boolean): void {
+  const { style } = document.body;
+  if (on) held = scrollY;
+  style.position = on ? "fixed" : "";
+  style.inset = on ? `${-held}px 0 auto` : "";
+  document.documentElement.classList.toggle("held", on);
+  if (!on) scrollTo(0, held);
+}
+
 export class Sheet {
   readonly el = h("dialog", { class: "sheet", "aria-labelledby": "ask" });
   ask: Ask | null = null;
@@ -49,7 +60,7 @@ export class Sheet {
     fill(this.title, ask.title);
     fill(this.extra, ask.extra?.() ?? null);
     this.extra.hidden = !ask.extra;
-    if (!this.el.open) this.el.showModal();
+    if (!this.el.open) { lock(true); this.el.showModal(); }
     this.check();
     this.draw();
   }
@@ -81,7 +92,7 @@ export class Sheet {
   shut(): void {
     this.ask = null;
     this.tx.reset();
-    if (this.el.open) this.el.close();
+    if (this.el.open) { this.el.close(); lock(false); }
   }
 
   private draw(): void {
@@ -103,7 +114,7 @@ export class Sheet {
       const again = canRetry(s);
       refill(this.foot,
         h("p", { class: "trouble", role: "alert" }, trouble(s.failure, s.sent)),
-        h("button", { class: "slab ink", type: "button", "data-key": "go", onclick: () => {
+        h("button", { class: `slab ${tone}`, type: "button", "data-key": "go", onclick: () => {
           if (!again) { this.dismiss(); return; } // the screen reads the contract again when the sheet goes
           this.checked = "";
           this.tx.reset();

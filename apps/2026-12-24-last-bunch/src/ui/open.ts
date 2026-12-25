@@ -3,7 +3,7 @@
 import { openCall } from "../chain/market.ts";
 import { UNIT } from "../domain/cash.ts";
 import { bytes, fallFor, MOST_BUNCHES, priceAt, STALL_BYTES, WHAT_BYTES, type Sale, type Terms } from "../domain/sale.ts";
-import { bunches, clock, step, usd } from "../domain/words.ts";
+import { bunches, clock, usd } from "../domain/words.ts";
 import { Bunches } from "./bunches.ts";
 import { Clay } from "./clay.ts";
 import { fill, h } from "./h.ts";
@@ -62,7 +62,7 @@ export class Opening {
   private slab = h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: () => this.review() });
   private act(): void {
     const ok = this.a.stall.trim() !== "" && this.a.what.trim() !== "";
-    this.slab.className = `slab ${ok ? "coral" : "paper"}`;
+    this.slab.className = `slab ${ok ? "coral" : "off"}`;
     this.slab.textContent = ok ? `Open at ${usd(this.a.from)}` : this.a.stall.trim() === "" ? "Name your stall first" : "Say what’s in a bunch";
   }
 
@@ -74,7 +74,7 @@ export class Opening {
     this.flowers.set(a.count, a.count, -1);
     this.act();
     fill(this.el,
-      h("header", { class: "top" }, h("div", { class: "who" }, h("h1", null, this.again ? "Same again?" : "Open your stall"), this.w.stage ? h("span", { class: "tag" }, "Sample") : null), h("button", { class: "quiet", type: "button", "data-key": "home", onclick: () => this.go.home() }, "All stalls")),
+      h("header", { class: "top" }, h("div", { class: "who" }, h("h1", null, this.again ? "Same again?" : "Open your stall"), this.w.stage ? h("span", { class: "tag" }, "Sample stall") : null), h("button", { class: "quiet", type: "button", "data-key": "home", onclick: () => this.go.home() }, "All stalls")),
       h("div", { class: "tally" }, h("p", { class: "count" }, `Sell ${a.count}`),
         h("div", { class: "nudges" }, nudge("less", "One bunch fewer", "−", a.count <= 1, () => this.change({ count: a.count - 1 })), nudge("more", "One bunch more", "+", a.count >= MOST_BUNCHES, () => this.change({ count: a.count + 1 }))),
         this.flowers.el),
@@ -82,14 +82,15 @@ export class Opening {
         h("div", { class: "shoulder nudges" }, nudge("lower", "Start 50 cents lower", "−", a.from <= HALF, () => this.change({ from: a.from - HALF }, true)), nudge("higher", "Start 50 cents higher", "+", a.from >= 99n * UNIT, () => this.change({ from: a.from + HALF }, true))),
         this.slab)),
       h("div", { class: "under" },
-        this.field("stall", "Stall name", "Halloran Flowers, Alder Street", STALL_BYTES),
-        this.field("what", "In a bunch", "Paperwhites and eucalyptus", WHAT_BYTES),
+        this.field("stall", "Stall name", "Such as Halloran Flowers", STALL_BYTES),
+        this.field("what", "In a bunch", "Such as paperwhites and eucalyptus", WHAT_BYTES),
         h("div", { class: "field" }, h("span", null, `Never under ${usd(a.floor)}`),
           h("div", { class: "nudges" }, nudge("floor-down", "Lowest price 50 cents lower", "−", a.floor <= HALF, () => this.change({ floor: a.floor - HALF })), nudge("floor-up", "Lowest price 50 cents higher", "+", a.floor + HALF > a.from, () => this.change({ floor: a.floor + HALF })))),
         h("fieldset", { class: "walk" }, h("legend", null, "Sell until"), CLOSES.map((m) => h("button", { class: `chip${m === a.minutes ? " on" : ""}`, type: "button", "data-key": `m-${m}`, "aria-pressed": String(m === a.minutes), onclick: () => this.change({ minutes: m }) }, clock(ends(this.w.now(), m))))),
-        h("p", { class: "line" }, a.from === a.floor ? "The price won’t fall." : `Falls ${step(t.step)} every 3 minutes. Down to ${usd(a.floor)} at ${clock(this.w.now() + lowest)}.`)));
+        h("p", { class: "line" }, a.from === a.floor ? "The price won’t fall." : `Falls ${usd(t.step)} every 3 minutes. Down to ${usd(a.floor)} at ${clock(this.w.now() + lowest)}.`)));
     this.clay.onPlace = ({ x, y, w }) => { const p = this.el.querySelector<HTMLElement>(".price"); for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", w]] as const) p?.style.setProperty(k, `${v}px`); };
     this.clay.foot = 0.34;
+    this.clay.edge = matchMedia("(min-width: 900px)").matches ? 40 : 16;
     this.clay.replace();
   }
 

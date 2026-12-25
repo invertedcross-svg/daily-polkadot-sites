@@ -104,7 +104,7 @@ async function run(app: App, root: HTMLElement): Promise<void> {
         const s = w.state.get().sale;
         if (!s || s.id !== to.id) { go({ at: "stall", id: to.id }, true); break; }
         screen = {};
-        root.replaceChildren(signScreen(s, () => history.back()));
+        root.replaceChildren(signScreen(s, stage !== null, () => history.back()));
         break;
       }
       case "torn": screen = {}; root.replaceChildren(torn(() => go({ at: "home" }))); break;
@@ -152,9 +152,10 @@ const strip = (p: Place & { sheet?: string }): Place => { const { sheet: _, ...r
 
 function torn(home: () => void): HTMLElement {
   const clay = new Clay();
+  clay.edge = matchMedia("(min-width: 900px)").matches ? 40 : 16;
   void clay.show({ text: "?", height: 0.5, tint: "coral" });
   return h("main", { class: "stall" }, h("header", { class: "top" }, h("h1", null, "Last Bunch")),
     h("div", { class: "tally" }, h("p", { class: "count" }, "No stall here")),
-    h("div", { class: "price" }, h("div", { class: "number", role: "group" }, clay.el, h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: home }, "See all stalls"))),
-    h("div", { class: "under" }, h("p", { class: "line" }, "The link is broken. Scan the sign again.")));
+    h("div", { class: "price" }, h("div", { class: "number", role: "group" }, clay.el)),
+    h("div", { class: "under" }, h("p", { class: "line" }, "The link is broken. Scan the sign again."), h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: home }, "See all stalls")));
 }
