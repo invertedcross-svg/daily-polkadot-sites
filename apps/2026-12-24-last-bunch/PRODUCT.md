@@ -60,7 +60,7 @@ The sample is Saturday, December 19, 2026, at 1:24 pm.
 2. One last price for everybody, the difference returned. (it encourages people to wait)
 3. "Tell me at $6": the fall is fixed, so the phone knows the exact minute. (you might not find what you want)
 4. Collect: "I have them" pays the grower and returns the change in one tap.
-5. Open a stall: how many, from, down to, until when. "Same as last week" is one tap. Bunches sold for coins come off the count.
+5. Open a stall: how many, from, down to, until when. "Same as last week" is one tap. Coin sales come off the count.
 6. All of it in the chat, and word when a stall you bought from opens again.
 
 **Largest thing on screen:** the price now.
@@ -74,7 +74,7 @@ The sample is Saturday, December 19, 2026, at 1:24 pm.
 - **Waiting.** The number left is as visible as the price.
 - **Chat.** The price, the yes, the stop, the change and next Saturday's opening all arrive there.
 
-**When it goes wrong:** rain, and Wren calls it off: everyone gets everything back. A buyer who finds nobody at the stall takes the money back, and that account can't buy from that stall again. While others are collecting it waits: someone served in the last 15 minutes is the sign that Wren is there. A buyer who never comes has still paid, because the bunch was kept for them.
+**When it goes wrong:** rain, and Wren calls it off: everyone gets everything back. A buyer who finds nobody at the stall takes the money back, once 15 minutes have passed since anyone was served. That account can't buy there again. A buyer who never comes has still paid, because the bunch was kept for them.
 
 **What a stranger still sees:** each account, the first name given, the minute and the price of its yes.
 
