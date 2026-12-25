@@ -74,7 +74,7 @@ The sample is Saturday, December 19, 2026, at 1:24 pm.
 - **Waiting.** The number left is as visible as the price.
 - **Chat.** The price, the yes, the stop, the change and next Saturday's opening all arrive there.
 
-**When it goes wrong:** rain, and Wren calls it off: everyone gets everything back. A buyer who finds nobody at the stall takes the money back, and that account can't buy from that stall again. A buyer who never comes has still paid, because the bunch was kept for them.
+**When it goes wrong:** rain, and Wren calls it off: everyone gets everything back. A buyer who finds nobody at the stall takes the money back, and that account can't buy from that stall again. While others are collecting it waits: someone served in the last 15 minutes is the sign that Wren is there. A buyer who never comes has still paid, because the bunch was kept for them.
 
 **What a stranger still sees:** each account, the first name given, the minute and the price of its yes.
 

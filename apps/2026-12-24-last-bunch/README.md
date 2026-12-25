@@ -15,7 +15,7 @@ For a flower grower with a few bunches left at closing time, and whoever is walk
 
 - **Nobody holds the money but the rules.** A contract keeps each yes until the flowers change hands, works out the price from the clock, and pays both sides.
 - **Your yes is a ceiling.** You pay the final price, which can only be the same or lower.
-- **Nobody at the stall?** Take all of it back.
+- **Nobody at the stall?** Take all of it back, once a quarter of an hour has passed since anyone was served.
 
 The contract is `contracts/LastBunch.sol`, on Paseo, a test network. The money is test CASH. The clay was modeled and lit by `clay/clay.c`, a small renderer written for this.
 
