@@ -15,7 +15,9 @@ export const HOME: { source: string; name: string; acts: boolean } = { source: `
 
 /** A stall to say something about when it opens a sale newer than `after`. The page writes these. */
 export interface Follow { grower: string; stall: string; after: number }
-export interface Kept { follow(): Promise<Follow[]>; name(): Promise<string> }
+/** The prices this person asked to hear about, by sale. The page and the chat keep one list. */
+export type Tells = Record<string, { price: string; at: number }>;
+export interface Kept { follow(): Promise<Follow[]>; name(): Promise<string>; tells(): Promise<Tells>; tell(s: Sale, price: bigint, at: number): Promise<void> }
 
 export interface Status { signedIn: boolean; account: boolean; rooms: number; problem: string | null; build: string; app: string }
 export const homeWords = {
@@ -33,7 +35,7 @@ const words: Words = {
   expired: "That’s over.",
   busy: "One moment.",
   offline: "No answer. Try again.",
-  noAccount: "Open the page and sign in first.",
+  noAccount: "Sign in on the page.",
   failure: (f, sent) => trouble(f, sent),
 };
 
@@ -43,20 +45,24 @@ const state = (s: Sale, now: number) => (running(s, now) ? `${s.stall}: ${usd(pr
 /** "Take Hollis’s $6.50? They never came." */
 const unclaimed = (s: Sale) => { const w = s.yeses.filter((y) => y.state === "waiting"); return `Take ${w.length === 1 ? `${w[0].name}’s` : "the last"} ${usd(lastPrice(s) * BigInt(w.length))}? They never came.`; };
 
-interface Found { sale: Sale; role: "buyer" | "grower" | "looker" }
+interface Found { sale: Sale; role: "buyer" | "grower" | "looker"; tell?: Tells[string] }
 
 export function makeScript(kept: Kept): Script {
   /** The sales this chat is about, the most pressing first. */
   async function find(c: Contract, me: string): Promise<Found[]> {
-    const [mine, follow] = await Promise.all([readMine(c), kept.follow()]);
+    const [mine, follow, tells] = await Promise.all([readMine(c), kept.follow(), kept.tells()]);
     const now = c.now();
     // A stall someone bought from counts as followed.
     const watched = new Map<string, number>(follow.map((f) => [f.grower.toLowerCase(), f.after]));
     for (const s of mine.said) if (yesOf(s, me)?.state === "collected") watched.set(s.grower, Math.max(watched.get(s.grower) ?? 0, s.id));
     const newer = (await Promise.all([...watched].map(async ([grower, after]) => { const id = await newestOf(c, grower); return id > after && !mine.said.some((s) => s.id === id) ? readSale(c, id) : null; }))).filter((s): s is Sale => s !== null && s.grower !== me);
+    // So does a price someone asked to hear about.
+    const known = new Set([...mine.said, ...mine.opened, ...newer].map((s) => s.id));
+    const last = Number(await c.read<bigint>("saleCount"));
+    const asked = await Promise.all(Object.keys(tells).map(Number).filter((id) => id > 0 && id <= last && !known.has(id) && now < (tells[id].at + 43_200)).map((id) => readSale(c, id)));
     const all: Found[] = [
       ...mine.said.map((sale) => ({ sale, role: "buyer" as const })), ...mine.opened.map((sale) => ({ sale, role: "grower" as const })),
-      ...newer.map((sale) => ({ sale, role: "looker" as const })),
+      ...[...newer, ...asked].map((sale) => ({ sale, role: "looker" as const, tell: tells[sale.id] })),
     ];
     const rank = ({ sale: s, role }: Found) => {
       if (role === "buyer") { const y = yesOf(s, me)!; return y.state !== "waiting" ? 9 : running(s, now) ? 2 : 0; }
@@ -65,7 +71,7 @@ export function makeScript(kept: Kept): Script {
     return all.map((f) => ({ f, r: rank(f) })).sort((a, b) => a.r - b.r || b.f.sale.id - a.f.sale.id).map(({ f }) => f);
   }
 
-  function events({ sale: s, role }: Found, me: string, now: number): Happening[] {
+  function events({ sale: s, role, tell }: Found, me: string, now: number): Happening[] {
     const out: Happening[] = [];
     const on = running(s, now), key = (k: string) => `${k}-${s.id}`;
     if (role === "buyer") {
@@ -81,7 +87,8 @@ export function makeScript(kept: Kept): Script {
       for (const y of s.yeses) out.push({ key: `${key("yes")}-${y.who}`, catchUp: false, text: `${y.name} is in at ${usd(y.paid)}.${on ? ` ${left(s)} left.` : ""}` });
       if (!on && !s.off) out.push({ key: key("sold"), catchUp: true, text: `${left(s) === 0 ? "Sold out" : "Closed"} at ${usd(lastPrice(s))}. ${bunches(s.yeses.length)} to hand over by ${clock(s.collectBy)}.`, notify: `Last Bunch: ${left(s) === 0 ? "sold out" : "closed"} at ${usd(lastPrice(s))}.` });
     }
-    if (role === "looker" && on) out.push({ key: key("open"), catchUp: true, text: now - s.openedAt < 300 ? `${s.stall} just opened: ${bunches(s.count)} at ${s.place}. ${s.what}. Everyone pays the final price, ${usd(s.from)} at most.` : state(s, now), notify: `Last Bunch: ${s.stall} has ${bunches(s.count)}, from ${usd(s.from)}.` });
+    if (role === "looker" && on && tell && now >= tell.at) out.push({ key: `${key("low")}-${tell.at}`, catchUp: true, text: `It’s ${usd(priceNow(s, now))} now. ${left(s)} left.` });
+    else if (role === "looker" && on) out.push({ key: key("open"), catchUp: true, text: now - s.openedAt < 300 ? `${s.stall} just opened: ${bunches(s.count)} at ${s.place}. ${s.what}. Everyone pays the final price, ${usd(s.from)} at most.` : state(s, now), notify: `Last Bunch: ${s.stall} has ${bunches(s.count)}, from ${usd(s.from)}.` });
     return out;
   }
 
@@ -101,7 +108,7 @@ export function makeScript(kept: Kept): Script {
     if (!name) return { say: "Type it with your name: yes Nora" };
     const price = priceNow(s, c.now());
     return { call: yesCall(c, s.id, price, name), tells: `in-${s.id}`,
-      review: `Pay ${usd(price)} now for one bunch at ${s.stall}, as ${name}? Everyone pays the final price, never more than this. Pick up by ${clock(s.collectBy)}, or it’s still paid.`,
+      review: `Pay ${usd(price)} for one bunch at ${s.stall}, as ${name}? Everyone pays the final price, never more than this. Pick up at ${s.place} by ${clock(s.collectBy)}, or it’s still paid.`,
       done: `You’re in at ${usd(price)}. I’ll say when it stops.` };
   };
 
@@ -122,7 +129,9 @@ export function makeScript(kept: Kept): Script {
       const price = /^\s*\$?\s*\d+(\.\d{1,2})?\s*$/.test(text) ? parseCash(text) : null;
       if (open && price !== null && price > 0n) {
         const at = reaches(open.sale, price);
-        return { say: at === null ? `It doesn’t go under ${usd(open.sale.floor)}.` : at <= now ? state(open.sale, now) : `${usd(price)} comes at ${clock(at)}, if any are left.` };
+        const tell = at !== null && at > now && open.role === "looker";
+        if (tell) await kept.tell(open.sale, price, at);
+        return { say: at === null ? `It doesn’t go under ${usd(open.sale.floor)}.` : at <= now ? state(open.sale, now) : `${usd(price)} comes at ${clock(at)}, if any are left.${tell ? " I’ll tell you." : ""}` };
       }
       return { say: found[0] && (open || found[0].role !== "looker") ? state((open ?? found[0]).sale, now) : "Nothing is selling now. Scan a stall’s sign.", menu: true };
     },
@@ -134,9 +143,9 @@ export function makeScript(kept: Kept): Script {
     switch (what) {
       case "yes": return review(c, me, s);
       case "have": return { call: collectCall(s.id), review: `You have the flowers? ${s.stall} gets ${usd(lastPrice(s))}${mine && back(s, mine) > 0n ? ` and ${usd(back(s, mine))} comes back to you` : ""}. It can’t be undone.`,
-        done: "Enjoy them. I’ll say when they open again." };
+        done: "I’ll say when they open again." };
       case "nobody": return now < s.handedAt + THERE ? { say: `Someone was served at ${clock(s.handedAt)}. Ask again after ${clock(s.handedAt + THERE)}.` } : { call: nobodyCall(s.id), review: `Take back all ${usd(mine?.paid ?? 0n)}? You can’t buy from ${s.stall} again.`, done: "It’s back with you." };
-      case "hand": return { call: byHandCall(s.id), review: `One bunch sold in person? That leaves ${left(s) - 1}${left(s) === 1 ? `, and the price stops at ${usd(priceNow(s, now))}` : ""}.`, done: `Done. ${left(s) - 1} left.` };
+      case "hand": return { call: byHandCall(s.id), review: `Sold one in person? That leaves ${left(s) - 1}${left(s) === 1 ? `, and the price stops at ${usd(priceNow(s, now))}` : ""}.`, done: `Done. ${left(s) - 1} left.` };
       case "settle": return { call: settleCall(s.id), review: s.off ? "Send everyone’s money back?" : unclaimed(s), done: "Done." };
       case "who": return { say: s.yeses.length ? s.yeses.map((y) => `${y.name}, ${usd(y.paid)}`).join("\n") : "Nobody yet." };
       default: return { say: state(s, now) };

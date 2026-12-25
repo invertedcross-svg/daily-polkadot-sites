@@ -4,12 +4,13 @@
 // Run: npm run chat-sample -- <file>     (the checks write .quality/chat-transcript.md)
 import { collectCall, openCall } from "../chain/market.ts";
 import { localStore } from "../chain/host.ts";
+import { formatCash } from "../domain/cash.ts";
 import { NEXT_WEEK, ONE, PEOPLE, REST, sample, saturday, type Stage } from "../demo/sample.ts";
 import { openStage } from "../demo/scenario.ts";
 import { clock, useZone } from "../domain/words.ts";
 import { Bot } from "./bot.ts";
 import { Log } from "./log.ts";
-import { HOME, makeScript, type Follow } from "./script.ts";
+import { HOME, makeScript, type Follow, type Tells } from "./script.ts";
 
 useZone("America/Los_Angeles");
 const lines: string[] = [];
@@ -17,8 +18,9 @@ const lines: string[] = [];
 async function phone(stage: Stage, me: string, who: string, follow: Follow[] = []) {
   const contract = openStage(sample, stage, 0).contract.as(me);
   const store = localStore(null);
+  const tells: Tells = {};
   const bot = new Bot({
-    script: makeScript({ follow: async () => follow, name: async () => who }), store, log: new Log(), memoryKey: "chat",
+    script: makeScript({ follow: async () => follow, name: async () => who, tells: async () => tells, tell: async (s, price, at) => { tells[s.id] = { price: formatCash(price), at }; } }), store, log: new Log(), memoryKey: "chat",
     contract: async () => contract, canSign: () => true, registerRoom: async () => "room", openPage: async () => { lines.push("  (the page opens)"); },
     post: async (_room, text, options) => { lines.push(`${HOME.name}: ${text}`); if (options.length) lines.push(`  buttons: ${options.map((o) => o.title).join(" | ")}`); },
     notify: async (text) => { lines.push(`  (notification: ${text})`); },
@@ -33,9 +35,10 @@ async function play(): Promise<void> {
   lines.push("## Nora’s phone", "", "(Nora once asked the page to say when Halloran Flowers opens again. It is 1:26 pm.)");
   const n = await phone("start", PEOPLE.nora, "Nora", [{ grower: PEOPLE.wren, stall: "Halloran Flowers", after: 0 }]);
   await n.bot.tick();
-  await n.say("6");
-  await n.say("$6");
-  await n.say("Take a bunch, $8.00");
+  await n.say("7.50");
+  await n.at(ONE + 27 * 60 + 5);
+  await n.bot.tick();
+  await n.say("Take a bunch, $7.50");
   await n.say("2");
   await n.say("1");
   await n.say("1");

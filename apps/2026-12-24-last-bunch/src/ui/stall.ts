@@ -224,7 +224,7 @@ export class Stall {
         ? h("button", { class: "chip on", type: "button", "data-key": "tell", onclick: () => void this.w.forget(s) }, `Telling you at $${bareText(seen.tell.price)}, ${clock(seen.tell.at)}`)
         : nextFall(s, now) ? quiet("tell", "Tell me when", () => this.tell()) : null] : []);
     if (part === "in" || (part === "collect" && now <= s.collectBy)) {
-      parts.push(part === "in" ? line(`Pick up by ${by}. Last Bunch will message you when the price stops.`) : line(back(s, mine!) > 0n ? `The price stopped at ${usd(lastPrice(s))}. Your ${usd(back(s, mine!))} comes back when you collect, by ${by}.` : `You set the price for everybody. Pick up by ${by}.`),
+      parts.push(part === "in" ? line(`Pick up at ${s.place} by ${by}. The chat will say when the price stops.`) : line(back(s, mine!) > 0n ? `The price stopped at ${usd(lastPrice(s))}. Your ${usd(back(s, mine!))} comes back when you collect, by ${by}.` : `You set the price for everybody. Pick up by ${by}.`),
         h("fieldset", { class: "walk" }, h("legend", null, "Tell the stall how far you are"),
           WALKS.map((m) => h("button", { class: `chip${m === said ? " on" : ""}`, type: "button", "data-key": `walk-${m}`, "aria-pressed": String(m === said), onclick: () => void this.w.walk(m) }, `${m} min`))));
     }

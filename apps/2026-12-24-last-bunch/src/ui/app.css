@@ -24,7 +24,8 @@ h2 { font: 700 var(--size-text)/1.2 var(--big); text-wrap: balance; }
 .held, .held body { overflow: hidden; }
 .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
 .tag { padding: 0 8px; border-radius: var(--round); background: var(--paperwhite); font-weight: 600; }
-h1, h2, .slab, .said, .now b { word-spacing: 0.08em; }
+h1, h2, .slab, .said, .now b, .tag, .quiet, .chip, .field, .walk legend, .shoulder { word-spacing: 0.08em; }
+.field input { word-spacing: 0; }
 
 .tally { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
 .count { flex: 1 1 auto; font: 700 var(--size-count)/0.95 var(--big); letter-spacing: -0.02em; }
@@ -167,9 +168,9 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
   .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"], [data-fresh]) .under { grid-column: 1; grid-row: 2 / -1; align-self: start; margin: calc(var(--sy) + 126px) 0 0 calc(var(--sx) - var(--edge)); }
   .stall[data-part="looking"] .under { margin-top: calc(var(--sy) + 200px); }
   /* and the flowers get the room beside it, four and three in turn */
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .bunches[data-size="7"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .bunches[data-size="7"] li { grid-column: span 2; }
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .bunches[data-size="7"] li:nth-child(7n + 5) { grid-column: 2 / span 2; }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"], [data-fresh]) .bunches[data-size="7"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"], [data-fresh]) .bunches[data-size="7"] li { grid-column: span 2; }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="collect"], [data-part="missed"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"], [data-fresh]) .bunches[data-size="7"] li:nth-child(7n + 5) { grid-column: 2 / span 2; }
   .under > .sample { margin-top: 0; padding-top: 0; }
   /* what follows a button as wide as the number stands under it, and the flowers keep the right */
   .stall:is([data-part="collect"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) { grid-template-rows: auto auto 1fr; }

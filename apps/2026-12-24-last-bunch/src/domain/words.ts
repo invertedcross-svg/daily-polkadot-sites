@@ -24,6 +24,8 @@ export const weekday = (at: number) => new Intl.DateTimeFormat("en-US", { weekda
 export const date = (at: number) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: zone }).format(new Date(at * 1000));
 /** "0:22", "12:05" */
 export const countdown = (seconds: number) => `${Math.floor(Math.max(0, seconds) / 60)}:${String(Math.max(0, seconds) % 60).padStart(2, "0")}`;
+/** What the phone says at the minute someone asked for, set by the page or the chat. */
+export const lowNote = (stall: string, price: bigint) => `Last Bunch: ${stall} is at ${usd(price)} now, if any are left.`;
 export const bunches = (n: number) => `${n} ${n === 1 ? "bunch" : "bunches"}`;
 
 /** What went wrong and what to do next. */

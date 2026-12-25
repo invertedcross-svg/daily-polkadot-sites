@@ -8,7 +8,7 @@
 
 import { getChatManager } from "@parity/product-sdk-host";
 import { ADDRESS } from "../chain/contract.ts";
-import { connect, hostInfo, notify, openLink, openStore, timeout } from "../chain/host.ts";
+import { cancelNotification, connect, hostInfo, notify, openLink, openStore, timeout } from "../chain/host.ts";
 import { PaseoContract } from "../chain/paseo.ts";
 import type { Hex } from "../chain/ports.ts";
 import { SWITCHES } from "../chain/switches.ts";
@@ -16,7 +16,9 @@ import { APP_URL } from "../site.ts";
 import { Bot } from "./bot.ts";
 import { CARD_TYPE, drawCards, encodeCard, type ChatManager } from "./card.ts";
 import { Log } from "./log.ts";
-import { HOME, homeWords, makeScript, type Follow } from "./script.ts";
+import { formatCash } from "../domain/cash.ts";
+import { lowNote } from "../domain/words.ts";
+import { HOME, homeWords, makeScript, type Follow, type Tells } from "./script.ts";
 import { listLine, typedMessage, withOptions, type Option } from "./text.ts";
 
 declare const __ROOM_ICON__: Hex | ""; // build-worker.mjs: icon.png as hex
@@ -36,12 +38,12 @@ async function registerRoom(chat: ChatManager, log: Log, source: string, name: s
   const ask = async (icon?: Hex) => {
     // Android refuses any config but this one.
     const request = { roomIdSource: source, name, icon: icon && { tag: "Inline" as const, value: icon }, config: { productSource: false, reactionDetails: false } };
-    const { roomId } = await within(chat.registerRoom(request), 12_000, "the room request");
-    if (!roomId) throw new Error("an empty room id");
+    const { roomId } = await within(chat.registerRoom(request), 12_000, "rooms");
+    if (!roomId) throw new Error("no room id");
     return roomId;
   };
   if (SWITCHES.roomIcon && __ROOM_ICON__) {
-    try { return await ask(__ROOM_ICON__); } catch (e) { log.note("room icon", e); }
+    try { return await ask(__ROOM_ICON__); } catch (e) { log.note("icon", e); }
   }
   return ask(); // proven: a room with no icon
 }
@@ -55,16 +57,24 @@ async function main() {
   const script = makeScript({
     follow: async () => { const f = await store.get<Follow[]>("follow"); return Array.isArray(f) ? f.filter((x) => typeof x?.grower === "string" && typeof x.after === "number") : []; },
     name: async () => { const n = await store.get<unknown>("name"); return typeof n === "string" ? n : ""; },
+    tells: async () => { const t = await store.get<Tells>("tells"); return t && typeof t === "object" ? t : {}; },
+    tell: async (s, price, at) => {
+      const tells = (await store.get<Record<string, { note?: number | null }>>("tells")) ?? {};
+      const old = tells[s.id]?.note;
+      if (old) await cancelNotification(old);
+      const note = await notify(lowNote(s.stall, price), `${APP_URL}#sale=${s.id}`, at);
+      await store.set("tells", { ...tells, [s.id]: { price: formatCash(price), at, note } });
+    },
   });
 
   const sendText = async (roomId: string, text: string) => {
-    await within(chat.sendMessage(roomId, { tag: "Text", value: { text } }, { alt: listLine(text) }), 10_000, "a message");
+    await within(chat.sendMessage(roomId, { tag: "Text", value: { text } }, { alt: listLine(text) }), 10_000, "chat");
   };
   const post = async (roomId: string, text: string, options: readonly Option[]) => {
     if (SWITCHES.cardButtons && options.length > 0) {
       try {
         const payload = encodeCard({ room: roomId, text, options: [...options] });
-        await within(chat.sendMessage(roomId, { tag: "Custom", value: { messageType: CARD_TYPE, payload } }, { alt: listLine(text) }), 10_000, "a card");
+        await within(chat.sendMessage(roomId, { tag: "Custom", value: { messageType: CARD_TYPE, payload } }, { alt: listLine(text) }), 10_000, "card");
         return;
       } catch (e) { log.note("card", e); }
     }
@@ -91,7 +101,7 @@ async function main() {
 
   // dot.li runs the worker in a browser with no chat. Stay silent there: a notification would open a
   // permission prompt over the page.
-  try { home = await registerRoom(chat, log, HOME.source, HOME.name); } catch (e) { log.note("home room", e); }
+  try { home = await registerRoom(chat, log, HOME.source, HOME.name); } catch (e) { log.note("home", e); }
   if (home) {
     await store.set("home-room", home);
     const build = await store.get<string>("build");

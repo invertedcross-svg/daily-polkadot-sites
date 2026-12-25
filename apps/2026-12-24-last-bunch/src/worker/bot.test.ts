@@ -9,20 +9,20 @@ import { openStage } from "../demo/scenario.ts";
 import { yesOf } from "../domain/sale.ts";
 import { Bot, loadMemory, type Deps } from "./bot.ts";
 import { Log } from "./log.ts";
-import { HOME, makeScript, type Follow } from "./script.ts";
+import { HOME, makeScript, type Follow, type Tells } from "./script.ts";
 
 const ROOM = "room-1";
 const { nora: NORA, wren: WREN } = PEOPLE;
 const FOLLOW: Follow[] = [{ grower: WREN, stall: "Halloran Flowers", after: 0 }];
 
-function phone(stage: Stage, over: Partial<Deps> = {}, name = "Nora", follow = FOLLOW) {
+function phone(stage: Stage, over: Partial<Deps> = {}, name = "Nora", follow = FOLLOW, tells: Tells = {}) {
   const contract = openStage(sample, stage, 0).contract;
   const store = over.store ?? localStore(null);
   const said: { text: string; options: string[] }[] = [];
   const notes: string[] = [];
   const opened: string[] = [];
   const log = new Log();
-  const script = makeScript({ follow: async () => follow, name: async () => name });
+  const script = makeScript({ follow: async () => follow, name: async () => name, tells: async () => tells, tell: async (s, price, at) => { tells[s.id] = { price: String(price), at }; } });
   const make = async () => {
     const bot = new Bot({
       script, store, log, memoryKey: "chat", contract: async () => contract, canSign: () => true,
@@ -69,7 +69,7 @@ test("a yes is reviewed, then sent only after a yes to the review", async () => 
   assert.deepEqual(p.last()?.options, ["yes:1", "low:1"]);
   await bot.onText(ROOM, "take one at $8.00");
   assert.deepEqual(p.last()?.options, ["confirm:yes", "confirm:no"]);
-  assert.match(p.last()?.text ?? "", /Pay \$8\.00 now/);
+  assert.match(p.last()?.text ?? "", /Pay \$8\.00 for/);
   assert.equal(await p.paid(), null);
   await bot.onText(ROOM, "1");
   assert.equal(await p.paid(), 8_000_000n);
@@ -162,6 +162,30 @@ test("a typed price is answered with its minute", async () => {
   assert.match(p.last()?.text ?? "", /\$6\.00 comes at/);
   await bot.onText(ROOM, "$3");
   assert.match(p.last()?.text ?? "", /doesn’t go under \$4\.00/);
+});
+
+test("a price asked for is told once, at its minute, with the button to take it", async () => {
+  const p = phone("start");
+  const bot = await p.make();
+  await bot.tick();
+  await bot.onText(ROOM, "7.50");
+  assert.match(p.last()?.text ?? "", /I’ll tell you/);
+  p.contract.clock = ONE + 27 * 60 + 1;
+  await bot.tick();
+  assert.equal(p.last()?.text, "It’s $7.50 now. 5 left.");
+  assert.ok(p.last()?.options.includes("yes:1"));
+  const n = p.said.length;
+  await bot.tick();
+  assert.equal(p.said.length, n);
+});
+
+test("a price asked for on the page brings the stall into the chat, followed or not", async () => {
+  const p = phone("start", {}, "Nora", [], { 1: { price: "7.50", at: ONE + 27 * 60 } });
+  const bot = await p.make();
+  await bot.tick();
+  p.contract.clock = ONE + 27 * 60 + 1;
+  await bot.tick();
+  assert.ok(p.texts().includes("It’s $7.50 now. 5 left."));
 });
 
 test("a no, or another message, closes the question", async () => {

@@ -11,7 +11,7 @@ import { ONE, PEOPLE, REST, sample, type Stage } from "../demo/sample.ts";
 import { openStage } from "../demo/scenario.ts";
 import { formatCash } from "../domain/cash.ts";
 import { running, type Sale } from "../domain/sale.ts";
-import { usd, useZone } from "../domain/words.ts";
+import { lowNote, useZone } from "../domain/words.ts";
 import { APP_URL } from "../site.ts";
 import type { App } from "../state/app.ts";
 import { createStore } from "../state/store.ts";
@@ -201,7 +201,7 @@ export class World {
     const kv = await this.kv();
     const tells = (await kv.get<Record<string, Tell>>("tells")) ?? {};
     const old = tells[s.id];
-    const note = this.demo ? null : await notify(`Last Bunch: ${s.stall} is at ${usd(price)} now, if any are left.`, `${APP_URL}#sale=${s.id}`, at);
+    const note = this.demo ? null : await notify(lowNote(s.stall, price), `${APP_URL}#sale=${s.id}`, at);
     if (!this.demo && note === null) return false;
     if (old?.note) await cancelNotification(old.note);
     await kv.set("tells", { ...tells, [s.id]: { price: formatCash(price), at, note } });
