@@ -4,7 +4,7 @@
 import type { Call } from "../chain/ports.ts";
 import { trouble } from "../domain/words.ts";
 import { canRetry, underway, type Tx } from "../state/tx.ts";
-import { fill, h } from "./h.ts";
+import { fill, h, refill } from "./h.ts";
 
 export interface Ask {
   /** Names the state for the history and the screenshots. */
@@ -95,13 +95,13 @@ export class Sheet {
       done?.();
       return;
     }
-    fill(this.rows, ask.rows().flatMap(([k, v]) => [h("dt", null, k), h("dd", null, v)]));
+    refill(this.rows, ask.rows().flatMap(([k, v]) => [h("dt", null, k), h("dd", null, v)]));
     const tone = ask.tone ?? "coral";
     const no = h("button", { class: "quiet", type: "button", "data-key": "no", onclick: () => this.dismiss() }, "Not now");
-    if (!ask.button) { fill(this.foot, no); return; }
+    if (!ask.button) { refill(this.foot, no); return; }
     if (s.phase === "failed") {
       const again = canRetry(s);
-      fill(this.foot,
+      refill(this.foot,
         h("p", { class: "trouble", role: "alert" }, trouble(s.failure, s.sent)),
         h("button", { class: "slab ink", type: "button", "data-key": "go", onclick: () => {
           if (!again) { this.dismiss(); return; } // the screen reads the contract again when the sheet goes
@@ -112,7 +112,7 @@ export class Sheet {
       return;
     }
     const wait = { permission: "Let the app send it", approval: "Approve it in the app", sending: "Sending", checking: "Checking", idle: "", review: "" }[s.phase];
-    fill(this.foot, wait && s.phase !== "checking"
+    refill(this.foot, wait && s.phase !== "checking"
       ? h("button", { class: "slab", type: "button", disabled: true }, wait)
       : [h("button", { class: `slab ${tone}`, type: "button", "data-key": "go", disabled: s.phase !== "review", onclick: () => void this.tx.confirm() }, ask.button()), no]);
   }

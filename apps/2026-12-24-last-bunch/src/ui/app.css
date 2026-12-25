@@ -48,7 +48,7 @@ button.number:focus-visible { outline-offset: -6px; }
 .shoulder { position: absolute; pointer-events: none; left: var(--sx, 55%); top: calc(var(--sy, 45%)); width: var(--sw, 40%); padding: 0 14px 0 4px; font: 600 var(--size-text)/1.2 var(--text); text-wrap: balance; }
 .home .shoulder { top: 34px; font: 700 var(--size-head)/1.1 var(--big); letter-spacing: -0.01em; }
 
-.hand { position: absolute; right: 4%; bottom: -4%; height: 58%; transform: rotate(16deg); pointer-events: none; }
+.hand { position: absolute; right: 9%; bottom: 3%; height: 42%; transform: rotate(16deg); pointer-events: none; }
 
 .slab { display: grid; place-items: center; min-height: 60px; padding: 10px 18px; border-radius: var(--round); font: 700 var(--size-head)/1.1 var(--big); letter-spacing: -0.01em; text-align: center; text-wrap: balance; width: 100%; transition: transform var(--settle) var(--spring); }
 .price .slab { width: calc(100% - 2 * var(--edge)); margin: 0 var(--edge); }
@@ -136,6 +136,10 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
   .stall > :not(.price) { grid-column: 2; }
   .stall .bunches[data-size="7"] { --across: 5; }
   .stall .price .slab { margin-right: 0; width: calc(100% - var(--edge)); }
+  .stall[data-part="sold"] .price { grid-row: 1 / 3; }
+  .stall[data-part="sold"] .under { grid-column: 1; grid-row: 3; }
+  .stall[data-part="sold"] .people ul { columns: 2; column-gap: 40px; }
+  .stall[data-part="sold"] .people li { break-inside: avoid; }
   .stall .line:only-child, .lost > * { grid-column: 1; }
   .sheet { margin: auto; border-radius: var(--round); padding: 28px; width: 500px; }
   .sign .code { align-self: start; grid-column: 1; grid-row: 1 / span 4; width: min(100%, calc(100dvh - 120px)); justify-self: start; }

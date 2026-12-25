@@ -24,6 +24,16 @@ function put(el: Element, children: readonly Child[]): void {
   }
 }
 
+/**
+ * fill(), but only when what would show is different. The clock ticks every second, and a button that
+ * is swapped between the press and the release never hears the tap.
+ */
+export function refill(el: Element, ...children: Child[]): void {
+  const next = h("div", null, ...children);
+  if (next.innerHTML === el.innerHTML) return;
+  fill(el, ...next.childNodes);
+}
+
 /** Swaps an element's children, and gives the focus back to the control with the same data-key. */
 export function fill(el: Element, ...children: Child[]): void {
   const held = el.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.key : undefined;

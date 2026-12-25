@@ -3,7 +3,7 @@
 import { left, priceNow, running, yesOf, type Sale } from "../domain/sale.ts";
 import { clock, usd } from "../domain/words.ts";
 import { Clay } from "./clay.ts";
-import { fill, h } from "./h.ts";
+import { fill, h, refill } from "./h.ts";
 import { partOf } from "./stall.ts";
 import type { Seen, World } from "./world.ts";
 
@@ -18,6 +18,7 @@ export class Home {
   constructor(w: World, visit: (id: number) => void, open: () => void) {
     this.w = w;
     this.visit = visit;
+    this.clay.foot = 0.52;
     this.slab = h("button", { class: "slab coral", type: "button", "data-key": "act", onclick: open }, "Open your stall");
     this.clay.onPlace = ({ x, w: width }) => { this.head.style.setProperty("--sx", `${x}px`); this.head.style.setProperty("--sw", `${width}px`); };
     this.el.append(
@@ -35,10 +36,10 @@ export class Home {
     fill(this.head, n === 1 ? "stall selling now" : "stalls selling now");
     this.el.dataset.part = n ? "some" : "none";
     this.slab.className = `slab ${n ? "paper" : "coral"}`;
-    fill(this.lists,
+    refill(this.lists,
       yours.length ? this.list("Yours", yours, seen.me) : null,
       others.length ? this.list("Selling now", others, seen.me) : null,
-      n === 0 ? h("p", { class: "line" }, "Growers put what’s left here at a price that keeps falling. Say yes when it’s right. Everyone pays the last price.") : null,
+      n === 0 ? h("p", { class: "line" }, "Growers put what’s left here at a falling price. Everyone who says yes pays the last one.") : null,
       this.slab, this.w.stage ? h("p", { class: "sample" }, "Sample.") : null);
     await this.clay.show({ text: String(n), height: 0.5, tint: "coral" });
   }

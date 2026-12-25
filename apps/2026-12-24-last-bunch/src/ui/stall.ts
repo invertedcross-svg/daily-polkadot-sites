@@ -7,7 +7,7 @@ import { back, canSettle, lastPrice, left, nextFall, priceAt, priceNow, running,
 import { bunches, clock, countdown, usd } from "../domain/words.ts";
 import { Bunches } from "./bunches.ts";
 import { Clay, type Figure } from "./clay.ts";
-import { fill, h, still } from "./h.ts";
+import { fill, h, refill, still } from "./h.ts";
 import type { Ask } from "./sheet.ts";
 import type { Seen, World } from "./world.ts";
 
@@ -50,7 +50,7 @@ export class Stall {
   private price = h("div", { class: "price" });
   private shoulder = h("p", { class: "shoulder" });
   private under = h("div", { class: "under" });
-  private sig = { price: "", under: "" };
+  private sig = { price: "" };
   private last: { id: number; part: Part; figure: string } | null = null;
   private name0 = "";
 
@@ -143,6 +143,7 @@ export class Stall {
         : { class: "number" }, this.clay.el, slabEl);
       fill(this.price, box, this.shoulder, part === "has" ? h("img", { class: "hand", src: "./clay/bunch.webp", alt: `A bunch of ${s.what.toLowerCase()}` }) : null);
     }
+    this.clay.foot = act || label ? 0.34 : 0.52;
     const slabNow = this.price.querySelector(".slab");
     const text = act?.[0] ?? label;
     if (slabNow && text && slabNow.textContent !== text) slabNow.textContent = text;
@@ -194,7 +195,7 @@ export class Stall {
       part === "selling" ? quiet("sign", "Show the sign", () => this.go.sign(s)) : null,
       (part === "selling" || part === "sold") && s.collected === 0 && now <= s.collectBy ? quiet("off", "Call it off", () => this.callOff()) : null));
     if (this.w.stage) parts.push(this.sampleBar(part));
-    fill(this.under, parts);
+    refill(this.under, parts);
   }
 
   private followChip(s: Sale, seen: Seen): HTMLElement {
