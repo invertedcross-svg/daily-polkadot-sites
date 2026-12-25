@@ -8,3 +8,6 @@
 First screen, round 2 (b9d5fea): total 24, rework. Purpose 3: the rule about the final price was hard to follow, the unit was not named, and 8 00 beside a countdown read as a time. Changed: a clay dollar sign, "Take a bunch at $8.00", "Everyone pays the final price: $8.00 or less.", "Tell me when lower" beside the clock, no two pieces with the same thumbprint.
 Reader 2 (b9d5fea): 92 unneeded, unsure on 9 screens. Changed: the sample links, the yes sheet's rows, the refund link, the grower's lists and totals, home says what it is.
 Walk of preview 2 at 500 px: skipping ahead after watching the sample for a minute left one bunch unsold (the script skipped buyers whose time had passed). Fixed; also the shadow's cut edges, the lit walking time, and the screen now returns to its top when its news changes.
+
+First screen, round 3 (722f545): total 24, rework, composition 3. Three rounds are used. Changed anyway: the clay sinks as the time runs out, the promise stands right above the button, the dollar sign inside the margin, fainter thumbprints, the stall's name across the top on a wide screen.
+Walk of preview 3 at 500 px: after opening a stall the empty form came back, because the browser's step back landed after the move to the new stall. Fixed in src/start.ts, and a state "opened" now photographs it. Closing times are on five-minute marks.

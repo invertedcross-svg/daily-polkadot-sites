@@ -13,6 +13,8 @@ import type { World } from "./world.ts";
 const HALF = UNIT / 2n;
 const CLOSES = [30, 45, 60, 90] as const;
 const TO_COLLECT = 30 * 60;
+/** A stall closes on a five-minute mark, as a person would write it on a sign. */
+const ends = (now: number, minutes: number) => Math.ceil((now + minutes * 60) / 300) * 300;
 
 export class Opening {
   readonly el = h("main", { class: "stall opening" });
@@ -38,7 +40,7 @@ export class Opening {
   terms(): Terms {
     const { stall, what, count, from, floor, minutes } = this.a;
     const now = this.w.now();
-    return { stall: stall.trim(), what: what.trim(), count, from, floor, ...fallFor(from, floor, minutes), closesAt: now + minutes * 60, collectBy: now + minutes * 60 + TO_COLLECT };
+    return { stall: stall.trim(), what: what.trim(), count, from, floor, ...fallFor(from, floor, minutes), closesAt: ends(now, minutes), collectBy: ends(now, minutes) + TO_COLLECT };
   }
 
   private change(next: Partial<typeof this.a>, drop = false): void {
@@ -84,7 +86,7 @@ export class Opening {
         this.field("what", "In a bunch", "Paperwhites and eucalyptus", WHAT_BYTES),
         h("div", { class: "field" }, h("span", null, `Never under ${usd(a.floor)}`),
           h("div", { class: "nudges" }, nudge("floor-down", "Lowest price 50 cents lower", "−", a.floor <= HALF, () => this.change({ floor: a.floor - HALF })), nudge("floor-up", "Lowest price 50 cents higher", "+", a.floor + HALF > a.from, () => this.change({ floor: a.floor + HALF })))),
-        h("fieldset", { class: "walk" }, h("legend", null, "Sell until"), CLOSES.map((m) => h("button", { class: `chip${m === a.minutes ? " on" : ""}`, type: "button", "data-key": `m-${m}`, "aria-pressed": String(m === a.minutes), onclick: () => this.change({ minutes: m }) }, clock(this.w.now() + m * 60)))),
+        h("fieldset", { class: "walk" }, h("legend", null, "Sell until"), CLOSES.map((m) => h("button", { class: `chip${m === a.minutes ? " on" : ""}`, type: "button", "data-key": `m-${m}`, "aria-pressed": String(m === a.minutes), onclick: () => this.change({ minutes: m }) }, clock(ends(this.w.now(), m))))),
         h("p", { class: "line" }, a.from === a.floor ? "The price won’t fall." : `Falls ${step(t.step)} every 3 minutes. Down to ${usd(a.floor)} at ${clock(this.w.now() + lowest)}.`)));
     this.clay.onPlace = ({ x, y, w }) => { const p = this.el.querySelector<HTMLElement>(".price"); for (const [k, v] of [["--sx", x], ["--sy", y], ["--sw", w]] as const) p?.style.setProperty(k, `${v}px`); };
     this.clay.foot = 0.34;

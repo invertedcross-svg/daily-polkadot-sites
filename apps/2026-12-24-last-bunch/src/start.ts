@@ -38,13 +38,21 @@ async function run(app: App, root: HTMLElement): Promise<void> {
   let screen: { update?: () => Promise<void> | void; tick?: () => void } = {};
   const same = (a: Place, b: Place) => JSON.stringify(a) === JSON.stringify(b);
 
-  const go = (to: Place, replace = false) => {
+  // history.back() lands a moment later. Whatever comes next waits for it, or its popstate would undo the move.
+  let landing: Promise<void> | null = null, landed: () => void = () => undefined;
+  const stepBack = () => { landing = new Promise((done) => { landed = () => { landing = null; done(); }; }); setTimeout(landed, 1000); history.back(); };
+
+  const go = (to: Place, replace = false): void => {
+    if (landing) { void landing.then(() => go(to, replace)); return; }
     if (same(to, where) && root.firstChild) { void w.read(); return; }
     if (replace) history.replaceState(to, ""); else history.pushState(to, "");
     show(to);
   };
   const ways = {
-    ask: (a: Ask) => { history.pushState({ ...where, sheet: a.name }, ""); sheet.open(a); },
+    ask: (a: Ask): void => {
+      if (landing) { void landing.then(() => ways.ask(a)); return; }
+      history.pushState({ ...where, sheet: a.name }, ""); sheet.open(a);
+    },
     home: () => go({ at: "home" }),
     openLike: (s: Sale) => { like = s; go({ at: "open" }); },
     sign: (s: Sale) => go({ at: "sign", id: s.id }),
@@ -55,13 +63,14 @@ async function run(app: App, root: HTMLElement): Promise<void> {
   sheet.onClose = () => {
     sheet.shut();
     void w.read();
-    if ((history.state as { sheet?: string } | null)?.sheet) history.back();
+    if ((history.state as { sheet?: string } | null)?.sheet) stepBack();
   };
   addEventListener("popstate", (e) => {
     const to = (e.state as (Place & { sheet?: string }) | null) ?? { at: "home" };
     if (sheet.ask) { sheet.shut(); void w.read(); }
     if (to.sheet) { history.back(); return; } // a sheet is not opened again from the history
     if (!same(strip(to), where)) show(strip(to));
+    landed();
   });
 
   function show(to: Place): void {

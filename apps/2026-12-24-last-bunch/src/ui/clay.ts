@@ -55,8 +55,8 @@ function lay(f: Figure): Row {
   if (cents) {
     // Without its sign, 8.00 beside a countdown reads as a time.
     const sign = f.tint === "leaf" ? "g-dollar" : "c-dollar", p = PIECES[sign];
-    glyphs.push({ key: sign, x: 0.05, y: tall - p.tall * DOLLAR - 0.02, size: DOLLAR });
-    x = p.adv * DOLLAR + 0.11;
+    glyphs.push({ key: sign, x: 0.13, y: tall - p.tall * DOLLAR - 0.02, size: DOLLAR });
+    x = p.adv * DOLLAR + 0.19;
   }
   for (const c of whole) { const p = PIECES[key(c)]; if (!p) continue; const at = { key: key(c), x, y: 0, size: 1 }; first ??= at; glyphs.push(at); x += p.adv + GAP; }
   const shoulder = x + 0.05;
@@ -78,6 +78,7 @@ function spring(t: number, ms: number): number {
   const s = Math.min(1, t / ms) * 4;
   return t >= ms ? 1 : 1 - Math.exp(-s) * (Math.cos(s * 1.117) + 0.895 * Math.sin(s * 1.117));
 }
+const SAG = 0.17;
 const FLATTEN = 120, RISE = 380, RELEASE = 420, PRESS = 80;
 
 export class Clay {
@@ -96,6 +97,16 @@ export class Clay {
   private place: { scale: number; x: number; line: number } = { scale: 1, x: 0, line: 0 };
   /** The canvas is as high as a number this tall needs, so the button stays put while the price falls. 0 for the number itself. */
   least = 0;
+  private slump = 0;
+  private sunk = 0;
+  /** 0 when the price is fresh, 1 when it is about to fall: the clay sinks under its own weight as the time runs out. */
+  set sag(v: number) {
+    const s = still() ? 0 : Math.round(Math.min(1, Math.max(0, v)) * 60) / 60;
+    if (s === this.slump) return;
+    if (s < this.slump) this.sunk = this.slump; // it falls from where it had sunk to
+    this.slump = s;
+    if (!this.frame && s > 0) this.paint();
+  }
   /** Room for the shadow under the number, in units: less when a button stands right below. */
   foot = 0.34;
   /** Called when the shoulder moves, so words can sit under the cents. px. */
@@ -191,6 +202,7 @@ export class Clay {
       tall = since < FLATTEN ? 1 - 0.86 * (since / FLATTEN) ** 2 : 0.14 + 0.86 * spring(since - FLATTEN, RISE);
       busy = true;
     }
+    tall *= 1 - SAG * (this.dropping ? this.sunk : this.slump);
     if (this.down) { tall *= 1 - 0.12 * Math.min(1, (t - this.pressed) / PRESS); busy ||= t - this.pressed < PRESS; }
     else if (t - this.released < RELEASE) { tall *= 0.88 + 0.12 * spring(t - this.released, RELEASE); busy = true; }
     const dpr = this.el.width / (this.el.clientWidth || 1);

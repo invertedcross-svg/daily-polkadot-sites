@@ -21,6 +21,7 @@
     { "name": "grower-end", "hash": "#demo=stall-end", "wait": 600 },
     { "name": "open-again", "hash": "#demo=again", "wait": 600 },
     { "name": "open-sheet", "hash": "#demo=again", "clicks": ["[data-key=act]"], "wait": 500 },
+    { "name": "opened", "hash": "#demo=again", "clicks": ["[data-key=act]", ".sheet [data-key=go]"], "wait": 1500 },
     { "name": "open-new", "hash": "#demo=empty", "clicks": ["[data-key=act]"], "wait": 700 },
     { "name": "home", "hash": "#demo=home", "wait": 600 },
     { "name": "home-empty", "hash": "#demo=empty", "wait": 600 },

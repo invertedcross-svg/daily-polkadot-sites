@@ -53,7 +53,7 @@ static float *DG[4];static float gx0,gy0,gs;
 static void grids(float x0,float y0,float x1,float y1){gx0=x0-.1f;gy0=y0-.1f;float w=fmaxf(x1-x0,y1-y0)+.2f;gs=w/(GR-1);for(int l=0;l<nl;l++){DG[l]=malloc(GR*GR*sizeof(float));for(int j=0;j<GR;j++)for(int i=0;i<GR;i++)DG[l][j*GR+i]=dlay(gx0+i*gs,gy0+j*gs,l);}}
 static float dg(float x,float y,int l){float a=cl((x-gx0)/gs,0,GR-1.001f),b=cl((y-gy0)/gs,0,GR-1.001f);int i=a,j=b;a-=i;b-=j;float*D=DG[l]+j*GR+i;return mixf(mixf(D[0],D[1],a),mixf(D[GR],D[GR+1],a),b);}
 static float smin(float a,float b,float k){float h=cl(.5f+.5f*(b-a)/k,0,1);return mixf(b,a,h)-k*h*(1-h);}
-static int MAT=0; static char MODE=0;
+static int OWN=0; /* your own thumb is pressed clear, the maker's are faint */ static int MAT=0; static char MODE=0;
 static float ellip(V p,V c,V r){V q=v((p.x-c.x)/r.x,(p.y-c.y)/r.y,(p.z-c.z)/r.z);float k=sqrtf(dot(q,q));return (k-1)*fminf(r.x,fminf(r.y,r.z));}
 static float caps(V p,V a,V b,float r0,float r1){V pa=v(p.x-a.x,p.y-a.y,p.z-a.z),ba=v(b.x-a.x,b.y-a.y,b.z-a.z);float h=cl(dot(pa,ba)/dot(ba,ba),0,1);V q=v(pa.x-ba.x*h,pa.y-ba.y*h,pa.z-ba.z*h);return sqrtf(dot(q,q))-mixf(r0,r1,h);}
 static float D1;static void mat(float d,int m){if(d<D1){D1=d;MAT=m;}}
@@ -76,7 +76,7 @@ static float map(V p){ if(MODE)return scene(p);
  float r=RW*(1+.10f*noise(v(x*2.7f+seed,y*2.7f,3)));
  float d=1e9; for(int l=0;l<nl;l++){float a=dg(x,y,l);float zz=(p.z-RZ*.62f-.012f*l)/RZ;float e=(sqrtf((a/r)*(a/r)+zz*zz)-1)*fminf(RW,RZ)*.86f;d=l?smin(d,e,.028f):e;}
  // thumb marks: shallow scoops with ridges
- for(int i=0;i<nt;i++){float dx=x-TX[i],dy=y-TY[i];float ca=cosf(TA[i]),sa=sinf(TA[i]);float u=(dx*ca+dy*sa)/TR[i],w2=(-dx*sa+dy*ca)/(TR[i]*1.3f);float rr=sqrtf(u*u+w2*w2);if(rr<1.7f){float in=1-sm(.0f,1.12f,rr);float q2=sqrtf(u*u*1.5f+(w2-.3f)*(w2-.3f)*.55f);float ridge=.0011f*sinf(62*q2+3.2f*noise(v(dx*14+i,dy*14,i))+1.2f*noise(v(dx*40,dy*40,i)))*(1-sm(.45f,.95f,rr))*sm(-1.f,.4f,noise(v(dx*16,dy*16,i+5))+.5f);float rim=.007f*expf(-(rr-1.05f)*(rr-1.05f)*40);d+=.27f*RZ*in+ridge-rim;}}
+ for(int i=0;i<nt;i++){float dx=x-TX[i],dy=y-TY[i];float ca=cosf(TA[i]),sa=sinf(TA[i]);float u=(dx*ca+dy*sa)/TR[i],w2=(-dx*sa+dy*ca)/(TR[i]*1.3f);float rr=sqrtf(u*u+w2*w2);if(rr<1.7f){float in=1-sm(.0f,1.12f,rr);float q2=sqrtf(u*u*1.5f+(w2-.3f)*(w2-.3f)*.55f);float ridge=OWN?.0011f*sinf(62*q2+3.2f*noise(v(dx*14+i,dy*14,i))+1.2f*noise(v(dx*40,dy*40,i))):.0007f*sinf(46*q2+5.5f*noise(v(dx*9+i,dy*9,i))+1.6f*noise(v(dx*34,dy*34,i)))*(1-sm(.45f,.95f,rr))*sm(-.6f,.7f,noise(v(dx*16,dy*16,i+5))+.5f);float rim=.0032f*expf(-(rr-1.05f)*(rr-1.05f)*40);d+=.2f*RZ*in+ridge-rim;}}
  d+=.0045f*noise(v(x*11,y*11,p.z*11))+.0017f*noise(v(x*34,y*34,p.z*34));
  return d;}
 static V nrm(V p){float e=.0022f;return norm(v(map(v(p.x+e,p.y,p.z))-map(v(p.x-e,p.y,p.z)),map(v(p.x,p.y+e,p.z))-map(v(p.x,p.y-e,p.z)),map(v(p.x,p.y,p.z+e))-map(v(p.x,p.y,p.z-e))));}
@@ -87,7 +87,7 @@ int main(int ac,char**av){char g=av[1][0];SQ=atof(av[2]);float cr=lin(atof(av[3]
  if(g=='f'||g=='b'){MODE=g;PW=g=='f'?1:1.24f;PH=g=='f'?1:1.9f;}else glyph(g);
  // squash: 1 is tall and round, 0 is pressed short, fat and flat
  float hy=mixf(.80f,1.25f,SQ),wx=mixf(1.20f,.90f,SQ);RW=mixf(.208f,.172f,SQ);RZ=mixf(.095f,.155f,SQ);
- if(g=='.'){hy=1;wx=1;RW*=1.12f;} if(g=='$'){hy=1.05f;wx=1;RW=.165f;RZ=.13f;} if(g=='m'){hy=wx=1;PH=.5f;RW=.25f;RZ=.085f;}
+ if(g=='.'){hy=1;wx=1;RW*=1.12f;} if(g=='$'){hy=1.05f;wx=1;RW=.165f;RZ=.13f;} if(g=='m'){OWN=1;hy=wx=1;PH=.5f;RW=.25f;RZ=.085f;}
  if(MODE)hy=wx=1; for(int i=0;i<n;i++){SX[i]*=wx;SY[i]*=hy;}PW*=wx;PH*=hy;
  srand(seed*31+g); int want=g=='.'||g=='m'?1:(int)mixf(3.6f,1.6f,SQ); if(!MODE)for(int i=0;i<want;i++){int k=(int)((i+.35f+.3f*(rand()/(float)RAND_MAX))*n/want);k=k%n;TX[nt]=SX[k];TY[nt]=SY[k];TR[nt]=RW*(.78f+.14f*(rand()/(float)RAND_MAX));TA[nt]=3.14f*(rand()/(float)RAND_MAX);nt++;}
  float pad=RW+.13f; float x0=-pad,x1=PW+pad+.06f,y0=-pad-.14f,y1=PH+pad; if(g=='b'){x1+=.16f;y0-=.12f;} if(g=='$'){y0-=.24f;y1+=.32f;}

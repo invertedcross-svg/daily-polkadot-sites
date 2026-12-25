@@ -50,6 +50,7 @@ export class Stall {
   private price = h("div", { class: "price" });
   private shoulder = h("p");
   private told = h("div");
+  private promise = h("p", { class: "promise" });
   private under = h("div", { class: "under" });
   private sig = { price: "" };
   private last: { id: number; part: Part; figure: string } | null = null;
@@ -150,7 +151,7 @@ export class Stall {
       canvas.onclick = live ? () => act?.[2]() : null;
       canvas.onpointerdown = live ? press(true) : null;
       canvas.onpointerup = canvas.onpointerleave = canvas.onpointercancel = live ? press(false) : null;
-      const box = h("div", { class: `number${live ? " live" : ""}` }, canvas, act
+      const box = h("div", { class: `number${live ? " live" : ""}` }, canvas, live ? this.promise : null, act
         ? h("button", { class: `slab ${act[1]}`, type: "button", "data-key": "act", onclick: act[2], ...thumb }, act[0])
         : label ? h("span", { class: "said" }, h("img", { src: "./clay/m.webp", alt: "" }), h("span", { class: "words" }, label)) : null);
       fill(this.price, box, h("div", { class: "shoulder" }, this.shoulder, this.told), part === "has" ? h("img", { class: "hand", src: "./clay/bunch.webp", alt: `A bunch of ${s.what.toLowerCase()}` }) : null);
@@ -171,6 +172,8 @@ export class Stall {
     if (!s) return;
     const now = this.w.now(), part = partOf(s, me, now), mine = yesOf(s, me);
     const next = nextFall(s, now);
+    this.clay.sag = next && (part === "looking" || part === "in" || part === "selling") ? 1 - (next.at - now) / s.every : 0;
+    this.promise.textContent = next ? "If it falls again, you pay less too." : "Everyone pays the final price.";
     const say = (text: string) => { if (this.shoulder.textContent !== text) this.shoulder.textContent = text; };
     if (this.last && (this.last.part !== part || (running(s, now) && this.last.figure !== this.figure(s, part, mine).text))) { void this.update(this.w.state.get()); return; }
     if (part === "looking" || part === "in" || part === "selling") say(next ? `Falls to ${usd(next.price)} in ${countdown(next.at - now)}` : `As low as it goes. Closes at ${clock(s.closesAt)}`);
@@ -190,9 +193,6 @@ export class Stall {
     const parts: (Node | null)[] = [];
     const quiet = (key: string, text: string, onclick: () => void) => h("button", { class: "quiet", type: "button", "data-key": key, onclick }, text);
     const line = (...text: (string | Node)[]) => h("p", { class: "line" }, ...text);
-    if (part === "looking") {
-      parts.push(line("Everyone pays the final price:", h("br"), `${usd(priceNow(s, now))} or less.`));
-    }
     refill(this.told, part === "looking" ? [seen.tell
         ? h("button", { class: "chip on", type: "button", "data-key": "tell", onclick: () => void this.w.forget(s) }, `Telling you at $${bareText(seen.tell.price)}, ${clock(seen.tell.at)}`)
         : nextFall(s, now) ? quiet("tell", "Tell me when lower", () => this.tell()) : null] : []);
