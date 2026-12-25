@@ -60,7 +60,9 @@ export class Home {
     this.shown = `${s.id} ${figure.text}`;
     this.price.firstElementChild?.setAttribute("aria-label", usd(priceNow(s, now)));
     this.tick();
-    await this.clay.show(figure, was.startsWith(`${s.id} `) && was !== this.shown && !still());
+    const drop = was.startsWith(`${s.id} `) && was !== this.shown && !still();
+    if (drop) { this.price.classList.add("falling"); setTimeout(() => this.price.classList.remove("falling"), 380); }
+    await this.clay.show(figure, drop);
   }
 
   /** The price falls here as it does at the stall. */

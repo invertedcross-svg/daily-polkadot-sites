@@ -50,7 +50,9 @@ h1, h2, .slab, .said, .now b, .tag, .quiet, .chip, .field, .walk legend, .should
 .number canvas { display: block; width: 100%; height: var(--high); mask-image: linear-gradient(transparent, #000 10px calc(100% - 16px), transparent); }
 .number.live canvas { cursor: pointer; touch-action: manipulation; }
 .price { position: relative; }
-.shoulder { position: absolute; pointer-events: none; left: var(--sx, 55%); top: calc(var(--sy, 45%)); width: var(--sw, 40%); padding: 0 14px 0 0; font: 600 var(--size-text)/1.2 var(--text); text-wrap: balance; }
+.shoulder { position: absolute; pointer-events: none; left: var(--sx, 55%); top: calc(var(--sy, 45%)); width: var(--sw, 40%); padding: 0 14px 0 0; font: 600 var(--size-text)/1.2 var(--text); text-wrap: balance; transition: opacity 160ms; }
+/* while the clay is flat its cents pass over these words, so they step aside */
+.falling .shoulder:not(.nudges) { opacity: 0; transition-duration: var(--press); }
 .shoulder .quiet { pointer-events: auto; min-height: 48px; }
 .shoulder .chip { pointer-events: auto; margin-top: 8px; text-align: left; }
 
@@ -150,7 +152,7 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
   .sheet[open] { animation: up var(--settle) var(--spring); }
   @keyframes up { from { transform: translateY(60%); } }
 }
-@media (prefers-reduced-motion: reduce) { .slab, .chip, .nudge { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .slab, .chip, .nudge, .shoulder { transition: none; } }
 
 /* ---------------------------------------------------------------- a wide table: the price takes two thirds */
 @media (min-width: 900px) {

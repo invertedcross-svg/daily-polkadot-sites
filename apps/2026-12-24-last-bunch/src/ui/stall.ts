@@ -103,10 +103,12 @@ export class Stall {
     this.drawPrice(s, part);
     this.drawUnder(s, part, mine, seen);
     if (performance.now() >= this.quietUntil) words();
+    const drop = () => { this.price.classList.add("falling"); setTimeout(() => this.price.classList.remove("falling"), 380); };
+    if (moved && !still()) drop();
     if (!was && part === "looking" && !still() && priceNow(s, now) < s.from) {
       // The one entrance: the price arrives by falling to where it is, from where it stood before.
       await this.clay.show(this.figure(s, part, mine, priceAt(s, now - s.every)));
-      setTimeout(() => { if (this.last?.figure === figure.text) void this.clay.show(figure, true); }, 260);
+      setTimeout(() => { if (this.last?.figure === figure.text) { drop(); void this.clay.show(figure, true); } }, 260);
     } else await this.clay.show(figure, moved);
     void this.clay.thumb(!!mine && (part === "in" || part === "collect"), was?.part === "looking");
     if (change && moved && !still()) setTimeout(() => void this.clay.change(change, true), 420);
