@@ -80,7 +80,7 @@ export const sample: Scenario<Market, Signal, Stage> = {
   stages: {
     /** Nora scans the sign. $8.00, five left, and the next fall is seconds away. */
     start: { as: PEOPLE.nora, play: toHalfPast },
-    in: { as: PEOPLE.nora, play: (c) => { toHalfPast(c); at(c, 26, 50, PEOPLE.nora, yes("Nora")); until(c, 28, 10); } },
+    in: { as: PEOPLE.nora, play: (c) => { toHalfPast(c); at(c, 26, 50, PEOPLE.nora, yes("Nora")); until(c, 27, 5); } },
     stopped: { as: PEOPLE.nora, play: toStop },
     /** The next send is turned down in the app. */
     refused: { as: PEOPLE.nora, play: (c) => { toHalfPast(c); c.failNext = new ChainError({ code: "declined" }); } },

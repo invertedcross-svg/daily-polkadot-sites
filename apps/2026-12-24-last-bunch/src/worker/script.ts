@@ -19,7 +19,7 @@ export interface Kept { follow(): Promise<Follow[]>; name(): Promise<string> }
 
 export interface Status { signedIn: boolean; account: boolean; rooms: number; problem: string | null; build: string; app: string }
 export const homeWords = {
-  hello: "I’ll say when a price stops, and when a stall opens again.",
+  hello: "I’ll say when a price stops or a stall opens.",
   updated: (build: string) => `Updated: build ${build}.`,
   status: (s: Status) => `Status: ${s.signedIn ? "signed in" : s.account ? "reading only" : "no account yet"}, build ${s.build}, ${s.app}${s.problem ? `, last problem: ${s.problem}` : ""}.`,
 };
@@ -30,9 +30,9 @@ const words: Words = {
   no: "Not now",
   dropped: "Fine. Nothing was sent.",
   sending: "Approve it in the app.",
-  expired: "That’s over now.",
-  busy: "One moment. The last one is still going.",
-  offline: "No answer from the network. Try again.",
+  expired: "That’s over.",
+  busy: "One moment.",
+  offline: "No answer. Try again.",
   noAccount: "Open the page and sign in first.",
   failure: (f, sent) => trouble(f, sent),
 };
@@ -67,18 +67,18 @@ export function makeScript(kept: Kept): Script {
     const on = running(s, now), key = (k: string) => `${k}-${s.id}`;
     if (role === "buyer") {
       const y = yesOf(s, me)!;
-      if (on) out.push({ key: key("in"), catchUp: true, text: `You’re in at ${s.stall}, never over ${usd(y.paid)}. ${bunches(left(s))} left. Pick up by ${clock(s.collectBy)}.` });
-      else if (s.off) out.push({ key: key("off"), catchUp: true, text: `${s.stall} called it off. Your ${usd(y.paid)} comes back.`, notify: `Last Bunch: ${s.stall} called it off. Your money comes back.` });
+      if (on) out.push({ key: key("in"), catchUp: true, text: `You’re in at ${s.stall}, never over ${usd(y.paid)}. Pick up by ${clock(s.collectBy)}.` });
+      else if (s.off) out.push({ key: key("off"), catchUp: true, text: `${s.stall} called it off. Your ${usd(y.paid)} comes back.`, notify: `Last Bunch: ${s.stall} called it off.` });
       else if (y.state === "waiting" && now <= s.collectBy) {
         const text = `The last bunch went. It stopped at ${usd(lastPrice(s))}${back(s, y) > 0n ? `, so ${usd(back(s, y))} comes back to you` : ""}. Pick up by ${clock(s.collectBy)}.`;
-        out.push({ key: key("stop"), catchUp: true, text: left(s) > 0 ? text.replace("The last bunch went. It stopped", "The stall closed. The price ended") : text, notify: `Last Bunch: it stopped at ${usd(lastPrice(s))}. Pick up by ${clock(s.collectBy)}.` });
+        out.push({ key: key("stop"), catchUp: true, text: left(s) > 0 ? text.replace("The last bunch went. It stopped", "The stall closed. The price ended") : text, notify: `Last Bunch: it stopped at ${usd(lastPrice(s))}.` });
       }
     }
     if (role === "grower") {
       for (const y of s.yeses) out.push({ key: `${key("yes")}-${y.who}`, catchUp: false, text: `${y.name} is in at ${usd(y.paid)}.${on ? ` ${left(s)} left.` : ""}` });
       if (!on && !s.off) out.push({ key: key("sold"), catchUp: true, text: `${left(s) === 0 ? "Sold out" : "Closed"} at ${usd(lastPrice(s))}. ${bunches(s.yeses.length)} to hand over by ${clock(s.collectBy)}.`, notify: `Last Bunch: ${left(s) === 0 ? "sold out" : "closed"} at ${usd(lastPrice(s))}.` });
     }
-    if (role === "looker" && on) out.push({ key: key("open"), catchUp: true, text: now - s.openedAt < 300 ? `${s.stall} just opened: ${bunches(s.count)}, from ${usd(s.from)}, falling ${step(s.step)} every ${Math.round(s.every / 60)} minutes.` : `${s.stall} is selling: ${left(s)} left at ${usd(priceNow(s, now))}. ${tail(s, now)}`, notify: `Last Bunch: ${s.stall} has ${bunches(s.count)}, from ${usd(s.from)}.` });
+    if (role === "looker" && on) out.push({ key: key("open"), catchUp: true, text: now - s.openedAt < 300 ? `${s.stall} just opened: ${bunches(s.count)}, from ${usd(s.from)}, falling ${step(s.step)} every ${Math.round(s.every / 60)} minutes.` : state(s, now), notify: `Last Bunch: ${s.stall} has ${bunches(s.count)}, from ${usd(s.from)}.` });
     return out;
   }
 
@@ -95,7 +95,7 @@ export function makeScript(kept: Kept): Script {
 
   const review = async (c: Contract, me: string, s: Sale, typed = ""): Promise<Reply> => {
     const name = typed || (await kept.name()) || (await readMine(c)).said.map((x) => yesOf(x, me)?.name).find(Boolean) || "";
-    if (!name) return { say: "Type your first name with it, like: yes Nora" };
+    if (!name) return { say: "Type it with your name: yes Nora" };
     const price = priceNow(s, c.now());
     return { call: yesCall(c, s.id, price, name), tells: `in-${s.id}`,
       review: `Pay ${usd(price)} now for one bunch at ${s.stall}, as ${name}? You end up paying the last price, never more. Pick up by ${clock(s.collectBy)}, or it’s still paid.`,
@@ -131,10 +131,10 @@ export function makeScript(kept: Kept): Script {
     switch (what) {
       case "yes": return review(c, me, s);
       case "have": return { call: collectCall(s.id), review: `You have the flowers? ${s.stall} gets ${usd(lastPrice(s))}${mine && back(s, mine) > 0n ? ` and ${usd(back(s, mine))} comes back to you` : ""}. It can’t be undone.`,
-        done: mine && back(s, mine) > 0n ? `Enjoy them. ${usd(back(s, mine))} is back with you, and I’ll say when they open again.` : "Enjoy them. I’ll say when they open again." };
-      case "nobody": return { call: nobodyCall(s.id), review: `Take back all ${usd(mine?.paid ?? 0n)}? ${s.stall} is closed to you from then on.`, done: `${usd(mine?.paid ?? 0n)} is back with you.` };
+        done: "Enjoy them. I’ll say when they open again." };
+      case "nobody": return { call: nobodyCall(s.id), review: `Take back all ${usd(mine?.paid ?? 0n)}? ${s.stall} is closed to you from then on.`, done: "It’s back with you." };
       case "hand": return { call: byHandCall(s.id), review: `One bunch gone for coins? That leaves ${left(s) - 1}${left(s) === 1 ? `, and the price stops at ${usd(priceNow(s, now))}` : ""}.`, done: `Done. ${left(s) - 1} left.` };
-      case "settle": return { call: settleCall(s.id), review: s.off ? "Send everyone’s money back?" : "Take the money nobody came for? Buyers get their change too.", done: "Done. Everybody has theirs." };
+      case "settle": return { call: settleCall(s.id), review: s.off ? "Send everyone’s money back?" : "Pay out what nobody came for?", done: "Done." };
       case "who": return { say: s.yeses.length ? s.yeses.map((y) => `${y.name}, ${usd(y.paid)}`).join("\n") : "Nobody yet." };
       default: return { say: state(s, now) };
     }

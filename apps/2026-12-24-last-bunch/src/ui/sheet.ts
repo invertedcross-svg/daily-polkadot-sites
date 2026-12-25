@@ -30,7 +30,7 @@ export class Sheet {
   private title = h("h2", { id: "ask", tabindex: "-1", autofocus: true });
   private rows = h("dl", { class: "facts" });
   private extra = h("div", { class: "extra" });
-  private foot = h("div", { class: "foot" });
+  private foot = h("div", { class: "foot", "aria-live": "polite" });
   /** Called when the person puts the sheet away. */
   onClose: () => void = () => undefined;
 
@@ -113,7 +113,7 @@ export class Sheet {
     }
     const wait = { permission: "Let the app send it", approval: "Approve it in the app", sending: "Sending", checking: "Checking", idle: "", review: "" }[s.phase];
     fill(this.foot, wait && s.phase !== "checking"
-      ? h("p", { class: "slab off", role: "status" }, wait)
+      ? h("button", { class: "slab", type: "button", disabled: true }, wait)
       : [h("button", { class: `slab ${tone}`, type: "button", "data-key": "go", disabled: s.phase !== "review", onclick: () => void this.tx.confirm() }, ask.button()), no]);
   }
 }

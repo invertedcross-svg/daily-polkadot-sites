@@ -38,7 +38,7 @@ export class Home {
     fill(this.lists,
       yours.length ? this.list("Yours", yours, seen.me) : null,
       others.length ? this.list("Selling now", others, seen.me) : null,
-      n === 0 ? h("p", { class: "line" }, "A stall puts its last bunches here at a price that keeps falling. You say yes when it’s right, and everyone pays the last price.") : null,
+      n === 0 ? h("p", { class: "line" }, "Growers put what’s left here at a price that keeps falling. Say yes when it’s right. Everyone pays the last price.") : null,
       this.slab, this.w.stage ? h("p", { class: "sample" }, "Sample.") : null);
     await this.clay.show({ text: String(n), height: 0.5, tint: "coral" });
   }

@@ -11,13 +11,20 @@ for l in open('all.log'):
     if 'baseline' in l: log.setdefault((p[0],p[1],p[2],p[4],p[6],p[8],p[10]),0)
 def find(g,w,hh):
     r=[k for k in log if k[0]==g and int(k[1])==w and int(k[2])==hh]; return r[0]
-def save(im,key,q=82): im.save(f'{out}/{key}.webp',quality=q,alpha_quality=88,method=6)
+def soften(im,r=34):
+    # the shadow fades out before the picture ends, so no piece shows its box
+    a=np.asarray(im).astype(float).copy(); h,w=a.shape[:2]
+    x=np.minimum(np.arange(w),np.arange(w)[::-1]); y=np.minimum(np.arange(h),np.arange(h)[::-1])
+    ramp=lambda d:(lambda t:t*t*(3-2*t))(np.clip(d/r,0,1))
+    k=ramp(x)[None,:]*ramp(y)[:,None]; al=a[...,3]; al=np.where(al>250,al,np.clip(al*k-3,0,255)*255/252); a[...,3]=al
+    return Image.fromarray(a.clip(0,255).astype('uint8'),'RGBA')
+def save(im,key,q=82): soften(im).save(f'{out}/{key}.webp',quality=q,alpha_quality=100,method=5)
 total=0
 for f in sorted(os.listdir('out')):
     key=f[:-4]; im=pam('out/'+f); g={'dollar':'$','dot':'.','ask':'?'}.get(key.split('-')[-1],key.split('-')[-1])
     if key=='c-dollar' or key=='g-dollar' or key=='g-dot': continue
-    if key[0]=='f': im.resize((180,int(180*im.height/im.width)),Image.LANCZOS).save(f'{out}/{key}.webp',quality=84,method=6); continue
-    if key=='b': im.save(f'{out}/bunch.webp',quality=82,method=6); continue
+    if key[0]=='f': soften(im,14).resize((180,int(180*im.height/im.width)),Image.LANCZOS).save(f'{out}/{key}.webp',quality=84,method=6); continue
+    if key=='b': soften(im).save(f'{out}/bunch.webp',quality=82,method=6); continue
     k=find(g,im.width,im.height); ppu=420 if key=='m' else 260 if key[0]=='g' else 380
     # the pieces are drawn at most about 260 px a unit, twice that on a sharp phone
     save(im,key); table[key]={"w":im.width,"h":im.height,"base":float(k[3]),"left":float(k[4]),"adv":float(k[5]),"tall":float(k[6]),"ppu":ppu}

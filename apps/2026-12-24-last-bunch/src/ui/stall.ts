@@ -3,7 +3,7 @@
 
 import { byHandCall, callOffCall, collectCall, nobodyCall, settleCall, WALKS, yesCall } from "../chain/market.ts";
 import type { Contract } from "../chain/ports.ts";
-import { back, canSettle, lastPrice, left, nextFall, priceNow, running, yesOf, type Sale, type Yes } from "../domain/sale.ts";
+import { back, canSettle, lastPrice, left, nextFall, priceAt, priceNow, running, takings, yesOf, type Sale, type Yes } from "../domain/sale.ts";
 import { bunches, clock, countdown, usd } from "../domain/words.ts";
 import { Bunches } from "./bunches.ts";
 import { Clay, type Figure } from "./clay.ts";
@@ -88,7 +88,11 @@ export class Stall {
     this.drawPrice(s, part);
     this.drawUnder(s, part, mine, seen);
     this.tick();
-    await this.clay.show(figure, moved);
+    if (!was && part === "looking" && !still() && priceNow(s, now) < s.from) {
+      // The one entrance: the price arrives by falling to where it is, from where it stood before.
+      await this.clay.show(this.figure(s, part, mine, priceAt(s, now - s.every)));
+      setTimeout(() => { if (this.last?.figure === figure.text) void this.clay.show(figure, true); }, 260);
+    } else await this.clay.show(figure, moved);
     void this.clay.thumb(!!mine && (part === "in" || part === "collect"), was?.part === "looking");
     if (change && moved && !still()) setTimeout(() => void this.clay.change(change, true), 420);
     else await this.clay.change(change);
@@ -137,7 +141,7 @@ export class Stall {
       const box = h(whole ? "button" : "div", whole
         ? { class: "number", type: "button", "data-key": "act", onclick: act?.[2], onpointerdown: press(true), onpointerup: press(false), onpointerleave: press(false), onpointercancel: press(false) }
         : { class: "number" }, this.clay.el, slabEl);
-      fill(this.price, box, this.shoulder);
+      fill(this.price, box, this.shoulder, part === "has" ? h("img", { class: "hand", src: "./clay/bunch.webp", alt: `A bunch of ${s.what.toLowerCase()}` }) : null);
     }
     const slabNow = this.price.querySelector(".slab");
     const text = act?.[0] ?? label;
@@ -159,6 +163,7 @@ export class Stall {
     else if (part === "collect") say(mine && back(s, mine) > 0n ? "" : "You took the last one");
     else if (part === "has") say(mine && back(s, mine) > 0n ? "came back to you" : "what you paid");
     else if (part === "refunded" || part === "off") say(part === "refunded" ? "came back to you" : "comes back to you");
+    else if (part === "sold" && total(s) > 0n) say(s.yeses.some((y) => y.state === "waiting") ? `${usd(takings(s).got)} in hand` : "all in hand");
     else say("");
   }
 
@@ -219,7 +224,7 @@ export class Stall {
   private sampleBar(part: Part): HTMLElement {
     const wren = part === "selling" || part === "sold" || part === "called-off";
     return h("p", { class: "sample" }, "Sample. ",
-      part === "in" && !this.w.playing ? h("button", { class: "quiet", type: "button", "data-key": "play", onclick: () => void this.w.play(460) }, "Play the last bunches") : null,
+      part === "in" ? h("button", { class: "quiet", type: "button", "data-key": "play", disabled: this.w.playing, onclick: () => void this.w.play(460) }, "Play the last bunches") : null,
       h("button", { class: "quiet", type: "button", "data-key": "swap", onclick: () => void this.w.swap() }, wren ? "See a buyer’s phone" : "See the grower’s phone"));
   }
 

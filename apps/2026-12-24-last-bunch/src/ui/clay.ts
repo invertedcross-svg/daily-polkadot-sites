@@ -90,7 +90,7 @@ export class Clay {
 
   /** Shows a price once its pieces have arrived. With `drop`, the old one is flattened and the next springs up. */
   async show(fig: Figure, drop = false): Promise<void> {
-    if (this.now && !this.next && same(this.now.fig, fig)) return;
+    if (this.now && same((this.next ?? this.now).fig, fig)) return;
     const set = lay(fig);
     this.next = { fig, set };
     await Promise.all(set.glyphs.map((g) => load(g.key)));
@@ -150,7 +150,7 @@ export class Clay {
     const crop = 0.02;
     const scale = Math.min(w / (s.width - crop + 0.12), (hh - 8) / (s.tall + 0.56));
     this.place = { scale, x: -crop * scale, line: hh - 0.34 * scale };
-    const x = this.place.x + (s.shoulder - 0.1) * scale;
+    const x = this.place.x + (s.shoulder + 0.02) * scale;
     this.onPlace({ x: Math.round(x), y: Math.round(this.place.line - (s.tall - s.cents - 0.2) * scale), w: Math.round(w - x) });
   }
 
@@ -194,7 +194,7 @@ export class Clay {
     if (this.back) {
       const age = t - this.back.since, s = this.now.set, b = this.back.set;
       const room = { w: this.el.clientWidth - (x + (s.shoulder + 0.02) * scale), h: (s.tall - s.cents) * scale };
-      const k = Math.min(room.w / (b.width + 0.25), (room.h * 0.84) / b.tall);
+      const k = Math.min(room.w / (b.width + 0.25), (room.h * 0.76) / b.tall);
       this.draw(g, b, x + (s.shoulder + 0.12) * scale, line, k, age < RISE ? spring(age, RISE) : 1);
       busy ||= age < RISE;
     }
