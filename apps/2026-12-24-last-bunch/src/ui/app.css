@@ -115,7 +115,7 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
 
 /* ---------------------------------------------------------------- the sheet */
 .sheet { width: 100%; max-width: none; max-height: min(92dvh, 760px); margin: auto auto 0; padding: 22px 18px calc(16px + env(safe-area-inset-bottom)); border: 0; border-radius: var(--round) var(--round) 0 0; background: var(--paperwhite); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
-.sheet[open] { display: grid; gap: 16px; }
+.sheet[open] { display: grid; gap: 16px; box-shadow: 0 48px 0 var(--paperwhite); } /* fills under it while the spring passes its mark */
 .sheet::backdrop { background: color-mix(in oklab, var(--ink) 45%, transparent); }
 .sheet h2 { font-size: var(--size-head); line-height: 1.1; letter-spacing: -0.01em; }
 .facts { display: grid; grid-template-columns: minmax(6.6em, auto) 1fr; gap: 9px 14px; line-height: 1.3; }
@@ -145,11 +145,10 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
   .stall > :not(.price) { grid-column: 2; }
   .stall .price .slab { margin-right: 0; width: calc(100% - var(--edge)); }
   /* the button stands at the number's shoulder, under the cents */
-  .stall:is([data-part="looking"], [data-part="in"], [data-part="selling"], [data-part="missed"], .opening) .price :is(.slab, .said) { position: absolute; left: var(--sx); top: calc(var(--sy) + 48px); width: max(300px, calc(var(--sw) - 20px)); padding-inline: 12px; margin: 0; }
+  .stall:is([data-part="looking"], [data-part="in"], [data-part="selling"], [data-part="missed"]) .price :is(.slab, .said) { position: absolute; left: var(--sx); top: calc(var(--sy) + 48px); width: max(300px, calc(var(--sw) - 20px)); padding-inline: 12px; margin: 0; }
   .stall .price .said { padding: 0; }
   /* a buyer can ask to be told, between the clock and the button */
   .stall[data-part="looking"] .price .slab { top: calc(var(--sy) + 88px); }
-  .stall.opening .price .slab { top: calc(var(--sy) + 84px); }
   .stall:is([data-part="looking"], [data-part="in"], [data-part="missed"]) .under { grid-column: 1; grid-row: 1 / -1; align-self: start; margin: calc(var(--sy) + 126px) 0 0 calc(var(--sx) - var(--edge)); }
   .stall[data-part="looking"] .under { margin-top: calc(var(--sy) + 166px); }
   /* and the flowers get the room beside it, four and three in turn */
@@ -163,6 +162,7 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
   .stall[data-part="sold"] .people ul { columns: 2; column-gap: 40px; }
   .stall[data-part="sold"] .people li { break-inside: avoid; }
   .stall .line:only-child, .lost > * { grid-column: 1; }
+  .sheet[open] { box-shadow: none; }
   .sheet { margin: auto; border-radius: var(--round); padding: 28px; width: 500px; }
   .sign .code { align-self: start; grid-column: 1; grid-row: 1 / span 4; width: min(100%, calc(100dvh - 120px)); justify-self: start; }
   .sign > :not(.code) { grid-column: 2; }

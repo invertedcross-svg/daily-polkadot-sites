@@ -88,7 +88,7 @@ export class Stall {
     const change = part === "collect" && mine && back(s, mine) > 0n ? bare(back(s, mine)) : null;
     this.last = { id: s.id, part, figure: figure.text };
     // The screen has a new thing to say, so it is read from its first word.
-    if (was && was.id === s.id && was.part !== part) scrollTo({ top: 0, behavior: still() ? "auto" : "smooth" });
+    if (was && was.id === s.id && was.part !== part && scrollY > 120) scrollTo({ top: 0, behavior: still() ? "auto" : "smooth" });
     this.clay.least = part === "looking" || part === "in" || part === "selling" ? 1.64 : 0;
     this.drawPrice(s, part);
     this.drawUnder(s, part, mine, seen);
