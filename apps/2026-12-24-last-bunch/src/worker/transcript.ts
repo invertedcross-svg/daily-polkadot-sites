@@ -2,7 +2,7 @@
 // so it can be read as a conversation before anyone holds a phone. Nothing the product says is typed
 // here: every one of its lines comes out of the bot.
 // Run: npm run chat-sample -- <file>     (the checks write .quality/chat-transcript.md)
-import { openCall } from "../chain/market.ts";
+import { collectCall, openCall } from "../chain/market.ts";
 import { localStore } from "../chain/host.ts";
 import { NEXT_WEEK, ONE, PEOPLE, REST, sample, saturday, type Stage } from "../demo/sample.ts";
 import { openStage } from "../demo/scenario.ts";
@@ -25,7 +25,7 @@ async function phone(stage: Stage, me: string, who: string, follow: Follow[] = [
   });
   await bot.start({ source: HOME.source, id: "room" });
   const say = async (text: string) => { lines.push(`${who}: ${text}`); await bot.onText("room", text); };
-  const at = async (time: number) => { contract.clock = time; lines.push("", `(${clock(time)})`); };
+  const at = async (time: number, day = "") => { contract.clock = time; lines.push("", `(${day}${clock(time)})`); };
   return { contract, bot, say, at };
 }
 
@@ -49,7 +49,7 @@ async function play(): Promise<void> {
   await n.at(ONE + 41 * 60);
   await n.say("got them");
   await n.say("1");
-  await n.at(NEXT_WEEK + 125);
+  await n.at(NEXT_WEEK + 125, "the next Saturday, ");
   n.contract.clock = NEXT_WEEK;
   n.contract.as(PEOPLE.wren).run(openCall(saturday(NEXT_WEEK, 9))).as(PEOPLE.nora).advance(125);
   await n.bot.tick();
@@ -64,7 +64,8 @@ async function play(): Promise<void> {
   for (const r of REST) { w.contract.clock = ONE + r.min * 60 + r.sec; w.contract.as(r.by).run(r.call).as(PEOPLE.wren); }
   await w.at(ONE + 34 * 60);
   await w.bot.tick();
-  await w.at(ONE + 95 * 60);
+  for (const p of ["bea", "idris", "june", "omar", "pilar", "kit", "wendell", "theo", "ana", "joss", "marguerite"] as const) w.contract.as(PEOPLE[p]).run(collectCall(1)).as(PEOPLE.wren);
+  await w.at(ONE + 95 * 60, "Hollis hasn’t come, ");
   await w.say("Take the last money");
   await w.say("1");
 }

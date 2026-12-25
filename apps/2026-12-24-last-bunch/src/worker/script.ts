@@ -40,6 +40,9 @@ const words: Words = {
 const tail = (s: Sale, now: number) => { const n = nextFall(s, now); return n ? `Falls to ${usd(n.price)} at ${clock(n.at)}.` : `It closes at ${clock(s.closesAt)}.`; };
 const state = (s: Sale, now: number) => (running(s, now) ? `${s.stall}: ${usd(priceNow(s, now))}, ${left(s)} left. ${tail(s, now)}` : s.off ? `${s.stall} was called off.` : `${s.stall} stopped at ${usd(lastPrice(s))}.`);
 
+/** "Take Hollis’s $6.50? They never came." */
+const unclaimed = (s: Sale) => { const w = s.yeses.filter((y) => y.state === "waiting"); return `Take ${w.length === 1 ? `${w[0].name}’s` : "the last"} ${usd(lastPrice(s) * BigInt(w.length))}? They never came.`; };
+
 interface Found { sale: Sale; role: "buyer" | "grower" | "looker" }
 
 export function makeScript(kept: Kept): Script {
@@ -134,7 +137,7 @@ export function makeScript(kept: Kept): Script {
         done: "Enjoy them. I’ll say when they open again." };
       case "nobody": return { call: nobodyCall(s.id), review: `Take back all ${usd(mine?.paid ?? 0n)}? You can’t buy from ${s.stall} again.`, done: "It’s back with you." };
       case "hand": return { call: byHandCall(s.id), review: `One bunch sold in person? That leaves ${left(s) - 1}${left(s) === 1 ? `, and the price stops at ${usd(priceNow(s, now))}` : ""}.`, done: `Done. ${left(s) - 1} left.` };
-      case "settle": return { call: settleCall(s.id), review: s.off ? "Send everyone’s money back?" : "Pay out what nobody came for?", done: "Done." };
+      case "settle": return { call: settleCall(s.id), review: s.off ? "Send everyone’s money back?" : unclaimed(s), done: "Done." };
       case "who": return { say: s.yeses.length ? s.yeses.map((y) => `${y.name}, ${usd(y.paid)}`).join("\n") : "Nobody yet." };
       default: return { say: state(s, now) };
     }
