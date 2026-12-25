@@ -15,6 +15,8 @@
     { "name": "served-sheet", "hash": "#demo=served", "clicks": ["[data-key=nobody]"], "wait": 500 },
     { "name": "gone-closed", "hash": "#demo=gone-closed", "wait": 600 },
     { "name": "called-off", "hash": "#demo=off", "wait": 600 },
+    { "name": "called-off-seller", "hash": "#demo=off", "clicks": ["[data-key=swap]"], "wait": 600 },
+    { "name": "called-off-missed", "hash": "#demo=off-missed", "wait": 600 },
     { "name": "grower", "hash": "#demo=stall", "wait": 2200 },
     { "name": "grower-hand-sheet", "hash": "#demo=stall", "clicks": ["[data-key=act]"], "wait": 500 },
     { "name": "grower-off-sheet", "hash": "#demo=stall", "clicks": ["[data-key=off]"], "wait": 500 },

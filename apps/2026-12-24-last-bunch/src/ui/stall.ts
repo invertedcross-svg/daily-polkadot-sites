@@ -85,6 +85,8 @@ export class Stall {
     fill(this.name, s.stall);
     fill(this.what, s.what);
     fill(this.place, s.place);
+    // A sale called off has no price: the empty table says it.
+    this.el.toggleAttribute("data-bare", s.off && !mine && !(part === "called-off" && s.yeses.length));
     this.el.toggleAttribute("data-fresh", part === "selling" && s.yeses.length === 0);
     if (this.byHandAt.id !== s.id) this.byHandAt = { id: s.id, n: s.byHand, at: -1e9 };
     else if (this.byHandAt.n < s.byHand) this.byHandAt = { id: s.id, n: s.byHand, at: now };
@@ -119,6 +121,7 @@ export class Stall {
 
   private figure(s: Sale, part: Part, mine: Yes | null, price = priceNow(s, this.w.now())): Figure {
     if (part === "has" && mine && back(s, mine) > 0n) return { text: bare(back(s, mine)), height: 0.3, tint: "leaf" };
+    if (part === "called-off" && s.yeses.length) return { text: bare(s.yeses.reduce((a, y) => a + y.paid, 0n)), height: 0.3, tint: "leaf" };
     if ((part === "refunded" || part === "off") && mine) return { text: bare(mine.paid), height: 0.3, tint: "leaf" };
     if (part === "sold" && total(s) > 0n) return { text: bare(total(s)), height: 0.3, tint: "leaf" };
     return figureOf(s, price);
@@ -192,7 +195,7 @@ export class Stall {
     if (slabNow && text && slabNow.textContent !== text) slabNow.textContent = text;
     const num = this.price.firstElementChild;
     num?.setAttribute("role", "group");
-    num?.setAttribute("aria-label", part === "sold" ? usd(total(s)) : part === "off" || part === "refunded" || part === "has" ? usd(mine ? back(s, mine) : 0n) : price);
+    num?.setAttribute("aria-label", part === "sold" ? usd(total(s)) : part === "off" || part === "refunded" || part === "has" ? usd(mine ? back(s, mine) : 0n) : part === "called-off" ? `$${this.figure(s, part, mine).text}` : price);
   }
 
   /** The words that change with the clock. */
@@ -209,6 +212,7 @@ export class Stall {
     if (part === "looking" || part === "in" || part === "selling") say(next ? `Falls to ${usd(next.price)} in ${countdown(next.at - now)}` : `As low as it goes. Closes at ${clock(s.closesAt)}`);
     else if (part === "collect") say(mine && back(s, mine) > 0n ? "comes back" : "You took the last one");
     else if (part === "has") say(mine && back(s, mine) > 0n ? "came back" : "what you paid");
+    else if (part === "called-off" && s.yeses.length) say(canSettle(s, now) ? "to go back" : "went back");
     else if (part === "refunded" || (part === "off" && !canSettle(s, now))) say("came back");
     else say("");
   }
@@ -232,7 +236,7 @@ export class Stall {
     }
     if (part === "collect") parts.push(now <= s.collectBy ? quiet("nobody", "Get a refund", () => this.nobody()) : line(`Collecting ended at ${by}. The bunch was kept for you, so it’s paid for.`));
     if (part === "has") parts.push(line(`You paid ${usd(lastPrice(s))}, like everybody.`));
-    if (part === "refunded") parts.push(line("You can’t buy from this stall again."));
+    if (part === "refunded") parts.push(line(s.off ? "The stall called it off." : "You can’t buy from this stall again."));
     if (part === "off" && mine) parts.push(line("Everyone gets everything back."));
     if (part === "missed") parts.push(line(s.off ? "Everyone got everything back." : s.yeses.length === 0 ? "Nobody said yes this time." : `${s.yeses.length} ${s.yeses.length === 1 ? "person" : "people"} paid this.`));
     if (part === "selling" || part === "sold" || part === "called-off") parts.push(part === "sold" && total(s) > 0n && takings(s).got === 0n && now <= s.collectBy ? line("You’re paid as each one collects.") : null, this.people(s, part, seen), h("div", { class: "row" },
@@ -333,8 +337,8 @@ export class Stall {
   private callOff(): void {
     const s = this.sale;
     this.go.ask({
-      name: "off", title: "Give everyone their money back?", tone: "paper",
-      rows: () => [["They get back", `All they paid, ${bunches(this.sale.yeses.length)}`], ["Undo", "No"]],
+      name: "off", title: s.yeses.length ? "Give everyone their money back?" : "Close the stall?", tone: "paper",
+      rows: () => [this.sale.yeses.length ? ["They get back", `All they paid, ${bunches(this.sale.yeses.length)}`] : ["Nobody has paid", "So nothing goes back"], ["Undo", "No"]],
       button: () => "Call it off", call: () => callOffCall(s.id),
       done: () => { if (this.sale.yeses.length) setTimeout(() => this.settle(), 300); },
     });

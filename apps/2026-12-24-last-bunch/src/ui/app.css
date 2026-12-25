@@ -107,8 +107,9 @@ h1, h2, .slab, .said, .now b, .tag, .quiet, .chip, .field, .walk legend, .should
 .entry small { display: block; font-size: var(--size-note); font-weight: 400; }
 .price .entry > span:first-child > span { font-weight: 600; }
 .price .entry > span:last-child { flex: none; font: 700 var(--size-head)/1.1 var(--big); }
-.home[data-part="none"] .bunches { --across: 4; margin-top: 8px; }
-.home[data-part="none"] .bunches li:nth-child(n + 13) { display: none; }
+[data-bare] .price canvas, [data-bare] .shoulder { display: none; }
+.stall:is([data-part="none"], [data-bare]) .bunches { --across: 4; margin-top: 8px; }
+.stall:is([data-part="none"], [data-bare]) .bunches li:nth-child(n + 13) { display: none; }
 .now b { margin-right: 10px; font: 700 var(--size-head)/1 var(--big); }
 .sheet h2:focus { outline: none; }
 
@@ -180,9 +181,14 @@ div.field { grid-template-columns: 1fr auto; align-items: center; font-size: var
   .stall:is([data-part="collect"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .tally { grid-row: 2 / -1; align-self: start; }
   .stall:is([data-part="collect"], [data-part="has"], [data-part="off"], [data-part="refunded"], [data-part="some"]) .under { grid-column: 1; grid-row: 3; }
   .price .entry { margin-right: 0; width: calc(100% - var(--edge)); }
-  .home[data-part="none"] { grid-template-rows: auto auto 1fr; }
-  .home[data-part="none"] .tally { grid-column: 1; grid-row: 2 / -1; align-self: start; }
-  .home[data-part="none"] .under { grid-column: 2; grid-row: 2; align-self: start; margin-top: 76px; }
+  .stall[data-bare][data-part] .price { grid-column: 2; grid-row: 2; margin: 76px 0 0 calc(var(--edge) * -1); }
+  .stall[data-bare][data-part] .price .slab { position: static; margin: 0 0 0 var(--edge); width: calc(100% - var(--edge)); }
+  .stall[data-bare][data-part] .under { grid-row: 3; margin: 0; }
+  .stall[data-bare][data-part] .bunches[data-size] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stall[data-bare][data-part] .bunches[data-size] li:nth-child(n) { grid-column: auto; }
+  .stall:is([data-part="none"], [data-bare]) { grid-template-rows: auto auto 1fr; }
+  .stall:is([data-part="none"], [data-bare]) .tally { grid-column: 1; grid-row: 2 / -1; align-self: start; }
+  .stall:is([data-part="none"], [data-bare]) .under { grid-column: 2; grid-row: 2; align-self: start; margin-top: 76px; }
   .lost > * { grid-column: 1; }
   .prices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .sheet[open] { box-shadow: none; }

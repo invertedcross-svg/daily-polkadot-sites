@@ -28,6 +28,7 @@ async function run(app: App, root: HTMLElement): Promise<void> {
   const place = app.state.get().place === "app" ? "app" : "browser";
   const stage: Stage | null = stageFor(location.hash, place);
   document.documentElement.dataset.place = place;
+  history.scrollRestoration = "manual"; // a new screen starts at its top, also after a step back
   const w = new World(app, stage);
   const sheet = new Sheet(w.tx);
   const painted = () => document.documentElement.removeAttribute("data-wait");
@@ -129,7 +130,7 @@ async function run(app: App, root: HTMLElement): Promise<void> {
       }
       if (!has) return;
       clearTimeout(still);
-      if (!el.isConnected) root.replaceChildren(el);
+      if (!el.isConnected) { root.replaceChildren(el); scrollTo(0, 0); }
       void Promise.resolve(screen.update?.()).then(() => { if (sheet.ask) sheet.update(); painted(); });
     });
   }
