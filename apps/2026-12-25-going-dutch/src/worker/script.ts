@@ -125,13 +125,13 @@ export const makeScript = (eyes: Eyes): Script => ({
             `${best.title} by ${best.by}: ${best.what}. See them first: ${itemLink("set", best.id)}`,
             even ? `${usd(pays)} in test money: ${best.count + 1} people split the ${usd(cost(best))} AI bill. Polkadot splits it between the ${best.count} already in, and part of yours comes back as others join.`
               : `${usd(pays)} in test money. It goes to ${best.by} until the ${usd(cost(best))} AI bill is covered. After that, part comes back as others join.`,
-            due ? `You also keep the files up till ${till}, so the app asks twice: for the files, then for the money.` : `The files stay up till ${till}.`,
+            due ? `The app asks twice: to keep the files up till ${till}, then to pay.` : `The files stay up till ${till}.`,
             `Everyone can see your account and the name ${name}. It can’t be undone. Get it?`,
           ].join("\n"),
           ...(due ? { before: async () => {
             try { await eyes.keep(best.file); return ""; } catch (e) {
               if (e instanceof ChainError && e.failure.code === "declined") throw e; // a no is a no to all of it
-              return "The files couldn’t be kept up longer, so download them today.";
+              return "The files couldn’t be kept up, so download them today.";
             }
           } } : {}),
           done: `You’re in. Download the files: ${itemLink("set", best.id)}`,

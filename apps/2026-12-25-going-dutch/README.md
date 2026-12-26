@@ -16,7 +16,7 @@ For people who make things with AI and can't afford to give them away, and for p
 - **The refund is worth sending.** A card fee would be more than the 20 cents.
 - **The maker gets the cost back and never more.** A bill padded with fake buyers earns nothing.
 - **The files are sealed.** The page fetches and checks them before you pay, and they open once you're in.
-- **The files stay while people want them.** Paseo's storage lets a file go after two weeks. Whoever joins stores it again, so the two weeks start over. The set says the day, and the chat warns the people in it before that day comes.
+- **The files stay while people want them.** Paseo's storage lets a file go after two weeks. Whoever joins stores it again. The set says the day, and the chat warns the people in it before.
 
 The contract is `contracts/GoingDutch.sol`, on Paseo, a test network. The money is test CASH.
 

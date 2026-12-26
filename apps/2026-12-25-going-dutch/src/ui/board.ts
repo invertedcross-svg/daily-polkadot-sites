@@ -156,7 +156,7 @@ class Open {
     if (gone) { this.shown = null; this.big.textContent = "Gone"; } else this.count(s.big);
     put(this.sum, gone ? null : [el("p", {}, `${usd(cost(p))} AI bill`), el("p", {}, free ? `paid by ${s.of}` : `÷ ${many(s.of, "person", "people")}`)]);
     const pays = next(p), got = back ? back.paid - now(p) : 0n, wait = back ? got - back.taken : 0n;
-    put(this.why, this.counting !== null ? " " : gone ? `Nobody kept the files up.${free || p.closed ? "" : inside || this.mine ? " No one new can join, so no more money comes back." : " No one new can join."}`
+    put(this.why, this.counting !== null ? " " : gone ? `Nobody kept the files up${free || p.closed ? "." : ", so no one can join and no more money comes back."}`
       : warn ? `Careful: ${p.doubts} of ${p.count} who paid say it isn’t what was shown.`
       : soon ? `The files go on ${day(goes)}${free || p.closed ? "." : ", and then no one new can join."}`
       : free ? "Anyone can have it now." : p.closed ? "This set has ended. Nobody new can join."
@@ -250,9 +250,9 @@ class Open {
     return [
       files.length ? fold("inside", "Inside", kinds(files.map((f) => f.name)), el("p", {}, `${size(x!.size)}, posted ${day(p.at)}.`), el("p", { "data-content": true }, ...files.flatMap((f, i) => [el("span", { class: "file" }, i < files.length - 1 ? `${f.name},` : f.name), " "]))) : null,
       x?.file === "gone" ? null : fold("stay", "Files stay till", goes ? el("span", { "data-content": true }, day(goes)) : "no answer yet", el("p", {}, p.closed || isFree(p) ? "Then they go, unless someone keeps them up. That takes one yes in the app, and gives them two weeks." : "Everyone who joins keeps them up, for two weeks from that day. If no one joins, anyone who’s in can."),
-        (inside || this.mine || isFree(p)) && !soon ? el("button", { type: "button", class: "link", "data-key": "keep", onclick: () => void this.keep() }, `Keep them till ${day(keptTill(time))}`) : null),
-      fold("may", "Terms", "any use", el("p", {}, "A game, a film, a print, even to sell. Just don’t sell the files by themselves.")),
+        (inside || this.mine || isFree(p)) && !soon && this.shop.due(p.id) ? el("button", { type: "button", class: "link", "data-key": "keep", onclick: () => void this.keep() }, `Keep them till ${day(keptTill(time))}`) : null),
       fold("cost", "Bill", short ? el("span", { "data-content": true }, p.bill) : "", short ? null : el("p", { "data-content": true }, `${p.bill}.`), el("p", {}, this.mine ? "Your own figure. You never get more than this back." : `${p.by}’s own figure. Nobody ever pays ${p.by} more than this.`)),
+      fold("may", "Terms", "any use", el("p", {}, "A game, a film, a print, even to sell. Just don’t sell the files by themselves.")),
       isFree(p) || x?.file === "gone" || p.closed ? null : fold("falls", "When it’s free", `after ${many(left, "more person", "more people")}`, el("p", {}, `Once it’s down to ${FREE} each, anyone can have it. Whoever paid more gets the difference back.`)),
       p.doubts > 0 || inside ? fold("doubt", "Something wrong?", p.doubts ? `${p.doubts} of ${p.count} say so` : "warn others", inside ? [el("p", {}, "If the files aren’t what the picture shows, say so. Everyone will see how many did."), el("button", { type: "button", class: "link", "data-key": "say", onclick: () => this.doubt(!doubts) }, doubts ? "Take it back" : "Say so")] : el("p", {}, "They have the files, and say these aren’t what the picture shows.")) : null,
     ].filter((n): n is HTMLDetailsElement => n !== null);
@@ -282,7 +282,7 @@ class Open {
       first: () => this.shop.fetch(p.id),
       ...(due ? { before: async () => { kept = await this.shop.keepUp(p.id); } } : {}),
       call: () => this.shop.join(this.shop.find(p.id) ?? p, this.name.value),
-      done: async () => { await this.shop.keepName(this.name.value); this.said = kept ? null : { text: "The files couldn’t be kept up longer, so download them today." }; await this.shop.moved(p.id); },
+      done: async () => { await this.shop.keepName(this.name.value); this.said = kept ? null : { text: "The files couldn’t be kept up, so download them today." }; await this.shop.moved(p.id); },
     });
   }
   private async get(): Promise<void> {

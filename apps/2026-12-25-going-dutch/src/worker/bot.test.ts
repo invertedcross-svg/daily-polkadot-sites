@@ -49,7 +49,7 @@ test("a set is joined from the chat after a yes, and only when its files are the
   const there = makeScript(eyes(true, "Noor")), p = phone("start", { script: there }), bot = await p.make();
   await bot.tick();
   await bot.onText(ROOM, "boats");
-  assert.match(p.last()!.text, /^Harbor boats by Mika: .*#set=3\n\$2\.80 in test money: 15 people split the \$42 AI bill\..*the app asks twice.*Get it\?$/s);
+  assert.match(p.last()!.text, /^Harbor boats by Mika: .*#set=3\n\$2\.80 in test money: 15 people split the \$42 AI bill\..*The app asks twice.*Get it\?$/s);
   assert.equal((await readPost(p.contract, BOATS)).count, 14);
   await bot.onText(ROOM, "yes");
   assert.match(p.last()!.text, /^You’re in\. Download the files: https:/);
@@ -182,7 +182,7 @@ test("joining from the chat keeps the files up first, and a no there sends nothi
   await f.tick();
   await f.onText(ROOM, "boats");
   await f.onText(ROOM, "yes");
-  assert.match(full.last()!.text, /couldn’t be kept up longer, so download them today\.$/);
+  assert.match(full.last()!.text, /couldn’t be kept up, so download them today\.$/);
   assert.equal((await readPost(full.contract, BOATS)).count, 15);
 });
 
