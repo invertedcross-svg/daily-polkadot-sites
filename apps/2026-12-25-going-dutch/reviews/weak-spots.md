@@ -1,0 +1,39 @@
+# Weak spots
+
+What a hostile or a confused person can do, and what is left open.
+
+## Between the maker and the people who join
+
+- **A padded bill.** Nobody can check what a set cost. The page says it is the maker's own figure. A higher bill means a higher share, and people can see the picture and the share before they pay.
+- **Fake buyers.** A maker who joins with other accounts pays themselves, and all of it together never brings in more than the cost (`test_paying_your_own_bill_earns_nothing`). It can make a set look popular.
+- **Files that aren't what was shown.** The page can check that the files arrived whole, not that they're any good. People who joined can say "not what was shown", and the count is on the page. There is no refund.
+- **Someone else's work.** Anybody can post files they didn't make. Nothing here can tell.
+- **Passing the files on.** Whoever has them can send them to a friend. The low share is the only argument against it.
+- **The key.** The contract hands it to people who joined, and what a contract stores can be read by someone who digs. It keeps honest people honest, and no screen promises more.
+
+## The money
+
+- **Paying first costs a little more** than it seems until others come. If nobody else joins, nothing comes back. The sheet says "Part of yours comes back when others join", not when.
+- **Small change.** What comes back waits in the contract until it's taken. Nothing is sent by itself.
+- **The share can move** while someone is reading the sheet. It only falls, and a call never takes more than the sheet said.
+- **Closing** stops new people. Everyone keeps the files, and what waits for them.
+
+## The files
+
+- **They last about two weeks** on the network's storage. After that the page says they are gone, takes no money, and anyone who has them can post them again.
+- The picture on each set is public. The files are not.
+
+## What a stranger can see
+
+- Which account joined which set, the name typed, when, and for how much. The sheet says so before anyone pays.
+
+## Confused people
+
+- **Two tabs, or the page and the chat:** joining twice is refused before anything is signed, and taking the money twice finds nothing to take.
+- **A refresh while signing:** the page never sends the same call again by itself, and an unknown outcome is called unknown.
+- **A cut link** opens the board and says that there is no set at that link.
+
+## Left as it is
+
+- The test network can be reset, and every set with it.
+- One set of terms for everything. A maker who wants other terms can't use this.
