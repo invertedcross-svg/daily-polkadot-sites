@@ -166,10 +166,10 @@ h1, h2, .big, .end, .go, .note p, .step button { font-variant-numeric: lining-nu
   .side .name { margin-top: 0; }
   .sheet { inset: 0; margin: auto; width: 28rem; height: fit-content; border-radius: var(--out); padding: 1.75rem 1.75rem 1rem; }
   @keyframes rises { from { translate: 0 2rem; opacity: 0; } }
-  .post { display: grid; grid-template-columns: calc((100% - 2.5rem) * .592) minmax(0, 1fr); align-content: start; gap: 0 .5rem; }
+  .post { display: grid; grid-template-columns: calc((100% - 3.5rem) * .592 + .5rem) minmax(0, 1fr); align-content: start; gap: 0 .5rem; }
   .post .top { grid-column: 1 / -1; }
-  .form { padding: 0 0 0 2rem; }
-  .result { position: sticky; top: 1.5rem; align-self: start; margin: .5rem 0 0; padding: 1.75rem 2rem; }
+  .form { padding: 0 0 0 2.5rem; }
+  .result { position: sticky; top: 1.5rem; align-self: start; margin: .5rem .5rem 0 0; padding: 1.75rem 2rem; }
 }
 ::view-transition-group(*) { animation-duration: var(--settle); animation-timing-function: var(--spring); }
 ::view-transition-old(*), ::view-transition-new(*) { height: 100%; object-fit: none; object-position: top; overflow: clip; }

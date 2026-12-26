@@ -12,4 +12,4 @@
 2026-12-26 first screen, round 3: 23 of 30, rework, purpose up to 4. None of the three rounds passed. The list said $3.00 for 9 people and a $60 bill, which doesn't divide. Each row now says its own sum, $60 ÷ 20 people.
 2026-12-26 product review, round 2: rework, app 3, 4 on the rest. A room can't show a picture, so the offer links to the set before the price. A word nobody has posted is kept, and the room says when someone posts it.
 2026-12-26 design critic, round 2: rework, finish 3, 4 or 5 on the rest. Each row has its own small picture of two or three whole things, and "+20¢" no longer prints over a name.
-2026-12-26 finish pass, second: 36 rows. Fixed 26: the bill is said once, every row has the same kind of line, your name no longer looks like a button, a failure no longer looks like a field, and ending a set is no longer the color of paying.
+2026-12-26 finish pass, second: 36 rows, nine left as they are in reviews/weak-spots.md. Fixed: the bill is said once, every row has the same kind of line, your name no longer looks like a button, a failure no longer looks like a field, and ending a set is no longer the color of paying.

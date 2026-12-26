@@ -47,3 +47,6 @@ What a hostile or a confused person can do, and what is left open.
   - "Sample, no real money" sits under the button when a set is open and under the list when none is.
   - A quarter of the people complaining is said on the card and again in its own row, where a person who is in can add their voice.
   - The board starts directly under the header, so "Collect 46¢" is close to the top.
+  - No connection, nothing posted, and the posting page leave the lower part of a wide screen empty: there is nothing true to put there.
+  - A broken link is said in one line above the board, not in a dark card, because the board under it still works.
+  - Two rows are a few pixels off: "When it's free" when it is open, and "Paid back by" on the posting page.

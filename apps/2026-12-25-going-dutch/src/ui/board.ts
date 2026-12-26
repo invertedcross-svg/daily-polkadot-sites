@@ -72,11 +72,11 @@ export class Board {
     });
   }
   private line(p: Post): HTMLElement {
-    const sum = isFree(p) ? `${usd(cost(p))}, paid by ${p.count}` : `${usd(cost(p))} ÷ ${p.count < p.first ? p.first : this.shop.isIn(p.id) || this.shop.isMine(p) ? p.count : p.count + 1} people`;
-    const parcel = this.shop.state.get().parcels[p.id], inside = this.shop.isIn(p.id) || this.shop.isMine(p);
+    const inside = this.shop.isIn(p.id) || this.shop.isMine(p), sum = isFree(p) ? `${usd(cost(p))}, paid by ${p.count}` : `${usd(cost(p))} ÷ ${p.count < p.first ? p.first : inside ? p.count : p.count + 1}`;
+    const parcel = this.shop.state.get().parcels[p.id];
     return el("button", { type: "button", class: "line", "data-key": `set-${p.id}`, "aria-expanded": "false", onclick: () => this.ways.open(p.id) },
       el("span", { class: "thumb" }, parcel?.front ? el("img", { src: parcel.tile ?? parcel.front.picture, alt: "", decoding: "async" }) : null),
-      el("span", { class: "what" }, el("b", { "data-content": true }, p.title), el("small", {}, this.shop.isMine(p) ? `Yours, ${sum}` : inside ? `You’re in, ${sum}` : sum)),
+      el("span", { class: "what" }, el("b", { "data-content": true }, p.title), el("small", {}, this.shop.isMine(p) ? `Yours, ${sum}` : inside ? `You’re in, ${sum}` : isFree(p) ? sum : `${sum} people`)),
       el("span", { class: "end" }, inside && !isFree(p) ? share(now(p)) : priceOf(p)));
   }
   private take(ids: number[], total: bigint): void {
@@ -243,10 +243,10 @@ class Open {
   }
 
   private details(p: Post, x: Parcel | undefined, inside: boolean, doubts: boolean): HTMLElement[] {
-    const fold = (key: string, k: string, v: Node | string, ...body: (Node | string | null | Node[])[]) => { const was = this.facts.querySelector<HTMLDetailsElement>(`details[data-key="${key}"]`)?.open; return el("details", { "data-key": key, open: was ?? false, ontoggle: (e) => { if ((e.target as Element).isConnected) this.update(); } }, el("summary", { "data-key": `fold-${key}` }, el("span", {}, k), el("span", {}, v)), was ? el("div", {}, ...body) : null); };
+    const fold = (key: string, k: string, v: Node | string, ...body: (Node | string | null | Node[])[]) => { const was = this.facts.querySelector<HTMLDetailsElement>(`details[data-key="${key}"]`)?.open; return el("details", { "data-key": key, open: was ?? false, ontoggle: (e) => { if ((e.target as Element).isConnected) this.update(); } }, el("summary", { "data-key": `fold-${key}` }, el("span", {}, k), typeof v === "string" ? el("span", {}, v) : v), was ? el("div", {}, ...body) : null); };
     const files = x?.front?.files ?? [], left = freeFrom(p) - p.count, short = p.bill.length <= 34;
     return [
-      files.length ? fold("inside", "Inside", kinds(files.map((f) => f.name)), el("p", {}, `${size(x!.size)} in all.`), el("p", { "data-content": true }, ...files.flatMap((f, i) => [i ? ", " : "", el("span", { class: "file" }, f.name)]))) : null,
+      files.length ? fold("inside", "Inside", kinds(files.map((f) => f.name)), el("p", {}, `${size(x!.size)} in all.`), el("p", { "data-content": true }, ...files.flatMap((f, i) => [el("span", { class: "file" }, i < files.length - 1 ? `${f.name},` : f.name), " "]))) : null,
       fold("may", "Terms", "any use", el("p", {}, "A game, a film, a print, even to sell. Just don’t sell the files by themselves.")),
       fold("cost", "Bill", short ? el("span", { "data-content": true }, p.bill) : "", short ? null : el("p", { "data-content": true }, `${p.bill}.`), el("p", {}, this.mine ? "Your own figure. You never get more than this back." : `${p.by}’s own figure. Nobody ever pays ${p.by} more than this.`)),
       isFree(p) || x?.file === "gone" || p.closed ? null : fold("falls", "When it’s free", `after ${many(left, "more person", "more people")}`, el("p", {}, `Once it’s down to ${FREE} each, anyone can have it. Whoever paid more gets the difference back.`)),
