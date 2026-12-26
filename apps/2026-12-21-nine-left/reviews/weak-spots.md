@@ -36,3 +36,5 @@ What a hostile or a confused person can do, and what is left open.
 - A sheet on a wide screen is as tall as the window, and short ones end halfway.
 - The flock keeps its places when a bird leaves, so a gap shows on a wide screen. It shows which class was spent.
 - The place on the page where the button sits moves a little between states, because the text above it is one line or two.
+- **The pale birds on the green side of wide screens say nothing.** In a class, a white bird is a person. On the other screens they only fill the space.
+- **The teacher's dates are a plain list**, and time away doesn't mark which classes fall inside it.

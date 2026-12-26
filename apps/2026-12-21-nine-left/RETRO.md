@@ -10,7 +10,7 @@
 
 ## Rounds
 
-ROUNDS
+First screen: 22, 22, then 24 and a pass. Design: rework, rework, pass with every line at 4. Product: pass in one, every line at 4, with in-app proof still to come. Wide screens cost two of the design rounds: they were filled last.
 
 ## Deal
 

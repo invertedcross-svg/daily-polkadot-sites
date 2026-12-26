@@ -15,6 +15,8 @@
 | No money appears or goes missing | `testFuzz_the_closing_rule`, `src/chain/nineleft.test.ts` (property) |
 | Two answers at once send one call | `src/worker/bot.test.ts` |
 
+**Reviews:** first screen 24 of 30 in its third round, product 4 on every line in its first, design 4 on every line in its third. All are in `reviews/`.
+
 ## Not tested inside the Polkadot app
 
 Every screen ran on the sample, in a browser. Not run in the app: signing in, buying a pack, saying "I'm here", taking money back, a teacher's setup, the chat, notifications and the live "on the way". On Paseo, outside the app, one tiny pack went through.
