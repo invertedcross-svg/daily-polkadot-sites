@@ -1,0 +1,120 @@
+{
+ "seed": "2026-12-25-going-dutch",
+ "ledger_length": 21,
+ "layouts": [
+  "A01",
+  "A03",
+  "A10",
+  "A11",
+  "A12",
+  "A16",
+  "A19",
+  "A24",
+  "A27",
+  "A31"
+ ],
+ "languages": [
+  "B01",
+  "B02",
+  "B03",
+  "B06",
+  "B09",
+  "B10",
+  "B11",
+  "B12",
+  "B13",
+  "B14",
+  "B15",
+  "B17",
+  "B18",
+  "B23",
+  "B25",
+  "B27",
+  "B29",
+  "B30"
+ ],
+ "slack": 0,
+ "directions": [
+  {
+   "layout": "A10",
+   "layout_group": "board",
+   "language": "B25",
+   "language_kind": "S",
+   "medium": "dom",
+   "ground": "coolpale",
+   "type": "system",
+   "explain": "E3",
+   "motion": "spring",
+   "density": "sparse",
+   "hue": "150-180",
+   "fonts": {
+    "display": [
+     "System typewriter",
+     "System mono",
+     "System serif",
+     "System rounded"
+    ],
+    "text": [
+     "Sentient",
+     "Plein",
+     "Old Standard TT",
+     "B612"
+    ]
+   }
+  },
+  {
+   "layout": "A27",
+   "layout_group": "language",
+   "language": "B15",
+   "language_kind": "I",
+   "medium": "plates",
+   "ground": "saturated",
+   "type": "geometric",
+   "explain": "E3",
+   "motion": "regroup",
+   "density": "medium",
+   "hue": "0-30",
+   "fonts": {
+    "display": [
+     "League Spartan",
+     "Poiret One",
+     "Geologica",
+     "Technor"
+    ],
+    "text": [
+     "Libre Caslon Text",
+     "B612",
+     "Schibsted Grotesk",
+     "Piazzolla"
+    ]
+   }
+  },
+  {
+   "layout": "A03",
+   "layout_group": "object",
+   "language": "B01",
+   "language_kind": "T",
+   "medium": "plates",
+   "ground": "white",
+   "type": "grotesque",
+   "explain": "E3",
+   "motion": "mechanical",
+   "density": "dense",
+   "hue": "60-90",
+   "fonts": {
+    "display": [
+     "Familjen Grotesk",
+     "Apfel Grotezk",
+     "Zalando Sans",
+     "Sporting Grotesque"
+    ],
+    "text": [
+     "Neco",
+     "Amulya",
+     "Baskervville",
+     "Golos Text"
+    ]
+   }
+  }
+ ]
+}

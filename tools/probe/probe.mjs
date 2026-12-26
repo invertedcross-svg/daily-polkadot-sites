@@ -109,6 +109,20 @@ for (const c of CHAINS) {
     }
     if (c.name === "Bulletin") {
       for (const p of ["TransactionStorage", "DataRenewal"]) await check(`pallet ${p}`, async () => (un.query[p] || un.tx[p] ? "present" : "no"));
+      // How long a file lasts, and how to read when one goes: TransactionByContentHash gives its newest
+      // (block, index), and block + RetentionPeriod is when it is let go.
+      const Q = un.query.TransactionStorage;
+      await check("RetentionPeriod in blocks", async () => String(await Q.RetentionPeriod.getValue()));
+      await check("seconds a block, over the last 1000", async () => {
+        const head = await client.getFinalizedBlock(), old = await client._request("chain_getBlockHash", [head.number - 1000]);
+        const [now, then] = await Promise.all([un.query.Timestamp.Now.getValue({ at: head.hash }), un.query.Timestamp.Now.getValue({ at: old })]);
+        return String(Number(now - then) / 1e6);
+      });
+      await check("a file by its hash", async () => { const l = await Q.TransactionByContentHash.getEntries(); return `${l.length} files, for example ${j(l[0])}`; });
+      await check("transactions of that file's block", async () => { const l = await Q.TransactionByContentHash.getEntries(); return j(await Q.Transactions.getValue(l[0].value[0])).slice(0, 300); });
+      await check("allowances", async () => { const l = await Q.Authorizations.getEntries(); return `${l.length}, for example ${j(l[0])}`.slice(0, 500); });
+      await check("renewals", async () => { const l = await un.query.DataRenewal.Renewals.getEntries(); return `${l.length}: ${j(l.slice(0, 3))}`.slice(0, 600); });
+      await check("permanent storage used of", async () => `${await un.query.DataRenewal.PermanentStorageUsed.getValue()} of ${await un.constants.DataRenewal.MaxPermanentStorageSize()}`);
     }
   } catch (e) {
     out(`- connect failed: ${e?.message ?? e}`);

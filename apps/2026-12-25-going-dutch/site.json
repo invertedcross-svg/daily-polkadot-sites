@@ -1,0 +1,38 @@
+{
+  "name": "going-dutch-dec25.paseo",
+  "displayName": "Going Dutch",
+  "description": "Split what AI-made game art cost to make. Each new person lowers everyone's share, and the difference comes back to you.",
+  "category": "making things",
+  "bar": {
+    "depth": [
+      "algorithm",
+      "crypto",
+      "storage"
+    ],
+    "stack": [
+      "contracts",
+      "assets",
+      "bulletin",
+      "app"
+    ],
+    "capabilities": [
+      "contract",
+      "signer",
+      "assets",
+      "bulletin",
+      "encryption",
+      "host-storage",
+      "chat",
+      "notifications",
+      "username"
+    ]
+  },
+  "originality": {
+    "shape": "split",
+    "nearest": [
+      "fifty-across-dec23",
+      "settle-tab-dec06",
+      "any-requests-dec26"
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "seed": "2026-12-25-going-dutch",
+  "axes": {
+    "layout": "A10",
+    "layout_group": "board",
+    "language": "B25",
+    "language_kind": "S",
+    "medium": "dom",
+    "ground": "coolpale",
+    "type": "system",
+    "explain": "E3",
+    "motion": "spring",
+    "density": "sparse",
+    "hue": "150-180"
+  },
+  "vetoed": [],
+  "fact": "What a set cost never changes, so each new person makes it cheaper for everyone already in.",
+  "fuse": {
+    "on_screen": "A board of sets, one per row, with the share as it stands now at the end of each. The one in hand opens in place and turns dark: the picture and the share at 84 px. Under it, back on the board, the names of the people who paid, under the share each of them has paid so far.",
+    "first_thumb": "Paying drops your name in at the front of the names, and the share they have all paid falls from $3.00 to $2.80."
+  },
+  "reference": {
+    "name": "The printed list of subscribers in William Enfield's Essay towards the history of Leverpool, 1773",
+    "url": "https://manuscriptsandmore.liverpool.ac.uk/s-is-for-subscription/",
+    "take": "The people who paid for a costly thing to exist are listed by name inside it, one to a line. The list is the reason the thing is there, so it sits with the thing and not on another page"
+  },
+  "schemes": "two",
+  "palette": [
+    {
+      "name": "ground",
+      "value": "#cdf0df",
+      "job": "the board"
+    },
+    {
+      "name": "harbor",
+      "value": "#0f3529",
+      "job": "the open row, and words on the board"
+    },
+    {
+      "name": "flare",
+      "value": "#ff7350",
+      "job": "the one thing to press"
+    },
+    {
+      "name": "foam",
+      "value": "#f3fff9",
+      "job": "words on the open row"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "System rounded",
+      "role": "display"
+    },
+    {
+      "family": "Plein",
+      "role": "text",
+      "weights": [
+        400,
+        700
+      ]
+    }
+  ],
+  "sizes": [
+    17,
+    22,
+    30,
+    84
+  ],
+  "radius": [
+    14,
+    28
+  ],
+  "motion": "Your name drops in at the front of the line, the others make room and overshoot by 5 percent, settled in 420 ms, while the share counts down.",
+  "bans": [
+    "a painted or illustrated frame around the tool",
+    "a flat ground with one giant number and nothing else",
+    "one color block stacked on another",
+    "a dark shop grid of glowing 3D thumbnails",
+    "a torn paper receipt with a dotted line"
+  ],
+  "voice": [
+    "Get it for $2.80",
+    "14 people in",
+    "Mika’s files can’t be reached, so nothing was paid.",
+    "Post a set you made, and what it cost you.",
+    "You’re in. Everyone’s share fell to $2.80."
+  ],
+  "first_screen": "At 390 by 844: a bar 52 px high with 'Going Dutch' at 17 px on the left (72 px in inside the app) and 'Post a set' on the right. Below it a board. Row one, 72 px: a small picture of a night market, its name, '9 of 20 in' and '$3.00' at 22 px on the right. Then the open row, dark green with 28 px corners, from 128 to about 560 px: the picture of 24 boats across its full width and 190 px tall, 'Harbor boats' at 22 px, 'Mika, 24 models' at 17 px, '$2.80' at 84 px, a coral button 56 px high with its top at 520 px, 'Get it for $2.80'. Under it on the pale board who is in: '14 people in', '$3.00 each so far', and all fourteen names at 17 px in one running line. Then the bill, the files and the terms, and two more rows of the board: 'Road signs' and 'Stone walls', which says 'Free'."
+}
