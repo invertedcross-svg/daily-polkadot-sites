@@ -214,9 +214,13 @@ contract GoingDutchTest is Test {
         _join(id, 0, 9);
         vm.expectRevert(GoingDutch.NotIn.selector);
         at.keyOf(id, noor);
+        _rich(_who(9));
+        vm.expectEmit(address(at));
+        emit GoingDutch.Joined(id, _who(9), 5e5, 5e5, 10);
         vm.expectEmit(address(at));
         emit GoingDutch.Freed(id);
-        _join(id, 9, 10);
+        vm.prank(_who(9));
+        at.join(id, "x", 5e5);
         (, uint128 next, bool free) = at.get(id);
         assertTrue(free);
         assertLt(next, 5e5);

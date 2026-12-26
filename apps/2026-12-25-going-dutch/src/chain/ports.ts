@@ -7,7 +7,7 @@ export type Hex = `0x${string}`;
 
 // ---------------------------------------------------------------- the contract
 
-/** One contract write, before any check. Build these in one typed file per product (see example.ts). */
+/** One contract write, before any check. Build these in one typed file per product. */
 export interface Call {
   fn: string;
   args: readonly unknown[];
@@ -96,4 +96,14 @@ export interface KV {
   set(key: string, value: unknown): Promise<void>;
   /** Calls `on` with the value now and after each change, the chat worker's writes included. */
   watch<T>(key: string, on: (value: T | null) => void): () => void;
+}
+
+// ---------------------------------------------------------------- files
+
+/** Files named by their fingerprint: the 32-byte hash of what is in them. */
+export interface Files {
+  /** Stores bytes and returns their fingerprint. Needs the signed-in account. */
+  put(bytes: Uint8Array): Promise<Hex>;
+  /** The bytes with that fingerprint, checked, or null when nobody keeps them any more. */
+  get(digest: Hex): Promise<Uint8Array | null>;
 }
