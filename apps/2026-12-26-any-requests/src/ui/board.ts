@@ -2,7 +2,7 @@
 // under it the one thing to do. The words are HTML. The line is drawn behind them, from where they are.
 
 import { FLOWER, SCROLL, SCROLL_SHADE } from "./ornament.ts";
-import { around, downhill, hop, Rail, sideways, type Mark } from "./rail.ts";
+import { around, dollars, downhill, hop, Rail, sideways, type Mark } from "./rail.ts";
 import { fill, h, paint, s, still, wide } from "./h.ts";
 
 export interface Row {
@@ -10,11 +10,11 @@ export interface Row {
   /** Dollars, for the distance to the row above it. */
   weight: number;
   going?: boolean; mine?: boolean; gone?: boolean; tap?: () => void;
-  /** Its own content, in place of a title and a sum. */
-  node?: HTMLElement;
+  /** A few words after the title. */
+  note?: string;
 }
 export interface Key { key: string; text: string; tone: "go" | "plain" | "step"; off?: boolean; label?: string; tap?: () => void }
-export interface Panel { title: string; own?: boolean; sub: string; big: string; back?: boolean; /** The name over the whole width, and the figure under the words. */ tall?: boolean; keys: Key[] }
+export interface Panel { title: string; own?: boolean; sub: string; /** Opens the list of songs, in place of the words under the title. */ change?: () => void; big: string; back?: boolean; /** The name over the whole width, and the figure under the words. */ tall?: boolean; keys: Key[] }
 
 export const scrolls = (): SVGElement => s("svg", { class: "scrolls", viewBox: "-146 -50 292 108", "aria-hidden": "true" },
   `${[1, -1].map((k) => `<g transform="translate(${k * 10} 2) scale(${k * 0.98} .98)"><path class="sh" transform="translate(${1.8 * k} 2.4)" d="${SCROLL_SHADE}"/>${SCROLL}</g>`).join("")}<g transform="translate(0 6)">${FLOWER}</g>`);
@@ -54,9 +54,9 @@ export class Board {
     // Never more than half a rem to the dollar, so two songs a dollar apart look a dollar apart.
     const each = Math.min(0.55, 2.4 / all);
     fill(this.line, rows.map((r, i) => {
-      const words = r.node ?? [h("span", { class: "title", data: r.mark !== "dots" }, r.title), h("span", { class: "sum", data: true }, r.right)];
+      const words = [h("span", { class: "title", data: r.mark !== "dots" }, r.title), r.note ? h("span", { class: "with" }, r.note) : null, h("span", { class: "sum", data: true }, r.right)];
       const cls = ["stop", r.going && "going", r.mine && "mine", r.key === "now" && "now", (r.gone || r.mark === "back") && "gone"].filter(Boolean).join(" ");
-      return h("li", { class: cls, "data-row": r.key, "data-mark": r.mark, style: `--g:${(0.35 / rows.length + gaps[i]! / all).toFixed(3)};--far:${(gaps[i]! * each).toFixed(2)}rem` },
+      return h("li", { class: cls, "data-row": r.key, "data-mark": r.mark, "data-weight": r.weight, style: `--g:${(0.35 / rows.length + gaps[i]! / all).toFixed(3)};--far:${(gaps[i]! * each).toFixed(2)}rem` },
         r.tap && !r.going ? h("button", { type: "button", "data-key": r.key, onclick: r.tap }, words) : h("div", { class: "row" }, words));
     }));
     if (still()) return;
@@ -72,7 +72,7 @@ export class Board {
     this.panel.classList.toggle("tall", p.tall === true);
     fill(this.panel,
       h("h2", { data: p.own, class: p.title.length > 13 ? "long" : null }, p.title),
-      h("p", { class: "sub" }, p.sub),
+      p.change ? h("p", { class: "sub" }, link("songs", "Another song", p.change)) : h("p", { class: "sub" }, p.sub),
       p.big ? paint("output", p.big, { class: `big w${Math.min(4, p.big.length)}`, data: true }) : null,
       h("div", { class: `keys n${p.keys.length}` }, p.keys.map((k) => h("button", { class: k.tone, type: "button", "data-key": k.key, disabled: k.off, "aria-label": k.label, onclick: k.tap }, k.tone === "step" ? s("svg", { viewBox: "0 0 22 22", width: 22, height: 22, "aria-hidden": "true" }, `<path d="M1 11H21${k.key === "up" ? "M11 1V21" : ""}"/>`) : k.text))));
   }
@@ -91,6 +91,8 @@ export class Board {
       const row = at(li.firstElementChild!), kind = li.dataset.mark as Mark["kind"];
       return row.w === 0 ? [] : [across ? { x: row.mx, y: rib.my, kind } : { x: left, y: row.my, kind }];
     });
+    const real = lis.filter((li) => li.dataset.row !== "now" && li.offsetWidth > 0);
+    const ticks = real.slice(1).map((li, i) => (li.dataset.mark === "dots" || real[i]!.dataset.mark === "dots" ? "" : dollars(marks[i]!, marks[i + 1]!, Number(real[i]!.dataset.weight) - Number(li.dataset.weight), !across))).join("");
     const place = marks.find((m) => m.kind === "place"), offers = lis.at(-1)?.dataset.row === "now";
     let line: string, branch = "", arrow = "", tip = "";
     if (across) {
@@ -100,13 +102,13 @@ export class Board {
       if (place && here && offers) ({ arrow, tip } = hop(here, place, false));
     } else {
       line = downhill(rib.mx, rib.b, left, box.height);
-      if (!ends) branch = sideways(left, at(this.branch).b + 8, box.width);
+      if (!ends) branch = sideways(left, at(this.branch).b + 23, box.width);
       if (heading) {
         const mine: Mark = { x: left, y: at(heading).y + 18, kind: "yours" };
         marks.push(mine);
         if (place && offers) ({ arrow, tip } = hop(mine, place, true));
       }
     }
-    this.rail.draw({ w: box.width, h: box.height, line, branch, marks, arrow, tip });
+    this.rail.draw({ w: box.width, h: box.height, line, branch, marks, arrow, tip, ticks });
   }
 }

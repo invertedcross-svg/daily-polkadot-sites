@@ -31,6 +31,7 @@ h1 { font-size: var(--size-title); line-height: 1.05; letter-spacing: -.01em; }
 .l-edge { stroke: var(--enamel); }
 .l-red { stroke: var(--line); }
 .l-dash { stroke: var(--shine); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 16 22; }
+.l-tick { stroke: var(--enamel); stroke-width: 2.5; }
 .l-arrow { stroke: var(--yours); stroke-width: 4; stroke-linecap: round; }
 .m-shade { fill: var(--shade); }
 .m-disc { fill: var(--enamel); }
@@ -42,7 +43,7 @@ h1 { font-size: var(--size-title); line-height: 1.05; letter-spacing: -.01em; }
 .m-back .m-eye { fill: var(--coachwork); }
 
 .head { display: flex; flex-direction: column; align-items: center; padding: calc(1.375rem + env(safe-area-inset-top)) var(--margin) 0; }
-.scrolls { width: min(18.25rem, 88vw); height: auto; margin: -.7rem 0 -1.65rem; overflow: visible; }
+.scrolls { width: min(18.25rem, 88vw); height: auto; margin: -.45rem 0 -1.7rem; overflow: visible; }
 .scrolls .sh { fill: var(--shade); }
 .ribbon { position: relative; width: 15.625rem; max-width: calc(100% - 2.5rem); color: var(--shade); }
 .face { position: relative; display: block; min-height: 3.625rem; padding: .4rem .75rem .5rem; background: var(--enamel); text-align: center; line-height: 1.3; }
@@ -67,6 +68,10 @@ h1 { font-size: var(--size-title); line-height: 1.05; letter-spacing: -.01em; }
 .stop.gone .sum { color: #9fdcee; }
 .stop.going > * { width: auto; margin: 0 calc(var(--margin) * -1) 0 -.625rem; padding: 0 var(--margin) 0 .625rem; background: var(--yours); color: var(--shade); }
 .stop.going .sum { color: inherit; }
+.stop .with { flex: 1; font-size: var(--size-text); font-weight: 400; }
+/* where your song would go: an outline, filled in when the money is down */
+.choosing .stop.going > * { background: none; color: var(--yours); outline: 3px dashed var(--yours); outline-offset: -3px; }
+.choosing.landing .stop.going > * { background: var(--yours); color: var(--shade); }
 .choosing .stop.going > * { cursor: grab; touch-action: none; user-select: none; }
 .stop[data-mark="dots"] > * { font-size: var(--size-text); font-weight: 400; }
 
@@ -99,8 +104,9 @@ h2.long { font-size: var(--size-song); line-height: 1.15; letter-spacing: 0; }
 .link:active { color: var(--yours); }
 .note .link { min-height: 0; padding: .625rem 0; margin: -.625rem 0; }
 
-.branch { margin: 2.5rem var(--margin) 0 6.4rem; }
-.board nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin: 2.5rem var(--margin) 0 var(--beside); }
+.sub .link { margin-top: -.5rem; }
+.branch { display: flex; justify-content: space-between; gap: 1rem; margin: 1.9rem var(--margin) 0 var(--beside); }
+.board nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin: 3.1rem var(--margin) 0 var(--beside); }
 .branch[hidden] + nav { margin-top: 1.5rem; }
 
 /* the player reads this from the piano stand: what is next comes first */
@@ -180,17 +186,18 @@ dt { font-weight: 700; }
   .board:not(.choosing) .stop { flex-grow: 0; margin-left: calc(var(--far) * 4); }
   .stop > * { flex: 0 1 auto; flex-direction: column; justify-content: flex-end; gap: .25rem; width: auto; min-height: 4.1rem; max-width: 11rem; text-align: center; }
   .stop.now { display: flex; }
+  .stop .with { flex: none; }
   .stop.going > * { margin: 0; padding: .35rem 1rem .45rem; }
   .yours, .yours.tall, .yours.tall:has(.keys .plain[data-key="wrong"]), [data-role="player"] .yours { grid-area: yours; order: 0; grid-template: "name big" auto "sub big" auto "keys big" auto / minmax(0, 43.75rem) minmax(0, 1fr); margin: 3.5rem var(--margin) 0; }
   .board h2, .board h2.long, [data-role="player"] h2 { font-size: 5.5rem; line-height: .98; letter-spacing: -.02em; }
   .board h2.long { font-size: 4rem; }
   .yours .sub { font-size: var(--size-song); }
-  .board .yours .big { justify-self: end; align-self: center; margin: -3rem 2.5rem 0 0; font-size: 11rem; line-height: .8; }
-  .board .yours .big.w1, .board .yours .big.w2 { margin-right: 4.5rem; font-size: 17rem; }
+  .board .yours .big { justify-self: start; align-self: center; margin: -3rem 0 0 2.5rem; font-size: 11rem; line-height: .8; }
+  .board .yours .big.w1, .board .yours .big.w2 { margin-left: 4rem; font-size: 17rem; }
   .board .yours .big.w4 { font-size: 9rem; }
   .go, .plain, .step, [data-role="player"] .go { min-height: 4.5rem; }
   .keys.n3 { grid-template-columns: 4.5rem 1fr 4.5rem; gap: .75rem; }
-  .branch, [data-role="player"] .branch { grid-area: branch; order: 0; margin: 2.6rem var(--margin) 0; }
+  .branch, [data-role="player"] .branch { grid-area: branch; order: 0; justify-content: flex-start; margin: 2.6rem var(--margin) 0; }
   .board nav, [data-role="player"] nav { grid-area: nav; order: 0; justify-content: flex-start; gap: 0 2.5rem; margin: 2.6rem var(--margin) 0; }
   [data-role="player"] .line { order: 0; margin: 0 var(--margin) 4.5rem 4.6rem; }
   [data-role="player"] .stop.going { display: flex; }
@@ -223,6 +230,7 @@ dt { font-weight: 700; }
 @media (prefers-reduced-motion: no-preference) {
   .playing .l-dash { animation: drift 6.333s linear infinite; }
   .l-dash.away { animation-direction: reverse !important; }
+  .choosing .stop.going > * { transition: background-color 150ms linear 750ms, color 150ms linear 750ms; }
   .landing .l-arrow { opacity: 0; transition: opacity 150ms linear 750ms; }
   main { animation: arrive var(--glide) linear; }
   .sheet[open] { animation: arrive var(--glide) linear; }

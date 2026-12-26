@@ -82,7 +82,7 @@ export class Night extends Board {
     const rows = player ? this.playerRows(night, over) : this.guestRows(night, over);
     this.drawRows(rows.map((r) => (r.mark === "dots" && !player && !over ? { ...r, tap: this.ways.songs } : r)));
     this.drawPanel(player ? this.playerPanel(night, over) : this.guestPanel(night, over));
-    fill(this.branch, over ? null : player ? `Not played by ${clock(night.closesAt)}? It goes back.` : `Not played by ${clock(night.closesAt)}? Money back.`);
+    fill(this.branch, over ? null : [h("span", null, `Not played by ${clock(night.closesAt)}?`), " ", h("span", null, player ? "It goes back" : "Money back")]);
     this.branch.hidden = over;
     fill(this.nav, this.links(night, over, player));
     this.draw();
@@ -112,7 +112,7 @@ export class Night extends Board {
       ];
     }
     const been = this.w.state.get().held.length > 0;
-    return [...(over ? [link("home", "Who’s on now", this.ways.home)] : [link("songs", "Another song", this.ways.songs)]), ...(been ? swap : []), link("how", "How it works", this.ways.how)];
+    return [...(over ? [link("home", "Who’s on now", this.ways.home)] : this.el.classList.contains("choosing") ? [] : [link("songs", "Another song", this.ways.songs)]), ...(been ? swap : []), link("how", "How it works", this.ways.how)];
   }
 
   // ---------------------------------------------------------------- a guest
@@ -136,7 +136,7 @@ export class Night extends Board {
     const others = line.filter((x) => x.song !== song || settled);
     const rows = others.map((x): Row => ({ key: `s${x.song}`, title: n.songs[x.song] ?? "", right: money(x.total), weight: Number(x.total / UNIT), mine: own.has(x.pile), going: settled && x.song === song, mark: settled && x.song === song ? "place" : own.has(x.pile) ? "yours" : "song", tap: () => this.pick(x.song) }));
     let focus = settled ? rows.findIndex((r) => r.going) : 0;
-    if (at && more > 0n) { focus = Math.min(at.place, rows.length); rows.splice(focus, 0, { key: `s${song}`, title: n.songs[song!] ?? "", right: money(at.total), weight: Number(at.total / UNIT), going: true, mark: "place" }); }
+    if (at && more > 0n) { focus = Math.min(at.place, rows.length); rows.splice(focus, 0, { key: `s${song}`, title: n.songs[song!] ?? "", right: money(at.total), weight: Number(at.total / UNIT), going: true, mark: "place", note: `with your ${money(more)}` }); }
     const shown = trim(rows, focus);
     // On a wide screen the song you hold stands in the line where it is now, too.
     if (at) shown.push({ key: "now", title: n.songs[song!] ?? "", right: money(at.total - more), weight: Math.max(0, (shown.at(-1)?.weight ?? 1) - 1), mark: "yours" });
@@ -173,7 +173,6 @@ export class Night extends Board {
         { key: "act", text: "Another song", tone: open ? "plain" : "go", tap: this.ways.songs }] };
     }
     if (song === null) return { title: "Your song?", sub: "Put a dollar on it", big: "$1", keys: [{ key: "act", text: "Pick a song", tone: "go", tap: this.ways.songs }] };
-    const far = placeWith(inLine(n.stops), song, 0n).total;
     const amount = BigInt(dollars) * UNIT;
     const free = this.asked.get(title);
     const step = (by: 1 | -1): Key => {
@@ -183,7 +182,7 @@ export class Night extends Board {
     const go: Key = dollars > 0
       ? { key: "go", text: `Put ${money(amount)} on it`, tone: "go", tap: () => this.ways.ask(backAsk(n, song, amount, this.choice.name, () => this.landed())) }
       : { key: "go", text: free === "sent" ? `${n.name} can see it` : free === "failed" ? "No answer. Try again" : "Ask for free", tone: "go", off: free === "sent", tap: () => void this.askFree(title) };
-    return { title, own: true, sub: far > 0n ? `${money(far)} so far` : "Nobody yet", big: money(amount), keys: [step(-1), go, step(1)] };
+    return { title, own: true, sub: "", change: this.ways.songs, big: money(amount), keys: [step(-1), go, step(1)] };
   }
   /** The song a guest cares about once the night is over: one that owes them money first. */
   private anyMine(n: Tonight) {
