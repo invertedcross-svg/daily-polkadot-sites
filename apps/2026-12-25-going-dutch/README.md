@@ -16,7 +16,7 @@ For people who make things with AI and can't afford to give them away, and for p
 - **The refund is worth sending.** A card fee would be more than the 20 cents.
 - **The maker gets the cost back and never more.** A bill padded with fake buyers earns nothing.
 - **The files are sealed.** The page fetches and checks them before you pay, and they open once you're in.
-- **The files stay while people want them.** They last two weeks, and whoever joins stores them again. The chat warns people before a set goes.
+- **The files stay while people want them.** They last two weeks. Whoever joins stores them again. The chat warns people before a set goes.
 
 The contract is `contracts/GoingDutch.sol`, on Paseo, a test network. The money is test CASH.
 
@@ -28,6 +28,6 @@ In the chat, type what you need, like "boats". You can get a set there, take bac
 
 ## Not tested inside the app
 
-Joining, posting files, keeping them up, taking money back, the chat and notifications ran on the sample and in tests, not on a phone. One small split ran on Paseo outside the app.
+Joining, posting or keeping files, taking money back, the chat and notifications ran on the sample and in tests, not on a phone. One small split ran on Paseo outside the app.
 
 The boats, trees, stalls, signs and walls were made for this site with Blender (`art/`).
