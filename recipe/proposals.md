@@ -183,3 +183,33 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `recipe/4-build.md`
 - Change: at the end of the stage, compare the same part across all states: the tray, the button's place and the sentence order each flipped between two screens, and each filled several rows.
 - Kind: stage
+
+## 2026-12-26 Any Requests: the layout inside the app is in no picture
+- File: `tools/quality/check.mjs`
+- Change: take the first hero state once more at both sizes with `document.documentElement.dataset.place = "app"`, and report any text under other text. On a wide screen the title covered the first song there, and every picture was clean.
+- Kind: script
+
+## 2026-12-26 Any Requests: the sample told the wrong time
+- File: `starter/src/demo/`
+- Change: the sample sets the time zone its story happens in, and a test reads its times from another zone. The pictures are taken in the story's zone, so they never show it.
+- Kind: script
+
+## 2026-12-26 Any Requests: one action twice on a screen
+- File: `tools/quality/copy.mjs`
+- Change: flag two controls with the same words on one screen ("Another song" as a button and as a link).
+- Kind: script
+
+## 2026-12-26 Any Requests: a preview was read as a fact
+- File: `design/tells.md`
+- Change: add a row marked critic: "A place, sum or state that would come true after the tap is drawn like the ones that are true now." Do instead: outline it, say the sum in it, fill it when it happens.
+- Kind: menu
+
+## 2026-12-26 Any Requests: review sheets in another voice
+- File: `recipe/5-copy.md`
+- Change: in step 5, give the plain words for the four facts every sheet repeats: "Fee: The app pays it", "Goes to: Your account, in test money", "Everyone can see: ...", "Where it waits: In a contract, not with <name>". The reader listed "CASH", "Network fee" and "free allowance" on seven sheets.
+- Kind: stage
+
+## 2026-12-26 Any Requests: one sheet named two costs
+- File: `tools/quality/copy.mjs`
+- Change: flag two rows of one sheet with the same label.
+- Kind: script

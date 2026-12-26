@@ -1,0 +1,120 @@
+{
+ "seed": "2026-12-26-any-requests",
+ "ledger_length": 19,
+ "layouts": [
+  "A07",
+  "A10",
+  "A11",
+  "A13",
+  "A14",
+  "A15",
+  "A16",
+  "A19",
+  "A27",
+  "A32"
+ ],
+ "languages": [
+  "B01",
+  "B02",
+  "B04",
+  "B06",
+  "B10",
+  "B12",
+  "B13",
+  "B14",
+  "B15",
+  "B16",
+  "B17",
+  "B18",
+  "B19",
+  "B23",
+  "B25",
+  "B27",
+  "B29",
+  "B30"
+ ],
+ "slack": 0,
+ "directions": [
+  {
+   "layout": "A07",
+   "layout_group": "timeplace",
+   "language": "B30",
+   "language_kind": "P",
+   "medium": "svg",
+   "ground": "deep",
+   "type": "lettering",
+   "explain": "E6",
+   "motion": "continuous",
+   "density": "sparse",
+   "hue": "90-120",
+   "fonts": {
+    "display": [
+     "Rye",
+     "Monoton",
+     "Texturina",
+     "UnifrakturCook"
+    ],
+    "text": [
+     "Special Gothic",
+     "Source Sans 3",
+     "Libertinus Serif",
+     "Public Sans"
+    ]
+   }
+  },
+  {
+   "layout": "A13",
+   "layout_group": "board",
+   "language": "B04",
+   "language_kind": "T",
+   "medium": "dom",
+   "ground": "saturated",
+   "type": "grotesque",
+   "explain": "E2",
+   "motion": "instant",
+   "density": "sparse",
+   "hue": "0-30",
+   "fonts": {
+    "display": [
+     "BBH Hegarty",
+     "System mono",
+     "Roboto Flex",
+     "Darker Grotesque"
+    ],
+    "text": [
+     "Besley",
+     "Bespoke Sans",
+     "Rowan",
+     "Author"
+    ]
+   }
+  },
+  {
+   "layout": "A27",
+   "layout_group": "language",
+   "language": "B16",
+   "language_kind": "I",
+   "medium": "archive",
+   "ground": "saturated",
+   "type": "slab",
+   "explain": "E3",
+   "motion": "mechanical",
+   "density": "dense",
+   "hue": "60-90",
+   "fonts": {
+    "display": [
+     "Bespoke Slab",
+     "Rokkitt",
+     "Alfa Slab One",
+     "Chunk Five"
+    ],
+    "text": [
+     "Schibsted Grotesk",
+     "Alegreya Sans",
+     "Familjen Grotesk",
+     "National Park"
+    ]
+   }
+  }
+ ]
+}
