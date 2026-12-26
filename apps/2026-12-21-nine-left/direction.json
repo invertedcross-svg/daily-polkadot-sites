@@ -1,0 +1,41 @@
+{
+  "seed": "2026-12-21-nine-left",
+  "axes": {"layout":"A01","layout_group":"object","language":"B16","language_kind":"I","medium":"archive","ground":"saturated","type":"slab","explain":"E4","motion":"mechanical","density":"sparse","hue":"330-360"},
+  "vetoed": [],
+  "fact": "The ten are paid for, but each one is still hers until she is in the room to spend it.",
+  "fuse": {
+    "on_screen": "Ten engraved wading birds stand on Maren's side of the page, one for each class she has paid for. Ines's side is the green field under them, with one small bird for each person in the hall.",
+    "first_thumb": "Pressing I'm here sends one bird across the line, from Maren's side to Ines's. Nine are left, and $15 has gone with it."
+  },
+  "reference": {
+    "name": "A Numidian crane, called the Dancing Bird on the plate: an 18th-century etching in the Wellcome Collection",
+    "url": "https://wellcomecollection.org/works/j33yp4zj",
+    "take": "One bird on one leg, cut close and printed in a single dark ink. Repeated and overlapped it becomes a flock that can be counted, and on one leg it is already doing the class"
+  },
+  "schemes": "one",
+  "palette": [
+    { "name": "ground", "value": "#f0a0c3", "job": "the ground, and everything that is still the student's" },
+    { "name": "ink", "value": "#2b0c20", "job": "the engravings, words on pink, and the bar that does the next thing" },
+    { "name": "theirs", "value": "#0f5a45", "job": "the teacher's side: who is in, and what has been earned" },
+    { "name": "paper", "value": "#fff8fa", "job": "words on ink and on green" }
+  ],
+  "fonts": [ { "family": "Alfa Slab One", "role": "display" }, { "family": "Golos Text", "role": "text" } ],
+  "sizes": [17, 20, 32, 68, 120],
+  "radius": [0],
+  "motion": "One bird slides in a straight line across the border between the two sides, 240 ms to leave and 240 ms to land, and nothing else on the page moves with it.",
+  "bans": [
+    "a giant price as the only picture",
+    "a panel or window frame around the tool",
+    "a punch card or ten round stamps",
+    "a lotus, a soft gradient or a pastel wellness page",
+    "a grid of equal tiles"
+  ],
+  "voice": [
+    "I\u2019m here",
+    "Nine left",
+    "The door opens at 6:00 pm",
+    "Ask your teacher for their link",
+    "In. $15 went to Ines."
+  ],
+  "first_screen": "At 390 by 844: 'Yoga with Ines' at 17 px on the left and 'tonight, 6:30 pm' on the right, baseline 40 px, 20 px in from both edges; inside the app the left one starts 72 px in. 'Ten left' at 68 px, baseline 116 px. '$150 still yours' at 20 px, baseline 146 px. Ten engraved birds, 206 to 404 px tall, stand overlapping on a floor at 560 px and reach up to 160 px, running off both sides. From 560 to 636 px an ink bar the full width of the screen: 'I\u2019m here' at 32 px on the left, '$15 to Ines' at 20 px on the right. Below it the ground turns green to the bottom edge: 'Ines sees' and '7 here, $105' at 17 px, a row of twelve small birds 80 px tall, seven solid and five faint for the mats still free, and a last row of links at 815 px."
+}

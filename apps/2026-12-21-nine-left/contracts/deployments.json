@@ -1,0 +1,16 @@
+{
+  "network": "paseo-next-v2",
+  "rpc": "wss://paseo-asset-hub-next-rpc.polkadot.io",
+  "contracts": {
+    "NineLeft": {
+      "address": "0x435c074f23d6990e55956c743e8f8e4263e8e866",
+      "block": 4932870,
+      "blockHash": "0xb6c443e217e78477970634d8ee03ffb6f9d1e07e87f308e38158f8bfa3f7c5d9",
+      "txHash": "0xe82c4eedfabe14aff5e834f62f7091a660882d3f5b8c435572818fdb5e600178",
+      "deployer": "0x9621dde636de098b43efb0fa9b61facfe328f99d",
+      "salt": "0x1f17d58af1e521b7f88fb2983569b69f0542d730d719a641e9903a9f79dfce83",
+      "solc": "0.8.28+commit.7893614a.Emscripten.clang",
+      "deployedAt": "2026-12-26T17:40:10.993Z"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "crane": {
+    "alt": "A Numidian crane standing on one leg, etching with engraving",
+    "credit": {
+      "title": "A Numidian crane. Etching with engraving.",
+      "page": "https://wellcomecollection.org/works/j33yp4zj/images?id=sgzpmxfp",
+      "rights": "Public Domain Mark",
+      "collection": "Wellcome Collection"
+    }
+  },
+  "heron": {
+    "alt": "A white fronted heron, etching",
+    "credit": {
+      "title": "A white fronted heron. Etching by S. T. Edwards after A. Latham.",
+      "page": "https://wellcomecollection.org/works/uemuvemh/images?id=m88a4ftm",
+      "rights": "Public Domain Mark",
+      "collection": "Wellcome Collection"
+    }
+  },
+  "flamingo": {
+    "alt": "A flamingo with its head down, engraving",
+    "credit": {
+      "title": "A flamingo standing on the shore of a lake picking at grass. Etching by Eastgate.",
+      "page": "https://wellcomecollection.org/works/xb7cjktb/images?id=rezuac9b",
+      "rights": "Public Domain Mark",
+      "collection": "Wellcome Collection"
+    }
+  }
+}

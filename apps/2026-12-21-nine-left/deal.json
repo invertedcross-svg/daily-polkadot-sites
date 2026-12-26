@@ -1,0 +1,122 @@
+{
+ "seed": "2026-12-21-nine-left",
+ "ledger_length": 20,
+ "layouts": [
+  "A01",
+  "A07",
+  "A09",
+  "A10",
+  "A11",
+  "A18",
+  "A19",
+  "A25",
+  "A27",
+  "A31",
+  "A32"
+ ],
+ "languages": [
+  "B02",
+  "B04",
+  "B06",
+  "B10",
+  "B11",
+  "B12",
+  "B13",
+  "B14",
+  "B15",
+  "B16",
+  "B17",
+  "B18",
+  "B19",
+  "B22",
+  "B23",
+  "B25",
+  "B28",
+  "B29",
+  "B30"
+ ],
+ "slack": 0,
+ "directions": [
+  {
+   "layout": "A01",
+   "layout_group": "object",
+   "language": "B16",
+   "language_kind": "I",
+   "medium": "archive",
+   "ground": "saturated",
+   "type": "slab",
+   "explain": "E4",
+   "motion": "mechanical",
+   "density": "sparse",
+   "hue": "330-360",
+   "fonts": {
+    "display": [
+     "Hepta Slab",
+     "Hoover",
+     "Alfa Slab One",
+     "Rye"
+    ],
+    "text": [
+     "Overpass",
+     "Golos Text",
+     "Public Sans",
+     "Alegreya Sans"
+    ]
+   }
+  },
+  {
+   "layout": "A18",
+   "layout_group": "quantity",
+   "language": "B25",
+   "language_kind": "S",
+   "medium": "dom",
+   "ground": "white",
+   "type": "system",
+   "explain": "E4",
+   "motion": "spring",
+   "density": "dense",
+   "hue": "330-360",
+   "fonts": {
+    "display": [
+     "System mono",
+     "System serif",
+     "System rounded",
+     "System typewriter"
+    ],
+    "text": [
+     "Frank Ruhl Libre",
+     "National Park",
+     "Libre Caslon Text",
+     "Alegreya Sans"
+    ]
+   }
+  },
+  {
+   "layout": "A11",
+   "layout_group": "board",
+   "language": "B02",
+   "language_kind": "T",
+   "medium": "dom",
+   "ground": "saturated",
+   "type": "grotesque",
+   "explain": "E3",
+   "motion": "mechanical",
+   "density": "dense",
+   "hue": "300-330",
+   "fonts": {
+    "display": [
+     "Quilon",
+     "Apfel Grotezk",
+     "Familjen Grotesk",
+     "Switzer"
+    ],
+    "text": [
+     "Recia",
+     "Alegreya Sans",
+     "Platypi",
+     "Overpass"
+    ]
+   }
+  }
+ ]
+}
