@@ -14,6 +14,7 @@ Every daily site, with the person it serves, the problem, and its **shape**: the
 | `live-game` | Real-time play, with strangers or friends, where the moment itself is the product | Used once (Pens Down) |
 | `agent` | Software acts for the person inside limits they set, and leaves receipts (`lovelaced/mandate`) | Used once (The Usual: a standing order that buys for the regular every week) |
 | `creator` | Someone makes something (a zine, a mix, a map, a guide) and publishes it; others collect, remix or support it | Used once (Fifty Across) |
+| `pledge` | Strangers put small money on something that hasn't happened yet; it pays whoever makes it happen, and goes back if nobody does | Used once (Any Requests) |
 | `open-public` | Anyone can turn up, strangers included; personhood or rules in code keep it fair without an organiser | Used once (Last Bunch) |
 
 Shapes not tried yet, as a start (name your own when none fits):
@@ -46,3 +47,4 @@ Shapes not tried yet, as a start (name your own when none fits):
 | 2026-12-22 | `clocked-on-dec22` | A nursing aide on a short-staffed ward, paid by the hour | The timesheet takes 30 minutes off for lunch every shift, whether or not she got one, and by payday it is her word against payroll's | `solo-daily` | Sending "no lunch": today's panel fills with a whole sandwich and the hours owed go up by 30 minutes | work |
 | 2026-12-23 | `fifty-across-dec23` | A solver who wants one crossword with Sunday breakfast, and the maker who sells it | Crosswords come by subscription, and a card fee takes 31 cents of a 50 cent sale, so a maker gives a puzzle away or gives up the rights | `creator` | The free half of the grid runs on into locked squares: one tap in the gap joins the halves | making things |
 | 2026-12-24 | `last-bunch-dec24` | A flower grower with 14 bunches left an hour before the market shuts, and people nearby who would take one at the right price | Hold the price and bin them, or cut it and teach people to come late; haggling with each person while packing up | `open-public` | Pressing the falling price leaves your thumbprint in it: a clay number that is squashed flatter with every drop | selling |
+| 2026-12-26 | `any-requests-dec26` | A pianist who plays a hotel bar every Thursday, and guests who want one song and have no cash | Requests shouted or left on napkins, tips paid with no idea whether the song will come, and money that has to be asked for when it doesn't | `pledge` | Sliding your song up a painted line past the others: the number shows what that place costs | events |

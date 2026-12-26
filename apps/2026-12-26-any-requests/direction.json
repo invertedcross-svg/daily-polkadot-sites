@@ -1,0 +1,31 @@
+{
+  "seed": "2026-12-26-any-requests",
+  "axes": {"layout":"A07","layout_group":"timeplace","language":"B30","language_kind":"P","medium":"svg","ground":"deep","type":"lettering","explain":"E6","motion":"continuous","density":"sparse","hue":"90-120"},
+  "vetoed": [],
+  "fact": "The money sits on the song, not with the pianist, until the song is played.",
+  "fuse": {
+    "on_screen": "Songs are stops on one painted line that runs to the piano, spaced by the dollars between them. At closing time a branch leaves the line and carries unplayed money back.",
+    "first_thumb": "Plus and minus, or a drag on your stop, slide your song up the line past the others, and the painted number shows what that place costs."
+  },
+  "reference": {
+    "name": "Fileteado, the painted lettering and scrollwork of Buenos Aires buses",
+    "url": "https://en.wikipedia.org/wiki/Fileteado",
+    "take": "Gothic letters with a drop shade, mirrored scrolls and flowers, ribbons, and lively enamel colors with a highlight on every stroke"
+  },
+  "schemes": "one",
+  "palette": [
+    { "name": "ground", "value": "#2c3f14", "job": "page ground" },
+    { "name": "enamel", "value": "#fbeecb", "job": "words, the ribbon, the edge of the line" },
+    { "name": "yours", "value": "#f0a91e", "job": "your song, your money, the button that puts it on" },
+    { "name": "line", "value": "#d63a22", "job": "the line, and the shade under painted letters" },
+    { "name": "leaf", "value": "#4fa9c4", "job": "the underside of the scrollwork, and money coming back" },
+    { "name": "shade", "value": "#16210a", "job": "drop shade, and words on yellow or enamel" }
+  ],
+  "fonts": [ { "family": "Texturina", "role": "display" }, { "family": "Special Gothic", "role": "text" } ],
+  "sizes": [17, 22, 32, 42, 104],
+  "radius": [0],
+  "motion": "The dashes on the line drift toward the piano at 6 px a second while she plays and stand still when she stops; a song that is paid for travels to its new place in 900 ms.",
+  "bans": ["a giant price as the only picture", "a panel or window frame around the tool", "a grid of equal tiles", "near-black lounge with neon or gold script", "piano keys as a graphic"],
+  "voice": ["Put $3 on it", "Nina is playing", "She started it. Your money can't move now.", "Pick a song and put a dollar on it", "Not played by 11, so your $7 is back."],
+  "first_screen": "At 390 by 844: 'Any requests?' painted at 42 px across the top, from 64 to 326 px, so the first 72 px can be covered. Mirrored scrolls and a flower from 66 to 134 px stand on an enamel ribbon at 134 to 192 px that says who plays and what. A 14 px red line leaves the ribbon, turns at 45 degrees and runs down the left at x 48 to the bottom edge. Songs sit beside it with their money at the right, spaced by the dollars between them: Moon River at 292 px, a yellow row at 350 px where At Last would go with $9, Dancing Queen at 408 px, Piano Man at 458 px. Your stop at 530 px is larger, with At Last at 32 px, '$6 so far', and a painted $3 at 104 px on the right; a yellow arrow runs from it up to the yellow row. From 588 to 648 px a minus, a yellow button 'Put $3 on it' and a plus. At 672 px a branch leaves the line at 45 degrees and runs off the right edge at 716 px under 'Not played by 11? Money back.' Two links at 780 px."
+}
