@@ -16,7 +16,7 @@ import { APP_URL } from "../site.ts";
 import { Bot } from "./bot.ts";
 import { CARD_TYPE, drawCards, encodeCard, type ChatManager } from "./card.ts";
 import { Log } from "./log.ts";
-import { HOME, homeWords, script } from "./script.ts";
+import { HOME, homeWords, makeScript } from "./script.ts";
 import { listLine, typedMessage, withOptions, type Option } from "./text.ts";
 
 declare const __ROOM_ICON__: Hex | ""; // build-worker.mjs: icon.png as hex
@@ -52,6 +52,8 @@ async function main() {
   const log = new Log();
   const store = await openStore(true);
 
+  // The page keeps the name last given to a teacher.
+  const script = makeScript({ name: async () => { const n = await store.get<unknown>("name"); return typeof n === "string" ? n : ""; } });
   const sendText = async (roomId: string, text: string) => {
     await within(chat.sendMessage(roomId, { tag: "Text", value: { text } }, { alt: listLine(text) }), 10_000, "a message");
   };

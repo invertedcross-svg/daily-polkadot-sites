@@ -1,0 +1,25 @@
+/* The values the first screen fixed. Later screens add none. */
+:root {
+  --mine: #f0a0c3;
+  --mine-deep: #d9739f;
+  --ink: #2b0c20;
+  --theirs: #0f5a45;
+  --theirs-deep: #0a4030;
+  --paper: #fff8fa;
+
+  --text: 1.0625rem;
+  --lead: 1.25rem;
+  --act: 2rem;
+  --count: min(4.25rem, 17.43vw);
+
+  --edge: 1.25rem;
+  --bar: 4.75rem;
+  --step: 240ms;
+  --slide: cubic-bezier(.2, 0, 0, 1);
+
+  --display: "Alfa Slab One", "Rockwell", "Rockwell Nova", serif;
+  --body: "Golos Text Variable", "Golos Text", system-ui, sans-serif;
+}
+@media (min-width: 60rem) {
+  :root { --count: 7.5rem; --edge: 3rem; --bar: 6.25rem; }
+}

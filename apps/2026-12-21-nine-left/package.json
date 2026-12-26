@@ -12,6 +12,8 @@
     "chat-sample": "node --experimental-transform-types --disable-warning=ExperimentalWarning src/worker/transcript.ts"
   },
   "dependencies": {
+    "@fontsource-variable/golos-text": "5.3.1",
+    "@fontsource/alfa-slab-one": "5.3.1",
     "@parity/product-sdk-chain-client": "0.14.4",
     "@parity/product-sdk-descriptors": "0.18.0",
     "@parity/product-sdk-host": "0.38.1",
