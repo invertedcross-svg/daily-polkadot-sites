@@ -1,6 +1,8 @@
 """Builds every model in sets.py, writes each as a GLB file, and takes one picture of each set.
 
-    python make.py <set> <folder for the GLB files> <picture.png> [samples]
+    python make.py <set> <folder for the GLB files> <picture.png> [samples] [tile]
+
+With "tile" the picture shows two or three of the models, for the small square on the board.
 
 Needs Blender's Python module (pip install bpy). seal.mjs then packs the files as the site's parcels."""
 import math, os, sys
@@ -22,7 +24,12 @@ STAND = {
     "road-signs": ([[0, 1, 2, 3, 4, 5], [6, 7, 8, 9, 10, 11]], 1.35, 1.3, -14),
     "stone-walls": ([[6, 10, 2, 14], [5, 9, 7, 11], [1, 3, 13, 15], [0, 4, 8, 12]], 2.6, 1.35, -24),
 }
-rows, gap, deep, turn = STAND[name]
+TILE = {
+    "harbor-boats": ([[11, 2]], 3.7, 2.75, -32), "pines": ([[6, 8, 2]], 2.0, 1.3, 0), "night-market": ([[3, 5]], 3.3, 2.5, -28),
+    "road-signs": ([[0, 3, 4]], 1.25, 1.3, -14), "stone-walls": ([[10, 9]], 3.0, 1.35, -24),
+}
+tile = len(sys.argv) > 5
+rows, gap, deep, turn = (TILE if tile else STAND)[name]
 objs = []
 for f, make in SETS[name]:
     o = make(f.replace(".glb", "")).done()
@@ -30,6 +37,8 @@ for f, make in SETS[name]:
     o.select_set(True)
     bpy.ops.export_scene.gltf(filepath=os.path.join(out, f), use_selection=True, export_format="GLB", export_yup=True, export_texcoords=False)
     objs.append(o)
+if tile:
+    for k, o in enumerate(objs): o.hide_render = not any(k in row for row in rows)
 for j, row in enumerate(rows):
     for i, k in enumerate(row):
         o = objs[k]
@@ -39,7 +48,7 @@ for j, row in enumerate(rows):
 
 s = bpy.context.scene
 s.render.engine = "CYCLES"; s.cycles.samples = samples; s.cycles.use_denoising = True
-s.render.resolution_x, s.render.resolution_y = 1560, 860; s.render.film_transparent = True
+s.render.resolution_x, s.render.resolution_y = (480, 300) if tile else (1560, 860); s.render.film_transparent = True
 s.view_settings.view_transform = "Standard"
 w = bpy.data.worlds.new("w"); s.world = w; w.use_nodes = True
 b = w.node_tree.nodes["Background"]; b.inputs[0].default_value = (1, .98, .95, 1); b.inputs[1].default_value = .75
@@ -48,8 +57,8 @@ sun.rotation_euler = (math.radians(46), math.radians(10), math.radians(38)); s.c
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); cam.data.type = "ORTHO"; s.collection.objects.link(cam); s.camera = cam
 cam.rotation_euler = (math.radians(58), 0, 0)
 bpy.context.view_layer.update()
-P = np.array([tuple(o.matrix_world @ v.co) for o in objs for v in o.data.vertices]); R = np.array(cam.rotation_euler.to_matrix()); Q = P @ R
+P = np.array([tuple(o.matrix_world @ v.co) for o in objs if not o.hide_render for v in o.data.vertices]); R = np.array(cam.rotation_euler.to_matrix()); Q = P @ R
 lo, hi = Q.min(0), Q.max(0); c = (lo+hi)/2; c[2] = hi[2]+20
-cam.location = tuple(R @ c); cam.data.ortho_scale = max(hi[0]-lo[0], (hi[1]-lo[1])*1560/860)*1.02; cam.data.clip_end = 200
+cam.location = tuple(R @ c); cam.data.ortho_scale = max(hi[0]-lo[0], (hi[1]-lo[1])*s.render.resolution_x/s.render.resolution_y)*1.02; cam.data.clip_end = 200
 s.render.filepath = picture
 bpy.ops.render.render(write_still=True)

@@ -49,7 +49,12 @@ export interface Eyes {
   has(file: Hex): Promise<boolean>;
   /** The name the page keeps, or "". */
   name(): Promise<string>;
+  /** What the person asked for and nobody had. It stays on this phone. */
+  wishes(): Promise<Wish[]>;
+  wish(w: Wish): Promise<void>;
 }
+/** `after`: the newest set at that moment. */
+export interface Wish { word: string; after: number }
 
 export const makeScript = (eyes: Eyes): Script => ({
   words,
@@ -68,6 +73,10 @@ export const makeScript = (eyes: Eyes): Script => ({
         const all = n === p.first, text = all ? `${x.name} joined ${p.title}. All ${usd(cost(p))} is back with you.` : `${x.name} joined ${p.title}. ${usd(p.ask)} is yours: ${usd(covered({ ...p, count: n }))} of ${usd(cost(p))}.`;
         events.push({ key: `got-${id}-${n}`, catchUp: all, text, notify: `Going Dutch: ${x.name} joined ${p.title}` });
       });
+    }
+    const wishes = await eyes.wishes();
+    if (wishes.length) for (const p of await readShelf(c)) {
+      if (p.maker !== me && !p.closed && wishes.some((w) => p.id > w.after && fits(p, [w.word]) > 0)) events.push({ key: `wish-${p.id}`, catchUp: true, text: `Someone posted what you asked for. ${line(p)}`, notify: `Going Dutch: ${p.title}, by ${p.by}` });
     }
     const total = mine.reduce((a, m) => a + m.waits, 0n);
     return [{ source: HOME.source, name: HOME.name, events, options: total > 0n ? [{ id: "take", title: `Collect ${usd(total, "down")}` }] : [] }];
@@ -88,12 +97,19 @@ export const makeScript = (eyes: Eyes): Script => ({
         const pays = next(best), even = best.count >= best.first;
         return {
           call: joinCall(best, name),
-          review: `${best.title} by ${best.by}: ${best.what}. ${even ? `${usd(cost(best))} split by ${best.count + 1} people. ` : ""}Get it for ${usd(pays)} in test money? ${even ? `The ${best.count} in get ${usd(now(best) - pays, "down")} back each.` : `It goes to ${best.by} until ${usd(cost(best))} is covered.`} Everyone can see your account and the name ${name}, and it can’t be undone.`,
-          done: `You’re in. Download the files here: ${itemLink("set", best.id)}`,
+          // A room can't show a picture, so the way to the picture comes before the price.
+          review: [
+            `${best.title} by ${best.by}: ${best.what}. See them first: ${itemLink("set", best.id)}`,
+            even ? `${usd(pays)} in test money: ${best.count + 1} people split the ${usd(cost(best))} AI bill. Polkadot sends it to the ${best.count} already in, and part of yours comes back as others join.`
+              : `${usd(pays)} in test money. Polkadot sends it to ${best.by} until the ${usd(cost(best))} AI bill is covered. After that, part comes back as others join.`,
+            `Everyone can see your account and the name ${name}. It can’t be undone. Get it?`,
+          ].join("\n"),
+          done: `You’re in. Download the files today: ${itemLink("set", best.id)}`,
         };
       }
     }
     if (found.length) return { say: found.map((x) => line(x.p)).join("\n") };
-    return { say: list.length ? `Nobody has posted that. Newest: ${list.slice(0, 3).map((p) => p.title).join(", ")}.` : "Nobody has posted anything yet." };
+    if (asked[0]) await eyes.wish({ word: asked[0], after: Math.max(0, ...list.map((p) => p.id)) });
+    return { say: list.length ? `Nobody has posted that.${asked[0] ? " I’ll tell you when someone does." : ""} Newest: ${list.slice(0, 3).map((p) => p.title).join(", ")}.` : "Nobody has posted anything yet." };
   },
 });

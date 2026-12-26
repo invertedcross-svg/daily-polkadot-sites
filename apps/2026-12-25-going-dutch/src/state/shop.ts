@@ -13,6 +13,8 @@ export interface Parcel {
   file: "looking" | "here" | "gone" | "unreachable" | "odd";
   front: Front | null;
   size: number;
+  /** A smaller picture for the row, when there is one. */
+  tile?: string;
 }
 export interface Seen {
   net: "looking" | "ready" | "offline";
@@ -39,7 +41,7 @@ export interface Ports {
   again?(): void;
   files: Files;
   /** The open part of a file, when it is known before the file is here. */
-  front?(digest: Hex): { front: Front; size: number } | null;
+  front?(digest: Hex): { front: Front; size: number; tile?: string } | null;
   live: Live<Signal>;
   name(): Promise<string>;
   keepName(name: string): Promise<void>;

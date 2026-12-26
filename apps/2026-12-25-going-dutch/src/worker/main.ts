@@ -17,7 +17,7 @@ import { APP_URL } from "../site.ts";
 import { Bot } from "./bot.ts";
 import { CARD_TYPE, drawCards, encodeCard, type ChatManager } from "./card.ts";
 import { Log } from "./log.ts";
-import { HOME, homeWords, makeScript } from "./script.ts";
+import { HOME, homeWords, makeScript, type Wish } from "./script.ts";
 import { listLine, typedMessage, withOptions, type Option } from "./text.ts";
 
 declare const __ROOM_ICON__: Hex | ""; // build-worker.mjs: icon.png as hex
@@ -53,7 +53,13 @@ async function main() {
   const log = new Log();
   const store = await openStore(true);
   const files = new BulletinFiles(() => null);
+  const wishes = async (): Promise<Wish[]> => {
+    const w = await store.get<unknown>("wishes");
+    return Array.isArray(w) ? w.filter((x): x is Wish => typeof (x as Wish | null)?.word === "string" && typeof (x as Wish).after === "number") : [];
+  };
   const script = makeScript({
+    wishes,
+    wish: async (w) => { await store.set("wishes", [...(await wishes()).filter((x) => x.word !== w.word), w].slice(-10)); },
     name: async () => { const n = await store.get<unknown>("name"); return typeof n === "string" ? n : ""; },
     has: async (file) => (await timeout(files.get(file), 25_000, null)) !== null,
   });

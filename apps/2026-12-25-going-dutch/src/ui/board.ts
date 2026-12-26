@@ -54,7 +54,7 @@ export class Board {
     this.end.textContent = this.shop.sample && (this.id === null || net !== "ready" || list.length === 0 || missing.includes(this.id)) ? SAMPLE : "";
     const lost = this.id !== null && missing.includes(this.id);
     put(this.note,
-      net === "offline" ? plain(null, why?.code === "no-host" ? "Not in the app" : "No connection", why?.code === "no-host" ? "Open this link in the Polkadot app." : "Your money is safe.", el("button", { type: "button", class: "go", "data-key": "again", onclick: () => this.shop.again() }, "Try again"))
+      net === "offline" ? plain(null, why?.code === "no-host" ? "Not in the app" : "No connection", why?.code === "no-host" ? "Open this link in the Polkadot app." : "The sets need one.", el("button", { type: "button", class: "go", "data-key": "again", onclick: () => this.shop.again() }, "Try again"))
       : lost ? el("p", { role: "status" }, "There’s no set at that link. Here are the others.")
       : net === "ready" && list.length === 0 ? plain("./sets/harbor-boats.webp", "Made something with AI?", "Post it, and the people who use it pay your AI bill together.", el("button", { type: "button", class: "go", onclick: () => this.ways.post() }, "Post yours"))
       : net === "looking" && list.length === 0 ? el("p", { role: "status" }, "Looking.") : null);
@@ -74,9 +74,8 @@ export class Board {
   private line(p: Post): HTMLElement {
     const parcel = this.shop.state.get().parcels[p.id], inside = this.shop.isIn(p.id) || this.shop.isMine(p);
     return el("button", { type: "button", class: "line", "data-key": `set-${p.id}`, "aria-expanded": "false", onclick: () => this.ways.open(p.id) },
-      el("span", { class: "thumb" }, parcel?.front ? el("img", { src: parcel.front.picture, alt: "", decoding: "async" }) : null),
-      el("span", { class: "what" }, el("b", { "data-content": true }, p.title), el("small", {}, this.shop.isMine(p) ? `Yours, ${p.count} in` : inside ? `You and ${many(p.count - 1, "other")}` : many(p.count, "person", "people"))),
-      el("span", { class: "cost" }, `${usd(cost(p))} AI bill`),
+      el("span", { class: "thumb" }, parcel?.front ? el("img", { src: parcel.tile ?? parcel.front.picture, alt: "", decoding: "async" }) : null),
+      el("span", { class: "what" }, el("b", { "data-content": true }, p.title), el("small", {}, this.shop.isMine(p) ? `Yours, ${p.count} in` : inside ? `You and ${many(p.count - 1, "other")}` : isFree(p) ? `Paid by ${p.count}` : `${usd(cost(p))} ÷ ${p.count < p.first ? p.first : p.count + 1} people`)),
       el("span", { class: "end" }, inside && !isFree(p) ? share(now(p)) : priceOf(p)));
   }
   private take(ids: number[], total: bigint): void {
@@ -154,18 +153,18 @@ class Open {
     if (gone) { this.shown = null; this.big.textContent = "Gone"; } else this.count(s.big);
     put(this.sum, gone ? null : [el("p", {}, `${usd(cost(p))} AI bill`), el("p", {}, free ? `paid by ${s.of}` : `÷ ${many(s.of, "person", "people")}`)]);
     const pays = next(p), got = back ? back.paid - now(p) : 0n, wait = back ? got - back.taken : 0n;
-    put(this.why, this.counting !== null ? " " : gone ? "Files last about two weeks here. Whoever has them can post them again."
-      : warn ? `Careful: ${p.doubts} of the ${p.count} in say it isn’t what was shown.`
-      : free ? "The bill is paid, so it’s free now." : p.closed ? "This set has ended. Nobody new can join."
-      : this.mine ? (even ? `Your ${usd(cost(p))} is paid back.` : `${p.count} of the first ${p.first} are in. You’re paid until then.`)
+    put(this.why, this.counting !== null ? " " : gone ? "Files last two weeks, unless someone in keeps them longer."
+      : warn ? `Careful: ${p.doubts} of ${p.count} who paid say it isn’t what was shown.`
+      : free ? "Anyone can have it now." : p.closed ? "This set has ended. Nobody new can join."
+      : this.mine ? (even ? `Your ${usd(cost(p))} is paid back.` : `${p.count} of the first ${p.first} are in. They pay you back.`)
       : inside && wait > 0n ? `${usd(wait, "down")} has come back to you. Collect it above.` : inside && got > 0n ? `${usd(got, "down")} has come back to you so far.`
-      : inside ? "Each new person brings some of it back." : even ? `${p.count} others get ${usd(now(p) - pays, "down")} each.` : `${p.count} of the first ${p.first} are in. They pay ${p.by} back.`);
+      : inside ? "Each new person brings some of it back." : even ? "Part comes back as others join." : `${p.count} of the first ${p.first} are in. They pay ${p.by} back.`);
     put(this.act, this.said ? el("p", { role: this.said.bad ? "alert" : "status" }, this.said.text) : null, this.button(p, parcel, free || inside));
     this.names(p, s, inside);
     put(this.facts, this.details(p, parcel, inside, back?.doubts ?? false));
     put(this.foot, el("button", { type: "button", class: "link", "data-key": "copy", hidden: this.mine, onclick: () => void this.copy() }, "Copy the link"),
       this.mine && !p.closed ? el("button", { type: "button", class: "link", "data-key": "close", onclick: () => this.close() }, "End this set") : null,
-      (inside || this.mine) && !gone ? el("button", { type: "button", class: "link", "data-key": "keep", onclick: () => void this.keep() }, "Keep the files up") : null);
+      (inside || this.mine) && !gone ? el("button", { type: "button", class: "link", "data-key": "keep", onclick: () => void this.keep() }, "Keep files longer") : null);
   }
 
   private picture(p: Post, x: Parcel | undefined): HTMLElement {
@@ -234,7 +233,9 @@ class Open {
       else if (brings && this.counting === null) {
         const tag = el("i", { class: "back", "aria-hidden": "true" }, `+${brings}`);
         x.append(tag);
-        tag.animate([{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .85 }, { opacity: 0 }], { duration: 620, delay: STEP / 2 + (i - n) * gap, fill: "both", easing: "ease-out" }).finished.catch(() => undefined).finally(() => tag.remove());
+        const when = { duration: 700, delay: STEP / 2 + (i - n) * gap };
+        x.animate([{}, { color: "transparent", offset: .1 }, { color: "transparent", offset: .88 }, {}], when); // the name makes room
+        tag.animate([{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .74 }, { opacity: 0, offset: .88 }, { opacity: 0 }], { ...when, fill: "both" }).finished.catch(() => undefined).finally(() => tag.remove());
       }
     });
   }
@@ -244,10 +245,10 @@ class Open {
     const files = x?.front?.files ?? [], left = freeFrom(p) - p.count;
     return [
       files.length ? fold("inside", "Inside", kinds(files.map((f) => f.name)), el("p", {}, `${size(x!.size)} in all.`), el("p", { "data-content": true }, `${files.map((f) => f.name).join(", ")}.`)) : null,
-      fold("may", "Use it in", "anything", el("p", {}, "A game, a film, a print, even to sell. Just don’t sell the files by themselves.")),
-      fold("cost", "AI bill", "", el("p", { "data-content": true }, `${p.bill}.`), el("p", {}, this.mine ? "Your own figure. You never get more than this back." : `${p.by}’s own figure. Nobody ever pays ${p.by} more than this.`)),
+      fold("may", "Terms", "use in anything", el("p", {}, "A game, a film, a print, even to sell. Just don’t sell the files by themselves.")),
+      fold("cost", "Bill", usd(cost(p)), el("p", { "data-content": true }, `${p.bill}.`), el("p", {}, this.mine ? "Your own figure. You never get more than this back." : `${p.by}’s own figure. Nobody ever pays ${p.by} more than this.`)),
       isFree(p) || x?.file === "gone" || p.closed ? null : fold("falls", "When it’s free", `after ${many(left, "more person", "more people")}`, el("p", {}, `Once it’s down to ${FREE} each, anyone can have it. Whoever paid more gets the difference back.`)),
-      p.doubts > 0 || inside ? fold("doubt", "Something wrong?", p.doubts ? `${p.doubts} of ${p.count} say so` : "Tell the others", inside ? [el("p", {}, "If the files aren’t what the picture shows, say so. Everyone will see how many did."), el("button", { type: "button", class: "link", "data-key": "say", onclick: () => this.doubt(!doubts) }, doubts ? "Take it back" : "Say so")] : el("p", {}, "They have the files, and say these aren’t what the picture shows.")) : null,
+      p.doubts > 0 || inside ? fold("doubt", "Something wrong?", p.doubts ? `${p.doubts} of ${p.count} say so` : "warn others", inside ? [el("p", {}, "If the files aren’t what the picture shows, say so. Everyone will see how many did."), el("button", { type: "button", class: "link", "data-key": "say", onclick: () => this.doubt(!doubts) }, doubts ? "Take it back" : "Say so")] : el("p", {}, "They have the files, and say these aren’t what the picture shows.")) : null,
     ].filter((n): n is HTMLDetailsElement => n !== null);
   }
 
@@ -264,9 +265,9 @@ class Open {
         ["You pay", `${share(pays)}, in test money`],
         ["Who splits it", `Polkadot, not ${p.by}`],
         ["Who gets it", even ? `The ${p.count} in, ${usd(now(p) - pays, "down")} each` : `${p.by}, until ${usd(cost(p))} is covered`],
-        ["When others join", "Part of yours comes back"],
-        ["You get", x?.front ? `${many(x.front.files.length, "file")}, up for two weeks` : "The files, up for two weeks"],
-        ["Public", "Your account and this name"],
+        ["When others join", even ? "Part of yours comes back" : `After ${p.first}, part comes back`],
+        ["You get", x?.front ? `${many(x.front.files.length, "file")}. Download today` : "The files. Download today"],
+        ["Public", "Your account, this name"],
         ["Undo", "No"],
       ],
       yes: `Pay ${share(pays)}`,
@@ -308,7 +309,7 @@ class Open {
   }
   private close(): void {
     const p = this.post;
-    this.ways.ask({ title: `End ${p.title}?`, rows: [["New people", "Can’t get it any more"], ["The people in", "Keep the files and their money"], ["Undo", "No"]], yes: "End it", call: () => this.shop.close(p.id), done: () => this.shop.moved(p.id) });
+    this.ways.ask({ title: `End ${p.title}?`, rows: [["New people", "Can’t get it any more"], ["The people in", "Keep the files"], ["What you were paid", "Stays yours"], ["Undo", "No"]], yes: "End it", call: () => this.shop.close(p.id), done: () => this.shop.moved(p.id) });
   }
 
   // ------------------------------------------------------------ the opening count

@@ -112,10 +112,10 @@ export class SampleFiles implements Files {
   private put_ = new Map<string, Uint8Array>();
   private slug(digest: string): Slug | null { return (Object.keys(SETS) as Slug[]).find((s) => SETS[s].file === digest) ?? null; }
   /** The open part of a set, known before its parcel is here, so the picture shows at once. */
-  front(digest: Hex): { front: Front; size: number } | null {
+  front(digest: Hex): { front: Front; size: number; tile: string } | null {
     const s = this.slug(digest);
     if (!s || digest === this.gone || !this.works) return null;
-    return { front: { picture: `./sets/${s}.webp`, files: SETS[s].files.map(([name, size]) => ({ name: String(name), size: Number(size) })) }, size: SETS[s].size };
+    return { front: { picture: `./sets/${s}.webp`, files: SETS[s].files.map(([name, size]) => ({ name: String(name), size: Number(size) })) }, size: SETS[s].size, tile: `./sets/${s}-tile.webp` };
   }
   async put(bytes: Uint8Array): Promise<Hex> {
     const d: Hex = `0x${Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", Uint8Array.from(bytes))), (x) => x.toString(16).padStart(2, "0")).join("")}`;

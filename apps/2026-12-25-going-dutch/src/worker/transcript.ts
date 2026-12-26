@@ -6,14 +6,14 @@ import { BOATS, MARKET, PEOPLE, sample, type Name } from "../demo/sample.ts";
 import { openStage } from "../demo/scenario.ts";
 import { Bot } from "./bot.ts";
 import { Log } from "./log.ts";
-import { HOME, makeScript } from "./script.ts";
-
+import { HOME, makeScript, type Wish } from "./script.ts";
 
 const lines: string[] = [];
 const { contract } = openStage(sample, "start", 0);
 let shown = "";
 function phone(who: Name) {
-  const script = makeScript({ has: async () => true, name: async () => who });
+  const wishes: Wish[] = [];
+  const script = makeScript({ has: async () => true, name: async () => who, wishes: async () => wishes, wish: async (w) => { wishes.push(w); } });
   const at = () => { if (shown !== who) { shown = who; lines.push("", `[${who}’s phone, room “${HOME.name}”]`); } };
   const bot = new Bot({
     script, store: localStore(null), log: new Log(), memoryKey: `chat-${who}`,

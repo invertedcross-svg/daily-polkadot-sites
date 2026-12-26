@@ -20,8 +20,11 @@ What a hostile or a confused person can do, and what is left open.
 
 ## The files
 
-- **They last about two weeks** on the network's storage. After that the page says they are gone, takes no money, and anyone who has them can post them again. Until then, anyone who is in can press "Keep the files up", which stores the same file for two more weeks. The pay sheet says to download soon.
+- **They last about two weeks** on the network's storage. After that the page says they are gone, takes no money, and anyone who has them can post them again. Until then, anyone who is in can press "Keep files longer", which stores the same file for two more weeks. The pay sheet says to download soon.
 - The picture on each set is public. The files are not.
+- **The chat can't show a picture.** Both apps refuse pictures in a room, so the message links to the set before it says the price.
+- **A warning doesn't stop anyone.** When a quarter of the people in say a set isn't what was shown, the page warns in bold and the chat won't sell it, but the contract still takes the money.
+- **One person with several accounts counts several times,** in who is in and in who complains. It never pays a maker more than the cost.
 - **One flat picture.** You can't turn a model or look at one alone before you pay.
 - **A phone is the wrong place for a zip.** The page opens on a computer too, with the same account.
 
