@@ -42,3 +42,8 @@ What a hostile or a confused person can do, and what is left open.
 
 - The test network can be reset, and every set with it.
 - One set of terms for everything. A maker who wants other terms can't use this.
+- **Finish, left as is:**
+  - The names stay on the wide screen's right side with nothing under them, because a set with 24 people fills it.
+  - "Sample, no real money" sits under the button when a set is open and under the list when none is.
+  - A quarter of the people complaining is said on the card and again in its own row, where a person who is in can add their voice.
+  - The board starts directly under the header, so "Collect 46¢" is close to the top.

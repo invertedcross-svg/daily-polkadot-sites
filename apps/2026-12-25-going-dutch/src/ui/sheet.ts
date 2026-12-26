@@ -11,6 +11,8 @@ export interface Ask {
   title: string;
   rows: readonly (readonly [string, string])[];
   yes: string;
+  /** Ends something for good, so its button is not the color of paying. */
+  grave?: boolean;
   call(): Call;
   /** What has to be true first, like the files being there. Its failure is said, and nothing is sent. */
   first?(): Promise<unknown>;
@@ -99,7 +101,7 @@ export class Sheet {
       return;
     }
     const no = el("button", { type: "button", class: "no", "data-key": "no", onclick: () => this.away() }, "Not now");
-    const yes = (text: string, tap: (() => void) | null) => el("button", { type: "button", class: "go", "data-key": "yes", disabled: tap === null, onclick: tap ?? undefined }, text);
+    const yes = (text: string, tap: (() => void) | null) => el("button", { type: "button", class: ask.grave ? "go grave" : "go", "data-key": "yes", disabled: tap === null, onclick: tap ?? undefined }, text);
     if (this.stop) put(this.foot, el("p", { role: "alert" }, trouble(this.stop)), yes("Try again", () => { this.stop = null; this.draw(); void this.check(); }), no);
     else if (t.phase === "failed") {
       const again = canRetry(t);

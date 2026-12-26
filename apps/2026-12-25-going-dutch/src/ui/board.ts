@@ -72,10 +72,11 @@ export class Board {
     });
   }
   private line(p: Post): HTMLElement {
+    const sum = isFree(p) ? `${usd(cost(p))}, paid by ${p.count}` : `${usd(cost(p))} ÷ ${p.count < p.first ? p.first : this.shop.isIn(p.id) || this.shop.isMine(p) ? p.count : p.count + 1} people`;
     const parcel = this.shop.state.get().parcels[p.id], inside = this.shop.isIn(p.id) || this.shop.isMine(p);
     return el("button", { type: "button", class: "line", "data-key": `set-${p.id}`, "aria-expanded": "false", onclick: () => this.ways.open(p.id) },
       el("span", { class: "thumb" }, parcel?.front ? el("img", { src: parcel.tile ?? parcel.front.picture, alt: "", decoding: "async" }) : null),
-      el("span", { class: "what" }, el("b", { "data-content": true }, p.title), el("small", {}, this.shop.isMine(p) ? `Yours, ${p.count} in` : inside ? `You and ${many(p.count - 1, "other")}` : isFree(p) ? `Paid by ${p.count}` : `${usd(cost(p))} ÷ ${p.count < p.first ? p.first : p.count + 1} people`)),
+      el("span", { class: "what" }, el("b", { "data-content": true }, p.title), el("small", {}, this.shop.isMine(p) ? `Yours, ${sum}` : inside ? `You’re in, ${sum}` : sum)),
       el("span", { class: "end" }, inside && !isFree(p) ? share(now(p)) : priceOf(p)));
   }
   private take(ids: number[], total: bigint): void {
@@ -163,8 +164,8 @@ class Open {
     this.names(p, s, inside);
     put(this.facts, this.details(p, parcel, inside, back?.doubts ?? false));
     put(this.foot, el("button", { type: "button", class: "link", "data-key": "copy", hidden: this.mine, onclick: () => void this.copy() }, "Copy the link"),
-      this.mine && !p.closed ? el("button", { type: "button", class: "link", "data-key": "close", onclick: () => this.close() }, "End this set") : null,
-      (inside || this.mine) && !gone ? el("button", { type: "button", class: "link", "data-key": "keep", onclick: () => void this.keep() }, "Keep files longer") : null);
+      (inside || this.mine) && !gone ? el("button", { type: "button", class: "link", "data-key": "keep", onclick: () => void this.keep() }, "Keep files longer") : null,
+      this.mine && !p.closed ? el("button", { type: "button", class: "link", "data-key": "close", onclick: () => this.close() }, "End this set") : null);
   }
 
   private picture(p: Post, x: Parcel | undefined): HTMLElement {
@@ -242,12 +243,12 @@ class Open {
   }
 
   private details(p: Post, x: Parcel | undefined, inside: boolean, doubts: boolean): HTMLElement[] {
-    const fold = (key: string, k: string, v: string, ...body: (Node | string | null | Node[])[]) => { const was = this.facts.querySelector<HTMLDetailsElement>(`details[data-key="${key}"]`)?.open; return el("details", { "data-key": key, open: was ?? false, ontoggle: (e) => { if ((e.target as Element).isConnected) this.update(); } }, el("summary", { "data-key": `fold-${key}` }, el("span", {}, k), el("span", {}, v)), was ? el("div", {}, ...body) : null); };
-    const files = x?.front?.files ?? [], left = freeFrom(p) - p.count;
+    const fold = (key: string, k: string, v: Node | string, ...body: (Node | string | null | Node[])[]) => { const was = this.facts.querySelector<HTMLDetailsElement>(`details[data-key="${key}"]`)?.open; return el("details", { "data-key": key, open: was ?? false, ontoggle: (e) => { if ((e.target as Element).isConnected) this.update(); } }, el("summary", { "data-key": `fold-${key}` }, el("span", {}, k), el("span", {}, v)), was ? el("div", {}, ...body) : null); };
+    const files = x?.front?.files ?? [], left = freeFrom(p) - p.count, short = p.bill.length <= 34;
     return [
-      files.length ? fold("inside", "Inside", kinds(files.map((f) => f.name)), el("p", {}, `${size(x!.size)} in all.`), el("p", { "data-content": true }, `${files.map((f) => f.name).join(", ")}.`)) : null,
+      files.length ? fold("inside", "Inside", kinds(files.map((f) => f.name)), el("p", {}, `${size(x!.size)} in all.`), el("p", { "data-content": true }, ...files.flatMap((f, i) => [i ? ", " : "", el("span", { class: "file" }, f.name)]))) : null,
       fold("may", "Terms", "any use", el("p", {}, "A game, a film, a print, even to sell. Just don’t sell the files by themselves.")),
-      fold("cost", "Bill", usd(cost(p)), el("p", { "data-content": true }, `${p.bill}.`), el("p", {}, this.mine ? "Your own figure. You never get more than this back." : `${p.by}’s own figure. Nobody ever pays ${p.by} more than this.`)),
+      fold("cost", "Bill", short ? el("span", { "data-content": true }, p.bill) : "", short ? null : el("p", { "data-content": true }, `${p.bill}.`), el("p", {}, this.mine ? "Your own figure. You never get more than this back." : `${p.by}’s own figure. Nobody ever pays ${p.by} more than this.`)),
       isFree(p) || x?.file === "gone" || p.closed ? null : fold("falls", "When it’s free", `after ${many(left, "more person", "more people")}`, el("p", {}, `Once it’s down to ${FREE} each, anyone can have it. Whoever paid more gets the difference back.`)),
       p.doubts > 0 || inside ? fold("doubt", "Something wrong?", p.doubts ? `${p.doubts} of ${p.count} say so` : "warn others", inside ? [el("p", {}, "If the files aren’t what the picture shows, say so. Everyone will see how many did."), el("button", { type: "button", class: "link", "data-key": "say", onclick: () => this.doubt(!doubts) }, doubts ? "Take it back" : "Say so")] : el("p", {}, "They have the files, and say these aren’t what the picture shows.")) : null,
     ].filter((n): n is HTMLDetailsElement => n !== null);
@@ -310,7 +311,7 @@ class Open {
   }
   private close(): void {
     const p = this.post;
-    this.ways.ask({ title: `End ${p.title}?`, rows: [["New people", "Can’t get it any more"], ["The people in", "Keep the files"], ["Your money", "Stays yours"], ["Undo", "No"]], yes: "End it", call: () => this.shop.close(p.id), done: () => this.shop.moved(p.id) });
+    this.ways.ask({ title: `End ${p.title}?`, rows: [["New people", "Can’t get it any more"], ["The people in", "Keep the files"], ["Your money", "Stays yours"], ["Undo", "No"]], yes: "End it", grave: true, call: () => this.shop.close(p.id), done: () => this.shop.moved(p.id) });
   }
 
   // ------------------------------------------------------------ the opening count
