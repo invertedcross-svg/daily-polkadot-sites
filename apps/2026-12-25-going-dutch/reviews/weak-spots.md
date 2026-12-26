@@ -20,7 +20,11 @@ What a hostile or a confused person can do, and what is left open.
 
 ## The files
 
-- **They last about two weeks** on the network's storage. After that the page says they are gone, takes no money, and anyone who has them can post them again. Until then, anyone who is in can press "Keep files longer", which stores the same file for two more weeks. The pay sheet says to download soon.
+- **They last two weeks** on the network's storage after they were last stored. Whoever joins stores them again, and the set shows the day they go. If nobody joins for two weeks and nobody presses "Keep them", they go, and the page takes no money for that set.
+- **Storing them again takes a second yes in the app,** before the one for the money, unless somebody did it within the last day. If it fails for any other reason than a no, the person can still get the set, and is told to download it that day.
+- **Storing uses the person's own free storage allowance.** Someone who has used theirs up can't keep a set up.
+- **The warning needs the chat to run.** Three days before the end it comes in the room. The app can stop the room's worker, so the phone also gets a notification set for two days before. That one is unproven on a phone.
+- **Gone is gone.** A set whose files went can't be put back: the maker has to post a new one, and the people in the old one get nothing more.
 - The picture on each set is public. The files are not.
 - **The chat can't show a picture.** Both apps refuse pictures in a room, so the message links to the set before it says the price.
 - **A warning doesn't stop anyone.** When a quarter of the people in say a set isn't what was shown, the page warns in bold and the chat won't sell it, but the contract still takes the money.
@@ -51,4 +55,4 @@ What a hostile or a confused person can do, and what is left open.
   - A broken link is said in one line above the board, not in a dark card, because the board under it still works.
   - Two rows are a few pixels off: "When it's free" when it is open, and "Paid back by" on the posting page.
 - **From the last design review, left as is:** on a wide screen the closed list has a lot of room between the name and the price, and the button of a set that is gone stands alone on the right.
-- **From the last product review, left as is:** nobody is told before a set's files go, only on the set itself under "Inside", and a bought set can't be tried one model at a time.
+- **From the last product review, left as is:** a bought set can't be tried one model at a time.

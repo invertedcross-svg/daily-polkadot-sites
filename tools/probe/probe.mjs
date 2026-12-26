@@ -120,7 +120,7 @@ for (const c of CHAINS) {
       });
       await check("a file by its hash", async () => { const l = await Q.TransactionByContentHash.getEntries(); return `${l.length} files, for example ${j(l[0])}`; });
       await check("transactions of that file's block", async () => { const l = await Q.TransactionByContentHash.getEntries(); return j(await Q.Transactions.getValue(l[0].value[0])).slice(0, 300); });
-      await check("authorizations", async () => { const l = await Q.Authorizations.getEntries(); const perm = l.filter((e) => /"bytes_permanent":"[1-9]/.test(j(e.value))); return `${l.length}, with room for permanent bytes: ${perm.length}. ${j(l.slice(0, 3))}`.slice(0, 900); });
+      await check("allowances", async () => { const l = await Q.Authorizations.getEntries(); return `${l.length}, for example ${j(l[0])}`.slice(0, 500); });
       await check("renewals", async () => { const l = await un.query.DataRenewal.Renewals.getEntries(); return `${l.length}: ${j(l.slice(0, 3))}`.slice(0, 600); });
       await check("permanent storage used of", async () => `${await un.query.DataRenewal.PermanentStorageUsed.getValue()} of ${await un.constants.DataRenewal.MaxPermanentStorageSize()}`);
     }

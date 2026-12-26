@@ -268,3 +268,8 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `.github/workflows/deploy.yml`
 - Change: before deploying, read the name signer's test PAS and run the step of `dev-funds.yml` when it is under 17.
 - Kind: script
+
+## 2026-12-25 Going Dutch: a promise that outlasts the files
+- File: `recipe/1-pitch.md`, `recipe/ref/known-facts.md`
+- Change: a product with `bulletin` in its stack says in PRODUCT.md who stores the files again, when, and what a person sees before they go. Three product reviews asked for it. `known-facts.md` now says how to read the day (done).
+- Kind: stage

@@ -16,6 +16,7 @@ For people who make things with AI and can't afford to give them away, and for p
 - **The refund is worth sending.** A card fee would be more than the 20 cents.
 - **The maker gets the cost back and never more.** A bill padded with fake buyers earns nothing.
 - **The files are sealed.** The page fetches and checks them before you pay, and they open once you're in.
+- **The files stay while people want them.** Paseo's storage lets a file go after two weeks. Whoever joins stores it again, so the two weeks start over. The set says the day, and the chat warns the people in it before that day comes.
 
 The contract is `contracts/GoingDutch.sol`, on Paseo, a test network. The money is test CASH.
 
@@ -23,7 +24,7 @@ The contract is `contracts/GoingDutch.sol`, on Paseo, a test network. The money 
 
 In the Polkadot app, open `going-dutch-dec25.paseo`. In a browser: [going-dutch-dec25.paseo.li](https://going-dutch-dec25.paseo.li/), or [the sample](https://going-dutch-dec25.paseo.li/#demo=start), which needs no account.
 
-In the chat, type what you need, like "boats". You can get a set there, and take back what others brought.
+In the chat, type what you need, like "boats". You can get a set there, take back what others brought, and keep a set's files up.
 
 ## Not tested inside the app
 

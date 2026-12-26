@@ -71,7 +71,7 @@ The sample opens on Friday, December 25, 2026, at 7:40 pm in London, on Noor's p
 - **A padded bill.** Nobody can check it, and the page says it is the maker's own figure. The share and the pictures decide. Fake buyers don't help a maker: all of it together never pays more than the cost.
 - **Files that aren't what was shown.** People who joined can say so, and the count shows to everyone.
 - **The key.** The page fetches the files and checks them before anyone pays. The contract gives the key to people who are in. Somebody who digs can read it, and a buyer can pass files on. No screen says otherwise.
-- **Files on the network last about two weeks.** Noor downloads hers. Mika, or anyone who has them, can put them back.
+- **Files on the network last two weeks after they were last stored.** Whoever joins stores them again, with one more yes in the app before the payment. The page reads the day from the chain and shows it. Three days before it, the chat tells the people who are in, and one press keeps them up.
 - **The cents** add up in one place and are taken when they're worth taking.
 
 **What a stranger still sees:** which account joined what, when, and for how much. The files are locked, the pictures are not.
