@@ -16,7 +16,7 @@
   "vetoed": [],
   "fact": "What a set cost never changes, so each new person makes it cheaper for everyone already in.",
   "fuse": {
-    "on_screen": "A board of sets, one per row, with the share as it stands now at the end of each. The one in hand opens in place and turns dark: the picture, the share at 84 px, and under it the list of the people who paid, each with the same share beside their name.",
+    "on_screen": "A board of sets, one per row, with the share as it stands now at the end of each. The one in hand opens in place and turns dark: the picture and the share at 84 px. Under it, back on the board, the list of the people who paid, each with the same share beside their name.",
     "first_thumb": "Pressing Join drops your name in at the top of the list, and every share on it falls together from $3.00 to $2.80."
   },
   "reference": {
@@ -54,7 +54,11 @@
     },
     {
       "family": "Plein",
-      "role": "text"
+      "role": "text",
+      "weights": [
+        400,
+        700
+      ]
     }
   ],
   "sizes": [
@@ -82,5 +86,5 @@
     "Post a set you made, and what it cost you.",
     "You’re in. Everyone’s share fell to $2.80."
   ],
-  "first_screen": "At 390 by 844: a bar 52 px high with 'Going Dutch' at 17 px on the left (72 px in inside the app) and 'Post a set' on the right. Below it a board. Row one, 72 px: a small picture of a night market, its name, '9 of 20 in' and '$3.00' at 22 px on the right. Then the open row, dark green with 28 px corners, from 128 to about 700 px: the picture of 24 boats across its full width and 190 px tall, 'Harbor boats' at 22 px, 'Mika, 24 models' at 17 px, '$2.80' at 84 px, a coral button 56 px high with its top at 520 px, 'Join for $2.80', and the list of who is in: three names at 17 px in rows of 44 px with $3.00 beside each, and '11 more'. Under it two more rows of the board: 'Road signs' and 'Stone walls', which says 'Free'."
+  "first_screen": "At 390 by 844: a bar 52 px high with 'Going Dutch' at 17 px on the left (72 px in inside the app) and 'Post a set' on the right. Below it a board. Row one, 72 px: a small picture of a night market, its name, '9 of 20 in' and '$3.00' at 22 px on the right. Then the open row, dark green with 28 px corners, from 128 to about 560 px: the picture of 24 boats across its full width and 190 px tall, 'Harbor boats' at 22 px, 'Mika, 24 models' at 17 px, '$2.80' at 84 px, a coral button 56 px high with its top at 520 px, 'Join for $2.80'. Under it on the pale board the list of who is in: five names at 17 px in rows of 44 px with $3.00 beside each, and '9 more'. Then two more rows of the board: 'Road signs' and 'Stone walls', which says 'Free'."
 }

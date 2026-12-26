@@ -103,7 +103,7 @@ export class Sheet {
     if (this.stop) put(this.foot, el("p", { role: "alert" }, trouble(this.stop)), yes("Try again", () => { this.stop = null; this.draw(); void this.check(); }), no);
     else if (t.phase === "failed") {
       const again = canRetry(t);
-      put(this.foot, el("p", { role: "alert" }, trouble(t.failure, t.sent)), yes(t.failure.code === "cash-short" ? "I’ve added some" : again ? "Try again" : "Look again", () => { if (again) { this.tx.reset(); void this.check(); } else this.away(); }), no);
+      put(this.foot, el("p", { role: "alert" }, trouble(t.failure, t.sent)), yes(again && t.failure.code !== "cash-short" ? "Try again" : "Look again", () => { if (again) { this.tx.reset(); void this.check(); } else this.away(); }), no);
     } else if (t.phase === "review") put(this.foot, yes(ask.yes, () => void this.go()), no);
     else if (underway(t)) put(this.foot, yes(WAIT[t.phase as "sending"], null), el("span", { class: "no", "aria-hidden": "true" }));
     else put(this.foot, yes(ask.yes, null), no);
