@@ -36,9 +36,9 @@ function shopOn(app: App, stage: Stage | null): { shop: Shop; tx: Tx; own(): Pro
     const { contract, live, tx } = openStage(sample, stage, 380), files = new SampleFiles();
     files.gone = goneIn(stage);
     let cut = stage === "offline";
-    const reader = async () => { if (cut) { cut = false; throw new Error("no answer"); } return contract; };
+    const reader = async () => { if (cut) throw new Error("no answer"); return contract; };
     setInterval(() => contract.advance(1), 1000);
-    return { shop: new Shop({ sample: true, reader, signer: async () => contract, files, front: (d) => files.front(d), live, name: async () => nameOf(contract.me()), keepName: async () => undefined }), tx, own: async () => openIn(stage) };
+    return { shop: new Shop({ sample: true, reader, again: () => { cut = false; }, signer: async () => contract, files, front: (d) => files.front(d), live, name: async () => nameOf(contract.me()), keepName: async () => undefined }), tx, own: async () => openIn(stage) };
   }
   const reader = async () => {
     const c = await app.reader();

@@ -22,6 +22,6 @@
     { "name": "close-sheet", "hash": "#demo=mine", "clicks": ["[data-key=close]"], "wait": 700 },
     { "name": "post", "hash": "#demo=start", "clicks": ["[data-key=post]"], "wait": 600 },
     { "name": "empty", "hash": "#demo=empty", "wait": 600 },
-    { "name": "link-broken", "hash": "#set=9x", "wait": 900 }
+    { "name": "link-broken", "hash": "#demo=lost", "wait": 900 }
   ]
 }

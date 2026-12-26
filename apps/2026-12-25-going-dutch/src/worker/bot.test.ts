@@ -76,7 +76,7 @@ test("a no in the app and an unknown end get the product's words", async () => {
   await bot.tick();
   p.contract.failNext = new ChainError({ code: "declined" });
   await bot.onText(ROOM, "take it back");
-  assert.equal(p.last()?.text, "You said no, so nothing was sent.");
+  assert.equal(p.last()?.text, "Refused in the app. Nothing was sent.");
   p.contract.failNext = new ChainError({ code: "unconfirmed" }, "unknown");
   await bot.onText(ROOM, "take it back");
   assert.match(p.last()!.text, /may still go through/);

@@ -28,11 +28,11 @@ type Slug = keyof typeof SETS;
 type Tale = FakeContract<Room>;
 interface Made { slug: Slug; by: Name; title: string; what: string; bill: string; ask: bigint; first: number }
 const MADE = {
-  walls: { slug: "stone-walls", by: "Teo", title: "Stone walls", what: "16 pieces of wall", bill: "3D credits $12", ask: UNIT, first: 12 },
-  signs: { slug: "road-signs", by: "Sanna", title: "Road signs", what: "12 signs on posts", bill: "Coding agent $8", ask: 2n * UNIT, first: 4 },
-  boats: { slug: "harbor-boats", by: "Mika", title: "Harbor boats", what: "24 boats that match", bill: "3D credits $28, coding agent $14", ask: 3n * UNIT, first: 14 },
-  market: { slug: "night-market", by: "Ivo", title: "Night market", what: "9 stalls and 9 small things", bill: "3D credits $41, coding agent $19", ask: 3n * UNIT, first: 20 },
-  pines: { slug: "pines", by: "Noor", title: "Pines", what: "30 trees, some of them bare", bill: "3D credits $22, coding agent $8", ask: 1_500_000n, first: 20 },
+  walls: { slug: "stone-walls", by: "Teo", title: "Stone walls", what: "16 pieces of 3D wall", bill: "3D credits $12", ask: UNIT, first: 12 },
+  signs: { slug: "road-signs", by: "Sanna", title: "Road signs", what: "12 road signs in 3D", bill: "Coding agent $8", ask: 2n * UNIT, first: 4 },
+  boats: { slug: "harbor-boats", by: "Mika", title: "Harbor boats", what: "24 matching 3D boats", bill: "3D credits $28, coding agent $14", ask: 3n * UNIT, first: 14 },
+  market: { slug: "night-market", by: "Ivo", title: "Night market", what: "9 stalls and 9 props in 3D", bill: "3D credits $41, coding agent $19", ask: 3n * UNIT, first: 20 },
+  pines: { slug: "pines", by: "Noor", title: "Pines", what: "30 pine trees in 3D", bill: "3D credits $22, coding agent $8", ask: 1_500_000n, first: 20 },
 } satisfies Record<string, Made>;
 
 const to = (c: Tale, at: number): Tale => (at > c.clock ? c.advance(at - c.clock) : c);
@@ -67,7 +67,7 @@ function pines(c: Tale): Tale {
   return join(c, PINES, ["Ivo", "Lena", "Mika"], 5 * 3600);
 }
 
-export const STAGES = ["start", "refused", "short", "offline", "gone", "market", "walls", "later", "doubted", "mine", "maker", "quiet", "empty"] as const;
+export const STAGES = ["start", "refused", "short", "offline", "gone", "market", "walls", "later", "doubted", "mine", "maker", "quiet", "empty", "lost"] as const;
 export type Stage = (typeof STAGES)[number];
 
 export const sample: Scenario<Room, Signal, Stage> = {
@@ -97,11 +97,13 @@ export const sample: Scenario<Room, Signal, Stage> = {
     quiet: { as: PEOPLE.Noor, play: (c) => { later(c).as(PEOPLE.Noor).run(collectCall([BOATS])); } },
     /** Nobody has posted anything. */
     empty: { as: PEOPLE.Noor, play: () => undefined },
+    /** A link to a set there never was. */
+    lost: { as: PEOPLE.Noor, play: story },
   },
 };
 
 /** Which set stands open when a stage begins. */
-export const openIn = (s: Stage): number | null => (s === "empty" ? null : s === "market" || s === "doubted" ? MARKET : s === "walls" ? WALLS : s === "mine" ? PINES : BOATS);
+export const openIn = (s: Stage): number | null => (s === "empty" ? null : s === "lost" ? 99 : s === "market" || s === "doubted" ? MARKET : s === "walls" ? WALLS : s === "mine" ? PINES : BOATS);
 
 /** The sample's sets, fetched from beside the page. A set posted in the sample stays in memory. */
 export class SampleFiles implements Files {

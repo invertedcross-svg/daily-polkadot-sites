@@ -16,6 +16,8 @@ export interface Parcel {
 }
 export interface Seen {
   net: "looking" | "ready" | "offline";
+  /** Why there is no answer. */
+  why?: Failure;
   /** Newest first. */
   list: Post[];
   me: string | null;
@@ -33,6 +35,8 @@ export interface Ports {
   reader(): Promise<Contract>;
   /** The contract with the person's account. It prompts, so call it from a tap. */
   signer(): Promise<Contract>;
+  /** The person asked for another try. */
+  again?(): void;
   files: Files;
   /** The open part of a file, when it is known before the file is here. */
   front?(digest: Hex): { front: Front; size: number } | null;
@@ -79,7 +83,7 @@ export class Shop {
       if (mine !== this.turn) return;
       this.state.set((s) => ({ ...s, net: "ready", list, me, standing, people: { ...s.people, ...people } }));
       void this.pictures();
-    } catch { if (mine === this.turn) this.state.set({ net: "offline" }); }
+    } catch (e) { if (mine === this.turn) this.state.set({ net: "offline", why: toChainError(e).failure }); }
   }
   /** Pictures for the rows, two at a time, newest first. */
   private busy = false;
@@ -103,7 +107,7 @@ export class Shop {
       this.set(p.id, front ? { file: "here", front, size: b.length } : { ...LOOKING, file: "odd" });
     } catch { this.set(p.id, { ...LOOKING, file: "unreachable" }); }
   }
-  again(): void { this.state.set((s) => ({ ...s, net: "looking", parcels: Object.fromEntries(Object.entries(s.parcels).filter(([, x]) => x.file === "here")) })); void this.look(); }
+  again(): void { this.p.again?.(); this.state.set((s) => ({ ...s, net: "looking", parcels: Object.fromEntries(Object.entries(s.parcels).filter(([, x]) => x.file === "here")) })); const id = this.watched; this.watched = null; void this.open(id).then(() => this.look()); }
 
   /** Follows one set while it stands open. */
   async open(id: number | null): Promise<void> {
@@ -119,7 +123,7 @@ export class Shop {
     } catch (e) {
       const f = toChainError(e).failure;
       if (f.code === "reverted") this.state.set((s) => ({ ...s, missing: [...s.missing, id] }));
-      else this.state.set({ net: "offline" });
+      else this.state.set({ net: "offline", why: f });
     }
   }
 

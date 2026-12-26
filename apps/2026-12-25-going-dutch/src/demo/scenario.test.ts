@@ -15,7 +15,7 @@ test("every stage opens the same way twice", () => {
     assert.equal(a.contract.clock, b.contract.clock);
     assert.equal(a.contract.me(), sample.stages[stage].as);
     const id = openIn(stage);
-    if (id !== null) assert.ok(a.contract.peek().posts[id - 1]);
+    if (id !== null) assert.equal(!!a.contract.peek().posts[id - 1], stage !== "lost");
   }
 });
 
