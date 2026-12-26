@@ -6,12 +6,14 @@ import { BOATS, MARKET, PEOPLE, sample, type Name } from "../demo/sample.ts";
 import { openStage } from "../demo/scenario.ts";
 import { Bot } from "./bot.ts";
 import { Log } from "./log.ts";
-import { HOME, script } from "./script.ts";
+import { HOME, makeScript } from "./script.ts";
+
 
 const lines: string[] = [];
 const { contract } = openStage(sample, "start", 0);
 let shown = "";
 function phone(who: Name) {
+  const script = makeScript({ has: async () => true, name: async () => who });
   const at = () => { if (shown !== who) { shown = who; lines.push("", `[${who}’s phone, room “${HOME.name}”]`); } };
   const bot = new Bot({
     script, store: localStore(null), log: new Log(), memoryKey: `chat-${who}`,
@@ -33,13 +35,13 @@ async function play(): Promise<void> {
   await ivo.look();
   await noor.look();
   await noor.say("I need boats");
+  await noor.press("confirm:yes", "Yes");
   await noor.say("dragons");
-  await joins("Noor", BOATS); // on the page
   await noor.look();
   for (const n of ["Ines", "Karl", "Mara"] as const) await joins(n, BOATS);
   await noor.look();
   await noor.say("money?");
-  await noor.press("take", "Take 46¢");
+  await noor.press("take", "Collect 46¢");
   await joins("Noor", MARKET);
   await ivo.look();
 }

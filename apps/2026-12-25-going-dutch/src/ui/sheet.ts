@@ -21,7 +21,7 @@ export interface Ask {
   /** Runs when the call is in a block, before the sheet goes away. */
   done(): void | Promise<void>;
 }
-const WAIT = { permission: "Allow it in the app", approval: "Say yes in the app", sending: "Sending" } as const;
+const WAIT = { permission: "Say yes in the app", approval: "Say yes in the app", sending: "Sending" } as const;
 
 export class Sheet {
   readonly el = el("dialog", { class: "sheet", "aria-labelledby": "sheet-title" });

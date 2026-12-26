@@ -33,7 +33,7 @@ export function start(app: App): void {
 /** The shop on the person's own data, or on the sample. */
 function shopOn(app: App, stage: Stage | null): { shop: Shop; tx: Tx; own(): Promise<number | null> } {
   if (stage) {
-    const { contract, live, tx } = openStage(sample, stage, 380), files = new SampleFiles();
+    const { contract, live, tx } = openStage(sample, stage, 210), files = new SampleFiles();
     files.gone = goneIn(stage);
     let cut = stage === "offline";
     const reader = async () => { if (cut) throw new Error("no answer"); return contract; };

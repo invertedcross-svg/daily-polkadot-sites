@@ -8,7 +8,9 @@ import { BOATS, MARKET, PEOPLE, sample, type Name, type Stage } from "../demo/sa
 import { openStage } from "../demo/scenario.ts";
 import { Bot, type Deps } from "./bot.ts";
 import { Log } from "./log.ts";
-import { script } from "./script.ts";
+import { makeScript } from "./script.ts";
+
+const script = makeScript({ has: async () => true, name: async () => "" });
 
 const ROOM = "going-dutch-dec25/home";
 function phone(stage: Stage = "later", over: Partial<Deps> = {}, who: Name = "Noor") {
@@ -38,6 +40,23 @@ test("a word finds a set, and the link opens it on the page", async () => {
   assert.match(p.last()!.text, /Free, 24 in/);
   await bot.onText(ROOM, "dragons");
   assert.match(p.last()!.text, /^Nobody has posted that\. Newest: Night market/);
+});
+
+test("a set is joined from the chat after a yes, and only when its files are there", async () => {
+  const there = makeScript({ has: async () => true, name: async () => "Noor" }), p = phone("start", { script: there }), bot = await p.make();
+  await bot.tick();
+  await bot.onText(ROOM, "boats");
+  assert.match(p.last()!.text, /^Harbor boats by Mika: .*Get it for \$2\.80 in test money\? The 14 in get 20¢ back each\./);
+  assert.equal((await readPost(p.contract, BOATS)).count, 14);
+  await bot.onText(ROOM, "yes");
+  assert.match(p.last()!.text, /^You’re in\. Download the files here: https:/);
+  assert.equal((await readPost(p.contract, BOATS)).count, 15);
+  await bot.onText(ROOM, "boats");
+  assert.match(p.last()!.text, /15 in\. https:/);
+  const gone = phone("start", { script: makeScript({ has: async () => false, name: async () => "Noor" }) }), b = await gone.make();
+  await b.tick();
+  await b.onText(ROOM, "boats");
+  assert.match(gone.last()!.text, /14 in\. https:/);
 });
 
 test("what came back is said once, also after a restart, and is taken with one press", async () => {

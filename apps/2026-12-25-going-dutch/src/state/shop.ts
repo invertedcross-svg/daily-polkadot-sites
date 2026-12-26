@@ -153,6 +153,12 @@ export class Shop {
     this.bytes.set(id, b);
     return b;
   }
+  /** Puts the same file back, so it stays two more weeks. Anyone who has it can. */
+  async renew(id: number): Promise<void> {
+    const b = await this.fetch(id);
+    await this.p.signer();
+    await this.p.files.put(b);
+  }
   /** The zip inside, for someone who may have the key. */
   async files(id: number): Promise<Uint8Array<ArrayBuffer>> {
     const b = await this.fetch(id), c = await this.p.reader(), me = c.me() ?? "0x0000000000000000000000000000000000000000";

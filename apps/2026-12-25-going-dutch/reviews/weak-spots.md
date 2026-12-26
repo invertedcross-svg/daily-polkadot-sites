@@ -20,8 +20,10 @@ What a hostile or a confused person can do, and what is left open.
 
 ## The files
 
-- **They last about two weeks** on the network's storage. After that the page says they are gone, takes no money, and anyone who has them can post them again.
+- **They last about two weeks** on the network's storage. After that the page says they are gone, takes no money, and anyone who has them can post them again. Until then, anyone who is in can press "Keep the files up", which stores the same file for two more weeks. The pay sheet says to download soon.
 - The picture on each set is public. The files are not.
+- **One flat picture.** You can't turn a model or look at one alone before you pay.
+- **A phone is the wrong place for a zip.** The page opens on a computer too, with the same account.
 
 ## What a stranger can see
 

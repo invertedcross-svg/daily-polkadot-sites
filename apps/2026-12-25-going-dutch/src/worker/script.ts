@@ -1,11 +1,11 @@
 // What the chat says. One room. It finds sets by a word, says when money came back, and takes it.
-// Joining stays on the page, because only the page looks at the files before anyone pays.
+// It lets someone in only after it has seen that the files are there, as the page does.
 // look() only reads: it runs every 15 seconds and before every answer.
 
 import type { Failure } from "../chain/errors.ts";
-import { collectCall, joinedBy, madeBy, readPeople, readPost, readShelf, readStanding } from "../chain/dutch.ts";
-import type { Contract } from "../chain/ports.ts";
-import { back, cost, covered, isFree, now, type Post } from "../domain/split.ts";
+import { collectCall, joinCall, joinedBy, madeBy, readPeople, readPost, readShelf, readStanding } from "../chain/dutch.ts";
+import type { Contract, Hex } from "../chain/ports.ts";
+import { back, cost, covered, isFree, next, now, type Post } from "../domain/split.ts";
 import { itemLink, LABEL } from "../site.ts";
 import { FREE, many, priceOf, trouble, usd } from "../ui/lines.ts";
 import type { Happening, Reply, Script, Words } from "./bot.ts";
@@ -23,7 +23,7 @@ const words: Words = {
   yes: "Yes",
   no: "No",
   dropped: "All right, nothing was sent.",
-  sending: "Say yes in the app.",
+  sending: "Say yes when the app asks.",
   expired: "That’s no longer open.",
   busy: "The last one is still waiting.",
   offline: "No answer. Try again in a minute.",
@@ -44,7 +44,14 @@ const take = (mine: Mine[]): Reply => {
 const fits = (p: Post, asked: string[]): number => asked.reduce((n, w) => n + (p.title.toLowerCase().includes(w) ? 2 : 0) + (p.what.toLowerCase().includes(w) ? 1 : 0), 0);
 const line = (p: Post): string => `${p.title} by ${p.by}: ${p.what}. ${isFree(p) ? "Free" : priceOf(p)}, ${p.count} in. ${itemLink("set", p.id)}`;
 
-export const script: Script = {
+export interface Eyes {
+  /** Whether the network still has this file. */
+  has(file: Hex): Promise<boolean>;
+  /** The name the page keeps, or "". */
+  name(): Promise<string>;
+}
+
+export const makeScript = (eyes: Eyes): Script => ({
   words,
   async look(c, me) {
     const events: Happening[] = [], [mine, made] = await Promise.all([mineOf(c, me), madeBy(c, me)]);
@@ -63,7 +70,7 @@ export const script: Script = {
       });
     }
     const total = mine.reduce((a, m) => a + m.waits, 0n);
-    return [{ source: HOME.source, name: HOME.name, events, options: total > 0n ? [{ id: "take", title: `Take ${usd(total, "down")}` }] : [] }];
+    return [{ source: HOME.source, name: HOME.name, events, options: total > 0n ? [{ id: "take", title: `Collect ${usd(total, "down")}` }] : [] }];
   },
   async act(c, me) { return take(await mineOf(c, me)); },
   async read(c, me, _room, text) {
@@ -74,7 +81,19 @@ export const script: Script = {
       return { say: mine.length ? `You’re in ${many(mine.length, "set")}, and ${usd(mine.reduce((a, m) => a + m.waits, 0n), "down")} is waiting.` : "You’re in nothing yet." };
     }
     const list = await readShelf(c), found = list.map((p) => ({ p, n: fits(p, asked) })).filter((x) => x.n > 0 && !x.p.closed).sort((a, b) => b.n - a.n).slice(0, 2);
+    const best = found[0]?.p;
+    if (best && (found.length === 1 || found[0]!.n > found[1]!.n) && !isFree(best) && best.maker !== me && best.doubts * 4 < best.count + 1 && !(await joinedBy(c, me)).includes(best.id)) {
+      const name = await eyes.name();
+      if (name && (await eyes.has(best.file).catch(() => false))) {
+        const pays = next(best), even = best.count >= best.first;
+        return {
+          call: joinCall(best, name),
+          review: `${best.title} by ${best.by}: ${best.what}. ${even ? `${usd(cost(best))} split by ${best.count + 1} people. ` : ""}Get it for ${usd(pays)} in test money? ${even ? `The ${best.count} in get ${usd(now(best) - pays, "down")} back each.` : `It goes to ${best.by} until ${usd(cost(best))} is covered.`} Everyone can see your account and the name ${name}, and it can’t be undone.`,
+          done: `You’re in. Download the files here: ${itemLink("set", best.id)}`,
+        };
+      }
+    }
     if (found.length) return { say: found.map((x) => line(x.p)).join("\n") };
     return { say: list.length ? `Nobody has posted that. Newest: ${list.slice(0, 3).map((p) => p.title).join(", ")}.` : "Nobody has posted anything yet." };
   },
-};
+});
