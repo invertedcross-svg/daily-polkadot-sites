@@ -125,6 +125,7 @@ input::placeholder { color: inherit; opacity: .65; }
 @media (min-width: 60rem) {
   .board, .post { padding-inline: 1.5rem; }
   .top { min-height: 4.5rem; }
+  [data-place="app"] .top { padding-left: var(--edge); }
   .line { grid-template-columns: 7rem minmax(0, 1fr) 8rem 8rem; gap: 1.5rem; min-height: 5.5rem; }
   .thumb { height: 4rem; }
   .line .cost { display: block; text-align: right; opacity: .8; }

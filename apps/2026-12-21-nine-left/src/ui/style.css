@@ -176,6 +176,7 @@ input::placeholder { color: inherit; opacity: .6; }
   /* On paseo.li the host's own bar floats over the top middle of a wide window. */
   [data-place="app"] { --host: 2rem; }
   .top { align-items: flex-start; min-height: calc(7.75rem + var(--host, 0rem)); padding-top: calc(2.25rem + var(--host, 0rem)); font-size: var(--lead); }
+  [data-place="app"] .top { padding-left: 0; }
   .top > button { margin-top: -.5rem; }
   .theirs { padding-inline: 2.5rem; }
   .teacher > .theirs, .dates > .theirs { padding-inline: var(--edge); }
