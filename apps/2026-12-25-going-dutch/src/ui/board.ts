@@ -48,9 +48,9 @@ export class Board {
       net === "ready" && list.length > 0 ? el("button", { type: "button", class: "link", "data-key": "post", onclick: () => this.ways.post() }, "Post yours") : null);
     const lost = this.id !== null && missing.includes(this.id);
     put(this.note,
-      net === "offline" ? plain(null, why?.code === "no-host" ? "Open this in the Polkadot app." : "No connection. Your files and your money are safe.", el("button", { type: "button", class: "go", "data-key": "again", onclick: () => this.shop.again() }, "Try again"))
+      net === "offline" ? plain(null, why?.code === "no-host" ? "Not in the app" : "No connection", why?.code === "no-host" ? "Open this link in the Polkadot app." : "Your files and your money are safe.", el("button", { type: "button", class: "go", "data-key": "again", onclick: () => this.shop.again() }, "Try again"))
       : lost ? el("p", { role: "status" }, "There’s no set at that link. Here are the others.")
-      : net === "ready" && list.length === 0 ? plain("./sets/harbor-boats.webp", "Made something with AI? Post it, and the people who use it pay your AI bill together.", el("button", { type: "button", class: "go", onclick: () => this.ways.post() }, "Post yours"))
+      : net === "ready" && list.length === 0 ? plain("./sets/harbor-boats.webp", "Made something with AI?", "Post it, and the people who use it pay your AI bill together.", el("button", { type: "button", class: "go", onclick: () => this.ways.post() }, "Post yours"))
       : net === "looking" && list.length === 0 ? el("p", { role: "status" }, "Looking.") : null);
     if (net === "offline") { this.rows.replaceChildren(); this.items.clear(); this.open = null; return; }
     for (const [id, li] of this.items) if (!list.some((p) => p.id === id)) { li.remove(); this.items.delete(id); }
@@ -69,7 +69,7 @@ export class Board {
     const parcel = this.shop.state.get().parcels[p.id], inside = this.shop.isIn(p.id) || this.shop.isMine(p);
     return el("button", { type: "button", class: "line", "data-key": `set-${p.id}`, "aria-expanded": "false", onclick: () => this.ways.open(p.id) },
       el("span", { class: "thumb" }, parcel?.front ? el("img", { src: parcel.front.picture, alt: "", decoding: "async" }) : null),
-      el("span", { class: "what" }, el("b", { "data-content": true }, p.title), el("small", {}, this.shop.isMine(p) ? `Yours, ${p.count} in` : inside ? `You and ${many(p.count - 1, "other")}` : p.count < p.first && !isFree(p) ? `${p.count} of ${p.first} people in` : `${many(p.count, "person", "people")} in`)),
+      el("span", { class: "what" }, el("b", { "data-content": true }, p.title), el("small", {}, this.shop.isMine(p) ? `Yours, ${p.count} in` : inside ? `You and ${many(p.count - 1, "other")}` : p.count < p.first && !isFree(p) ? `${p.count} of ${p.first} in` : `${many(p.count, "person", "people")} in`)),
       el("span", { class: "cost" }, `${usd(cost(p))} AI bill`),
       el("span", { class: "end" }, inside && !isFree(p) ? share(now(p)) : priceOf(p)));
   }
@@ -87,7 +87,7 @@ export class Board {
 }
 
 /** The dark card with one thing to say and one thing to press. */
-const plain = (picture: string | null, text: string, act: HTMLElement): HTMLElement => el("div", { class: picture ? "card" : "card bare" }, picture ? el("div", { class: "pic" }, el("img", { src: picture, alt: "24 small boats, as an example" })) : null, el("div", { class: "side" }, el("h2", { role: picture ? null : "alert" }, text), act));
+const plain = (picture: string | null, title: string, text: string, act: HTMLElement): HTMLElement => el("div", { class: picture ? "card" : "card bare" }, picture ? el("div", { class: "pic" }, el("img", { src: picture, alt: "24 small boats, as an example" })) : null, el("div", { class: "side" }, el("div", { class: "name", role: picture ? null : "alert" }, el("h2", {}, title), el("p", {}, text)), el("div", { class: "act" }, act)));
 
 // ---------------------------------------------------------------- the open row
 
@@ -190,14 +190,14 @@ class Open {
   private names(p: Post, s: Sum, inside: boolean): void {
     const me = this.shop.state.get().me, few = this.all || s.names.length <= FEW + 1 ? s.names : s.names.slice(0, FEW), each = this.counting !== null ? s.big : p.count === 0 ? null : now(p);
     this.heads.hidden = s.names.length === 0;
-    put(this.heads, el("span", {}, `${many(s.names.length, "person", "people")} in`), el("span", {}, each === null ? "" : `${each < 1_000_000n ? usd(each) : share(each)} each so far`));
+    put(this.heads, el("span", {}, `${many(s.names.length, "person", "people")} in`), el("span", {}, each === null ? "" : `${each < 1_000_000n ? usd(each) : share(each)} each`));
     put(this.none, s.names.length === 0 ? el("p", { class: "none" }, this.mine ? "Nobody yet. Send the link to someone who’d use it." : `Nobody yet. The first ${p.first} pay ${p.by} back.`) : null);
     put(this.rest, few.length < s.names.length ? el("button", { type: "button", class: "link", "data-key": "all", onclick: () => { this.all = true; this.update(); } }, `${s.names.length - few.length} more`) : null);
     const fresh = this.seen, before = new Map([...this.list.children].map((x) => [(x as HTMLElement).dataset.who, x]));
     this.list.replaceChildren(...few.map((x) => {
-      const row = (before.get(x.who) as HTMLElement | undefined) ?? el("li", { "data-who": x.who }), own = x.who === me && inside;
+      const row = (before.get(x.who) as HTMLElement | undefined) ?? el("li", { "data-who": x.who, "data-content": true }), own = x.who === me && inside;
       row.classList.toggle("you", own);
-      put(row, el("span", { "data-content": true }, x.name));
+      if (row.textContent !== x.name) row.textContent = x.name;
       return row;
     }));
     this.seen = new Set(s.names.map((x) => x.who));
@@ -216,12 +216,12 @@ class Open {
   }
 
   private details(p: Post, x: Parcel | undefined, inside: boolean, doubts: boolean): HTMLElement[] {
-    const fold = (key: string, k: string, v: string, ...body: (Node | string | null | Node[])[]) => { const was = this.facts.querySelector<HTMLDetailsElement>(`details[data-key="${key}"]`)?.open; return el("details", { "data-key": key, open: was ?? false, ontoggle: (e) => { if ((e.target as Element).isConnected) this.update(); } }, el("summary", { "data-key": `fold-${key}` }, el("span", {}, k), el("span", {}, v)), el("div", {}, ...body)); };
+    const fold = (key: string, k: string, v: string, ...body: (Node | string | null | Node[])[]) => { const was = this.facts.querySelector<HTMLDetailsElement>(`details[data-key="${key}"]`)?.open; return el("details", { "data-key": key, open: was ?? false, ontoggle: (e) => { if ((e.target as Element).isConnected) this.update(); } }, el("summary", { "data-key": `fold-${key}` }, el("span", {}, k), el("span", {}, v)), was ? el("div", {}, ...body) : null); };
     const files = x?.front?.files ?? [], left = freeFrom(p) - p.count;
     return [
+      files.length ? fold("inside", "What’s inside", many(files.length, "file"), el("p", {}, `${size(x!.size)} in all.`), el("p", { "data-content": true }, `${files.map((f) => f.name).join(", ")}.`)) : null,
+      fold("may", "Use it in anything", "", el("p", {}, "In things you sell or give away. Just don’t sell the files by themselves.")),
       fold("cost", "The AI bill", usd(cost(p)), el("p", { "data-content": true }, `${p.bill}.`), el("p", {}, this.mine ? "Your own figure. You never get more than this back." : `${p.by}’s own figure. Nobody ever pays ${p.by} more than this.`)),
-      files.length ? fold("inside", "What’s inside", `${many(files.length, "file")}, ${size(x!.size)}`, el("p", { "data-content": true }, `${files.map((f) => f.name).join(", ")}.`)) : null,
-      fold("may", "What you may do", "Use it in anything", el("p", {}, "Sold or free. Just don’t sell the files by themselves.")),
       isFree(p) || x?.file === "gone" || p.closed ? null : fold("falls", "When it’s free", `after ${many(left, "more person", "more people")}`, el("p", {}, `Once it’s down to ${FREE} each, anyone can have it. Whoever paid more gets the difference back.`)),
       p.doubts > 0 || inside ? fold("doubt", "Something wrong?", p.doubts ? `${p.doubts} of ${p.count} say so` : "Tell the others", inside ? [el("p", {}, "If the files aren’t what the picture shows, say so. Everyone will see how many did."), el("button", { type: "button", class: "link", "data-key": "say", onclick: () => this.doubt(!doubts) }, doubts ? "Take it back" : "Say so")] : el("p", {}, "They have the files, and say these aren’t what the picture shows.")) : null,
     ].filter((n): n is HTMLDetailsElement => n !== null);

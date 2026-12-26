@@ -16,23 +16,25 @@ h2:focus-visible { outline: 0; }
 [hidden] { display: none !important; }
 
 .board, .post { max-width: 74rem; margin: 0 auto; padding: env(safe-area-inset-top) 0 calc(2rem + env(safe-area-inset-bottom)); min-height: 100svh; }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; padding: 0 var(--edge); }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; padding: 0 var(--edge); }
 .top h1 { font-size: var(--text); }
 [data-place="app"] .top { padding-left: 4.5rem; }
-.tools { display: flex; align-items: center; gap: .875rem; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .875rem; margin-left: auto; }
 .link { min-height: 2.75rem; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .chip { min-height: 2.25rem; padding: 0 .875rem; border-radius: var(--in); background: var(--harbor); color: var(--foam); font-weight: 700; }
 .note { padding: 0 var(--edge); }
 .note:empty { display: none; }
 .note { padding: 0 .5rem; }
 .note p { font-weight: 700; margin: .25rem 1rem 1rem; }
-.note h2 { font-size: var(--title); letter-spacing: -.02em; line-height: 1.15; margin: 1rem 0 1.5rem; }
+.note h2 { font-size: var(--title); letter-spacing: -.02em; line-height: 1.15; }
+.note .name { padding: 0; margin: .75rem 0 1.25rem; }
+.note .name p { margin: .5rem 0 0; font-weight: 400; }
 .end-note { padding: 1rem var(--edge) 0; opacity: .8; }
 .end-note:empty { display: none; }
 
 /* ---- a row of the board */
 .rows > li { padding: 0 .5rem; }
-.rows > li + li:not(.is-open) .line { border-top: 1px solid var(--line); }
+.rows > li + li:not(.is-open)::before { content: ""; display: block; height: 1px; margin: 0 1rem; background: var(--line); }
 .line { display: grid; grid-template-columns: min(4.25rem, 18vw) minmax(0, 1fr) auto; align-items: center; gap: min(.875rem, 3.6vw); width: 100%; min-height: 4.75rem; padding: .5rem 1rem; }
 .thumb { height: 3.25rem; border-radius: var(--in); overflow: hidden; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
@@ -135,7 +137,14 @@ h1, h2, .big, .end, .go, .note p, .step button { font-variant-numeric: lining-nu
   .card { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; padding: 1.75rem 2rem; }
   .card .pic { align-self: center; }
   .note .card { grid-template-columns: minmax(0, 1.45fr) minmax(22rem, 1fr); }
-  .note .card.bare, .open .card.bare { grid-template-columns: minmax(0, 32rem); }
+  .note > p { margin-inline: 2rem; }
+  .note .card { align-items: center; }
+  .card.bare .side { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(22rem, 1fr); column-gap: 2.5rem; align-items: center; }
+  .bare .name, .bare .cost-now { grid-column: 1; }
+  .bare .act { grid-column: 2; }
+  .open .bare .act { grid-row: 2; }
+  .bare .why { grid-column: 1 / -1; margin-top: 0; }
+  .rows > li + li:not(.is-open)::before { margin: 0 2rem; }
   .people, .more { padding: 0; margin: .75rem 0 1rem; }
   .people { grid-column: 2; grid-row: 2; margin-right: 2rem; }
   .more { grid-column: 1; grid-row: 2; margin-left: 2rem; }

@@ -39,7 +39,7 @@ export class PostPage {
         this.box,
         field("title", "Name", "Harbor boats", 48), field("what", "What’s in it", "24 matching 3D boats", 90), field("by", "Your name", "Mika", 24),
         field("cost", "What it cost you", "$42", 9, "decimal"), field("bill", "AI tools you paid for", "3D credits $28, coding agent $14", 200),
-        el("div", { class: "step", role: "group", "aria-label": "People who cover it" }, el("span", {}, "Paid back by the first"), el("button", { type: "button", "aria-label": "Fewer", "data-key": "fewer", onclick: step(-1) }, "\u2212"), this.count, el("button", { type: "button", "aria-label": "More", "data-key": "more", onclick: step(1) }, "+"))),
+        el("div", { class: "step", role: "group", "aria-label": "People who cover it" }, el("span", {}, "Paid back by"), el("button", { type: "button", "aria-label": "Fewer", "data-key": "fewer", onclick: step(-1) }, "\u2212"), this.count, el("button", { type: "button", "aria-label": "More", "data-key": "more", onclick: step(1) }, "+"))),
       el("div", { class: "result" }, this.shows, this.foot));
     shop.posting.subscribe(() => this.update());
     this.update();
