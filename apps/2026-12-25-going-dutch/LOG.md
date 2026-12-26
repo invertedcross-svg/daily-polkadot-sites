@@ -1,0 +1,2 @@
+2026-12-26 orient done. This build fills the gap at 25 December and is made on 26 December. The subject came from the owner: share what assets earn, so people can afford to give away what they made with AI. Newest Paseo probe: 26 Dec.
+2026-12-26 pitch done. Three ways of sharing the money were pitched, not three subjects. Round 1: Going Dutch first, rework, 19 of 25: it didn't say what the first people pay. Round 2: Going Dutch first, build, 19 of 25. Categories skipped: events and health. Shape `split` is new. Next: contract, then stage 2.
