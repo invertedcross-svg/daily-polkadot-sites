@@ -70,7 +70,7 @@ h2:focus-visible { outline: 0; }
 .in em { font-style: normal; font-weight: 400; }
 .in .you { margin: 0 -.625rem; padding: 0 .625rem; border-radius: var(--in); border-color: transparent; background: var(--harbor); color: var(--foam); font-weight: 700; }
 .in .you + li { border-color: transparent; }
-.people > div > .link { border-top: 1px solid var(--line); width: 100%; min-height: 3rem; padding: .5rem 0; }
+.people > div:has(> .link) { border-top: 1px solid var(--line); padding-top: .125rem; }
 .none { padding: .5rem 0; }
 
 .facts { margin-top: .5rem; }
