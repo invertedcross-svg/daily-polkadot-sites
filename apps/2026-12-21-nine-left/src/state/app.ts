@@ -1,7 +1,7 @@
 // Everything below the interface, wired together. boot() returns at once: the state fills in as the
 // host answers, and the chain client loads on first use.
 
-import { signals, type Signal } from "../chain/example.ts";
+import { signals, type Signal } from "../chain/nineleft.ts";
 import { connect, followTheme, insideHost, openStore, type Session, type Theme } from "../chain/host.ts";
 import type { PaseoContract } from "../chain/paseo.ts";
 import type { KV, Live } from "../chain/ports.ts";
@@ -31,6 +31,8 @@ export interface App {
   signer(): Promise<PaseoContract>;
   /** Asks the app for the account again. */
   retryAccount(): Promise<void>;
+  /** The person's name in the app. It prompts, so ask only where the name shows. */
+  username(): Promise<string | null>;
   /** The one write in progress. Make another with createTx() when a screen needs its own. */
   tx: Tx;
   live: Live<Signal>;
@@ -79,6 +81,7 @@ export function boot(): App {
   return {
     state, kv, reader, signer,
     retryAccount: async () => { await (await session())?.retry(); },
+    username: async () => (await (await session())?.username()) ?? null,
     tx: createTx(signer),
     live: new LiveChannel<Signal>(signals, h160),
   };

@@ -2,12 +2,12 @@
 // When you replace the example contract, change the two imports and NAME.
 
 import { decodeErrorResult, decodeEventLog, bytesToHex, type Abi } from "viem";
-import artifact from "../../contracts/build/Example.json" with { type: "json" };
+import artifact from "../../contracts/build/NineLeft.json" with { type: "json" };
 import book from "../../contracts/deployments.json" with { type: "json" };
 import { ChainError } from "./errors.ts";
 import type { ContractEvent, Hex } from "./ports.ts";
 
-const NAME = "Example";
+const NAME = "NineLeft";
 const ZERO = "0x0000000000000000000000000000000000000000";
 
 export const ABI = artifact.abi as unknown as Abi;
