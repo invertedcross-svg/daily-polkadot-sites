@@ -18,7 +18,7 @@ h2:focus-visible { outline: 0; }
 [hidden] { display: none !important; }
 
 /* ---- two sides, one line between them */
-.side { display: flex; flex-direction: column; min-height: 100svh; background: var(--theirs); }
+.side { display: flex; flex-direction: column; min-height: 100svh; }
 .mine { background: var(--mine); color: var(--ink); }
 .theirs { background: var(--theirs); color: var(--paper); }
 .mine, .theirs { position: relative; display: flex; flex-direction: column; padding: 0 var(--edge); }
@@ -27,9 +27,12 @@ h2:focus-visible { outline: 0; }
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; min-height: 3.25rem; padding-top: calc(.5rem + env(safe-area-inset-top)); font-weight: 600; }
 .top > :last-child:not(:first-child, button) { font-weight: 400; text-align: right; }
 .top > button { min-height: 2.75rem; font-weight: 600; }
+.top > p:only-child { margin-left: auto; }
+.top:has(button) { margin-bottom: .625rem; }
 [data-place="app"] .top { padding-left: 3.25rem; }
 .top > button, .foot > button, .list button { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .count { font-family: var(--display); font-weight: 400; font-size: var(--count); line-height: .95; letter-spacing: -.015em; margin-left: -.03em; padding-top: .25rem; white-space: nowrap; }
+.way .count { letter-spacing: -.035em; }
 .under { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1.25rem; margin-top: .5rem; font-size: var(--lead); line-height: 1.3; font-weight: 600; }
 .under > :first-child { flex: 1 1 12rem; }
 .under > :last-child:not(:first-child) { flex: none; font-size: var(--text); font-weight: 400; }
@@ -199,8 +202,8 @@ input::placeholder { color: inherit; opacity: .6; }
   .room { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); flex: 1; height: auto; max-height: 34rem; gap: 1rem 0; margin: 1rem 0; }
   .room .mark { width: 100%; }
   .room.two { grid-template-columns: repeat(6, minmax(0, 1fr)); height: auto; }
-  .late.ask { grid-template-columns: repeat(2, 1fr); }
-  .slip { border-top: 0; border-left: 4px solid var(--mine); inset: 0 0 0 auto; width: max(24rem, 34.4%); height: 100%; padding: 2.5rem; }
+  .late.ask { grid-template-columns: repeat(3, 1fr); }
+  .slip { border-top: 0; box-shadow: 0 0 0 4px var(--mine); inset: 0 0 0 auto; width: max(24rem, 34.4%); height: 100%; padding: 2.5rem; }
   .slip dl { margin: 2rem 0; }
   @keyframes opens { from { translate: 100% 0; } }
 

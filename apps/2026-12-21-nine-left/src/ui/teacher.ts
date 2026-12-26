@@ -33,7 +33,7 @@ export class TeacherSide {
     const { teacher: t, next: c, guests, trouble: bad } = this.desk.state.get();
     if (!t) return;
     const now = this.desk.now(), coming = this.desk.coming(), on = c !== null && door(c, t, now) !== "soon";
-    put(this.top, el("p", {}, said(`${t.what} at ${t.place}`)), el("p", {}, said(c ? `${when(t.zone, c.start, now)}, ${time(t.zone, c.start)}` : "no date set")));
+    put(this.top, el("time", {}, said(c ? `${capital(when(t.zone, c.start, now))}, ${time(t.zone, c.start)}` : "No date yet")), el("p", {}, said(t.place)));
     this.count.textContent = t.stoppedAt ? "Stopped" : !c ? "No date" : on ? `${c.came} here` : `${coming.length} coming`;
     put(this.under, el("p", {}, t.stoppedAt ? "Your students can take back what’s left." : !c ? "Add your next classes, so people can come." : on ? `${usd(c.paid)} ${when(t.zone, c.start, now) === "tonight" ? "tonight" : "for this class"}` : `The door opens at ${time(t.zone, c.start - DOOR)}`),
       c ? el("p", {}, `${`room for ${Math.max(0, c.mats - c.came - coming.length)}`}`) : null);

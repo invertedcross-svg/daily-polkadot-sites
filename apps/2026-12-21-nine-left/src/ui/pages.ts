@@ -22,7 +22,7 @@ export function homePage(to: { teacher(id: number): void; setup(): void; sample(
     el("div", { class: "mine" },
       el("header", { class: "top" }, el("p", {}, "Nine Left")),
       el("h1", { class: "count" }, broken ? "Lost link" : "Still yours"),
-      el("div", { class: "under" }, el("p", {}, broken ? "Nobody teaches at that link. Ask for it again." : "Pay for ten classes. Your teacher gets each one when you’re there.")),
+      el("div", { class: "under" }, el("p", {}, broken ? "Nobody teaches at that link. Ask for it again." : "Buy ten classes. Each is paid when you come.")),
       flock(0, 10),
       el("div", { class: "field paste" }, el("label", { for: "link" }, "Your teacher"), input, wrong),
       act),

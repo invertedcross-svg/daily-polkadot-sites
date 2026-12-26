@@ -2,7 +2,7 @@
 
 import { buyCall, hereCall, takeBackCall, walkInCall } from "../chain/nineleft.ts";
 import { door, DOOR, left, MOST, nextPart, quote, still, until, type Class, type Pack, type Teacher } from "../domain/pack.ts";
-import { date, day, time, when, word } from "../domain/words.ts";
+import { capital, date, day, time, when, word } from "../domain/words.ts";
 import type { Desk } from "./desk.ts";
 import { el, put, said } from "./el.ts";
 import { Flock, Room } from "./flock.ts";
@@ -126,9 +126,9 @@ export class Student {
     if (p?.state === "back" && !c) return { act: "Paid back", is: "done" };
     if (t.stoppedAt) return { act: "Stopped", to: `${t.name} teaches no more`, is: "off" };
     if (this.isIn()) return { act: "You’re in", to: c ? `until ${time(t.zone, until(c))}` : "", is: "done" };
-    if (!mine && !c) return { act: `Buy ${word(t.terms.count).toLowerCase()}`, to: "once there’s a date", is: "off" };
+    if (!mine && !c) return { act: `Buy ${word(t.terms.count).toLowerCase()}`, to: "not yet", is: "off" };
     if (!mine) return { act: `Buy ${word(t.terms.count).toLowerCase()}`, to: usd(t.terms.price), tap: () => this.buy() };
-    if (!c) return { act: "I’m here", to: "once there’s a date", is: "off" };
+    if (!c) return { act: "I’m here", to: "not yet", is: "off" };
     const d = door(c, t, this.now);
     if (d === "full") return { act: "Full", to: "you keep your class", is: "off" };
     if (d === "soon") return { act: "I’m here", to: `from ${day(t.zone, c.start) === day(t.zone, this.now) ? time(t.zone, c.start - DOOR) : date(t.zone, c.start)}`, is: "off" };
@@ -138,10 +138,10 @@ export class Student {
   /** The line under the count: whose the money is, or why it can come back. */
   private still(t: Teacher, p: Pack | null): string {
     if (p?.state === "back" && !this.desk.state.get().next) return `${usd(p.back)} came back to you`;
-    if (!this.open(p)) return `${word(t.terms.count)} classes. ${t.name} is paid for each one when you’re there.`;
+    if (!this.open(p)) return `${t.what} with ${t.name}, who is paid only when you come.`;
     const q = quote(p, t, this.now);
     if (q.why === "stopped") return `${usd(q.back)} still yours. ${t.name} has stopped.`;
-    const what = `${left(p) === 1 ? "class" : "classes"} with ${t.name}, ${usd(still(p))} unspent`;
+    const what = `${t.what.toLowerCase()} ${left(p) === 1 ? "class" : "classes"}, ${usd(still(p))} unspent`;
     if (q.why === "quiet") return what;
     if (q.why === "ended") return `The 20 weeks are over. ${usd(q.back)} is yours.`;
     return what;
@@ -152,7 +152,7 @@ export class Student {
     this.el.dataset.trouble = bad ? "yes" : "";
     if (!t) return;
     const now = this.now, mine = this.open(p) ? p : null, n = mine ? left(mine) : 0;
-    put(this.top, el("p", {}, said(`${t.what} ${mine ? "at" : `with ${t.name},`} ${t.place}`)), el("p", {}, said(c ? `${when(t.zone, c.start, now)}, ${time(t.zone, c.start)}` : t.awayTo > now ? `back ${date(t.zone, t.awayTo)}` : "no date set")));
+    put(this.top, el("time", {}, said(c ? `${capital(when(t.zone, c.start, now))}, ${time(t.zone, c.start)}` : t.awayTo > now ? `Back ${date(t.zone, t.awayTo)}` : "No date yet")), el("p", {}, said(mine ? `${t.name}, ${t.place}` : t.place)));
     this.count.textContent = mine ? leftWords(n) : p?.state === "used" || (p && !c) ? "None left" : each(t.terms);
     put(this.under, el("p", {}, this.still(t, p)));
     // the bird leaves only when this pack paid for a class just now

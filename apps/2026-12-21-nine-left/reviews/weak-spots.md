@@ -27,3 +27,12 @@ What a hostile or a confused person can do, and what is left open.
 
 - The test network can be reset, and every pack with it.
 - One name in the sample, Maren, never appears on her own screen. The product has no need to tell her who she is.
+
+## Left from the finish check
+
+`reviews/finish.md` listed 71 rows. Most are fixed. These stay:
+
+- On a wide screen the green half is nearly empty when a class has no birds to show: no signal, one left with no date, a teacher who went quiet.
+- A sheet on a wide screen is as tall as the window, and short ones end halfway.
+- The flock keeps its places when a bird leaves, so a gap shows on a wide screen. It shows which class was spent.
+- The place on the page where the button sits moves a little between states, because the text above it is one line or two.
