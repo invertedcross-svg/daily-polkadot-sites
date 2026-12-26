@@ -114,7 +114,7 @@ export class Night extends Board {
       if (over) return [how, ...swap];
       const d = due(n.stops, this.w.now(), n.closesAt);
       return [
-        ...(panel.big === "?" ? [how] : [link("sign", "Show the sign", this.ways.sign)]),
+        ...(panel.keys.some((k) => k.tap === this.ways.sign) ? [how] : [link("sign", "Show the sign", this.ways.sign)]),
         link("close", "Close the night", () => { const now = this.w.state.get().night ?? n; this.ways.ask(closeAsk(now, inLine(now.stops), () => void this.w.moved())); }),
         ...(d.earned > 0n ? [link("collect", `Collect ${money(d.earned)}`, () => this.settle())] : []), ...swap,
       ];
@@ -147,7 +147,8 @@ export class Night extends Board {
     if (at && more > 0n) { focus = Math.min(at.place, rows.length); rows.splice(focus, 0, { key: `s${song}`, title: n.songs[song!] ?? "", right: money(at.total), going: true, mark: "place", note: `+${money(more)}` }); }
     const shown = trim(rows, focus);
     // On a wide screen the song you hold stands in the line where it is now, too.
-    if (at && !(more === 0n && line.some((x) => x.song === song))) shown.push({ key: "now", title: n.songs[song!] ?? "", right: money(at.total - more), mark: "yours" });
+    const here = line.findIndex((x) => x.song === song);
+    if (at && (here < 0 || at.place < here)) shown.push({ key: "now", title: n.songs[song!] ?? "", right: money(at.total - more), mark: "yours" });
     return shown;
   }
 
@@ -241,7 +242,7 @@ export class Night extends Board {
       return { title: "That’s the night", sub: back > 0n ? `${sub} ${money(back)} goes back to guests.` : d.earned > 0n || wait.length ? sub : `${sub} The money is with you.`, big: money(total), spread: true, taken: act.text === "Play another night", keys: [act] };
     }
     const up = this.nextUp(n);
-    if (!up) return { title: "Nobody has asked yet", sub: "Guests scan your sign to ask", big: "?", keys: [{ key: "act", text: "Show the sign", tone: "go", tap: this.ways.sign }] };
+    if (!up) return { title: "Nobody has asked yet", sub: "Guests scan your sign to ask", big: "$0", keys: [{ key: "act", text: "Show the sign", tone: "go", tap: this.ways.sign }] };
     if ("who" in up) return { title: up.title, own: true, sub: up.name ? `${up.name} asks` : "Someone asks", big: "$0", keys: [{ key: "act", text: "Start it", tone: "go", tap: () => { void this.w.say({ kind: "now", title: up.title }).then(() => { this.w.drop(up); this.ask = null; this.update(); }); } }] };
     const title = n.songs[up.song] ?? "";
     const from = this.from(n, up);
@@ -302,7 +303,7 @@ export class Night extends Board {
   // ---------------------------------------------------------------- the moment: your money goes up the line
 
   private landed(): void {
-    const figure = this.panel.querySelector<HTMLElement>(".big"), goal = this.line.querySelector<HTMLElement>(".going .sum");
+    const figure = this.panel.querySelector<HTMLElement>(".big"), goal = this.line.querySelector<HTMLElement>(".going .with");
     const finish = () => { this.flying = false; this.more = false; this.choice.dollars = 1; void this.w.moved().then(() => this.update()); };
     if (!figure || !goal || still()) { finish(); return; }
     this.flying = true;

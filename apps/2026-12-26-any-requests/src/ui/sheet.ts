@@ -8,6 +8,8 @@ import { fill, h } from "./h.ts";
 
 export interface Ask {
   title: string;
+  /** The one fact that decides it, above the others. */
+  promise?: string;
   rows: readonly (readonly [string, string])[];
   button: string;
   /** Made when the person says yes to the title, so a prompt for the account comes from a tap. */
@@ -33,6 +35,7 @@ export class Sheet {
   private tx: Tx;
   private contract: () => Promise<Contract>;
   private title = h("h2", { id: "ask", tabindex: "-1" });
+  private promise = h("p", { class: "promise" });
   private rows = h("dl", null);
   private field = h("div", { class: "field" });
   private foot = h("div", { class: "foot", "aria-live": "polite" });
@@ -42,7 +45,7 @@ export class Sheet {
   constructor(tx: Tx, contract: () => Promise<Contract>) {
     this.tx = tx;
     this.contract = contract;
-    this.el.append(this.title, this.field, this.rows, this.foot);
+    this.el.append(this.title, this.field, this.promise, this.rows, this.foot);
     tx.state.subscribe(() => this.draw());
     this.el.addEventListener("cancel", (e) => { e.preventDefault(); this.dismiss(); });
     this.el.addEventListener("click", (e) => { if (e.target === this.el) this.dismiss(); });
@@ -55,6 +58,8 @@ export class Sheet {
     const { name } = ask;
     this.field.hidden = !name;
     fill(this.field, name && [h("label", { for: "who" }, name.label), h("input", { id: "who", maxlength: 24, autocomplete: "given-name", value: name.value, oninput: (e: Event) => name.keep((e.target as HTMLInputElement).value.trim()) })]);
+    this.promise.hidden = !ask.promise;
+    fill(this.promise, ask.promise ?? null);
     fill(this.rows, ask.rows.map(([k, v]) => [h("dt", null, k), h("dd", null, v)]));
     lock(true);
     this.el.showModal();

@@ -7,21 +7,18 @@ import type { Ask } from "./sheet.ts";
 
 type Done = () => void;
 const TO = ["Goes to", "Your account, in test money. No fee"] as const;
-const FREE = ["It costs", "Nothing"] as const;
 
 export function backAsk(n: Tonight, song: number, amount: bigint, name: { value: string }, done: Done): Ask {
   const title = n.songs[song] ?? "";
   return {
     title: `Put ${money(amount)} on ${title}?`,
     name: { label: `Name ${n.name} sees`, value: name.value, keep: (v) => { name.value = v; } },
+    promise: `Not played by ${clockPm(n.closesAt)}? All of it comes back.`,
     rows: [
       ["It costs", `${money(amount)} in test money, no fee`],
-      ["Until it’s played", "It’s locked in a contract. Nobody can touch it"],
       [`If ${n.name} plays it`, `${n.name} gets it 10 minutes later`],
-      [`If not by ${clockPm(n.closesAt)}`, "All of it is yours again"],
-      ["Changed your mind", `Take it off until ${n.name} starts the song`],
+      ["Until it starts", "A contract holds it. You can still take it off"],
       ["Everyone can see", "This name, your account, the song and the amount"],
-      FREE,
     ],
     button: `Put ${money(amount)} on it`,
     call: (c) => backCall(c, n.id, song, amount, name.value),
@@ -44,7 +41,6 @@ export const wrongAsk = (n: Tonight, pile: number, song: number, amount: bigint,
     ["You have", `${money(amount)} of it`],
     ["Then", "This was your last paid song tonight"],
     [`${n.name} sees`, "That you said so"],
-    FREE,
   ],
   button: "That wasn’t it",
   call: () => notPlayedCall(n.id, pile),
@@ -53,7 +49,7 @@ export const wrongAsk = (n: Tonight, pile: number, song: number, amount: bigint,
 
 export const closeAsk = (n: Tonight, waiting: readonly Stop[], done: Done): Ask => ({
   title: "Close the night?",
-  rows: [["Goes back to guests", waiting.length ? `${money(waiting.reduce((x, s) => x + s.total, 0n))}, on ${waiting.length} ${waiting.length === 1 ? "song" : "songs"}` : "Nothing"], ["After this", "You can’t reopen it, only open another night"], FREE],
+  rows: [["Goes back to guests", waiting.length ? `${money(waiting.reduce((x, s) => x + s.total, 0n))}, on ${waiting.length} ${waiting.length === 1 ? "song" : "songs"}` : "Nothing"], ["After this", "You can’t reopen it, only open another night"]],
   button: "Close the night",
   call: () => closeCall(n.id),
   done,
@@ -64,7 +60,6 @@ export const settleAsk = (n: Tonight, d: { played: number[]; unplayed: number[];
   rows: [
     ...(d.earned > 0n ? [TO] : []),
     ...(d.unplayed.length ? [["Not played", `${money(back)} goes back to the guests`] as const] : []),
-    ...(d.earned > 0n ? [] : [FREE]),
   ],
   button: d.earned > 0n ? `Collect ${money(d.earned)}` : "Send it back",
   call: () => settleCall(n.id, d.played, d.unplayed),
@@ -78,7 +73,6 @@ export const openAsk = (o: { name: string; place: string; closesAt: number; song
     ["Songs", `${o.songs.length}`],
     ["When you start a song", "Its money is yours 10 minutes later"],
     ["What you don’t play", "Goes back to the people who asked"],
-    FREE,
   ],
   button: `Open until ${clockPm(o.closesAt)}`,
   call: () => openCall(o.name, o.place, o.closesAt, o.same ? [] : o.songs),
