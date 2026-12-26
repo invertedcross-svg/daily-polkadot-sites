@@ -215,6 +215,7 @@ class Open {
     this.list.replaceChildren(...few.map((x) => {
       const row = (before.get(x.who) as HTMLElement | undefined) ?? el("li", { "data-who": x.who, "data-content": true }), own = x.who === me && inside;
       row.classList.toggle("you", own);
+      row.classList.toggle("long", x.name.length > 7);
       if (row.firstChild?.textContent !== x.name) row.textContent = x.name;
       return row;
     }), ...(more ? [el("li", {}, more)] : []));
@@ -245,7 +246,7 @@ class Open {
     const files = x?.front?.files ?? [], left = freeFrom(p) - p.count;
     return [
       files.length ? fold("inside", "Inside", kinds(files.map((f) => f.name)), el("p", {}, `${size(x!.size)} in all.`), el("p", { "data-content": true }, `${files.map((f) => f.name).join(", ")}.`)) : null,
-      fold("may", "Terms", "use in anything", el("p", {}, "A game, a film, a print, even to sell. Just don’t sell the files by themselves.")),
+      fold("may", "Terms", "any use", el("p", {}, "A game, a film, a print, even to sell. Just don’t sell the files by themselves.")),
       fold("cost", "Bill", usd(cost(p)), el("p", { "data-content": true }, `${p.bill}.`), el("p", {}, this.mine ? "Your own figure. You never get more than this back." : `${p.by}’s own figure. Nobody ever pays ${p.by} more than this.`)),
       isFree(p) || x?.file === "gone" || p.closed ? null : fold("falls", "When it’s free", `after ${many(left, "more person", "more people")}`, el("p", {}, `Once it’s down to ${FREE} each, anyone can have it. Whoever paid more gets the difference back.`)),
       p.doubts > 0 || inside ? fold("doubt", "Something wrong?", p.doubts ? `${p.doubts} of ${p.count} say so` : "warn others", inside ? [el("p", {}, "If the files aren’t what the picture shows, say so. Everyone will see how many did."), el("button", { type: "button", class: "link", "data-key": "say", onclick: () => this.doubt(!doubts) }, doubts ? "Take it back" : "Say so")] : el("p", {}, "They have the files, and say these aren’t what the picture shows.")) : null,
@@ -265,7 +266,7 @@ class Open {
         ["You pay", `${share(pays)}, in test money`],
         ["Who splits it", `Polkadot, not ${p.by}`],
         ["Who gets it", even ? `The ${p.count} in, ${usd(now(p) - pays, "down")} each` : `${p.by}, until ${usd(cost(p))} is covered`],
-        ["When others join", even ? "Part of yours comes back" : `After ${p.first}, part comes back`],
+        ["When others join", even ? "Part of yours comes back" : `After ${p.first}, part returns`],
         ["You get", x?.front ? `${many(x.front.files.length, "file")}. Download today` : "The files. Download today"],
         ["Public", "Your account, this name"],
         ["Undo", "No"],
@@ -309,7 +310,7 @@ class Open {
   }
   private close(): void {
     const p = this.post;
-    this.ways.ask({ title: `End ${p.title}?`, rows: [["New people", "Can’t get it any more"], ["The people in", "Keep the files"], ["What you were paid", "Stays yours"], ["Undo", "No"]], yes: "End it", call: () => this.shop.close(p.id), done: () => this.shop.moved(p.id) });
+    this.ways.ask({ title: `End ${p.title}?`, rows: [["New people", "Can’t get it any more"], ["The people in", "Keep the files"], ["Your money", "Stays yours"], ["Undo", "No"]], yes: "End it", call: () => this.shop.close(p.id), done: () => this.shop.moved(p.id) });
   }
 
   // ------------------------------------------------------------ the opening count
