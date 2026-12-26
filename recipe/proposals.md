@@ -208,3 +208,8 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `recipe/5-copy.md`
 - Change: in step 5, give the plain words for the four facts every sheet repeats: "Fee: The app pays it", "Goes to: Your account, in test money", "Everyone can see: ...", "Where it waits: In a contract, not with <name>". The reader listed "CASH", "Network fee" and "free allowance" on seven sheets.
 - Kind: stage
+
+## 2026-12-26 Any Requests: one sheet named two costs
+- File: `tools/quality/copy.mjs`
+- Change: flag two rows of one sheet with the same label.
+- Kind: script

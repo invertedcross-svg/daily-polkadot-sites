@@ -1,6 +1,10 @@
 # Any Requests: review
 
-SCORES
+| Review | Rounds | Last scores |
+|---|---|---|
+| First screen | 3, passed in the third | 24, 24, 25 of 30 |
+| Design critic | 2, passed in the second | 4 in every score, 5 for distinct |
+| Product reviewer | 1, passed | 4 in every score. Needs in-app proof |
 
 ## Promises and their tests
 
@@ -25,7 +29,7 @@ Every screen ran on the sample, in a browser. Not run in the app: signing in, pu
 
 - **A lie for a few dollars.** Whoever holds more than half the money on a song can say it wasn't played. That account is then out for the night.
 - **A tap without a song.** The player is paid unless the people behind the song object within 10 minutes.
-- **A friend's money.** A player can push their own songs up the line for the price of the fee.
+- **A friend's money.** A player can push their own songs up the line from a second account, and with more than half the money on a song nobody's objection can win.
 - **Everything is public:** the account, the name, the song and the amount.
 - **Money waits.** Nothing moves by itself: someone has to collect.
 

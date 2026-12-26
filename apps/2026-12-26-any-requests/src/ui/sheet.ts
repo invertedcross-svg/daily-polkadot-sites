@@ -107,7 +107,8 @@ export class Sheet {
     }
     const wait = { permission: "Let the app send it", approval: "Approve it in the app", sending: "On its way" }[t.phase as "sending"];
     fill(this.foot, wait
-      ? h("button", { class: "go", type: "button", disabled: true, "data-key": "go" }, wait)
+      // "Not now" keeps its place, so the sheet does not drop under a thumb.
+      ? [h("button", { class: "go", type: "button", disabled: true, "data-key": "go" }, wait), h("span", { class: "plain gone", "aria-hidden": "true" })]
       : [h("button", { class: "go", type: "button", "data-key": "go", disabled: t.phase !== "review", onclick: () => void this.go() }, ask.button), no]);
   }
 }

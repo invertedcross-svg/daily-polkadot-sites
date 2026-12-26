@@ -307,7 +307,9 @@ export class Night extends Board {
     const finish = () => { this.flying = false; this.more = false; this.choice.dollars = 1; void this.w.moved().then(() => this.update()); };
     if (!figure || !goal || still()) { finish(); return; }
     this.flying = true;
-    const a = figure.getBoundingClientRect(), b = goal.getBoundingClientRect();
+    const words = document.createRange(); // the words, not the empty space after them
+    words.selectNodeContents(goal);
+    const a = figure.getBoundingClientRect(), b = words.getBoundingClientRect();
     const dx = b.right - a.right, dy = b.top + b.height / 2 - (a.top + a.height / 2), lean = wide() ? 0 : -Math.min(60, Math.abs(dy) / 3);
     const small = b.height / a.height;
     figure.style.transformOrigin = "100% 50%";
