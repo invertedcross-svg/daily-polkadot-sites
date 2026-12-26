@@ -1,7 +1,7 @@
 // Everything below the interface, wired together. boot() returns at once: the state fills in as the
 // host answers, and the chain client loads on first use.
 
-import { signals, type Signal } from "../chain/example.ts";
+import { signals, type Signal } from "../chain/requests.ts";
 import { connect, followTheme, insideHost, openStore, type Session, type Theme } from "../chain/host.ts";
 import type { PaseoContract } from "../chain/paseo.ts";
 import type { KV, Live } from "../chain/ports.ts";
