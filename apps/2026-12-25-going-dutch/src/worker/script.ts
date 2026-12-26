@@ -1,85 +1,80 @@
-// EXAMPLE, rewrite it: what this product's chat says and offers. Every line in [brackets] is a
-// placeholder for the product's own words. script.look() must be a pure reading of the contract,
-// because it runs every 15 seconds and before every answer.
+// What the chat says. One room. It finds sets by a word, says when money came back, and takes it.
+// Joining stays on the page, because only the page looks at the files before anyone pays.
+// look() only reads: it runs every 15 seconds and before every answer.
 
 import type { Failure } from "../chain/errors.ts";
-import { putCall, readJar, takeCall } from "../chain/example.ts";
-import { formatCash, parseCash } from "../domain/cash.ts";
-import { LABEL } from "../site.ts";
-import type { Script, Words } from "./bot.ts";
+import { collectCall, joinedBy, madeBy, readPeople, readPost, readShelf, readStanding } from "../chain/dutch.ts";
+import type { Contract } from "../chain/ports.ts";
+import { back, cost, covered, isFree, now, type Post } from "../domain/split.ts";
+import { itemLink, LABEL } from "../site.ts";
+import { FREE, many, priceOf, trouble, usd } from "../ui/lines.ts";
+import type { Happening, Reply, Script, Words } from "./bot.ts";
 
-/** The product's own room. Registered first, because "Proceed in chat" opens the first room it finds. */
-/**
- * The worker's own room. `acts: false`: it only reports status, and each group gets a room of its
- * own. `acts: true`, for a product with one room: what a person types here goes to `read` (give
- * `look` a view whose source is HOME.source), and typing "status" gets the status line.
- */
-export const HOME: { source: string; name: string; acts: boolean } = { source: `${LABEL}/home`, name: "[Product name]", acts: false };
+export const HOME: { source: string; name: string; acts: boolean } = { source: `${LABEL}/home`, name: "Going Dutch", acts: true };
 
 export interface Status { signedIn: boolean; account: boolean; rooms: number; problem: string | null; build: string; app: string }
 export const homeWords = {
-  hello: "[Hello: what this chat does, in one line]",
-  updated: (build: string) => `[Updated: build ${build}]`,
-  status: (s: Status) => `[Status: ${s.signedIn ? "signed in" : s.account ? "reading only" : "no account yet"}, rooms ${s.rooms}, build ${s.build}, ${s.app}${s.problem ? `, last problem: ${s.problem}` : ""}]`,
+  hello: "What do you need? Type a word, like “boats”.",
+  updated: (build: string) => `Updated: ${build}`,
+  status: (s: Status) => `${s.signedIn ? "Signed in" : s.account ? "Reading only" : "Not signed in"}, ${s.build}, ${s.app}${s.problem ? `, last problem: ${s.problem}` : ""}`,
 };
-
-const failed: Record<Failure["code"], string> = {
-  "no-host": "[Not inside the app]",
-  "no-account": "[Not signed in]",
-  "not-allowed": "[The app was not allowed to send]",
-  declined: "[You turned it down]",
-  timeout: "[The network took too long]",
-  reverted: "[The contract refused it]",
-  "cash-short": "[Not enough CASH]",
-  "fees-short": "[Not enough for the fee]",
-  "not-deployed": "[The contract is not deployed yet]",
-  "no-contract": "[The contract is not answering]",
-  "dry-run": "[The network could not check it]",
-  dispatch: "[It landed and failed]",
-  unconfirmed: "[Not confirmed yet]",
-  "already-sent": "[Already sent]",
-  submit: "[It was not accepted]",
-  unexpected: "[Something went wrong]",
-};
-
 const words: Words = {
-  ask: "[Reply with a number:]",
-  yes: "[Yes, send it]",
-  no: "[No]",
-  dropped: "[Dropped, nothing sent]",
-  sending: "[Approve it in the app]",
-  expired: "[That no longer applies]",
-  busy: "[Still waiting for the last one]",
-  offline: "[Cannot reach the network]",
-  noAccount: "[Open the page and sign in]",
-  failure: (f, sent) => failed[f.code] + (sent === "unknown" ? " [It may still go through: check before trying again]" : " [Nothing changed]"),
+  ask: "Reply with a number:",
+  yes: "Yes",
+  no: "No",
+  dropped: "All right, nothing was sent.",
+  sending: "Say yes in the app.",
+  expired: "That’s no longer open.",
+  busy: "The last one is still waiting.",
+  offline: "No answer. Try again in a minute.",
+  noAccount: "Sign in on the page first.",
+  failure: (f: Failure, sent) => trouble(f, sent),
 };
+
+const STEP = 250_000n;
+interface Mine { p: Post; paid: bigint; waits: bigint }
+async function mineOf(c: Contract, me: string): Promise<Mine[]> {
+  return Promise.all((await joinedBy(c, me)).slice(0, 20).map(async (id) => { const [p, s] = await Promise.all([readPost(c, id), readStanding(c, id, me)]); return { p, paid: s.paid, waits: back(p, s) }; }));
+}
+const take = (mine: Mine[]): Reply => {
+  const ids = mine.filter((m) => m.waits > 0n).map((m) => m.p.id), total = mine.reduce((a, m) => a + m.waits, 0n);
+  return total > 0n ? { call: collectCall(ids), done: `${usd(total, "down")} is back in your account.` } : { say: "Nothing to take back yet." };
+};
+/** How well a set answers what was typed: a word in its name counts double. */
+const fits = (p: Post, asked: string[]): number => asked.reduce((n, w) => n + (p.title.toLowerCase().includes(w) ? 2 : 0) + (p.what.toLowerCase().includes(w) ? 1 : 0), 0);
+const line = (p: Post): string => `${p.title} by ${p.by}: ${p.what}. ${isFree(p) ? "Free" : priceOf(p)}, ${p.count} in. ${itemLink("set", p.id)}`;
 
 export const script: Script = {
   words,
-  async look(contract) {
-    const jar = await readJar(contract);
-    return [{
-      source: `${LABEL}/jar`,
-      name: "[Jar]",
-      events: [
-        { key: "ready", text: "[The jar is ready. Type an amount to put in]", catchUp: true },
-        ...(jar.total >= 10_000_000n ? [{ key: "ten", text: "[The jar reached 10 CASH]", catchUp: false, notify: "[Product name: the jar reached 10 CASH]" }] : []),
-      ],
-      options: [
-        { id: "see", title: "[See the jar]" },
-        ...(jar.mine > 0n ? [{ id: "take", title: `[Take out ${formatCash(jar.mine)}]` }] : []),
-      ],
-    }];
+  async look(c, me) {
+    const events: Happening[] = [], [mine, made] = await Promise.all([mineOf(c, me), madeBy(c, me)]);
+    for (const { p, paid } of mine) {
+      const steps = Number((paid - now(p)) / STEP);
+      if (isFree(p)) events.push({ key: `free-${p.id}`, catchUp: false, text: `${p.title} got to ${FREE} each, so it’s free for everyone now.` });
+      if (steps > 0) events.push({ key: `back-${p.id}-${steps}`, catchUp: true, text: `${p.count} people are in ${p.title} now. ${usd(paid - now(p), "down")} of your ${usd(paid)} came back.`, notify: `Going Dutch: ${usd(paid - now(p), "down")} came back to you` });
+    }
+    for (const id of made.slice(0, 5)) {
+      const p = await readPost(c, id), people = (await readPeople(c, id, 60)).reverse(), from = p.count - people.length;
+      people.forEach((x, i) => {
+        const n = from + i + 1;
+        if (n > p.first || (n % Math.ceil(p.first / 20) !== 0 && n !== p.first)) return; // at most twenty messages a set
+        const all = n === p.first, text = all ? `${x.name} joined ${p.title}. All ${usd(cost(p))} is back with you.` : `${x.name} joined ${p.title}. ${usd(p.ask)} is yours: ${usd(covered({ ...p, count: n }))} of ${usd(cost(p))}.`;
+        events.push({ key: `got-${id}-${n}`, catchUp: all, text, notify: `Going Dutch: ${x.name} joined ${p.title}` });
+      });
+    }
+    const total = mine.reduce((a, m) => a + m.waits, 0n);
+    return [{ source: HOME.source, name: HOME.name, events, options: total > 0n ? [{ id: "take", title: `Take ${usd(total, "down")}` }] : [] }];
   },
-  async act(contract, _me, _room, option) {
-    const jar = await readJar(contract);
-    if (option.id === "take") return { call: takeCall(), review: `[Take out ${formatCash(jar.mine)} CASH?]`, done: `[Took out ${formatCash(jar.mine)}]` };
-    return { say: `[The jar holds ${formatCash(jar.total)}, yours ${formatCash(jar.mine)}]` };
-  },
-  async read(_contract, _me, _room, text) {
-    const amount = parseCash(text);
-    if (amount === null || amount === 0n) return { say: "[Type an amount, like 5]" };
-    return { call: putCall(amount), review: `[Put in ${formatCash(amount)} CASH? You can take it out later]`, done: `[Put in ${formatCash(amount)}]` };
+  async act(c, me) { return take(await mineOf(c, me)); },
+  async read(c, me, _room, text) {
+    const s = text.toLowerCase().replace(/[^a-z0-9 ]/g, " "), asked = s.split(" ").filter((w) => w.length > 2 && !["any", "the", "need", "for", "some", "have", "you", "with", "and"].includes(w)).map((w) => w.replace(/s$/, ""));
+    if (/\b(take|collect|refund|money back)\b/.test(s)) return take(await mineOf(c, me));
+    if (/\b(money|mine|owe[ds]?)\b/.test(s)) {
+      const mine = await mineOf(c, me);
+      return { say: mine.length ? `You’re in ${many(mine.length, "set")}, and ${usd(mine.reduce((a, m) => a + m.waits, 0n), "down")} is waiting.` : "You’re in nothing yet." };
+    }
+    const list = await readShelf(c), found = list.map((p) => ({ p, n: fits(p, asked) })).filter((x) => x.n > 0 && !x.p.closed).sort((a, b) => b.n - a.n).slice(0, 2);
+    if (found.length) return { say: found.map((x) => line(x.p)).join("\n") };
+    return { say: list.length ? `Nobody has posted that. Newest: ${list.slice(0, 3).map((p) => p.title).join(", ")}.` : "Nobody has posted anything yet." };
   },
 };

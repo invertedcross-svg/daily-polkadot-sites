@@ -1,5 +1,4 @@
 // The deployed contract's address and ABI, and what its bytes mean. Pure: no network.
-// When you replace the example contract, change the two imports and NAME.
 
 import { decodeErrorResult, decodeEventLog, bytesToHex, type Abi } from "viem";
 import artifact from "../../contracts/build/GoingDutch.json" with { type: "json" };

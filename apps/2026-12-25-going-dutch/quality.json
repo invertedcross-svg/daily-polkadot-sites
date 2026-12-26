@@ -1,8 +1,27 @@
 {
-  "timezone": "America/New_York",
+  "timezone": "Europe/London",
   "states": [
-    { "name": "start", "hash": "" },
-    { "name": "demo-start", "hash": "#demo=start", "wait": 1000 },
-    { "name": "demo-error", "hash": "#demo=refused", "wait": 1000 }
+    { "name": "start", "hash": "", "hero": true },
+    { "name": "join-sheet", "hash": "#demo=start", "clicks": ["[data-key=act]"], "wait": 700 },
+    { "name": "joined", "hash": "#demo=start", "clicks": ["[data-key=act]", ".sheet [data-key=yes]"], "motion": true, "hero": true, "wait": 2600 },
+    { "name": "declined", "hash": "#demo=refused", "clicks": ["[data-key=act]", ".sheet [data-key=yes]"], "wait": 1500 },
+    { "name": "short", "hash": "#demo=short", "clicks": ["[data-key=act]"], "wait": 900 },
+    { "name": "what-it-cost", "hash": "#demo=start", "clicks": ["[data-key=cost] summary", "[data-key=falls] summary"], "wait": 500 },
+    { "name": "whats-inside", "hash": "#demo=start", "clicks": ["[data-key=inside] summary", "[data-key=may] summary"], "wait": 500 },
+    { "name": "later", "hash": "#demo=later", "hero": true, "wait": 600 },
+    { "name": "take-back", "hash": "#demo=later", "clicks": ["[data-key=take]"], "wait": 2400 },
+    { "name": "not-covered", "hash": "#demo=market", "wait": 600 },
+    { "name": "not-covered-sheet", "hash": "#demo=market", "clicks": ["[data-key=act]"], "wait": 700 },
+    { "name": "free", "hash": "#demo=walls", "wait": 600 },
+    { "name": "doubted", "hash": "#demo=doubted", "clicks": ["[data-key=doubt] summary"], "wait": 600 },
+    { "name": "files-gone", "hash": "#demo=gone", "wait": 600 },
+    { "name": "offline", "hash": "#demo=offline", "wait": 900 },
+    { "name": "all-rows", "hash": "#demo=mine", "clicks": ["[data-key=shut]"], "wait": 900 },
+    { "name": "maker", "hash": "#demo=maker", "wait": 600 },
+    { "name": "mine", "hash": "#demo=mine", "wait": 600 },
+    { "name": "close-sheet", "hash": "#demo=mine", "clicks": ["[data-key=close]"], "wait": 700 },
+    { "name": "post", "hash": "#demo=start", "clicks": ["[data-key=post]"], "wait": 600 },
+    { "name": "empty", "hash": "#demo=empty", "wait": 600 },
+    { "name": "link-broken", "hash": "#set=9x", "wait": 900 }
   ]
 }

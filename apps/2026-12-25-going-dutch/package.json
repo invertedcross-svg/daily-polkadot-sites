@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@parity/product-sdk-chain-client": "0.14.4",
+    "@parity/product-sdk-cloud-storage": "0.14.4",
     "@parity/product-sdk-descriptors": "0.18.0",
     "@parity/product-sdk-host": "0.38.1",
     "@parity/product-sdk-signer": "0.18.2",

@@ -1,174 +1,97 @@
-// The chat end to end on the fakes: one phone, one contract, a chat that records what it is told.
+// The chat end to end on the sample: one phone, one contract, a chat that records what it is told.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { joinCall, readPost, readStanding } from "../chain/dutch.ts";
 import { ChainError } from "../chain/errors.ts";
-import { putCall, readJar, rules } from "../chain/example.ts";
-import { FakeContract } from "../chain/fake.ts";
 import { localStore } from "../chain/host.ts";
-import { UNIT } from "../domain/cash.ts";
-import { Bot, loadMemory, type Deps } from "./bot.ts";
+import { BOATS, MARKET, PEOPLE, sample, type Name, type Stage } from "../demo/sample.ts";
+import { openStage } from "../demo/scenario.ts";
+import { Bot, type Deps } from "./bot.ts";
 import { Log } from "./log.ts";
 import { script } from "./script.ts";
 
-const [ANA, BEN] = ["0xa1", "0xb2"];
-const ROOM = "room-1";
-
-function phone(over: Partial<Deps> = {}) {
-  const contract = new FakeContract(rules, 1000).fund(ANA, 50n * UNIT).fund(BEN, 50n * UNIT).as(ANA);
-  const store = over.store ?? localStore(null);
-  const said: { text: string; options: string[] }[] = [];
-  const notes: string[] = [];
-  const opened: string[] = [];
-  const log = new Log();
-  const make = () => new Bot({
-    script, store, log, memoryKey: "chat", contract: async () => contract, canSign: () => true,
-    openPage: async () => { opened.push("page"); }, registerRoom: async () => ROOM,
-    post: async (_room, text, options) => { said.push({ text, options: options.map((o) => o.id) }); },
-    notify: async (text) => { notes.push(text); }, ...over,
-  });
-  const other = (amount: bigint) => { contract.as(BEN).run(putCall(amount)).as(ANA); };
-  return { contract, said, notes, opened, log, make, other, last: () => said.at(-1), texts: () => said.map((s) => s.text) };
+const ROOM = "going-dutch-dec25/home";
+function phone(stage: Stage = "later", over: Partial<Deps> = {}, who: Name = "Noor") {
+  const { contract } = openStage(sample, stage, 0), store = over.store ?? localStore(null);
+  contract.as(PEOPLE[who]);
+  const said: { text: string; options: string[] }[] = [], notes: string[] = [], opened: string[] = [], log = new Log();
+  const make = async () => {
+    const bot = new Bot({
+      script, store, log, memoryKey: "chat", contract: async () => contract, canSign: () => true,
+      openPage: async () => { opened.push("page"); }, registerRoom: async (source) => source,
+      post: async (_r, text, options) => { said.push({ text, options: options.map((o) => o.id) }); },
+      notify: async (text) => { notes.push(text); }, ...over,
+    });
+    await bot.start();
+    return bot;
+  };
+  const joins = async (n: Name, id: number) => { const p = await readPost(contract, id); contract.as(PEOPLE[n]).run(joinCall(p, n)).as(PEOPLE[who]); };
+  return { contract, said, notes, opened, log, make, joins, waits: async () => (await readStanding(contract, BOATS, PEOPLE[who])).back, last: () => said.at(-1), texts: () => said.map((s) => s.text) };
 }
 
-test("each event is posted once, also after a restart", async () => {
-  const p = phone();
-  const bot = p.make();
-  await bot.start();
+test("a word finds a set, and the link opens it on the page", async () => {
+  const p = phone("start"), bot = await p.make();
   await bot.tick();
-  await bot.tick();
-  assert.equal(p.said.length, 1);
-  p.other(10n * UNIT);
-  await bot.tick();
-  assert.equal(p.said.length, 2);
-  assert.equal(p.notes.length, 1);
-  const again = p.make();
-  await again.start();
-  await again.tick();
-  assert.equal(p.said.length, 2);
+  await bot.onText(ROOM, "I need some boats!");
+  assert.match(p.last()!.text, /^Harbor boats by Mika: .*\$2\.80, 14 in\. https:\/\/going-dutch-dec25\.paseo\.li\/#set=3$/);
+  await bot.onText(ROOM, "walls");
+  assert.match(p.last()!.text, /Free, 24 in/);
+  await bot.onText(ROOM, "dragons");
+  assert.match(p.last()!.text, /^Nobody has posted that\. Newest: Night market/);
 });
 
-test("news that got old while the worker was stopped is not posted, and never notified", async () => {
-  const p = phone();
-  const bot = p.make();
+test("what came back is said once, also after a restart, and is taken with one press", async () => {
+  const p = phone(), bot = await p.make();
   await bot.tick();
-  p.other(10n * UNIT);
-  const later = p.make();
-  await later.start();
-  await later.tick();
-  await later.tick();
-  assert.equal(p.said.length, 1);
-  assert.deepEqual(p.notes, []);
+  await bot.tick();
+  await (await p.make()).tick();
+  assert.equal(p.texts().filter((t) => t.startsWith("18 people are in Harbor boats now. 46¢ of your $2.80")).length, 1);
+  assert.deepEqual(p.last()?.options, ["take"]);
+  await bot.onPress(ROOM, "take");
+  assert.equal(p.last()?.text, "46¢ is back in your account.");
+  assert.equal(await p.waits(), 0n);
+  await bot.onText(ROOM, "take it");
+  assert.equal(p.last()?.text, "Nothing to take back yet.");
 });
 
-test("an amount is reviewed, then sent only after a yes", async () => {
-  const p = phone();
-  const bot = p.make();
+test("a maker hears of each person until the cost is covered, and then no more", async () => {
+  const p = phone("start", {}, "Ivo"), bot = await p.make();
   await bot.tick();
-  await bot.onText(ROOM, "5");
-  assert.deepEqual(p.last()?.options, ["confirm:yes", "confirm:no"]);
-  assert.equal((await readJar(p.contract)).mine, 0n);
-  await bot.onText(ROOM, "1");
-  assert.equal((await readJar(p.contract)).mine, 5n * UNIT);
-  assert.deepEqual(p.last(), { text: "[Put in 5]", options: ["see", "take"] });
+  const before = p.said.length;
+  for (const n of ["Noor", "Mika", "Sanna", "Teo", "Lena", "Tomas", "Kofi", "Mei", "Jules", "Pia"] as const) await p.joins(n, MARKET);
+  await bot.tick();
+  assert.equal(p.said.length, before + 10);
+  await p.joins("Omar", MARKET);
+  await bot.tick();
+  assert.match(p.texts().at(-1)!, /All \$60 is back with you\.$/);
+  assert.ok(p.notes.length > 0);
+  await p.joins("Rhea", MARKET);
+  const n = p.said.length;
+  await bot.tick();
+  assert.equal(p.said.length, n);
 });
 
-test("a call with no review is sent at once: the message was the yes", async () => {
-  const p = phone({ script: { ...script, read: async () => ({ call: putCall(2n * UNIT), done: "[Noted]" }) } });
-  const bot = p.make();
+test("a no in the app and an unknown end get the product's words", async () => {
+  const p = phone(), bot = await p.make();
   await bot.tick();
-  await bot.onText(ROOM, "2");
-  assert.equal((await readJar(p.contract)).mine, 2n * UNIT);
-  assert.equal(p.last()?.text, "[Noted]");
-  assert.ok(!p.said.some((s) => s.options.includes("confirm:yes")));
-});
-
-test("a no, or another message, closes the question", async () => {
-  const p = phone();
-  const bot = p.make();
-  await bot.tick();
-  await bot.onText(ROOM, "5");
-  await bot.onText(ROOM, "2");
-  assert.equal(p.last()?.text, script.words.dropped);
-  await bot.onText(ROOM, "5");
-  await bot.onText(ROOM, "hello");
-  await bot.onPress(ROOM, "confirm:yes"); // an old card
-  assert.equal(p.last()?.text, script.words.expired);
-  assert.equal((await readJar(p.contract)).mine, 0n);
-});
-
-test("news waits while a question is open, so a typed 1 still means yes", async () => {
-  const p = phone();
-  const bot = p.make();
-  await bot.tick();
-  await bot.onText(ROOM, "5");
-  p.other(10n * UNIT);
-  await bot.tick();
-  assert.deepEqual(p.last()?.options, ["confirm:yes", "confirm:no"]);
-  p.contract.advance(301);
-  await bot.tick();
-  assert.equal(p.last()?.text, "[The jar reached 10 CASH]");
-});
-
-test("failures get the product's words, before and after the yes", async () => {
-  const p = phone();
-  const bot = p.make();
-  await bot.tick();
-  await bot.onText(ROOM, "500");
-  assert.match(p.last()?.text ?? "", /Not enough CASH/);
-  await bot.onText(ROOM, "5");
+  p.contract.failNext = new ChainError({ code: "declined" });
+  await bot.onText(ROOM, "take it back");
+  assert.equal(p.last()?.text, "You said no, so nothing was sent.");
   p.contract.failNext = new ChainError({ code: "unconfirmed" }, "unknown");
-  await bot.onText(ROOM, "1");
-  assert.match(p.last()?.text ?? "", /may still go through/);
-  await bot.onPress(ROOM, "take"); // offered by an old card, but there is nothing to take
-  assert.equal(p.last()?.text, script.words.expired);
-});
-
-test("two answers at once send one call", async () => {
-  const p = phone();
-  p.contract.delay = 5;
-  const bot = p.make();
-  await bot.tick();
-  await bot.onText(ROOM, "5");
-  await Promise.all([bot.onText(ROOM, "1"), bot.onText(ROOM, "1")]);
-  assert.equal((await readJar(p.contract)).mine, 5n * UNIT);
-  assert.ok(p.texts().includes(script.words.busy));
+  await bot.onText(ROOM, "take it back");
+  assert.match(p.last()!.text, /may still go through/);
 });
 
 test("without an account or a network it still answers", async () => {
-  const p = phone();
-  const bot = p.make();
+  const p = phone(), bot = await p.make();
   await bot.tick();
   p.contract.as(null);
-  await bot.onText(ROOM, "5");
+  await bot.onText(ROOM, "take");
   assert.equal(p.last()?.text, script.words.noAccount);
-  const cut = phone({ canSign: () => false });
-  const reader = cut.make();
-  await reader.tick();
-  await reader.onText(ROOM, "5");
-  assert.deepEqual(cut.opened, ["page"]);
   let up = true;
-  const off = phone();
-  const flaky = phone({ contract: async () => { if (!up) throw new ChainError({ code: "timeout", during: "connect" }); return off.contract; } });
-  const b = flaky.make();
+  const off = phone(), flaky = phone("later", { contract: async () => { if (!up) throw new ChainError({ code: "timeout", during: "connect" }); return off.contract; } }), b = await flaky.make();
   await b.tick();
   up = false;
-  await b.onText(ROOM, "5");
+  await b.onText(ROOM, "boats");
   assert.equal(flaky.last()?.text, script.words.offline);
-});
-
-test("a message that could not be posted is tried again", async () => {
-  let fails = true;
-  const posted: string[] = [];
-  const p = phone({ post: async (_r, text) => { if (fails) throw new Error("no answer"); posted.push(text); } });
-  const bot = p.make();
-  await bot.tick();
-  assert.match(p.log.last() ?? "", /no answer/);
-  fails = false;
-  await bot.tick();
-  assert.equal(posted.length, 1);
-});
-
-test("damaged memory is read as far as it makes sense", () => {
-  assert.deepEqual(loadMemory({ rooms: { a: "r", b: 1 }, posted: { "a x": 5, y: "no" }, offers: { r: [{ id: "1", title: "t" }], s: [1] } }), { rooms: { a: "r" }, posted: { "a x": 5 }, offers: { r: [{ id: "1", title: "t" }] } });
-  for (const x of [null, 3, "x", { rooms: null }]) assert.deepEqual(loadMemory(x), { rooms: {}, posted: {}, offers: {} });
 });

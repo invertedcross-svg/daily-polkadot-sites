@@ -1,0 +1,31 @@
+/* The board is the ground. The open row is the harbor: the board's two colors, the other way round. */
+:root {
+  --ground: #cdf0df;
+  --ink: #0f3529;
+  --line: #9fcfb9;
+  --harbor: #0f3529;
+  --foam: #f3fff9;
+  --ripple: #2c5848;
+  --deep: #1b4838;
+  --flare: #ff7350;
+  --on-flare: #0f2a20;
+
+  --text: 1.0625rem;
+  --row: 1.375rem;
+  --title: 1.875rem;
+  --big: 5.25rem;
+
+  --edge: 1.25rem;
+  --in: .875rem;
+  --out: 1.75rem;
+  --spring: linear(0, .11, .34, .59, .8, .94, 1.02, 1.05, 1.045, 1.025, 1.008, 1);
+  --settle: 420ms;
+
+  --display: ui-rounded, "SF Pro Rounded", "Plein", system-ui, sans-serif;
+  --body: "Plein", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ground: #0a211a; --ink: #d9f7e8; --line: #24493c; --harbor: #cdf0df; --foam: #0f3529; --ripple: #a4d3bd; --deep: #b9e4d0; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --ground: #0a211a; --ink: #d9f7e8; --line: #24493c; --harbor: #cdf0df; --foam: #0f3529; --ripple: #a4d3bd; --deep: #b9e4d0; color-scheme: dark; }

@@ -97,7 +97,7 @@ The sample opens on Friday, December 25, 2026, at 7:40 pm in London, on Noor's p
 - `CloudStorageClient`. Needs `BulletinAllowance`. Without it: nothing is sold, and the page says so.
 
 **`app`: chat, notifications, name**
-- Can do: ask for boats in the chat, join there, and hear when money came back.
+- Can do: ask for boats in the chat, hear when money came back, and take it there. Joining stays on the page, which checks the files first.
 - On a server: one more account to make.
 
 **Depth.** `algorithm`: equal cost sharing, after Moulin and Shenker, with tests that everyone ends even and the maker never gets more than the cost. `crypto`: the files are sealed with AES-GCM and the key is given on joining. `storage`: fetched by fingerprint, checked, and put back when they run out.

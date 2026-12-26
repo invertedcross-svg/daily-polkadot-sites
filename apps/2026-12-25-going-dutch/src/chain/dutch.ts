@@ -5,6 +5,7 @@ import { back, isFree, MAX_ASK, MAX_FIRST, MIN_ASK, next, type Person, type Post
 import { ChainError } from "./errors.ts";
 import type { Ctx, Rules } from "./fake.ts";
 import type { Call, Contract, Hex } from "./ports.ts";
+import type { SignalCodec } from "./statements.ts";
 
 // ---------------------------------------------------------------- calls
 
@@ -130,4 +131,14 @@ export const rules: Rules<Room> = {
       ctx.emit("Closed", { id: p.id });
     },
   },
+};
+
+// ---------------------------------------------------------------- live signals
+
+/** "Something about this set changed: read it again." It says no more, so nobody can lie with it. */
+export type Signal = { kind: "moved" };
+export const roomOf = (id: number): string => `set-${id}`;
+export const signals: SignalCodec<Signal> = {
+  kind: (s) => s.kind,
+  parse: (x) => (typeof x === "object" && x !== null && (x as Raw).kind === "moved" ? { kind: "moved" } : null),
 };

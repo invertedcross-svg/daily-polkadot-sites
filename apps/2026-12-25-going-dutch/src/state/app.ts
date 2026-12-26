@@ -1,10 +1,11 @@
 // Everything below the interface, wired together. boot() returns at once: the state fills in as the
 // host answers, and the chain client loads on first use.
 
-import { signals, type Signal } from "../chain/example.ts";
+import { signals, type Signal } from "../chain/dutch.ts";
+import { BulletinFiles } from "../chain/files.ts";
 import { connect, followTheme, insideHost, openStore, type Session, type Theme } from "../chain/host.ts";
 import type { PaseoContract } from "../chain/paseo.ts";
-import type { KV, Live } from "../chain/ports.ts";
+import type { Files, KV, Live } from "../chain/ports.ts";
 import { LiveChannel } from "../chain/statements.ts";
 import { createStore, type Store } from "./store.ts";
 import { createTx, type Tx } from "./tx.ts";
@@ -34,6 +35,10 @@ export interface App {
   /** The one write in progress. Make another with createTx() when a screen needs its own. */
   tx: Tx;
   live: Live<Signal>;
+  /** The sets themselves, on the Bulletin chain. */
+  files: Files;
+  /** The person's name in the app. It prompts, so ask only where the name shows. */
+  username(): Promise<string | null>;
 }
 
 /** Runs `make` once and keeps its answer, but tries again after a failure. */
@@ -75,11 +80,15 @@ export function boot(): App {
     return contract;
   });
 
+  let signing: Session | null = null;
+  void state.subscribe((s) => { if (s.account.status === "ready") void session().then((x) => { signing = x; }); });
   const h160 = () => { const { account } = state.get(); return account.status === "ready" ? account.h160 : null; };
   return {
     state, kv, reader, signer,
     retryAccount: async () => { await (await session())?.retry(); },
     tx: createTx(signer),
     live: new LiveChannel<Signal>(signals, h160),
+    files: new BulletinFiles(() => signing?.signing()?.signer ?? null),
+    username: async () => (await (await session())?.username()) ?? null,
   };
 }

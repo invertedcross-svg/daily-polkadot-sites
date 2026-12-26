@@ -1,0 +1,59 @@
+// Lines more than one screen needs: money, counts, and what to say when something did not work.
+
+import type { Failure, Sent } from "../chain/errors.ts";
+import { FREE_AT, isFree, next, type Post } from "../domain/split.ts";
+
+const CENT = 10_000n;
+/**
+ * Money in dollars and cents. What a person pays is rounded up to the cent and what comes back is
+ * rounded down, so no line promises a cent too much.
+ */
+export function usd(units: bigint, round: "up" | "down" = "up"): string {
+  const cents = round === "up" ? (units + CENT - 1n) / CENT : units / CENT, whole = cents / 100n, rest = cents % 100n;
+  if (whole === 0n && rest > 0n) return `${rest}¢`;
+  return `$${whole.toString().replace(/\B(?=(\d{3})+$)/g, ",")}${rest ? `.${rest.toString().padStart(2, "0")}` : ""}`;
+}
+/** Always with its cents, so a column of shares lines up. */
+export const share = (units: bigint): string => { const c = (units + CENT - 1n) / CENT; return `$${(c / 100n).toString()}.${(c % 100n).toString().padStart(2, "0")}`; };
+export const many = (n: number, one: string, more = `${one}s`): string => `${n} ${n === 1 ? one : more}`;
+export const size = (bytes: number): string => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
+/** What a row of the board says at its end: what the next person pays. */
+export const priceOf = (p: Post): string => (isFree(p) ? "Free" : share(next(p)));
+export const FREE = usd(FREE_AT);
+
+/** The contract's refusals. */
+const NO: Record<string, string> = {
+  BadText: "One of the lines is empty or too long.",
+  BadShare: "A share has to be between $1 and $25.",
+  BadFile: "The files didn’t arrive whole. Post them again.",
+  NoSuchPost: "There’s no set at that link.",
+  AlreadyIn: "You’re in already.",
+  YoursAlready: "This one is yours.",
+  NotIn: "Join first.",
+  NotYours: "Only the maker can do that.",
+  IsClosed: "The maker closed this one.",
+  IsFree: "This one is free now. No need to pay.",
+  ShareMoved: "The share just changed. Look again.",
+  NothingBack: "Nothing to take back yet.",
+  TooMany: "Take these in two goes.",
+  NoCash: "There isn’t enough money in your account.",
+};
+
+/** What happened and what to do, in one or two short sentences. */
+export function trouble(f: Failure, sent: Sent = "no"): string {
+  if (sent === "unknown") return "No answer yet. It may still go through, so look again first.";
+  switch (f.code) {
+    case "no-host": return "This works inside the Polkadot app.";
+    case "no-account": return "Sign in to the Polkadot app first.";
+    case "not-allowed": return "The app isn’t allowed to send this. Allow it and try again.";
+    case "declined": return "You said no, so nothing was sent.";
+    case "timeout": return f.during === "files" ? "The files can’t be reached, so nothing was paid. Try again." : "No answer. Check your connection and try again.";
+    case "reverted": return NO[f.name] ?? "That can’t be done now. Look again.";
+    case "cash-short": return `You have ${usd(f.have, "down")}, so you’re ${usd(f.need - f.have)} short.`;
+    case "fees-short": return "Your account can’t cover the fee yet. Try again in a minute.";
+    case "not-deployed": case "no-contract": return "This isn’t running yet. Come back later.";
+    case "dispatch": return "It was turned back, and nothing changed.";
+    case "unconfirmed": case "already-sent": return "It’s already on its way. Look again in a minute.";
+    case "dry-run": case "submit": case "unexpected": return "That didn’t go through. Nothing changed. Try again.";
+  }
+}

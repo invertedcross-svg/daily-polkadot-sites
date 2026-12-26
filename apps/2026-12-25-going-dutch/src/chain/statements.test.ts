@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import fc from "fast-check";
-import { signals, type Signal } from "./example.ts";
-import { LiveChannel, MAX_PAYLOAD, parseEnvelope, topicOf, type StatementClient } from "./statements.ts";
+import { signals as own } from "./dutch.ts";
+import { LiveChannel, MAX_PAYLOAD, parseEnvelope, topicOf, type SignalCodec, type StatementClient } from "./statements.ts";
+
+/** A signal with something in it, so the tests can tell two apart. */
+type Signal = { kind: "typing"; amount: string };
+const signals: SignalCodec<Signal> = { kind: (s) => s.kind, parse: (x) => { const s = x as Partial<Signal> | null; return typeof s === "object" && s?.kind === "typing" && typeof s.amount === "string" && /^\d+$/.test(s.amount) ? { kind: "typing", amount: s.amount } : null; } };
 
 const typing = (amount: string): Signal => ({ kind: "typing", amount });
 
@@ -76,6 +80,8 @@ test("subscriptions come back after the connection drops", async () => {
 
 test("property: nothing anyone sends can throw or get through malformed", () => {
   fc.assert(fc.property(fc.anything(), (x) => { parseEnvelope(x, signals); parseEnvelope({ v: 1, who: "0xa", at: 1, s: x }, signals); }));
+  assert.deepEqual(own.parse({ kind: "moved", more: "words" }), { kind: "moved" });
+  assert.equal(own.parse({ kind: "paid" }), null);
   assert.equal(parseEnvelope("x".repeat(MAX_PAYLOAD + 1), signals), null);
   assert.equal(parseEnvelope({ v: 1, who: "0xa", at: 1.5, s: typing("1") }, signals), null);
 });

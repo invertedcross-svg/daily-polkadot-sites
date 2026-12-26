@@ -1,24 +1,55 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { readJar, takeCall } from "../chain/example.ts";
-import { STAGES, sample, stageFor, stageFromHash } from "./sample.ts";
+import { joinCall, readKey, readPeople, readPost, readShelf, readStanding } from "../chain/dutch.ts";
+import { readFront, unseal } from "../domain/parcel.ts";
+import { back, isFree, next, now } from "../domain/split.ts";
+import { BOATS, MARKET, openIn, PEOPLE, sample, SampleFiles, STAGES, stageFor, stageFromHash, WALLS } from "./sample.ts";
 import { openStage, seeded } from "./scenario.ts";
 
-test("every stage opens the same way twice", async () => {
+test("every stage opens the same way twice", () => {
   for (const stage of STAGES) {
     const [a, b] = [openStage(sample, stage, 0), openStage(sample, stage, 0)];
-    assert.deepEqual(await readJar(a.contract), await readJar(b.contract));
+    assert.deepEqual(a.contract.peek(), b.contract.peek());
     assert.equal(a.contract.clock, b.contract.clock);
     assert.equal(a.contract.me(), sample.stages[stage].as);
+    const id = openIn(stage);
+    if (id !== null) assert.ok(a.contract.peek().posts[id - 1]);
   }
-  assert.ok((await readJar(openStage(sample, "filled", 0).contract)).total > 0n);
+});
+
+test("the story is the one in PRODUCT.md", async () => {
+  const { contract } = openStage(sample, "start", 0), boats = await readPost(contract, BOATS), market = await readPost(contract, MARKET), walls = await readPost(contract, WALLS);
+  assert.deepEqual([boats.count, next(boats), now(boats)], [14, 2_800_000n, 3_000_000n]);
+  assert.deepEqual([market.count, market.first], [9, 20]);
+  assert.ok(isFree(walls) && walls.count === 24);
+  assert.equal(await readKey(contract, BOATS, PEOPLE.Noor), null);
+  assert.ok(await readKey(contract, WALLS, PEOPLE.Noor));
+  contract.run(joinCall(boats, "Noor"));
+  const lena = await readStanding(contract, BOATS, PEOPLE.Lena), after = await readPost(contract, BOATS);
+  assert.equal(back(after, lena), 200_000n);
+  assert.equal(lena.back, 200_000n);
+  assert.equal((await readPeople(contract, BOATS))[0]!.name, "Noor");
+  const later = openStage(sample, "later", 0).contract, s = await readStanding(later, BOATS, PEOPLE.Noor);
+  assert.equal(s.back, 466_666n);
+  assert.equal((await readShelf(later))[0]!.id, MARKET);
+});
+
+test("each sample set is a real parcel, and its key opens it", async () => {
+  const { contract } = openStage(sample, "start", 0), files = new SampleFiles();
+  for (const p of contract.peek().posts) {
+    const slug = p.title.toLowerCase().replace(/ /g, "-"), bytes = new Uint8Array(readFileSync(new URL(`../../public/sets/${slug}.parcel`, import.meta.url)));
+    assert.equal(`0x${createHash("sha256").update(bytes).digest("hex")}`, p.file);
+    assert.deepEqual(readFront(bytes)!.files, files.front(p.file)!.front.files);
+    const zip = await unseal(bytes, p.key);
+    assert.deepEqual([...zip!.subarray(0, 4)], [0x50, 0x4b, 3, 4]);
+  }
 });
 
 test("the refused stage fails its send, for the error state", async () => {
   const { contract, tx } = openStage(sample, "refused", 0);
-  contract.run({ fn: "put", args: [1n] });
-  await tx.check(takeCall());
+  await tx.check(joinCall(await readPost(contract, BOATS), "Noor"));
   await tx.confirm();
   const s = tx.state.get();
   assert.ok(s.phase === "failed" && s.failure.code === "declined");
@@ -31,8 +62,8 @@ test("nothing in the demo reads the clock or rolls dice", () => {
 });
 
 test("the hash names a stage", () => {
-  assert.deepEqual(["#demo", "#demo=refused", "#demo=nope", "#jar=1"].map(stageFromHash), ["start", "refused", "start", null]);
+  assert.deepEqual(["#demo", "#demo=refused", "#demo=nope", "#set=1"].map(stageFromHash), ["start", "refused", "start", null]);
   // the bare address: the sample in a plain browser, the person's own data in the Polkadot app
   assert.deepEqual([stageFor("", "browser"), stageFor("#", "browser"), stageFor("", "app")], ["start", "start", null]);
-  assert.deepEqual([stageFor("#demo=refused", "app"), stageFor("#jar=1", "browser")], ["refused", null]);
+  assert.deepEqual([stageFor("#demo=refused", "app"), stageFor("#set=1", "browser")], ["refused", null]);
 });
