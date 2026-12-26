@@ -118,10 +118,10 @@ export class Night extends Board {
     const others = line.filter((x) => x.song !== song || settled);
     const rows = others.map((x): Row => ({ key: `s${x.song}`, title: n.songs[x.song] ?? "", right: money(x.total), weight: Number(x.total / UNIT), mine: own.has(x.pile), going: settled && x.song === song, mark: settled && x.song === song ? "place" : own.has(x.pile) ? "yours" : "song", tap: () => this.pick(x.song), label: `${n.songs[x.song]}, ${money(x.total)}. Choose it` }));
     let focus = settled ? rows.findIndex((r) => r.going) : 0;
-    if (at && more > 0n) { focus = Math.min(at.place, rows.length); rows.splice(focus, 0, { key: `s${song}`, song, title: n.songs[song!] ?? "", right: money(at.total), weight: Number(at.total / UNIT), going: true, mark: "place", label: `${n.songs[song!]} would be ${ordinal(at.place)} with ${money(at.total)}` }); }
+    if (at && more > 0n) { focus = Math.min(at.place, rows.length); rows.splice(focus, 0, { key: `s${song}`, title: n.songs[song!] ?? "", right: money(at.total), weight: Number(at.total / UNIT), going: true, mark: "place", label: `${n.songs[song!]} would be ${ordinal(at.place)} with ${money(at.total)}` }); }
     const shown = trim(rows, focus);
     // On a wide screen the song you hold stands in the line where it is now, too.
-    if (at) shown.push({ key: "now", song, title: n.songs[song!] ?? "", right: money(at.total - more), weight: Math.max(0, (shown.at(-1)?.weight ?? 1) - 1), mark: "yours" });
+    if (at) shown.push({ key: "now", title: n.songs[song!] ?? "", right: money(at.total - more), weight: Math.max(0, (shown.at(-1)?.weight ?? 1) - 1), mark: "yours" });
     return shown;
   }
 
