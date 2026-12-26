@@ -1,0 +1,27 @@
+/* Enamel on a bus: every color and size a screen may use. */
+:root {
+  --coachwork: #2c3f14; /* the ground everything is painted on */
+  --enamel: #fbeecb; /* words, the ribbon, the edge of the line */
+  --yours: #f0a91e; /* your song, your money, the button that puts it on */
+  --line: #d63a22; /* the line, and the shade under painted letters */
+  --leaf: #4fa9c4; /* money coming back */
+  --shade: #16210a; /* drop shade, and words on yellow or enamel */
+  --shine: #ff9a7a; /* the dashes on the line */
+  --fold: #e2b77c; /* the ribbon where it turns */
+  --underfold: #8f5a2b;
+
+  --painted: "Texturina Variable", "Texturina", Georgia, serif;
+  --plain: "Special Gothic Variable", "Special Gothic", "Arial Narrow", Arial, sans-serif;
+  --size-text: 1.0625rem;
+  --size-song: 1.375rem;
+  --size-yours: 2rem;
+  --size-title: 2.625rem;
+  --size-money: 6.5rem;
+
+  --margin: 1.5rem;
+  --beside: 5rem; /* where words start, right of the line */
+
+  --glide: 240ms;
+  --rise: 900ms;
+  --ease: cubic-bezier(.45, 0, .2, 1);
+}

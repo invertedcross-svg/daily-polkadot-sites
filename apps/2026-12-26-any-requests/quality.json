@@ -1,8 +1,210 @@
 {
   "timezone": "America/New_York",
   "states": [
-    { "name": "start", "hash": "" },
-    { "name": "demo-start", "hash": "#demo=start", "wait": 1000 },
-    { "name": "demo-error", "hash": "#demo=refused", "wait": 1000 }
+    {
+      "name": "start",
+      "hash": "",
+      "hero": true
+    },
+    {
+      "name": "put-sheet",
+      "hash": "#demo=start",
+      "clicks": [
+        "[data-key=go]"
+      ],
+      "wait": 600
+    },
+    {
+      "name": "put-declined",
+      "hash": "#demo=refused",
+      "clicks": [
+        "[data-key=go]",
+        ".sheet [data-key=go]"
+      ],
+      "wait": 1200
+    },
+    {
+      "name": "in-line",
+      "hash": "#demo=start",
+      "clicks": [
+        "[data-key=go]",
+        ".sheet [data-key=go]"
+      ],
+      "motion": true,
+      "hero": true,
+      "wait": 2600
+    },
+    {
+      "name": "moon-river-up",
+      "hash": "#demo=start",
+      "clicks": [
+        "[data-key=s0]",
+        "[data-key=up]",
+        "[data-key=up]"
+      ],
+      "wait": 500
+    },
+    {
+      "name": "ask-free",
+      "hash": "#demo=start",
+      "clicks": [
+        "[data-key=down]",
+        "[data-key=down]",
+        "[data-key=down]"
+      ],
+      "wait": 500
+    },
+    {
+      "name": "crowded",
+      "hash": "#demo=crowded",
+      "clicks": [
+        "[data-key=down]",
+        "[data-key=down]"
+      ],
+      "wait": 600
+    },
+    {
+      "name": "playing",
+      "hash": "#demo=playing",
+      "hero": true,
+      "wait": 600
+    },
+    {
+      "name": "wrong-sheet",
+      "hash": "#demo=playing",
+      "clicks": [
+        "[data-key=wrong]"
+      ],
+      "wait": 600
+    },
+    {
+      "name": "undone",
+      "hash": "#demo=wrong",
+      "clicks": [
+        "[data-key=wrong]",
+        ".sheet [data-key=go]"
+      ],
+      "wait": 1500
+    },
+    {
+      "name": "money-back-closed",
+      "hash": "#demo=ted-closed",
+      "wait": 600
+    },
+    {
+      "name": "money-back-sheet",
+      "hash": "#demo=ted-closed",
+      "clicks": [
+        "[data-key=act]"
+      ],
+      "wait": 600
+    },
+    {
+      "name": "money-is-back",
+      "hash": "#demo=ted-back",
+      "wait": 600
+    },
+    {
+      "name": "songs",
+      "hash": "#demo=start",
+      "clicks": [
+        "[data-key=songs]"
+      ],
+      "wait": 500
+    },
+    {
+      "name": "how",
+      "hash": "#demo=start",
+      "clicks": [
+        "[data-key=how]"
+      ],
+      "wait": 500
+    },
+    {
+      "name": "nina",
+      "hash": "#demo=nina",
+      "hero": true,
+      "wait": 700
+    },
+    {
+      "name": "nina-started",
+      "hash": "#demo=nina",
+      "clicks": [
+        "[data-key=act]"
+      ],
+      "wait": 1500
+    },
+    {
+      "name": "nina-objection",
+      "hash": "#demo=nina-hands",
+      "wait": 700
+    },
+    {
+      "name": "nina-quiet-empty",
+      "hash": "#demo=nina-quiet",
+      "wait": 600
+    },
+    {
+      "name": "nina-sign",
+      "hash": "#demo=nina",
+      "clicks": [
+        "[data-key=sign]"
+      ],
+      "wait": 500
+    },
+    {
+      "name": "nina-close-sheet",
+      "hash": "#demo=nina",
+      "clicks": [
+        "[data-key=close]"
+      ],
+      "wait": 600
+    },
+    {
+      "name": "nina-end",
+      "hash": "#demo=nina-end",
+      "wait": 600
+    },
+    {
+      "name": "nina-collect-sheet",
+      "hash": "#demo=nina-end",
+      "clicks": [
+        "[data-key=act]"
+      ],
+      "wait": 600
+    },
+    {
+      "name": "nina-paid",
+      "hash": "#demo=nina-paid",
+      "wait": 600
+    },
+    {
+      "name": "open-a-night",
+      "hash": "#demo=again",
+      "wait": 700
+    },
+    {
+      "name": "open-sheet",
+      "hash": "#demo=again",
+      "clicks": [
+        "[data-key=act]"
+      ],
+      "wait": 700
+    },
+    {
+      "name": "home",
+      "hash": "#demo=home",
+      "wait": 600
+    },
+    {
+      "name": "home-empty",
+      "hash": "#demo=empty",
+      "wait": 600
+    },
+    {
+      "name": "link-broken",
+      "hash": "#night=1x",
+      "wait": 600
+    }
   ]
 }

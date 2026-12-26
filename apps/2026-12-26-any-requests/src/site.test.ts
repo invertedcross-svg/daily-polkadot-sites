@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { idFromHash, itemLink, LABEL } from "./site.ts";
+import { idFromHash, LABEL, nightLink, playerFromHash, playerLink } from "./site.ts";
 
-test("a link leads back to its id, and a cut link is told apart from another hash", () => {
-  assert.equal(itemLink("jar", 12), `https://${LABEL}.paseo/#jar=12`);
-  assert.equal(idFromHash("#jar=12", "jar"), 12);
-  for (const cut of ["#jar=", "#jar=1x", "#jar=0", "#jar=-1", "#jar=12345678901"]) assert.equal(idFromHash(cut, "jar"), "bad");
-  assert.equal(idFromHash("#jars", "jar"), null);
-  assert.equal(idFromHash("", "jar"), null);
+test("a link leads back to its night or its player, and a cut link is told apart from another hash", () => {
+  assert.equal(nightLink(12), `https://${LABEL}.paseo.li/#night=12`);
+  assert.equal(idFromHash("#night=12", "night"), 12);
+  for (const cut of ["#night=", "#night=1x", "#night=0", "#night=-1", "#night=12345678901"]) assert.equal(idFromHash(cut, "night"), "bad");
+  assert.equal(idFromHash("#nights", "night"), null);
+  const who = `0x${"Ab".repeat(20)}`;
+  assert.equal(playerFromHash(new URL(playerLink(who)).hash), who.toLowerCase());
+  assert.equal(playerFromHash("#player=0x12"), "bad");
+  assert.equal(playerFromHash(""), null);
 });

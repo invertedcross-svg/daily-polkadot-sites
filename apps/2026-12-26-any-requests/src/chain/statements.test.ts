@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import fc from "fast-check";
-import { signals, type Signal } from "./example.ts";
+import { signals, type Signal } from "./requests.ts";
 import { LiveChannel, MAX_PAYLOAD, parseEnvelope, topicOf, type StatementClient } from "./statements.ts";
 
-const typing = (amount: string): Signal => ({ kind: "typing", amount });
+const typing = (title: string): Signal => ({ kind: "now", title });
+const word = (s: Signal) => (s.kind === "moved" ? "" : s.title);
 
 /** One store shared by several phones. Like the real one, it keeps the newest statement per channel. */
 class Net {
@@ -35,7 +36,7 @@ test("a signal reaches the other phones in the room, once, with who sent it", as
   const ana = new LiveChannel(signals, () => "0xa", net.client);
   const ben = new LiveChannel(signals, () => "0xb", net.client);
   const heard: string[] = [];
-  const stop = ben.subscribe("jar", (s, from) => heard.push(`${from.who} ${s.amount}`));
+  const stop = ben.subscribe("jar", (s, from) => heard.push(`${from.who} ${word(s)}`));
   ben.subscribe("other", () => heard.push("wrong room"));
   await settle();
   assert.equal(await ana.publish("jar", typing("5")), true);
@@ -53,14 +54,14 @@ test("with no store it stays quiet, and a bad signal is never sent", async () =>
   assert.equal(await ana.publish("jar", typing("5")), false);
   assert.equal(ana.live(), false);
   const ben = new LiveChannel(signals, () => null, new Net().client);
-  assert.equal(await ben.publish("jar", typing("not a number")), false);
+  assert.equal(await ben.publish("jar", typing("x".repeat(49))), false);
 });
 
 test("subscriptions come back after the connection drops", async () => {
   const net = new Net();
   const ben = new LiveChannel(signals, () => "0xb", net.client);
   const heard: string[] = [];
-  ben.subscribe("jar", (s) => heard.push(s.amount));
+  ben.subscribe("jar", (s) => heard.push(word(s)));
   await settle();
   net.up = false;
   assert.equal(ben.live(), false);
@@ -78,4 +79,11 @@ test("property: nothing anyone sends can throw or get through malformed", () => 
   fc.assert(fc.property(fc.anything(), (x) => { parseEnvelope(x, signals); parseEnvelope({ v: 1, who: "0xa", at: 1, s: x }, signals); }));
   assert.equal(parseEnvelope("x".repeat(MAX_PAYLOAD + 1), signals), null);
   assert.equal(parseEnvelope({ v: 1, who: "0xa", at: 1.5, s: typing("1") }, signals), null);
+});
+
+test("free asks and what is playing are checked field by field", () => {
+  const ask = { kind: "ask", title: "Clair de Lune", name: "Omar" };
+  assert.deepEqual(signals.parse({ ...ask, extra: 1 }), ask);
+  for (const bad of [{ ...ask, title: " " }, { ...ask, title: "a\nb" }, { ...ask, name: "x".repeat(25) }, { kind: "now" }, { kind: "pay" }, null, 3]) assert.equal(signals.parse(bad), null);
+  assert.deepEqual(signals.parse({ kind: "moved", title: 4 }), { kind: "moved" });
 });

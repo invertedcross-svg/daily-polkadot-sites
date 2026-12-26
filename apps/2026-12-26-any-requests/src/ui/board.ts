@@ -1,0 +1,107 @@
+// The board every screen with a line is painted on: a sign at the top, the line with its stops, and
+// under it the one thing to do. The words are HTML. The line is drawn behind them, from where they are.
+
+import { FLOWER, SCROLL, SCROLL_SHADE } from "./ornament.ts";
+import { around, downhill, hop, Rail, sideways, type Mark } from "./rail.ts";
+import { fill, h, paint, s, still, wide } from "./h.ts";
+
+export interface Row {
+  key: string; title: string; right: string; mark: Mark["kind"];
+  /** Dollars, for the distance to the row above it. */
+  weight: number;
+  going?: boolean; mine?: boolean; label?: string; tap?: () => void;
+  /** Its own content, in place of a title and a sum. */
+  node?: HTMLElement;
+}
+export interface Key { key: string; text: string; tone: "go" | "plain" | "step"; off?: boolean; label?: string; tap?: () => void }
+export interface Panel { title: string; own?: boolean; sub: string; big: string; back?: boolean; keys: Key[] }
+
+export const scrolls = (): SVGElement => s("svg", { class: "scrolls", viewBox: "-146 -50 292 108", "aria-hidden": "true" },
+  `${[1, -1].map((k) => `<g transform="translate(${k * 10} 2) scale(${k * 0.98} .98)"><path class="sh" transform="translate(${1.8 * k} 2.4)" d="${SCROLL_SHADE}"/>${SCROLL}</g>`).join("")}<g transform="translate(0 6)">${FLOWER}</g>`);
+export const ribbon = (small: string, large: string): HTMLElement => {
+  const tail = (side: string) => s("svg", { class: `tail ${side}`, viewBox: "0 0 48 68", preserveAspectRatio: "none", "aria-hidden": "true" }, '<path d="M0 0H48V68H0L12 34Z"/><path class="fold" d="M22 58H48V68Z"/>');
+  return h("p", { class: "ribbon" }, tail("left"), tail("right"), h("span", { class: "face" }, h("span", { data: true }, small), " ", h("b", { data: true }, large)));
+};
+
+export const link = (key: string, text: string, onclick: () => void) => h("button", { class: "link", type: "button", "data-key": key, onclick }, text);
+
+export class Board {
+  readonly el = h("main", { class: "board" });
+  protected head = h("div", { class: "head" });
+  protected note = h("p", { class: "note" });
+  protected line = h("ol", { class: "line" });
+  protected panel = h("section", { class: "yours" });
+  protected branch = h("p", { class: "branch" });
+  protected nav = h("nav", null);
+  private rail = new Rail();
+  /** Something is on its way up the line: nothing is redrawn until it is there. */
+  protected flying = false;
+
+  constructor() {
+    this.el.append(this.rail.el, this.head, this.note, this.line, this.panel, this.branch, this.nav);
+    new ResizeObserver(() => this.draw()).observe(this.el);
+    void document.fonts?.ready.then(() => this.draw());
+  }
+
+  protected sign(small: string, large: string): void { fill(this.head, paint("h1", "Any requests?"), scrolls(), ribbon(small, large)); }
+
+  protected drawRows(rows: readonly Row[]): void {
+    const spots = new Map([...this.line.children].map((li) => [(li as HTMLElement).dataset.row ?? "", li.getBoundingClientRect()]));
+    const gaps = rows.map((r, i) => Math.max(0, (rows[i - 1]?.weight ?? r.weight) - r.weight));
+    const all = gaps.reduce((a, b) => a + b, 0) || 1;
+    fill(this.line, rows.map((r, i) => {
+      const words = r.node ?? [h("span", { class: "title", data: r.mark !== "dots" }, r.title), h("span", { class: "sum", data: true }, r.right)];
+      const cls = ["stop", r.going && "going", r.mine && "mine", r.key === "now" && "now", r.mark === "back" && "gone"].filter(Boolean).join(" ");
+      return h("li", { class: cls, "data-row": r.key, "data-mark": r.mark, style: `--g:${(0.35 / rows.length + gaps[i]! / all).toFixed(3)}` },
+        r.tap && !r.going ? h("button", { type: "button", "data-key": r.key, "aria-label": r.label, onclick: r.tap }, words) : h("div", { class: "row" }, words));
+    }));
+    if (still()) return;
+    for (const li of this.line.children) {
+      const was = spots.get((li as HTMLElement).dataset.row ?? ""), is = li.getBoundingClientRect();
+      if (!was || (Math.abs(was.top - is.top) < 1 && Math.abs(was.left - is.left) < 1)) continue;
+      li.animate([{ transform: `translate(${was.left - is.left}px, ${was.top - is.top}px)` }, { transform: "none" }], { duration: 240, easing: "cubic-bezier(.45,0,.2,1)" });
+    }
+  }
+
+  protected drawPanel(p: Panel): void {
+    this.panel.classList.toggle("back", p.back === true);
+    fill(this.panel,
+      h("h2", { data: p.own, class: p.title.length > 13 ? "long" : null }, p.title),
+      h("p", { class: "sub" }, p.sub),
+      p.big ? paint("output", p.big, { class: `big${p.big.length > 3 ? " long" : ""}`, data: true }) : null,
+      h("div", { class: `keys n${p.keys.length}` }, p.keys.map((k) => h("button", { class: k.tone, type: "button", "data-key": k.key, disabled: k.off, "aria-label": k.label, onclick: k.tap }, k.text))));
+  }
+
+  /** The line, from where the words are now. */
+  protected draw(): void {
+    if (!this.el.isConnected || this.flying) return;
+    const box = this.el.getBoundingClientRect();
+    const at = (el: Element) => { const r = el.getBoundingClientRect(); return { x: r.left - box.left, y: r.top - box.top, w: r.width, mx: r.left - box.left + r.width / 2, my: r.top - box.top + r.height / 2, r: r.right - box.left, b: r.bottom - box.top }; };
+    const face = this.head.querySelector(".face"), heading = this.panel.querySelector("h2");
+    if (!face || box.width === 0) return;
+    const rib = at(face), across = wide(), ends = this.branch.hidden;
+    const left = 48;
+    const lis = [...this.line.children] as HTMLElement[];
+    const marks: Mark[] = lis.flatMap((li) => {
+      const row = at(li.firstElementChild!), kind = li.dataset.mark as Mark["kind"];
+      return row.w === 0 ? [] : [across ? { x: row.mx, y: rib.my, kind } : { x: left, y: row.my, kind }];
+    });
+    const place = marks.find((m) => m.kind === "place"), offers = lis.at(-1)?.dataset.row === "now";
+    let line: string, branch = "", arrow = "", tip = "";
+    if (across) {
+      const here = marks.at(-1);
+      line = `M${rib.r - 10} ${rib.my}H${box.width + 12}`;
+      if (!ends) branch = around(Math.min(here?.x ?? 0, box.width - 110), rib.my, box.width - 40, at(this.branch).b + 14);
+      if (place && here && offers) ({ arrow, tip } = hop(here, place, false));
+    } else {
+      line = downhill(rib.mx, rib.b, left, box.height);
+      if (!ends) branch = sideways(left, at(this.branch).b + 8, box.width);
+      if (heading) {
+        const mine: Mark = { x: left, y: at(heading).y + 18, kind: "yours" };
+        marks.push(mine);
+        if (place && offers) ({ arrow, tip } = hop(mine, place, true));
+      }
+    }
+    this.rail.draw({ w: Math.round(box.width), h: Math.round(box.height), line, branch, marks, arrow, tip });
+  }
+}
