@@ -60,11 +60,16 @@ export class Board {
         r.tap && !r.going ? h("button", { type: "button", "data-key": r.key, onclick: r.tap }, words) : h("div", { class: "row" }, words));
     }));
     if (still()) return;
+    let until = 0;
     for (const li of this.line.children) {
       const was = spots.get((li as HTMLElement).dataset.row ?? ""), is = li.getBoundingClientRect();
       if (!was || (Math.abs(was.top - is.top) < 1 && Math.abs(was.left - is.left) < 1)) continue;
       li.animate([{ transform: `translate(${was.left - is.left}px, ${was.top - is.top}px)` }, { transform: "none" }], { duration: 240, easing: "cubic-bezier(.45,0,.2,1)" });
+      until = performance.now() + 280;
     }
+    // The stops slide with their songs.
+    const follow = () => { this.draw(); if (performance.now() < until) requestAnimationFrame(follow); };
+    if (until > 0) requestAnimationFrame(follow);
   }
 
   protected drawPanel(p: Panel): void {

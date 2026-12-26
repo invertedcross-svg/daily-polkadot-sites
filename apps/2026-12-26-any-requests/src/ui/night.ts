@@ -183,7 +183,7 @@ export class Night extends Board {
       return { key: by > 0 ? "up" : "down", text: by > 0 ? "+" : "\u2212", tone: "step", off: to === undefined, label: by > 0 ? "More money" : "Less money", tap: () => { if (to !== undefined) { this.choice.dollars = to; this.update(); } } };
     };
     const go: Key = dollars > 0
-      ? { key: "go", text: place < now ? `Make it ${ordinal(place)} in line` : `Put ${money(amount)} on it`, tone: "go", tap: () => this.ways.ask(backAsk(n, song, amount, this.choice.name, () => this.landed())) }
+      ? { key: "go", text: place < now ? `Make it ${ordinal(place)}` : `Put ${money(amount)} on it`, tone: "go", tap: () => this.ways.ask(backAsk(n, song, amount, this.choice.name, () => this.landed())) }
       : { key: "go", text: free === "sent" ? `${n.name} can see it` : free === "failed" ? "No answer. Try again" : "Ask for free", tone: "go", off: free === "sent", tap: () => void this.askFree(title) };
     return { title, own: true, sub: "", change: this.ways.songs, big: money(amount), keys: [step(-1), go, step(1)] };
   }
