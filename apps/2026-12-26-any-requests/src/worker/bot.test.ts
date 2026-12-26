@@ -66,6 +66,18 @@ test("her starting the song is posted once and notified, also after a restart", 
   assert.match(p.last()!.text, /^Said\./);
 });
 
+test("a guest whose song is passed hears it once, with its new place", async () => {
+  const p = phone("backed");
+  const bot = await p.make();
+  await bot.tick();
+  p.contract.advance(60);
+  put(p.contract, "dee", "Dancing Queen", 2).as(PEOPLE.grace);
+  await bot.tick();
+  await bot.tick();
+  assert.equal(p.texts().filter((t) => t === "Dancing Queen has $10 now, so At Last is 3rd.").length, 1);
+  assert.deepEqual(p.notes, ["At Last is 3rd now"]);
+});
+
 test("money on an unplayed song: told at closing, taken back from the chat, told once", async () => {
   const p = phone("ted-closed");
   const bot = await p.make();

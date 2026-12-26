@@ -95,7 +95,7 @@ export class Night extends Board {
   /** What the player should know between two songs, on the sign. */
   private news(n: Tonight): string {
     const last = lastStarted(n.stops), pays = last ? last.startedAt + WINDOW : 0;
-    if (last?.state === "started" && this.w.now() < pays) return last.against > 0n ? `Guests with ${money(last.against)} of ${money(last.total)} object` : `${money(last.total)} is yours at ${clockPm(pays)}`;
+    if (last?.state === "started" && this.w.now() < pays) return last.against > 0n ? `Some say it wasn’t: ${money(last.against)} of ${money(last.total)}` : `${money(last.total)} is yours at ${clockPm(pays)}`;
     return n.undone > 0 ? `${n.undone} ${n.undone === 1 ? "song" : "songs"} undone` : "";
   }
   /** The last cell under the page: the sample says it is one, or goes on with its story. */
@@ -103,7 +103,7 @@ export class Night extends Board {
     const { held, night } = this.w.state.get();
     if (over || player || held.length === 0 || !night) return h("span", { class: "sample" }, "Sample, no real money");
     const waits = held.some((x) => night.stops[x.pile]?.state === "waiting");
-    return link("skip", waits ? "Sample: to your song" : `Sample: to ${clockPm(night.closesAt)}`, () => { this.more = false; void this.w.skip(); });
+    return link("skip", waits ? "Skip to your song" : `Skip to ${clockPm(night.closesAt)}`, () => { this.more = false; void this.w.skip(); });
   }
 
   /** Always in one order: the songs, the night, the rules, then the sample's own. */
@@ -115,7 +115,7 @@ export class Night extends Board {
       const d = due(n.stops, this.w.now(), n.closesAt);
       return [
         ...(panel.big === "?" ? [how] : [link("sign", "Show the sign", this.ways.sign)]),
-        link("close", "Close the night", () => { const now = this.w.state.get().night ?? n; this.ways.ask(closeAsk(now, inLine(now.stops).length, () => void this.w.moved())); }),
+        link("close", "Close the night", () => { const now = this.w.state.get().night ?? n; this.ways.ask(closeAsk(now, inLine(now.stops), () => void this.w.moved())); }),
         ...(d.earned > 0n ? [link("collect", `Collect ${money(d.earned)}`, () => this.settle())] : []), ...swap,
       ];
     }
@@ -144,7 +144,7 @@ export class Night extends Board {
     const others = line.filter((x) => x.song !== song || settled || more === 0n);
     const rows = others.map((x): Row => ({ key: `s${x.song}`, title: n.songs[x.song] ?? "", right: money(x.total), mine: own.has(x.pile), going: settled && x.song === song, mark: settled && x.song === song ? "place" : own.has(x.pile) ? "yours" : "song", tap: () => this.pick(x.song) }));
     let focus = settled ? rows.findIndex((r) => r.going) : 0;
-    if (at && more > 0n) { focus = Math.min(at.place, rows.length); rows.splice(focus, 0, { key: `s${song}`, title: "", right: money(at.total), going: true, mark: "place", note: at.total > more ? `${money(at.total - more)} + your ${money(more)}` : "Yours" }); }
+    if (at && more > 0n) { focus = Math.min(at.place, rows.length); rows.splice(focus, 0, { key: `s${song}`, title: n.songs[song!] ?? "", right: money(at.total), going: true, mark: "place", note: `+${money(more)}` }); }
     const shown = trim(rows, focus);
     // On a wide screen the song you hold stands in the line where it is now, too.
     if (at && !(more === 0n && line.some((x) => x.song === song))) shown.push({ key: "now", title: n.songs[song!] ?? "", right: money(at.total - more), mark: "yours" });
@@ -170,13 +170,13 @@ export class Night extends Board {
       const m = money(mine.amount), { stop } = mine;
       if (stop.state === "waiting") {
         const place = inLine(n.stops).findIndex((x) => x.pile === stop.pile);
-        return { title: name, own: true, tall: true, sub: `${m} is yours`, big: ordinal(place), keys: [
+        return { title: name, own: true, tall: true, sub: `Your ${m}${this.others(n, stop)}`, big: ordinal(place), keys: [
           { key: "off", text: "Take it off", tone: "plain", tap: () => this.ways.ask(takeOffAsk(n, stop.pile, stop.song, mine.amount, false, () => void this.w.moved())) },
           { key: "more", text: "Add more", tone: "go", tap: again }] };
       }
       const open = stop.state === "started" && this.w.now() < stop.startedAt + WINDOW;
-      if (stop.state === "returned") return { title: name, own: true, sub: mine.returned ? "Back in your account" : "It wasn’t that song", big: m, back: true, tall: true, taken: mine.returned, off: true, keys: [mine.returned ? { key: "act", text: this.w.state.get().out ? "Ask for one free" : "Another song", tone: "go", tap: this.ways.songs } : { key: "act", text: `Take ${m} back`, tone: "go", tap: () => this.ways.ask(takeOffAsk(n, stop.pile, stop.song, mine.amount, true, () => void this.w.moved())) }] };
-      return { title: name, own: true, sub: open && mine.against ? `Your ${m} is paid at ${clockPm(stop.startedAt + WINDOW)}, unless others say so too` : open ? `Your ${m} is paid at ${clockPm(stop.startedAt + WINDOW)}` : `Played, and paid to ${n.name}`, big: open ? "Now" : m, tall: !open, spread: open, off: true, keys: open ? [{ key: "wrong", text: mine.against ? "You said it wasn’t" : "That wasn’t it", tone: "plain", off: mine.against, tap: () => this.ways.ask(wrongAsk(n, stop.pile, stop.song, mine.amount, stop.total, () => void this.w.moved())) }] : [{ key: "act", text: "Another song", tone: "go", tap: this.ways.songs }] };
+      if (stop.state === "returned") return { title: name, own: true, sub: mine.returned ? "Enough guests agreed. It’s in your account" : "Enough guests agreed", big: m, back: true, tall: true, taken: mine.returned, off: true, keys: [mine.returned ? { key: "act", text: this.w.state.get().out ? "Ask for one free" : "Another song", tone: "go", tap: this.ways.songs } : { key: "act", text: `Take ${m} back`, tone: "go", tap: () => this.ways.ask(takeOffAsk(n, stop.pile, stop.song, mine.amount, true, () => void this.w.moved())) }] };
+      return { title: name, own: true, sub: open && mine.against ? `${n.name} gets your ${m} at ${clockPm(stop.startedAt + WINDOW)}, unless others say so too` : open ? `${n.name} gets your ${m} at ${clockPm(stop.startedAt + WINDOW)}` : `Played, and paid to ${n.name}`, big: open ? "Now" : m, tall: !open, spread: open, off: true, keys: open ? [{ key: "wrong", text: mine.against ? "You said it wasn’t" : "That wasn’t it", tone: "plain", off: mine.against, tap: () => this.ways.ask(wrongAsk(n, stop.pile, stop.song, mine.amount, stop.total, () => void this.w.moved())) }] : [{ key: "act", text: "Another song", tone: "go", tap: this.ways.songs }] };
     }
     if (song === null) return { title: "Your song?", sub: "Put a dollar on it", big: "$1", keys: [{ key: "act", text: "Pick a song", tone: "go", tap: this.ways.songs }] };
     const amount = BigInt(dollars) * UNIT;
@@ -188,9 +188,9 @@ export class Night extends Board {
       return { key: by > 0 ? "up" : "down", text: by > 0 ? "+" : "\u2212", tone: "step", off: to === undefined || out, label: by > 0 ? "More money" : "Less money", tap: () => { if (to !== undefined) { this.choice.dollars = to; this.update(); } } };
     };
     const go: Key = dollars > 0
-      ? { key: "go", text: `${place < now ? "Make" : "Keep"} it ${ordinal(place)}`, tone: "go", tap: () => this.ways.ask(backAsk(n, song, amount, this.choice.name, () => this.landed())) }
+      ? { key: "go", text: place < now ? `Make it ${ordinal(place)}` : `Put ${money(amount)} on it`, tone: "go", tap: () => this.ways.ask(backAsk(n, song, amount, this.choice.name, () => this.landed())) }
       : { key: "go", text: free === "sent" ? `${n.name} can see it` : free === "failed" ? "No answer. Try again" : "Ask for free", tone: "go", off: free === "sent", tap: () => void this.askFree(title) };
-    return { title, own: true, sub: "", sum: far > 0n ? `${money(far)} so far` : "Nobody yet", big: money(amount), keys: [step(-1), go, step(1)] };
+    return { title, own: true, sub: "", sum: here >= 0 && place === here && amount > 0n ? `Stays ${ordinal(place)}` : far > 0n ? `${money(far)} so far` : "Nobody yet", big: money(amount), keys: [step(-1), go, step(1)] };
   }
   /** The song a guest cares about once the night is over: one that owes them money first. */
   private anyMine(n: Tonight) {
@@ -238,15 +238,24 @@ export class Night extends Board {
       const act: Key = d.earned > 0n || back > 0n
         ? { key: "act", text: d.earned > 0n ? `Collect ${money(d.earned)}` : `Send ${money(back)} back`, tone: "go", tap: () => this.settle() }
         : { key: "act", text: "Play another night", tone: "go", off: false, tap: this.ways.setup };
-      return { title: "That’s the night", sub: back > 0n ? `${sub} ${money(back)} goes back to guests.` : d.earned > 0n || wait.length ? sub : `${sub} It’s all in your account.`, big: money(total), spread: true, taken: act.text === "Play another night", keys: [act] };
+      return { title: "That’s the night", sub: back > 0n ? `${sub} ${money(back)} goes back to guests.` : d.earned > 0n || wait.length ? sub : `${sub} The money is with you.`, big: money(total), spread: true, taken: act.text === "Play another night", keys: [act] };
     }
     const up = this.nextUp(n);
     if (!up) return { title: "Nobody has asked yet", sub: "Guests scan your sign to ask", big: "?", keys: [{ key: "act", text: "Show the sign", tone: "go", tap: this.ways.sign }] };
     if ("who" in up) return { title: up.title, own: true, sub: up.name ? `${up.name} asks` : "Someone asks", big: "$0", keys: [{ key: "act", text: "Start it", tone: "go", tap: () => { void this.w.say({ kind: "now", title: up.title }).then(() => { this.w.drop(up); this.ask = null; this.update(); }); } }] };
     const title = n.songs[up.song] ?? "";
-    const from = this.backers.get(`${up.pile}/${up.total}`);
-    if (!from) void this.w.contract().then((c) => readBackers(c, n.id, up.pile)).then((l) => { this.backers.set(`${up.pile}/${up.total}`, l.map((x) => x.name)); this.update(); }, () => undefined);
+    const from = this.from(n, up);
     return { title, own: true, sub: this.wrong || (from ? `From ${names(from)}` : "\u00a0"), big: money(up.total), keys: [{ key: "act", text: this.starting === title ? "Starting" : "Start it", tone: "go", off: this.starting !== "", tap: () => void this.begin(n, up, title) }] };
+  }
+  /** Who put money on it, their names as typed, without this account. Undefined until it is read. */
+  private from(n: Tonight, x: Stop): string[] | undefined {
+    const key = `${x.pile}/${x.total}`, known = this.backers.get(key);
+    if (!known) void this.w.contract().then((c) => readBackers(c, n.id, x.pile)).then((l) => { this.backers.set(key, l.filter((g) => g.who !== this.w.me()?.toLowerCase()).map((g) => g.name)); this.update(); }, () => undefined);
+    return known;
+  }
+  private others(n: Tonight, x: Stop): string {
+    const from = this.from(n, x);
+    return from?.length ? `, with ${names(from)}` : "";
   }
   /** One tap, between two songs: her tap is the yes, and no money of hers moves. */
   private async begin(n: Tonight, up: Stop, title: string): Promise<void> {

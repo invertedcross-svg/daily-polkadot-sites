@@ -6,7 +6,7 @@ What a hostile or a confused person can do, and what is left open.
 
 - **A lie for a few dollars.** Whoever holds more than half the money on a song can hear it and still say it wasn't played. All of the money goes back, that account can't put money down again that night, and the player sees the count. One person with a second account can do it again.
 - **A tap without a song.** The player can start a song and not play it. The people behind it have 10 minutes to say so. If they don't look, the player is paid.
-- **Money from a friend.** A player can push their own songs up the line from a second account. It costs nothing but the fee, because the money comes back to them.
+- **Money from a friend.** A player can push their own songs up the line from a second account. It costs nothing but the fee, because the money comes back to them. If that account holds more than half the money on a song, no objection to it can succeed either.
 - **Paying late.** Nothing moves by itself. The player's money waits for someone to collect it, and unplayed money waits for its owner or for the call that collects the player's money. No time limit runs out on either.
 - **A crowd of one-cent guests.** One song takes 40 accounts and one night 120 songs. Someone with many accounts could fill the top song's list. The money still counts, and the same song opens again once it has been played.
 
@@ -28,6 +28,7 @@ What a hostile or a confused person can do, and what is left open.
 - On a wide screen the next song is a filled tile on the line and a heading under it. The tile says where on the line, the heading is read from the piano.
 - The amount or the song can stand twice: once in the line, once as what you hold. The line is what everyone sees.
 - "Make it 2nd" opens a sheet whose button says "Put $3 on it". The last tap names the money.
+- A guest whose objection wins can't put more money down that night. Without that, anyone could hear a song, take the money back and go again.
 - "Clair de Lune" is in the player's line and not in her list. A guest asked for it by typing it.
 - The line runs on past the last song, and "How it works" ends halfway down a wide page. There is nothing more to say there.
 - Links to "See it as Nina" are only on the sample.

@@ -60,7 +60,7 @@ export function trouble(f: Failure, sent: Sent = "no"): string {
     case "no-host": return "Open this in the Polkadot app to use money.";
     case "no-account": return "Sign in to the Polkadot app first.";
     case "not-allowed": return "The app may not send for this page. Allow it, then try again.";
-    case "declined": return "You said no. Nothing was sent.";
+    case "declined": return "Nothing was sent.";
     case "timeout": return "The network took too long. Try again.";
     case "reverted": return REFUSED[f.name] ?? "It was refused. Nothing moved.";
     case "cash-short": return `That takes ${money(f.need)} and you have ${money(f.have)}.`;

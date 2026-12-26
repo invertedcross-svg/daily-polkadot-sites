@@ -76,6 +76,12 @@ function guestView(at: Scene, before: boolean): { events: Happening[]; options: 
     else if (!over && x.stop.state === "waiting") o.push({ id: `off:${n.id}:${p}`, title: `Take ${m} off ${t}` });
     if (x.stop.state === "started" && !x.against && now < x.stop.startedAt + WINDOW) o.push({ id: `wrong:${n.id}:${p}`, title: `That wasn’t ${t}` });
   }
+  // Someone's money went past theirs. Told once for each place their song drops to.
+  const line = over ? [] : inLine(n.stops);
+  for (const x of mine) {
+    const place = line.findIndex((s) => s.pile === x.pile), passer = line.slice(0, Math.max(0, place)).filter((s) => s.at > x.stop.at).sort((a, b) => b.at - a.at)[0];
+    if (passer) e.push({ key: key("passed", `${x.pile}:${x.stop.total}:${place}`), text: `${title(n, passer)} has ${money(passer.total)} now, so ${title(n, x.stop)} is ${ordinal(place)}.`, catchUp: false, notify: `${title(n, x.stop)} is ${ordinal(place)} now` });
+  }
   if (!over) o.unshift({ id: `line:${n.id}`, title: "See the line" }, { id: `songs:${n.id}`, title: `What can ${n.name} play?` });
   return { events: e, options: o };
 }

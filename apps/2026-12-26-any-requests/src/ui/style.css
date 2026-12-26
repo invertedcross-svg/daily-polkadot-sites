@@ -129,6 +129,8 @@ h2.long { font-size: var(--size-song); line-height: 1.15; letter-spacing: 0; }
 [data-role="player"] .big { margin-top: .25rem; margin-right: 0; }
 [data-role="player"] .stop.going { display: none; }
 [data-role="player"] .go { min-height: 5.25rem; }
+/* the player can play any of them next */
+[data-role="player"] .stop button .title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 [data-role="home"] .line { min-height: 0; }
 [data-role="home"] .stop > * { flex-wrap: wrap; gap: 0 .7rem; }
 [data-role="home"] .stop .with { flex: 1 0 auto; }

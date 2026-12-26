@@ -38,7 +38,6 @@ async function play(): Promise<void> {
   g.later(2, "Dee puts $2 more on Dancing Queen");
   put(g.contract, "dee", "Dancing Queen", 2).as(PEOPLE.grace);
   await g.bot.tick();
-  await g.say("See the line");
   await g.say("at last 2");
   await g.say("1");
   const start = (pile: number) => g.contract.as(PEOPLE.nina).run(startCall(NIGHT, pile)).as(PEOPLE.grace);
