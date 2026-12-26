@@ -36,7 +36,7 @@ h2:focus-visible { outline: 0; }
 /* ---- the birds */
 .scene { position: relative; flex: 1 1 17rem; min-height: 17rem; margin: 0 calc(var(--edge) * -1); container-type: size; overflow: hidden; touch-action: pan-x; }
 .flock { position: absolute; inset: 0; overflow: auto; pointer-events: none; }
-.flock > div { position: absolute; inset: 0; overflow: hidden; --k: calc(100cqh / 404); --mid: calc(50cqw + var(--shift, 0) * var(--k)); --spread: 1; }
+.flock > div { position: absolute; inset: 0; overflow: hidden; --k: min(100cqh / 404, 100cqw / 396); --mid: calc(50cqw + var(--shift, 0) * var(--k)); --spread: 1; }
 .bird { position: absolute; left: calc(var(--mid) + (var(--x) * var(--spread) - var(--wide) / 2) * var(--k)); bottom: calc(var(--foot) * -1 * var(--k)); width: calc(var(--wide) * var(--k)); height: calc(var(--tall) * var(--k)); transform: scaleX(var(--flip)); user-select: none; }
 .bird.ghost { filter: brightness(0) invert(1); opacity: .3; }
 .bird.goes { animation: goes var(--step) var(--slide) forwards; }

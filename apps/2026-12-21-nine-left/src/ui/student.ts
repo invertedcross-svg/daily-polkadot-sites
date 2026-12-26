@@ -90,10 +90,10 @@ export class Student {
       name: { value: this.name.value, keep: (v) => { this.name.value = v; } },
       rows: [
         ["You pay", `${usd(price)}, in test money`],
-        ["Where it waits", `On Polkadot, not with ${t.name}`],
+        ["Where it waits", `Not with ${t.name}`],
         ["If classes stop", "What’s left comes back"],
         ["If you leave", `You get back all but ${usd(single)} a class taken`],
-        ["Good for", `20 weeks, longer if ${t.name} goes away`],
+        ["Good for", "20 weeks or more"],
         ["Everyone can see", PUBLIC],
       ],
       yes: `Pay ${usd(price)}`,
@@ -173,7 +173,7 @@ export class Student {
     const started = c !== null && door(c, t, this.now) !== "soon";
     const room = c ? c.mats - here - coming.length : 0, last = Math.max(t.lastTaught, 0);
     put(this.head,
-      el("p", {}, t.awayFrom <= this.now && t.awayTo > this.now ? `${t.name} is away` : !c ? (last ? "Last class" : "No class yet") : here || coming.length ? [here ? `${here} here` : "", coming.length ? `${coming.length} on the way` : ""].filter(Boolean).join(", ") : started ? "Nobody here yet" : "Nobody on the way yet"),
+      el("p", {}, t.awayFrom <= this.now && t.awayTo > this.now ? `${t.name} is away` : !c ? (last ? "Last class" : "No class yet") : here || coming.length ? [here ? `${here} here` : "", coming.length ? `${coming.length} coming` : ""].filter(Boolean).join(", ") : "Nobody yet"),
       el("p", {}, t.awayFrom <= this.now && t.awayTo > this.now ? `back ${date(t.zone, t.awayTo)}` : !c ? (last ? day(t.zone, last) : "") : room > 0 ? `room for ${room}` : "full"));
     this.room.show(here, coming.length, c?.mats ?? t.open, slides);
     const me = this.desk.me(), said = coming.find((x) => x.who === me), inside = this.isIn(), pack = this.desk.state.get().pack;
@@ -192,7 +192,7 @@ export class Student {
       pack ? link("pack", this.open(pack) ? `Your ${usd(still(pack))}` : "Your last pack", () => this.ways.to("pack")) : null,
       near && !said && !this.asking ? link("late", "Running late?", () => { this.asking = true; this.update(); }) : null,
       !this.open(pack) && c && !inside && !t.stoppedAt && door(c, t, this.now) === "open" ? link("once", `Just this class, ${usd(t.terms.single)}`, () => this.once()) : null,
-      this.desk.sample ? el("small", {}, "A sample, no real money.", inside ? link("skip", "Skip to the next class", () => void this.desk.skip()) : link("swap", `See ${t.name}’s screen`, () => void this.desk.swap())) : null);
+      this.desk.sample ? el("small", {}, "Sample, no real money", inside ? link("skip", "Next class", () => void this.desk.skip()) : link("swap", `${t.name}’s side`, () => void this.desk.swap())) : null);
   }
   private tell(late: number): void {
     this.asking = false;

@@ -50,10 +50,10 @@ export class TeacherSide {
       : !c ? el("button", { type: "button", class: "bar", "data-key": "act", onclick: () => this.ways.to("dates") }, el("b", {}, "Add dates"))
       : el("button", { type: "button", class: "bar", "data-key": "act", onclick: () => void this.share(t) }, el("b", {}, this.copied ? "Copied" : "Copy my link"), this.copied ? el("span", {}, "now send it") : null),
       el("h2", {}, `${usd(t.aside)} set aside`),
-      el("p", {}, t.open === 0 ? "Money students pay ahead waits here for you." : `Paid ahead by ${many(t.open, "student")}. It’s yours class by class.`),
+      el("p", {}, t.open === 0 ? "Money paid ahead waits here." : `Paid ahead by ${many(t.open, "student")}. It’s yours class by class.`),
       el("nav", { class: "foot", "aria-label": "More" },
         t.stoppedAt ? null : [link("dates", "Dates", () => this.ways.to("dates")), link("prices", "Prices", () => this.ways.to("prices"))],
-        this.desk.sample ? el("small", {}, "A sample, no real money.", link("swap", "See a student’s screen", () => void this.desk.swap())) : null));
+        this.desk.sample ? el("small", {}, "Sample, no real money", link("swap", "A student’s side", () => void this.desk.swap())) : null));
   }
   private async share(t: Teacher): Promise<void> {
     try { await navigator.clipboard.writeText(linkOf(t)); this.copied = true; }
@@ -127,7 +127,7 @@ export class DatesPage {
     const refresh = () => {
       if (this.away) {
         const [a, b] = this.span(t), gap = t.awayTo > 0 && t.awayFrom <= this.desk.now() && a < t.awayTo + AWAY_GAP;
-        note.textContent = gap ? `Next time away can start ${date(t.zone, t.awayTo + AWAY_GAP)}.` : `${capital(date(t.zone, a))} to ${date(t.zone, b - DAY)}. Every pack lasts ${many(this.nights, "day")} longer.${hit(a, b)}`;
+        note.textContent = gap ? `Next time away can start ${date(t.zone, t.awayTo + AWAY_GAP)}.` : `${capital(date(t.zone, a))} to ${date(t.zone, b - DAY)}, and every pack lasts ${many(this.nights, "day")} longer.${hit(a, b)}`;
         put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: gap, onclick: () => this.goAway(t) }, el("b", {}, "Go away"), el("span", {}, many(this.nights, "day"))));
       } else {
         const list = this.starts(t);

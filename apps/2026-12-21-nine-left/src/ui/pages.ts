@@ -42,5 +42,5 @@ export function waitPage(text: string, again: (() => void) | null): HTMLElement 
 
 export function birdsPage(back: () => void): HTMLElement {
   return el("main", { class: "side birds" }, el("div", { class: "mine" }, el("header", { class: "top" }, el("button", { type: "button", "data-key": "back", onclick: back }, "Back")), el("h1", {}, "The birds"), flock(3, 0)),
-    el("section", { class: "theirs" }, el("ul", { class: "credits" }, Object.values(birds).map(({ credit }) => el("li", {}, el("a", { "data-content": true, href: credit.page, target: "_blank", rel: "noreferrer" }, credit.title), ` ${credit.collection}. ${credit.rights}.`)))));
+    el("section", { class: "theirs" }, el("ul", { class: "credits" }, Object.values(birds).map(({ credit }) => el("li", { "data-content": true }, el("a", { href: credit.page, target: "_blank", rel: "noreferrer" }, credit.title)))), el("p", {}, "Three old etchings from the Wellcome Collection in London. They’re in the public domain, so anyone may use them.")));
 }

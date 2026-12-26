@@ -49,7 +49,7 @@ export class Slip {
     this.who.hidden = !ask.name;
     const { name } = ask;
     put(this.who);
-    if (name) this.who.append(el("label", { for: "who" }, "Your name, for the teacher"), el("input", { id: "who", maxlength: 24, autocomplete: "given-name", value: name.value, oninput: (e) => name.keep((e.target as HTMLInputElement).value.trim()) }));
+    if (name) this.who.append(el("label", { for: "who" }, "Your name"), el("input", { id: "who", maxlength: 24, autocomplete: "given-name", value: name.value, oninput: (e) => name.keep((e.target as HTMLInputElement).value.trim()) }));
     put(this.rows, ask.rows.map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, v))));
     this.held = scrollY;
     document.body.classList.add("held");
