@@ -189,10 +189,11 @@ export class Student {
     this.late.classList.toggle("ask", this.asking);
     const link = (key: string, text: string, tap: () => void) => el("button", { type: "button", "data-key": key, onclick: tap }, text);
     put(this.foot,
-      pack ? link("pack", this.open(pack) ? `Your ${usd(still(pack))}` : "Your last pack", () => this.ways.to("pack")) : null,
+      pack && !this.asking ? link("pack", this.open(pack) ? `Your ${usd(still(pack))}` : "Your last pack", () => this.ways.to("pack")) : null,
       near && !said && !this.asking ? link("late", "Running late?", () => { this.asking = true; this.update(); }) : null,
       !this.open(pack) && c && !inside && !t.stoppedAt && door(c, t, this.now) === "open" ? link("once", `Just this class, ${usd(t.terms.single)}`, () => this.once()) : null,
-      this.desk.sample ? el("small", {}, "Sample, no real money", inside ? link("skip", "Next class", () => void this.desk.skip()) : link("swap", `${t.name}’s side`, () => void this.desk.swap())) : null);
+      this.desk.sample && inside ? link("skip", "Next class", () => void this.desk.skip()) : null,
+      this.desk.sample ? el("small", {}, "Sample, no real money", link("swap", `${t.name}’s side`, () => void this.desk.swap())) : null);
   }
   private tell(late: number): void {
     this.asking = false;
