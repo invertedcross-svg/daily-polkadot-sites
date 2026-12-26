@@ -11,7 +11,7 @@ import { Student, type Ways } from "./ui/student.ts";
 import { DatesPage, SetupPage, TeacherSide } from "./ui/teacher.ts";
 import "./ui/style.css";
 
-type Place = { at: "home" | "lost" | "birds" | "setup" } | { at: "class" | "pack" | "dates" | "prices"; id: number };
+type Place = { at: "home" } | { at: "lost" } | { at: "birds" } | { at: "setup" } | { at: "class" | "pack" | "dates" | "prices"; id: number };
 interface Screen { el: HTMLElement; update?(): void; ready?(): Promise<unknown> }
 
 export function start(app: App): void {
