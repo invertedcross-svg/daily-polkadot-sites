@@ -74,7 +74,7 @@ export class Board {
     });
   }
   private line(p: Post): HTMLElement {
-    const inside = this.shop.isIn(p.id) || this.shop.isMine(p), sum = isFree(p) ? `${usd(cost(p))}, paid by ${p.count}` : p.count < p.first ? `${usd(cost(p))} ÷ ${p.first}, ${p.count} in` : `${usd(cost(p))} ÷ ${inside ? p.count : p.count + 1}`;
+    const inside = this.shop.isIn(p.id) || this.shop.isMine(p), sum = isFree(p) ? `${usd(cost(p))}, paid by ${p.count}` : p.count < p.first ? `${p.count} of ${p.first} in` : `${usd(cost(p))} ÷ ${inside ? p.count : p.count + 1}`;
     const parcel = this.shop.state.get().parcels[p.id];
     return el("button", { type: "button", class: "line", "data-key": `set-${p.id}`, "aria-expanded": "false", onclick: () => this.ways.open(p.id) },
       el("span", { class: "thumb" }, parcel?.front ? el("img", { src: parcel.tile ?? parcel.front.picture, alt: "", decoding: "async" }) : null),
@@ -249,7 +249,7 @@ class Open {
     const { until, now: time } = this.shop.state.get(), goes = until[p.id], files = x?.front?.files ?? [], left = freeFrom(p) - p.count, short = p.bill.length <= 34;
     return [
       files.length ? fold("inside", "Inside", kinds(files.map((f) => f.name)), el("p", {}, `${size(x!.size)}, posted ${day(p.at)}.`), el("p", { "data-content": true }, ...files.flatMap((f, i) => [el("span", { class: "file" }, i < files.length - 1 ? `${f.name},` : f.name), " "]))) : null,
-      x?.file === "gone" ? null : fold("stay", "Files stay till", goes ? el("span", { "data-content": true }, day(goes)) : "no answer yet", el("p", {}, p.closed || isFree(p) ? "Then they go, unless someone keeps them up. That takes one yes in the app, and gives them two weeks." : "Everyone who joins keeps them up, for two weeks from that day. If no one joins, anyone who’s in can."),
+      x?.file === "gone" ? null : fold("stay", "Files stay till", goes ? el("span", { "data-content": true }, day(goes)) : "no answer yet", el("p", {}, p.closed || isFree(p) ? "Then they go, unless someone keeps them up. It’s free, takes one yes in the app and adds two weeks." : "When someone joins, they stay about two more weeks. Anyone who’s in can keep them up too, for free."),
         (inside || this.mine || isFree(p)) && !soon && this.shop.due(p.id) ? el("button", { type: "button", class: "link", "data-key": "keep", onclick: () => void this.keep() }, `Keep them till ${day(keptTill(time))}`) : null),
       fold("cost", "Bill", short ? el("span", { "data-content": true }, p.bill) : "", short ? null : el("p", { "data-content": true }, `${p.bill}.`), el("p", {}, this.mine ? "Your own figure. You never get more than this back." : `${p.by}’s own figure. Nobody ever pays ${p.by} more than this.`)),
       fold("may", "Terms", "any use", el("p", {}, "A game, a film, a print, even to sell. Just don’t sell the files by themselves.")),

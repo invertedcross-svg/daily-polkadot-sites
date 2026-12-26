@@ -43,9 +43,10 @@ async function play(): Promise<void> {
   await noor.look();
   await noor.say("money?");
   await noor.press("take", "Collect 46¢");
+  lines.push("", "(Noor gets Night market on the page.)");
   await joins("Noor", MARKET);
   await ivo.look();
-  lines.push("", "(Two weeks pass and nobody else joins.)");
+  lines.push("", "(Twelve days pass and nobody else joins.)");
   contract.advance(12 * 86_400);
   await noor.look();
   await noor.press(`keep-${BOATS}`, "Keep Harbor boats up");

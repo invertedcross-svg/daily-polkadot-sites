@@ -15,3 +15,6 @@
 2026-12-26 finish pass, second: 36 rows, nine left as they are in reviews/weak-spots.md. Fixed: the bill is said once, every row has the same kind of line, your name no longer looks like a button, a failure no longer looks like a field, and ending a set is no longer the color of paying.
 2026-12-26 product review, round 3: rework, app 3 and return 3, 4 on the rest. No product round passed, so this ships for review with those two at the top of the report. Fixed after it: the page points to the chat after you join and at the end of the list, and "Inside" says when the files were posted and how long they last.
 2026-12-26 design critic, round 3: pass, 4 or 5 on every line.
+2026-12-26 owner: "Fix it first", about files that go two weeks after they were posted. The chain says when a file goes, so the set, the pay sheet and the chat show the day. Whoever joins stores the files again with one more yes, and three days before the end the chat offers to keep them up.
+2026-12-26 product review, round 4: pass, 4 on every line. Fixed after it: the posting form and the terms say the same, and keeping files up says that it is free.
+2026-12-26 first screen, round 4: 22 of 30, rework. The open card follows the same order as Last Bunch: picture, big price, two lines beside it, coral button. Rows of sets that aren't covered yet now say "9 of 20 in".

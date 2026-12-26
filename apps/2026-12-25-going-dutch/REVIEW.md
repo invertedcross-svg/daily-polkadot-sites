@@ -16,7 +16,7 @@
 | Closing takes nothing from anyone | `test_closing_keeps_what_people_have` |
 | Only people who joined can say it isn't what was shown | `test_only_people_who_joined_can_doubt_and_once_each` |
 
-**Reviews:** the first screen never passed (23 of 30 in its third round), and neither did the product (4 on four lines, 3 on "lives in the app" and "would return"). Design passed in its third round, 4 or 5 on every line. All are in `reviews/`.
+**Reviews:** the product passed in its fourth round, 4 on every line, after the files stopped running out. The reviewer wants proof from inside the app. The first screen didn't pass in four rounds (22 of 30 in the last): its open card is laid out like Last Bunch's, and four names and five rows are more than it needs. Design passed in its third round, 4 or 5 on every line, on the version before this. All are in `reviews/`.
 
 ## Not tested inside the Polkadot app
 
