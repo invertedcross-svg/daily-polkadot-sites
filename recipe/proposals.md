@@ -133,3 +133,53 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `recipe/4-build.md`
 - Change: at the end of the stage, lay the phone shots of all states on one sheet and check three things by eye: gaps between buttons, inner edges of windows, and labels that change between screens. Those three made up most of the list.
 - Kind: stage
+
+## 2026-12-24 Last Bunch: a price read as a time of day
+- File: `design/type/rules.md`
+- Change: a price set in large type keeps its currency sign at the same scale as the cents, above all when a clock is on the same screen.
+- Kind: menu
+
+## 2026-12-24 Last Bunch: an unusual rule was not understood from the first screen
+- File: `recipe/3-first-screen.md`
+- Change: when the product has a rule people have not met before, the sentence beside the main button answers "why not wait?" or "what if I'm wrong?", in ten words at most.
+- Kind: stage
+
+## 2026-12-24 Last Bunch: no screen said where to go
+- File: `recipe/4-build.md`
+- Change: before the contract is written, list who, what, where and when for the scenario, and name the field and the screen that carries each. An empty cell is a missing field.
+- Kind: stage
+
+## 2026-12-24 Last Bunch: one party could keep the goods and the money
+- File: `recipe/4-build.md`
+- Change: for every way out of a deal that one side takes alone, write down what that side gains by lying, and what the contract can see that speaks against it.
+- Kind: stage
+
+## 2026-12-24 Last Bunch: the screen after a send was wrong twice
+- File: `starter/src/`
+- Change: the router waits for `history.back()` to land before it goes on, sets `history.scrollRestoration` to manual, and starts each new screen at its top. `src/start.ts` of this build has all three.
+- Kind: script
+
+## 2026-12-24 Last Bunch: no picture was taken of the state after a send
+- File: `tools/recipe/check.mjs`
+- Change: at stage 4, for every state in `quality.json` whose last click opens a sheet with a send in it, ask for a second state that also presses the send.
+- Kind: script
+
+## 2026-12-24 Last Bunch: the sample's story broke once the clock had run on
+- File: `recipe/4-build.md`
+- Change: a sample that plays a story is started once right away and once after two minutes of waiting, and both end the same way. Put it in a test.
+- Kind: stage
+
+## 2026-12-24 Last Bunch: the home screen was an ornament
+- File: `design/tells.md`
+- Change: add a row marked critic: "The largest thing on a list screen is a count or a title, and the first item is under it."
+- Kind: menu
+
+## 2026-12-24 Last Bunch: a canvas counts as empty space
+- File: `tools/quality/tells.mjs`
+- Change: L18 counts a visible `canvas` or `svg` over 200 px wide as content, by the box of its painted pixels.
+- Kind: script
+
+## 2026-12-24 Last Bunch: 67 loose details in the first finish list
+- File: `recipe/4-build.md`
+- Change: at the end of the stage, compare the same part across all states: the tray, the button's place and the sentence order each flipped between two screens, and each filled several rows.
+- Kind: stage

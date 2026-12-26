@@ -1,0 +1,31 @@
+{
+  "seed": "2026-12-24-last-bunch",
+  "axes": {"layout":"A31","layout_group":"surface","language":"B18","language_kind":"M","medium":"3d","ground":"midtone","type":"rounded","explain":"E5","motion":"spring","density":"medium","hue":"270-300"},
+  "vetoed": [],
+  "fact": "The price only ever goes down, and whoever takes the last bunch sets it for everybody.",
+  "fuse": {
+    "on_screen": "The price is one huge number rolled from clay. Each drop presses it shorter, fatter and flatter, from tall at $12.00 to squat at $4.00.",
+    "first_thumb": "Pressing the number leaves your thumbprint in it at that price, and it springs back."
+  },
+  "reference": {
+    "name": "The auction clock at the Aalsmeer flower auction",
+    "url": "https://www.european-traveler.com/netherlands/visit-aalsmeer-flower-auction-near-amsterdam-schiphol/attachment/aalsmeer-flower-auction-4/",
+    "take": "One falling price, the number of bunches beside it, and a single press that stops it"
+  },
+  "schemes": "one",
+  "palette": [
+    { "name": "ground", "value": "#9896d6", "job": "the table everything lies on" },
+    { "name": "coral", "value": "#f25c3d", "job": "the price, and saying yes to it" },
+    { "name": "paperwhite", "value": "#f7f3ea", "job": "a bunch that is still left, and a sheet over the table" },
+    { "name": "yolk", "value": "#f7b529", "job": "your own mark: your yes, your reminder" },
+    { "name": "leaf", "value": "#1f5a2e", "job": "money coming back, and a bunch in the hand" },
+    { "name": "ink", "value": "#21194a", "job": "words" }
+  ],
+  "fonts": [ { "family": "Pally", "role": "display", "weights": [700] }, { "family": "Chivo", "role": "text" } ],
+  "sizes": [16, 20, 28, 64],
+  "radius": [18],
+  "motion": "The number pressed goes to 88% of its height and springs back past full by 6% in 420 ms; when the price drops the old number flattens in 120 ms and the next springs up in 380 ms.",
+  "bans": ["a window or panel frame around the tool", "comic outlines", "a white page", "a pastel bouquet photo", "chalkboard or kraft paper"],
+  "voice": ["Take one at $8.00", "5 left. Falls to $7.50 in 1:12", "The last bunch just went. Your money never moved.", "How many bunches are left on the table?", "It stopped at $6.50, so $1.50 comes back to you."],
+  "first_screen": "At 390 by 844, on the lilac table: the stall's name at 20 px on the top row, clear of the first 72 px. Under it, from 64 px, '5 left' at 64 px on the left with 14 clay flowers in two rows below it, 5 white and 9 only dents. From about 250 to 640 px the clay price fills the width, its dollar figure about 380 px tall and cropped by the left edge, cents smaller at its shoulder. The whole number is the button, and its lower edge is a coral slab reading 'Take one at $8.00'. At the shoulder under the cents, when it falls next and to what. Under the slab one line: if it stops lower, you pay the lower price."
+}
