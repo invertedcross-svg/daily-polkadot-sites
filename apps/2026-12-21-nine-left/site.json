@@ -1,0 +1,37 @@
+{
+  "name": "nine-left-dec21.paseo",
+  "displayName": "Nine Left",
+  "description": "Buy ten yoga classes. Your teacher is paid one at a time, as you show up. If they stop, the rest is still yours.",
+  "category": "health",
+  "bar": {
+    "depth": [
+      "algorithm",
+      "multiparty",
+      "realtime"
+    ],
+    "stack": [
+      "contracts",
+      "assets",
+      "statements",
+      "app"
+    ],
+    "capabilities": [
+      "contract",
+      "signer",
+      "assets",
+      "statement-store",
+      "chat",
+      "notifications",
+      "username",
+      "host-storage"
+    ]
+  },
+  "originality": {
+    "shape": "prepaid",
+    "nearest": [
+      "the-usual-dec20",
+      "sign-off-dec16",
+      "any-requests-dec26"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "nine-left-dec21",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-transform-types --disable-warning=ExperimentalWarning --test --test-reporter=spec \"src/**/*.test.ts\"",
+    "build": "tsc --noEmit && vite build",
+    "build:worker": "node build-worker.mjs",
+    "chat-sample": "node --experimental-transform-types --disable-warning=ExperimentalWarning src/worker/transcript.ts"
+  },
+  "dependencies": {
+    "@parity/product-sdk-chain-client": "0.14.4",
+    "@parity/product-sdk-descriptors": "0.18.0",
+    "@parity/product-sdk-host": "0.38.1",
+    "@parity/product-sdk-signer": "0.18.2",
+    "@parity/product-sdk-statement-store": "0.7.17",
+    "polkadot-api": "3.3.2",
+    "viem": "2.58.14"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "fast-check": "4.11.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}
