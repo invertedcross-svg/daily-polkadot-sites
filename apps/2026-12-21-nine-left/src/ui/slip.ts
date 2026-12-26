@@ -19,7 +19,7 @@ export interface Ask {
   done(): void | Promise<void>;
 }
 
-const WAIT = { permission: "Allow it in the app", approval: "Say yes in the app", sending: "Sending" } as const;
+const WAIT = { permission: "Say yes in the app", approval: "Say yes in the app", sending: "Sending" } as const;
 
 export class Slip {
   readonly el = el("dialog", { class: "slip", "aria-labelledby": "slip-title" });

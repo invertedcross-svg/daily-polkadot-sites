@@ -3,7 +3,7 @@
 import birds from "../photos.gen.json" with { type: "json" };
 import { idFromHash } from "../site.ts";
 import { el } from "./el.ts";
-import { Flock, Room } from "./flock.ts";
+import { Flock } from "./flock.ts";
 
 /** The teacher in a pasted link, or in a bare number. */
 export function teacherFrom(text: string): number | null {
@@ -18,8 +18,6 @@ export function homePage(to: { teacher(id: number): void; setup(): void; sample(
   const input = el("input", { id: "link", placeholder: "Paste their link", autocomplete: "off", oninput: () => { act.disabled = teacherFrom(input.value) === null; }, onkeydown: (e) => { if ((e as KeyboardEvent).key === "Enter") go(); } });
   const go = () => { const id = teacherFrom(input.value); if (id !== null) to.teacher(id); else { wrong.textContent = "Paste the link your teacher sent you."; input.focus(); } };
   const act = el("button", { type: "button", class: "bar", "data-key": "act", disabled: true, onclick: go }, el("b", {}, "Open"), el("span", {}, "their page"));
-  const room = new Room();
-  room.show(7, 1, 12);
   return el("main", { class: "side student way" },
     el("div", { class: "mine" },
       el("header", { class: "top" }, el("p", {}, "Nine Left")),
@@ -31,7 +29,7 @@ export function homePage(to: { teacher(id: number): void; setup(): void; sample(
     el("section", { class: "theirs" },
       el("h2", {}, "Do you teach?"),
       el("p", {}, "Sell classes ahead. Each one is paid out when your student walks in."),
-      room.el,
+      flock(0, 10),
       el("nav", { class: "foot" }, el("button", { type: "button", class: "key", "data-key": "setup", onclick: to.setup }, "Start teaching"),
         el("button", { type: "button", "data-key": "sample", onclick: to.sample }, "See a sample"), el("button", { type: "button", "data-key": "birds", onclick: to.birds }, "Picture credits"))));
 }

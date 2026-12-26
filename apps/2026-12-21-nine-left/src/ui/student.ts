@@ -39,8 +39,9 @@ export class Student {
     this.desk = desk;
     this.ways = ways;
     this.name = name;
-    const scene = el("div", { class: "scene" }, this.flock.el);
-    this.el.append(el("div", { class: "mine" }, this.top, this.count, this.under, scene, this.bar), el("section", { class: "theirs", "aria-label": "The teacher’s side" }, this.head, this.room.el, this.late, this.foot));
+    const scene = el("div", { class: "scene" }, this.flock.el), ghosts = new Flock();
+    ghosts.show(0, 10);
+    this.el.append(el("div", { class: "mine" }, this.top, this.count, this.under, scene, this.bar), el("section", { class: "theirs", "aria-label": "The teacher’s side" }, this.head, this.room.el, el("div", { class: "scene" }, ghosts.el), this.late, this.foot));
     this.drag(scene);
   }
 
@@ -123,7 +124,7 @@ export class Student {
   private door(t: Teacher, c: Class | null, p: Pack | null): Bar {
     const mine = this.open(p) ? p : null;
     if (mine && (quote(mine, t, this.now).full || quote(mine, t, this.now).why === "ended")) return { act: `Take ${usd(quote(mine, t, this.now).back)} back`, tap: () => this.back() };
-    if (p?.state === "back" && !c) return { act: "Paid back", to: "in your account", is: "done" };
+    if (p?.state === "back" && !c) return { act: "Pack closed", is: "done" };
     if (t.stoppedAt) return { act: "Stopped", to: `${t.name} teaches no more`, is: "off" };
     if (this.isIn()) return { act: "You’re in", to: c ? `until ${time(t.zone, until(c))}` : "", is: "done" };
     if (!mine && !c) return { act: `Buy ${word(t.terms.count).toLowerCase()}`, to: "not yet", is: "off" };
@@ -137,7 +138,7 @@ export class Student {
 
   /** The line under the count: whose the money is, or why it can come back. */
   private still(t: Teacher, p: Pack | null): string {
-    if (p?.state === "back" && !this.desk.state.get().next) return `${usd(p.back)} came back to you`;
+    if (p?.state === "back" && !this.desk.state.get().next) return `${usd(p.back)} is back in your account`;
     if (!this.open(p)) return `${t.what} with ${t.name}, paid only when you come`;
     const q = quote(p, t, this.now);
     if (q.why === "stopped") return `${usd(q.back)} still yours. ${t.name} has stopped.`;

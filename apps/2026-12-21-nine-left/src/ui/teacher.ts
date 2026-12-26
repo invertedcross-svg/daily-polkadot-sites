@@ -144,7 +144,7 @@ export class DatesPage {
       el("div", { class: "week", role: "group", "aria-label": "Days" }, DAYS.map(([letter, full, n]) => el("button", {
         type: "button", "data-key": `day${n}`, "aria-pressed": String(this.days.has(n)),
         onclick: (e) => { const b = e.currentTarget as HTMLElement; if (this.days.has(n)) this.days.delete(n); else this.days.add(n); b.setAttribute("aria-pressed", String(this.days.has(n))); refresh(); },
-      }, letter, el("span", { class: "rest" }, full.slice(2))))),
+      }, el("abbr", { title: full }, letter)))),
       step("at", "Starts at", () => clockTime(this.at), (by) => { this.at = clamp(this.at + by * 15, 5 * 60, 23 * 60); }, refresh),
       step("long", "Lasts", () => `${this.long} min`, (by) => { this.long = clamp(this.long + by * 15, 15, 180); }, refresh),
       step("weeks", "For", () => many(this.weeks, "week"), (by) => { this.weeks = clamp(this.weeks + by, 1, 20); }, refresh),

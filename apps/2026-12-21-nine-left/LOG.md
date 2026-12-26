@@ -9,3 +9,4 @@
 2026-12-26 first screen, round 3: commit a822ce3, 24 of 30, pass.
 2026-12-26 product review: pass, 4 in every score, needs in-app proof. It asked what happens after 20 weeks and who holds the money: both are now on the pack page, which also links to packs with other teachers.
 2026-12-26 design critic, round 1: rework. Layout 3 (empty green halves on wide screens), motion 2 (the flight fell between two pictures), finish 3. A screen without a class ahead now lays the green as a strip under the pink, the flight takes 720 ms, and your own bird lands in pink.
+2026-12-26 design critic, round 2: rework, with 4 or 5 on nine lines and 3 for finish. Every wide screen has the same two halves again, with the birds that could come on the empty ones, the forms keep their bottom margin, and no beaks touch.
