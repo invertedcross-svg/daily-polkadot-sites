@@ -12,7 +12,7 @@ export const howPage = (back: () => void): HTMLElement => h("main", { class: "pa
   h("p", null, "Put money on a song and it moves up the line. Take it off again until the song starts."),
   h("p", null, "Nobody can touch it while it waits. If the song isn’t played by closing time, all of it goes back."),
   h("p", null, "The player is paid 10 minutes after starting a song. If guests with more than half its money say it wasn’t that song, it all goes back."),
-  h("p", null, "You can type it in the chat too: “At Last 3”. This is a test. The money isn’t real.")));
+  h("p", null, "You can type it in the chat too: “At Last 3”. This is a test, so no money is real.")));
 
 export function signPage(n: Tonight, back: () => void): HTMLElement {
   const to = playerLink(n.player);

@@ -20,7 +20,7 @@ export class Home extends Board {
     const nights = open ?? [];
     if (bad) this.sign("No answer from", "The line");
     else this.sign("Playing right now", nights.length ? `${nights.length} ${nights.length === 1 ? "piano" : "pianos"}` : "Nobody");
-    this.drawRows(nights.slice(0, 4).map((n): Row => ({ key: `n${n.id}`, title: n.name, note: n.place, right: `until ${clockPm(n.closesAt)}`, mark: "song", tap: () => this.to.night(n.id) })));
+    this.drawRows(nights.slice(0, 4).map((n): Row => ({ key: `n${n.id}`, title: n.name, note: n.place, right: `till ${clockPm(n.closesAt)}`, mark: "song", tap: () => this.to.night(n.id) })));
     this.drawPanel(bad ? { title: "No answer", sub: trouble(bad), big: "", keys: [{ key: "act", text: "Try again", tone: "go", tap: () => void this.w.read() }] }
       : { title: "Do you play?", sub: "Guests scan your sign and put money on songs. You play what you like.", big: "?", keys: [{ key: "act", text: "Open a night", tone: "go", tap: this.to.setup }] });
     this.branch.hidden = true;
