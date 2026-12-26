@@ -44,6 +44,23 @@ export class Night extends Board {
     this.w = w;
     this.ways = ways;
     this.choice = choice;
+    this.line.addEventListener("pointerdown", (e) => this.drag(e));
+  }
+
+  /** The yellow place can be pulled up the line: every 14 px is a dollar. Plus and minus do the same. */
+  private drag(e: PointerEvent): void {
+    if (!this.el.classList.contains("choosing") || !(e.target as Element).closest(".going")) return;
+    e.preventDefault();
+    const from = STEPS.indexOf(this.choice.dollars), y = e.clientY, x = e.clientX, across = wide();
+    const move = (m: PointerEvent) => {
+      const by = Math.round((across ? x - m.clientX : y - m.clientY) / 14);
+      const to = STEPS[Math.min(STEPS.length - 1, Math.max(1, from + by))]!;
+      if (to !== this.choice.dollars) { this.choice.dollars = to; this.update(); }
+    };
+    const end = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", end); removeEventListener("pointercancel", end); };
+    addEventListener("pointermove", move);
+    addEventListener("pointerup", end);
+    addEventListener("pointercancel", end);
   }
 
   tick(): void { if (!this.flying) this.update(); }

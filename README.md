@@ -27,6 +27,7 @@ How each day's app is made is in [RECIPE.md](RECIPE.md): a short runbook whose s
 | 2026-12-22 | [Clocked On](apps/2026-12-22-clocked-on/README.md) | A lunch log for hourly workers: tap "No lunch" when you work through it, then check your pay stub. | Tile matrix of comic panels, drawn sandwiches on white, Londrina Solid | https://clocked-on-dec22.paseo.li |
 | 2026-12-23 | [Fifty Across](apps/2026-12-23-fifty-across/README.md) | One crossword at a time: solve the top half free, open the rest for 50¢, straight to its maker. | Split diptych of 1990s windows, pixel-art sunrise, Atkinson Hyperlegible Next | https://fifty-across-dec23.paseo.li |
 | 2026-12-24 | [Last Bunch](apps/2026-12-24-last-bunch/README.md) | One falling price for the last bunches on a market stall. Everyone who says yes pays the last price. | One giant price in modeling clay on lilac, Pally | https://last-bunch-dec24.paseo.li |
+| 2026-12-26 | [Any Requests](apps/2026-12-26-any-requests/README.md) | Put a dollar on a song at a piano bar. It goes to the pianist when it's played, or back to you. | A painted route line with bus scrollwork, drawn SVG, Texturina | https://any-requests-dec26.paseo.li |
 
 Every site's contract, readable views, links and statement topics: [ECOSYSTEM.md](ECOSYSTEM.md).
 
