@@ -34,7 +34,7 @@ export function homePage(to: { teacher(id: number): void; setup(): void; sample(
 
 /** No answer yet, or none at all. */
 export function waitPage(text: string, again: (() => void) | null): HTMLElement {
-  return el("main", { class: "side student way" },
+  return el("main", { class: "side student way wait" },
     el("div", { class: "mine" }, el("header", { class: "top" }, el("p", {}, "Nine Left")), el("h1", { class: "count" }, again ? "No reply" : "One sec"), el("div", { class: "under" }, el("p", { role: "status" }, text)), flock(0, 10),
       el("button", { type: "button", class: "bar", "data-key": "act", disabled: again === null, onclick: again ?? undefined }, el("b", {}, again ? "Try again" : "Looking"))),
     el("section", { class: "theirs" }));
@@ -42,5 +42,5 @@ export function waitPage(text: string, again: (() => void) | null): HTMLElement 
 
 export function birdsPage(back: () => void): HTMLElement {
   return el("main", { class: "side birds" }, el("div", { class: "mine" }, el("header", { class: "top" }, el("button", { type: "button", "data-key": "back", onclick: back }, "Back")), el("h1", {}, "The birds"), flock(3, 0)),
-    el("section", { class: "theirs" }, el("ul", { class: "credits" }, Object.values(birds).map(({ credit }) => el("li", { "data-content": true }, el("a", { href: credit.page, target: "_blank", rel: "noreferrer" }, credit.title), ` ${credit.collection}. ${credit.rights}.`)))));
+    el("section", { class: "theirs" }, el("ul", { class: "credits" }, Object.values(birds).map(({ credit }) => el("li", {}, el("a", { "data-content": true, href: credit.page, target: "_blank", rel: "noreferrer" }, credit.title), ` ${credit.collection}. ${credit.rights}.`)))));
 }
