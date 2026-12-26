@@ -4,7 +4,7 @@ import fc from "fast-check";
 import type { Row } from "./board.ts";
 import { trim } from "./night.ts";
 
-const rows = (n: number): Row[] => Array.from({ length: n }, (_, i) => ({ key: `s${i}`, title: `Song ${i}`, right: `$${n - i}`, weight: n - i, mark: "song" }));
+const rows = (n: number): Row[] => Array.from({ length: n }, (_, i) => ({ key: `s${i}`, title: `Song ${i}`, right: `$${n - i}`, mark: "song" }));
 
 test("a long line keeps its first song, yours, and says how many are between", () => {
   assert.deepEqual(trim(rows(3), 2).map((r) => r.key), ["s0", "s1", "s2"]);

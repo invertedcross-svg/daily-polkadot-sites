@@ -154,5 +154,5 @@ async function firstPlace(w: World, stage: Stage | null): Promise<Place> {
 }
 
 const quiet = (text: string): Screen => ({ el: h("main", { class: "page quiet" }, paint("h1", "Any requests?"), h("p", { role: "status" }, text)) });
-const torn = (home: () => void): HTMLElement => h("main", { class: "page torn" }, paint("h1", "No line here"), h("p", null, "That link is broken. Scan the sign again."),
+const torn = (home: () => void): HTMLElement => h("main", { class: "page torn" }, paint("h1", "Broken link"), h("p", null, "Scan the sign on the piano again, or see who’s playing."),
   h("button", { class: "go", type: "button", "data-key": "act", onclick: home }, "Who’s on now"));

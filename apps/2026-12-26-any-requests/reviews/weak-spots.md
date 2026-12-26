@@ -20,3 +20,14 @@ What a hostile or a confused person can do, and what is left open.
 - **Two tabs, or the page and the chat:** both read the contract every few seconds. A second tap on a song that has started is refused before anything is signed.
 - **A refresh while signing:** the page reads the contract again when it opens. It never sends the same call by itself.
 - **A cut link:** says so, and offers who is on now.
+
+## Finish, left as is
+
+- The scrolls and the ribbon's ends hang out to the left of the margin on a wide screen, as they do on a painted sign.
+- The player's button is taller than a guest's on a phone. She taps it from the piano stool.
+- On a wide screen the next song is a filled tile on the line and a heading under it. The tile says where on the line, the heading is read from the piano.
+- The amount or the song can stand twice: once in the line, once as what you hold. The line is what everyone sees.
+- "Make it 2nd" opens a sheet whose button says "Put $3 on it". The last tap names the money.
+- "Clair de Lune" is in the player's line and not in her list. A guest asked for it by typing it.
+- The line runs on past the last song, and "How it works" ends halfway down a wide page. There is nothing more to say there.
+- Links to "See it as Nina" are only on the sample.

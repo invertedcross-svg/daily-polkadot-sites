@@ -19,10 +19,10 @@ export class Home extends Board {
     const { open, trouble: bad } = this.w.state.get();
     const nights = open ?? [];
     if (bad) this.sign("No answer from", "The line");
-    else this.sign(nights.length ? "Playing right now" : "Nobody is playing", nights.length ? `${nights.length} ${nights.length === 1 ? "piano" : "pianos"}` : "right now");
-    this.drawRows(nights.slice(0, 4).map((n): Row => ({ key: `n${n.id}`, title: `${n.name} at ${n.place}`, right: `to ${clockPm(n.closesAt)}`, weight: 0, mark: "song", tap: () => this.to.night(n.id) })));
+    else this.sign("Playing right now", nights.length ? `${nights.length} ${nights.length === 1 ? "piano" : "pianos"}` : "Nobody");
+    this.drawRows(nights.slice(0, 4).map((n): Row => ({ key: `n${n.id}`, title: n.name, note: n.place, right: `until ${clockPm(n.closesAt)}`, mark: "song", tap: () => this.to.night(n.id) })));
     this.drawPanel(bad ? { title: "No answer", sub: trouble(bad), big: "", keys: [{ key: "act", text: "Try again", tone: "go", tap: () => void this.w.read() }] }
-      : { title: "Do you play?", sub: "Guests put money on songs. You play what you like.", big: "?", keys: [{ key: "act", text: "Open a night", tone: "go", tap: this.to.setup }] });
+      : { title: "Do you play?", sub: "Guests scan your sign and put money on songs. You play what you like.", big: "?", keys: [{ key: "act", text: "Open a night", tone: "go", tap: this.to.setup }] });
     this.branch.hidden = true;
     fill(this.nav, link("sample", "Sample night", this.to.sample), link("how", "How it works", this.to.how));
     this.draw();

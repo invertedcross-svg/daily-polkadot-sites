@@ -4,7 +4,7 @@
 import { s } from "./h.ts";
 
 export interface Mark { x: number; y: number; kind: "song" | "yours" | "place" | "played" | "back" | "dots" }
-export interface Drawing { w: number; h: number; line: string; branch: string; marks: Mark[]; arrow: string; tip: string; /** One for every dollar between two songs. */ ticks: string }
+export interface Drawing { w: number; h: number; line: string; branch: string; marks: Mark[]; arrow: string; tip: string }
 
 const WIDTH = 14;
 const SIZE = { song: 9, yours: 16, place: 12, played: 9, back: 9, dots: 3 } as const;
@@ -16,12 +16,11 @@ export class Rail {
   private red = s("path", { class: "l-red", "stroke-width": WIDTH - 5 });
   private dash = s("path", { class: "l-dash" });
   private away = s("path", { class: "l-dash away" });
-  private ticks = s("path", { class: "l-tick" });
   private marks = s("g", {});
   private arrow = s("path", { class: "l-arrow" });
   private was = "";
 
-  constructor() { this.el.append(this.shade, this.edge, this.red, this.dash, this.away, this.ticks, this.arrow, this.marks); }
+  constructor() { this.el.append(this.shade, this.edge, this.red, this.dash, this.away, this.arrow, this.marks); }
 
   draw(d: Drawing): void {
     const key = JSON.stringify(d);
@@ -36,11 +35,11 @@ export class Rail {
     this.shade.setAttribute("d", both.replaceAll(`H${n(d.w)}`, `H${n(d.w - 3)}`));
     this.dash.setAttribute("d", d.line);
     this.away.setAttribute("d", d.branch);
-    this.ticks.setAttribute("d", d.ticks);
     this.arrow.setAttribute("d", d.arrow + d.tip);
     this.marks.innerHTML = d.marks.map(({ x, y, kind }) => {
       const r = SIZE[kind];
-      if (kind === "dots") return [-9, 0, 9].map((o) => `<circle class="m-dots" cx="${x}" cy="${y + o}" r="${r}"/>`).join("");
+      // The line breaks off where songs are left out.
+      if (kind === "dots") return `<circle class="m-gap" cx="${x}" cy="${y}" r="17"/>` + [-9, 0, 9].map((o) => `<circle class="m-dots" cx="${x}" cy="${y + o}" r="${r}"/>`).join("");
       return `<g class="m-${kind}"><circle class="m-shade" cx="${x + 2}" cy="${y + 3}" r="${r + 1}"/><circle class="m-disc" cx="${x}" cy="${y}" r="${r}"/><circle class="m-eye" cx="${x}" cy="${y}" r="${(r * 0.43).toFixed(1)}"/></g>`;
     }).join("");
   }
@@ -59,14 +58,6 @@ export const around = (x: number, y: number, right: number, low: number): string
   const cut = Math.min(56, right - x, (low - y) / 3);
   return `M${n(right - cut)} ${n(y)}L${n(right)} ${n(y + cut)}V${n(low - 44)}L${n(right - 44)} ${n(low)}H0`;
 };
-/** The dollars between two stops as small marks beside the line, so the distance between them can be read. */
-export function dollars(a: { x: number; y: number }, b: { x: number; y: number }, gap: number, upright: boolean): string {
-  if (gap < 2 || gap > 14) return "";
-  return Array.from({ length: gap - 1 }, (_, i) => {
-    const t = (i + 1) / gap;
-    return upright ? `M${n(a.x + 9)} ${n(a.y + (b.y - a.y) * t)}h8` : `M${n(a.x + (b.x - a.x) * t)} ${n(a.y - 9)}v-8`;
-  }).join("");
-}
 /** The way your song would go: from your stop, around the outside, to its new place. */
 export function hop(a: { x: number; y: number }, b: { x: number; y: number }, upright: boolean): { arrow: string; tip: string } {
   if (upright) {

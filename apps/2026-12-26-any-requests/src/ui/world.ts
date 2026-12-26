@@ -23,6 +23,8 @@ export interface Seen {
   /** Nights that are open now. Null until read. */
   open: Listed[] | null;
   trouble: Failure | null;
+  /** A song this account said was not played went back, so it puts no more money down tonight. */
+  out: boolean;
 }
 
 const POLL_MS = 6_000;
@@ -30,7 +32,7 @@ const POLL_MS = 6_000;
 const SONG = 8 * 60;
 
 export class World {
-  readonly state = createStore<Seen>({ night: null, held: [], said: null, asks: [], open: null, trouble: null });
+  readonly state = createStore<Seen>({ night: null, held: [], said: null, asks: [], open: null, trouble: null, out: false });
   readonly stage: Stage | null;
   readonly tx: Tx;
   readonly live: Live<Signal>;
@@ -83,7 +85,7 @@ export class World {
     if (id !== this.at) {
       this.leave();
       this.at = id;
-      this.state.set({ night: null, held: [], said: null, asks: [], trouble: null });
+      this.state.set({ night: null, held: [], said: null, asks: [], trouble: null, out: false });
       if (id !== null) {
         const stops = [this.live.subscribe(roomOf(id), (s, from) => this.hear(s, from.who, from.at))];
         if (this.demo) stops.push(this.demo.playLive());
@@ -114,9 +116,9 @@ export class World {
         return;
       }
       const me = c.me(), id = this.at;
-      const [night, held] = await Promise.all([readTonight(c, id), me ? readHeld(c, id, me) : []]);
+      const [night, held, out] = await Promise.all([readTonight(c, id), me ? readHeld(c, id, me) : [], me ? c.read<boolean>("out", [BigInt(id), me]) : false]);
       if (mine !== this.round) return;
-      this.state.set({ night, held, trouble: null });
+      this.state.set({ night, held, out, trouble: null });
       for (const f of this.early.splice(0)) f();
       if (!this.demo && night.player !== me) void this.remember(night.player);
     } catch (e) {

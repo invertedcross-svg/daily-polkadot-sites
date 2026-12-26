@@ -60,12 +60,12 @@ export function trouble(f: Failure, sent: Sent = "no"): string {
     case "no-host": return "Open this in the Polkadot app to use money.";
     case "no-account": return "Sign in to the Polkadot app first.";
     case "not-allowed": return "The app may not send for this page. Allow it, then try again.";
-    case "declined": return "You said no in the app. Nothing was sent.";
+    case "declined": return "You said no. Nothing was sent.";
     case "timeout": return "The network took too long. Try again.";
     case "reverted": return REFUSED[f.name] ?? "It was refused. Nothing moved.";
     case "cash-short": return `That takes ${money(f.need)} and you have ${money(f.have)}.`;
     case "fees-short": return "There’s nothing left for the network’s fee.";
-    case "not-deployed": case "no-contract": return "The jar isn’t answering. Try later.";
+    case "not-deployed": case "no-contract": return "The line isn’t answering. Try later.";
     case "dispatch": return "It arrived and was refused. Nothing moved.";
     case "unconfirmed": case "already-sent": return "It may still go through. Look at the line before you try again.";
     case "dry-run": case "submit": case "unexpected": return "It wasn’t accepted. Nothing was sent.";
