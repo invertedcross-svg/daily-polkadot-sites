@@ -36,7 +36,7 @@ export class TeacherSide {
     put(this.top, el("p", {}, said(`${t.what} at ${t.place}`)), el("p", {}, said(c ? `${when(t.zone, c.start, now)}, ${time(t.zone, c.start)}` : "no date set")));
     this.count.textContent = t.stoppedAt ? "Stopped" : !c ? "No date" : on ? `${c.came} here` : `${coming.length} coming`;
     put(this.under, el("p", {}, t.stoppedAt ? "Your students can take back what’s left." : !c ? "Add your next classes, so people can come." : on ? `${usd(c.paid)} ${when(t.zone, c.start, now) === "tonight" ? "tonight" : "for this class"}` : `The door opens at ${time(t.zone, c.start - DOOR)}`),
-      c ? el("p", {}, `${many(c.mats - c.came, "free mat")}`) : null);
+      c ? el("p", {}, `${`room for ${c.mats - c.came}`}`) : null);
     const free = c ? Math.max(0, c.mats - guests.length - coming.length) : 0;
     this.people.classList.toggle("many", (c?.mats ?? 0) > 20);
     put(this.people,
@@ -53,7 +53,7 @@ export class TeacherSide {
       el("p", {}, t.open === 0 ? "Money students pay ahead waits here for you." : `Paid ahead by ${many(t.open, "student")}. It’s yours class by class.`),
       el("nav", { class: "foot", "aria-label": "More" },
         t.stoppedAt ? null : [link("dates", "Dates", () => this.ways.to("dates")), link("prices", "Prices", () => this.ways.to("prices"))],
-        this.desk.sample ? [link("swap", "Maren’s phone", () => void this.desk.swap()), el("small", {}, "A sample. No real money.")] : null));
+        this.desk.sample ? el("small", {}, "A sample, no real money.", link("swap", "See a student’s screen", () => void this.desk.swap())) : null));
   }
   private async share(t: Teacher): Promise<void> {
     try { await navigator.clipboard.writeText(linkOf(t)); this.copied = true; }
@@ -123,15 +123,17 @@ export class DatesPage {
   private draw(t: Teacher): void {
     const tabs = el("div", { class: "tabs" }, ([["Add classes", false], ["Time away", true]] as const).map(([text, away]) => el("button", { type: "button", "data-key": away ? "away" : "add", "aria-pressed": String(this.away === away), onclick: () => { this.away = away; this.draw(t); } }, text)));
     const bar = el("div", {}), note = el("p", { class: "hint" });
+    const hit = (a: number, b: number) => { const n = this.desk.state.get().classes.filter((c) => !c.off && c.start >= a && c.start < b).length; return n ? ` Call off ${n === 1 ? "one class" : `${n} classes`} above too.` : ""; };
     const refresh = () => {
       if (this.away) {
         const [a, b] = this.span(t), gap = t.awayTo > 0 && t.awayFrom <= this.desk.now() && a < t.awayTo + AWAY_GAP;
-        note.textContent = gap ? `Next time away can start ${date(t.zone, t.awayTo + AWAY_GAP)}.` : `${capital(date(t.zone, a))} to ${date(t.zone, b - DAY)}. Every pack lasts ${many(this.nights, "day")} longer.`;
-        put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: gap, onclick: () => this.goAway(t) }, el("b", {}, "Set it"), el("span", {}, many(this.nights, "day"))));
+        note.textContent = gap ? `Next time away can start ${date(t.zone, t.awayTo + AWAY_GAP)}.` : `${capital(date(t.zone, a))} to ${date(t.zone, b - DAY)}. Every pack lasts ${many(this.nights, "day")} longer.${hit(a, b)}`;
+        put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: gap, onclick: () => this.goAway(t) }, el("b", {}, "Go away"), el("span", {}, many(this.nights, "day"))));
       } else {
         const list = this.starts(t);
-        note.textContent = list.length ? `${day(t.zone, list[0]!)} to ${day(t.zone, list.at(-1)!)}` : this.days.size ? "Those are on your list already." : "Pick your days.";
-        put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: list.length === 0, onclick: () => this.add(t) }, el("b", {}, list.length ? `Add ${list.length}` : "Add"), el("span", {}, "classes")));
+        const away = t.awayTo > this.desk.now() && list.length > 0 && t.awayFrom < list.at(-1)! ? weekly([...this.days], (d) => wall(t.zone, this.desk.now(), d, this.at), this.weeks, this.desk.now(), { awayFrom: 0, awayTo: 0 }).filter((s) => s >= t.awayFrom && s < t.awayTo) : [];
+        note.textContent = list.length ? `${day(t.zone, list[0]!)} to ${day(t.zone, list.at(-1)!)}${away.length ? `, not ${away.length < 3 ? away.map((s) => date(t.zone, s)).join(" or ") : `${away.length} days`} while you’re away` : ""}` : this.days.size ? "Those are on your list already." : "Pick your days.";
+        put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: list.length === 0, onclick: () => this.add(t) }, el("b", {}, list.length ? `Add ${many(list.length, "class", "classes")}` : "Add classes")));
       }
     };
     this.form.replaceChildren(tabs, ...(this.away ? [
@@ -178,26 +180,26 @@ export class SetupPage {
     const filled = () => !!(x.name.trim() && x.what.trim() && x.place.trim());
     const refresh = () => {
       const m = terms(), bad = badTerms(m);
-      put(show, el("p", {}, "Students see"), el("p", { class: "big" }, said(`${x.what.trim() || "Your class"} with ${x.name.trim() || "you"}`)), el("p", { class: "count price" }, bad ? "$" : each(m)), el("p", {}, bad ? "" : `${word(m.count)} for ${usd(m.price)}. Just one, ${usd(m.single)}.`));
+      put(show, el("p", {}, "Students see"), el("p", { class: "big" }, said(`${x.what.trim() || "Your class"} with ${x.name.trim() || "you"}`)), el("p", { class: "count price" }, bad ? "$" : each(m)), el("p", {}, bad ? "" : `${word(m.count)} classes for ${usd(m.price)}`));
       wrong.textContent = bad ? `One class costs ${m.price > 0n ? `${usd((m.price + BigInt(m.count) - 1n) / BigInt(m.count))} or more` : "at least its share of the pack"}.` : "";
-      put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: bad || !filled(), onclick: go }, el("b", {}, t ? "Set prices" : "Open my page"), el("span", {}, t ? "for new packs" : filled() ? "free" : "names first")));
+      put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: bad || !filled(), onclick: go }, el("b", {}, t ? "Set prices" : "Open my page"), el("span", {}, t ? "for new packs" : filled() ? "free" : "fill in the top three")));
     };
     const go = () => ways.ask(t
       ? { title: "New prices", rows: [], yes: "Set them", quick: true, call: () => termsCall(terms()), done: async () => { await desk.moved(); back(); } }
       : {
         title: "Open your page",
-        rows: [["Students pay", "Ahead, and the money waits in a contract"], ["You get", "Each class’s share when they say they’re here"], ["If you teach nobody for 3 weeks", "They can take the rest back"], ["Everyone can see", "Your name, place, dates and who came"]],
+        rows: [["Students pay", "Ahead, and the money waits on Polkadot"], ["You get", "Each class’s share when they say they’re here"], ["If you teach nobody for 3 weeks", "They can take the rest back"], ["Everyone can see", "Your name, place, dates and who came"]],
         yes: "Open it", call: () => startCall({ name: x.name.trim(), what: x.what.trim(), place: x.place.trim(), zone: Intl.DateTimeFormat().resolvedOptions().timeZone }, terms()), done: opened,
       });
     const field = (key: "name" | "what" | "place" | "price" | "single", label: string, hint: string, max: number, money = false) => el("div", { class: money ? "field money" : "field" },
       el("label", { for: `f-${key}` }, label), el("input", { id: `f-${key}`, placeholder: hint, maxlength: max, inputmode: money ? "decimal" : "text", autocomplete: "off", value: x[key], oninput: (e) => { x[key] = (e.target as HTMLInputElement).value; refresh(); } }));
     this.el.append(el("div", { class: "mine" },
-      el("header", { class: "top" }, el("button", { type: "button", "data-key": "back", onclick: back }, "Back"), t ? el("button", { type: "button", "data-key": "stop", onclick: () => this.stop(desk, ways, t, back) }, "Stop teaching") : el("p", {}, "for teachers")),
+      el("header", { class: "top" }, el("button", { type: "button", "data-key": "back", onclick: back }, "Back"), t ? el("button", { type: "button", "data-key": "stop", onclick: () => this.stop(desk, ways, t, back) }, "Stop teaching") : null),
       el("h1", {}, t ? "Your prices" : "Your classes"),
-      t ? null : [field("name", "Your name", "Ines", 40), field("what", "You teach", "Yoga", 40), field("place", "Where", "Trinity Hall", 60)],
+      t ? null : [field("name", "Your name", "like Ines", 40), field("what", "You teach", "like Yoga", 40), field("place", "Where", "like Trinity Hall", 60)],
       el("div", { class: "row" }, field("price", "A pack", "$150", 9, true), field("single", "One class", "$20", 9, true)),
       step("count", "Classes in a pack", () => String(x.count), (by) => { x.count = clamp(x.count + by, 2, MOST); }, refresh),
-      step("mats", "Mats", () => String(x.mats), (by) => { x.mats = clamp(x.mats + by, 1, 60); }, refresh),
+      step("mats", "Room for", () => String(x.mats), (by) => { x.mats = clamp(x.mats + by, 1, 60); }, refresh),
       wrong, bar), show);
     refresh();
   }

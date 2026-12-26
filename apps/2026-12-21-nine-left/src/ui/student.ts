@@ -13,7 +13,7 @@ export interface Ways { ask(a: Ask): void; to(place: "pack" | "dates" | "prices"
 interface Bar { act: string; to?: string; tap?: () => void; is?: "off" | "done" }
 
 /** What everyone sees at the door, in the words of the review slips. */
-const PUBLIC = "Your account, this name, and which classes you came to";
+const PUBLIC = "This name, your account, and which classes you came to";
 
 export class Student {
   readonly el = el("main", { class: "side student" });
@@ -31,6 +31,8 @@ export class Student {
   private foot = el("nav", { class: "foot", "aria-label": "More" });
   private asking = false;
   private told: number | null = null;
+  /** Said once, right after a pack was bought. */
+  private bought = false;
   private was: { pack: number; taken: number } | null = null;
 
   constructor(desk: Desk, ways: Ways, name: { value: string }) {
@@ -88,24 +90,24 @@ export class Student {
       name: { value: this.name.value, keep: (v) => { this.name.value = v; } },
       rows: [
         ["You pay", `${usd(price)}, in test money`],
-        ["Where it waits", `In a contract, not with ${t.name}`],
+        ["Where it waits", `On Polkadot, not with ${t.name}`],
         ["If classes stop", "What’s left comes back"],
-        ["If you leave", `Classes you took count at ${usd(single)}`],
-        ["Good for", "20 weeks, plus any time away"],
+        ["If you leave", `You get back all but ${usd(single)} a class taken`],
+        ["Good for", `20 weeks, longer if ${t.name} goes away`],
         ["Everyone can see", PUBLIC],
       ],
       yes: `Pay ${usd(price)}`,
       call: () => buyCall(t, this.name.value),
-      done: async () => { await this.desk.keepName(this.name.value); await this.desk.moved(); },
+      done: async () => { this.bought = true; await this.desk.keepName(this.name.value); await this.desk.moved(); },
     });
   }
   private once(): void {
     const { teacher: t, next: c } = this.desk.state.get();
     if (!t || !c) return;
     this.ways.ask({
-      title: `Just ${when(t.zone, c.start, this.now)}`,
+      title: `One class, ${when(t.zone, c.start, this.now)}`,
       name: { value: this.name.value, keep: (v) => { this.name.value = v; } },
-      rows: [[`${t.name} gets`, `${usd(t.terms.single)} now, in test money`], ["Undo", "No"], ["Everyone can see", PUBLIC]],
+      rows: [[`${t.name} gets`, `${usd(t.terms.single)} now, in test money`], ["After this", "You’re in"], ["Undo", "No"], ["Everyone can see", PUBLIC]],
       yes: `Pay ${usd(t.terms.single)}`,
       call: () => walkInCall(c.id, this.name.value, t.terms.single),
       done: async () => { await this.desk.keepName(this.name.value); await this.desk.moved(); },
@@ -121,14 +123,15 @@ export class Student {
   private door(t: Teacher, c: Class | null, p: Pack | null): Bar {
     const mine = this.open(p) ? p : null;
     if (mine && (quote(mine, t, this.now).full || quote(mine, t, this.now).why === "ended")) return { act: `Take ${usd(quote(mine, t, this.now).back)} back`, tap: () => this.back() };
+    if (p?.state === "back" && !c) return { act: "Paid back", to: usd(p.back), is: "done" };
     if (t.stoppedAt) return { act: "Stopped", to: `${t.name} teaches no more`, is: "off" };
     if (this.isIn()) return { act: "You’re in", to: c ? `until ${time(t.zone, until(c))}` : "", is: "done" };
-    if (!mine && !c) return { act: `Buy ${word(t.terms.count).toLowerCase()}`, to: "when there’s a date", is: "off" };
+    if (!mine && !c) return { act: `Buy ${word(t.terms.count).toLowerCase()}`, to: "once there’s a date", is: "off" };
     if (!mine) return { act: `Buy ${word(t.terms.count).toLowerCase()}`, to: usd(t.terms.price), tap: () => this.buy() };
-    if (!c) return { act: "I’m here", to: `when ${t.name} sets a date`, is: "off" };
+    if (!c) return { act: "I’m here", to: "once there’s a date", is: "off" };
     const d = door(c, t, this.now);
-    if (d === "full") return { act: "Full", to: `${c.came} of ${c.mats} are in`, is: "off" };
-    if (d === "soon") return { act: "I’m here", to: `from ${time(t.zone, c.start - DOOR)}`, is: "off" };
+    if (d === "full") return { act: "Full", to: "you keep your class", is: "off" };
+    if (d === "soon") return { act: "I’m here", to: `from ${day(t.zone, c.start) === day(t.zone, this.now) ? time(t.zone, c.start - DOOR) : date(t.zone, c.start)}`, is: "off" };
     return { act: "I’m here", to: `${usd(nextPart(mine))} to ${t.name}`, tap: () => this.enter() };
   }
 
@@ -138,9 +141,9 @@ export class Student {
     if (!this.open(p)) return `${word(t.terms.count)} classes. ${t.name} is paid for each one when you’re there.`;
     const q = quote(p, t, this.now);
     if (q.why === "stopped") return `${usd(q.back)} still yours. ${t.name} has stopped.`;
-    if (q.why === "quiet") return `${usd(q.back)} still yours. No class for three weeks.`;
+    if (q.why === "quiet") return `${usd(q.back)}, all still yours. No class since ${date(t.zone, Math.max(t.lastTaught, p.boughtAt))}.`;
     if (q.why === "ended") return `The 20 weeks are over. ${usd(q.back)} is yours.`;
-    return `${usd(still(p))} still yours`;
+    return `${usd(still(p))}, yours until you come`;
   }
 
   update(): void {
@@ -148,9 +151,9 @@ export class Student {
     this.el.dataset.trouble = bad ? "yes" : "";
     if (!t) return;
     const now = this.now, mine = this.open(p) ? p : null, n = mine ? left(mine) : 0;
-    put(this.top, el("p", {}, said(`${t.what} with ${t.name}`)), el("p", {}, said(c ? `${when(t.zone, c.start, now)}, ${time(t.zone, c.start)}` : t.awayTo > now ? `back ${date(t.zone, t.awayTo)}` : "no date set")));
+    put(this.top, el("p", {}, said(mine ? `Your ${t.what.toLowerCase()} with ${t.name}` : `${t.what} with ${t.name}`)), el("p", {}, said(c ? `${when(t.zone, c.start, now)}, ${time(t.zone, c.start)}` : t.awayTo > now ? `back ${date(t.zone, t.awayTo)}` : "no date set")));
     this.count.textContent = mine ? leftWords(n) : p?.state === "used" || (p && !c) ? "None left" : each(t.terms);
-    put(this.under, el("p", {}, this.still(t, p)), el("p", {}, said(t.place)));
+    put(this.under, el("p", {}, this.still(t, p)), mine || p?.state === "back" ? null : el("p", {}, said(t.place)));
     // the bird leaves only when this pack paid for a class just now
     const paidNow = this.was !== null && mine !== null && this.was.pack === mine.id && mine.taken === this.was.taken + 1;
     this.was = mine ? { pack: mine.id, taken: mine.taken } : null;
@@ -168,25 +171,28 @@ export class Student {
   private hers(t: Teacher, c: Class | null, slides: boolean, bad: string | null): void {
     const coming = this.desk.coming(), here = c?.came ?? 0;
     const started = c !== null && door(c, t, this.now) !== "soon";
-    put(this.head, el("p", {}, t.awayFrom <= this.now && t.awayTo > this.now ? `${t.name} is away` : `${t.name} sees`), el("p", {}, t.awayFrom <= this.now && t.awayTo > this.now ? `back ${date(t.zone, t.awayTo)}` : !c ? (t.open ? `${many(t.open, "pack")}, ${usd(t.aside)} waiting` : "nothing waiting") : started ? `${here} here, ${usd(c.paid)}` : coming.length ? `${coming.length} coming` : `${c.mats} free mats`));
+    const room = c ? c.mats - here - coming.length : 0, last = Math.max(t.lastTaught, 0);
+    put(this.head,
+      el("p", {}, t.awayFrom <= this.now && t.awayTo > this.now ? `${t.name} is away` : !c ? (last ? "Last class" : "No class yet") : here || coming.length ? [here ? `${here} here` : "", coming.length ? `${coming.length} on the way` : ""].filter(Boolean).join(", ") : started ? "Nobody here yet" : "Nobody on the way yet"),
+      el("p", {}, t.awayFrom <= this.now && t.awayTo > this.now ? `back ${date(t.zone, t.awayTo)}` : !c ? (last ? day(t.zone, last) : "") : room > 0 ? `room for ${room}` : "full"));
     this.room.show(here, coming.length, c?.mats ?? t.open, slides);
     const me = this.desk.me(), said = coming.find((x) => x.who === me), inside = this.isIn(), pack = this.desk.state.get().pack;
     const near = c !== null && c.start - this.now < 12 * 3600 && here < c.mats && !inside && this.open(pack);
     if (!near) this.asking = false;
     put(this.late,
       bad ? el("p", { role: "alert" }, bad)
-      : this.asking ? [["On time", 0], ["5 min late", 5], ["10 min late", 10], ["15 min late", 15]].map(([text, late]) => el("button", { type: "button", onclick: () => this.tell(late as number) }, text as string))
-      : inside ? el("p", {}, `Next time, type “here” in Chats.`)
+      : this.asking ? [el("p", {}, `Tell ${t.name}:`), ...[["On time", 0], ["5 min late", 5], ["10 min late", 10], ["15 min late", 15]].map(([text, late]) => el("button", { type: "button", onclick: () => this.tell(late as number) }, text as string))]
+      : inside ? el("p", {}, "Next time, text “here” to Nine Left in Chats.")
+      : this.bought && pack?.taken === 0 && !said ? el("p", { role: "status" }, `Paid. ${t.name} gets ${usd(nextPart(pack))} each time you come.`)
       : said && near ? el("p", { role: "status" }, said.late ? `${t.name} knows: ${said.late} minutes late.` : `${t.name} knows you’re coming.`)
       : this.told === -1 ? el("p", { role: "alert" }, "That didn’t reach them. Try again.") : null);
     this.late.classList.toggle("ask", this.asking);
     const link = (key: string, text: string, tap: () => void) => el("button", { type: "button", "data-key": key, onclick: tap }, text);
     put(this.foot,
-      pack ? link("pack", `Your ${word(pack.count).toLowerCase()}`, () => this.ways.to("pack")) : null,
-      near && !said && !this.asking ? link("late", "On my way", () => { this.asking = true; this.update(); }) : null,
+      pack ? link("pack", this.open(pack) ? `Your ${usd(still(pack))}` : "Your last pack", () => this.ways.to("pack")) : null,
+      near && !said && !this.asking ? link("late", "Running late?", () => { this.asking = true; this.update(); }) : null,
       !this.open(pack) && c && !inside && !t.stoppedAt && door(c, t, this.now) === "open" ? link("once", `Just this class, ${usd(t.terms.single)}`, () => this.once()) : null,
-      this.desk.sample ? [inside ? link("skip", "Next class", () => void this.desk.skip()) : null, link("swap", `${t.name}’s phone`, () => void this.desk.swap())] : null,
-      this.desk.sample ? el("small", {}, "A sample. No real money.") : null);
+      this.desk.sample ? el("small", {}, "A sample, no real money.", inside ? link("skip", "Skip to the next class", () => void this.desk.skip()) : link("swap", `See ${t.name}’s screen`, () => void this.desk.swap())) : null);
   }
   private tell(late: number): void {
     this.asking = false;
@@ -204,7 +210,7 @@ export function takeBack(t: Teacher, p: Pack, now: number, done: () => Promise<v
       ["Comes back to you", usd(q.back)],
       q.full ? ["Why all of it", q.why === "stopped" ? `${t.name} has stopped` : `No class since ${day(t.zone, Math.max(t.lastTaught, p.boughtAt))}`]
         : [`${t.name} gets`, q.toTeacher === 0n ? "Nothing more" : `${usd(q.toTeacher)} more: ${p.taken === 1 ? "the class you took counts" : `the ${p.taken} you took count`} at ${usd(p.single)}`],
-      ["After this", "These classes are closed"],
+      ["After this", "Your pack ends"],
     ],
     yes: `Take ${usd(q.back)}`,
     call: () => takeBackCall(p.id),

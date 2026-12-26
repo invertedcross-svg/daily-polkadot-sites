@@ -9,21 +9,22 @@ const SHAPE: Record<Kind, number> = { crane: 562 / 820, heron: 533 / 820, flamin
 
 /**
  * Where each stands, back to front, in a scene 390 wide and 404 high. `turn` is the order they came:
- * the highest leaves first, and the first is the last one left, in the middle.
+ * the highest leaves first, and the first is the last one left. Every head stands clear of the next,
+ * so the birds can be counted.
  */
 const STANDS: readonly { turn: number; kind: Kind; x: number; foot: number; tall: number; flip?: true }[] = [
-  { turn: 10, kind: "heron", x: 40, foot: -40, tall: 300 },
-  { turn: 11, kind: "crane", x: 190, foot: -38, tall: 330, flip: true },
-  { turn: 1, kind: "heron", x: -30, foot: -34, tall: 330, flip: true },
-  { turn: 0, kind: "crane", x: 78, foot: -34, tall: 350 },
-  { turn: 2, kind: "heron", x: 232, foot: -34, tall: 322 },
-  { turn: 3, kind: "flamingo", x: 150, foot: -24, tall: 246, flip: true },
-  { turn: 4, kind: "crane", x: -64, foot: -14, tall: 300 },
-  { turn: 5, kind: "heron", x: 250, foot: -16, tall: 268, flip: true },
-  { turn: 6, kind: "flamingo", x: -38, foot: -6, tall: 206 },
-  { turn: 7, kind: "heron", x: 70, foot: -4, tall: 262, flip: true },
-  { turn: 8, kind: "flamingo", x: 212, foot: 0, tall: 214, flip: true },
-  { turn: 9, kind: "crane", x: 150, foot: 8, tall: 404 },
+  { turn: 10, kind: "heron", x: 86, foot: -40, tall: 292 },
+  { turn: 11, kind: "heron", x: 123, foot: -40, tall: 300, flip: true },
+  { turn: 4, kind: "crane", x: -9, foot: -30, tall: 322, flip: true },
+  { turn: 5, kind: "crane", x: 173, foot: -30, tall: 334 },
+  { turn: 1, kind: "heron", x: -53, foot: -26, tall: 366, flip: true },
+  { turn: 2, kind: "heron", x: 218, foot: -24, tall: 350 },
+  { turn: 0, kind: "crane", x: 0, foot: -14, tall: 386 },
+  { turn: 6, kind: "flamingo", x: 10, foot: -8, tall: 204 },
+  { turn: 3, kind: "flamingo", x: 207, foot: -8, tall: 236, flip: true },
+  { turn: 7, kind: "heron", x: 24, foot: -2, tall: 246 },
+  { turn: 8, kind: "heron", x: 240, foot: 2, tall: 214, flip: true },
+  { turn: 9, kind: "crane", x: 98, foot: 6, tall: 284 },
 ];
 
 export class Flock {
@@ -50,6 +51,7 @@ export class Flock {
   show(n: number, ghosts = 0): void {
     const before = this.shown;
     this.shown = n;
+    this.el.style.setProperty("--shift", String(ghosts ? 0 : [0, 64, 88][n] ?? 0)); // one or two stand in the middle
     for (const { turn, img } of this.birds) {
       const goes = before !== null && turn === n && turn < before && !calm();
       img.classList.toggle("ghost", turn >= n && turn < n + ghosts);

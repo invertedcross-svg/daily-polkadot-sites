@@ -1,7 +1,7 @@
 // The one typed file between the product and its contract: the calls and the CASH each takes, the
 // views decoded into domain types, the same rules for the fake, and the live signals.
 
-import { AWAY_GAP, AWAY_MAX, badTerms, DAY, DOOR, due, ends, quote, until, type Class, type Pack, type Teacher, type Terms } from "../domain/pack.ts";
+import { AWAY_GAP, AWAY_MAX, awayOver, badTerms, DAY, DOOR, due, ends, quote, until, type Class, type Pack, type Teacher, type Terms } from "../domain/pack.ts";
 import { ChainError } from "./errors.ts";
 import type { Ctx, Rules } from "./fake.ts";
 import type { Call, Contract } from "./ports.ts";
@@ -138,7 +138,7 @@ export const rules: Rules<World> = {
       if (t.terms.count !== Number(count) || t.terms.price !== price) ctx.fail("TermsChanged");
       if (openOf(s, t.id, ctx.me)) ctx.fail("AlreadyOpen");
       ctx.pull(t.terms.price, "NoCash");
-      const p: Pack = { id: s.packs.length + 1, teacher: t.id, who: ctx.me, name: n, count: t.terms.count, taken: 0, state: "open", boughtAt: ctx.now, awayBefore: t.awayAll, price: t.terms.price, single: t.terms.single, back: 0n };
+      const p: Pack = { id: s.packs.length + 1, teacher: t.id, who: ctx.me, name: n, count: t.terms.count, taken: 0, state: "open", boughtAt: ctx.now, awayBefore: awayOver(t, ctx.now), price: t.terms.price, single: t.terms.single, back: 0n };
       s.packs.push(p);
       t.open += 1;
       t.aside += p.price;

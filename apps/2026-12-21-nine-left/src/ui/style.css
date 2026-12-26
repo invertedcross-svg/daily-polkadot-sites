@@ -34,9 +34,9 @@ h2:focus-visible { outline: 0; }
 .under > :last-child:not(:first-child) { flex: none; font-size: var(--text); font-weight: 400; }
 
 /* ---- the birds */
-.scene { position: relative; flex: 1 1 18rem; min-height: 18rem; margin: 0 calc(var(--edge) * -1); container-type: size; overflow: hidden; touch-action: pan-x; }
+.scene { position: relative; flex: 1 1 17rem; min-height: 17rem; margin: 0 calc(var(--edge) * -1); container-type: size; overflow: hidden; touch-action: pan-x; }
 .flock { position: absolute; inset: 0; overflow: auto; pointer-events: none; }
-.flock > div { position: absolute; inset: 0; overflow: hidden; --k: calc(100cqh / 404); --mid: 50cqw; --spread: 1; }
+.flock > div { position: absolute; inset: 0; overflow: hidden; --k: calc(100cqh / 404); --mid: calc(50cqw + var(--shift, 0) * var(--k)); --spread: 1; }
 .bird { position: absolute; left: calc(var(--mid) + (var(--x) * var(--spread) - var(--wide) / 2) * var(--k)); bottom: calc(var(--foot) * -1 * var(--k)); width: calc(var(--wide) * var(--k)); height: calc(var(--tall) * var(--k)); transform: scaleX(var(--flip)); user-select: none; }
 .bird.ghost { filter: brightness(0) invert(1); opacity: .3; }
 .bird.goes { animation: goes var(--step) var(--slide) forwards; }
@@ -50,8 +50,8 @@ h2:focus-visible { outline: 0; }
 .in { color: var(--paper); }
 .coming { color: var(--mine); }
 .free { color: var(--theirs-deep); }
-.room { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); height: 5rem; overflow: hidden; margin: 0 -.5rem; }
-.room.two { height: 7rem; }
+.room { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: .25rem 0; height: 7.25rem; overflow: hidden; }
+.room.two { grid-template-columns: repeat(12, minmax(0, 1fr)); }
 .room.two .mark { width: 2.4rem; }
 .mat { position: relative; }
 .lands .mark { animation: lands var(--step) var(--slide) var(--step) backwards; }
@@ -68,15 +68,17 @@ h2:focus-visible { outline: 0; }
 .bar.done { background: var(--theirs-deep); }
 
 /* ---- the teacher's side, seen from the student's */
-.student .theirs { gap: .5rem; min-height: 13rem; padding-top: 1rem; }
+.student .theirs { gap: .5rem; min-height: 14rem; padding-top: .875rem; }
 .pair { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; }
 .late { min-height: 1.5rem; }
-.late.ask { display: grid; grid-template-columns: repeat(4, auto); gap: .5rem; }
+.late.ask { display: grid; grid-template-columns: repeat(4, auto); gap: .375rem .5rem; }
+.late.ask p { grid-column: 1 / -1; }
 .late button { min-height: 2.75rem; border: 2px solid var(--paper); text-align: center; padding: 0 .375rem; line-height: 1.15; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25rem; margin-top: auto; }
 .foot > button { min-height: 2.75rem; }
 .foot > button:not(.key) { font-weight: 600; }
-.foot small { flex-basis: 100%; font-size: var(--text); padding-bottom: .75rem; }
+.foot small { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; column-gap: .75rem; font-size: var(--text); padding-bottom: .5rem; }
+.foot small button { min-height: 2.75rem; text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---- the bar, opened */
 .slip { position: fixed; inset: auto 0 0; width: 100%; max-width: none; max-height: 100%; margin: 0; border: 0; padding: 1.5rem var(--edge) calc(1.25rem + env(safe-area-inset-bottom)); background: var(--ink); color: var(--paper); overflow: auto; overscroll-behavior: contain; }

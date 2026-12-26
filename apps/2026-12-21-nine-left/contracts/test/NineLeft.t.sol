@@ -318,6 +318,26 @@ contract NineLeftTest is Test {
         assertEq(later, ends + 2 days);
     }
 
+    /// A pack bought after the teacher named her time away lasts longer by it too, and a change of
+    /// mind before it begins never makes the pack end early or locks its money.
+    function test_a_pack_bought_before_time_away_begins_gets_all_of_it() public {
+        vm.prank(ines);
+        app.away(T0 + 3 days, T0 + 14 days);
+        uint32 p = _buy(maren);
+        (, uint64 ends) = app.pack(p);
+        assertEq(ends, T0 + 140 days + 11 days);
+        vm.prank(ines);
+        app.away(T0 + 4 days, T0 + 6 days);
+        (, ends) = app.pack(p);
+        assertEq(ends, T0 + 140 days + 2 days);
+        vm.prank(maren);
+        app.takeBack(p);
+        vm.warp(T0 + 5 days); // half way through it
+        p = _buy(maren);
+        (, ends) = app.pack(p);
+        assertEq(ends, T0 + 5 days + 140 days + 1 days);
+    }
+
     /// Time away cannot be used to sit on the money.
     function test_time_away_has_limits() public {
         vm.startPrank(ines);

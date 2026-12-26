@@ -66,6 +66,8 @@ export const nextPart = (p: Pack): bigint => due(p, p.taken + 1) - due(p, p.take
 export const paid = (p: Pack): bigint => due(p, p.taken);
 export const still = (p: Pack): bigint => p.price - due(p, p.taken);
 
+/** Time away that is already over. A pack bought now lasts longer by all the rest. */
+export const awayOver = (t: Pick<Teacher, "awayAll" | "awayFrom" | "awayTo">, now: number): number => t.awayAll - (t.awayTo > now ? t.awayTo - Math.max(t.awayFrom, now) : 0);
 export const ends = (p: Pack, t: Pick<Teacher, "awayAll">): number => p.boughtAt + LASTS + (t.awayAll - p.awayBefore);
 
 /** When a pack can be taken back at its own price if nobody is taught before then. */

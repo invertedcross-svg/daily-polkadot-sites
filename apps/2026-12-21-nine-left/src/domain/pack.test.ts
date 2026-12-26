@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import fc from "fast-check";
-import { badTerms, DAY, door, DOOR, due, ends, LASTS, left, nextPart, paid, QUIET, quietAt, quote, still, weekly, type Pack, type Teacher } from "./pack.ts";
+import { awayOver, badTerms, DAY, door, DOOR, due, ends, LASTS, left, nextPart, paid, QUIET, quietAt, quote, still, weekly, type Pack, type Teacher } from "./pack.ts";
 
 const T0 = 1_800_000_000;
 const packs = fc.record({ count: fc.integer({ min: 2, max: 12 }), price: fc.bigInt({ min: 12n, max: 10n ** 12n }), more: fc.bigInt({ min: 0n, max: 10n ** 9n }) })
@@ -38,6 +38,10 @@ test("three weeks without a class gives everything back, and time away does not 
   assert.equal(quietAt(p, gone), T0 + QUIET + 11 * DAY);
   assert.equal(ends(p, gone), T0 + LASTS + 11 * DAY);
   assert.equal(left(p), 4);
+  // bought after the time away was named, or half way through it
+  assert.equal(awayOver(gone, T0), 0);
+  assert.equal(awayOver(gone, T0 + 10 * DAY), 5 * DAY);
+  assert.equal(awayOver(gone, T0 + 20 * DAY), 11 * DAY);
 });
 
 test("the door opens 30 minutes before a class and shuts when it ends", () => {

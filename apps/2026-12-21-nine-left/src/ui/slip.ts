@@ -97,7 +97,7 @@ export class Slip {
     const yes = (text: string, tap: (() => void) | null) => el("button", { type: "button", class: "yes", "data-key": "yes", disabled: tap === null, onclick: tap ?? undefined }, text);
     if (t.phase === "failed") {
       const again = canRetry(t);
-      put(this.foot, el("p", { role: "alert" }, trouble(t.failure, t.sent)), yes(again ? "Try again" : "Look again", () => { if (again) { this.tx.reset(); void this.check(); } else this.away(); }), no);
+      put(this.foot, el("p", { role: "alert" }, trouble(t.failure, t.sent)), yes(t.failure.code === "cash-short" ? "I’ve added it" : again ? "Try again" : "Look again", () => { if (again) { this.tx.reset(); void this.check(); } else this.away(); }), no);
     } else if (t.phase === "review") put(this.foot, yes(ask.yes, () => void this.go()), no);
     else if (underway(t)) put(this.foot, yes(WAIT[t.phase as "sending"], null), el("span", { class: "no", "aria-hidden": "true" }));
     else put(this.foot, yes(ask.yes, null), no);

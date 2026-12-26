@@ -42,10 +42,10 @@ export function trouble(f: Failure, sent: Sent = "no"): string {
     case "no-host": return "This works inside the Polkadot app.";
     case "no-account": return "Sign in to the Polkadot app first.";
     case "not-allowed": return "The app isn’t allowed to send this. Allow it and try again.";
-    case "declined": return "You said no in the app, so nothing was sent.";
+    case "declined": return "You said no, so nothing was sent.";
     case "timeout": return "No answer. Check your connection and try again.";
     case "reverted": return NO[f.name] ?? "That can’t be done now. Look again.";
-    case "cash-short": return `You have ${usd(f.have)}. This takes ${usd(f.need)}.`;
+    case "cash-short": return `You have ${usd(f.have)}, so you’re ${usd(f.need - f.have)} short. Add it in the app first.`;
     case "fees-short": return "Your account can’t cover the fee yet. Try again in a minute.";
     case "not-deployed": case "no-contract": return "This isn’t running yet. Come back later.";
     case "dispatch": return "It was turned back, and nothing changed.";

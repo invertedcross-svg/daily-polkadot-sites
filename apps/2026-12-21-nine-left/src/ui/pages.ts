@@ -15,7 +15,7 @@ const flock = (n: number, ghosts: number): HTMLElement => { const f = new Flock(
 
 export function homePage(to: { teacher(id: number): void; setup(): void; sample(): void; birds(): void }, broken: boolean): HTMLElement {
   const wrong = el("p", { class: "hint", role: "status" });
-  const input = el("input", { id: "link", placeholder: "Their link or number", autocomplete: "off", onkeydown: (e) => { if ((e as KeyboardEvent).key === "Enter") go(); } });
+  const input = el("input", { id: "link", placeholder: "Paste their link", autocomplete: "off", onkeydown: (e) => { if ((e as KeyboardEvent).key === "Enter") go(); } });
   const go = () => { const id = teacherFrom(input.value); if (id !== null) to.teacher(id); else { wrong.textContent = "Paste the link your teacher sent you."; input.focus(); } };
   return el("main", { class: "side student way" },
     el("div", { class: "mine" },
@@ -27,15 +27,15 @@ export function homePage(to: { teacher(id: number): void; setup(): void; sample(
       el("button", { type: "button", class: "bar", "data-key": "act", onclick: go }, el("b", {}, "Open"), el("span", {}, "their page"))),
     el("section", { class: "theirs" },
       el("h2", {}, "Do you teach?"),
-      el("p", {}, "Students who won’t pay ahead will pay this way. You’re paid during class."),
-      el("nav", { class: "foot" }, el("button", { type: "button", class: "key", "data-key": "setup", onclick: to.setup }, "Open your page"),
-        el("button", { type: "button", "data-key": "sample", onclick: to.sample }, "See a sample"), el("button", { type: "button", "data-key": "birds", onclick: to.birds }, "The birds"))));
+      el("p", {}, "Sell classes ahead. Each one is paid out when your student walks in."),
+      el("nav", { class: "foot" }, el("button", { type: "button", class: "key", "data-key": "setup", onclick: to.setup }, "Start teaching"),
+        el("button", { type: "button", "data-key": "sample", onclick: to.sample }, "See a sample"), el("button", { type: "button", "data-key": "birds", onclick: to.birds }, "Picture credits"))));
 }
 
 /** No answer yet, or none at all. */
 export function waitPage(text: string, again: (() => void) | null): HTMLElement {
   return el("main", { class: "side student way wait" },
-    el("div", { class: "mine" }, el("header", { class: "top" }, el("p", {}, "Nine Left")), el("h1", { class: "count" }, again ? "No reply" : "One sec"), el("div", { class: "under" }, el("p", { role: "status" }, text)), flock(0, 10),
+    el("div", { class: "mine" }, el("header", { class: "top" }, el("p", {}, "Nine Left")), el("h1", { class: "count" }, again ? "No signal" : "One sec"), el("div", { class: "under" }, el("p", { role: "status" }, text)), flock(0, 10),
       el("button", { type: "button", class: "bar", "data-key": "act", disabled: again === null, onclick: again ?? undefined }, el("b", {}, again ? "Try again" : "Looking"))),
     el("section", { class: "theirs" }));
 }

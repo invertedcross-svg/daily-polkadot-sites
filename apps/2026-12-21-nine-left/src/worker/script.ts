@@ -94,7 +94,7 @@ export function makeScript(deps: { name(): Promise<string> }): Script {
     if (isOpen(p)) return { say: `You still have ${left(p)} with ${t.name}.` };
     const name = (await deps.name()) || p?.name;
     if (!name) return { say: `Buy the first ones on the page: ${WEB_URL}#with=${t.id}` };
-    return { call: buyCall(t, name), review: `${word(t.terms.count)} classes with ${t.name} for ${usd(t.terms.price)} in test money? It waits in a contract, not with ${t.name}.`, done: `${word(t.terms.count)} left, ${usd(t.terms.price)} still yours.` };
+    return { call: buyCall(t, name), review: `${word(t.terms.count)} classes with ${t.name} for ${usd(t.terms.price)} in test money? It waits on Polkadot, not with ${t.name}.`, done: `${word(t.terms.count)} left, ${usd(t.terms.price)} still yours.` };
   };
   return {
     words,

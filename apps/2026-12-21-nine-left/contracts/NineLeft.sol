@@ -76,7 +76,7 @@ contract NineLeft {
         uint8 taken;
         uint8 state; // 1 open, 2 used up, 3 taken back
         uint64 boughtAt;
-        uint64 awayBefore; // the teacher's awayAll when it was bought
+        uint64 awayBefore; // the teacher's time away that was over when it was bought
         uint128 price;
         uint128 single;
         uint128 back; // what came back when it closed
@@ -238,7 +238,8 @@ contract NineLeft {
         p.count = count;
         p.state = 1;
         p.boughtAt = uint64(block.timestamp);
-        p.awayBefore = t.awayAll;
+        // Time away that is still to come adds to this pack too.
+        p.awayBefore = t.awayAll - (t.awayTo > block.timestamp ? t.awayTo - (t.awayFrom > block.timestamp ? t.awayFrom : uint64(block.timestamp)) : 0);
         p.price = price;
         p.single = t.terms.single;
         openPack[teacher_][msg.sender] = id;
