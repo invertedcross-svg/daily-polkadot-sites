@@ -1,0 +1,58 @@
+{
+ "app": "2026-12-26-any-requests",
+ "state": "start",
+ "fingerprint": {
+  "display": "texturina",
+  "displayPx": 42,
+  "body": "special gothic",
+  "ground": "#2c3f14",
+  "groundBand": "deep",
+  "groundLCh": [
+   0.341,
+   0.071,
+   130
+  ],
+  "accent": 77,
+  "radius": "0",
+  "mediaShare": 1,
+  "mediaBand": "most",
+  "skeleton": "scene h fig data btn data t btn data btn t btn t",
+  "words": 26,
+  "controls": 5,
+  "sil": "(present)"
+ },
+ "nearest": [
+  {
+   "app": "2026-12-23-fifty-across",
+   "shared": [
+    "accent hue (77 and 91)",
+    "corner radius 0",
+    "image share (most)"
+   ],
+   "silhouette": 0.06
+  },
+  {
+   "app": "2026-12-20-the-usual",
+   "shared": [
+    "corner radius 0"
+   ],
+   "silhouette": 0.25
+  },
+  {
+   "app": "2026-12-19-pens-down",
+   "shared": [
+    "image share (most)"
+   ],
+   "silhouette": -0.04
+  },
+  {
+   "app": "2026-12-22-clocked-on",
+   "shared": [
+    "corner radius 0"
+   ],
+   "silhouette": -0.14
+  }
+ ],
+ "findings": [],
+ "blocking": 0
+}

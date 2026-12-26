@@ -1,0 +1,506 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 0,
+  "note": 4
+ },
+ "home": "start",
+ "screens": [
+  {
+   "screen": "ask-free",
+   "words": 18,
+   "dataWords": 19,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "crowded",
+   "words": 25,
+   "dataWords": 16,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "home-empty",
+   "words": 29,
+   "dataWords": 4,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "home",
+   "words": 32,
+   "dataWords": 7,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "how",
+   "words": 88,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 4
+  },
+  {
+   "screen": "in-line",
+   "words": 31,
+   "dataWords": 18,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "link-broken",
+   "words": 16,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "money-back-closed",
+   "words": 24,
+   "dataWords": 17,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "money-back-sheet (dialog)",
+   "words": 16,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "money-is-back",
+   "words": 22,
+   "dataWords": 17,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "moon-river-up",
+   "words": 24,
+   "dataWords": 19,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "nina-close-sheet (dialog)",
+   "words": 24,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "nina-collect-sheet (dialog)",
+   "words": 20,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "nina-end",
+   "words": 25,
+   "dataWords": 14,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "nina-objection",
+   "words": 32,
+   "dataWords": 9,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "nina-paid",
+   "words": 28,
+   "dataWords": 14,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "nina",
+   "words": 30,
+   "dataWords": 18,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "nina-quiet-empty",
+   "words": 29,
+   "dataWords": 7,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "nina-sign",
+   "words": 12,
+   "dataWords": 7,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "nina-started",
+   "words": 34,
+   "dataWords": 14,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "open-a-night",
+   "words": 20,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "open-sheet (dialog)",
+   "words": 44,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "playing",
+   "words": 22,
+   "dataWords": 12,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "put-declined (dialog)",
+   "words": 64,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "put-sheet (dialog)",
+   "words": 62,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "songs",
+   "words": 4,
+   "dataWords": 98,
+   "first": null,
+   "pages": 2.5,
+   "longBlocks": 0
+  },
+  {
+   "screen": "start",
+   "words": 24,
+   "dataWords": 19,
+   "first": 24,
+   "pages": 1.1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "undone",
+   "words": 23,
+   "dataWords": 14,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "wrong-sheet (dialog)",
+   "words": 40,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  }
+ ],
+ "readingGrade": 1.1,
+ "interface": {
+  "chain": 10,
+  "domain": 211,
+  "ui": 564,
+  "chat": 295
+ },
+ "docs": {
+  "README.md": 306,
+  "PRODUCT.md": 1100
+ },
+ "longestStrings": [
+  {
+   "text": "The player is paid 10 minutes after starting a song. If guests with more than half its money say it wasn’t that song, it all goes back.",
+   "words": 26,
+   "file": "src/ui/pages.ts",
+   "line": 14,
+   "area": "ui"
+  },
+  {
+   "text": "Nobody can touch it while it waits. If the song isn’t played by closing time, all of it goes back.",
+   "words": 20,
+   "file": "src/ui/pages.ts",
+   "line": 13,
+   "area": "ui"
+  },
+  {
+   "text": "Put money on a song and it moves up the line. Take it off again until the song starts.",
+   "words": 19,
+   "file": "src/ui/pages.ts",
+   "line": 12,
+   "area": "ui"
+  },
+  {
+   "text": "You can type it in the chat too: “At Last 3”. This is a test, so no money is real.",
+   "words": 19,
+   "file": "src/ui/pages.ts",
+   "line": 15,
+   "area": "ui"
+  },
+  {
+   "text": "Guests scan your sign and put $1 or more on a song. You play what you like.",
+   "words": 16,
+   "file": "src/ui/home.ts",
+   "line": 25,
+   "area": "ui"
+  },
+  {
+   "text": "Scan the sign on the piano again, or see who’s playing.",
+   "words": 11,
+   "file": "src/start.ts",
+   "line": 157,
+   "area": "ui"
+  },
+  {
+   "text": "A contract holds it. You can still take it off",
+   "words": 10,
+   "file": "src/ui/asks.ts",
+   "line": 20,
+   "area": "ui"
+  },
+  {
+   "text": "Your name, the place, your songs and what you earn",
+   "words": 10,
+   "file": "src/ui/asks.ts",
+   "line": 72,
+   "area": "ui"
+  },
+  {
+   "text": "This name, your account, the song and the amount",
+   "words": 9,
+   "file": "src/ui/asks.ts",
+   "line": 21,
+   "area": "ui"
+  },
+  {
+   "text": "Not played by {…}? All of it comes back.",
+   "words": 8,
+   "file": "src/ui/asks.ts",
+   "line": 16,
+   "area": "ui"
+  },
+  {
+   "text": "Guests with more than half the {…} say so",
+   "words": 8,
+   "file": "src/ui/asks.ts",
+   "line": 40,
+   "area": "ui"
+  },
+  {
+   "text": "You can’t reopen it, only open another night",
+   "words": 8,
+   "file": "src/ui/asks.ts",
+   "line": 52,
+   "area": "ui"
+  },
+  {
+   "text": "{…} gets your {…} at {…}, unless others say so too",
+   "words": 8,
+   "file": "src/ui/night.ts",
+   "line": 180,
+   "area": "ui"
+  },
+  {
+   "text": "Your account, in test money. No fee",
+   "words": 7,
+   "file": "src/ui/asks.ts",
+   "line": 9,
+   "area": "ui"
+  },
+  {
+   "text": "This was your last paid song tonight",
+   "words": 7,
+   "file": "src/ui/asks.ts",
+   "line": 42,
+   "area": "ui"
+  },
+  {
+   "text": "Goes back to the people who asked",
+   "words": 7,
+   "file": "src/ui/asks.ts",
+   "line": 75,
+   "area": "ui"
+  },
+  {
+   "text": "Enough guests agreed. It’s in your account",
+   "words": 7,
+   "file": "src/ui/night.ts",
+   "line": 179,
+   "area": "ui"
+  },
+  {
+   "text": "Its money is yours 10 minutes later",
+   "words": 6,
+   "file": "src/ui/asks.ts",
+   "line": 74,
+   "area": "ui"
+  },
+  {
+   "text": "Guests scan your sign to ask",
+   "words": 6,
+   "file": "src/ui/night.ts",
+   "line": 245,
+   "area": "ui"
+  },
+  {
+   "text": "No songs with money on them.",
+   "words": 6,
+   "file": "src/ui/night.ts",
+   "line": 290,
+   "area": "ui"
+  },
+  {
+   "text": "Scan to pick a song for",
+   "words": 6,
+   "file": "src/ui/pages.ts",
+   "line": 26,
+   "area": "ui"
+  },
+  {
+   "text": "It works every night you play.",
+   "words": 6,
+   "file": "src/ui/pages.ts",
+   "line": 27,
+   "area": "ui"
+  },
+  {
+   "text": "Moon River At Last Piano Man",
+   "words": 6,
+   "file": "src/ui/setup.ts",
+   "line": 24,
+   "area": "ui"
+  },
+  {
+   "text": "No answer yet. Still trying.",
+   "words": 5,
+   "file": "src/start.ts",
+   "line": 113,
+   "area": "ui"
+  },
+  {
+   "text": "{…} in test money, no fee",
+   "words": 5,
+   "file": "src/ui/asks.ts",
+   "line": 18,
+   "area": "ui"
+  }
+ ],
+ "excuses": [],
+ "skipped": [
+  "design-words: no DESIGN.md."
+ ],
+ "findings": [
+  {
+   "rule": "label-long",
+   "state": "ask-free",
+   "where": "ask-free button.link",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.link",
+   "text": "See it as Nina",
+   "over": 1,
+   "states": [
+    "ask-free",
+    "crowded",
+    "in-line",
+    "money-back-closed",
+    "money-is-back",
+    "moon-river-up",
+    "playing",
+    "start",
+    "undone"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "in-line",
+   "where": "in-line button.link",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.link",
+   "text": "Skip to your song",
+   "over": 1,
+   "states": [
+    "in-line"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "nina-end",
+   "where": "nina-end button.link",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.link",
+   "text": "See it as Grace",
+   "over": 1,
+   "states": [
+    "nina-end",
+    "nina-objection",
+    "nina-paid",
+    "nina",
+    "nina-quiet-empty",
+    "nina-started"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "undone",
+   "where": "undone button.go",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.go",
+   "text": "Ask for one free",
+   "over": 1,
+   "states": [
+    "undone"
+   ],
+   "level": "note"
+  }
+ ]
+}
