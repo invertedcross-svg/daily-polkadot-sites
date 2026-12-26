@@ -1,7 +1,7 @@
 // The birds. On the student's side one large engraving stands for each class still hers. On the
 // teacher's side a small white one stands for each person in the room.
 
-import { calm, el, STEP } from "./el.ts";
+import { calm, el, FLIGHT } from "./el.ts";
 
 type Kind = "crane" | "heron" | "flamingo";
 /** Width over height, so a bird keeps its room before its picture arrives. */
@@ -57,7 +57,7 @@ export class Flock {
       img.classList.toggle("ghost", turn >= n && turn < n + ghosts);
       if (goes) {
         img.classList.add("goes");
-        setTimeout(() => { img.classList.remove("goes"); img.hidden = turn >= (this.shown ?? 0) + ghosts; }, STEP);
+        setTimeout(() => { img.classList.remove("goes"); img.hidden = turn >= (this.shown ?? 0) + ghosts; }, FLIGHT);
       } else if (!img.classList.contains("goes")) img.hidden = turn >= n + ghosts;
     }
   }
@@ -68,23 +68,26 @@ export class Flock {
 
 const ROW: readonly Kind[] = ["crane", "heron", "crane", "heron", "crane", "crane", "heron", "crane", "crane", "heron", "crane", "heron"];
 
-/** The room: `here` white birds, `coming` pink ones, and a dark shape for every mat still free. */
+/**
+ * The room: a white bird for everyone here, the last of them pink when it is yours, a dark shape for
+ * every mat still free, and at the end a pale one for each person on the way.
+ */
 export class Room {
   readonly el = el("div", { class: "room", "aria-hidden": "true" });
   private was: number | null = null;
 
   /** `slides`: the newest arrival comes in over the line, after the one on the other side has left. */
-  show(here: number, coming: number, mats: number, slides = false): void {
+  show(here: number, coming: number, mats: number, slides = false, you = false): void {
     const spots = Math.min(mats, 24);
     this.el.classList.toggle("two", spots > 12);
+    const look = (i: number) => `mat ${i < here ? (you && i === here - 1 ? "in you" : "in") : i >= spots - coming ? "coming" : "free"}`;
     const lands = slides && this.was !== null && here === this.was + 1 && !calm() ? here - 1 : -1;
     if (this.was === here && this.el.childElementCount === spots && lands < 0) {
-      [...this.el.children].forEach((m, i) => { m.className = look(i, here, coming); });
+      [...this.el.children].forEach((m, i) => { m.className = look(i); });
       return;
     }
     this.was = here;
     this.el.replaceChildren(...Array.from({ length: spots }, (_, i) =>
-      el("span", { class: look(i, here, coming) + (i === lands ? " lands" : "") }, el("i", { class: `mark ${ROW[i % ROW.length]}${i % 4 === 1 ? " flip" : ""}` }))));
+      el("span", { class: look(i) + (i === lands ? " lands" : "") }, el("i", { class: `mark ${ROW[i % ROW.length]}${i % 4 === 1 ? " flip" : ""}` }))));
   }
 }
-const look = (i: number, here: number, coming: number): string => `mat ${i < here ? "in" : i < here + coming ? "coming" : "free"}`;

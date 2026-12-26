@@ -55,6 +55,7 @@ async function open(app: App, stage: Stage | null): Promise<void> {
   const here = () => desk.state.get().teacher?.id ?? 0;
   const ways: Ways = {
     ask: (a) => { if (landing) { void landing.then(() => ways.ask(a)); return; } history.pushState({ ...where, slip: true }, ""); slip.open(a); },
+    visit: (id) => go({ at: "class", id }),
     to: (place) => go(place === "home" ? { at: "setup" } : { at: place, id: here() }),
   };
   slip.onClose = () => { slip.shut(); if ((history.state as { slip?: boolean } | null)?.slip) back(); };

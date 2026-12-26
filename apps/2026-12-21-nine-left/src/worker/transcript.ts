@@ -51,7 +51,7 @@ async function play(): Promise<void> {
   await maren.say(INES, "leave");
   await maren.press(INES, "confirm:no", "No");
   await maren.say(INES, "how many left?");
-  // Ember: Rafe has taught nobody for three weeks
+  // Dock Road: Rafe has taught nobody for three weeks
   await maren.press(1, "back", "Take $60 back");
   await maren.press(1, "confirm:yes", "Yes");
 }

@@ -36,3 +36,5 @@ export function put(node: Element, ...kids: Kid[]): void {
 export const calm = (): boolean => matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** One step of the product's motion (tokens.css has the same). */
 export const STEP = 240;
+/** The one long movement: a bird leaves one side, then lands on the other. */
+export const FLIGHT = 720;

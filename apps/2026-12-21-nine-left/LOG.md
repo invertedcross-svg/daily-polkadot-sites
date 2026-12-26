@@ -6,3 +6,6 @@
 2026-12-26 first screen, round 2: commit ebee981, 22 of 30, rework. "Ten left" beside a time could still mean ten places, and "I'm here" read as a heading. The line under the count now says "yoga classes, $150 unspent", and the button is a block of its own across the line between the two halves.
 2026-12-26 copy, second reader: 155 words not needed, unsure on 8 screens. "Mats", "Where it waits", "on time" and "You get back all but $20 a class" are gone.
 2026-12-26 finish pass: 71 rows. Most fixed in one go. The four that stay are in reviews/weak-spots.md.
+2026-12-26 first screen, round 3: commit a822ce3, 24 of 30, pass.
+2026-12-26 product review: pass, 4 in every score, needs in-app proof. It asked what happens after 20 weeks and who holds the money: both are now on the pack page, which also links to packs with other teachers.
+2026-12-26 design critic, round 1: rework. Layout 3 (empty green halves on wide screens), motion 2 (the flight fell between two pictures), finish 3. A screen without a class ahead now lays the green as a strip under the pink, the flight takes 720 ms, and your own bird lands in pink.

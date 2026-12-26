@@ -7,6 +7,7 @@ import { capital, clockTime, date, day, time, wall, when, word } from "../domain
 import { itemLink } from "../site.ts";
 import type { Desk } from "./desk.ts";
 import { el, put, said } from "./el.ts";
+import { Flock } from "./flock.ts";
 import { each, many, trouble, usd } from "./lines.ts";
 import type { Ways } from "./student.ts";
 
@@ -80,7 +81,7 @@ const clamp = (n: number, a: number, b: number): number => Math.min(b, Math.max(
 
 // ---------------------------------------------------------------- dates
 
-const DAYS = [["M", "Monday", 1], ["T", "Tuesday", 2], ["W", "Wednesday", 3], ["T", "Thursday", 4], ["F", "Friday", 5], ["S", "Saturday", 6], ["S", "Sunday", 0]] as const;
+const DAYS = [["Mo", "Monday", 1], ["Tu", "Tuesday", 2], ["We", "Wednesday", 3], ["Th", "Thursday", 4], ["Fr", "Friday", 5], ["Sa", "Saturday", 6], ["Su", "Sunday", 0]] as const;
 
 export class DatesPage {
   readonly el = el("main", { class: "side dates" });
@@ -123,12 +124,12 @@ export class DatesPage {
   private draw(t: Teacher): void {
     const tabs = el("div", { class: "tabs" }, ([["Add classes", false], ["Time away", true]] as const).map(([text, away]) => el("button", { type: "button", "data-key": away ? "away" : "add", "aria-pressed": String(this.away === away), onclick: () => { this.away = away; this.draw(t); } }, text)));
     const bar = el("div", { class: "bar-box" }), note = el("p", { class: "hint" });
-    const hit = (a: number, b: number) => { const n = this.desk.state.get().classes.filter((c) => !c.off && c.start >= a && c.start < b).length; return n ? ` Call off your ${n === 1 ? "class" : `${n} classes`} in it yourself.` : ""; };
+    const hit = (a: number, b: number) => { const n = this.desk.state.get().classes.filter((c) => !c.off && c.start >= a && c.start < b).length; return n ? ` Then call off your ${n === 1 ? "class" : `${n} classes`} in it.` : ""; };
     const refresh = () => {
       if (this.away) {
         const [a, b] = this.span(t), gap = t.awayTo > 0 && t.awayFrom <= this.desk.now() && a < t.awayTo + AWAY_GAP;
         note.textContent = gap ? `Next time away can start ${date(t.zone, t.awayTo + AWAY_GAP)}.` : `${capital(date(t.zone, a))} to ${date(t.zone, b - DAY)}, and every pack lasts ${many(this.nights, "day")} longer.${hit(a, b)}`;
-        put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: gap, onclick: () => this.goAway(t) }, el("b", {}, "Go away")));
+        put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: gap, onclick: () => this.goAway(t) }, el("b", {}, "Set time away")));
       } else {
         const list = this.starts(t);
         const away = t.awayTo > this.desk.now() && list.length > 0 && t.awayFrom < list.at(-1)! ? weekly([...this.days], (d) => wall(t.zone, this.desk.now(), d, this.at), this.weeks, this.desk.now(), { awayFrom: 0, awayTo: 0 }).filter((s) => s >= t.awayFrom && s < t.awayTo) : [];
@@ -176,10 +177,11 @@ export class SetupPage {
   constructor(desk: Desk, ways: Ways, t: Teacher | null, name: string, back: () => void, opened: () => void) {
     const x = { name: t?.name ?? name, what: t?.what ?? "", place: t?.place ?? "", count: t?.terms.count ?? 10, mats: t?.terms.mats ?? 12, price: t ? usd(t.terms.price) : "$150", single: t ? usd(t.terms.single) : "$20" };
     const terms = () => ({ count: x.count, mats: x.mats, price: parseCash(x.price) ?? 0n, single: parseCash(x.single) ?? 0n });
-    const show = el("section", { class: "theirs", "aria-label": "What students see" }), bar = el("div", { class: "bar-box" }), wrong = el("p", { class: "hint", role: "status" });
+    const show = el("div"), birds = new Flock(), bar = el("div", { class: "bar-box" }), wrong = el("p", { class: "hint", role: "status" });
     const filled = () => !!(x.name.trim() && x.what.trim() && x.place.trim());
     const refresh = () => {
       const m = terms(), bad = badTerms(m);
+      birds.show(0, clamp(m.count, 1, 12));
       put(show, el("p", {}, "Students see"), el("p", { class: "big" }, said(`${x.what.trim() || "Your class"} with ${x.name.trim() || "you"}`)), el("p", { class: "count price" }, bad ? "$" : each(m)), el("p", {}, bad ? "" : `${word(m.count)} classes for ${usd(m.price)}`));
       wrong.textContent = bad ? `One class costs ${m.price > 0n ? `${usd((m.price + BigInt(m.count) - 1n) / BigInt(m.count))} or more` : "at least its share of the pack"}.` : filled() ? "" : "Say what you teach, and where.";
       put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: bad || !filled(), onclick: go }, el("b", {}, t ? "Set prices" : "Open my page"), t ? el("span", {}, "for new packs") : null));
@@ -200,7 +202,7 @@ export class SetupPage {
       el("div", { class: "row" }, field("price", "A pack", "$150", 9, true), field("single", "One class", "$20", 9, true)),
       step("count", "Classes in a pack", () => String(x.count), (by) => { x.count = clamp(x.count + by, 2, MOST); }, refresh),
       step("mats", "Room for", () => String(x.mats), (by) => { x.mats = clamp(x.mats + by, 1, 60); }, refresh),
-      wrong, bar), show);
+      wrong, bar), el("section", { class: "theirs", "aria-label": "What students see" }, show, el("div", { class: "scene" }, birds.el)));
     refresh();
   }
   private stop(desk: Desk, ways: Ways, t: Teacher, back: () => void): void {

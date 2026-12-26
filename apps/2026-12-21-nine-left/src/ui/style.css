@@ -38,13 +38,13 @@ h2:focus-visible { outline: 0; }
 .under > :last-child:not(:first-child) { flex: none; font-size: var(--text); font-weight: 400; }
 
 /* ---- the birds */
-.scene { position: relative; flex: 1 1 17rem; min-height: 17rem; margin: 0 calc(var(--edge) * -1); container-type: size; overflow: hidden; touch-action: pan-x; }
+.scene { position: relative; flex: 1 1 16.5rem; min-height: 16.5rem; margin: 0 calc(var(--edge) * -1); container-type: size; overflow: hidden; touch-action: pan-x; }
 .flock { position: absolute; inset: 0; overflow: auto; pointer-events: none; }
 .flock > div { position: absolute; inset: 0; overflow: hidden; --k: min(100cqh / 424, 100cqw / 396); --mid: calc(50cqw + var(--shift, 0) * var(--k)); --spread: 1; }
 .bird { position: absolute; left: calc(var(--mid) + (var(--x) * var(--spread) - var(--wide) / 2) * var(--k)); bottom: calc(var(--foot) * -1 * var(--k)); width: calc(var(--wide) * var(--k)); height: calc(var(--tall) * var(--k)); transform: scaleX(var(--flip)); user-select: none; }
 .bird.ghost { filter: brightness(0) invert(1); opacity: .3; }
-.bird.goes { animation: goes var(--step) var(--slide) forwards; }
-@keyframes goes { to { translate: 0 102cqh; } }
+.bird.goes { animation: goes var(--flight) cubic-bezier(.5, 0, .7, .4) forwards; }
+@keyframes goes { 28% { translate: 0 -5cqh; } to { translate: 0 102cqh; } }
 
 .mark { position: absolute; bottom: 0; left: 50%; width: 3.4rem; height: 100%; translate: -50% 0; background: currentColor; mask: var(--bird) center bottom / contain no-repeat; }
 .crane { --bird: url("/photos/crane-white.webp"); }
@@ -52,15 +52,16 @@ h2:focus-visible { outline: 0; }
 .flamingo { --bird: url("/photos/flamingo-white.webp"); }
 .flip { scale: -1 1; }
 .in { color: var(--paper); }
-.coming { color: var(--mine); }
+.coming { color: rgb(255 248 250 / .5); }
+.you { color: var(--mine); }
 .free { color: var(--theirs-deep); }
 .room { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: .75rem 0; height: 8.25rem; overflow: hidden; }
 .room:empty { visibility: hidden; }
 .room.two { grid-template-columns: repeat(12, minmax(0, 1fr)); }
 .room.two .mark { width: 2.4rem; }
 .mat { position: relative; }
-.lands .mark { animation: lands var(--step) var(--slide) var(--step) backwards; }
-@keyframes lands { from { translate: -50% -102%; } }
+.lands .mark { animation: lands var(--flight) var(--slide) calc(var(--flight) * .85) backwards; }
+@keyframes lands { from { translate: -50% -330%; } }
 .room.ink .in { color: var(--ink); }
 
 /* ---- the bar on the line: the one next thing */
@@ -76,7 +77,8 @@ h2:focus-visible { outline: 0; }
 
 /* ---- the teacher's side, seen from the student's */
 .student .theirs { gap: .5rem; min-height: 18rem; padding-top: .875rem; }
-.wait .theirs { min-height: 7rem; }
+.low .theirs { min-height: 9rem; }
+.wait .theirs { min-height: 5rem; }
 .pair { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-weight: 600; }
 .late { min-height: 1.75rem; }
 .late.ask { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); gap: .375rem .5rem; }
@@ -131,7 +133,8 @@ input::placeholder { color: inherit; opacity: .6; }
 .split .under { display: block; }
 .split .room { flex: 1 1 10rem; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: .75rem .5rem; min-height: 9rem; height: auto; margin: 1.25rem 0 1rem; }
 .split .room .mark { width: 100%; }
-.split dl { padding-bottom: 1rem; }
+.split dl { padding-bottom: .5rem; }
+.split .foot { padding-bottom: .75rem; }
 .split dl > div + div { border-top: 1px solid var(--mine-deep); }
 
 /* ---- the teacher's own screen */
@@ -142,17 +145,18 @@ input::placeholder { color: inherit; opacity: .6; }
 .people span { color: var(--paper); font-weight: 600; line-height: 1.3; }
 .people em { color: var(--paper); font-style: normal; line-height: 1.2; }
 .people.many { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.teacher > .mine h2 { margin-top: 1rem; }
+.teacher > .mine h2 { margin-top: 1.5rem; }
 .teacher > .mine > p { margin-top: .25rem; }
 
 .dates > .theirs { flex: 1; padding-bottom: 1rem; }
 .dates > .theirs > p { margin-top: .5rem; }
 .setup > .theirs { flex: 1; padding-top: 1rem; padding-bottom: 1.5rem; }
-.price { margin: .25rem 0 .75rem -.03em; white-space: normal; }
+.price { margin: .75rem 0 .75rem -.03em; white-space: normal; }
 .big { font-size: var(--lead); font-weight: 600; }
 .way .theirs h2 { margin-bottom: .25rem; }
 .way .foot { column-gap: 1.25rem; row-gap: .25rem; padding: .75rem 0; }
 .way .key { flex: 1 0 100%; }
+.way .theirs .room, .setup .theirs .scene { display: none; }
 .paste { position: relative; margin: 1rem 0 0; }
 .paste .hint { min-height: 2.5rem; padding: .375rem 0; }
 .credits li { padding: .5rem 0; }
@@ -164,7 +168,7 @@ input::placeholder { color: inherit; opacity: .6; }
 @media (max-width: 59.99rem) {
   .student .door:not(:has(.done)), .split > .mine > .bar, .way > .mine > .bar, .setup > .mine > .bar-box { margin-bottom: calc(var(--bar) / -2); }
   .student .door:not(:has(.done)) { position: relative; z-index: 1; }
-  .student:not(:has(.done)) .theirs, .split:has(.mine > .bar) .theirs, .setup .theirs { padding-top: calc(var(--bar) / 2 + 1rem); }
+  .student:not(:has(.done)) .theirs, .split:has(.mine > .bar) .theirs, .setup .theirs { padding-top: calc(var(--bar) / 2 + 1.25rem); }
   .teacher > .mine > .bar { margin-top: calc(var(--bar) / -2); }
   .teacher > .theirs { padding-bottom: calc(var(--bar) / 2 + 1rem); }
   .dates > .mine { padding-bottom: 1.25rem; }
@@ -190,6 +194,17 @@ input::placeholder { color: inherit; opacity: .6; }
   .student:has(.done) .scene { bottom: var(--bar); }
   .flock > div { --spread: 1.4; }
   .way .scene { bottom: calc(var(--bar) + 9.5rem); }
+  .way .theirs .room { display: grid; }
+  .way .theirs .foot { margin-top: auto; }
+  .setup .theirs .scene { display: block; position: relative; inset: auto; flex: 1; margin: 1rem -2.5rem 0; }
+  /* no class ahead: the green is a strip under the pink, as on a phone */
+  .student.low, .student.wait { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .student.low > .theirs { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .5rem 3rem; min-height: 0; padding: 1.25rem var(--edge) !important; }
+  .low .room, .low .late:empty { display: none; }
+  .low .pair { gap: 1.5rem; }
+  .low .foot { justify-content: flex-end; margin: 0; }
+  .low .foot small { flex-basis: auto; padding: 0; }
+  .wait > .theirs { display: none; }
   .way .paste { z-index: 1; margin-top: auto; }
   .way .bar { margin-top: .5rem; }
   .way.wait .bar { margin-top: auto; }

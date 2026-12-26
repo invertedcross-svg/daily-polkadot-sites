@@ -37,9 +37,9 @@ const comes = (c: Tale, names: readonly Name[], at: number, id: number = INES): 
 /** All that happened before 6:24 on Monday, December 21. */
 function story(c: Tale): Tale {
   for (const a of Object.values(PEOPLE)) c.fund(a, a === PEOPLE.Dot ? 90n * UNIT : 700n * UNIT);
-  // Ember, in the autumn: Rafe taught Wednesdays, and then no more.
+  // Another place, in the autumn: Rafe taught Wednesdays, and then no more.
   const wednesdays = Array.from({ length: 7 }, (_, i) => OPENS + 9 * DAY + 7 * 3600 + i * 7 * DAY);
-  c.as(PEOPLE.Rafe).run(startCall({ name: "Rafe", what: "Yoga", place: "Ember", zone: ZONE }, { ...TEN, mats: 20 })).run(addCall(wednesdays, 60));
+  c.as(PEOPLE.Rafe).run(startCall({ name: "Rafe", what: "Yoga", place: "Dock Road", zone: ZONE }, { ...TEN, mats: 20 })).run(addCall(wednesdays, 60));
   buys(c, "Maren", RAFE);
   for (const w of wednesdays.slice(0, 6)) comes(to(c, w - 600), ["Maren"], w, RAFE);
   // Ines, from December 10: Mondays and Thursdays at Trinity Hall.

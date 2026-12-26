@@ -9,11 +9,11 @@ import { Flock, Room } from "./flock.ts";
 import { each, leftWords, many, trouble, usd } from "./lines.ts";
 import type { Ask } from "./slip.ts";
 
-export interface Ways { ask(a: Ask): void; to(place: "pack" | "dates" | "prices" | "home"): void }
+export interface Ways { ask(a: Ask): void; visit(id: number): void; to(place: "pack" | "dates" | "prices" | "home"): void }
 interface Bar { act: string; to?: string; tap?: () => void; is?: "off" | "done" }
 
 /** What everyone sees at the door, in the words of the review slips. */
-const PUBLIC = "This name, your account, and which classes you came to";
+const PUBLIC = "Your account, your classes and this name, real or not";
 
 export class Student {
   readonly el = el("main", { class: "side student" });
@@ -91,9 +91,9 @@ export class Student {
       rows: [
         ["You pay", `${usd(price)}, in test money`],
         ["Who holds it", `Polkadot, not ${t.name}`],
-        ["If classes stop", "What’s left comes back"],
+        ["No class for 3 weeks", "What’s left comes back"],
         ["If you leave", `${usd(price)}, less ${usd(single)} a class`],
-        ["Good for", "20 weeks"],
+        ["After 20 weeks", "The same comes back"],
         ["Public", PUBLIC],
       ],
       yes: `Pay ${usd(price)}`,
@@ -176,7 +176,8 @@ export class Student {
     put(this.head,
       el("p", {}, t.awayFrom <= this.now && t.awayTo > this.now ? `${t.name} is away` : !c ? (last ? "Last class" : "No class yet") : here || coming.length ? [here ? `${here} here` : "", coming.length ? `${coming.length} coming` : ""].filter(Boolean).join(", ") : "Nobody yet"),
       el("p", {}, t.awayFrom <= this.now && t.awayTo > this.now ? "" : !c ? (last ? day(t.zone, last) : "") : room > 0 ? `room for ${room}` : ""));
-    this.room.show(here, coming.length, c?.mats ?? 0, slides);
+    this.room.show(here, coming.length, c?.mats ?? 0, slides, this.isIn());
+    this.el.classList.toggle("low", !c);
     const me = this.desk.me(), said = coming.find((x) => x.who === me), inside = this.isIn(), pack = this.desk.state.get().pack;
     const near = c !== null && c.start - this.now < 12 * 3600 && here < c.mats && !inside && this.open(pack);
     if (!near) this.asking = false;
@@ -190,7 +191,7 @@ export class Student {
     this.late.classList.toggle("ask", this.asking);
     const link = (key: string, text: string, tap: () => void) => el("button", { type: "button", "data-key": key, onclick: tap }, text);
     put(this.foot,
-      pack && !this.asking ? link("pack", this.open(pack) ? `Your ${usd(still(pack))}` : "Your last pack", () => this.ways.to("pack")) : null,
+      pack && !this.asking ? link("pack", this.open(pack) ? "Your pack" : "Your last pack", () => this.ways.to("pack")) : null,
       near && !said && !this.asking ? link("late", "Running late?", () => { this.asking = true; this.update(); }) : null,
       !this.open(pack) && c && !inside && !t.stoppedAt && door(c, t, this.now) === "open" ? link("once", `Just this class, ${usd(t.terms.single)}`, () => this.once()) : null,
       this.desk.sample && inside ? link("skip", "Next class", () => void this.desk.skip()) : null,

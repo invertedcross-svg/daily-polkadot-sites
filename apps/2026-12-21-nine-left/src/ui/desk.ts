@@ -6,7 +6,7 @@ import { classesOf, guestsOf, packsBy, packsWith, readTeacher, roomOf, teacherOf
 import type { Contract, Live } from "../chain/ports.ts";
 import { nameOf, PEOPLE, sample, skipAhead, type Stage } from "../demo/sample.ts";
 import { openStage, type Demo } from "../demo/scenario.ts";
-import { nextClass, until, type Class, type Pack, type Teacher } from "../domain/pack.ts";
+import { left, nextClass, until, type Class, type Pack, type Teacher } from "../domain/pack.ts";
 import type { App } from "../state/app.ts";
 import { createStore } from "../state/store.ts";
 import type { Tx } from "../state/tx.ts";
@@ -136,6 +136,13 @@ export class Desk {
     const past = (await classesOf(c, p.teacher, p.boughtAt, 60)).filter((x) => x.came > 0 && x.start < c.now() + 1800);
     const lists = await Promise.all(past.map(async (x) => ((await guestsOf(c, x.id)).some((g) => g.pack === p.id) ? [{ at: x.start }] : [])));
     return lists.flat().reverse();
+  }
+  /** The other teachers this person has classes left with. */
+  async others(): Promise<{ id: number; name: string; left: number }[]> {
+    const c = await this.contract(), me = c.me();
+    if (!me) return [];
+    const open = (await packsBy(c, me)).filter((p) => p.state === "open" && p.teacher !== this.id).slice(0, 3);
+    return Promise.all(open.map(async (p) => ({ id: p.teacher, name: (await readTeacher(c, p.teacher)).name, left: left(p) })));
   }
   packs(id: number): Promise<Pack[]> { return this.contract().then((c) => packsWith(c, id, 50)); }
 

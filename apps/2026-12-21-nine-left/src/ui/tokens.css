@@ -15,6 +15,7 @@
   --edge: 1.25rem;
   --bar: 4.75rem;
   --step: 240ms;
+  --flight: 720ms;
   --slide: cubic-bezier(.2, 0, 0, 1);
 
   --display: "Alfa Slab One", "Rockwell", "Rockwell Nova", serif;

@@ -48,7 +48,7 @@ The sample opens on Monday, December 21, 2026, at 6:24 pm, on Maren's phone.
 - **6:25:** Maren says "I'm here". $15 goes to Ines. Nine left.
 - **6:30:** Ines sees nine people and $135 for tonight, with $1,065 waiting for classes she hasn't taught.
 - **December 24 to January 3:** Ines is away and said so in advance. Every pack lasts 11 days longer.
-- **Another story, "Ember":** a teacher holds no class for three weeks. Maren has four left and takes $60 back.
+- **Another story, Rafe:** a teacher holds no class for three weeks. Maren has four left and takes $60 back.
 
 ## Scope
 
