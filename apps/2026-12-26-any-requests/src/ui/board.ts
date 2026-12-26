@@ -10,7 +10,7 @@ export interface Row {
   /** Dollars, for the distance to the row above it. */
   weight: number;
   going?: boolean; mine?: boolean; gone?: boolean; tap?: () => void;
-  /** A few words after the title. */
+  /** A few words after the title, or in its place. */
   note?: string;
 }
 export interface Key { key: string; text: string; tone: "go" | "plain" | "step"; off?: boolean; label?: string; tap?: () => void }
@@ -54,7 +54,7 @@ export class Board {
     // Never more than half a rem to the dollar, so two songs a dollar apart look a dollar apart.
     const each = Math.min(0.55, 2.4 / all);
     fill(this.line, rows.map((r, i) => {
-      const words = [h("span", { class: "title", data: r.mark !== "dots" }, r.title), r.note ? h("span", { class: "with" }, r.note) : null, h("span", { class: "sum", data: true }, r.right)];
+      const words = [r.title ? h("span", { class: "title", data: r.mark !== "dots" }, r.title) : null, r.note ? h("span", { class: "with" }, r.note) : null, h("span", { class: "sum", data: true }, r.right)];
       const cls = ["stop", r.going && "going", r.mine && "mine", r.key === "now" && "now", (r.gone || r.mark === "back") && "gone"].filter(Boolean).join(" ");
       return h("li", { class: cls, "data-row": r.key, "data-mark": r.mark, "data-weight": r.weight, style: `--g:${(0.35 / rows.length + gaps[i]! / all).toFixed(3)};--far:${(gaps[i]! * each).toFixed(2)}rem;--wide:${rows.length > 4 ? 1.2 : 4}` },
         r.tap && !r.going ? h("button", { type: "button", "data-key": r.key, onclick: r.tap }, words) : h("div", { class: "row" }, words));
@@ -70,11 +70,16 @@ export class Board {
   protected drawPanel(p: Panel): void {
     this.panel.classList.toggle("back", p.back === true);
     this.panel.classList.toggle("tall", p.tall === true);
+    const button = (k: Key) => h("button", { class: k.tone, type: "button", "data-key": k.key, disabled: k.off, "aria-label": k.label, onclick: k.tap }, k.tone === "step" ? s("svg", { viewBox: "0 0 22 22", width: 22, height: 22, "aria-hidden": "true" }, `<path d="M1 11H21${k.key === "up" ? "M11 1V21" : ""}"/>`) : k.text);
+    const steps = p.keys.filter((k) => k.tone === "step"), keys = p.keys.filter((k) => k.tone !== "step");
+    // An amount you can change stands between its minus and its plus.
+    this.panel.classList.toggle("turn", steps.length > 0);
+    const figure = p.big ? paint("output", p.big, { class: `big w${Math.min(4, p.big.length)}`, data: true }) : null;
     fill(this.panel,
       h("h2", { data: p.own, class: p.title.length > 13 ? "long" : null }, p.title),
       p.change ? h("p", { class: "sub" }, link("songs", "Another song", p.change)) : h("p", { class: "sub" }, p.sub),
-      p.big ? paint("output", p.big, { class: `big w${Math.min(4, p.big.length)}`, data: true }) : null,
-      h("div", { class: `keys n${p.keys.length}` }, p.keys.map((k) => h("button", { class: k.tone, type: "button", "data-key": k.key, disabled: k.off, "aria-label": k.label, onclick: k.tap }, k.tone === "step" ? s("svg", { viewBox: "0 0 22 22", width: 22, height: 22, "aria-hidden": "true" }, `<path d="M1 11H21${k.key === "up" ? "M11 1V21" : ""}"/>`) : k.text))));
+      steps.length === 2 ? h("div", { class: "dial" }, button(steps[0]!), figure, button(steps[1]!)) : figure,
+      h("div", { class: `keys n${keys.length}` }, keys.map(button)));
   }
 
   /** The line, from where the words are now. */
