@@ -106,6 +106,7 @@ h2.long { font-size: var(--size-song); line-height: 1.15; letter-spacing: 0; }
 
 .sub .link { margin-top: -.5rem; }
 .branch { display: flex; justify-content: space-between; gap: 1rem; margin: 1.9rem var(--margin) 0 var(--beside); }
+.sample { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .board nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin: 3.1rem var(--margin) 0 var(--beside); }
 .branch[hidden] + nav { margin-top: 1.5rem; }
 
