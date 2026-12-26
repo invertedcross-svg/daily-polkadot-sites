@@ -112,7 +112,7 @@ test("a slip gets a suggestion, and a title alone gets asked for a price", async
   const bot = await p.make();
   await bot.tick();
   await bot.onText(ROOM, "At Lst 3");
-  assert.match(p.last()!.text, /^Did you mean At Last\?.*“At Last 3”/);
+  assert.match(p.last()!.text, /^Did you mean At Last\? Type “At Last 3”/);
   await bot.onText(ROOM, "piano man");
   assert.match(p.last()!.text, /^Piano Man has \$7\. Add a price/);
   await bot.onText(ROOM, "Wonderwall 2");

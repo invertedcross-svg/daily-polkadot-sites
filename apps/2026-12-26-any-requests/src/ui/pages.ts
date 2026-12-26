@@ -10,11 +10,10 @@ const head = (title: string, back: () => void) => h("header", null, paint("h1", 
 
 export const howPage = (back: () => void): HTMLElement => h("main", { class: "page how" }, head("How it works", back), h("div", { class: "text" },
   h("p", null, "Put a dollar or more on a song. More money moves it up the line."),
-  h("p", null, "Nobody holds the money while it waits, not the player and not us. You can take it off again until your song starts."),
-  h("p", null, "When it starts, the player is paid 10 minutes later. If it wasn’t that song, say so in that time. When most of the money agrees, all of it goes back."),
-  h("p", null, "Not played by closing time? You get it all back."),
-  h("p", null, "In the chat, type a song and a price, like “At Last 3”."),
-  h("p", null, "This is a test. The money isn’t real.")));
+  h("p", null, "Nobody can touch it while it waits. Take it off again until your song starts."),
+  h("p", null, "The player is paid 10 minutes after starting it. If it wasn’t that song and most of the money says so, it all goes back."),
+  h("p", null, "Not played by closing time? It all goes back."),
+  h("p", null, "The chat takes songs too: “At Last 3”. This is a test, with test money.")));
 
 export function signPage(n: Tonight, back: () => void): HTMLElement {
   const to = playerLink(n.player);

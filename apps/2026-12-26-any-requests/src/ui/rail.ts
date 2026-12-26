@@ -49,11 +49,11 @@ export const downhill = (cx: number, from: number, left: number, to: number): st
   return `M${n(cx)} ${n(from - 6)}V${n(turn)}H${n(left + 36)}L${n(left)} ${n(turn + 36)}V${n(to)}`;
 };
 /** Leaves the line at 45 degrees and runs off the right edge at `y`. */
-export const sideways = (left: number, y: number, w: number): string => `M${n(left)} ${n(y - 44)}L${n(left + 44)} ${n(y)}H${n(w + 12)}`;
+export const sideways = (left: number, y: number, w: number): string => `M${n(left)} ${n(y - 44)}L${n(left + 44)} ${n(y)}H${n(w)}`;
 /** On a wide screen: out to the right margin from the last song, down, and back under the controls. */
 export const around = (x: number, y: number, right: number, low: number): string => {
   const cut = Math.min(56, right - x, (low - y) / 3);
-  return `M${n(right - cut)} ${n(y)}L${n(right)} ${n(y + cut)}V${n(low - 44)}L${n(right - 44)} ${n(low)}H-12`;
+  return `M${n(right - cut)} ${n(y)}L${n(right)} ${n(y + cut)}V${n(low - 44)}L${n(right - 44)} ${n(low)}H0`;
 };
 /** The way your song would go: from your stop, around the outside, to its new place. */
 export function hop(a: { x: number; y: number }, b: { x: number; y: number }, upright: boolean): { arrow: string; tip: string } {

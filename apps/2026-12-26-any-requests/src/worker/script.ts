@@ -64,7 +64,7 @@ const owed = (x: { stop: Stop; returned: boolean }, over: boolean) => !x.returne
 function guestView(at: Scene, before: boolean): { events: Happening[]; options: Option[] } {
   const { n, over, now } = at, mine = mineOf(at), e: Happening[] = [], o: Option[] = [];
   const key = (what: string, pile: number | string = "") => `${what}:${n.id}:${pile}`;
-  if (!over && mine.length === 0) e.push({ key: key("on"), text: `${n.name} is on at ${n.place} until ${clock(n.closesAt)}. Type a song and a price, like “${n.songs[0] ?? "At Last"} 2”.`, catchUp: true, ...(before ? { notify: `${n.name} is on until ${clock(n.closesAt)}. Any requests?` } : {}) });
+  if (!over && mine.length === 0) e.push({ key: key("on"), text: `${n.name} is on at ${n.place} until ${clock(n.closesAt)}. Type a song and a price: “${n.songs[0] ?? "At Last"} 2”`, catchUp: true, ...(before ? { notify: `${n.name} is on until ${clock(n.closesAt)}. Any requests?` } : {}) });
   for (const x of mine) {
     const t = title(n, x.stop), m = money(x.amount), p = x.pile;
     if (x.stop.startedAt > 0) e.push({ key: key("start", p), text: `${n.name} is starting ${t}. Your ${m} is paid at ${clock(x.stop.startedAt + WINDOW)}.`, catchUp: now < x.stop.startedAt + WINDOW, notify: `${n.name} is starting ${t}` });
@@ -84,7 +84,7 @@ function playerView(at: Scene): { events: Happening[]; options: Option[] } {
   const { n, over, now } = at, e: Happening[] = [], o: Option[] = [];
   const next = inLine(n.stops)[0], d = due(n.stops, now, n.closesAt);
   if (!over) {
-    e.push({ key: `open:${n.id}`, text: `You’re open until ${clock(n.closesAt)}. I’ll tell you what’s next.`, catchUp: true });
+    e.push({ key: `open:${n.id}`, text: `You’re open until ${clock(n.closesAt)}.`, catchUp: true });
     if (next) { e.push({ key: `next:${n.id}:${next.pile}`, text: `Next is ${title(n, next)}, ${money(next.total)}.`, catchUp: false }); o.push({ id: `start:${n.id}:${next.pile}`, title: `Start ${title(n, next)}` }); }
     o.push({ id: `line:${n.id}`, title: "See the line" });
   }
@@ -119,7 +119,7 @@ export function makeScript(kept: Kept): Script {
         case "songs": return { say: `${n.songs.slice(0, 60).join(", ")}${n.songs.length > 60 ? ` and ${n.songs.length - 60} more` : ""}.` };
         case "off": return { call: takeOffCall(id, pile), review: `Take your ${m} off ${t}?`, done: `Done. Your ${m} is back.` };
         case "take": return { call: takeOffCall(id, pile), review: `Take your ${m} back?`, done: `Done. Your ${m} is back.`, tells: `back:${id}:${pile}` };
-        case "wrong": return { call: notPlayedCall(id, pile), review: `Say it wasn’t ${t}? If most of the ${money(s?.total ?? 0n)} agrees, it all goes back, and you can’t put money down again tonight.`, done: "Said. If most of the money agrees, it goes back." };
+        case "wrong": return { call: notPlayedCall(id, pile), review: `Say it wasn’t ${t}? If most of the ${money(s?.total ?? 0n)} agrees, it goes back, and you’re out for tonight.`, done: "Said." };
         case "start": return { call: startCall(id, pile), done: `${t} it is, from ${names((await readBackers(c, id, pile)).map((x) => x.name))}. ${money(s?.total ?? 0n)} is yours in 10 minutes.` };
         case "settle": {
           const d = due(n.stops, c.now(), n.closesAt), back = d.unplayed.reduce((x, p) => x + (n.stops[p]?.total ?? 0n), 0n);
@@ -132,16 +132,16 @@ export function makeScript(kept: Kept): Script {
     async read(c, me, _room, text): Promise<Reply> {
       if (/^\s*(thanks|thank you|thx|cheers|great|ok|okay|nice|lovely)\b/i.test(text)) return { say: "Enjoy it." };
       const { at } = await scene(c, me, kept);
-      if (!at || (at.over && !at.player)) return { say: "Nobody you know is playing now. Scan the sign on a piano to join a night." };
+      if (!at || (at.over && !at.player)) return { say: "Nobody you know is playing. Scan the sign on a piano." };
       const { n } = at;
-      if (at.player) return { say: "Pick from the list below. Guests are the ones who type songs." };
+      if (at.player) return { say: "Pick from the list. Your guests type the songs." };
       const a = readAsk(text, n.songs);
       if (a.song === null) {
         const like = a.near.map((i) => n.songs[i]!);
-        return { say: like.length ? `Did you mean ${like.length === 1 ? like[0] : `${like.slice(0, -1).join(", ")} or ${like.at(-1)}`}? Type it with a price, like “${like[0]} ${a.amount ? money(a.amount).slice(1) : 2}”.` : `${a.title ? `“${a.title.slice(0, 40)}”` : "That"} isn’t on ${n.name}’s list. You can ask for it free on the page.` };
+        return { say: like.length ? `Did you mean ${like.length === 1 ? like[0] : `${like.slice(0, -1).join(", ")} or ${like.at(-1)}`}? Type “${like[0]} ${a.amount ? money(a.amount).slice(1) : 2}”.` : `${a.title ? `“${a.title.slice(0, 40)}”` : "That"} isn’t on ${n.name}’s list. Ask for it free on the page.` };
       }
       const t = n.songs[a.song]!, line = inLine(n.stops);
-      if (a.amount === null || a.amount === 0n) return { say: `${t} has ${money(line.find((x) => x.song === a.song)?.total ?? 0n)}. Add a price, like “${t} 2”.` };
+      if (a.amount === null || a.amount === 0n) return { say: `${t} has ${money(line.find((x) => x.song === a.song)?.total ?? 0n)}. Add a price: “${t} 2”.` };
       const then = placeWith(line, a.song, a.amount);
       return {
         call: backCall(c, n.id, a.song, a.amount, await kept.name()),

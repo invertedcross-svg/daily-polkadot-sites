@@ -62,7 +62,7 @@ export class Night extends Board {
     else this.sign(player ? `Open until ${clock(night.closesAt)} at` : `${night.name} is at the piano`, night.place);
     this.drawNote(night, over, player);
     const rows = player ? this.playerRows(night, over) : this.guestRows(night, over);
-    this.drawRows(rows.map((r) => (r.mark === "dots" && !player && !over ? { ...r, tap: this.ways.songs, label: `${r.title}, see them all` } : r)));
+    this.drawRows(rows.map((r) => (r.mark === "dots" && !player && !over ? { ...r, tap: this.ways.songs } : r)));
     this.drawPanel(player ? this.playerPanel(night, over) : this.guestPanel(night, over));
     fill(this.branch, over ? null : player ? `Not played by ${clock(night.closesAt)}? It goes back.` : `Not played by ${clock(night.closesAt)}? Money back.`);
     this.branch.hidden = over;
@@ -77,9 +77,9 @@ export class Night extends Board {
     const against = player && last && last.state === "started" && last.against > 0n && this.w.now() < last.startedAt + WINDOW ? `${money(last.against)} of ${money(last.total)} says it wasn’t` : "";
     const sent = player && n.undone > 0 ? `${n.undone} ${n.undone === 1 ? "song" : "songs"} undone` : "";
     const skip = this.w.sample && !over && (player ? false : this.w.state.get().held.length > 0);
-    fill(this.note, against || sent ? h("span", { class: "news", role: "status" }, against || sent) : null,
-      skip ? h("button", { class: "link", type: "button", "data-key": "skip", onclick: () => { this.more = false; void this.w.skip(); } }, "Sample: skip ahead")
-        : this.w.sample ? h("span", null, "Sample night") : null);
+    fill(this.note, skip ? h("button", { class: "link", type: "button", "data-key": "skip", onclick: () => { this.more = false; void this.w.skip(); } }, "Sample: skip ahead")
+        : this.w.sample ? h("span", null, "Sample night") : null,
+      against || sent ? h("span", { class: "news", role: "status" }, against || sent) : null);
   }
 
   private links(n: Tonight, over: boolean, player: boolean): HTMLElement[] {
@@ -116,9 +116,9 @@ export class Night extends Board {
     const more = BigInt(this.choice.dollars) * UNIT;
     const at = song === null || settled || starting ? null : placeWith(line, song, more);
     const others = line.filter((x) => x.song !== song || settled);
-    const rows = others.map((x): Row => ({ key: `s${x.song}`, title: n.songs[x.song] ?? "", right: money(x.total), weight: Number(x.total / UNIT), mine: own.has(x.pile), going: settled && x.song === song, mark: settled && x.song === song ? "place" : own.has(x.pile) ? "yours" : "song", tap: () => this.pick(x.song), label: `${n.songs[x.song]}, ${money(x.total)}. Choose it` }));
+    const rows = others.map((x): Row => ({ key: `s${x.song}`, title: n.songs[x.song] ?? "", right: money(x.total), weight: Number(x.total / UNIT), mine: own.has(x.pile), going: settled && x.song === song, mark: settled && x.song === song ? "place" : own.has(x.pile) ? "yours" : "song", tap: () => this.pick(x.song) }));
     let focus = settled ? rows.findIndex((r) => r.going) : 0;
-    if (at && more > 0n) { focus = Math.min(at.place, rows.length); rows.splice(focus, 0, { key: `s${song}`, title: n.songs[song!] ?? "", right: money(at.total), weight: Number(at.total / UNIT), going: true, mark: "place", label: `${n.songs[song!]} would be ${ordinal(at.place)} with ${money(at.total)}` }); }
+    if (at && more > 0n) { focus = Math.min(at.place, rows.length); rows.splice(focus, 0, { key: `s${song}`, title: n.songs[song!] ?? "", right: money(at.total), weight: Number(at.total / UNIT), going: true, mark: "place" }); }
     const shown = trim(rows, focus);
     // On a wide screen the song you hold stands in the line where it is now, too.
     if (at) shown.push({ key: "now", title: n.songs[song!] ?? "", right: money(at.total - more), weight: Math.max(0, (shown.at(-1)?.weight ?? 1) - 1), mark: "yours" });
@@ -144,13 +144,13 @@ export class Night extends Board {
       const m = money(mine.amount), { stop } = mine;
       if (stop.state === "waiting") {
         const place = inLine(n.stops).findIndex((x) => x.pile === stop.pile);
-        return { title: name, own: true, sub: stop.guests === 1 ? `${m} from you` : `${m} of the ${money(stop.total)} is yours`, big: ordinal(place), keys: [
+        return { title: name, own: true, tall: true, sub: stop.guests === 1 ? `${m} from you` : `${m} of the ${money(stop.total)} is yours`, big: ordinal(place), keys: [
           { key: "off", text: "Take it off", tone: "plain", tap: () => this.ways.ask(takeOffAsk(n, stop.pile, stop.song, mine.amount, false, () => void this.w.moved())) },
           { key: "more", text: "Add more", tone: "go", tap: again }] };
       }
       const open = stop.state === "started" && this.w.now() < stop.startedAt + WINDOW;
       if (stop.state === "returned") return { title: name, own: true, sub: mine.returned ? `It wasn’t that song, so your ${m} is back.` : "It wasn’t that song. The money is yours.", big: m, back: true, keys: [mine.returned ? { key: "act", text: "Another song", tone: "go", tap: this.ways.songs } : { key: "act", text: `Take ${m} back`, tone: "go", tap: () => this.ways.ask(takeOffAsk(n, stop.pile, stop.song, mine.amount, true, () => void this.w.moved())) }] };
-      return { title: name, own: true, sub: open ? `${n.name} started it. Your ${m} is paid at ${clock(stop.startedAt + WINDOW)}.` : `${n.name} played it. Your ${m} is paid.`, big: open ? "Now" : m, keys: [
+      return { title: name, own: true, sub: open ? `${n.name} started it. Your ${m} is paid at ${clock(stop.startedAt + WINDOW)}.` : `${n.name} played it. Your ${m} is paid.`, big: open ? "Now" : m, tall: open, keys: [
         ...(open ? [{ key: "wrong", text: mine.against ? "You said it wasn’t" : "That wasn’t it", tone: "plain", off: mine.against, tap: () => this.ways.ask(wrongAsk(n, stop.pile, stop.song, mine.amount, stop.total, () => void this.w.moved())) } as Key] : []),
         { key: "act", text: "Another song", tone: open ? "plain" : "go", tap: this.ways.songs }] };
     }
@@ -192,8 +192,8 @@ export class Night extends Board {
     const chosen = this.nextUp(n);
     const { asks } = this.w.state.get();
     const rows: Row[] = [
-      ...inLine(n.stops).map((x): Row => ({ key: `s${x.song}`, title: n.songs[x.song] ?? "", right: money(x.total), weight: Number(x.total / UNIT), going: x === chosen, mark: x === chosen ? "place" : "song", tap: () => { this.ask = null; this.pile = x.pile; this.update(); }, label: `${n.songs[x.song]}, ${money(x.total)}. Play it next` })),
-      ...asks.map((a): Row => ({ key: `a${a.who}`, title: a.title, right: "free", weight: 0, going: a === chosen, mark: a === chosen ? "place" : "song", tap: () => { this.ask = a; this.update(); }, label: `${a.title}, asked for free. Play it next` })),
+      ...inLine(n.stops).map((x): Row => ({ key: `s${x.song}`, title: n.songs[x.song] ?? "", right: money(x.total), weight: Number(x.total / UNIT), going: x === chosen, mark: x === chosen ? "place" : "song", tap: () => { this.ask = null; this.pile = x.pile; this.update(); } })),
+      ...asks.map((a): Row => ({ key: `a${a.who}`, title: a.title, right: "free", weight: 0, going: a === chosen, mark: a === chosen ? "place" : "song", tap: () => { this.ask = a; this.update(); } })),
     ];
     return rows.length > ROWS + 2 ? [...rows.slice(0, ROWS + 1), { key: "more", title: `${rows.length - ROWS - 1} more`, right: "", weight: 0, mark: "dots" }] : rows;
   }
@@ -260,7 +260,7 @@ export class Night extends Board {
     const all = n.stops.filter((x) => x.total > 0n).sort((a, b) => (a.startedAt || 1e12) - (b.startedAt || 1e12));
     const rows = all.map((x): Row => {
       const back = x.state === "waiting" || x.state === "returned";
-      return { key: `s${x.pile}`, title: n.songs[x.song] ?? "", right: back ? `${money(x.total)} back` : money(x.total), weight: 0, mark: own.has(x.pile) ? "yours" : back ? "back" : "played" };
+      return { key: `s${x.pile}`, title: n.songs[x.song] ?? "", right: back ? `${money(x.total)} back` : money(x.total), weight: 0, gone: back, mark: own.has(x.pile) ? "yours" : back ? "back" : "played" };
     });
     return rows.length > ROWS + 1 ? [...rows.slice(0, 2), { key: "more", title: `${rows.length - 4} more`, right: "", weight: 0, mark: "dots" }, ...rows.slice(-2)] : rows;
   }

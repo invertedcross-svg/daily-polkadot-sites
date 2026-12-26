@@ -9,12 +9,12 @@ export interface Row {
   key: string; title: string; right: string; mark: Mark["kind"];
   /** Dollars, for the distance to the row above it. */
   weight: number;
-  going?: boolean; mine?: boolean; label?: string; tap?: () => void;
+  going?: boolean; mine?: boolean; gone?: boolean; tap?: () => void;
   /** Its own content, in place of a title and a sum. */
   node?: HTMLElement;
 }
 export interface Key { key: string; text: string; tone: "go" | "plain" | "step"; off?: boolean; label?: string; tap?: () => void }
-export interface Panel { title: string; own?: boolean; sub: string; big: string; back?: boolean; keys: Key[] }
+export interface Panel { title: string; own?: boolean; sub: string; big: string; back?: boolean; /** The name over the whole width, and the figure under the words. */ tall?: boolean; keys: Key[] }
 
 export const scrolls = (): SVGElement => s("svg", { class: "scrolls", viewBox: "-146 -50 292 108", "aria-hidden": "true" },
   `${[1, -1].map((k) => `<g transform="translate(${k * 10} 2) scale(${k * 0.98} .98)"><path class="sh" transform="translate(${1.8 * k} 2.4)" d="${SCROLL_SHADE}"/>${SCROLL}</g>`).join("")}<g transform="translate(0 6)">${FLOWER}</g>`);
@@ -24,6 +24,8 @@ export const ribbon = (small: string, large: string): HTMLElement => {
 };
 
 export const link = (key: string, text: string, onclick: () => void) => h("button", { class: "link", type: "button", "data-key": key, onclick }, text);
+
+const n1 = (x: number) => Math.round(x * 10) / 10;
 
 export class Board {
   readonly el = h("main", { class: "board" });
@@ -49,11 +51,13 @@ export class Board {
     const spots = new Map([...this.line.children].map((li) => [(li as HTMLElement).dataset.row ?? "", li.getBoundingClientRect()]));
     const gaps = rows.map((r, i) => Math.max(0, (rows[i - 1]?.weight ?? r.weight) - r.weight));
     const all = gaps.reduce((a, b) => a + b, 0) || 1;
+    // Never more than half a rem to the dollar, so two songs a dollar apart look a dollar apart.
+    const each = Math.min(0.55, 2.4 / all);
     fill(this.line, rows.map((r, i) => {
       const words = r.node ?? [h("span", { class: "title", data: r.mark !== "dots" }, r.title), h("span", { class: "sum", data: true }, r.right)];
-      const cls = ["stop", r.going && "going", r.mine && "mine", r.key === "now" && "now", r.mark === "back" && "gone"].filter(Boolean).join(" ");
-      return h("li", { class: cls, "data-row": r.key, "data-mark": r.mark, style: `--g:${(0.35 / rows.length + gaps[i]! / all).toFixed(3)}` },
-        r.tap && !r.going ? h("button", { type: "button", "data-key": r.key, "aria-label": r.label, onclick: r.tap }, words) : h("div", { class: "row" }, words));
+      const cls = ["stop", r.going && "going", r.mine && "mine", r.key === "now" && "now", (r.gone || r.mark === "back") && "gone"].filter(Boolean).join(" ");
+      return h("li", { class: cls, "data-row": r.key, "data-mark": r.mark, style: `--g:${(0.35 / rows.length + gaps[i]! / all).toFixed(3)};--far:${(gaps[i]! * each).toFixed(2)}rem` },
+        r.tap && !r.going ? h("button", { type: "button", "data-key": r.key, onclick: r.tap }, words) : h("div", { class: "row" }, words));
     }));
     if (still()) return;
     for (const li of this.line.children) {
@@ -65,11 +69,12 @@ export class Board {
 
   protected drawPanel(p: Panel): void {
     this.panel.classList.toggle("back", p.back === true);
+    this.panel.classList.toggle("tall", p.tall === true);
     fill(this.panel,
       h("h2", { data: p.own, class: p.title.length > 13 ? "long" : null }, p.title),
       h("p", { class: "sub" }, p.sub),
-      p.big ? paint("output", p.big, { class: `big${p.big.length > 3 ? " long" : ""}`, data: true }) : null,
-      h("div", { class: `keys n${p.keys.length}` }, p.keys.map((k) => h("button", { class: k.tone, type: "button", "data-key": k.key, disabled: k.off, "aria-label": k.label, onclick: k.tap }, k.text))));
+      p.big ? paint("output", p.big, { class: `big w${Math.min(4, p.big.length)}`, data: true }) : null,
+      h("div", { class: `keys n${p.keys.length}` }, p.keys.map((k) => h("button", { class: k.tone, type: "button", "data-key": k.key, disabled: k.off, "aria-label": k.label, onclick: k.tap }, k.tone === "step" ? s("svg", { viewBox: "0 0 22 22", width: 22, height: 22, "aria-hidden": "true" }, `<path d="M1 11H21${k.key === "up" ? "M11 1V21" : ""}"/>`) : k.text))));
   }
 
   /** The line, from where the words are now. */
@@ -90,7 +95,7 @@ export class Board {
     let line: string, branch = "", arrow = "", tip = "";
     if (across) {
       const here = marks.at(-1);
-      line = `M${rib.r - 10} ${rib.my}H${box.width + 12}`;
+      line = `M${n1(rib.r - 10)} ${n1(rib.my)}H${n1(box.width)}`;
       if (!ends) branch = around(Math.min(here?.x ?? 0, box.width - 110), rib.my, box.width - 40, at(this.branch).b + 14);
       if (place && here && offers) ({ arrow, tip } = hop(here, place, false));
     } else {
