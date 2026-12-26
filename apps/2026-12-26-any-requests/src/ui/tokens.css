@@ -13,13 +13,13 @@
   --painted: "Texturina Variable", "Texturina", Georgia, serif;
   --plain: "Special Gothic Variable", "Special Gothic", "Arial Narrow", Arial, sans-serif;
   --size-text: 1.0625rem;
-  --size-song: 1.375rem;
-  --size-yours: 2rem;
-  --size-title: 2.625rem;
-  --size-money: 6.5rem;
+  --size-song: min(1.375rem, 8vw); /* the vw parts only bite when the reader has made text much larger */
+  --size-yours: min(2rem, 11vw);
+  --size-title: min(2.625rem, 13vw);
+  --size-money: min(6.5rem, 30vw);
 
-  --margin: 1.5rem;
-  --beside: 5rem; /* where words start, right of the line */
+  --margin: min(1.5rem, 6.5vw);
+  --beside: min(5rem, 22vw); /* where words start, right of the line */
 
   --glide: 240ms;
   --rise: 900ms;

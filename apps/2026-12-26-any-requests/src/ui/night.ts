@@ -57,6 +57,7 @@ export class Night extends Board {
     const title = this.w.playing();
     document.title = title ? `${title} · Any Requests` : "Any Requests";
     this.el.classList.toggle("playing", title !== null);
+    this.el.classList.toggle("choosing", !player && !over && (this.more || this.mineOn(night, this.choice.song) === null));
     if (over) this.sign(player ? "You’ve finished at" : `${night.name} has finished at`, night.place);
     else if (title) this.sign(player ? "You are playing" : `${night.name} is playing`, title);
     else this.sign(player ? `Open until ${clock(night.closesAt)} at` : `${night.name} is at the piano`, night.place);
@@ -144,7 +145,7 @@ export class Night extends Board {
       const m = money(mine.amount), { stop } = mine;
       if (stop.state === "waiting") {
         const place = inLine(n.stops).findIndex((x) => x.pile === stop.pile);
-        return { title: name, own: true, tall: true, sub: stop.guests === 1 ? `${m} from you` : `${m} of the ${money(stop.total)} is yours`, big: ordinal(place), keys: [
+        return { title: name, own: true, tall: true, sub: `${m} is yours`, big: ordinal(place), keys: [
           { key: "off", text: "Take it off", tone: "plain", tap: () => this.ways.ask(takeOffAsk(n, stop.pile, stop.song, mine.amount, false, () => void this.w.moved())) },
           { key: "more", text: "Add more", tone: "go", tap: again }] };
       }
@@ -192,8 +193,8 @@ export class Night extends Board {
     const chosen = this.nextUp(n);
     const { asks } = this.w.state.get();
     const rows: Row[] = [
-      ...inLine(n.stops).map((x): Row => ({ key: `s${x.song}`, title: n.songs[x.song] ?? "", right: money(x.total), weight: Number(x.total / UNIT), going: x === chosen, mark: x === chosen ? "place" : "song", tap: () => { this.ask = null; this.pile = x.pile; this.update(); } })),
-      ...asks.map((a): Row => ({ key: `a${a.who}`, title: a.title, right: "free", weight: 0, going: a === chosen, mark: a === chosen ? "place" : "song", tap: () => { this.ask = a; this.update(); } })),
+      ...inLine(n.stops).map((x): Row => ({ key: `s${x.song}`, title: n.songs[x.song] ?? "", right: money(x.total), weight: Number(x.total / UNIT), going: x === chosen, mark: x === chosen ? "place" : "song", tap: () => { this.ask = null; this.wrong = ""; this.pile = x.pile; this.update(); } })),
+      ...asks.map((a): Row => ({ key: `a${a.who}`, title: a.title, right: "free", weight: 0, going: a === chosen, mark: a === chosen ? "place" : "song", tap: () => { this.ask = a; this.wrong = ""; this.update(); } })),
     ];
     return rows.length > ROWS + 2 ? [...rows.slice(0, ROWS + 1), { key: "more", title: `${rows.length - ROWS - 1} more`, right: "", weight: 0, mark: "dots" }] : rows;
   }

@@ -30,7 +30,9 @@ export class Rail {
     this.el.setAttribute("height", String(d.h));
     this.el.setAttribute("viewBox", `0 0 ${d.w} ${d.h}`);
     const both = `${d.line}${d.branch}`;
-    for (const p of [this.shade, this.edge, this.red]) p.setAttribute("d", both);
+    for (const p of [this.edge, this.red]) p.setAttribute("d", both);
+    // The shade is drawn 3 px over, so it stops 3 px short of the page.
+    this.shade.setAttribute("d", both.replaceAll(`H${n(d.w)}`, `H${n(d.w - 3)}`));
     this.dash.setAttribute("d", d.line);
     this.away.setAttribute("d", d.branch);
     this.arrow.setAttribute("d", d.arrow + d.tip);

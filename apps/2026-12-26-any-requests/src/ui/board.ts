@@ -107,6 +107,6 @@ export class Board {
         if (place && offers) ({ arrow, tip } = hop(mine, place, true));
       }
     }
-    this.rail.draw({ w: Math.round(box.width), h: Math.round(box.height), line, branch, marks, arrow, tip });
+    this.rail.draw({ w: box.width, h: box.height, line, branch, marks, arrow, tip });
   }
 }

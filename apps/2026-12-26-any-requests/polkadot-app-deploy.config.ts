@@ -3,7 +3,7 @@
 export default {
   domain: "any-requests-dec26.paseo",
   displayName: "Any Requests",
-  description: "Put money on a song at a piano bar. The pianist is paid when she plays it. If she doesn't, you get it back.",
+  description: "Put money on a song at a piano bar. The pianist is paid when it's played. If it isn't, you get it back.",
   icon: { path: "./icon.png", format: "png" },
   executables: [
     { kind: "app", path: "./dist", appVersion: [1, 0, 0] },
