@@ -199,10 +199,10 @@ def sign(name, k):
     ink = "white" if face in ("red", "navy") else "black"
     if k in (0, 2): q(-0.04, 1.68, 0.04, 1.92, ink) if k == 0 else q(-0.26, 1.69, 0.26, 1.81, ink)
     elif k in (1, 7): q(-0.2, 1.7, 0.2, 1.8, "black")
-    elif k in (3, 5, 9, 11): q(-0.045, 1.52, 0.045, 1.8, ink); m.sheet([(-0.15, y, 1.78), (0.15, y, 1.78), (0, y, 1.98)], ink, 0.02)
+    elif k in (3, 5, 9, 11): q(-0.045, 1.52, 0.045, 1.775, ink); m.sheet([(-0.15, y, 1.78), (0.15, y, 1.78), (0, y, 1.98)], ink, 0.02)
     elif k in (4, 10): m.sheet([(-0.1, y, 1.55), (0, y, 1.55), (0.16, y, 1.92), (0.06, y, 1.92)], ink, 0.02)
     elif k == 6: q(-0.12, 1.62, -0.04, 1.86, ink); q(0.04, 1.62, 0.12, 1.86, ink)
-    else: q(-0.05, 1.5, 0.05, 2.0, ink); q(-0.2, 1.7, 0.2, 1.8, ink)
+    else: q(-0.05, 1.5, 0.05, 2.0, ink); q(-0.22, 1.7, -0.052, 1.8, ink); q(0.052, 1.7, 0.22, 1.8, ink)
     return m
 SIGNS = [(f"sign-{i+1:02d}.glb", (lambda s: lambda n: sign(n, s))(i)) for i in range(12)]
 
