@@ -7,7 +7,7 @@ export type Hex = `0x${string}`;
 
 // ---------------------------------------------------------------- the contract
 
-/** One contract write, before any check. Build these in one typed file per product (see example.ts). */
+/** One contract write, before any check. Build these in one typed file per product. */
 export interface Call {
   fn: string;
   args: readonly unknown[];
