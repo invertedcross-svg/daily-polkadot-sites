@@ -1,0 +1,1756 @@
+[
+  {
+    "state": "start",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1430,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "here-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1977,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "nine-left",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3952,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "here-declined",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2964,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1856,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "buy",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1674,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "buy-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1967,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "bought",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3950,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "one-class-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2368,
+    "overflow": 0,
+    "errors": [],
+    "violations": [
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "targets": [
+          "#who"
+        ]
+      }
+    ]
+  },
+  {
+    "state": "cash-short",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2173,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "late-ask",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1781,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "door-soon",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1572,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "teacher-away",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1570,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-full",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1575,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "one-left",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1570,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "none-left",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1574,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pack",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1970,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stop-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2245,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "class-closed",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1570,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "back-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1962,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "came-back",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3932,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "teacher",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1671,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "dates",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1861,
+    "overflow": 0,
+    "errors": [
+      "span.rest \"nday\": text is 39px wider than its box",
+      "span.rest \"esday\": text is 48px wider than its box",
+      "span.rest \"dnesday\": text is 68px wider than its box",
+      "span.rest \"ursday\": text is 55px wider than its box",
+      "span.rest \"iday\": text is 34px wider than its box",
+      "span.rest \"turday\": text is 53px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "dates-picked",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2134,
+    "overflow": 0,
+    "errors": [
+      "span.rest \"nday\": text is 39px wider than its box",
+      "span.rest \"esday\": text is 48px wider than its box",
+      "span.rest \"dnesday\": text is 68px wider than its box",
+      "span.rest \"ursday\": text is 55px wider than its box",
+      "span.rest \"iday\": text is 34px wider than its box",
+      "span.rest \"turday\": text is 53px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "time-away",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2134,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "prices",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1868,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stop-teaching",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2259,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "empty",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1553,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "setup-new",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1864,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "birds",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1856,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1554,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1379,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "here-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1967,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "nine-left",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3938,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "here-declined",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2933,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1861,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "buy",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1669,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "buy-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1973,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "bought",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3936,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "one-class-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2377,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "cash-short",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2166,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "late-ask",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1768,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "door-soon",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1574,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "teacher-away",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1570,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-full",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1571,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "one-left",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1569,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "none-left",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1575,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pack",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1967,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stop-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2238,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "class-closed",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1566,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "back-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1978,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "came-back",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3936,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "teacher",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1668,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "dates",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1869,
+    "overflow": 0,
+    "errors": [
+      "span.rest \"nday\": text is 39px wider than its box",
+      "span.rest \"esday\": text is 48px wider than its box",
+      "span.rest \"dnesday\": text is 68px wider than its box",
+      "span.rest \"ursday\": text is 55px wider than its box",
+      "span.rest \"iday\": text is 34px wider than its box",
+      "span.rest \"turday\": text is 53px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "dates-picked",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2126,
+    "overflow": 0,
+    "errors": [
+      "span.rest \"nday\": text is 39px wider than its box",
+      "span.rest \"esday\": text is 48px wider than its box",
+      "span.rest \"dnesday\": text is 68px wider than its box",
+      "span.rest \"ursday\": text is 55px wider than its box",
+      "span.rest \"iday\": text is 34px wider than its box",
+      "span.rest \"turday\": text is 53px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "time-away",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2138,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "prices",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1873,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stop-teaching",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2229,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "empty",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1554,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "setup-new",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1857,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "birds",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1857,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1551,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1382,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "here-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1960,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "nine-left",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3934,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "here-declined",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2930,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1852,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "buy",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1664,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "buy-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1959,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "bought",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3929,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "one-class-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2373,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "cash-short",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2159,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "late-ask",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1762,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "door-soon",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1572,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "teacher-away",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1569,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-full",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1570,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "one-left",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1572,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "none-left",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1571,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pack",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1968,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stop-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2246,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "class-closed",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1563,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "back-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1958,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "came-back",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3933,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "teacher",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1669,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "dates",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1864,
+    "overflow": 0,
+    "errors": [
+      "span.rest \"nday\": text is 39px wider than its box",
+      "span.rest \"esday\": text is 48px wider than its box",
+      "span.rest \"dnesday\": text is 68px wider than its box",
+      "span.rest \"ursday\": text is 55px wider than its box",
+      "span.rest \"iday\": text is 34px wider than its box",
+      "span.rest \"turday\": text is 53px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "dates-picked",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2145,
+    "overflow": 0,
+    "errors": [
+      "span.rest \"nday\": text is 39px wider than its box",
+      "span.rest \"esday\": text is 48px wider than its box",
+      "span.rest \"dnesday\": text is 68px wider than its box",
+      "span.rest \"ursday\": text is 55px wider than its box",
+      "span.rest \"iday\": text is 34px wider than its box",
+      "span.rest \"turday\": text is 53px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "time-away",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2134,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "prices",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1876,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stop-teaching",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2233,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "empty",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1553,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "setup-new",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1860,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "birds",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1854,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1550,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1382,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "here-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1965,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "nine-left",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3927,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "here-declined",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2966,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1855,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "buy",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1666,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "buy-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1973,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "bought",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3936,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "one-class-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2368,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "cash-short",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2163,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "late-ask",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1759,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "door-soon",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1565,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "teacher-away",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1568,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-full",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1569,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "one-left",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1571,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "none-left",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1570,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pack",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1961,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stop-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2227,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "class-closed",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1567,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "back-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1961,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "came-back",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3936,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "teacher",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1667,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "dates",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1858,
+    "overflow": 0,
+    "errors": [
+      "span.rest \"nday\": text is 39px wider than its box",
+      "span.rest \"esday\": text is 48px wider than its box",
+      "span.rest \"dnesday\": text is 68px wider than its box",
+      "span.rest \"ursday\": text is 55px wider than its box",
+      "span.rest \"iday\": text is 34px wider than its box",
+      "span.rest \"turday\": text is 53px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "dates-picked",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2129,
+    "overflow": 0,
+    "errors": [
+      "span.rest \"nday\": text is 39px wider than its box",
+      "span.rest \"esday\": text is 48px wider than its box",
+      "span.rest \"dnesday\": text is 68px wider than its box",
+      "span.rest \"ursday\": text is 55px wider than its box",
+      "span.rest \"iday\": text is 34px wider than its box",
+      "span.rest \"turday\": text is 53px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "time-away",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2138,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "prices",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1873,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stop-teaching",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2232,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "empty",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1556,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "setup-new",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1851,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "birds",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1859,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1552,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "here-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "nine-left",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "here-declined",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "buy",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "buy-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "bought",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "one-class-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "cash-short",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "late-ask",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "door-soon",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "teacher-away",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-full",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "one-left",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "none-left",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pack",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stop-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "class-closed",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "back-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "came-back",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "teacher",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "dates",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "span.rest \"nday\": text is 39px wider than its box",
+      "span.rest \"esday\": text is 48px wider than its box",
+      "span.rest \"dnesday\": text is 68px wider than its box",
+      "span.rest \"ursday\": text is 55px wider than its box",
+      "span.rest \"iday\": text is 34px wider than its box",
+      "span.rest \"turday\": text is 53px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "dates-picked",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "span.rest \"nday\": text is 39px wider than its box",
+      "span.rest \"esday\": text is 48px wider than its box",
+      "span.rest \"dnesday\": text is 68px wider than its box",
+      "span.rest \"ursday\": text is 55px wider than its box",
+      "span.rest \"iday\": text is 34px wider than its box",
+      "span.rest \"turday\": text is 53px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "time-away",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "prices",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stop-teaching",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "empty",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "setup-new",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "birds",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "here-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "nine-left",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "here-declined",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offline",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "buy",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "buy-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "bought",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "one-class-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "cash-short",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "late-ask",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "door-soon",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "teacher-away",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-full",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "one-left",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "none-left",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "pack",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stop-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "class-closed",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "back-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "came-back",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "teacher",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "dates",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "dates-picked",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "time-away",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "prices",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stop-teaching",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "empty",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "setup-new",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "birds",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  }
+]

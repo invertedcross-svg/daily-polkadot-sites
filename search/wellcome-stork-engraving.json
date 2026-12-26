@@ -1,0 +1,70 @@
+{
+  "source": "wellcome",
+  "query": "stork engraving",
+  "total": 5,
+  "checked": 5,
+  "failed": 0,
+  "refused": {},
+  "items": [
+    {
+      "id": "gdafc5ad",
+      "title": "A stork. Etching with engraving.",
+      "maker": "",
+      "date": "",
+      "collection": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/tg3y52vd/images?id=gdafc5ad",
+      "rights": "Public Domain Mark",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 1324,
+      "height": 1944
+    },
+    {
+      "id": "pvxvk8qy",
+      "title": "A jabiru stork. Etching with engraving.",
+      "maker": "",
+      "date": "",
+      "collection": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/uwcn8mxr/images?id=pvxvk8qy",
+      "rights": "Public Domain Mark",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 1348,
+      "height": 1960
+    },
+    {
+      "id": "fdqwhfmm",
+      "title": "Stork's bill (Erodium ciconium): flowering and fruiting stem. Coloured engraving after F. von Scheidl, 1770.",
+      "maker": "Scheidl, Franz Anton von, 1731-1801",
+      "date": "[1770]",
+      "collection": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/s6kq4zek/images?id=fdqwhfmm",
+      "rights": "Public Domain Mark",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 1306,
+      "height": 1813
+    },
+    {
+      "id": "h9tht7nb",
+      "title": "Stork's bill (Erodium moschatum): flowering and fruiting stem with separate seedling and seed. Coloured engraving after F. von Scheidl, 1770.",
+      "maker": "Scheidl, Franz Anton von, 1731-1801",
+      "date": "[1770]",
+      "collection": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/fch7e5m6/images?id=h9tht7nb",
+      "rights": "Public Domain Mark",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 1181,
+      "height": 1733
+    },
+    {
+      "id": "nc8yhgt8",
+      "title": "The cross on which Christ died: a woman holding a child up to view it. Engraving after P.R. Morris.",
+      "maker": "Philip Richard Morris",
+      "date": "[approximately 1870?]",
+      "collection": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/zem7a6kj/images?id=nc8yhgt8",
+      "rights": "Public Domain Mark",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 1950,
+      "height": 3587
+    }
+  ]
+}

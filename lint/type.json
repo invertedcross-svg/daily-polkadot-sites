@@ -1,0 +1,54 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 0,
+  "note": 1
+ },
+ "home": "start",
+ "sizes": [
+  17,
+  20,
+  32,
+  68
+ ],
+ "families": [
+  "Golos Text Variable",
+  "Alfa Slab One"
+ ],
+ "loaded": [
+  "Alfa Slab One|400|normal",
+  "Golos Text Variable|400 900|normal"
+ ],
+ "excuses": [],
+ "skipped": [],
+ "findings": [
+  {
+   "rule": "loud-face",
+   "state": "stop-teaching",
+   "where": "stop-teaching",
+   "measured": "Alfa Slab One on 9 blocks in the first screen",
+   "limit": "3",
+   "over": 3,
+   "states": [
+    "stop-teaching",
+    "dates",
+    "dates-picked",
+    "prices",
+    "setup-new",
+    "time-away",
+    "back-sheet",
+    "buy-sheet",
+    "cash-short",
+    "empty",
+    "here-declined",
+    "here-sheet",
+    "link-broken",
+    "one-class-sheet",
+    "stop-sheet"
+   ],
+   "hits": 15,
+   "level": "note"
+  }
+ ]
+}

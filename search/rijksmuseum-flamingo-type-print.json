@@ -1,0 +1,34 @@
+{
+  "source": "rijksmuseum",
+  "query": "flamingo type:print",
+  "total": 2,
+  "checked": 2,
+  "failed": 0,
+  "refused": {},
+  "items": [
+    {
+      "id": "200240048",
+      "title": "Sabelbek en flamingo",
+      "maker": "Jean Charles Pardinel",
+      "date": "1841",
+      "collection": "Rijksmuseum",
+      "page": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-1926-475--5822f05b0b0859edb3a8dfea8e457d52",
+      "rights": "Public Domain Mark",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 2636,
+      "height": 3656
+    },
+    {
+      "id": "200293633",
+      "title": "Dode flamingo met de poten aan de leuning van een stoel gebonden",
+      "maker": "Adriaan Pit",
+      "date": "1870 - 1896",
+      "collection": "Rijksmuseum",
+      "page": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-1896-A-19258--134f0b6329571b02be5f5e4283100093",
+      "rights": "Public Domain Mark",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 3928,
+      "height": 5288
+    }
+  ]
+}

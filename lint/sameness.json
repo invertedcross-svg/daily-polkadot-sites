@@ -1,0 +1,58 @@
+{
+ "app": "2026-12-21-nine-left",
+ "state": "start",
+ "fingerprint": {
+  "display": "alfa slab one",
+  "displayPx": 68,
+  "body": "golos text",
+  "ground": "#f0a0c3",
+  "groundBand": "saturated",
+  "groundLCh": [
+   0.794,
+   0.104,
+   352
+  ],
+  "accent": 352,
+  "radius": "0",
+  "mediaShare": 0.29,
+  "mediaBand": "half",
+  "skeleton": "h t fig btn t btn t",
+  "words": 34,
+  "controls": 1,
+  "sil": "(present)"
+ },
+ "nearest": [
+  {
+   "app": "2026-12-20-the-usual",
+   "shared": [
+    "corner radius 0",
+    "image share (half)"
+   ],
+   "silhouette": -0.05
+  },
+  {
+   "app": "2026-12-16-sign-off",
+   "shared": [
+    "accent hue (352 and 355)",
+    "image share (half)"
+   ],
+   "silhouette": -0.09
+  },
+  {
+   "app": "2026-12-23-fifty-across",
+   "shared": [
+    "corner radius 0"
+   ],
+   "silhouette": 0.34
+  },
+  {
+   "app": "2026-12-26-any-requests",
+   "shared": [
+    "corner radius 0"
+   ],
+   "silhouette": 0.08
+  }
+ ],
+ "findings": [],
+ "blocking": 0
+}

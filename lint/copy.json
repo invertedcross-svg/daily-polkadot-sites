@@ -1,0 +1,480 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 0,
+  "note": 2
+ },
+ "home": "start",
+ "screens": [
+  {
+   "screen": "back-sheet (dialog)",
+   "words": 21,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "birds",
+   "words": 22,
+   "dataWords": 33,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "bought",
+   "words": 30,
+   "dataWords": 5,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "buy",
+   "words": 24,
+   "dataWords": 4,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "buy-sheet (dialog)",
+   "words": 50,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "came-back",
+   "words": 24,
+   "dataWords": 5,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "cash-short (dialog)",
+   "words": 62,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 3
+  },
+  {
+   "screen": "class-closed",
+   "words": 19,
+   "dataWords": 6,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "dates",
+   "words": 50,
+   "dataWords": 26,
+   "first": null,
+   "pages": 1.2,
+   "longBlocks": 1
+  },
+  {
+   "screen": "dates-picked",
+   "words": 56,
+   "dataWords": 26,
+   "first": null,
+   "pages": 1.2,
+   "longBlocks": 2
+  },
+  {
+   "screen": "door-soon",
+   "words": 23,
+   "dataWords": 5,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "empty",
+   "words": 40,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 2
+  },
+  {
+   "screen": "here-declined (dialog)",
+   "words": 26,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "here-sheet (dialog)",
+   "words": 20,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "late-ask",
+   "words": 27,
+   "dataWords": 5,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "link-broken",
+   "words": 41,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 2
+  },
+  {
+   "screen": "nine-left",
+   "words": 29,
+   "dataWords": 5,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "none-left",
+   "words": 25,
+   "dataWords": 5,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "offline",
+   "words": 13,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "one-class-sheet (dialog)",
+   "words": 31,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "one-left",
+   "words": 21,
+   "dataWords": 6,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "pack",
+   "words": 49,
+   "dataWords": 1,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 2
+  },
+  {
+   "screen": "prices",
+   "words": 26,
+   "dataWords": 3,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "room-full",
+   "words": 19,
+   "dataWords": 5,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "setup-new",
+   "words": 33,
+   "dataWords": 4,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "start",
+   "words": 23,
+   "dataWords": 5,
+   "first": 28,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "stop-sheet (dialog)",
+   "words": 21,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "stop-teaching (dialog)",
+   "words": 26,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "teacher-away",
+   "words": 20,
+   "dataWords": 6,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "teacher",
+   "words": 28,
+   "dataWords": 12,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "time-away",
+   "words": 55,
+   "dataWords": 26,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 2
+  }
+ ],
+ "readingGrade": 1.5,
+ "interface": {
+  "chain": 10,
+  "ui": 856,
+  "chat": 297
+ },
+ "docs": {
+  "README.md": 270,
+  "PRODUCT.md": 1102
+ },
+ "longestStrings": [
+  {
+   "text": "Three old etchings from the Wellcome Collection in London. They’re in the public domain, so anyone may use them.",
+   "words": 19,
+   "file": "src/ui/pages.ts",
+   "line": 49,
+   "area": "ui"
+  },
+  {
+   "text": "Sell classes ahead. Each one is paid out when your student walks in.",
+   "words": 13,
+   "file": "src/ui/pages.ts",
+   "line": 33,
+   "area": "ui"
+  },
+  {
+   "text": "No answer yet. It may still go through, so look again first.",
+   "words": 12,
+   "file": "src/ui/lines.ts",
+   "line": 40,
+   "area": "ui"
+  },
+  {
+   "text": "You have {…}, so you’re {…} short. Add it in the app first.",
+   "words": 11,
+   "file": "src/ui/lines.ts",
+   "line": 48,
+   "area": "ui"
+  },
+  {
+   "text": "It’s already on its way. Look again in a minute.",
+   "words": 10,
+   "file": "src/ui/lines.ts",
+   "line": 52,
+   "area": "ui"
+  },
+  {
+   "text": "Your account, your classes and this name, real or not",
+   "words": 10,
+   "file": "src/ui/student.ts",
+   "line": 16,
+   "area": "ui"
+  },
+  {
+   "text": "One of the names is empty or too long.",
+   "words": 9,
+   "file": "src/ui/lines.ts",
+   "line": 20,
+   "area": "ui"
+  },
+  {
+   "text": "That time has passed, or it’s too far ahead.",
+   "words": 9,
+   "file": "src/ui/lines.ts",
+   "line": 21,
+   "area": "ui"
+  },
+  {
+   "text": "Not enough for the fee yet. Try again soon.",
+   "words": 9,
+   "file": "src/ui/lines.ts",
+   "line": 49,
+   "area": "ui"
+  },
+  {
+   "text": "Nobody teaches at that link. Ask for it again.",
+   "words": 9,
+   "file": "src/ui/pages.ts",
+   "line": 27,
+   "area": "ui"
+  },
+  {
+   "text": "One class can’t cost less than its share.",
+   "words": 8,
+   "file": "src/ui/lines.ts",
+   "line": 19,
+   "area": "ui"
+  },
+  {
+   "text": "Allow this in the app, then try again.",
+   "words": 8,
+   "file": "src/ui/lines.ts",
+   "line": 44,
+   "area": "ui"
+  },
+  {
+   "text": "No answer. Check your connection and try again.",
+   "words": 8,
+   "file": "src/ui/lines.ts",
+   "line": 46,
+   "area": "ui"
+  },
+  {
+   "text": "That didn’t go through. Nothing changed. Try again.",
+   "words": 8,
+   "file": "src/ui/lines.ts",
+   "line": 53,
+   "area": "ui"
+  },
+  {
+   "text": "The first {…} goes when you say you’re here.",
+   "words": 8,
+   "file": "src/ui/pack.ts",
+   "line": 48,
+   "area": "ui"
+  },
+  {
+   "text": "for ten classes, each paid when you come",
+   "words": 8,
+   "file": "src/ui/pages.ts",
+   "line": 27,
+   "area": "ui"
+  },
+  {
+   "text": "Add your next classes, so people can come.",
+   "words": 8,
+   "file": "src/ui/teacher.ts",
+   "line": 39,
+   "area": "ui"
+  },
+  {
+   "text": "Paid ahead by {…}. It’s yours class by class.",
+   "words": 8,
+   "file": "src/ui/teacher.ts",
+   "line": 54,
+   "area": "ui"
+  },
+  {
+   "text": "Each class’s share when they say they’re here",
+   "words": 8,
+   "file": "src/ui/teacher.ts",
+   "line": 193,
+   "area": "ui"
+  },
+  {
+   "text": "No. You can open a new page later",
+   "words": 8,
+   "file": "src/ui/teacher.ts",
+   "line": 209,
+   "area": "ui"
+  },
+  {
+   "text": "Check your connection. Your classes are safe.",
+   "words": 7,
+   "file": "src/start.ts",
+   "line": 100,
+   "area": "ui"
+  },
+  {
+   "text": "Too soon after the last time away.",
+   "words": 7,
+   "file": "src/ui/lines.ts",
+   "line": 22,
+   "area": "ui"
+  },
+  {
+   "text": "Sign in to the Polkadot app first.",
+   "words": 7,
+   "file": "src/ui/lines.ts",
+   "line": 43,
+   "area": "ui"
+  },
+  {
+   "text": "You said no, so nothing was sent.",
+   "words": 7,
+   "file": "src/ui/lines.ts",
+   "line": 45,
+   "area": "ui"
+  },
+  {
+   "text": "That can’t be done now. Look again.",
+   "words": 7,
+   "file": "src/ui/lines.ts",
+   "line": 47,
+   "area": "ui"
+  }
+ ],
+ "excuses": [],
+ "skipped": [
+  "design-words: no DESIGN.md."
+ ],
+ "findings": [
+  {
+   "rule": "label-long",
+   "state": "pack",
+   "where": "pack button",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button",
+   "text": "Leave, and take $130 back",
+   "over": 1,
+   "states": [
+    "pack"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "pack",
+   "where": "pack button",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button",
+   "text": "Four left with Rafe",
+   "over": 1,
+   "states": [
+    "pack"
+   ],
+   "level": "note"
+  }
+ ]
+}
