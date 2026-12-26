@@ -1,0 +1,86 @@
+{
+  "crane": {
+    "widths": [
+      1308
+    ],
+    "ratio": 0.6913,
+    "focus": "50% 50%",
+    "alt": "A Numidian crane standing on one leg, etching with engraving",
+    "placeholder": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBQCdASoYACMAPu1iqE+ppSOiMBVaqTAdiWkAyywubOPCqYsmdHa4eeDe97u342yfAAD+6o5QBBWmoQ2Wh0MuAWdgd7oxY2rWXM7d/jS1Rkkv9FzcLhX9okMnPNCQoasRZQWpqDe2+TWJ48o84xajPGx8F+0uMAAAAA==",
+    "colour": "rgb(216 216 216)",
+    "credit": {
+      "title": "A Numidian crane. Etching with engraving.",
+      "maker": "",
+      "date": "",
+      "collection": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/j33yp4zj/images?id=sgzpmxfp",
+      "rights": "Public Domain Mark",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "wellcome",
+      "line": "A Numidian crane. Etching with engraving. Wellcome Collection, Public Domain Mark."
+    }
+  },
+  "heron": {
+    "widths": [
+      1414
+    ],
+    "ratio": 0.7251,
+    "focus": "50% 50%",
+    "alt": "A white fronted heron, etching",
+    "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQBQCdASoYACEAPuFgpU2opiOiNVv4ARAcCWkA0ughYcmCVhVQQmhRUVddCVhVrlircQ3RAAD+6AZ3JUcN8YwrPkzRd1ID3f+oZW33/lorvy2zq3UYJ13U83gdMswAAAA=",
+    "colour": "rgb(216 216 216)",
+    "credit": {
+      "title": "A white fronted heron. Etching by S. T. Edwards after A. Latham.",
+      "maker": "Latham, A",
+      "date": "19 August 1789",
+      "collection": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/uemuvemh/images?id=m88a4ftm",
+      "rights": "Public Domain Mark",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "wellcome",
+      "line": "A white fronted heron. Etching by S. T. Edwards after A. Latham, Latham, A, 19 August 1789. Wellcome Collection, Public Domain Mark."
+    }
+  },
+  "flamingo": {
+    "widths": [
+      1560
+    ],
+    "ratio": 0.689,
+    "focus": "50% 50%",
+    "alt": "A flamingo with its head down, engraving",
+    "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwBQCdASoYACMAPu1aqE4ppKOiMBqqqTAdiWcAygAUOXHSN/HSe2NXBZ7/mytqE+Uon5qp6jgTAAD+5yPrXYPh2UnXxxYIuDjQdWuX3qRtkbD6g8/X95kmwfS57AdYpzT3Zipq/oe1ajfqZ1PfpZl1ixS8uMtq5gz1WBO81S4FVOAA",
+    "colour": "rgb(232 232 216)",
+    "credit": {
+      "title": "A flamingo standing on the shore of a lake picking at grass. Etching by Eastgate.",
+      "maker": "Eastgate, active 1798",
+      "date": "",
+      "collection": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/xb7cjktb/images?id=rezuac9b",
+      "rights": "Public Domain Mark",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "wellcome",
+      "line": "A flamingo standing on the shore of a lake picking at grass. Etching by Eastgate, Eastgate, active 1798. Wellcome Collection, Public Domain Mark."
+    }
+  },
+  "common": {
+    "widths": [
+      1316
+    ],
+    "ratio": 0.6836,
+    "focus": "50% 50%",
+    "alt": "A common heron, etching with engraving",
+    "placeholder": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBQCdASoYACMAPu1iqk6ppSOiNVQIATAdiWkAAJShKm2QNzzjuUDAtrnrgzmrZKOAAP7tYW5Szu2cB0v1OwgDS3rXb+zbcB1cbn4mFVwM6atWIBQAOigA1tFzrPR2WoDt7gM0kEkpkBb6BmE+f5yrbeHLDfqTVxAAAA==",
+    "colour": "rgb(216 216 216)",
+    "credit": {
+      "title": "A common heron. Etching with engraving.",
+      "maker": "",
+      "date": "",
+      "collection": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/m9akhf4v/images?id=y78ppvt7",
+      "rights": "Public Domain Mark",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "wellcome",
+      "line": "A common heron. Etching with engraving. Wellcome Collection, Public Domain Mark."
+    }
+  }
+}
