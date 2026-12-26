@@ -231,7 +231,7 @@ class Open {
       else if (brings && this.counting === null) {
         const tag = el("i", { class: "back", "aria-hidden": "true" }, `+${brings}`);
         x.append(tag);
-        tag.animate([{ opacity: 0, translate: "0 40%" }, { opacity: 1, translate: "0 0", offset: .25 }, { opacity: 1, translate: "0 0", offset: .7 }, { opacity: 0, translate: "0 -40%" }], { duration: 620, delay: STEP / 2 + (i - n) * gap, fill: "both", easing: "ease-out" }).finished.catch(() => undefined).finally(() => tag.remove());
+        tag.animate([{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .85 }, { opacity: 0 }], { duration: 620, delay: STEP / 2 + (i - n) * gap, fill: "both", easing: "ease-out" }).finished.catch(() => undefined).finally(() => tag.remove());
       }
     });
   }
@@ -262,9 +262,8 @@ class Open {
         ["Who splits it", `Polkadot, not ${p.by}`],
         ["Who gets it", even ? `The ${p.count} in, ${usd(now(p) - pays, "down")} each` : `${p.by}, until ${usd(cost(p))} is covered`],
         ["When others join", "Part of yours comes back"],
-        ["You get", x?.front ? `${many(x.front.files.length, "file")} to download` : "The files to download"],
-        ["Download them", "Soon: they last two weeks here"],
-        ["Public", "Your account, what you paid and this name, real or not"],
+        ["You get", x?.front ? `${many(x.front.files.length, "file")}, up for two weeks` : "The files, up for two weeks"],
+        ["Public", "Your account and this name"],
         ["Undo", "No"],
       ],
       yes: `Pay ${share(pays)}`,
