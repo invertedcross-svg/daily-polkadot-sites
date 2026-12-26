@@ -162,7 +162,7 @@ class Open {
       : free ? "Anyone can have it now." : p.closed ? "This set has ended. Nobody new can join."
       : this.mine ? (even ? `Your ${usd(cost(p))} is paid back.` : `${p.count} of the first ${p.first} are in. They pay you back.`)
       : inside && wait > 0n ? `${usd(wait, "down")} has come back to you. Collect it above.` : inside && got > 0n ? `${usd(got, "down")} has come back to you so far.`
-      : inside ? "Chats tells you when money comes back." : even ? "Part comes back as others join." : `${p.count} of the first ${p.first} are in. They pay ${p.by} back.`);
+      : inside ? "Chats tells you when money comes back, and before the files go." : even ? "Part comes back as others join." : `${p.count} of the first ${p.first} are in. They pay ${p.by} back.`);
     put(this.act, this.said ? el("p", { role: this.said.bad ? "alert" : "status" }, this.said.text) : null, this.button(p, parcel, free || inside), soon ? el("button", { type: "button", class: "go more-time", "data-key": "keep", onclick: () => void this.keep() }, `Keep them till ${day(keptTill(time))}`) : null);
     this.names(p, s, inside);
     put(this.facts, this.details(p, parcel, inside, back?.doubts ?? false, soon));
