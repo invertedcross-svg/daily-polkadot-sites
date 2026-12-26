@@ -209,7 +209,7 @@ class Open {
   }
 
   private details(p: Post, x: Parcel | undefined, inside: boolean, doubts: boolean): HTMLElement[] {
-    const fold = (key: string, k: string, v: string, ...body: (Node | string | null)[]) => { const was = this.facts.querySelector<HTMLDetailsElement>(`details[data-key="${key}"]`)?.open; return el("details", { "data-key": key, open: was ?? false, ontoggle: () => this.update() }, el("summary", { "data-key": `fold-${key}` }, el("span", {}, k), el("span", {}, v)), el("div", {}, ...body)); };
+    const fold = (key: string, k: string, v: string, ...body: (Node | string | null)[]) => { const was = this.facts.querySelector<HTMLDetailsElement>(`details[data-key="${key}"]`)?.open; return el("details", { "data-key": key, open: was ?? false, ontoggle: (e) => { if ((e.target as Element).isConnected) this.update(); } }, el("summary", { "data-key": `fold-${key}` }, el("span", {}, k), el("span", {}, v)), el("div", {}, ...body)); };
     const files = x?.front?.files ?? [], left = freeFrom(p) - p.count;
     return [
       fold("cost", "What it cost", usd(cost(p)), el("p", { "data-content": true }, p.bill), el("p", {}, `${p.by}’s own figure, and never paid more than that.${this.mine || p.count < p.first ? ` ${usd(covered(p))} of it is back.` : ""}`)),
