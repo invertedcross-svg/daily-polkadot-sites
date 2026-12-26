@@ -11,7 +11,7 @@
 
 ## Rounds
 
-ROUNDS
+First screen: 22, 22, 23 and never a pass. Product: rework three times, app 3 each time and return 3 at the end. Design: rework, rework, pass, 4 or 5 on every line. What the first screen lacked was the rule for the price in every row, and it took three rounds to see it.
 
 ## Deal
 

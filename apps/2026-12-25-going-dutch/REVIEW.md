@@ -14,6 +14,8 @@
 | Closing takes nothing from anyone | `test_closing_keeps_what_people_have` |
 | Only people who joined can say it isn't what was shown | `test_only_people_who_joined_can_doubt_and_once_each` |
 
+**Reviews:** the first screen never passed (23 of 30 in its third round), and neither did the product (4 on four lines, 3 on "lives in the app" and "would return"). Design passed in its third round, 4 or 5 on every line. All are in `reviews/`.
+
 ## Not tested inside the Polkadot app
 
 Every screen ran on the sample, in a browser. Not run in the app: signing in, joining, downloading a real set, posting files to the network, taking money back, the chat and notifications. On Paseo, outside the app, one small split went through.

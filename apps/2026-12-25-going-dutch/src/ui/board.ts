@@ -205,7 +205,7 @@ class Open {
   private names(p: Post, s: Sum, inside: boolean): void {
     const me = this.shop.state.get().me, most = inside || this.mine ? FEW : ROW, few = this.all || s.names.length <= most + 1 ? s.names : s.names.slice(0, most), each = this.counting !== null ? s.big : p.count === 0 ? null : now(p);
     this.heads.hidden = s.names.length === 0;
-    put(this.heads, el("span", {}, `${many(s.names.length, "person", "people")} in`), this.each);
+    put(this.heads, el("span", {}, many(s.names.length, "person", "people")), this.each);
     const was = this.eachWas, say = (v: bigint) => `paid ${v < 1_000_000n ? usd(v) : share(v)} each`;
     this.eachWas = each;
     if (each === null) this.each.textContent = "";

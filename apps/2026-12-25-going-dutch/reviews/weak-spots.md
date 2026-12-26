@@ -50,3 +50,5 @@ What a hostile or a confused person can do, and what is left open.
   - No connection, nothing posted, and the posting page leave the lower part of a wide screen empty: there is nothing true to put there.
   - A broken link is said in one line above the board, not in a dark card, because the board under it still works.
   - Two rows are a few pixels off: "When it's free" when it is open, and "Paid back by" on the posting page.
+- **From the last design review, left as is:** on a wide screen the closed list has a lot of room between the name and the price, and the button of a set that is gone stands alone on the right.
+- **From the last product review, left as is:** nobody is told before a set's files go, only on the set itself under "Inside", and a bought set can't be tried one model at a time.

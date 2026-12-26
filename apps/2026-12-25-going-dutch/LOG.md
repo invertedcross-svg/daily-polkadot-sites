@@ -14,3 +14,4 @@
 2026-12-26 design critic, round 2: rework, finish 3, 4 or 5 on the rest. Each row has its own small picture of two or three whole things, and "+20¢" no longer prints over a name.
 2026-12-26 finish pass, second: 36 rows, nine left as they are in reviews/weak-spots.md. Fixed: the bill is said once, every row has the same kind of line, your name no longer looks like a button, a failure no longer looks like a field, and ending a set is no longer the color of paying.
 2026-12-26 product review, round 3: rework, app 3 and return 3, 4 on the rest. No product round passed, so this ships for review with those two at the top of the report. Fixed after it: the page points to the chat after you join and at the end of the list, and "Inside" says when the files were posted and how long they last.
+2026-12-26 design critic, round 3: pass, 4 or 5 on every line.
