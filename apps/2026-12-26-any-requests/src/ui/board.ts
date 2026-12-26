@@ -56,7 +56,7 @@ export class Board {
     fill(this.line, rows.map((r, i) => {
       const words = [h("span", { class: "title", data: r.mark !== "dots" }, r.title), r.note ? h("span", { class: "with" }, r.note) : null, h("span", { class: "sum", data: true }, r.right)];
       const cls = ["stop", r.going && "going", r.mine && "mine", r.key === "now" && "now", (r.gone || r.mark === "back") && "gone"].filter(Boolean).join(" ");
-      return h("li", { class: cls, "data-row": r.key, "data-mark": r.mark, "data-weight": r.weight, style: `--g:${(0.35 / rows.length + gaps[i]! / all).toFixed(3)};--far:${(gaps[i]! * each).toFixed(2)}rem` },
+      return h("li", { class: cls, "data-row": r.key, "data-mark": r.mark, "data-weight": r.weight, style: `--g:${(0.35 / rows.length + gaps[i]! / all).toFixed(3)};--far:${(gaps[i]! * each).toFixed(2)}rem;--wide:${rows.length > 4 ? 1.2 : 4}` },
         r.tap && !r.going ? h("button", { type: "button", "data-key": r.key, onclick: r.tap }, words) : h("div", { class: "row" }, words));
     }));
     if (still()) return;

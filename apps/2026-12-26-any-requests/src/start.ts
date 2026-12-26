@@ -1,5 +1,6 @@
 // The way between the screens. Each one is a step in the browser's history, so back goes back one.
 
+import { readTimesIn } from "./domain/words.ts";
 import { stageFor, PEOPLE, song, type Stage } from "./demo/sample.ts";
 import { idFromHash, playerFromHash } from "./site.ts";
 import type { App } from "./state/app.ts";
@@ -33,6 +34,7 @@ const samePlace = (a: Place, b: Place) => a.at === b.at && ("id" in a ? a.id : 0
 
 /** One run of the page: on the sample when `stage` names one, on the person's own data when it is null. */
 async function open(app: App, root: HTMLElement, stage: Stage | null): Promise<void> {
+  readTimesIn(stage ? "America/New_York" : undefined);
   const w = new World(app, stage);
   const sheet = new Sheet(w.tx, () => w.signIn());
   document.body.append(sheet.el);

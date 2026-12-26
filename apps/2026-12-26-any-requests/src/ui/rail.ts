@@ -64,7 +64,7 @@ export function dollars(a: { x: number; y: number }, b: { x: number; y: number }
   if (gap < 2 || gap > 14) return "";
   return Array.from({ length: gap - 1 }, (_, i) => {
     const t = (i + 1) / gap;
-    return upright ? `M${n(a.x + 11)} ${n(a.y + (b.y - a.y) * t)}h7` : `M${n(a.x + (b.x - a.x) * t)} ${n(a.y - 11)}v-7`;
+    return upright ? `M${n(a.x + 9)} ${n(a.y + (b.y - a.y) * t)}h8` : `M${n(a.x + (b.x - a.x) * t)} ${n(a.y - 9)}v-8`;
   }).join("");
 }
 /** The way your song would go: from your stop, around the outside, to its new place. */

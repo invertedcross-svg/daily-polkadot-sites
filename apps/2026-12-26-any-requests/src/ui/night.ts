@@ -81,10 +81,12 @@ export class Night extends Board {
     this.drawNote(night, over, player);
     const rows = player ? this.playerRows(night, over) : this.guestRows(night, over);
     this.drawRows(rows.map((r) => (r.mark === "dots" && !player && !over ? { ...r, tap: this.ways.songs } : r)));
-    this.drawPanel(player ? this.playerPanel(night, over) : this.guestPanel(night, over));
+    const panel = player ? this.playerPanel(night, over) : this.guestPanel(night, over);
+    this.drawPanel(panel);
     fill(this.branch, over ? null : [h("span", null, `Not played by ${clock(night.closesAt)}?`), " ", h("span", null, player ? "It goes back" : "Money back")]);
-    this.branch.hidden = over;
-    fill(this.nav, this.links(night, over, player));
+    const waits = player || panel.change !== undefined || panel.keys.some((k) => k.key === "more");
+    this.branch.hidden = over || !waits;
+    fill(this.nav, this.links(night, over, player, panel), this.w.sample && !this.note.querySelector("[data-key=skip]") ? h("span", { class: "sample" }, "Sample night") : null);
     this.draw();
   }
 
@@ -95,12 +97,11 @@ export class Night extends Board {
     const against = player && last && last.state === "started" && last.against > 0n && this.w.now() < last.startedAt + WINDOW ? `${money(last.against)} of ${money(last.total)} says it wasn’t` : "";
     const sent = player && n.undone > 0 ? `${n.undone} ${n.undone === 1 ? "song" : "songs"} undone` : "";
     const skip = this.w.sample && !over && (player ? false : this.w.state.get().held.length > 0);
-    fill(this.note, skip ? h("button", { class: "link", type: "button", "data-key": "skip", onclick: () => { this.more = false; void this.w.skip(); } }, "Sample: skip ahead")
-        : this.w.sample ? h("span", null, "Sample night") : null,
+    fill(this.note, skip ? h("button", { class: "link", type: "button", "data-key": "skip", onclick: () => { this.more = false; void this.w.skip(); } }, "Sample: skip ahead") : null,
       against || sent ? h("span", { class: "news", role: "status" }, against || sent) : null);
   }
 
-  private links(n: Tonight, over: boolean, player: boolean): HTMLElement[] {
+  private links(n: Tonight, over: boolean, player: boolean, panel: Panel): HTMLElement[] {
     const swap = this.w.sample ? [link("swap", player ? "Grace’s phone" : `${n.name}’s phone`, () => { this.pile = null; this.ask = null; this.more = false; void this.w.swap(); })] : [];
     if (player) {
       const d = due(n.stops, this.w.now(), n.closesAt);
@@ -112,7 +113,7 @@ export class Night extends Board {
       ];
     }
     const been = this.w.state.get().held.length > 0;
-    return [...(over ? [link("home", "Who’s on now", this.ways.home)] : this.el.classList.contains("choosing") ? [] : [link("songs", "Another song", this.ways.songs)]), ...(been ? swap : []), link("how", "How it works", this.ways.how)];
+    return [...(over ? [link("home", "Who’s on now", this.ways.home)] : panel.change || panel.keys.some((k) => k.tap === this.ways.songs) ? [] : [link("songs", "Another song", this.ways.songs)]), ...(been ? swap : []), link("how", "How it works", this.ways.how)];
   }
 
   // ---------------------------------------------------------------- a guest
@@ -168,7 +169,7 @@ export class Night extends Board {
       }
       const open = stop.state === "started" && this.w.now() < stop.startedAt + WINDOW;
       if (stop.state === "returned") return { title: name, own: true, sub: mine.returned ? `It wasn’t that song, so your ${m} is back.` : "It wasn’t that song. The money is yours.", big: m, back: true, keys: [mine.returned ? { key: "act", text: "Another song", tone: "go", tap: this.ways.songs } : { key: "act", text: `Take ${m} back`, tone: "go", tap: () => this.ways.ask(takeOffAsk(n, stop.pile, stop.song, mine.amount, true, () => void this.w.moved())) }] };
-      return { title: name, own: true, sub: open ? `${n.name} started it. Your ${m} is paid at ${clock(stop.startedAt + WINDOW)}.` : `${n.name} played it. Your ${m} is paid.`, big: open ? "Now" : m, tall: open, keys: [
+      return { title: name, own: true, sub: open && mine.against ? `Paid at ${clock(stop.startedAt + WINDOW)} unless most of the money agrees with you.` : open ? `${n.name} started it. Your ${m} is paid at ${clock(stop.startedAt + WINDOW)}.` : `${n.name} played it. Your ${m} is paid.`, big: open ? "Now" : m, tall: open, keys: [
         ...(open ? [{ key: "wrong", text: mine.against ? "You said it wasn’t" : "That wasn’t it", tone: "plain", off: mine.against, tap: () => this.ways.ask(wrongAsk(n, stop.pile, stop.song, mine.amount, stop.total, () => void this.w.moved())) } as Key] : []),
         { key: "act", text: "Another song", tone: open ? "plain" : "go", tap: this.ways.songs }] };
     }

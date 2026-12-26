@@ -5,14 +5,20 @@ import { formatCash } from "./cash.ts";
 
 export const money = (u: bigint): string => { const s = formatCash(u); return `$${/\.\d$/.test(s) ? `${s}0` : s}`; };
 
+let zone: string | undefined;
+/** Times are the phone's own. The sample evening is in New York, so its times are read there. */
+export const readTimesIn = (place: string | undefined): void => { zone = place; };
+const parts = (at: number): [number, number] => {
+  const [h, m] = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zone }).format(at * 1000).split(":").map(Number);
+  return [h!, m!];
+};
 /** "11", "9:52": bar time, on a twelve-hour clock. */
 export function clock(at: number): string {
-  const d = new Date(at * 1000);
-  const m = d.getMinutes();
-  return `${d.getHours() % 12 || 12}${m ? `:${String(m).padStart(2, "0")}` : ""}`;
+  const [h, m] = parts(at);
+  return `${h % 12 || 12}${m ? `:${String(m).padStart(2, "0")}` : ""}`;
 }
 /** "11 pm" */
-export const clockPm = (at: number): string => `${clock(at)}\u00a0${new Date(at * 1000).getHours() < 12 ? "am" : "pm"}`;
+export const clockPm = (at: number): string => `${clock(at)}\u00a0${parts(at)[0] < 12 ? "am" : "pm"}`;
 
 /** Where a song stands in the line, counted from 0. */
 export function ordinal(place: number): string {
