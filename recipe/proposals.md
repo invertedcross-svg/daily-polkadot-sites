@@ -238,3 +238,33 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `tools/quality/`
 - Change: a script that lists, for each named part (`[data-key=act]`, `.top`, the first heading), its top and left on every state at one size, and flags a part with more than two positions. The finish pass found 71 rows by eye, and about half were this.
 - Kind: script
+
+## 2026-12-25 Going Dutch: the ground in the plan was not the ground on the screen
+- File: `tools/design/draw.mjs`
+- Change: `verify` reads `first_screen` for a block that covers more than 60 percent of 390 by 844 ("from 128 to about 700 px") in another color than the ground, and says so before anything is built.
+- Kind: script
+
+## 2026-12-25 Going Dutch: one font file, five weights
+- File: `tools/fonts/fetch.mjs`
+- Change: `--check` lists the weights the app's CSS uses for a Fontshare face and refuses when `weights` in `direction.json` lacks one.
+- Kind: script
+
+## 2026-12-25 Going Dutch: a page that redraws for ever
+- File: `tools/quality/check.mjs`
+- Change: after each state settles, count DOM changes for one second and report more than 20 as an error. Give each state a limit of 60 seconds, so a page that never rests fails with its name instead of holding the run.
+- Kind: script
+
+## 2026-12-25 Going Dutch: the first screen didn't name the thing
+- File: `recipe/3-first-screen.md`
+- Change: add to the self-check: "Name the kind of thing a person walks away with, in the first two lines: a file, a seat, a song. The picture doesn't count as saying it."
+- Kind: stage
+
+## 2026-12-25 Going Dutch: a sample state that isn't the state
+- File: `tools/quality/check.mjs`
+- Change: report two states whose pictures are the same byte for byte.
+- Kind: script
+
+## 2026-12-25 Going Dutch: the first deploy stops on test coins
+- File: `.github/workflows/deploy.yml`
+- Change: before deploying, read the name signer's test PAS and run the step of `dev-funds.yml` when it is under 17.
+- Kind: script

@@ -123,7 +123,7 @@ export class Student {
   private door(t: Teacher, c: Class | null, p: Pack | null): Bar {
     const mine = this.open(p) ? p : null;
     if (mine && (quote(mine, t, this.now).full || quote(mine, t, this.now).why === "ended")) return { act: `Take ${usd(quote(mine, t, this.now).back)} back`, tap: () => this.back() };
-    if (p?.state === "back" && !c) return { act: "Paid back", is: "done" };
+    if (p?.state === "back" && !c) return { act: "Paid back", to: "in your account", is: "done" };
     if (t.stoppedAt) return { act: "Stopped", to: `${t.name} teaches no more`, is: "off" };
     if (this.isIn()) return { act: "You’re in", to: c ? `until ${time(t.zone, until(c))}` : "", is: "done" };
     if (!mine && !c) return { act: `Buy ${word(t.terms.count).toLowerCase()}`, to: "not yet", is: "off" };
@@ -138,7 +138,7 @@ export class Student {
   /** The line under the count: whose the money is, or why it can come back. */
   private still(t: Teacher, p: Pack | null): string {
     if (p?.state === "back" && !this.desk.state.get().next) return `${usd(p.back)} came back to you`;
-    if (!this.open(p)) return `${t.what} with ${t.name}, who is paid only when you come.`;
+    if (!this.open(p)) return `${t.what} with ${t.name}, paid only when you come`;
     const q = quote(p, t, this.now);
     if (q.why === "stopped") return `${usd(q.back)} still yours. ${t.name} has stopped.`;
     const what = `${t.what.toLowerCase()} ${left(p) === 1 ? "class" : "classes"}, ${usd(still(p))} unspent`;

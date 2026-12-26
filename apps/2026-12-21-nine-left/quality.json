@@ -9,7 +9,7 @@
     { "name": "buy", "hash": "#demo=new", "wait": 700 },
     { "name": "buy-sheet", "hash": "#demo=new", "clicks": ["[data-key=act]"], "wait": 700 },
     { "name": "bought", "hash": "#demo=new", "clicks": ["[data-key=act]", ".slip [data-key=yes]"], "wait": 2400 },
-    { "name": "one-class-sheet", "hash": "#demo=new", "clicks": ["[data-key=once]"], "wait": 700 },
+    { "name": "one-class-sheet", "hash": "#demo=new", "clicks": ["[data-key=once]"], "wait": 1100 },
     { "name": "cash-short", "hash": "#demo=short", "clicks": ["[data-key=act]"], "wait": 900 },
     { "name": "late-ask", "hash": "#demo=start", "clicks": ["[data-key=late]"], "wait": 500 },
     { "name": "door-soon", "hash": "#demo=soon", "wait": 600 },

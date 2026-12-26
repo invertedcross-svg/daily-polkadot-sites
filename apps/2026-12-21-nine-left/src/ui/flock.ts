@@ -83,7 +83,7 @@ export class Room {
     const look = (i: number) => `mat ${i < here ? (you && i === here - 1 ? "in you" : "in") : i >= spots - coming ? "coming" : "free"}`;
     const lands = slides && this.was !== null && here === this.was + 1 && !calm() ? here - 1 : -1;
     if (this.was === here && this.el.childElementCount === spots && lands < 0) {
-      [...this.el.children].forEach((m, i) => { m.className = look(i); });
+      [...this.el.children].forEach((m, i) => { m.className = look(i) + (m.classList.contains("lands") ? " lands" : ""); });
       return;
     }
     this.was = here;

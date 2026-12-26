@@ -117,7 +117,8 @@ input::placeholder { color: inherit; opacity: .6; }
 .step button { height: 3rem; font: 400 var(--act)/1 var(--display); text-align: center; }
 .step output { text-align: center; font-size: var(--lead); font-weight: 600; font-variant-numeric: tabular-nums; }
 .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .375rem; margin: 1rem 0 .5rem; }
-.week button { min-height: 3rem; border: 2px solid var(--ink); text-align: center; font-size: var(--lead); font-weight: 600; }
+.week button { min-height: 3rem; border: 2px solid var(--ink); text-align: center; font-weight: 600; }
+.rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 [aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 calc(var(--edge) * -1); }
 .tabs button { min-height: 3.25rem; text-align: center; font-weight: 600; border-bottom: 2px solid var(--ink); }

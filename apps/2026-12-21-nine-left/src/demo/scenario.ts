@@ -37,7 +37,7 @@ export interface Demo<S, Sig> {
 }
 
 /** Opens one stage. `delay` is the pause between the steps of a send, in milliseconds. */
-export function openStage<S, Sig, Stage extends string>(s: Scenario<S, Sig, Stage>, stage: Stage, delay = 400): Demo<S, Sig> {
+export function openStage<S, Sig, Stage extends string>(s: Scenario<S, Sig, Stage>, stage: Stage, delay = 280): Demo<S, Sig> {
   const contract = new FakeContract(s.rules, s.start);
   s.stages[stage].play(contract, seeded(s.seed));
   contract.as(s.stages[stage].as);

@@ -24,7 +24,7 @@ export function homePage(to: { teacher(id: number): void; setup(): void; sample(
     el("div", { class: "mine" },
       el("header", { class: "top" }, el("p", {}, "Nine Left")),
       el("h1", { class: "count" }, broken ? "Lost link" : "Pay ahead"),
-      el("div", { class: "under" }, el("p", {}, broken ? "Nobody teaches at that link. Ask for it again." : "for ten classes. Your teacher gets each one when you come.")),
+      el("div", { class: "under" }, el("p", {}, broken ? "Nobody teaches at that link. Ask for it again." : "for ten classes, each paid when you come")),
       flock(0, 10),
       el("div", { class: "field paste" }, el("label", { for: "link" }, "Your teacher"), input, wrong),
       act),
