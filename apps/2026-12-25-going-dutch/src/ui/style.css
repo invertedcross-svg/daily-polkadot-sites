@@ -64,7 +64,7 @@ h2:focus-visible { outline: 0; }
 
 .people { margin-top: .5rem; }
 .heads { display: flex; justify-content: space-between; gap: 1rem; min-height: 2.25rem; align-items: center; opacity: .85; }
-.in { overflow: clip; }
+.in { overflow: clip; margin: 0 -.625rem; padding: 0 .625rem; }
 .in li { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; border-top: 1px solid var(--line); }
 .in li > :last-child { margin-left: auto; }
 .in em { font-style: normal; font-weight: 400; }
@@ -121,6 +121,8 @@ input::placeholder { color: inherit; opacity: .65; }
 .split p + p { margin: .25rem 0 1rem; font-weight: 700; }
 .result [aria-live] p { margin-bottom: .75rem; }
 
+h1, h2, .big, .end, .go, .note p, .step button { font-variant-numeric: lining-nums; }
+
 /* ---- wide */
 @media (min-width: 60rem) {
   .board, .post { padding-inline: 1.5rem; }
@@ -131,7 +133,7 @@ input::placeholder { color: inherit; opacity: .65; }
   .line .cost { display: block; text-align: right; opacity: .8; }
   .end { text-align: right; }
   .open, .card { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(22rem, 1fr); column-gap: 2.5rem; }
-  .card { grid-column: 1 / -1; align-items: center; padding: 1.5rem 2rem; }
+  .card { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; padding: 1.5rem 2rem; }
   .people, .more { padding: 0; margin: .75rem 0 1rem; }
   .people { grid-column: 2; grid-row: 2; margin-right: 2rem; }
   .more { grid-column: 1; grid-row: 2; margin-left: 2rem; }

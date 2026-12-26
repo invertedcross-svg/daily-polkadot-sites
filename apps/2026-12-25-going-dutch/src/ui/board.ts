@@ -252,7 +252,7 @@ class Open {
       const a = el("a", { href: url, download: `${p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "set"}.zip` });
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
-      this.said = { text: `Saved, ${size(zip.length)}.` };
+      this.said = { text: `Saved as ${a.download}.` };
     } catch (e) { this.said = { text: trouble(toChainError(e).failure), bad: true }; }
     this.update();
   }

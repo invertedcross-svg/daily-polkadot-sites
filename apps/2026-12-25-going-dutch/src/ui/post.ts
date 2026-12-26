@@ -5,7 +5,7 @@ import { MAX_PARCEL, type File_ } from "../domain/parcel.ts";
 import { MAX_ASK, MIN_ASK, plan } from "../domain/split.ts";
 import type { Shop } from "../state/shop.ts";
 import { el, put } from "./el.ts";
-import { FREE, many, size, trouble, usd } from "./lines.ts";
+import { FREE, many, share, size, trouble, usd } from "./lines.ts";
 
 const LIMIT = MAX_PARCEL - 340 * 1024;
 const SAY = { sealing: "Packing the files", file: "Say yes in the app: the files", listing: "Say yes in the app: the set" } as const;
@@ -38,7 +38,7 @@ export class PostPage {
         el("div", { class: "picks" }, pick("p-files", "Choose the files", { multiple: true }, (l) => void this.take(l)), pick("p-pic", "Choose a picture", { accept: "image/*" }, (l) => void this.look(l[0]))),
         this.box,
         field("title", "Name", "Harbor boats", 48), field("what", "What’s in it", "24 boats that match", 90), field("by", "Your name", "Mika", 24),
-        field("cost", "What it cost you", "$42", 9, "decimal"), field("bill", "What that went on", "3D credits $28, coding agent $14", 200),
+        field("cost", "What it cost you", "$42", 9, "decimal"), field("bill", "AI tools you paid for", "3D credits $28, coding agent $14", 200),
         el("div", { class: "step", role: "group", "aria-label": "People who cover it" }, el("span", {}, "Split by the first"), el("button", { type: "button", "aria-label": "Fewer", "data-key": "fewer", onclick: step(-1) }, "\u2212"), this.count, el("button", { type: "button", "aria-label": "More", "data-key": "more", onclick: step(1) }, "+"))),
       el("div", { class: "result" }, this.shows, this.foot));
     shop.posting.subscribe(() => this.update());
@@ -61,7 +61,7 @@ export class PostPage {
     const plan = this.plan(), at = this.shop.posting.get(), why = this.why();
     this.count.textContent = many(this.people, "person", "people");
     put(this.box, this.picture ? el("img", { src: this.picture, alt: "The picture you chose" }) : null, this.files.length ? el("p", {}, `${many(this.files.length, "file")}, ${size(this.total())}`) : null);
-    put(this.shows, el("p", { class: "big" }, plan ? usd(plan.ask) : "$"), el("p", {}, plan ? `from each of the first ${plan.first}, straight to you. After that the share falls for everyone, and at ${FREE} it’s free.` : "for each person"));
+    put(this.shows, plan ? el("p", { class: "big" }, share(plan.ask)) : el("h2", {}, `The first ${many(this.people, "person", "people")} pay you back`), el("p", {}, plan ? `from each of the first ${plan.first}, straight to you. Then the share falls for everyone, and at ${FREE} it’s free.` : `Then the share falls for everyone, and at ${FREE} it’s free.`));
     const busy = at.at === "sealing" || at.at === "file" || at.at === "listing";
     put(this.foot,
       at.at === "failed" ? el("p", { role: "alert" }, trouble(at.failure, at.sent)) : busy ? el("p", {}, "The files stay for about two weeks. Keep yours.") : el("p", {}, why ?? "Everyone can see the picture, the file names and your name. Only post what you may give away."),

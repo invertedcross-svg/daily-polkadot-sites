@@ -213,3 +213,28 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `tools/quality/copy.mjs`
 - Change: flag two rows of one sheet with the same label.
 - Kind: script
+
+## 2026-12-21 Nine Left: a rule that changes over time was tested in one order only
+- File: `recipe/4-build.md`
+- Change: in the contract step, add: "For every rule with two dates in it, test both orders (bought before, bought after) and what a second, shorter change does." The reader found a pack that a shorter time away would have locked.
+- Kind: stage
+
+## 2026-12-21 Nine Left: a number without its noun
+- File: `recipe/3-first-screen.md`
+- Change: before the critic, write down the first two lines of the screen as a stranger would read them aloud. If the largest text is a count, the noun has to be in it or in the line right under it. Two rounds went to this.
+- Kind: stage
+
+## 2026-12-21 Nine Left: the wide window inside the app is in no picture
+- File: `tools/quality/check.mjs`
+- Change: the picture with `data-place="app"` proposed on 26 December needs the wide size too, with a box drawn where the host's bar floats (about x 370 to 910, y 10 to 58 at 1280 px). Report any text under it.
+- Kind: script
+
+## 2026-12-21 Nine Left: twice the text size breaks late
+- File: `starter/src/ui/`
+- Change: the starter's rows, button bars and steppers wrap (`flex-wrap`, `min(3rem, 13vw)` for fixed columns), so a new product starts without the overflow that 24 screens had here.
+- Kind: script
+
+## 2026-12-21 Nine Left: the same part in two places
+- File: `tools/quality/`
+- Change: a script that lists, for each named part (`[data-key=act]`, `.top`, the first heading), its top and left on every state at one size, and flags a part with more than two positions. The finish pass found 71 rows by eye, and about half were this.
+- Kind: script
