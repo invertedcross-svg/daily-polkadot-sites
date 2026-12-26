@@ -4,13 +4,13 @@ import { test } from "node:test";
 import { joinCall, readPost, readStanding, postCall } from "../chain/dutch.ts";
 import { ChainError } from "../chain/errors.ts";
 import { localStore } from "../chain/host.ts";
-import { BOATS, MARKET, PEOPLE, sample, type Name, type Stage } from "../demo/sample.ts";
+import { BOATS, MARKET, PEOPLE, sample, SampleFiles, type Name, type Stage } from "../demo/sample.ts";
 import { openStage } from "../demo/scenario.ts";
 import { Bot, type Deps } from "./bot.ts";
 import { Log } from "./log.ts";
 import { makeScript, type Eyes, type Wish } from "./script.ts";
 
-const eyes = (there: boolean, name: string): Eyes => { let w: Wish[] = []; return { has: async () => there, name: async () => name, wishes: async () => w, wish: async (x) => { w = [...w, x]; } }; };
+const eyes = (there: boolean, name: string): Eyes => { let w: Wish[] = []; return { has: async () => there, until: async () => null, keep: async () => undefined, name: async () => name, wishes: async () => w, wish: async (x) => { w = [...w, x]; } }; };
 
 const script = makeScript(eyes(true, ""));
 
@@ -18,19 +18,20 @@ const ROOM = "going-dutch-dec25/home";
 function phone(stage: Stage = "later", over: Partial<Deps> = {}, who: Name = "Noor") {
   const { contract } = openStage(sample, stage, 0), store = over.store ?? localStore(null);
   contract.as(PEOPLE[who]);
-  const said: { text: string; options: string[] }[] = [], notes: string[] = [], opened: string[] = [], log = new Log();
+  const said: { text: string; options: string[] }[] = [], notes: string[] = [], opened: string[] = [], later: { text: string; at: number }[] = [], back: number[] = [], log = new Log();
+  let sent = 0;
   const make = async () => {
     const bot = new Bot({
       script, store, log, memoryKey: "chat", contract: async () => contract, canSign: () => true,
       openPage: async () => { opened.push("page"); }, registerRoom: async (source) => source,
       post: async (_r, text, options) => { said.push({ text, options: options.map((o) => o.id) }); },
-      notify: async (text) => { notes.push(text); }, ...over,
+      notify: async (text, at) => { if (at) later.push({ text, at }); else notes.push(text); return ++sent; }, unnotify: async (id) => { back.push(id); }, ...over,
     });
     await bot.start();
     return bot;
   };
   const joins = async (n: Name, id: number) => { const p = await readPost(contract, id); contract.as(PEOPLE[n]).run(joinCall(p, n)).as(PEOPLE[who]); };
-  return { contract, said, notes, opened, log, make, joins, waits: async () => (await readStanding(contract, BOATS, PEOPLE[who])).back, last: () => said.at(-1), texts: () => said.map((s) => s.text) };
+  return { contract, said, notes, opened, later, back, log, make, joins, waits: async () => (await readStanding(contract, BOATS, PEOPLE[who])).back, last: () => said.at(-1), texts: () => said.map((s) => s.text) };
 }
 
 test("a word finds a set, and the link opens it on the page", async () => {
@@ -48,10 +49,10 @@ test("a set is joined from the chat after a yes, and only when its files are the
   const there = makeScript(eyes(true, "Noor")), p = phone("start", { script: there }), bot = await p.make();
   await bot.tick();
   await bot.onText(ROOM, "boats");
-  assert.match(p.last()!.text, /^Harbor boats by Mika: .*#set=3\n\$2\.80 in test money: 15 people split the \$42 AI bill\..*Get it\?$/s);
+  assert.match(p.last()!.text, /^Harbor boats by Mika: .*#set=3\n\$2\.80 in test money: 15 people split the \$42 AI bill\..*the app asks twice.*Get it\?$/s);
   assert.equal((await readPost(p.contract, BOATS)).count, 14);
   await bot.onText(ROOM, "yes");
-  assert.match(p.last()!.text, /^You’re in\. Download the files today: https:/);
+  assert.match(p.last()!.text, /^You’re in\. Download the files: https:/);
   assert.equal((await readPost(p.contract, BOATS)).count, 15);
   await bot.onText(ROOM, "boats");
   assert.match(p.last()!.text, /15 in\. https:/);
@@ -129,4 +130,74 @@ test("without an account or a network it still answers", async () => {
   up = false;
   await b.onText(ROOM, "boats");
   assert.equal(flaky.last()?.text, script.words.offline);
+});
+
+/** A phone whose chat sees the sample's own files, stored again when someone joins or asks. */
+function keeper(stage: Stage, who: Name = "Noor", keep: (() => Promise<void>) | null = null) {
+  let files: SampleFiles, kept = 0;
+  const e = eyes(true, who), p = phone(stage, { script: makeScript({ ...e, until: (f) => files.until(f), keep: async (f) => { if (keep) await keep(); files.store(f); kept++; } }) }, who);
+  files = new SampleFiles(p.contract);
+  return { ...p, files, kept: () => kept };
+}
+const DAY = 86_400;
+
+test("before a set goes, the chat says so once and keeps it up with one press", async () => {
+  const p = keeper("going"), bot = await p.make();
+  await bot.tick();
+  await bot.tick();
+  await (await p.make()).tick();
+  const told = p.said.filter((s) => s.text.startsWith("The files of Harbor boats go on Jan"));
+  assert.equal(told.length, 1);
+  assert.match(told[0]!.text, /nobody new can join, so no more money comes back\. Keep them up till Jan 21\?$/);
+  assert.ok(told[0]!.options.includes(`keep-${BOATS}`));
+  await bot.onPress(ROOM, `keep-${BOATS}`);
+  assert.equal(p.last()?.text, "Harbor boats stays up till Jan 21.");
+  assert.ok(!p.last()!.options.includes(`keep-${BOATS}`));
+  p.contract.advance(12 * DAY);
+  await bot.tick();
+  assert.equal(p.said.filter((s) => s.text.startsWith("The files of Harbor boats go on")).length, 2);
+});
+
+test("the maker is told too", async () => {
+  const p = keeper("going", "Mika"), bot = await p.make();
+  await bot.tick();
+  assert.ok(p.texts().some((t) => t.startsWith("The files of Harbor boats go on")));
+});
+
+test("joining from the chat keeps the files up first, and a no there sends nothing", async () => {
+  const p = keeper("start"), bot = await p.make(), was = (await p.files.until((await readPost(p.contract, BOATS)).file))!.at;
+  await bot.tick();
+  await bot.onText(ROOM, "boats");
+  await bot.onText(ROOM, "yes");
+  assert.equal(p.kept(), 1);
+  assert.ok((await p.files.until((await readPost(p.contract, BOATS)).file))!.at > was);
+  assert.equal((await readPost(p.contract, BOATS)).count, 15);
+  const no = keeper("start", "Noor", async () => { throw new ChainError({ code: "declined" }); }), b = await no.make();
+  await b.tick();
+  await b.onText(ROOM, "boats");
+  await b.onText(ROOM, "yes");
+  assert.equal(no.last()?.text, "You said no, so nothing was sent.");
+  assert.equal((await readPost(no.contract, BOATS)).count, 14);
+  const full = keeper("start", "Noor", async () => { throw new ChainError({ code: "not-allowed" }); }), f = await full.make();
+  await f.tick();
+  await f.onText(ROOM, "boats");
+  await f.onText(ROOM, "yes");
+  assert.match(full.last()!.text, /couldn’t be kept up longer, so download them today\.$/);
+  assert.equal((await readPost(full.contract, BOATS)).count, 15);
+});
+
+test("the phone is told ahead, and told again when the day moves", async () => {
+  const p = keeper("later"), bot = await p.make();
+  await bot.tick();
+  assert.equal(p.later.length, 0); // not on the first look
+  await bot.tick();
+  await bot.tick();
+  const n = p.later.filter((x) => x.text.includes("Harbor boats"));
+  assert.equal(n.length, 1);
+  assert.ok(n[0]!.at > p.contract.clock);
+  p.contract.advance(3 * DAY);
+  p.files.store((await readPost(p.contract, BOATS)).file);
+  await bot.tick();
+  assert.equal(p.back.length, 1);
+  assert.equal(p.later.filter((x) => x.text.includes("Harbor boats")).length, 2);
 });

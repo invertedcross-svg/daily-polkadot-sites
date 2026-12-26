@@ -16,6 +16,8 @@ export interface Ask {
   call(): Call;
   /** What has to be true first, like the files being there. Its failure is said, and nothing is sent. */
   first?(): Promise<unknown>;
+  /** What the person's yes sets off before the call, with a yes of its own in the app. If it fails, the call isn't sent. */
+  before?(): Promise<unknown>;
   /** A name everyone will see. */
   name?: { value: string; keep(v: string): void };
   /** Takes nothing from the person, so their tap on the page was the yes. */
@@ -36,6 +38,7 @@ export class Sheet {
   private foot = el("div", { "aria-live": "polite" });
   private held = 0;
   private stop: Failure | null = null;
+  private ahead = false;
 
   constructor(tx: Tx) {
     this.tx = tx;
@@ -78,10 +81,19 @@ export class Sheet {
     const { ask } = this;
     if (!ask) return;
     if (ask.name) await this.tx.check(ask.call()); // the name may have changed
+    if (ask.before) {
+      if (this.ahead || this.tx.state.get().phase !== "review") return;
+      this.ahead = true;
+      this.draw();
+      try { await ask.before(); } catch (e) { this.stop = toChainError(e).failure; }
+      this.ahead = false;
+      this.draw();
+      if (this.stop) return;
+    }
     await this.tx.confirm();
   }
   /** The person puts it away. Not while something is out: the app can’t take that back. */
-  away(): void { if (this.ask && !underway(this.tx.state.get())) this.onClose(); }
+  away(): void { if (this.ask && !this.ahead && !underway(this.tx.state.get())) this.onClose(); }
   shut(): void {
     this.ask = null;
     this.tx.reset();
@@ -103,6 +115,7 @@ export class Sheet {
     const no = el("button", { type: "button", class: "no", "data-key": "no", onclick: () => this.away() }, "Not now");
     const yes = (text: string, tap: (() => void) | null) => el("button", { type: "button", class: ask.grave ? "go grave" : "go", "data-key": "yes", disabled: tap === null, onclick: tap ?? undefined }, text);
     if (this.stop) put(this.foot, el("p", { role: "alert" }, trouble(this.stop)), yes("Try again", () => { this.stop = null; this.draw(); void this.check(); }), no);
+    else if (this.ahead) put(this.foot, yes("Say yes in the app: the files", null), el("span", { class: "no", "aria-hidden": "true" }));
     else if (t.phase === "failed") {
       const again = canRetry(t);
       put(this.foot, el("p", { role: "alert" }, trouble(t.failure, t.sent)), yes(again && t.failure.code !== "cash-short" ? "Try again" : "Check again", () => { if (again) { this.tx.reset(); void this.check(); } else this.away(); }), no);

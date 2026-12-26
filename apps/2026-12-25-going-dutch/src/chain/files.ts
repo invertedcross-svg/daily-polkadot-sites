@@ -1,18 +1,23 @@
 // The parcels on Paseo's Bulletin chain, named by the fingerprint that the contract keeps. Bulletin
-// keeps a file for about two weeks, and anyone may put the same file back: the fingerprint is the
-// same. The adapter is the one Fifty Across uses.
+// keeps a file for two weeks after it was last stored, and anyone may store the same one again: the
+// fingerprint stays the same, and the two weeks start over. The chain says itself when that was.
+// The adapter is the one Fifty Across uses, with until() added.
 
-import { keccak256 } from "viem";
-import { ChainError, detailOf } from "./errors.ts";
+import { ChainError, detailOf, submitFailure } from "./errors.ts";
 import { insideHost, timeout } from "./host.ts";
-import type { Files, Hex } from "./ports.ts";
+import type { Files, Hex, Till } from "./ports.ts";
 
 type Sdk = typeof import("@parity/product-sdk-cloud-storage");
 type Client = Awaited<ReturnType<Sdk["CloudStorageClient"]["create"]>>;
 const sdk = (): Promise<Sdk> => import("@parity/product-sdk-cloud-storage");
 
-/** Bulletin's own time limit for a file, in seconds. */
-export const KEPT_FOR = 14 * 86_400;
+/** Seconds a block, on Bulletin. The probe of 26 Dec 2026 measured 6 over a thousand blocks. */
+const BLOCK = 6;
+/** The part of the chain's storage that until() reads. */
+interface Shelf {
+  TransactionStorage: { TransactionByContentHash: { getValue(key: string): Promise<readonly [number, number] | undefined> }; RetentionPeriod: { getValue(): Promise<number> } };
+  System: { Number: { getValue(): Promise<number> } };
+}
 
 export class BulletinFiles implements Files {
   private client: Promise<Client> | null = null;
@@ -46,7 +51,7 @@ export class BulletinFiles implements Files {
     }
     const sent = await timeout(client.store(bytes).send().then((r) => ({ cid: r.cid?.toString() ?? "", why: "no content ID" }), (e: unknown) => ({ cid: "", why: detailOf(e) })), 120_000, null);
     if (!sent) throw new ChainError({ code: "unconfirmed" }, "unknown");
-    if (!sent.cid) throw new ChainError({ code: "submit", detail: sent.why });
+    if (!sent.cid) throw submitFailure(sent.why, false);
     return (await sdk()).cidToPreimageKey(sent.cid).toLowerCase() as Hex;
   }
 
@@ -57,6 +62,16 @@ export class BulletinFiles implements Files {
     const r = await timeout(client.fetchBytes((await sdk()).hashToCid(digest), { lookupTimeoutMs: 45_000 }), 50_000, null);
     return r?.ok && (await hasDigest(r.value, digest)) ? r.value : null;
   }
+
+  /** The block a file was last stored in, plus the time the chain keeps it. */
+  async until(digest: Hex): Promise<Till | null> {
+    const q = (await this.ready()).api.query as unknown as Shelf;
+    const read = Promise.all([q.TransactionStorage.TransactionByContentHash.getValue(digest), q.TransactionStorage.RetentionPeriod.getValue(), q.System.Number.getValue()]);
+    const r = await timeout(read.catch(() => null), 15_000, null);
+    if (!r) throw new ChainError({ code: "timeout", during: "files" });
+    const [spot, keeps, head] = r;
+    return spot ? { at: Math.floor(Date.now() / 1000) + (spot[0] + keeps - head) * BLOCK, stored: spot[0] } : null;
+  }
 }
 
 /** Whoever served the bytes, they must hash to the fingerprint they were asked for by. */
@@ -66,23 +81,4 @@ export async function hasDigest(bytes: Uint8Array, digest: Hex): Promise<boolean
     const want = parseCid(hashToCid(digest));
     return (await calculateCid(bytes, want.code, want.multihash.code)).equals(want);
   } catch { return false; }
-}
-
-/** Files in memory, for the sample and the tests. */
-export class FakeFiles implements Files {
-  delay = 0;
-  /** False acts as if nothing can be reached. */
-  works = true;
-  private kept = new Map<Hex, Uint8Array>();
-
-  /** Puts a file there before the story starts. */
-  seed(bytes: Uint8Array): Hex { const d = keccak256(bytes); this.kept.set(d, bytes); return d; }
-  /** Bulletin lets a file go after two weeks. */
-  drop(digest: Hex) { this.kept.delete(digest); }
-  async put(bytes: Uint8Array): Promise<Hex> { await this.reach(); return this.seed(bytes); }
-  async get(digest: Hex): Promise<Uint8Array | null> { await this.reach(); return this.kept.get(digest) ?? null; }
-  private async reach() {
-    if (this.delay) await new Promise((r) => setTimeout(r, this.delay));
-    if (!this.works) throw new ChainError({ code: "timeout", during: "files" });
-  }
 }

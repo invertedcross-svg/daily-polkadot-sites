@@ -37,6 +37,7 @@ export class PostPage {
         el("h1", {}, "Post a set"),
         el("div", { class: "picks" }, pick("p-files", "Choose the files", { multiple: true }, (l) => void this.take(l)), pick("p-pic", "Choose a picture", { accept: "image/*" }, (l) => void this.look(l[0]))),
         this.box,
+        el("p", {}, "They stay up two weeks, and longer as people join. Anyone who gets them may use them in anything."),
         field("title", "Name", "Harbor boats", 48), field("what", "What’s in it", "24 boats for 3D games", 90), field("by", "Your name", "Mika", 24),
         field("cost", "What it cost you", "$42", 9, "decimal"), field("bill", "AI tools you paid for", "3D credits $28, coding agent $14", 200),
         el("div", { class: "step", role: "group", "aria-label": "People who cover it" }, el("span", {}, "Paid back by"), el("button", { type: "button", "aria-label": "Fewer", "data-key": "fewer", onclick: step(-1) }, "\u2212"), this.count, el("button", { type: "button", "aria-label": "More", "data-key": "more", onclick: step(1) }, "+"))),
@@ -64,7 +65,7 @@ export class PostPage {
     put(this.shows, plan ? el("p", { class: "big" }, share(plan.ask)) : el("h2", {}, `The first ${many(this.people, "person", "people")} pay you back`), el("p", {}, plan ? `from each of the first ${plan.first}, straight to you. Then the share falls for everyone, and at ${FREE} it’s free.` : `Then the share falls for everyone, and at ${FREE} it’s free.`));
     const busy = at.at === "sealing" || at.at === "file" || at.at === "listing";
     put(this.foot,
-      at.at === "failed" ? el("p", { role: "alert" }, trouble(at.failure, at.sent)) : busy ? el("p", {}, "The files stay for about two weeks. Keep yours.") : el("p", {}, why ?? "Everyone can see the picture, the file names and your name. People may use the files in anything, so post only what’s yours to give."),
+      at.at === "failed" ? el("p", { role: "alert" }, trouble(at.failure, at.sent)) : busy ? el("p", {}, "Keep your own copy too.") : el("p", {}, why ?? "Everyone can see the picture, the file names and your name. Post only what’s yours to give."),
       el("button", { type: "button", class: "go", "data-key": "act", disabled: busy || why !== null, onclick: () => void this.send() }, busy ? SAY[at.at] : "Post it"));
   }
   private async take(list: File[]): Promise<void> {

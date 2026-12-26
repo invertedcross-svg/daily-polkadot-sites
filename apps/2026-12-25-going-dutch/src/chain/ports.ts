@@ -106,4 +106,8 @@ export interface Files {
   put(bytes: Uint8Array): Promise<Hex>;
   /** The bytes with that fingerprint, checked, or null when nobody keeps them any more. */
   get(digest: Hex): Promise<Uint8Array | null>;
+  /** When the network lets the bytes go, or null when it doesn't have them. */
+  until(digest: Hex): Promise<Till | null>;
 }
+/** `at`: unix seconds, give or take a few. `stored`: stays the same until someone stores the bytes again. */
+export interface Till { at: number; stored: number }

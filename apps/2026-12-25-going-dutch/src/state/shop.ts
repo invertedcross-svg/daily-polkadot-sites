@@ -4,6 +4,7 @@
 import { closeCall, collectCall, doubtCall, joinCall, joinedBy, madeBy, postCall, readKey, readPeople, readPost, readShelf, readStanding, roomOf, type Signal } from "../chain/dutch.ts";
 import { ChainError, toChainError, type Failure } from "../chain/errors.ts";
 import type { Call, Contract, Files, Hex, Live } from "../chain/ports.ts";
+import { isDue, keptTill } from "../domain/keep.ts";
 import { MAX_PARCEL, readFront, seal, unseal, type File_, type Front } from "../domain/parcel.ts";
 import { back, type Person, type Post, type Standing } from "../domain/split.ts";
 import { createStore } from "./store.ts";
@@ -26,6 +27,9 @@ export interface Seen {
   standing: Record<number, Standing>;
   people: Record<number, Person[]>;
   parcels: Record<number, Parcel>;
+  /** When the network lets each set's files go. */
+  until: Record<number, number>;
+  now: number;
   /** Numbers no set has. */
   missing: number[];
 }
@@ -49,7 +53,7 @@ export interface Ports {
 const LOOKING: Parcel = { file: "looking", front: null, size: 0 };
 
 export class Shop {
-  readonly state = createStore<Seen>({ net: "looking", list: [], me: null, standing: {}, people: {}, parcels: {}, missing: [] });
+  readonly state = createStore<Seen>({ net: "looking", list: [], me: null, standing: {}, people: {}, parcels: {}, until: {}, now: 0, missing: [] });
   readonly posting = createStore<Posting>({ at: "idle" });
   readonly sample: boolean;
   private p: Ports;
@@ -83,7 +87,7 @@ export class Shop {
       const standing = me ? Object.fromEntries(await Promise.all(joined.map(async (id) => [id, await readStanding(c, id, me)] as const))) : {};
       const people = this.watched ? { [this.watched]: await readPeople(c, this.watched).catch(() => []) } : {};
       if (mine !== this.turn) return;
-      this.state.set((s) => ({ ...s, net: "ready", list, me, standing, people: { ...s.people, ...people } }));
+      this.state.set((s) => ({ ...s, net: "ready", list, me, standing, now: c.now(), people: { ...s.people, ...people } }));
       void this.pictures();
     } catch (e) { if (mine === this.turn) this.state.set({ net: "offline", why: toChainError(e).failure }); }
   }
@@ -98,6 +102,7 @@ export class Shop {
   }
   private set(id: number, parcel: Parcel) { this.state.set((s) => ({ ...s, parcels: { ...s.parcels, [id]: parcel } })); }
   private async bring(p: Post): Promise<void> {
+    void this.when(p.id);
     const quick = this.p.front?.(p.file);
     if (quick) { this.set(p.id, { file: "here", ...quick }); return; }
     this.set(p.id, LOOKING);
@@ -120,7 +125,7 @@ export class Shop {
     this.leave = this.p.live.subscribe(roomOf(id), () => { void this.look(); });
     try {
       const c = await this.p.reader(), [p, people] = await Promise.all([readPost(c, id), readPeople(c, id)]);
-      this.state.set((s) => ({ ...s, net: "ready", list: [...s.list.filter((x) => x.id !== id), p].sort((a, b) => b.id - a.id), people: { ...s.people, [id]: people } }));
+      this.state.set((s) => ({ ...s, net: "ready", now: c.now(), list: [...s.list.filter((x) => x.id !== id), p].sort((a, b) => b.id - a.id), people: { ...s.people, [id]: people } }));
       void this.pictures();
     } catch (e) {
       const f = toChainError(e).failure;
@@ -155,11 +160,28 @@ export class Shop {
     this.bytes.set(id, b);
     return b;
   }
-  /** Puts the same file back, so it stays two more weeks. Anyone who has it can. */
+  /** Asks the network again when it lets a set's files go. */
+  private async when(id: number): Promise<void> {
+    const p = this.find(id), t = p && (await this.p.files.until(p.file).catch(() => null));
+    if (t) this.state.set((s) => ({ ...s, until: { ...s.until, [id]: t.at } }));
+  }
+  /** Stores the same file again, so it stays two weeks from now. Anyone who has it can. */
   async renew(id: number): Promise<void> {
     const b = await this.fetch(id);
-    await this.p.signer();
+    const c = await this.p.signer();
     await this.p.files.put(b);
+    this.state.set((s) => ({ ...s, until: { ...s.until, [id]: keptTill(c.now()) } }));
+  }
+  /** Whether joining this set stores its files again. Yes when nobody knows how long they have. */
+  due(id: number): boolean { const { until, now } = this.state.get(), t = until[id]; return t === undefined || isDue(t, now); }
+  /** What everyone who joins does before paying. The answer is false when the files couldn't be stored: they are there today, so that stops nobody. Saying no does. */
+  async keepUp(id: number): Promise<boolean> {
+    if (!this.due(id)) return true;
+    try { await this.renew(id); return true; } catch (e) {
+      const { failure } = toChainError(e);
+      if (failure.code === "declined" || failure.code === "no-account") throw e;
+      return false;
+    }
   }
   /** The zip inside, for someone who may have the key. */
   async files(id: number): Promise<Uint8Array<ArrayBuffer>> {
@@ -186,7 +208,7 @@ export class Shop {
       await this.look();
       const event = landed.events?.find((e) => e.name === "Posted");
       const id = event ? Number(event.args.id) : this.state.get().list.find((x) => x.file === file)?.id ?? null;
-      if (id !== null) this.bytes.set(id, bytes);
+      if (id !== null) { this.bytes.set(id, bytes); void this.when(id); }
       at({ at: "idle" });
       return id;
     } catch (e) { const f = toChainError(e); at({ at: "failed", failure: f.failure, sent: f.sent }); return null; }

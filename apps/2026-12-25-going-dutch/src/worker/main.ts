@@ -8,10 +8,11 @@
 
 import { getChatManager } from "@parity/product-sdk-host";
 import { ADDRESS } from "../chain/contract.ts";
+import { ChainError } from "../chain/errors.ts";
 import { BulletinFiles } from "../chain/files.ts";
-import { connect, hostInfo, notify, openLink, openStore, timeout } from "../chain/host.ts";
+import { cancelNotification, connect, hostInfo, notify, openLink, openStore, timeout } from "../chain/host.ts";
 import { PaseoContract } from "../chain/paseo.ts";
-import type { Hex } from "../chain/ports.ts";
+import type { Hex, Till } from "../chain/ports.ts";
 import { SWITCHES } from "../chain/switches.ts";
 import { APP_URL } from "../site.ts";
 import { Bot } from "./bot.ts";
@@ -52,7 +53,8 @@ async function main() {
   if (!chat) return; // not inside the app
   const log = new Log();
   const store = await openStore(true);
-  const files = new BulletinFiles(() => null);
+  let session: Awaited<ReturnType<typeof connect>> | null = null;
+  const files = new BulletinFiles(() => session?.signing()?.signer ?? null), kept = new Map<Hex, { until: Till | null; asked: number }>();
   const wishes = async (): Promise<Wish[]> => {
     const w = await store.get<unknown>("wishes");
     return Array.isArray(w) ? w.filter((x): x is Wish => typeof (x as Wish | null)?.word === "string" && typeof (x as Wish).after === "number") : [];
@@ -61,6 +63,20 @@ async function main() {
     wishes,
     wish: async (w) => { await store.set("wishes", [...(await wishes()).filter((x) => x.word !== w.word), w].slice(-10)); },
     name: async () => { const n = await store.get<unknown>("name"); return typeof n === "string" ? n : ""; },
+    // A look runs every 15 seconds and a file's day hardly moves, so the chain is asked every ten minutes.
+    until: async (file) => {
+      const known = kept.get(file);
+      if (known && Date.now() - known.asked < 600_000) return known.until;
+      const until = await files.until(file).catch(() => known?.until ?? null);
+      kept.set(file, { until, asked: Date.now() });
+      return until;
+    },
+    keep: async (file) => {
+      const bytes = await files.get(file);
+      if (!bytes) throw new ChainError({ code: "timeout", during: "files" });
+      await files.put(bytes);
+      kept.delete(file);
+    },
     has: async (file) => (await timeout(files.get(file), 25_000, null)) !== null,
   });
 
@@ -107,7 +123,7 @@ async function main() {
     await store.set("build", __BUILD__);
   }
 
-  const session = await connect();
+  session = await connect();
   let contract: PaseoContract | null = null;
   const theContract = async () => {
     contract ??= await PaseoContract.open();
@@ -126,7 +142,8 @@ async function main() {
     canSign: () => !!session?.signing(),
     openPage: () => openLink(APP_URL),
     registerRoom: (source, name) => registerRoom(chat, log, source, name),
-    notify: (text) => (home ? notify(text) : Promise.resolve(null)),
+    notify: (text, at) => (home ? notify(text, APP_URL, at) : Promise.resolve(null)),
+    unnotify: cancelNotification,
   });
   await bot.start(home && HOME.acts ? { source: HOME.source, id: home } : undefined);
   const info = await hostInfo();

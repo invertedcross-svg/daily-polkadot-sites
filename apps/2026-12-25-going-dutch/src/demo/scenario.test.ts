@@ -37,7 +37,7 @@ test("the story is the one in PRODUCT.md", async () => {
 });
 
 test("each sample set is a real parcel, and its key opens it", async () => {
-  const { contract } = openStage(sample, "start", 0), files = new SampleFiles();
+  const { contract } = openStage(sample, "start", 0), files = new SampleFiles(contract);
   for (const p of contract.peek().posts) {
     const slug = p.title.toLowerCase().replace(/ /g, "-"), bytes = new Uint8Array(readFileSync(new URL(`../../public/sets/${slug}.parcel`, import.meta.url)));
     assert.equal(`0x${createHash("sha256").update(bytes).digest("hex")}`, p.file);
@@ -66,4 +66,14 @@ test("the hash names a stage", () => {
   // the bare address: the sample in a plain browser, the person's own data in the Polkadot app
   assert.deepEqual([stageFor("", "browser"), stageFor("#", "browser"), stageFor("", "app")], ["start", "start", null]);
   assert.deepEqual([stageFor("#demo=refused", "app"), stageFor("#set=1", "browser")], ["refused", null]);
+});
+
+test("whoever joins keeps the files up two more weeks, and nobody else has to", async () => {
+  const DAY = 86_400, { contract } = openStage(sample, "start", 0), files = new SampleFiles(contract), p = await readPost(contract, BOATS), left = async () => ((await files.until(p.file))!.at - contract.clock) / DAY;
+  assert.ok((await left()) > 11 && (await left()) < 13);
+  contract.run(joinCall(p, "Noor"));
+  assert.equal(await left(), 14);
+  for (const x of contract.peek().posts) assert.ok((await files.until(x.file))!.at > contract.clock, x.title);
+  const later = openStage(sample, "going", 0).contract, days = ((await new SampleFiles(later).until(p.file))!.at - later.clock) / DAY;
+  assert.ok(days > 1 && days < 3);
 });

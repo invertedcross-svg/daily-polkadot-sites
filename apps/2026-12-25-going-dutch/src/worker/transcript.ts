@@ -2,8 +2,9 @@
 // Run: npm run chat-sample -- <file>
 import { joinCall, readPost } from "../chain/dutch.ts";
 import { localStore } from "../chain/host.ts";
-import { BOATS, MARKET, PEOPLE, sample, type Name } from "../demo/sample.ts";
+import { BOATS, MARKET, PEOPLE, sample, SampleFiles, type Name } from "../demo/sample.ts";
 import { openStage } from "../demo/scenario.ts";
+import { day } from "../ui/lines.ts";
 import { Bot } from "./bot.ts";
 import { Log } from "./log.ts";
 import { HOME, makeScript, type Wish } from "./script.ts";
@@ -13,14 +14,14 @@ const { contract } = openStage(sample, "start", 0);
 let shown = "";
 function phone(who: Name) {
   const wishes: Wish[] = [];
-  const script = makeScript({ has: async () => true, name: async () => who, wishes: async () => wishes, wish: async (w) => { wishes.push(w); } });
+  const files = new SampleFiles(contract), script = makeScript({ until: (f) => files.until(f), keep: async (f) => { files.store(f); }, has: async () => true, name: async () => who, wishes: async () => wishes, wish: async (w) => { wishes.push(w); } });
   const at = () => { if (shown !== who) { shown = who; lines.push("", `[${who}’s phone, room “${HOME.name}”]`); } };
   const bot = new Bot({
     script, store: localStore(null), log: new Log(), memoryKey: `chat-${who}`,
     contract: async () => contract.as(PEOPLE[who]), canSign: () => true, registerRoom: async () => "room",
     openPage: async () => { lines.push("  (the page opens)"); },
     post: async (_room, text, options) => { at(); lines.push(`${HOME.name}: ${text}`); if (options.length) lines.push(`  buttons: ${options.map((o) => o.title).join(" | ")}`); },
-    notify: async (text) => { lines.push(`  (notification: ${text})`); },
+    notify: async (text, at) => { lines.push(at ? `  (set for ${day(at)}, in case the app is shut: ${text})` : `  (notification: ${text})`); return 1; }, unnotify: async () => undefined,
   });
   return {
     look: () => bot.tick(),
@@ -44,6 +45,10 @@ async function play(): Promise<void> {
   await noor.press("take", "Collect 46¢");
   await joins("Noor", MARKET);
   await ivo.look();
+  lines.push("", "(Two weeks pass and nobody else joins.)");
+  contract.advance(12 * 86_400);
+  await noor.look();
+  await noor.press(`keep-${BOATS}`, "Keep Harbor boats up");
 }
 
 await play();

@@ -5,7 +5,8 @@
 import { ChainError } from "../chain/errors.ts";
 import { collectCall, doubtCall, joinCall, postCall, rules, type Room, type Signal } from "../chain/dutch.ts";
 import type { FakeContract } from "../chain/fake.ts";
-import type { Files, Hex } from "../chain/ports.ts";
+import type { Files, Hex, Till } from "../chain/ports.ts";
+import { isDue, keptTill } from "../domain/keep.ts";
 import { UNIT } from "../domain/cash.ts";
 import type { Front } from "../domain/parcel.ts";
 import type { Post } from "../domain/split.ts";
@@ -61,13 +62,15 @@ function later(c: Tale): Tale {
   join(story(c), BOATS, ["Noor"], 60);
   return to(join(c, BOATS, ["Ines", "Karl", "Mara"], 16 * 3600), TONIGHT + 3 * DAY - 9 * 3600);
 }
+/** Nobody else joined, so on January 7 the boats have two days left. */
+const going = (c: Tale): Tale => to(later(c), TONIGHT + 13 * DAY);
 /** Noor posts her own set on Tuesday, and three people join it. */
 function pines(c: Tale): Tale {
   puts(to(later(c), TONIGHT + 4 * DAY), MADE.pines);
   return join(c, PINES, ["Ivo", "Lena", "Mika"], 5 * 3600);
 }
 
-export const STAGES = ["start", "refused", "short", "offline", "gone", "market", "walls", "later", "doubted", "mine", "maker", "quiet", "empty", "lost"] as const;
+export const STAGES = ["start", "refused", "short", "offline", "gone", "going", "market", "walls", "later", "doubted", "mine", "maker", "quiet", "empty", "lost"] as const;
 export type Stage = (typeof STAGES)[number];
 
 export const sample: Scenario<Room, Signal, Stage> = {
@@ -84,6 +87,7 @@ export const sample: Scenario<Room, Signal, Stage> = {
     offline: { as: PEOPLE.Noor, play: story },
     /** Nobody keeps the boats' file any more. */
     gone: { as: PEOPLE.Noor, play: story },
+    going: { as: PEOPLE.Noor, play: going },
     /** A set that is not covered yet. */
     market: { as: PEOPLE.Noor, play: story },
     /** One that got to 50 cents. */
@@ -109,6 +113,8 @@ export const openIn = (s: Stage): number | null => (s === "empty" ? null : s ===
 export class SampleFiles implements Files {
   gone: string | null = null;
   works = true;
+  private tale: Tale;
+  constructor(tale: Tale) { this.tale = tale; }
   private put_ = new Map<string, Uint8Array>();
   private slug(digest: string): Slug | null { return (Object.keys(SETS) as Slug[]).find((s) => SETS[s].file === digest) ?? null; }
   /** The open part of a set, known before its parcel is here, so the picture shows at once. */
@@ -117,10 +123,24 @@ export class SampleFiles implements Files {
     if (!s || digest === this.gone || !this.works) return null;
     return { front: { picture: `./sets/${s}.webp`, files: SETS[s].files.map(([name, size]) => ({ name: String(name), size: Number(size) })) }, size: SETS[s].size, tile: `./sets/${s}-tile.webp` };
   }
+  /** Stored again: two weeks from now. */
+  store(digest: string): void { this.again.set(digest, this.tale.clock); }
   async put(bytes: Uint8Array): Promise<Hex> {
     const d: Hex = `0x${Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", Uint8Array.from(bytes))), (x) => x.toString(16).padStart(2, "0")).join("")}`;
     this.put_.set(d, bytes);
+    this.store(d);
     return d;
+  }
+  /** Files stored again without anyone joining. Teo did it on December 16, for his free walls. */
+  private again = new Map<string, number>([[SETS["stone-walls"].file, TONIGHT - 9 * DAY]]);
+  /** As on the network: two weeks from the post, and from each person who joined when it was due. */
+  async until(digest: Hex): Promise<Till | null> {
+    const p = this.tale.peek().posts.find((x) => x.file === digest);
+    if (!p || digest === this.gone) return null;
+    let t = keptTill(p.at);
+    for (const x of [...p.people].sort((a, b) => a.at - b.at)) if (isDue(t, x.at)) t = keptTill(x.at);
+    t = Math.max(t, keptTill(this.again.get(digest) ?? 0));
+    return { at: t, stored: t };
   }
   async get(digest: Hex): Promise<Uint8Array | null> {
     if (!this.works) throw new ChainError({ code: "timeout", during: "files" });
