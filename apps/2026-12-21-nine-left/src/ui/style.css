@@ -148,20 +148,24 @@ input::placeholder { color: inherit; opacity: .6; }
 /* ---- wide: the two sides stand beside each other */
 @media (min-width: 60rem) {
   .side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(24rem, 34.4%); height: 100svh; min-height: 44rem; }
-  .top { align-items: flex-start; min-height: 7.75rem; padding-top: 2.25rem; font-size: var(--lead); }
+  /* On paseo.li the host's own bar floats over the top middle of a wide window. */
+  [data-place="app"] { --host: 2rem; }
+  .top { align-items: flex-start; min-height: calc(7.75rem + var(--host, 0rem)); padding-top: calc(2.25rem + var(--host, 0rem)); font-size: var(--lead); }
   .theirs { padding-inline: 2.5rem; }
   .student > .mine .bar { margin-top: auto; }
   .student > .mine > .door { z-index: 1; margin-top: auto; }
   .count { line-height: 1; }
   .under { font-size: var(--act); font-weight: 600; justify-content: flex-start; }
-  .scene { position: absolute; inset: 19.25rem 0 var(--bar); margin: 0; min-height: 0; }
+  .scene { position: absolute; inset: calc(19.25rem + var(--host, 0rem)) 0 var(--bar); margin: 0; min-height: 0; }
   .flock > div { --spread: 1.7; }
   .way .scene { bottom: calc(var(--bar) + 8rem); }
   .way .paste { z-index: 1; margin-top: auto; max-width: 26rem; }
   .way .bar { z-index: 1; position: relative; margin-top: 0 !important; }
   .way.wait .bar { margin-top: auto !important; }
   .way.wait .scene { bottom: var(--bar); }
-  .theirs { padding-top: 2.25rem !important; }
+  .theirs { padding-top: calc(2.25rem + var(--host, 0rem)) !important; }
+  .teacher > .theirs, .dates > .theirs { padding-top: 0 !important; }
+  .dates > .mine { padding-top: calc(var(--host, 0rem) * 1.5); }
   .student .theirs { padding-bottom: 1.5rem; }
   .pair { font-size: var(--lead); }
   .room { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); flex: 1; height: auto; max-height: 34rem; gap: 1rem 0; margin: 1rem 0; }
@@ -177,7 +181,7 @@ input::placeholder { color: inherit; opacity: .6; }
   .teacher > .mine { justify-content: flex-end; padding-bottom: 1.5rem; }
   .teacher > .mine .bar { order: 3; margin-top: 2rem; }
   .teacher > .mine .foot { order: 4; margin-top: 0; }
-  .teacher > .mine h2 { order: -2; margin: 2.25rem 0 auto; font-size: 4.25rem; line-height: 1; letter-spacing: -.03em; }
+  .teacher > .mine h2 { order: -2; margin: calc(2.25rem + var(--host, 0rem)) 0 auto; font-size: 4.25rem; line-height: 1; letter-spacing: -.03em; }
   .people { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .dates > .mine, .setup > .mine { overflow: auto; }
   .dates > .mine .bar { margin-top: 1rem; }
