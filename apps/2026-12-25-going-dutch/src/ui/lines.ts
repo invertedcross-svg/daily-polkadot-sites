@@ -23,6 +23,8 @@ export const kinds = (names: string[]): string => {
   const all = [...n].sort((a, b) => b[1] - a[1]);
   return all.length > 2 ? `${all[0]![1]} ${all[0]![0]}, ${names.length - all[0]![1]} more` : all.map(([k, c]) => `${c} ${k}`).join(", ");
 };
+/** "Dec 13". */
+export const day = (at: number): string => new Date(at * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 export const size = (bytes: number): string => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
 /** What a row of the board says at its end: what the next person pays. */
 export const priceOf = (p: Post): string => (isFree(p) ? "Free" : share(next(p)));

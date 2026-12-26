@@ -33,7 +33,7 @@ details p + p { margin-top: .5rem; }
 .note h2 { font-size: var(--title); letter-spacing: -.02em; line-height: 1.15; }
 .note .name { padding: 0; margin: .75rem 0 1.25rem; }
 .note .name p { margin: .5rem 0 0; font-weight: 400; }
-.end-note { padding: 1rem var(--edge) 0; opacity: .8; }
+.end-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; padding: 1rem var(--edge) 0; opacity: .8; }
 .end-note:empty { display: none; }
 
 /* ---- a row of the board */

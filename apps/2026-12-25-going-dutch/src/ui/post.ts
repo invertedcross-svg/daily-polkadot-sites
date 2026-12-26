@@ -64,7 +64,7 @@ export class PostPage {
     put(this.shows, plan ? el("p", { class: "big" }, share(plan.ask)) : el("h2", {}, `The first ${many(this.people, "person", "people")} pay you back`), el("p", {}, plan ? `from each of the first ${plan.first}, straight to you. Then the share falls for everyone, and at ${FREE} it’s free.` : `Then the share falls for everyone, and at ${FREE} it’s free.`));
     const busy = at.at === "sealing" || at.at === "file" || at.at === "listing";
     put(this.foot,
-      at.at === "failed" ? el("p", { role: "alert" }, trouble(at.failure, at.sent)) : busy ? el("p", {}, "The files stay for about two weeks. Keep yours.") : el("p", {}, why ?? "Everyone can see the picture, the file names and your name. Only post what you may give away."),
+      at.at === "failed" ? el("p", { role: "alert" }, trouble(at.failure, at.sent)) : busy ? el("p", {}, "The files stay for about two weeks. Keep yours.") : el("p", {}, why ?? "Everyone can see the picture, the file names and your name. People may use the files in anything, so post only what’s yours to give."),
       el("button", { type: "button", class: "go", "data-key": "act", disabled: busy || why !== null, onclick: () => void this.send() }, busy ? SAY[at.at] : "Post it"));
   }
   private async take(list: File[]): Promise<void> {
