@@ -133,8 +133,7 @@ input::placeholder { color: inherit; opacity: .6; }
 
 .dates > .theirs { flex: 1; padding-bottom: 1rem; }
 .dates > .theirs > p { margin-top: .5rem; }
-.setup > .theirs { flex: 1; padding-top: 1rem; padding-bottom: 1.5rem; }
-.setup > .theirs { justify-content: center; }
+.setup > .theirs { flex: 1; justify-content: center; padding-top: 1rem; padding-bottom: 1.5rem; }
 .price { margin: .25rem 0 .75rem -.03em; }
 .big { font-size: var(--lead); font-weight: 600; }
 .way .theirs h2 { margin-bottom: .25rem; }
@@ -178,6 +177,7 @@ input::placeholder { color: inherit; opacity: .6; }
   .dates > .mine, .setup > .mine { overflow: auto; }
   .dates > .mine .bar { margin-top: 1rem; }
   .dates { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .setup .count { font-family: var(--display); font-weight: 400; font-size: var(--count); }
+  .price { font-size: 4.25rem; }
+  .people .mark { height: clamp(7rem, 19svh, 12rem); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
