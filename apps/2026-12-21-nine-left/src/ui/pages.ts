@@ -15,8 +15,9 @@ const flock = (n: number, ghosts: number): HTMLElement => { const f = new Flock(
 
 export function homePage(to: { teacher(id: number): void; setup(): void; sample(): void; birds(): void }, broken: boolean): HTMLElement {
   const wrong = el("p", { class: "hint", role: "status" });
-  const input = el("input", { id: "link", placeholder: "Paste their link", autocomplete: "off", onkeydown: (e) => { if ((e as KeyboardEvent).key === "Enter") go(); } });
+  const input = el("input", { id: "link", placeholder: "Paste their link", autocomplete: "off", oninput: () => { act.disabled = teacherFrom(input.value) === null; }, onkeydown: (e) => { if ((e as KeyboardEvent).key === "Enter") go(); } });
   const go = () => { const id = teacherFrom(input.value); if (id !== null) to.teacher(id); else { wrong.textContent = "Paste the link your teacher sent you."; input.focus(); } };
+  const act = el("button", { type: "button", class: "bar", "data-key": "act", disabled: true, onclick: go }, el("b", {}, "Open"), el("span", {}, "their page"));
   return el("main", { class: "side student way" },
     el("div", { class: "mine" },
       el("header", { class: "top" }, el("p", {}, "Nine Left")),
@@ -24,7 +25,7 @@ export function homePage(to: { teacher(id: number): void; setup(): void; sample(
       el("div", { class: "under" }, el("p", {}, broken ? "Nobody teaches at that link. Ask for it again." : "Pay for ten classes. Your teacher gets each one when you’re there.")),
       flock(0, 10),
       el("div", { class: "field paste" }, el("label", { for: "link" }, "Your teacher"), input, wrong),
-      el("button", { type: "button", class: "bar", "data-key": "act", onclick: go }, el("b", {}, "Open"), el("span", {}, "their page"))),
+      act),
     el("section", { class: "theirs" },
       el("h2", {}, "Do you teach?"),
       el("p", {}, "Sell classes ahead. Each one is paid out when your student walks in."),
@@ -41,6 +42,6 @@ export function waitPage(text: string, again: (() => void) | null): HTMLElement 
 }
 
 export function birdsPage(back: () => void): HTMLElement {
-  return el("main", { class: "side birds" }, el("div", { class: "mine" }, el("header", { class: "top" }, el("button", { type: "button", "data-key": "back", onclick: back }, "Back")), el("h1", {}, "The birds"), flock(3, 0)),
+  return el("main", { class: "side birds" }, el("div", { class: "mine" }, el("header", { class: "top" }, el("button", { type: "button", "data-key": "back", onclick: back }, "Back")), el("h1", {}, "The birds"), flock(4, 0)),
     el("section", { class: "theirs" }, el("ul", { class: "credits" }, Object.values(birds).map(({ credit }) => el("li", { "data-content": true }, el("a", { href: credit.page, target: "_blank", rel: "noreferrer" }, credit.title)))), el("p", {}, "Three old etchings from the Wellcome Collection in London. They’re in the public domain, so anyone may use them.")));
 }

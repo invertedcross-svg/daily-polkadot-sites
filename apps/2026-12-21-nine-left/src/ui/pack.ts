@@ -2,7 +2,7 @@
 // earned below it, each as tall as its share.
 
 import { ends, left, nextPart, paid, quietAt, quote, still, type Pack, type Teacher } from "../domain/pack.ts";
-import { date, day, longDate, word } from "../domain/words.ts";
+import { date, longDate, word } from "../domain/words.ts";
 import type { Desk } from "./desk.ts";
 import { el, put } from "./el.ts";
 import { usd } from "./lines.ts";
@@ -36,11 +36,11 @@ export class PackPage {
         el("h1", { class: "count" }, usd(yours)),
         el("p", { class: "under" }, open ? `still yours, for ${left(p) === 1 ? "one class" : `${word(left(p)).toLowerCase()} classes`}` : p.state === "back" ? "came back to you" : "left: you took them all"),
         open ? birds(left(p), "ink") : null,
-        open ? el("dl", {}, fact("Good until", longDate(t.zone, ends(p, t))), q.full ? null : [fact(`If ${t.name} stops`, `All of it back, also when there’s no class by ${date(t.zone, quietAt(p, t))}`), p.taken ? fact("If you leave", `${usd(q.back)} back. A class you took counts at ${usd(p.single)}`) : null]) : null,
-        open ? el("button", { type: "button", class: "bar", "data-key": "act", onclick: () => this.ways.ask(takeBack(t, p, this.desk.now(), () => this.desk.moved())) }, el("b", {}, `Get ${usd(q.back)} back`), null) : null),
+        open ? el("dl", {}, fact("Good until", longDate(t.zone, ends(p, t))), q.full ? null : [fact(`If ${t.name} stops`, `All ${usd(yours)} back`), fact(`No class by ${date(t.zone, quietAt(p, t))}`, `All ${usd(yours)} back`), p.taken ? fact("If you leave", `${usd(q.back)} back. A class you took counts at ${usd(p.single)}`) : null]) : null,
+        open ? el("button", { type: "button", class: "bar", "data-key": "act", onclick: () => this.ways.ask(takeBack(t, p, this.desk.now(), () => this.desk.moved())) }, el("b", {}, `Take ${usd(q.back)} back`), null) : null),
       el("section", { class: "theirs" },
         el("h2", {}, `${usd(open ? paid(p) : p.price - p.back)} went to ${t.name}`),
-        this.went?.length ? el("ul", { class: "list", "data-content": true }, this.went.map((v) => el("li", {}, el("span", {}, day(t.zone, v.at)), el("span", {}, usd(p.price / BigInt(p.count)))))) : el("p", {}, p.taken === 0 ? `The first ${usd(open ? nextPart(p) : 0n)} goes when you say you’re here.` : "")));
+        this.went?.length ? el("ul", { class: "list", "data-content": true }, this.went.map((v) => el("li", {}, el("span", {}, date(t.zone, v.at)), el("span", {}, usd(p.price / BigInt(p.count)))))) : el("p", {}, p.taken === 0 ? `The first ${usd(open ? nextPart(p) : 0n)} goes when you say you’re here.` : "")));
   }
 }
 const fact = (k: string, v: string): HTMLElement => el("div", {}, el("dt", {}, k), el("dd", {}, v));

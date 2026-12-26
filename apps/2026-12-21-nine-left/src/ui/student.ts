@@ -90,11 +90,11 @@ export class Student {
       name: { value: this.name.value, keep: (v) => { this.name.value = v; } },
       rows: [
         ["You pay", `${usd(price)}, in test money`],
-        ["Where it waits", `Not with ${t.name}`],
+        ["Who holds it", `Polkadot, not ${t.name}`],
         ["If classes stop", "What’s left comes back"],
-        ["If you leave", `You get back all but ${usd(single)} a class taken`],
-        ["Good for", "20 weeks or more"],
-        ["Everyone can see", PUBLIC],
+        ["If you leave", `${usd(price)}, less ${usd(single)} a class`],
+        ["Good for", "20 weeks"],
+        ["Public", PUBLIC],
       ],
       yes: `Pay ${usd(price)}`,
       call: () => buyCall(t, this.name.value),
@@ -107,7 +107,7 @@ export class Student {
     this.ways.ask({
       title: `One class, ${when(t.zone, c.start, this.now)}`,
       name: { value: this.name.value, keep: (v) => { this.name.value = v; } },
-      rows: [[`${t.name} gets`, `${usd(t.terms.single)} now, in test money`], ["After this", "You’re in"], ["Undo", "No"], ["Everyone can see", PUBLIC]],
+      rows: [[`${t.name} gets`, `${usd(t.terms.single)} now, in test money`], ["After this", "You’re in"], ["Undo", "No"], ["Public", PUBLIC]],
       yes: `Pay ${usd(t.terms.single)}`,
       call: () => walkInCall(c.id, this.name.value, t.terms.single),
       done: async () => { await this.desk.keepName(this.name.value); await this.desk.moved(); },
@@ -123,7 +123,7 @@ export class Student {
   private door(t: Teacher, c: Class | null, p: Pack | null): Bar {
     const mine = this.open(p) ? p : null;
     if (mine && (quote(mine, t, this.now).full || quote(mine, t, this.now).why === "ended")) return { act: `Take ${usd(quote(mine, t, this.now).back)} back`, tap: () => this.back() };
-    if (p?.state === "back" && !c) return { act: "Paid back", to: usd(p.back), is: "done" };
+    if (p?.state === "back" && !c) return { act: "Paid back", is: "done" };
     if (t.stoppedAt) return { act: "Stopped", to: `${t.name} teaches no more`, is: "off" };
     if (this.isIn()) return { act: "You’re in", to: c ? `until ${time(t.zone, until(c))}` : "", is: "done" };
     if (!mine && !c) return { act: `Buy ${word(t.terms.count).toLowerCase()}`, to: "once there’s a date", is: "off" };
@@ -137,13 +137,14 @@ export class Student {
 
   /** The line under the count: whose the money is, or why it can come back. */
   private still(t: Teacher, p: Pack | null): string {
-    if (p?.state === "back" && !this.desk.state.get().next) return `${usd(p.back)} came back to you.`;
+    if (p?.state === "back" && !this.desk.state.get().next) return `${usd(p.back)} came back to you`;
     if (!this.open(p)) return `${word(t.terms.count)} classes. ${t.name} is paid for each one when you’re there.`;
     const q = quote(p, t, this.now);
     if (q.why === "stopped") return `${usd(q.back)} still yours. ${t.name} has stopped.`;
-    if (q.why === "quiet") return `${usd(q.back)}, all still yours. No class since ${date(t.zone, Math.max(t.lastTaught, p.boughtAt))}.`;
+    const what = `${left(p) === 1 ? "class" : "classes"} with ${t.name}, ${usd(still(p))} unspent`;
+    if (q.why === "quiet") return what;
     if (q.why === "ended") return `The 20 weeks are over. ${usd(q.back)} is yours.`;
-    return `${usd(still(p))}, yours until you come`;
+    return what;
   }
 
   update(): void {
@@ -151,9 +152,9 @@ export class Student {
     this.el.dataset.trouble = bad ? "yes" : "";
     if (!t) return;
     const now = this.now, mine = this.open(p) ? p : null, n = mine ? left(mine) : 0;
-    put(this.top, el("p", {}, said(mine ? `Your ${t.what.toLowerCase()} with ${t.name}` : `${t.what} with ${t.name}`)), el("p", {}, said(c ? `${when(t.zone, c.start, now)}, ${time(t.zone, c.start)}` : t.awayTo > now ? `back ${date(t.zone, t.awayTo)}` : "no date set")));
+    put(this.top, el("p", {}, said(`${t.what} ${mine ? "at" : `with ${t.name},`} ${t.place}`)), el("p", {}, said(c ? `${when(t.zone, c.start, now)}, ${time(t.zone, c.start)}` : t.awayTo > now ? `back ${date(t.zone, t.awayTo)}` : "no date set")));
     this.count.textContent = mine ? leftWords(n) : p?.state === "used" || (p && !c) ? "None left" : each(t.terms);
-    put(this.under, el("p", {}, this.still(t, p)), mine || p?.state === "back" ? null : el("p", {}, said(t.place)));
+    put(this.under, el("p", {}, this.still(t, p)));
     // the bird leaves only when this pack paid for a class just now
     const paidNow = this.was !== null && mine !== null && this.was.pack === mine.id && mine.taken === this.was.taken + 1;
     this.was = mine ? { pack: mine.id, taken: mine.taken } : null;
@@ -174,15 +175,15 @@ export class Student {
     const room = c ? c.mats - here - coming.length : 0, last = Math.max(t.lastTaught, 0);
     put(this.head,
       el("p", {}, t.awayFrom <= this.now && t.awayTo > this.now ? `${t.name} is away` : !c ? (last ? "Last class" : "No class yet") : here || coming.length ? [here ? `${here} here` : "", coming.length ? `${coming.length} coming` : ""].filter(Boolean).join(", ") : "Nobody yet"),
-      el("p", {}, t.awayFrom <= this.now && t.awayTo > this.now ? `back ${date(t.zone, t.awayTo)}` : !c ? (last ? day(t.zone, last) : "") : room > 0 ? `room for ${room}` : "full"));
-    this.room.show(here, coming.length, c?.mats ?? t.open, slides);
+      el("p", {}, t.awayFrom <= this.now && t.awayTo > this.now ? "" : !c ? (last ? day(t.zone, last) : "") : room > 0 ? `room for ${room}` : ""));
+    this.room.show(here, coming.length, c?.mats ?? 0, slides);
     const me = this.desk.me(), said = coming.find((x) => x.who === me), inside = this.isIn(), pack = this.desk.state.get().pack;
     const near = c !== null && c.start - this.now < 12 * 3600 && here < c.mats && !inside && this.open(pack);
     if (!near) this.asking = false;
     put(this.late,
       bad ? el("p", { role: "alert" }, bad)
-      : this.asking ? [el("p", {}, `Tell ${t.name}:`), ...[["On time", 0], ["5 min late", 5], ["10 min late", 10], ["15 min late", 15]].map(([text, late]) => el("button", { type: "button", onclick: () => this.tell(late as number) }, text as string))]
-      : inside ? el("p", {}, "Next time, text “here” to Nine Left in Chats.")
+      : this.asking ? [el("p", {}, `Tell ${t.name} you’re late by`), ...[["5 min", 5], ["10 min", 10], ["15 min", 15]].map(([text, late]) => el("button", { type: "button", onclick: () => this.tell(late as number) }, text as string))]
+      : inside ? el("p", {}, "Next time, text “here” in Chats.")
       : this.bought && pack?.taken === 0 && !said ? el("p", { role: "status" }, `Paid. ${t.name} gets ${usd(nextPart(pack))} each time you come.`)
       : said && near ? el("p", { role: "status" }, said.late ? `${t.name} knows: ${said.late} minutes late.` : `${t.name} knows you’re coming.`)
       : this.told === -1 ? el("p", { role: "alert" }, "That didn’t reach them. Try again.") : null);
@@ -206,11 +207,11 @@ export class Student {
 export function takeBack(t: Teacher, p: Pack, now: number, done: () => Promise<void>): Ask {
   const q = quote(p, t, now);
   return {
-    title: q.full ? `Take ${usd(q.back)} back` : `Leave ${t.name}’s classes?`,
+    title: q.full ? `Take ${usd(q.back)} back?` : `Leave ${t.name}’s classes?`,
     rows: [
-      ["Comes back to you", usd(q.back)],
-      q.full ? ["Why all of it", q.why === "stopped" ? `${t.name} has stopped` : `No class since ${day(t.zone, Math.max(t.lastTaught, p.boughtAt))}`]
-        : [`${t.name} gets`, q.toTeacher === 0n ? "Nothing more" : `${usd(q.toTeacher)} more: ${p.taken === 1 ? "the class you took counts" : `the ${p.taken} you took count`} at ${usd(p.single)}`],
+      ["Back to you", usd(q.back)],
+      q.full ? ["Why all of it", q.why === "stopped" ? `${t.name} has stopped` : `No class since ${date(t.zone, Math.max(t.lastTaught, p.boughtAt))}`]
+        : [`${t.name} keeps`, p.taken === 0 ? "Nothing" : `${usd(p.price - q.back)} for the ${p.taken === 1 ? "class" : `${p.taken} classes`} you took`],
       ["After this", "Your pack ends"],
     ],
     yes: `Take ${usd(q.back)}`,

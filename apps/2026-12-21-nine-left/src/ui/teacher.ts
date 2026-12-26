@@ -36,12 +36,12 @@ export class TeacherSide {
     put(this.top, el("p", {}, said(`${t.what} at ${t.place}`)), el("p", {}, said(c ? `${when(t.zone, c.start, now)}, ${time(t.zone, c.start)}` : "no date set")));
     this.count.textContent = t.stoppedAt ? "Stopped" : !c ? "No date" : on ? `${c.came} here` : `${coming.length} coming`;
     put(this.under, el("p", {}, t.stoppedAt ? "Your students can take back what’s left." : !c ? "Add your next classes, so people can come." : on ? `${usd(c.paid)} ${when(t.zone, c.start, now) === "tonight" ? "tonight" : "for this class"}` : `The door opens at ${time(t.zone, c.start - DOOR)}`),
-      c ? el("p", {}, `${`room for ${c.mats - c.came}`}`) : null);
+      c ? el("p", {}, `${`room for ${Math.max(0, c.mats - c.came - coming.length)}`}`) : null);
     const free = c ? Math.max(0, c.mats - guests.length - coming.length) : 0;
     this.people.classList.toggle("many", (c?.mats ?? 0) > 20);
     put(this.people,
       guests.map((g, i) => mat("in", i, g.name)),
-      coming.map((g, i) => mat("coming", guests.length + i, g.name, g.late ? `${g.late} min late` : "on the way")),
+      coming.map((g, i) => mat("coming", guests.length + i, g.name, g.late ? `${g.late} min late` : "coming")),
       Array.from({ length: Math.min(free, 24) }, (_, i) => mat("free", guests.length + coming.length + i)));
     const link = (key: string, text: string, tap: () => void) => el("button", { type: "button", "data-key": key, onclick: tap }, text);
     put(this.aside,
@@ -122,22 +122,22 @@ export class DatesPage {
   }
   private draw(t: Teacher): void {
     const tabs = el("div", { class: "tabs" }, ([["Add classes", false], ["Time away", true]] as const).map(([text, away]) => el("button", { type: "button", "data-key": away ? "away" : "add", "aria-pressed": String(this.away === away), onclick: () => { this.away = away; this.draw(t); } }, text)));
-    const bar = el("div", {}), note = el("p", { class: "hint" });
-    const hit = (a: number, b: number) => { const n = this.desk.state.get().classes.filter((c) => !c.off && c.start >= a && c.start < b).length; return n ? ` Call off ${n === 1 ? "one class" : `${n} classes`} above too.` : ""; };
+    const bar = el("div", { class: "bar-box" }), note = el("p", { class: "hint" });
+    const hit = (a: number, b: number) => { const n = this.desk.state.get().classes.filter((c) => !c.off && c.start >= a && c.start < b).length; return n ? ` Call off your ${n === 1 ? "class" : `${n} classes`} in it yourself.` : ""; };
     const refresh = () => {
       if (this.away) {
         const [a, b] = this.span(t), gap = t.awayTo > 0 && t.awayFrom <= this.desk.now() && a < t.awayTo + AWAY_GAP;
         note.textContent = gap ? `Next time away can start ${date(t.zone, t.awayTo + AWAY_GAP)}.` : `${capital(date(t.zone, a))} to ${date(t.zone, b - DAY)}, and every pack lasts ${many(this.nights, "day")} longer.${hit(a, b)}`;
-        put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: gap, onclick: () => this.goAway(t) }, el("b", {}, "Go away"), el("span", {}, many(this.nights, "day"))));
+        put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: gap, onclick: () => this.goAway(t) }, el("b", {}, "Go away")));
       } else {
         const list = this.starts(t);
         const away = t.awayTo > this.desk.now() && list.length > 0 && t.awayFrom < list.at(-1)! ? weekly([...this.days], (d) => wall(t.zone, this.desk.now(), d, this.at), this.weeks, this.desk.now(), { awayFrom: 0, awayTo: 0 }).filter((s) => s >= t.awayFrom && s < t.awayTo) : [];
-        note.textContent = list.length ? `${day(t.zone, list[0]!)} to ${day(t.zone, list.at(-1)!)}${away.length ? `, not ${away.length < 3 ? away.map((s) => date(t.zone, s)).join(" or ") : `${away.length} days`} while you’re away` : ""}` : this.days.size ? "Those are on your list already." : "Pick your days.";
-        put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: list.length === 0, onclick: () => this.add(t) }, el("b", {}, list.length ? `Add ${many(list.length, "class", "classes")}` : "Add classes")));
+        note.textContent = list.length ? `${capital(date(t.zone, list[0]!))} to ${date(t.zone, list.at(-1)!)}${away.length ? `, not ${away.length < 3 ? away.map((s) => date(t.zone, s)).join(" or ") : `${away.length} days`} while you’re away` : ""}` : this.days.size ? "Those are on your list already." : "Pick your days";
+        put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: list.length === 0, onclick: () => this.add(t) }, el("b", {}, list.length ? `Add ${many(list.length, "class", "classes")}` : "Add")));
       }
     };
     this.form.replaceChildren(tabs, ...(this.away ? [
-      step("from", "Starts", () => date(t.zone, this.span(t)[0]), (by) => { this.from = clamp(this.from + by, 1, 120); }, refresh),
+      step("from", "From", () => date(t.zone, this.span(t)[0]), (by) => { this.from = clamp(this.from + by, 1, 120); }, refresh),
       step("nights", "Lasts", () => many(this.nights, "day"), (by) => { this.nights = clamp(this.nights + by, 1, 35); }, refresh),
     ] : [
       el("div", { class: "week", role: "group", "aria-label": "Days" }, DAYS.map(([letter, full, n]) => el("button", {
@@ -176,19 +176,19 @@ export class SetupPage {
   constructor(desk: Desk, ways: Ways, t: Teacher | null, name: string, back: () => void, opened: () => void) {
     const x = { name: t?.name ?? name, what: t?.what ?? "", place: t?.place ?? "", count: t?.terms.count ?? 10, mats: t?.terms.mats ?? 12, price: t ? usd(t.terms.price) : "$150", single: t ? usd(t.terms.single) : "$20" };
     const terms = () => ({ count: x.count, mats: x.mats, price: parseCash(x.price) ?? 0n, single: parseCash(x.single) ?? 0n });
-    const show = el("section", { class: "theirs", "aria-label": "What students see" }), bar = el("div", {}), wrong = el("p", { class: "hint", role: "status" });
+    const show = el("section", { class: "theirs", "aria-label": "What students see" }), bar = el("div", { class: "bar-box" }), wrong = el("p", { class: "hint", role: "status" });
     const filled = () => !!(x.name.trim() && x.what.trim() && x.place.trim());
     const refresh = () => {
       const m = terms(), bad = badTerms(m);
       put(show, el("p", {}, "Students see"), el("p", { class: "big" }, said(`${x.what.trim() || "Your class"} with ${x.name.trim() || "you"}`)), el("p", { class: "count price" }, bad ? "$" : each(m)), el("p", {}, bad ? "" : `${word(m.count)} classes for ${usd(m.price)}`));
-      wrong.textContent = bad ? `One class costs ${m.price > 0n ? `${usd((m.price + BigInt(m.count) - 1n) / BigInt(m.count))} or more` : "at least its share of the pack"}.` : "";
-      put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: bad || !filled(), onclick: go }, el("b", {}, t ? "Set prices" : "Open my page"), el("span", {}, t ? "for new packs" : filled() ? "free" : "fill in the top three")));
+      wrong.textContent = bad ? `One class costs ${m.price > 0n ? `${usd((m.price + BigInt(m.count) - 1n) / BigInt(m.count))} or more` : "at least its share of the pack"}.` : filled() ? "" : "Say what you teach, and where.";
+      put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: bad || !filled(), onclick: go }, el("b", {}, t ? "Set prices" : "Open my page"), t ? el("span", {}, "for new packs") : null));
     };
     const go = () => ways.ask(t
       ? { title: "New prices", rows: [], yes: "Set them", quick: true, call: () => termsCall(terms()), done: async () => { await desk.moved(); back(); } }
       : {
         title: "Open your page",
-        rows: [["Students pay", "Ahead, and the money waits on Polkadot"], ["You get", "Each class’s share when they say they’re here"], ["If you teach nobody for 3 weeks", "They can take the rest back"], ["Everyone can see", "Your name, place, dates and who came"]],
+        rows: [["Students pay", "Ahead, and the money waits on Polkadot"], ["You get", "Each class’s share when they say they’re here"], ["If you teach nobody for 3 weeks", "They can take the rest back"], ["Public", "Your name, place, dates and who came"]],
         yes: "Open it", call: () => startCall({ name: x.name.trim(), what: x.what.trim(), place: x.place.trim(), zone: Intl.DateTimeFormat().resolvedOptions().timeZone }, terms()), done: opened,
       });
     const field = (key: "name" | "what" | "place" | "price" | "single", label: string, hint: string, max: number, money = false) => el("div", { class: money ? "field money" : "field" },
@@ -204,6 +204,6 @@ export class SetupPage {
     refresh();
   }
   private stop(desk: Desk, ways: Ways, t: Teacher, back: () => void): void {
-    ways.ask({ title: "Stop teaching here?", rows: [["Students take back", t.aside === 0n ? "Nothing: no packs are open" : `${usd(t.aside)}, all that’s set aside`], ["You keep", `${usd(t.earned)}, already yours`], ["Undo", "No. You can open a new page later"]], yes: "Stop", call: () => stopCall(), done: async () => { await desk.moved(); back(); } });
+    ways.ask({ title: "Stop teaching here?", rows: [["Back to students", t.aside === 0n ? "Nothing: no packs are open" : `${usd(t.aside)}, all that’s set aside`], ["You keep", `${usd(t.earned)}, already yours`], ["Undo", "No. You can open a new page later"]], yes: "Stop", call: () => stopCall(), done: async () => { await desk.moved(); back(); } });
   }
 }

@@ -23,8 +23,8 @@ const STANDS: readonly { turn: number; kind: Kind; x: number; foot: number; tall
   { turn: 6, kind: "flamingo", x: 10, foot: -8, tall: 204 },
   { turn: 3, kind: "flamingo", x: 207, foot: -8, tall: 236, flip: true },
   { turn: 7, kind: "heron", x: 24, foot: -2, tall: 246 },
-  { turn: 8, kind: "heron", x: 240, foot: 2, tall: 214, flip: true },
-  { turn: 9, kind: "crane", x: 98, foot: 6, tall: 284 },
+  { turn: 8, kind: "heron", x: 240, foot: 0, tall: 214, flip: true },
+  { turn: 9, kind: "crane", x: 98, foot: 0, tall: 284 },
 ];
 
 export class Flock {
