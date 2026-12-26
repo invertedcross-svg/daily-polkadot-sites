@@ -1,0 +1,95 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 0,
+  "note": 3
+ },
+ "home": "start",
+ "sizes": [
+  17,
+  22,
+  30,
+  84
+ ],
+ "families": [
+  "ui-rounded",
+  "Plein"
+ ],
+ "loaded": [
+  "Plein|400|normal",
+  "Plein|700|normal"
+ ],
+ "excuses": [],
+ "skipped": [],
+ "findings": [
+  {
+   "rule": "loud-face",
+   "state": "all-rows",
+   "where": "all-rows",
+   "measured": "ui-rounded on 6 blocks in the first screen",
+   "limit": "3",
+   "over": 2,
+   "states": [
+    "all-rows",
+    "declined",
+    "free",
+    "join-sheet",
+    "short",
+    "close-sheet",
+    "files-gone",
+    "link-broken",
+    "not-covered-sheet",
+    "joined",
+    "later",
+    "maker",
+    "post",
+    "start",
+    "take-back",
+    "what-it-cost",
+    "whats-inside"
+   ],
+   "hits": 17,
+   "level": "note"
+  },
+  {
+   "rule": "loud-heading",
+   "state": "close-sheet desktop",
+   "where": "close-sheet desktop h2",
+   "selector": "h2",
+   "text": "End Pines?",
+   "measured": "size, weight, face, color",
+   "limit": "under 4 differences",
+   "over": 1,
+   "states": [
+    "close-sheet desktop",
+    "close-sheet",
+    "declined desktop",
+    "declined",
+    "join-sheet desktop",
+    "join-sheet",
+    "not-covered-sheet desktop",
+    "not-covered-sheet",
+    "short desktop",
+    "short"
+   ],
+   "hits": 10,
+   "level": "note"
+  },
+  {
+   "rule": "loud-heading",
+   "state": "post desktop",
+   "where": "post desktop h1",
+   "selector": "h1",
+   "text": "Post a set",
+   "measured": "size, weight, face, color",
+   "limit": "under 4 differences",
+   "over": 1,
+   "states": [
+    "post desktop"
+   ],
+   "hits": 1,
+   "level": "note"
+  }
+ ]
+}

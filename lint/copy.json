@@ -1,0 +1,379 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 0,
+  "note": 0
+ },
+ "home": "start",
+ "screens": [
+  {
+   "screen": "all-rows",
+   "words": 25,
+   "dataWords": 9,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "close-sheet (dialog)",
+   "words": 24,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "declined (dialog)",
+   "words": 54,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "doubted",
+   "words": 74,
+   "dataWords": 24,
+   "first": null,
+   "pages": 1.5,
+   "longBlocks": 2
+  },
+  {
+   "screen": "empty",
+   "words": 29,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "files-gone",
+   "words": 49,
+   "dataWords": 27,
+   "first": null,
+   "pages": 1.2,
+   "longBlocks": 1
+  },
+  {
+   "screen": "free",
+   "words": 48,
+   "dataWords": 38,
+   "first": null,
+   "pages": 1.4,
+   "longBlocks": 0
+  },
+  {
+   "screen": "join-sheet (dialog)",
+   "words": 46,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "joined",
+   "words": 58,
+   "dataWords": 28,
+   "first": null,
+   "pages": 1.5,
+   "longBlocks": 0
+  },
+  {
+   "screen": "later",
+   "words": 59,
+   "dataWords": 31,
+   "first": null,
+   "pages": 1.5,
+   "longBlocks": 0
+  },
+  {
+   "screen": "link-broken",
+   "words": 31,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "maker",
+   "words": 51,
+   "dataWords": 27,
+   "first": null,
+   "pages": 1.4,
+   "longBlocks": 0
+  },
+  {
+   "screen": "mine",
+   "words": 60,
+   "dataWords": 18,
+   "first": null,
+   "pages": 1.4,
+   "longBlocks": 0
+  },
+  {
+   "screen": "not-covered",
+   "words": 56,
+   "dataWords": 24,
+   "first": null,
+   "pages": 1.4,
+   "longBlocks": 0
+  },
+  {
+   "screen": "not-covered-sheet (dialog)",
+   "words": 46,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "offline",
+   "words": 21,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "post",
+   "words": 51,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "short (dialog)",
+   "words": 58,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 3
+  },
+  {
+   "screen": "start",
+   "words": 52,
+   "dataWords": 27,
+   "first": 30,
+   "pages": 1.4,
+   "longBlocks": 0
+  },
+  {
+   "screen": "take-back",
+   "words": 57,
+   "dataWords": 31,
+   "first": null,
+   "pages": 1.5,
+   "longBlocks": 0
+  },
+  {
+   "screen": "what-it-cost",
+   "words": 78,
+   "dataWords": 31,
+   "first": null,
+   "pages": 1.6,
+   "longBlocks": 2
+  },
+  {
+   "screen": "whats-inside",
+   "words": 69,
+   "dataWords": 52,
+   "first": null,
+   "pages": 1.8,
+   "longBlocks": 1
+  }
+ ],
+ "readingGrade": 1.2,
+ "interface": {
+  "chain": 13,
+  "ui": 778,
+  "chat": 139
+ },
+ "docs": {
+  "README.md": 280,
+  "PRODUCT.md": 1016
+ },
+ "longestStrings": [
+  {
+   "text": "from each of the first {…}, straight to you. Then the share falls for everyone, and at {…} it’s free.",
+   "words": 18,
+   "file": "src/ui/post.ts",
+   "line": 64,
+   "area": "ui"
+  },
+  {
+   "text": "Everyone can see the picture, the file names and your name. Only post what you may give away.",
+   "words": 18,
+   "file": "src/ui/post.ts",
+   "line": 67,
+   "area": "ui"
+  },
+  {
+   "text": "Once it’s down to {…} each, anyone can have it. Whoever paid more gets the difference back.",
+   "words": 16,
+   "file": "src/ui/board.ts",
+   "line": 225,
+   "area": "ui"
+  },
+  {
+   "text": "If the files aren’t what the picture shows, say so. Everyone will see how many did.",
+   "words": 16,
+   "file": "src/ui/board.ts",
+   "line": 226,
+   "area": "ui"
+  },
+  {
+   "text": "In things you sell or give away. Just don’t sell the files by themselves.",
+   "words": 14,
+   "file": "src/ui/board.ts",
+   "line": 223,
+   "area": "ui"
+  },
+  {
+   "text": "Post it, and the people who use it pay your AI bill together.",
+   "words": 13,
+   "file": "src/ui/board.ts",
+   "line": 53,
+   "area": "ui"
+  },
+  {
+   "text": "Files last about two weeks here. Whoever has them can post them again.",
+   "words": 13,
+   "file": "src/ui/board.ts",
+   "line": 148,
+   "area": "ui"
+  },
+  {
+   "text": "They have the files, and say these aren’t what the picture shows.",
+   "words": 12,
+   "file": "src/ui/board.ts",
+   "line": 226,
+   "area": "ui"
+  },
+  {
+   "text": "No answer yet. It may still go through, so look again first.",
+   "words": 12,
+   "file": "src/ui/lines.ts",
+   "line": 44,
+   "area": "ui"
+  },
+  {
+   "text": "The app isn’t allowed to send this. Allow it and try again.",
+   "words": 12,
+   "file": "src/ui/lines.ts",
+   "line": 48,
+   "area": "ui"
+  },
+  {
+   "text": "Your account can’t cover the fee yet. Try again in a minute.",
+   "words": 12,
+   "file": "src/ui/lines.ts",
+   "line": 53,
+   "area": "ui"
+  },
+  {
+   "text": "Your account, what you paid and this name, real or not",
+   "words": 11,
+   "file": "src/ui/board.ts",
+   "line": 244,
+   "area": "ui"
+  },
+  {
+   "text": "The files can’t be reached, so nothing was paid. Try again.",
+   "words": 11,
+   "file": "src/ui/lines.ts",
+   "line": 50,
+   "area": "ui"
+  },
+  {
+   "text": "You have {…}, so you’re {…} short. Add it in the app first.",
+   "words": 11,
+   "file": "src/ui/lines.ts",
+   "line": 52,
+   "area": "ui"
+  },
+  {
+   "text": "There’s no set at that link. Here are the others.",
+   "words": 10,
+   "file": "src/ui/board.ts",
+   "line": 52,
+   "area": "ui"
+  },
+  {
+   "text": "Careful: {…} of the {…} in say it isn’t what was shown.",
+   "words": 10,
+   "file": "src/ui/board.ts",
+   "line": 149,
+   "area": "ui"
+  },
+  {
+   "text": "Nobody yet. Send the link to someone who’d use it.",
+   "words": 10,
+   "file": "src/ui/board.ts",
+   "line": 194,
+   "area": "ui"
+  },
+  {
+   "text": "Your own figure. You never get more than this back.",
+   "words": 10,
+   "file": "src/ui/board.ts",
+   "line": 224,
+   "area": "ui"
+  },
+  {
+   "text": "It’s already on its way. Look again in a minute.",
+   "words": 10,
+   "file": "src/ui/lines.ts",
+   "line": 56,
+   "area": "ui"
+  },
+  {
+   "text": "Then the share falls for everyone, and at {…} it’s free.",
+   "words": 10,
+   "file": "src/ui/post.ts",
+   "line": 64,
+   "area": "ui"
+  },
+  {
+   "text": "{…} of the first {…} are in. You’re paid until then.",
+   "words": 9,
+   "file": "src/ui/board.ts",
+   "line": 151,
+   "area": "ui"
+  },
+  {
+   "text": "{…}’s own figure. Nobody ever pays {…} more than this.",
+   "words": 9,
+   "file": "src/ui/board.ts",
+   "line": 224,
+   "area": "ui"
+  },
+  {
+   "text": "One of the lines is empty or too long.",
+   "words": 9,
+   "file": "src/ui/lines.ts",
+   "line": 26,
+   "area": "ui"
+  },
+  {
+   "text": "This one is free now. No need to pay.",
+   "words": 9,
+   "file": "src/ui/lines.ts",
+   "line": 35,
+   "area": "ui"
+  },
+  {
+   "text": "Add a picture, so people see what they get.",
+   "words": 9,
+   "file": "src/ui/post.ts",
+   "line": 54,
+   "area": "ui"
+  }
+ ],
+ "excuses": [],
+ "skipped": [
+  "design-words: no DESIGN.md."
+ ],
+ "findings": []
+}
