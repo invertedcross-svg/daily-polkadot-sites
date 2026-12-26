@@ -16,6 +16,13 @@ export function usd(units: bigint, round: "up" | "down" = "up"): string {
 /** Always with its cents, so a column of shares lines up. */
 export const share = (units: bigint): string => { const c = (units + CENT - 1n) / CENT; return `$${(c / 100n).toString()}.${(c % 100n).toString().padStart(2, "0")}`; };
 export const many = (n: number, one: string, more = `${one}s`): string => `${n} ${n === 1 ? one : more}`;
+/** What is in a set, as "24 .glb, 1 .txt". */
+export const kinds = (names: string[]): string => {
+  const n = new Map<string, number>();
+  for (const x of names) { const k = /\.[a-z0-9]+$/i.exec(x)?.[0].toLowerCase() ?? "other"; n.set(k, (n.get(k) ?? 0) + 1); }
+  const all = [...n].sort((a, b) => b[1] - a[1]);
+  return all.length > 2 ? `${all[0]![1]} ${all[0]![0]}, ${names.length - all[0]![1]} more` : all.map(([k, c]) => `${c} ${k}`).join(", ");
+};
 export const size = (bytes: number): string => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
 /** What a row of the board says at its end: what the next person pays. */
 export const priceOf = (p: Post): string => (isFree(p) ? "Free" : share(next(p)));

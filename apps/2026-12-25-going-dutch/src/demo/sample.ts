@@ -30,7 +30,7 @@ interface Made { slug: Slug; by: Name; title: string; what: string; bill: string
 const MADE = {
   walls: { slug: "stone-walls", by: "Teo", title: "Stone walls", what: "16 pieces of 3D wall", bill: "3D credits $12", ask: UNIT, first: 12 },
   signs: { slug: "road-signs", by: "Sanna", title: "Road signs", what: "12 road signs in 3D", bill: "Coding agent $8", ask: 2n * UNIT, first: 4 },
-  boats: { slug: "harbor-boats", by: "Mika", title: "Harbor boats", what: "24 matching 3D boats", bill: "3D credits $28, coding agent $14", ask: 3n * UNIT, first: 14 },
+  boats: { slug: "harbor-boats", by: "Mika", title: "Harbor boats", what: "24 boats for 3D games", bill: "3D credits $28, coding agent $14", ask: 3n * UNIT, first: 14 },
   market: { slug: "night-market", by: "Ivo", title: "Night market", what: "9 stalls and 9 props in 3D", bill: "3D credits $41, coding agent $19", ask: 3n * UNIT, first: 20 },
   pines: { slug: "pines", by: "Noor", title: "Pines", what: "30 pine trees in 3D", bill: "3D credits $22, coding agent $8", ask: 1_500_000n, first: 20 },
 } satisfies Record<string, Made>;

@@ -8,3 +8,4 @@
 2026-12-26 finish pass: 50 rows. One left edge on a phone, one on a wide screen, and the offline state now really is offline.
 2026-12-26 product review, round 1: rework, app 3. The chat answered with a link instead of the set. It now looks whether the files are there, says what it costs and who gets it, and joins after a yes. The pay sheet says who does the splitting and that files last two weeks, and whoever is in can keep them up for two more.
 2026-12-26 design critic, round 1: rework, motion 3 and finish 3. When you pay, your name arrives and "+20¢" runs along the other fourteen while their share counts down from $3.00 to $2.80. A set people doubt says so above an outlined button. Row pictures sit on their own dark tiles.
+2026-12-26 first screen, round 2: 22 of 30, rework. What the files are for now stands under the name and in the button, what the others get back sits beside the sum, and the names take one row until you are in.

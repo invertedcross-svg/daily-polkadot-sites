@@ -49,7 +49,7 @@ The sample opens on Friday, December 25, 2026, at 7:40 pm in London, on Noor's p
 - **Friday, 7:40 pm:** Noor joins as the fifteenth for $2.80. The other 14 get 20 cents each.
 - **Saturday:** Three more join. The share is $2.34, and 46 cents have come back to Noor.
 - **Tuesday, December 29:** Noor posts her own "Pines", 30 trees that cost $30.
-- **Also on the shelf:** Ivo's "Night market" ($60, 9 of 20 in), Sanna's "Road signs" ($8), and Teo's "Stone walls", which 24 people have made free.
+- **Also on the shelf:** Ivo's "Night market" ($60, 9 in), Sanna's "Road signs" ($8), and Teo's "Stone walls", which 24 people have made free.
 
 ## Scope
 
