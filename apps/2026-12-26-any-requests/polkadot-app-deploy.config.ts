@@ -6,7 +6,7 @@ export default {
   description: "Put money on a song at a piano bar. The pianist is paid when it's played. If it isn't, you get it back.",
   icon: { path: "./icon.png", format: "png" },
   executables: [
-    { kind: "app", path: "./dist", appVersion: [1, 0, 4] },
-    { kind: "worker", path: "./dist-worker", appVersion: [1, 0, 4], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
+    { kind: "app", path: "./dist", appVersion: [1, 0, 5] },
+    { kind: "worker", path: "./dist-worker", appVersion: [1, 0, 5], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
   ],
 };
