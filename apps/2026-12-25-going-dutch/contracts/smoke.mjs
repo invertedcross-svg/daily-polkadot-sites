@@ -14,7 +14,8 @@ export default async function smoke({ read, send, deployer, assetAt, assetBalanc
   const one = (n) => viem.toHex(n, { size: 32 });
   await send("post", [{ title: "Smoke test", by: "Bob", what: "Nothing much", bill: "Test $1", ask: DOLLAR, first: 1, file: one(1), key: one(7) }], bob);
   const id = Number(await read("postCount"));
-  const [a0, b0, c0] = [await assetBalance(CASH_ID, alice), await assetBalance(CASH_ID, bob), await assetBalance(CASH_ID, address)];
+  const held = () => read("balanceOf", [address], alice, cash);
+  const [a0, b0, c0] = [await assetBalance(CASH_ID, alice), await assetBalance(CASH_ID, bob), await held()];
   await send("approve", [address, DOLLAR], alice, 0n, cash);
   await send("join", [id, "Alice", DOLLAR], alice);
   if ((await assetBalance(CASH_ID, bob)) !== b0 + DOLLAR) throw new Error("Bob did not get his cost back");
@@ -25,7 +26,7 @@ export default async function smoke({ read, send, deployer, assetAt, assetBalanc
   await send("join", [id, "Charlie", DOLLAR / 2n], charlie);
   await send("collect", [[id]], alice);
   if ((await assetBalance(CASH_ID, alice)) !== a0 - DOLLAR / 2n) throw new Error("Alice did not end at 50 cents");
-  if ((await assetBalance(CASH_ID, address)) !== c0) throw new Error("money was left behind");
+  if ((await held()) !== c0) throw new Error("money was left behind");
   const [, , free] = await read("get", [id]);
   if (!free) throw new Error("it is not free at 50 cents");
   console.log("  a dollar split in two, the first one paid back, and then free for everyone");
