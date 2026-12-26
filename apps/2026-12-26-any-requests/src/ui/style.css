@@ -69,7 +69,7 @@ h1 { font-size: var(--size-title); line-height: 1.05; letter-spacing: -.01em; }
 .stop.gone .sum { color: #9fdcee; }
 .stop.going > * { width: auto; margin: 0 -.625rem; padding: 0 .625rem; background: var(--yours); color: var(--shade); }
 .stop.going .sum { color: inherit; }
-.stop .with { flex: 1; font-size: var(--size-text); font-weight: 400; }
+.stop .with { flex: 1; font-weight: 400; }
 /* where your song would go: an outline, filled in when the money is down */
 .choosing .stop.going > * { background: none; color: var(--yours); outline: 3px dashed var(--yours); outline-offset: -3px; }
 .choosing.landing .stop.going > * { background: var(--yours); color: var(--shade); }
@@ -94,8 +94,8 @@ h2.long { font-size: var(--size-song); line-height: 1.15; letter-spacing: 0; }
 .turn { grid-template: "name sub" auto "dial dial" auto "keys keys" auto / minmax(0, 1fr) auto; margin-top: 1.1rem; }
 .turn .sub { margin: 0; align-self: center; }
 .turn .sub .link { margin: 0; }
-.dial { grid-area: dial; display: grid; grid-template-columns: min(3.4rem, 17vw) minmax(0, 1fr) min(3.4rem, 17vw); align-items: center; margin-top: .5rem; }
-.dial .big { grid-area: auto; justify-self: center; align-self: center; margin: 0; }
+.dial { grid-area: dial; display: grid; grid-template-columns: min(3.4rem, 17vw) minmax(0, 1fr) min(3.4rem, 17vw); align-items: center; margin-top: .85rem; }
+.dial .big { position: relative; top: -1.4rem; grid-area: auto; justify-self: center; align-self: center; margin: 0; }
 .keys.n2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 
 /* ---- controls */
@@ -112,7 +112,7 @@ h2.long { font-size: var(--size-song); line-height: 1.15; letter-spacing: 0; }
 
 .sub .link { margin-top: -.5rem; }
 .branch { margin: 1.75rem var(--margin) 0 var(--beside); }
-.sample { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.sample { margin-left: auto; display: inline-flex; align-items: center; min-height: 2.75rem; }
 .board nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin: 3.1rem var(--margin) 0 var(--beside); }
 .branch[hidden] + nav { margin-top: 1.5rem; }
 
@@ -194,7 +194,7 @@ dt { font-weight: 700; }
   .board:not(.choosing) .stop { flex-grow: 0; margin-left: calc(var(--far) * var(--wide)); }
   .stop > * { flex: 0 1 auto; flex-direction: column; justify-content: flex-end; gap: .25rem; width: auto; min-height: 4.1rem; max-width: 11rem; text-align: center; }
   .stop.now { display: flex; }
-  .stop .with { flex: none; }
+  .stop .with { flex: none; font-size: var(--size-text); }
   .stop.going > * { margin: 0; padding: .35rem 1rem .45rem; }
   .yours, .yours.tall, .yours.tall:has(.keys .plain[data-key="wrong"]), [data-role="player"] .yours { grid-area: yours; order: 0; grid-template: "name big" auto "sub big" auto "keys big" auto / minmax(0, 43.75rem) minmax(0, 1fr); margin: 3.5rem var(--margin) 0; }
   .board h2, .board h2.long, [data-role="player"] h2 { font-size: 5.5rem; line-height: .98; letter-spacing: -.02em; }
@@ -207,12 +207,13 @@ dt { font-weight: 700; }
   .go, .plain, .step, [data-role="player"] .go { min-height: 4.5rem; }
   .board .yours.turn { grid-template: "name dial" auto "sub dial" auto "keys dial" auto / minmax(0, 38rem) minmax(0, 1fr); }
   .dial { grid-template-columns: 4.5rem minmax(0, 1fr) 4.5rem; margin: 0 0 0 1.25rem; }
-  .board .yours .dial .big { justify-self: center; margin: 0; }
+  .board .yours .dial .big { position: relative; top: -3.2rem; justify-self: center; margin: 0; }
   .branch, [data-role="player"] .branch { grid-area: branch; order: 0; margin: 2.6rem var(--margin) 0; }
   .board nav, [data-role="player"] nav { grid-area: nav; order: 0; justify-content: flex-start; gap: 0 2.5rem; margin: 2.6rem var(--margin) 0; }
   [data-role="player"] .line { order: 0; margin: 0 var(--margin) 4.5rem 4.6rem; }
   [data-role="player"] .stop.going { display: flex; }
   .choosing .line { min-height: 0; }
+  .sample { margin-left: 0; }
   
 
   .page { padding: 2.6rem var(--margin); }

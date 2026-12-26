@@ -113,7 +113,7 @@ export class Night extends Board {
       ];
     }
     const been = this.w.state.get().held.length > 0;
-    return [...(over ? [link("home", "Who’s on now", this.ways.home)] : panel.change || panel.keys.some((k) => k.tap === this.ways.songs) ? [] : [link("songs", "Another song", this.ways.songs)]), ...(been ? swap : []), link("how", "How it works", this.ways.how)];
+    return [...(over ? panel.keys.some((k) => k.tap === this.ways.home) ? [] : [link("home", "Who’s on now", this.ways.home)] : panel.change || panel.keys.some((k) => k.tap === this.ways.songs) ? [] : [link("songs", "Another song", this.ways.songs)]), ...(been ? swap : []), link("how", "How it works", this.ways.how)];
   }
 
   // ---------------------------------------------------------------- a guest
@@ -134,7 +134,7 @@ export class Night extends Board {
     const starting = mine !== null && mine.stop.state !== "waiting" && !this.more;
     const more = BigInt(this.choice.dollars) * UNIT;
     const at = song === null || settled || starting ? null : placeWith(line, song, more);
-    const others = line.filter((x) => x.song !== song || settled);
+    const others = line.filter((x) => x.song !== song || settled || more === 0n);
     const rows = others.map((x): Row => ({ key: `s${x.song}`, title: n.songs[x.song] ?? "", right: money(x.total), weight: Number(x.total / UNIT), mine: own.has(x.pile), going: settled && x.song === song, mark: settled && x.song === song ? "place" : own.has(x.pile) ? "yours" : "song", tap: () => this.pick(x.song) }));
     let focus = settled ? rows.findIndex((r) => r.going) : 0;
     if (at && more > 0n) { focus = Math.min(at.place, rows.length); rows.splice(focus, 0, { key: `s${song}`, title: "", right: money(at.total), weight: Number(at.total / UNIT), going: true, mark: "place", note: at.total > more ? `${money(at.total - more)} + your ${money(more)}` : "Yours" }); }
