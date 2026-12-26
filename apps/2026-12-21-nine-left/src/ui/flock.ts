@@ -27,7 +27,8 @@ const STANDS: readonly { turn: number; kind: Kind; x: number; foot: number; tall
 ];
 
 export class Flock {
-  readonly el = el("div", { class: "flock", role: "img" });
+  /** The outer box says the birds may be cut by the screen's edge; the inner one cuts them. */
+  readonly el = el("div", { class: "flock", "aria-hidden": "true" });
   private birds: { turn: number; img: HTMLImageElement }[];
   private shown: number | null = null;
 
@@ -39,15 +40,14 @@ export class Flock {
         style: `--x:${b.x - 195 + (b.tall * SHAPE[b.kind]) / 2};--foot:${b.foot};--tall:${b.tall};--wide:${b.tall * SHAPE[b.kind]};--flip:${b.flip ? -1 : 1};--tone:${b.turn % 3}`,
       }),
     }));
-    this.el.append(...this.birds.map((b) => b.img));
+    this.el.append(el("div", {}, this.birds.map((b) => b.img)));
   }
 
   /**
    * `n` birds stand here. `ghosts` more are drawn as shapes: classes that could be bought. When one
    * fewer stands than before, it slides out under the line first.
    */
-  show(n: number, ghosts = 0, label = ""): void {
-    this.el.setAttribute("aria-label", label);
+  show(n: number, ghosts = 0): void {
     const before = this.shown;
     this.shown = n;
     for (const { turn, img } of this.birds) {
@@ -68,12 +68,11 @@ const ROW: readonly Kind[] = ["crane", "heron", "crane", "heron", "crane", "cran
 
 /** The room: `here` white birds, `coming` pink ones, and a dark shape for every mat still free. */
 export class Room {
-  readonly el = el("div", { class: "room", role: "img" });
+  readonly el = el("div", { class: "room", "aria-hidden": "true" });
   private was: number | null = null;
 
   /** `slides`: the newest arrival comes in over the line, after the one on the other side has left. */
-  show(here: number, coming: number, mats: number, label: string, slides = false): void {
-    this.el.setAttribute("aria-label", label);
+  show(here: number, coming: number, mats: number, slides = false): void {
     const spots = Math.min(mats, 24);
     this.el.classList.toggle("two", spots > 12);
     const lands = slides && this.was !== null && here === this.was + 1 && !calm() ? here - 1 : -1;

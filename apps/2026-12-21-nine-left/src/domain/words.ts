@@ -20,6 +20,8 @@ export const time = (zone: string, at: number): string => { const p = parts(zone
 export const day = (zone: string, at: number): string => { const p = parts(zone, at); return `${p.weekday}, ${p.month}\u00a0${p.day}`; };
 /** "Dec 21" */
 export const date = (zone: string, at: number): string => { const p = parts(zone, at); return `${p.month}\u00a0${p.day}`; };
+/** "May 10, 2027" */
+export const longDate = (zone: string, at: number): string => `${date(zone, at)}, ${parts(zone, at).year}`;
 const sameDay = (zone: string, a: number, b: number): boolean => { const x = parts(zone, a), y = parts(zone, b); return x.day === y.day && x.month === y.month && x.year === y.year; };
 /** "tonight", "today", "tomorrow", "Thu, Jan 7": the day as someone would say it now. */
 export function when(zone: string, at: number, now: number): string {

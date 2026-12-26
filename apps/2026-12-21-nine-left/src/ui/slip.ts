@@ -30,7 +30,7 @@ export class Slip {
   private title = el("h2", { id: "slip-title", tabindex: "-1" });
   private who = el("div", { class: "field" });
   private rows = el("dl");
-  private foot = el("div", { class: "foot", "aria-live": "polite" });
+  private foot = el("div", { class: "acts", "aria-live": "polite" });
   private held = 0;
 
   constructor(tx: Tx, contract: () => Promise<Contract>) {
@@ -99,7 +99,7 @@ export class Slip {
       const again = canRetry(t);
       put(this.foot, el("p", { role: "alert" }, trouble(t.failure, t.sent)), yes(again ? "Try again" : "Look again", () => { if (again) { this.tx.reset(); void this.check(); } else this.away(); }), no);
     } else if (t.phase === "review") put(this.foot, yes(ask.yes, () => void this.go()), no);
-    else if (underway(t)) put(this.foot, yes(WAIT[t.phase as "sending"], null));
+    else if (underway(t)) put(this.foot, yes(WAIT[t.phase as "sending"], null), el("span", { class: "no", "aria-hidden": "true" }));
     else put(this.foot, yes(ask.yes, null), no);
   }
 }

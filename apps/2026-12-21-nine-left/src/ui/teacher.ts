@@ -33,7 +33,7 @@ export class TeacherSide {
     const { teacher: t, next: c, guests, trouble: bad } = this.desk.state.get();
     if (!t) return;
     const now = this.desk.now(), coming = this.desk.coming(), on = c !== null && door(c, t, now) !== "soon";
-    put(this.top, el("p", {}, said(`${t.what} at ${t.place}`)), el("p", {}, said(c ? `${when(t.zone, c.start, now)}, ${time(t.zone, c.start)}` : "no date yet")));
+    put(this.top, el("p", {}, said(`${t.what} at ${t.place}`)), el("p", {}, said(c ? `${when(t.zone, c.start, now)}, ${time(t.zone, c.start)}` : "no date set")));
     this.count.textContent = t.stoppedAt ? "Stopped" : !c ? "No date" : on ? `${c.came} here` : `${coming.length} coming`;
     put(this.under, el("p", {}, t.stoppedAt ? "Your students can take back what’s left." : !c ? "Add your next classes, so people can come." : on ? `${usd(c.paid)} ${when(t.zone, c.start, now) === "tonight" ? "tonight" : "for this class"}` : `The door opens at ${time(t.zone, c.start - DOOR)}`),
       c ? el("p", {}, `${many(c.mats - c.came, "free mat")}`) : null);
@@ -48,7 +48,7 @@ export class TeacherSide {
       bad ? el("button", { type: "button", class: "bar", "data-key": "act", onclick: () => this.desk.again() }, el("b", {}, "Try again"), el("span", {}, trouble(bad)))
       : t.stoppedAt ? el("button", { type: "button", class: "bar", "data-key": "act", onclick: () => this.ways.to("home") }, el("b", {}, "Start again"))
       : !c ? el("button", { type: "button", class: "bar", "data-key": "act", onclick: () => this.ways.to("dates") }, el("b", {}, "Add dates"))
-      : el("button", { type: "button", class: "bar", "data-key": "act", onclick: () => void this.share(t) }, el("b", {}, this.copied ? "Copied" : "Copy my link"), el("span", {}, this.copied ? "send it to them" : "for students")),
+      : el("button", { type: "button", class: "bar", "data-key": "act", onclick: () => void this.share(t) }, el("b", {}, this.copied ? "Copied" : "Copy my link"), this.copied ? el("span", {}, "now send it") : null),
       el("h2", {}, `${usd(t.aside)} set aside`),
       el("p", {}, t.open === 0 ? "Money students pay ahead waits here for you." : `Paid ahead by ${many(t.open, "student")}. It’s yours class by class.`),
       el("nav", { class: "foot", "aria-label": "More" },
@@ -178,9 +178,9 @@ export class SetupPage {
     const filled = () => !!(x.name.trim() && x.what.trim() && x.place.trim());
     const refresh = () => {
       const m = terms(), bad = badTerms(m);
-      put(show, el("p", {}, "Students see"), el("p", { class: "big" }, said(`${x.what.trim() || "Your class"} with ${x.name.trim() || "you"}`)), el("p", { class: "count" }, bad ? "$" : each(m)), el("p", {}, bad ? "" : `${word(m.count)} for ${usd(m.price)}. Just one, ${usd(m.single)}.`));
+      put(show, el("p", {}, "Students see"), el("p", { class: "big" }, said(`${x.what.trim() || "Your class"} with ${x.name.trim() || "you"}`)), el("p", { class: "count price" }, bad ? "$" : each(m)), el("p", {}, bad ? "" : `${word(m.count)} for ${usd(m.price)}. Just one, ${usd(m.single)}.`));
       wrong.textContent = bad ? `One class costs ${m.price > 0n ? `${usd((m.price + BigInt(m.count) - 1n) / BigInt(m.count))} or more` : "at least its share of the pack"}.` : "";
-      put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: bad || !filled(), onclick: go }, el("b", {}, t ? "Set prices" : "Open my page"), el("span", {}, t ? "for new packs" : filled() ? "free" : "three names first")));
+      put(bar, el("button", { type: "button", class: "bar", "data-key": "act", disabled: bad || !filled(), onclick: go }, el("b", {}, t ? "Set prices" : "Open my page"), el("span", {}, t ? "for new packs" : filled() ? "free" : "names first")));
     };
     const go = () => ways.ask(t
       ? { title: "New prices", rows: [], yes: "Set them", quick: true, call: () => termsCall(terms()), done: async () => { await desk.moved(); back(); } }

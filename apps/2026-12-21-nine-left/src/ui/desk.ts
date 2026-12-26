@@ -45,7 +45,7 @@ export class Desk {
     this.sample = stage !== null;
     this.cut = stage === "offline";
     if (stage) {
-      this.demo = openStage(sample, stage, 220);
+      this.demo = openStage(sample, stage, 290);
       setInterval(() => this.demo!.contract.advance(1), 1000);
     } else {
       const look = () => { if (!document.hidden && this.id !== null) void this.read(); };

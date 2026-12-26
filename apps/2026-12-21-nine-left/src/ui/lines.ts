@@ -45,7 +45,7 @@ export function trouble(f: Failure, sent: Sent = "no"): string {
     case "declined": return "You said no in the app, so nothing was sent.";
     case "timeout": return "No answer. Check your connection and try again.";
     case "reverted": return NO[f.name] ?? "That can’t be done now. Look again.";
-    case "cash-short": return `You have ${usd(f.have)}, and this takes ${usd(f.need)}.`;
+    case "cash-short": return `You have ${usd(f.have)}, and this takes ${usd(f.need)}. Add money, then try again.`;
     case "fees-short": return "Your account can’t cover the fee yet. Try again in a minute.";
     case "not-deployed": case "no-contract": return "This isn’t running yet. Come back later.";
     case "dispatch": return "It was turned back, and nothing changed.";

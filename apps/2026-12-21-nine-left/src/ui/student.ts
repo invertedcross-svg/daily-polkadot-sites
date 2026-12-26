@@ -125,7 +125,7 @@ export class Student {
     if (this.isIn()) return { act: "You’re in", to: c ? `until ${time(t.zone, until(c))}` : "", is: "done" };
     if (!mine && !c) return { act: `Buy ${word(t.terms.count).toLowerCase()}`, to: "when there’s a date", is: "off" };
     if (!mine) return { act: `Buy ${word(t.terms.count).toLowerCase()}`, to: usd(t.terms.price), tap: () => this.buy() };
-    if (!c) return { act: "I’m here", to: "no date yet", is: "off" };
+    if (!c) return { act: "I’m here", to: `when ${t.name} sets a date`, is: "off" };
     const d = door(c, t, this.now);
     if (d === "full") return { act: "Full", to: `${c.came} of ${c.mats} are in`, is: "off" };
     if (d === "soon") return { act: "I’m here", to: `from ${time(t.zone, c.start - DOOR)}`, is: "off" };
@@ -148,13 +148,13 @@ export class Student {
     this.el.dataset.trouble = bad ? "yes" : "";
     if (!t) return;
     const now = this.now, mine = this.open(p) ? p : null, n = mine ? left(mine) : 0;
-    put(this.top, el("p", {}, said(`${t.what} with ${t.name}`)), el("p", {}, said(c ? `${when(t.zone, c.start, now)}, ${time(t.zone, c.start)}` : t.awayTo > now ? `back ${date(t.zone, t.awayTo)}` : "no date yet")));
+    put(this.top, el("p", {}, said(`${t.what} with ${t.name}`)), el("p", {}, said(c ? `${when(t.zone, c.start, now)}, ${time(t.zone, c.start)}` : t.awayTo > now ? `back ${date(t.zone, t.awayTo)}` : "no date set")));
     this.count.textContent = mine ? leftWords(n) : p?.state === "used" || (p && !c) ? "None left" : each(t.terms);
     put(this.under, el("p", {}, this.still(t, p)), el("p", {}, said(t.place)));
     // the bird leaves only when this pack paid for a class just now
     const paidNow = this.was !== null && mine !== null && this.was.pack === mine.id && mine.taken === this.was.taken + 1;
     this.was = mine ? { pack: mine.id, taken: mine.taken } : null;
-    this.flock.show(n, mine ? 0 : Math.min(MOST, t.terms.count), mine ? `${word(n)} birds, one for each class left` : "");
+    this.flock.show(n, mine ? 0 : Math.min(MOST, t.terms.count));
 
     const b = this.door(t, c, p);
     put(this.bar, bad ? el("button", { type: "button", class: "bar", "data-key": "act", onclick: () => this.desk.again() }, el("b", {}, "Try again"), el("span", {}, "no answer"))
@@ -168,8 +168,8 @@ export class Student {
   private hers(t: Teacher, c: Class | null, slides: boolean, bad: string | null): void {
     const coming = this.desk.coming(), here = c?.came ?? 0;
     const started = c !== null && door(c, t, this.now) !== "soon";
-    put(this.head, el("p", {}, `${t.name} sees`), el("p", {}, !c ? `${many(t.open, "pack")}, ${usd(t.aside)} waiting` : started ? `${here} here, ${usd(c.paid)}` : coming.length ? `${coming.length} coming` : `${c.mats} free mats`));
-    this.room.show(here, coming.length, c?.mats ?? t.terms.mats, c ? `${here} of ${c.mats} mats taken, ${coming.length} more coming` : "", slides);
+    put(this.head, el("p", {}, t.awayFrom <= this.now && t.awayTo > this.now ? `${t.name} is away` : `${t.name} sees`), el("p", {}, t.awayFrom <= this.now && t.awayTo > this.now ? `back ${date(t.zone, t.awayTo)}` : !c ? (t.open ? `${many(t.open, "pack")}, ${usd(t.aside)} waiting` : "nothing waiting") : started ? `${here} here, ${usd(c.paid)}` : coming.length ? `${coming.length} coming` : `${c.mats} free mats`));
+    this.room.show(here, coming.length, c?.mats ?? t.open, slides);
     const me = this.desk.me(), said = coming.find((x) => x.who === me), inside = this.isIn(), pack = this.desk.state.get().pack;
     const near = c !== null && c.start - this.now < 12 * 3600 && here < c.mats && !inside && this.open(pack);
     if (!near) this.asking = false;
@@ -183,7 +183,7 @@ export class Student {
     const link = (key: string, text: string, tap: () => void) => el("button", { type: "button", "data-key": key, onclick: tap }, text);
     put(this.foot,
       pack ? link("pack", `Your ${word(pack.count).toLowerCase()}`, () => this.ways.to("pack")) : null,
-      near && !said && !this.asking ? link("late", "I’m on my way", () => { this.asking = true; this.update(); }) : null,
+      near && !said && !this.asking ? link("late", "On my way", () => { this.asking = true; this.update(); }) : null,
       !this.open(pack) && c && !inside && !t.stoppedAt && door(c, t, this.now) === "open" ? link("once", `Just this class, ${usd(t.terms.single)}`, () => this.once()) : null,
       this.desk.sample ? [inside ? link("skip", "Next class", () => void this.desk.skip()) : null, link("swap", `${t.name}’s phone`, () => void this.desk.swap())] : null,
       this.desk.sample ? el("small", {}, "A sample. No real money.") : null);
@@ -197,14 +197,14 @@ export class Student {
 
 /** Closing a pack, from here and from its own page. */
 export function takeBack(t: Teacher, p: Pack, now: number, done: () => Promise<void>): Ask {
-  const q = quote(p, t, now), took = many(p.taken, "class", "classes");
+  const q = quote(p, t, now);
   return {
-    title: q.full ? `Take ${usd(q.back)} back` : "Stop here?",
+    title: q.full ? `Take ${usd(q.back)} back` : `Leave ${t.name}’s classes?`,
     rows: [
       ["Comes back to you", usd(q.back)],
       q.full ? ["Why all of it", q.why === "stopped" ? `${t.name} has stopped` : `No class since ${day(t.zone, Math.max(t.lastTaught, p.boughtAt))}`]
-        : [`${t.name} gets`, q.toTeacher === 0n ? "Nothing more" : `${usd(q.toTeacher)} more: your ${took} at ${usd(p.single)} each`],
-      ["After this", "This pack is closed"],
+        : [`${t.name} gets`, q.toTeacher === 0n ? "Nothing more" : `${usd(q.toTeacher)} more: ${p.taken === 1 ? "the class you took counts" : `the ${p.taken} you took count`} at ${usd(p.single)}`],
+      ["After this", "These classes are closed"],
     ],
     yes: `Take ${usd(q.back)}`,
     call: () => takeBackCall(p.id),

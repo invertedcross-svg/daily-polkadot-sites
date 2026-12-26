@@ -29,13 +29,14 @@ h2:focus-visible { outline: 0; }
 .top > button { min-height: 2.75rem; }
 [data-place="app"] .top { padding-left: 3.25rem; }
 .top > button, .foot > button, .list button { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.count { font-size: var(--count); line-height: .95; letter-spacing: -.03em; margin-left: -.03em; white-space: nowrap; }
+.count { font-family: var(--display); font-weight: 400; font-size: var(--count); line-height: .95; letter-spacing: -.03em; margin-left: -.03em; white-space: nowrap; }
 .under { display: flex; justify-content: space-between; align-items: baseline; gap: 1.25rem; margin-top: .5rem; font-size: var(--lead); line-height: 1.3; font-weight: 600; }
 .under > :last-child:not(:first-child) { flex: none; font-size: var(--text); font-weight: 400; }
 
 /* ---- the birds */
 .scene { position: relative; flex: 1 1 18rem; min-height: 18rem; margin: 0 calc(var(--edge) * -1); container-type: size; overflow: hidden; touch-action: pan-x; }
-.flock { position: absolute; inset: 0; --k: calc(100cqh / 404); --mid: 50cqw; --spread: 1; }
+.flock { position: absolute; inset: 0; overflow: auto; pointer-events: none; }
+.flock > div { position: absolute; inset: 0; overflow: hidden; --k: calc(100cqh / 404); --mid: 50cqw; --spread: 1; }
 .bird { position: absolute; left: calc(var(--mid) + (var(--x) * var(--spread) - var(--wide) / 2) * var(--k)); bottom: calc(var(--foot) * -1 * var(--k)); width: calc(var(--wide) * var(--k)); height: calc(var(--tall) * var(--k)); transform: scaleX(var(--flip)); user-select: none; }
 .bird.ghost { filter: brightness(0) invert(1); opacity: .3; }
 .bird.goes { animation: goes var(--step) var(--slide) forwards; }
@@ -63,7 +64,7 @@ h2:focus-visible { outline: 0; }
 .bar span { text-align: right; }
 .bar:focus-visible { outline-offset: -8px; }
 .bar:active { background: #431531; }
-.bar[disabled] { background: var(--mine); color: #6d3a55; box-shadow: inset 0 0 0 2px var(--mine-deep); cursor: default; }
+.bar[disabled] { background: var(--mine); color: #5a2842; box-shadow: inset 0 0 0 2px var(--mine-deep); cursor: default; }
 .bar.done { background: var(--theirs-deep); }
 
 /* ---- the teacher's side, seen from the student's */
@@ -88,7 +89,7 @@ dd { font-weight: 600; }
 .yes, .key { display: block; min-height: 3.5rem; padding: .5rem 1.25rem; background: var(--mine); color: var(--ink); font: 400 var(--lead)/1.2 var(--display); text-align: center; text-decoration: none !important; }
 .yes { width: 100%; }
 .yes[disabled] { background: none; color: var(--mine); box-shadow: inset 0 0 0 2px var(--mine); cursor: default; }
-.no { display: block; width: 100%; min-height: 3rem; margin-top: .25rem; text-align: center; font-weight: 600; }
+.no { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; display: block; width: 100%; min-height: 3rem; margin-top: .25rem; text-align: center; font-weight: 600; }
 .slip [role="alert"] { margin-bottom: 1rem; font-size: var(--lead); line-height: 1.3; font-weight: 600; color: var(--mine); }
 
 /* ---- fields and steps */
@@ -115,16 +116,17 @@ input::placeholder { color: inherit; opacity: .6; }
 .split > .mine { flex: var(--yours) 1 auto; }
 .split > .theirs { flex: var(--hers) 1 auto; padding-top: 1.25rem; padding-bottom: 1.25rem; gap: .75rem; }
 .split .under { display: block; }
-.split .room { margin: 1.5rem 0 1rem; height: 5.5rem; }
-.split dl { margin-bottom: auto; padding-bottom: 1rem; }
+.split .room { flex: 1 1 10rem; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: .75rem 0; min-height: 10rem; height: auto; margin: 1.25rem 0 1rem; }
+.split .room .mark { width: 100%; }
+.split dl { padding-bottom: 1rem; }
 
 /* ---- the teacher's own screen */
 .teacher > .theirs { flex: 1; padding-bottom: 1rem; }
-.people { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(6.5rem, 1fr); gap: .75rem .25rem; margin-top: 1.25rem; }
-.people .mat { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; padding-top: 4rem; }
-.people .mark { position: static; flex: 1; width: 100%; translate: none; margin-top: -4rem; min-height: 4.5rem; }
+.people { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(min-content, 1fr); gap: .5rem .25rem; margin-top: 1.25rem; }
+.people .mat { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.people .mark { position: static; flex: none; width: 100%; height: clamp(5.5rem, 12.5svh, 6.5rem); translate: none; }
 .people span { color: var(--paper); font-weight: 600; line-height: 1.3; }
-.people em { font-style: normal; line-height: 1.2; }
+.people em { color: var(--paper); font-style: normal; line-height: 1.2; }
 .people.many { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .teacher > .mine h2 { margin-top: 1rem; }
 .teacher > .mine > p { margin-top: .25rem; }
@@ -132,7 +134,8 @@ input::placeholder { color: inherit; opacity: .6; }
 .dates > .theirs { flex: 1; padding-bottom: 1rem; }
 .dates > .theirs > p { margin-top: .5rem; }
 .setup > .theirs { flex: 1; padding-top: 1rem; padding-bottom: 1.5rem; }
-.setup .count { font-size: var(--act); letter-spacing: -.01em; line-height: 1.2; }
+.setup > .theirs { justify-content: center; }
+.price { margin: .25rem 0 .75rem -.03em; }
 .big { font-size: var(--lead); font-weight: 600; }
 .way .theirs h2 { margin-bottom: .25rem; }
 .way .foot { column-gap: 1.25rem; row-gap: .25rem; padding: .75rem 0; }
@@ -143,15 +146,19 @@ input::placeholder { color: inherit; opacity: .6; }
 /* ---- wide: the two sides stand beside each other */
 @media (min-width: 60rem) {
   .side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(24rem, 34.4%); height: 100svh; min-height: 44rem; }
-  .top { min-height: 5.5rem; font-size: var(--lead); }
+  .top { align-items: flex-start; min-height: 7rem; padding-top: 2.25rem; font-size: var(--lead); }
   .theirs { padding-inline: 2.5rem; }
   .student > .mine .bar { margin-top: auto; }
   .student > .mine > .door { z-index: 1; margin-top: auto; }
   .count { line-height: 1; }
   .under { font-size: var(--act); font-weight: 600; justify-content: flex-start; }
-  .scene { position: absolute; inset: 17.5rem 0 var(--bar); margin: 0; min-height: 0; }
-  .flock { --spread: 1.7; }
-  .student .theirs { padding-top: 2rem; padding-bottom: 1.5rem; }
+  .scene { position: absolute; inset: 18.5rem 0 var(--bar); margin: 0; min-height: 0; }
+  .flock > div { --spread: 1.7; }
+  .way .scene { bottom: calc(var(--bar) + 8rem); }
+  .way .paste { z-index: 1; margin-top: auto; max-width: 26rem; }
+  .way .bar { z-index: 1; position: relative; margin-top: 0 !important; }
+  .theirs { padding-top: 2.25rem !important; }
+  .student .theirs { padding-bottom: 1.5rem; }
   .pair { font-size: var(--lead); }
   .room { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); flex: 1; height: auto; max-height: 34rem; gap: 1rem 0; margin: 1rem 0; }
   .room .mark { width: 100%; }
@@ -161,17 +168,16 @@ input::placeholder { color: inherit; opacity: .6; }
   .slip dl { margin: 2rem 0; }
   @keyframes opens { from { translate: 100% 0; } }
 
-  .split .room { grid-template-columns: repeat(12, minmax(0, 1fr)); flex: 1; }
+  .split .room { max-height: none; margin: 2rem 0; }
   .teacher { grid-template-columns: minmax(0, 1fr) minmax(24rem, 34.4%); }
   .teacher > .mine { justify-content: flex-end; padding-bottom: 1.5rem; }
   .teacher > .mine .bar { order: 3; margin-top: 2rem; }
   .teacher > .mine .foot { order: 4; margin-top: 0; }
-  .teacher > .mine h2 { margin-top: auto; }
+  .teacher > .mine h2 { order: -2; margin: 2.25rem 0 auto; font-size: 4.25rem; line-height: 1; letter-spacing: -.03em; }
   .people { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .dates > .mine, .setup > .mine { overflow: auto; }
   .dates > .mine .bar { margin-top: 1rem; }
   .dates { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .setup > .theirs { justify-content: center; }
-  .setup .count { font-size: var(--count); }
+  .setup .count { font-family: var(--display); font-weight: 400; font-size: var(--count); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

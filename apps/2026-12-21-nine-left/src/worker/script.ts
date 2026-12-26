@@ -16,7 +16,7 @@ export const HOME: { source: string; name: string; acts: boolean } = { source: `
 
 export interface Status { signedIn: boolean; account: boolean; rooms: number; problem: string | null; build: string; app: string }
 export const homeWords = {
-  hello: "Each teacher you have classes with gets a room here. Type “here” in it when you’re in the class.",
+  hello: "Each teacher you have classes with gets a room here. Type “here” in it at the door.",
   updated: (build: string) => `Updated: ${build}`,
   status: (s: Status) => `${s.signedIn ? "Signed in" : s.account ? "Reading only" : "Not signed in"}, ${many(s.rooms, "room")}, ${s.build}, ${s.app}${s.problem ? `, last problem: ${s.problem}` : ""}`,
 };
@@ -28,9 +28,9 @@ const words: Words = {
   dropped: "All right, nothing was sent.",
   sending: "Say yes in the app.",
   expired: "That’s no longer open.",
-  busy: "One thing at a time: the last one is still waiting.",
-  offline: "No answer from the network. Try again in a minute.",
-  noAccount: "Open the page and sign in first.",
+  busy: "The last one is still waiting.",
+  offline: "No answer. Try again in a minute.",
+  noAccount: "Sign in on the page first.",
   failure: (f: Failure, sent) => trouble(f, sent),
 };
 
@@ -49,7 +49,7 @@ const isOpen = (p: Pack | null): p is Pack & { state: "open" } => p?.state === "
 function studentRoom({ t, pack: p, now, next, inside }: Around): RoomView {
   const events: Happening[] = [], options: Option[] = [];
   const mine = isOpen(p) ? p : null, q = mine && quote(mine, t, now);
-  if (p) events.push({ key: `bought-${p.id}`, catchUp: mine !== null && p.taken === 0, text: `${word(p.count)} classes with ${t.name}, and all ${usd(p.price)} still yours. Type “here” when you’re in the room.` });
+  if (p) events.push({ key: `bought-${p.id}`, catchUp: mine !== null && p.taken === 0, text: `${word(p.count)} classes with ${t.name}, and all ${usd(p.price)} still yours. Type “here” at the door.` });
   if (t.awayTo > now) events.push({ key: `away-${t.awayFrom}`, catchUp: false, text: `${t.name} is away ${date(t.zone, t.awayFrom)} to ${date(t.zone, t.awayTo - 86_400)}. Your classes last that much longer.` });
   if (mine && q?.full) {
     options.push({ id: "back", title: `Take ${usd(q.back)} back` });
@@ -69,7 +69,7 @@ function studentRoom({ t, pack: p, now, next, inside }: Around): RoomView {
 async function teacherRoom(c: Contract, t: Teacher): Promise<RoomView> {
   const now = c.now(), events: Happening[] = [];
   const [packs, recent] = await Promise.all([packsWith(c, t.id, 10), classesOf(c, t.id, now - 43_200)]);
-  for (const p of [...packs].reverse()) events.push({ key: `pack-${p.id}`, catchUp: false, text: `${p.name} paid ${usd(p.price)} ahead for ${many(p.count, "class", "classes")}. It’s set aside for you.`, notify: `Nine Left: ${p.name} paid ${usd(p.price)} ahead` });
+  for (const p of [...packs].reverse()) events.push({ key: `pack-${p.id}`, catchUp: false, text: `${p.name} paid ${usd(p.price)} ahead for ${many(p.count, "class", "classes")}.`, notify: `Nine Left: ${p.name} paid ${usd(p.price)} ahead` });
   for (const x of recent) if (until(x) <= now && x.came > 0) events.push({ key: `over-${x.id}`, catchUp: true, text: `${many(x.came, "person", "people")} came, and ${usd(x.paid)} is yours. ${usd(t.aside)} is still set aside.` });
   return { source: `${LABEL}/with-${t.id}`, name: `Your ${t.what.toLowerCase()} classes`, events, options: [] };
 }
@@ -93,7 +93,7 @@ export function makeScript(deps: { name(): Promise<string> }): Script {
   const buy = async ({ t, pack: p }: Around): Promise<Reply> => {
     if (isOpen(p)) return { say: `You still have ${left(p)} with ${t.name}.` };
     const name = (await deps.name()) || p?.name;
-    if (!name) return { say: `Buy the first ones on the page, so ${t.name} gets your name: ${WEB_URL}#with=${t.id}` };
+    if (!name) return { say: `Buy the first ones on the page: ${WEB_URL}#with=${t.id}` };
     return { call: buyCall(t, name), review: `${word(t.terms.count)} classes with ${t.name} for ${usd(t.terms.price)} in test money? It waits in a contract, not with ${t.name}.`, done: `${word(t.terms.count)} left, ${usd(t.terms.price)} still yours.` };
   };
   return {
@@ -118,7 +118,7 @@ export function makeScript(deps: { name(): Promise<string> }): Script {
       if (/\b(leave|stop|refund|take back)\b/.test(s)) return leave(a);
       if (/\bbuy\b/.test(s)) return buy(a);
       if (/\b(left|many|when|next)\b/.test(s)) return { say: `${isOpen(p) ? `${word(left(p))} left, ${usd(still(p))} still yours.` : "None left."} ${a.next ? `Next class: ${day(t.zone, a.next.start)}, ${time(t.zone, a.next.start)}.` : "No next class yet."}` };
-      return { say: "Type “here” when you’re in the room, “left” for what’s still yours, or “leave” to stop." };
+      return { say: "Type “here” at the door, “left” for what’s still yours, or “leave”." };
     },
   };
 }
