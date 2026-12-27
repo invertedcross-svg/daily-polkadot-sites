@@ -18,4 +18,4 @@ A20 one question per screen, B07 scientific instrument, canvas on mauve, Smooch 
 
 ## Time
 
-Three hours. The first went on three pitch rounds, the contract and its trial on Paseo, the rest on the screens. Each look at a change waits nine minutes for the photo run, and there were 22 of them.
+Three hours. The first went on three pitch rounds, the contract and its trial on Paseo, the rest on the screens. Each look at a change waits nine minutes for the photo run, and there were 23 of them.

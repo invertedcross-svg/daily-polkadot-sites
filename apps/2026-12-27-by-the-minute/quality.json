@@ -240,6 +240,11 @@
         "rule": "T09",
         "match": "By the Minute",
         "why": "It is the product's name in the top bar, the same on every screen and the way home, not a label for the heading."
+      },
+      {
+        "rule": "T09",
+        "match": "so far / What",
+        "why": "It is the last of the facts about the seller, who they are, what they charge and how many calls they've had, and the question under it starts the next part."
       }
     ]
   }

@@ -77,7 +77,7 @@ export function callFrame(w: World, p: PageSeen, a: AskSeen, lines: Instrument, 
   }));
   if (!mine) return {
     ...base, title: room ? `${other} is in` : stands ? "The clock is paused" : `Talking to ${other}`,
-    known: h("p", null, stands ? (usedUp(a) ? `${other}’s ${limit} is used up.` : `${other} hasn’t said to go on.`) : `${here(w, other, now)}${other} gets ${room ? "“Still there?”" : "“Still talking?”"} at ${clock(a.until)}.`),
+    known: h("p", null, stands ? (usedUp(a) ? `${other}’s ${limit} is used up.` : `${other} hasn’t said to go on.`) : `${here(w, other, now)}They’re asked to go on at ${clock(a.until)}.`),
     act: go(w, "stop", "Stop and get paid", stop, { also: less }),
   };
   const all = usedUp(a);
