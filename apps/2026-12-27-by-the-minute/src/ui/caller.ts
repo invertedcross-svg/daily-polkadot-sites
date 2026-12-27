@@ -32,7 +32,7 @@ function putIn(w: World, p: PageSeen, ch: Choice, done: () => void): Ask {
       ["Everyone can see", t.walkIn ? "The sums and the times" : "The sums and the times, not your note"],
       ["Fee", "The app pays it"],
     ],
-    button: t.walkIn ? "Put it in and start" : `Put in ${sum}`,
+    button: t.walkIn ? `Start with ${sum}` : `Put in ${sum}`,
     call: (c) => askCall(c, p.id, p.version, ch.limit, t.walkIn ? "0x" : seal(packNote(ch.note), p.people.map((x) => x.key), w.sample ? new Uint8Array(88).fill(7) : crypto.getRandomValues(new Uint8Array(88))) ?? "0x"),
     done,
   };
@@ -109,7 +109,7 @@ export class ReachScreen {
     const who = World.seller(p), n = p.people.length;
     this.lines.set({ rate: p.terms.rate, free: p.terms.free, limit: ch.limit, minute: 0, from: `You put in ${money(ch.limit)}`, to: `${who} gets`, dark: "theirs", white: "yours" });
     this.screen.draw({
-      title: `How can ${who} reach you?`, known: h("p", null, n > 1 ? `Only the ${n} people who answer here can read this.` : `Only ${who} can read this.`),
+      title: `How can ${who} reach you?`, known: h("p", null, n > 1 ? `Only the ${n} people who answer here see it.` : "Nobody else can see it."),
       answers: this.fields, lines: this.lines,
       act: go(w, "go", `Ask for ${minutes(lasts({ ...p.terms, limit: ch.limit }))}`, () => { void w.save(ch.note); ways.ask(putIn(w, p, ch, ways.asked)); }, { off: ch.note.name === "" || ch.note.reach === "" }),
     });

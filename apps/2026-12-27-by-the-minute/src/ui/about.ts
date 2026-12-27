@@ -17,7 +17,7 @@ export function aboutScreen(d: Draft, o: Shell & { hint: { name: string; about: 
   function show(): void {
     fill(how, pick(false, "call", "By phone", "you call them"), pick(true, "walk", "In person", "they walk in"));
     fill(card,
-      h("p", { class: "tag" }, "What they open"),
+      h("p", { class: "tag" }, "That’s your page, as they open it."),
       h("h2", { data: true }, d.name || o.hint.name),
       h("p", { data: true }, d.about || o.hint.about),
       h("p", { class: "cost", data: true }, price(d)),

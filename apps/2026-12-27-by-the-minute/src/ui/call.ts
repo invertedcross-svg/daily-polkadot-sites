@@ -36,7 +36,7 @@ export function callFrame(w: World, p: PageSeen, a: AskSeen, lines: Instrument, 
   const other = mine ? World.seller(p, a.who) : w.caller(a);
   const over = a.state === "over", stands = still(a, now), running = a.state === "running";
   lines.set({
-    rate: a.rate, free: a.free, limit: a.limit, minute: mins, ...(running ? { exact: seconds(a, now) / 60, until: Math.min(lasts(a), (a.done + a.until - a.since) / 60) } : {}),
+    rate: a.rate, free: a.free, limit: a.limit, minute: mins, ...(running ? { exact: seconds(a, now) / 60, until: Math.min(lasts(a), (a.done + a.until - a.since) / 60) } : over && mins > 0 ? { until: mins } : {}),
     from: mine ? `You put in ${limit}` : `${other} put in ${limit}`, to: mine ? `${other} gets` : "You get",
     dark: over ? "paid" : mine ? "theirs" : "yours", white: over ? "back" : mine ? "yours" : "goes back", ...(over ? { paid: a.paid, parted: true } : {}),
   });
@@ -78,7 +78,7 @@ export function callFrame(w: World, p: PageSeen, a: AskSeen, lines: Instrument, 
   }));
   if (!mine) return {
     ...base, title: room ? `${p.terms.name} is in use` : stands ? "The clock stands still" : `Talking to ${other}`,
-    known: h("p", null, stands ? (usedUp(a) ? `${other}’s ${limit} is used up.` : `${other} hasn’t said to go on.`) : `${here(w, other, now)}Counts until ${clock(a.until)}, then asks ${room ? "them" : other}.`),
+    known: h("p", null, stands ? (usedUp(a) ? `${other}’s ${limit} is used up.` : `${other} hasn’t said to go on.`) : room ? `They’re asked again at ${clock(a.until)}.` : `${here(w, other, now)}The next “still talking?” is at ${clock(a.until)}.`),
     act: go(w, "stop", "Stop the clock", stop, { also: less }),
   };
   const all = usedUp(a);
@@ -97,7 +97,7 @@ export function callFrame(w: World, p: PageSeen, a: AskSeen, lines: Instrument, 
   return {
     ...base, title: room ? `You’re in ${p.terms.name}` : `Talking to ${other}`,
     known: h("p", null, `${here(w, other, now)}${all ? `The ${limit} lasts until ${clock(a.until)}.` : `Asks you again at ${clock(a.until)}.`}`),
-    act: go(w, "stop", "Stop the clock", stop), rest: h("p", { class: "row" }, "Counts to the block your Stop lands in, a few seconds after the tap."),
+    act: go(w, "stop", "Stop the clock", stop), rest: h("p", { class: "row" }, "Your Stop takes a few seconds to land. The clock counts until then."),
   };
 }
 

@@ -1,42 +1,237 @@
 {
   "timezone": "America/New_York",
   "states": [
-    { "name": "start", "hash": "", "hero": true },
-    { "name": "start-adviser", "hash": "#demo=start", "clicks": ["[data-key=p2]"], "wait": 700 },
-    { "name": "start-room", "hash": "#demo=start", "clicks": ["[data-key=p0]"], "wait": 700 },
-    { "name": "start-other", "hash": "#demo=start", "clicks": ["[data-key=other]"], "wait": 500 },
-    { "name": "page-setup", "hash": "#demo=start", "clicks": ["[data-key=go]"], "wait": 600 },
-    { "name": "page-sheet", "hash": "#demo=start", "clicks": ["[data-key=go]", "[data-key=go]"], "wait": 800 },
-    { "name": "desk-new", "hash": "#demo=desk-new", "wait": 600 },
-    { "name": "desk", "hash": "#demo=desk", "wait": 600 },
-    { "name": "desk-asked", "hash": "#demo=asked", "hero": true, "wait": 600 },
-    { "name": "seller-ready", "hash": "#demo=ready", "wait": 600 },
-    { "name": "seller-running", "hash": "#demo=running", "wait": 600 },
-    { "name": "seller-less-sheet", "hash": "#demo=running", "clicks": ["[data-key=less]"], "wait": 800 },
-    { "name": "seller-still", "hash": "#demo=still", "wait": 600 },
-    { "name": "seller-stopped", "hash": "#demo=over", "wait": 600 },
-    { "name": "caller-page", "hash": "#demo=page", "wait": 600 },
-    { "name": "caller-harbor", "hash": "#demo=harbor", "wait": 600 },
-    { "name": "caller-room", "hash": "#demo=room", "wait": 600 },
-    { "name": "caller-reach", "hash": "#demo=page", "clicks": ["[data-key=go]"], "wait": 600 },
-    { "name": "caller-sheet", "hash": "#demo=page", "clicks": ["[data-key=go]", "[data-key=go]"], "wait": 900 },
-    { "name": "caller-declined", "hash": "#demo=refused", "clicks": ["[data-key=go]", "[data-key=go]", ".sheet [data-key=yes]"], "wait": 1200 },
-    { "name": "room-sheet", "hash": "#demo=room", "clicks": ["[data-key=go]"], "wait": 900 },
-    { "name": "waiting", "hash": "#demo=waiting", "wait": 600 },
-    { "name": "nobody-late", "hash": "#demo=nobody", "wait": 600 },
-    { "name": "caller-start", "hash": "#demo=lina-ready", "wait": 600 },
-    { "name": "talking", "hash": "#demo=talking", "hero": true, "wait": 600 },
-    { "name": "still-talking", "hash": "#demo=still-talking", "wait": 600 },
-    { "name": "used-up", "hash": "#demo=used-up", "wait": 600 },
-    { "name": "add-sheet", "hash": "#demo=used-up", "clicks": ["[data-key=add]"], "wait": 900 },
-    { "name": "stopped", "hash": "#demo=still-talking", "clicks": ["[data-key=stop]"], "motion": true, "hero": true, "wait": 1500 },
-    { "name": "room-running", "hash": "#demo=room-running", "wait": 600 },
-    { "name": "room-in-use", "hash": "#demo=room-in-use", "wait": 600 },
-    { "name": "page-closed", "hash": "#demo=closed", "wait": 600 },
-    { "name": "people", "hash": "#demo=people", "wait": 600 },
-    { "name": "people-sheet", "hash": "#demo=people", "clicks": ["[data-key=off1]"], "wait": 800 },
-    { "name": "join", "hash": "#demo=join", "wait": 600 },
-    { "name": "let-in", "hash": "#demo=add", "wait": 600 },
-    { "name": "link-broken", "hash": "#page=0x", "wait": 600 }
+    {
+      "name": "start",
+      "hash": "",
+      "hero": true
+    },
+    {
+      "name": "start-adviser",
+      "hash": "#demo=start",
+      "clicks": [
+        "[data-key=p2]"
+      ],
+      "wait": 700
+    },
+    {
+      "name": "start-room",
+      "hash": "#demo=start",
+      "clicks": [
+        "[data-key=p0]"
+      ],
+      "wait": 700
+    },
+    {
+      "name": "start-other",
+      "hash": "#demo=start",
+      "clicks": [
+        "[data-key=other]"
+      ],
+      "wait": 500
+    },
+    {
+      "name": "page-setup",
+      "hash": "#demo=start",
+      "clicks": [
+        "[data-key=go]"
+      ],
+      "wait": 600
+    },
+    {
+      "name": "page-sheet",
+      "hash": "#demo=start",
+      "clicks": [
+        "[data-key=go]",
+        "[data-key=go]"
+      ],
+      "wait": 800
+    },
+    {
+      "name": "desk-new",
+      "hash": "#demo=desk-new",
+      "wait": 600
+    },
+    {
+      "name": "desk",
+      "hash": "#demo=desk",
+      "wait": 600
+    },
+    {
+      "name": "desk-asked",
+      "hash": "#demo=asked",
+      "hero": true,
+      "wait": 600
+    },
+    {
+      "name": "seller-ready",
+      "hash": "#demo=ready",
+      "wait": 600
+    },
+    {
+      "name": "seller-running",
+      "hash": "#demo=running",
+      "wait": 600
+    },
+    {
+      "name": "seller-less-sheet",
+      "hash": "#demo=running",
+      "clicks": [
+        "[data-key=less]"
+      ],
+      "wait": 800
+    },
+    {
+      "name": "seller-still",
+      "hash": "#demo=still",
+      "wait": 600
+    },
+    {
+      "name": "seller-stopped",
+      "hash": "#demo=over",
+      "wait": 600
+    },
+    {
+      "name": "caller-page",
+      "hash": "#demo=page",
+      "wait": 600
+    },
+    {
+      "name": "caller-harbor",
+      "hash": "#demo=harbor",
+      "wait": 600
+    },
+    {
+      "name": "caller-room",
+      "hash": "#demo=room",
+      "wait": 600
+    },
+    {
+      "name": "caller-reach",
+      "hash": "#demo=page",
+      "clicks": [
+        "[data-key=go]"
+      ],
+      "wait": 600
+    },
+    {
+      "name": "caller-sheet",
+      "hash": "#demo=page",
+      "clicks": [
+        "[data-key=go]",
+        "[data-key=go]"
+      ],
+      "wait": 900
+    },
+    {
+      "name": "caller-declined",
+      "hash": "#demo=refused",
+      "clicks": [
+        "[data-key=go]",
+        "[data-key=go]",
+        ".sheet [data-key=yes]"
+      ],
+      "wait": 1200
+    },
+    {
+      "name": "room-sheet",
+      "hash": "#demo=room",
+      "clicks": [
+        "[data-key=go]"
+      ],
+      "wait": 900
+    },
+    {
+      "name": "waiting",
+      "hash": "#demo=waiting",
+      "wait": 600
+    },
+    {
+      "name": "nobody-late",
+      "hash": "#demo=nobody",
+      "wait": 600
+    },
+    {
+      "name": "caller-start",
+      "hash": "#demo=lina-ready",
+      "wait": 600
+    },
+    {
+      "name": "talking",
+      "hash": "#demo=talking",
+      "hero": true,
+      "wait": 600
+    },
+    {
+      "name": "still-talking",
+      "hash": "#demo=still-talking",
+      "wait": 600
+    },
+    {
+      "name": "used-up",
+      "hash": "#demo=used-up",
+      "wait": 600
+    },
+    {
+      "name": "add-sheet",
+      "hash": "#demo=used-up",
+      "clicks": [
+        "[data-key=add]"
+      ],
+      "wait": 900
+    },
+    {
+      "name": "stopped",
+      "hash": "#demo=still-talking",
+      "clicks": [
+        "[data-key=stop]"
+      ],
+      "motion": true,
+      "hero": true,
+      "wait": 1500
+    },
+    {
+      "name": "room-running",
+      "hash": "#demo=room-running",
+      "wait": 600
+    },
+    {
+      "name": "room-in-use",
+      "hash": "#demo=room-in-use",
+      "wait": 600
+    },
+    {
+      "name": "page-closed",
+      "hash": "#demo=closed",
+      "wait": 600
+    },
+    {
+      "name": "people",
+      "hash": "#demo=people",
+      "wait": 600
+    },
+    {
+      "name": "people-sheet",
+      "hash": "#demo=people",
+      "clicks": [
+        "[data-key=off1]"
+      ],
+      "wait": 800
+    },
+    {
+      "name": "join",
+      "hash": "#demo=join",
+      "wait": 600
+    },
+    {
+      "name": "let-in",
+      "hash": "#demo=add",
+      "wait": 600
+    },
+    {
+      "name": "link-broken",
+      "hash": "#page=0x",
+      "wait": 600
+    }
   ]
 }

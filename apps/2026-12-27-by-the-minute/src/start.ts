@@ -2,7 +2,7 @@
 
 import { openPageCall, setPageCall, type PageSeen } from "./chain/minute.ts";
 import type { Terms } from "./domain/meter.ts";
-import { price, readTimesIn } from "./domain/words.ts";
+import { money, price, readTimesIn } from "./domain/words.ts";
 import { HARBOR, LINA, nextMove, PEOPLE, ROOM, sample, stageFor, TRADES, type Stage } from "./demo/sample.ts";
 import { idFromHash, joinerFromHash } from "./site.ts";
 import type { App } from "./state/app.ts";
@@ -11,10 +11,11 @@ import { CallScreen, type CallWays } from "./ui/call.ts";
 import { PageScreen, ReachScreen, type Choice } from "./ui/caller.ts";
 import { Desk } from "./ui/desk.ts";
 import { fill, h } from "./ui/h.ts";
+import { Instrument } from "./ui/instrument.ts";
 import { go as button, Screen, type Shell } from "./ui/parts.ts";
 import { AddScreen, JoinScreen, PeopleScreen } from "./ui/people.ts";
 import type { Place } from "./ui/place.ts";
-import { draftOf, PICKS, priceScreen, type Draft } from "./ui/price.ts";
+import { draftOf, opening, PICKS, priceScreen, type Draft } from "./ui/price.ts";
 import { Sheet, type Ask } from "./ui/sheet.ts";
 import { World } from "./ui/world.ts";
 import "./ui/style.css";
@@ -230,7 +231,10 @@ function quiet(shell: Shell, text: string, again?: () => void): Live {
   return { screen };
 }
 function torn(shell: Shell, home: () => void): Live {
-  const screen = new Screen(shell);
-  screen.draw({ title: "This link is broken", known: h("p", null, "Ask for it again, or sell your own time."), act: button(null, "home", "Set my price", home) });
+  const screen = new Screen(shell), { rate, free } = draftOf(), { limit, minute } = opening({ rate, free });
+  const lines = new Instrument((n) => set(n));
+  const set = (n: number) => lines.set({ rate, free, limit, minute: n, from: `They put in ${money(limit)}`, to: "You get", dark: "yours", white: "goes back" });
+  set(minute);
+  screen.draw({ title: "This link is broken", known: h("p", null, "Ask for it again, or sell your own time."), lines, act: button(null, "home", "Set my price", home) });
   return { screen };
 }

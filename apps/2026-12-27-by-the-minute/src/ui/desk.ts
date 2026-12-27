@@ -47,9 +47,9 @@ export class Desk {
         ? [go(w, "copy", this.copy.words("Copy my link"), () => void this.copy.copy(link)), this.copy.shown()]
         : go(w, "open", "Open it again", () => void w.send("open", () => setOpenCall(p.id, true))),
       rest: h("div", { class: "links" },
-        mine && plain(w, "change", "Change it", ways.change),
+        mine && plain(w, "change", "Change page", ways.change),
         mine && plain(w, "people", "Who can answer", ways.people),
-        mine && open && plain(w, "close", "Close it", () => void w.send("close", () => setOpenCall(p.id, false))),
+        mine && open && plain(w, "close", "Close page", () => void w.send("close", () => setOpenCall(p.id, false))),
         plain(w, "chat", this.told || "Answer from Chats", () => { void w.chat().then((ok) => { if (!ok) { this.told = w.sample ? "Works in the Polkadot app" : "Look for By the Minute in Chats"; this.update(); } }); })),
     });
   }

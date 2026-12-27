@@ -23,25 +23,22 @@ const flat = (c: Child): Node[] => (c === null || c === undefined || c === false
 /** One screen. draw() changes only what looks different, so a field keeps its cursor and a button its press. */
 export class Screen {
   readonly el: HTMLElement;
-  private h1 = h("h1", { tabindex: "-1" });
+  private h1 = h("h1", { tabindex: "-1", "aria-live": "polite" });
   private known = h("div", { class: "known" });
   private slots = { answers: h("div", { class: "answers" }), act: h("div", { class: "act" }), rest: h("div", { class: "rest" }) };
   private lines: HTMLElement | null = null;
-  private said = h("p", { class: "sr", role: "status" });
 
   constructor(s: Shell) {
     const name = "By the Minute";
     this.el = h("div", { class: "page" },
       h("header", { class: "top" }, s.home ? h("button", { class: "name", type: "button", "data-key": "home", onclick: s.home }, name) : h("p", { class: "name" }, name), s.sample && h("p", null, "Sample")),
-      h("main", null, h("div", { class: "ask" }, this.h1, this.known), this.slots.answers, this.slots.act, this.slots.rest, this.said));
+      h("main", null, h("div", { class: "ask" }, this.h1, this.known), this.slots.answers, this.slots.act, this.slots.rest));
   }
 
   draw(f: Frame): void {
     if (this.h1.textContent !== f.title) {
-      const first = this.h1.textContent === "";
       this.h1.textContent = f.title;
       this.h1.toggleAttribute("data-content", f.named === true);
-      if (!first) this.said.textContent = f.title;
     }
     this.put(this.known, f.known);
     this.put(this.slots.answers, f.answers);

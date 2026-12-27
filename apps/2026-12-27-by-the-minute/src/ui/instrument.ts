@@ -102,9 +102,12 @@ export class Instrument {
     fill(this.white, h("p", null, h("b", null, paid), h("span", null, v.dark)), h("p", null, h("b", null, back), h("span", null, v.white)));
     // The same figures in the other color, shown only where the dark side reaches (style.css, .dark).
     fill(this.dark, h("i", { "data-f": paid, "data-l": v.dark }), h("i", { "data-f": back, "data-l": v.white }));
-    this.bar.style.setProperty("--cut", `${Number((cost * 10_000n) / v.limit) / 100}%`);
-    this.bar.classList.toggle("long", paid.length + back.length > 9);
-    this.bar.classList.toggle("parted", v.parted === true);
+    const long = paid.length + back.length > 9, share = Number((cost * 10_000n) / v.limit) / 100;
+    // Once parted, the two blocks are two receipts and no scale: each is wide enough for its own sum.
+    const least = long ? 38 : 32, parted = v.parted === true && cost > 0n && cost < v.limit;
+    this.bar.style.setProperty("--cut", `${parted ? Math.max(least, Math.min(100 - least, share)) : share}%`);
+    this.bar.classList.toggle("long", long);
+    this.bar.classList.toggle("parted", parted);
     this.draw();
   }
 
@@ -136,6 +139,7 @@ export class Instrument {
     g.fillStyle = yours;
     for (let m = 0; m <= span; m += every) g.fillRect(Math.min(w - 2, Math.max(0, x(m) - 1)), height - tick, 2, m % (every * 5) === 0 ? tick : tick / 2);
 
+    // Past where it stopped, or where the caller has said yes to, nothing is drawn as if it happened.
     const solid = v.until === undefined ? span : v.exact ?? v.minute;
     const line = (shape: number[], down: boolean, color: string) => {
       const y = (i: number) => top + deep * (down ? shape[i]! : 1 - shape[i]!);
@@ -143,7 +147,7 @@ export class Instrument {
         if (b <= a) continue;
         g.save();
         g.beginPath();
-        g.rect(x(a), 0, x(b) - x(a), height);
+        g.rect(x(a), 0, x(b) - x(a) - (b < span ? thick / 2 : 0), height);
         g.clip();
         g.beginPath();
         for (let i = 0; i <= POINTS; i++) { const px = (i / POINTS) * w; if (i === 0) g.moveTo(px, y(i)); else { if (Math.abs(shape[i]! - shape[i - 1]!) > 1e-4) g.lineTo(px, y(i - 1)); g.lineTo(px, y(i)); } }

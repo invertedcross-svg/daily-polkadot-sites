@@ -5,7 +5,7 @@ import { ChainError } from "../chain/errors.ts";
 import type { FakeContract } from "../chain/fake.ts";
 import { addPersonCall, askCall, keepOnCall, openPageCall, readyCall, roomOfAsk, roomOfPage, rules, setOpenCall, startCall, stopCall, type Desk, type Signal } from "../chain/minute.ts";
 import { UNIT } from "../domain/cash.ts";
-import { WAIT, type Terms } from "../domain/meter.ts";
+import { leftBehind, WAIT, type Terms } from "../domain/meter.ts";
 import { keysFrom, packNote, seal, type Note } from "../domain/seal.ts";
 import type { Place } from "../ui/place.ts";
 import type { Scenario } from "./scenario.ts";
@@ -128,7 +128,7 @@ export const sample: Scenario<Desk, Signal, Stage> & { stages: Record<Stage, { a
     /** The accountants: $30 in, and 15 minutes with no answer. */
     nobody: on("june", { at: "call", id: CALL }, (c) => { asking(evening(c), "june", HARBOR, 30).advance(WAIT + 60); }),
     "lina-ready": on("theo", { at: "call", id: CALL }, (c) => { readied(c).advance(20); }),
-    talking: on("theo", { at: "call", id: CALL }, (c) => { started(c).advance(11 * MINUTE); }),
+    talking: on("theo", { at: "call", id: CALL }, (c) => { started(c).advance(8 * MINUTE + 30); }),
     "still-talking": on("theo", { at: "call", id: CALL }, stands),
     "used-up": on("theo", { at: "call", id: CALL }, (c) => { kept(c).advance(5 * MINUTE + 5); }),
     stopped: on("theo", { at: "call", id: CALL }, finished),
@@ -175,6 +175,7 @@ export function nextMove(c: C, me: string): { say: string; run(): void } | null 
     const t = d.pages[p - 1]!.terms, sum = t.rate * BigInt(t.walkIn ? 60 : t.rate >= 2n * UNIT ? 10 : 15);
     return { say: t.walkIn ? "Theo walks in" : "Theo asks", run: () => { c.fund(PEOPLE.theo, sum); askFor(c, "theo", p, sum); c.as(me); } };
   }
+  if (leftBehind(a, c.clock)) return null;
   const seller = d.pages[a.page - 1]!, first = nameOf(seller.owner === me ? a.caller : a.who ?? seller.owner);
   if (a.caller === me) return a.state === "asked" ? { say: `${first} is ready`, run: by(seller.owner, () => c.run(readyCall(id))) } : null;
   if (a.state === "ready") return { say: `${first} starts it`, run: by(a.caller, () => c.run(startCall(id))) };
