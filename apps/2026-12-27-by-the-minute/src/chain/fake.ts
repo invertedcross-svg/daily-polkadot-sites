@@ -54,6 +54,9 @@ export class FakeContract<S> implements Contract {
   /** Applies a call now, as the current person. */
   run(call: Call) { this.apply(call); return this; }
 
+  /** The state as it stands, for seeding a story. A copy. */
+  peek(): S { return structuredClone(this.world.state); }
+
   me() { return this.who; }
   now() { return this.clock; }
   async cash() { return this.who === null ? null : this.world.cash.get(this.who) ?? 0n; }

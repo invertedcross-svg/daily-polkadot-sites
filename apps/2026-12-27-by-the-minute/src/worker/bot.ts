@@ -135,8 +135,10 @@ export class Bot {
     return this.saving;
   }
 
-  private async post(roomId: string, text: string, options: readonly Option[]) {
-    await this.d.post(roomId, text, options);
+  /** Shows the options only when they are not the ones already on screen: a menu after every line is noise. */
+  private async post(roomId: string, text: string, options: readonly Option[], show = false) {
+    const old = JSON.stringify((this.memory.offers[roomId] ?? []).map((o) => o.title)) === JSON.stringify(options.map((o) => o.title));
+    await this.d.post(roomId, text, old && !show ? [] : options);
     this.memory.offers[roomId] = [...options];
     await this.save(); // right after each message, so a restart never repeats one
   }
@@ -209,8 +211,9 @@ export class Bot {
       if (!room) return await this.post(roomId, script.words.expired, []);
       if (option?.id === NO) return await this.post(roomId, script.words.dropped, room.options);
       if (option?.id === YES) return asked ? await this.run(contract, me, roomId, room, asked) : await this.post(roomId, script.words.expired, room.options);
-      const current = option && room.options.find((o) => o.id === option.id);
-      if (option && !current) return await this.post(roomId, script.words.expired, room.options);
+      // The option's own words work too, even when this message comes before any menu.
+      const current = option ? room.options.find((o) => o.id === option.id) : /\D/.test(text.trim()) ? pick(text, room.options) : null;
+      if (option && !current) return await this.post(roomId, script.words.expired, room.options, true);
       const reply = current ? await script.act(contract, me, room, current) : await script.read(contract, me, room, text);
       if ("say" in reply) return await this.post(roomId, reply.say, room.options);
       if (!this.d.canSign()) {

@@ -1,8 +1,8 @@
 {
   "timezone": "America/New_York",
   "states": [
-    { "name": "start", "hash": "" },
-    { "name": "demo-start", "hash": "#demo=start", "wait": 1000 },
-    { "name": "demo-error", "hash": "#demo=refused", "wait": 1000 }
+    { "name": "start", "hash": "", "hero": true },
+    { "name": "start-adviser", "hash": "#demo=start", "clicks": ["[data-key=p2]"], "wait": 700 },
+    { "name": "start-room", "hash": "#demo=start", "clicks": ["[data-key=p0]"], "wait": 700 }
   ]
 }

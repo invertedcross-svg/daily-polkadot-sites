@@ -1,17 +1,33 @@
-// The chat end to end on the fakes: one phone, one contract, a chat that records what it is told.
+// The chat's engine on a small contract (testing/jar.ts): one phone, and a chat that records what it is
+// told. What this product says is tested in script.test.ts.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ChainError } from "../chain/errors.ts";
-import { putCall, readJar, rules } from "../chain/example.ts";
 import { FakeContract } from "../chain/fake.ts";
 import { localStore } from "../chain/host.ts";
-import { UNIT } from "../domain/cash.ts";
-import { Bot, loadMemory, type Deps } from "./bot.ts";
+import { parseCash, UNIT } from "../domain/cash.ts";
+import { Bot, loadMemory, type Deps, type Script } from "./bot.ts";
 import { Log } from "./log.ts";
-import { script } from "./script.ts";
+import { putCall, readJar, rules, takeCall } from "../testing/jar.ts";
+import { makeScript } from "./script.ts";
 
 const [ANA, BEN] = ["0xa1", "0xb2"];
 const ROOM = "room-1";
+
+const { words } = makeScript({ secret: async () => new Uint8Array(32), me: async () => null, names: async () => ({}), random: (n) => new Uint8Array(n) });
+const script: Script = {
+  words,
+  look: async (c) => {
+    const jar = await readJar(c);
+    return [{
+      source: "jar", name: "Jar",
+      events: [{ key: "ready", text: "[Ready]", catchUp: true }, ...(jar.total >= 10n * UNIT ? [{ key: "ten", text: "[The jar reached 10 CASH]", catchUp: false, notify: "10" }] : [])],
+      options: [{ id: "see", title: "See the jar" }, ...(jar.mine > 0n ? [{ id: "take", title: "Take it out" }] : [])],
+    }];
+  },
+  act: async (_c, _me, _room, option) => (option.id === "take" ? { call: takeCall(), review: "[Take it out?]", done: "[Taken]" } : { say: "[The jar]" }),
+  read: async (_c, _me, _room, text) => { const a = parseCash(text); return a ? { call: putCall(a), review: "[Put in?]", done: `[Put in ${text}]` } : { say: "[Type an amount]" }; },
+};
 
 function phone(over: Partial<Deps> = {}) {
   const contract = new FakeContract(rules, 1000).fund(ANA, 50n * UNIT).fund(BEN, 50n * UNIT).as(ANA);
@@ -114,7 +130,7 @@ test("failures get the product's words, before and after the yes", async () => {
   const bot = p.make();
   await bot.tick();
   await bot.onText(ROOM, "500");
-  assert.match(p.last()?.text ?? "", /Not enough CASH/);
+  assert.match(p.last()?.text ?? "", /you have/);
   await bot.onText(ROOM, "5");
   p.contract.failNext = new ChainError({ code: "unconfirmed" }, "unknown");
   await bot.onText(ROOM, "1");
