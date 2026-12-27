@@ -27,6 +27,7 @@ function putIn(w: World, p: PageSeen, ch: Choice, done: () => void): Ask {
     title: `Put in ${sum}?`, promise: "What you don’t use comes back.",
     rows: [
       [`${t.walkIn ? t.name : who} gets`, `${money(t.rate)} for each whole minute${t.free ? ` after the first ${t.free}` : ""}`],
+      ["Stopping", t.walkIn ? "Any time. It lands a few seconds after your tap" : "Either of you, any time. It lands a few seconds after the tap"],
       t.walkIn ? ["The clock", "Starts now"] : ["No answer", "Take it all back, any time before the clock starts"],
       ["Where it waits", `In a contract, not with ${t.walkIn ? t.name : who}. It’s test money`],
       ["Everyone can see", t.walkIn ? "The sums and the times" : "The sums and the times, not your note"],

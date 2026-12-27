@@ -78,7 +78,7 @@ export function callFrame(w: World, p: PageSeen, a: AskSeen, lines: Instrument, 
   }));
   if (!mine) return {
     ...base, title: room ? `${p.terms.name} is in use` : stands ? "The clock stands still" : `Talking to ${other}`,
-    known: h("p", null, stands ? (usedUp(a) ? `${other}’s ${limit} is used up.` : `${other} hasn’t said to go on.`) : room ? `They’re asked again at ${clock(a.until)}.` : `${here(w, other, now)}The next “still talking?” is at ${clock(a.until)}.`),
+    known: h("p", null, stands ? (usedUp(a) ? `${other}’s ${limit} is used up.` : `${other} hasn’t said to go on.`) : room ? `They’re asked again at ${clock(a.until)}.` : `${here(w, other, now)}${other} is asked again at ${clock(a.until)}.`),
     act: go(w, "stop", "Stop the clock", stop, { also: less }),
   };
   const all = usedUp(a);
@@ -96,15 +96,15 @@ export function callFrame(w: World, p: PageSeen, a: AskSeen, lines: Instrument, 
   };
   return {
     ...base, title: room ? `You’re in ${p.terms.name}` : `Talking to ${other}`,
-    known: h("p", null, `${here(w, other, now)}${all ? `The ${limit} lasts until ${clock(a.until)}.` : `Asks you again at ${clock(a.until)}.`}`),
-    act: go(w, "stop", "Stop the clock", stop), rest: h("p", { class: "row" }, "Your Stop takes a few seconds to land. The clock counts until then."),
+    known: h("p", null, `${here(w, other, now)}${all ? `The ${limit} lasts until ${clock(a.until)}.` : `You’re asked again at ${clock(a.until)}.`}`),
+    act: go(w, "stop", "Stop the clock", stop),
   };
 }
 
 /** Whether the other side has this open. Nothing until they were heard once. */
 function here(w: World, other: string, now: number): string {
   const { here } = w.state.get();
-  return here === 0 ? "" : w.sample || now - here < FRESH ? `${other} is here. ` : `${other}’s phone is away. `;
+  return here === 0 ? "" : w.sample || now - here < FRESH ? "You’re both here. " : `${other}’s phone is away. `;
 }
 function note(w: World, a: AskSeen): Child {
   const n = w.notes.get(a.id);

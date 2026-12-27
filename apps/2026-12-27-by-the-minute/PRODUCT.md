@@ -74,7 +74,7 @@ The sample opens on a call that is running, and three sellers can be tried: a tu
 
 **What a stranger still sees:** each page and its price, which accounts paid it, when, how long and how much. The number and the question are sealed.
 
-**How long it lasts:** pages and receipts stay in the contract. This is a test network and can be reset. The key that opens callers' numbers stays on the seller's phone: on a new phone, open requests can't be read.
+**How long it lasts:** pages and receipts stay in the contract. This is a test network and can be reset. The key that opens callers' notes comes from the seller's wallet, or from the phone where the app won't give one: then a new phone can't read open requests.
 
 ## Stack
 

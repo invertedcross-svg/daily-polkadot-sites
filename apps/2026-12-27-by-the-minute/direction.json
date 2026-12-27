@@ -72,7 +72,7 @@
   "radius": [
     0
   ],
-  "motion": "The minute line slides along the scale in 200 ms and the two lines redraw to it, one after the other, in a straight move with no bounce.",
+  "motion": "The blue line slides along the scale in 200 ms and the two staircases redraw to it, one after the other, in a straight move with no bounce. At Stop the blue line comes down through the bar and the two sums slide apart.",
   "bans": [
     "a price and its button in one card",
     "a flat lilac page with a red button",
@@ -87,5 +87,5 @@
     "Set a price. Send the link.",
     "Stopped at 16 minutes. $14 paid, $1 back."
   ],
-  "first_screen": "At 390 by 844, on mauve. Top row at 24 to 48: 'By the Minute' left, 'Sample' right. The question 'What do you charge per minute?' in two lines of 44 px to y 138. Four square answers from y 152 to 226: $0.40 room hire, $1 tutor (chosen, blue outline), $3 adviser, Other. Two crossing lines from y 276 to 436, white falling from 'They put in $15', dark rising to 'You get', over a scale of 18 minutes, with a blue line at minute 11. Under it, from y 484 to 568, a bar split at the same place: '$9 yours at 11 minutes' on dark, '$6 theirs' on white, both 78 px. The blue button 'Get my $1/min link' from y 584 to 648. Then two rows: 'You talk or meet, first 2 minutes free' and 'Either one stops, the rest goes back'."
+  "first_screen": "At 390 by 844, on mauve. Top row at 20 to 48: 'By the Minute' left, 'Sample' right. The question 'What’s your price per minute?' in two lines of 44 px. Four square answers about y 175 to 250: $0.40 room hire, $1 tutor (chosen, blue outline), $3 adviser, Other. Two staircases that cross, one step for each whole minute, white falling from 'They put in $15', dark rising to 'You get', over a scale of 18 minutes, with a blue line and its handle at 11 min; they take the height the words leave. Under them a bar split where the money is: '$9 yours' on dark, '$6 goes back' on white, both 78 px. The blue button 'Get my $1/min link'. Then two rows: 'First 2 min free' with minus and plus, and 'Either one stops it'. On a desktop the question is 78 px at the left with its answers, the button and the rows; the lines and the bar fill the right."
 }

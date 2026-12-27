@@ -108,6 +108,8 @@ export class Instrument {
     this.bar.style.setProperty("--cut", `${parted ? Math.max(least, Math.min(100 - least, share)) : share}%`);
     this.bar.classList.toggle("long", long);
     this.bar.classList.toggle("parted", parted);
+    // The moment it stops, and not when an old call is opened: the minute's line comes down and parts them.
+    if (parted && old && !old.parted) this.bar.classList.add("just");
     this.draw();
   }
 
@@ -147,7 +149,7 @@ export class Instrument {
         if (b <= a) continue;
         g.save();
         g.beginPath();
-        g.rect(x(a), 0, x(b) - x(a) - (b < span ? thick / 2 : 0), height);
+        g.rect(x(a), 0, x(b) - x(a) + (b >= span ? 0 : width === thick ? thick / 2 : -1.5), height);
         g.clip();
         g.beginPath();
         for (let i = 0; i <= POINTS; i++) { const px = (i / POINTS) * w; if (i === 0) g.moveTo(px, y(i)); else { if (Math.abs(shape[i]! - shape[i - 1]!) > 1e-4) g.lineTo(px, y(i - 1)); g.lineTo(px, y(i)); } }
