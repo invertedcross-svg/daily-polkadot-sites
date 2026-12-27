@@ -134,7 +134,7 @@ export class Instrument {
     this.join.style.setProperty("--wide", String(Math.abs(at - share / 100)));
     this.join.classList.toggle("left", at > share / 100);
     // A block too narrow for its own sum has it beside it, on the ground. Both blocks give way alike, so they stay true to each other.
-    const need = ((long ? 150 : 124) / wide) * 100, small = !parted ? "" : 100 - share < need ? "back" : share < need ? "paid" : "", k = small ? 1 - need / 100 : 1;
+    const need = ((long ? 150 : 124) / wide) * 100, tight = ((long ? 133 : 112) / wide) * 100, small = !parted ? "" : 100 - share < tight ? "back" : share < tight ? "paid" : "", k = small ? 1 - need / 100 : 1;
     this.bar.classList.toggle("slim-back", small === "back");
     this.bar.classList.toggle("slim-paid", small === "paid");
     this.bar.style.setProperty("--dark", small ? `${share * k}%` : `calc(${share}% - 9px)`);

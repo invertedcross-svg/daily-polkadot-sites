@@ -2,7 +2,11 @@
 
 | Review | Rounds | Last scores |
 |---|---|---|
-SCORES
+| Design critic | 3 | **rework**: finish 3, the rest 4 or 5. Its slips are fixed since, and nobody has reviewed the fixes |
+| First-screen critic | 2 | pass, 24 of 30 |
+| Product reviewer | 1 | pass, 4 in every score, needs in-app proof |
+| Readers | 2 | 13 screens unsure, 9 for one reason, fixed since |
+| Finish pass | 2 | 72 rows, then 34 |
 
 ## Promises and their tests
 

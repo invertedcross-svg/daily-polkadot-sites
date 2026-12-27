@@ -10,7 +10,7 @@
 
 ## Rounds
 
-ROUNDS
+First-screen critic 2 (20, then 24 and a pass). Readers 2 (9 unsure screens, then 13, 9 of them for one word on a flag). Finish pass 2 (72 rows, then 34). Product reviewer 1, passed, lowest score 4. Design critic 3, never passed (lowest 3 each time: typography and finish, then layout and finish, then finish alone). Three of the last round's slips came in with fixes for the round before.
 
 ## Deal
 
@@ -18,4 +18,4 @@ A20 one question per screen, B07 scientific instrument, canvas on mauve, Smooch 
 
 ## Time
 
-TIME
+Three hours. The first went on three pitch rounds, the contract and its trial on Paseo, the rest on the screens. Each look at a change waits nine minutes for the photo run, and there were 22 of them.
