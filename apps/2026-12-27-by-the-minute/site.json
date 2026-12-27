@@ -6,7 +6,7 @@
   "bar": {
     "depth": ["multiparty", "realtime", "crypto"],
     "stack": ["contracts", "assets", "statements", "app"],
-    "capabilities": ["contract", "signer", "assets", "statement-store", "chat", "notifications", "username", "host-storage", "encryption"]
+    "capabilities": ["contract", "signer", "assets", "statement-store", "chat", "notifications", "username", "host-storage"]
   },
   "originality": { "shape": "meter", "nearest": ["nine-left-dec21", "clocked-on-dec22", "sign-off-dec16"] }
 }
