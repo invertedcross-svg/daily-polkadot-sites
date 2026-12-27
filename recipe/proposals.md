@@ -273,3 +273,33 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `recipe/1-pitch.md`, `recipe/ref/known-facts.md`
 - Change: a product with `bulletin` in its stack says in PRODUCT.md who stores the files again, when, and what a person sees before they go. Three product reviews asked for it. `known-facts.md` now says how to read the day (done).
 - Kind: stage
+
+## 2026-12-27 By the Minute: two rounds spent on ideas only one kind of person could use
+- File: `recipe/1-pitch.md`, `recipe/prompts/pitch-review.md`
+- Change: the pitch names three unlike sellers or groups who could set the product up as their own, and what each types in. The first rule of the recipe (27 Dec) and the reviewers' checks now ask for it (done).
+- Kind: stage
+
+## 2026-12-27 By the Minute: a sum in a sheet that was a minute old
+- File: `tools/quality/check.mjs`
+- Change: where a state has a moving figure, open every sheet it offers after 3 seconds and report a money figure in the sheet that is on neither the screen before nor the screen after.
+- Kind: script
+
+## 2026-12-27 By the Minute: the person who ended it never saw how it ended
+- File: `recipe/4-build.md`
+- Change: in the walk of the core action: "Do it from each side. The one who presses the last button sees the same result as the other, before anything else."
+- Kind: stage
+
+## 2026-12-27 By the Minute: a typed answer nobody tried
+- File: `recipe/4-build.md`
+- Change: a state with an odd value typed into every "Other" field, such as 2.75, so that what the page works out from it is on a picture.
+- Kind: stage
+
+## 2026-12-27 By the Minute: labels over a chart read as headings
+- File: `design/type/rules.md`
+- Change: a line in a chart is named in the line's own color, on it or touching it, and a control that changes one stretch of it stands on that stretch.
+- Kind: menu
+
+## 2026-12-27 By the Minute: sealed notes the check couldn't see
+- File: `tools/recipe/check.mjs`, `tools/quality/recipe-check.mjs`
+- Change: the capability `encryption` is also found by `@noble/ciphers`.
+- Kind: script

@@ -32,3 +32,16 @@ Each page, its price, which accounts paid it, when, for how long and how much. T
 - Nothing was run inside the Polkadot app: signing in, putting money in, starting, stopping, the chat, notifications and the live signals.
 - The contract has no outside audit. It has no owner and can't be changed.
 - Paseo is a test network and can be reset.
+
+## Finish, left as is
+
+- **The bar under the lines and the blue line above it don't meet:** the line stands at the minute and the bar splits at the money. With free minutes the two differ, and drawing them level would make one of them false.
+- **A side at $0 has no color of its own:** a sliver would say some money had moved.
+- **Sums with cents are set smaller on a phone:** two of them don't fit in the large size.
+- **After a stop, a small sum keeps enough room for its figure on a phone,** so $1 of $15 is drawn wider than a fifteenth. The two blocks are receipts by then, not a scale.
+- **The figure under the clock's flag steps aside:** half hidden, it reads as another figure.
+- **On a phone, the questions for a caller stand without the lines:** those were on the screen before.
+- **Where lists are short the screen ends early,** on a phone and on a desktop. Nothing is added to fill it.
+- **Under a sheet, a picture of the whole page shows a strip that isn't dimmed.** On a real screen the sheet covers what can be seen.
+- **The apostrophe and the comma are thinner than the letters:** that is how the typeface draws them.
+- **"In the sample" moves with the length of the screen:** it is only there in the sample.

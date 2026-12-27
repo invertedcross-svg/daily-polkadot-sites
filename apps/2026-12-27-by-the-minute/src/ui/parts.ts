@@ -32,7 +32,7 @@ export class Screen {
   constructor(s: Shell) {
     const name = "By the Minute";
     this.el = h("div", { class: "page" },
-      h("header", { class: "top" }, s.home ? h("button", { class: "name", type: "button", "data-key": "home", onclick: s.home }, name) : h("p", { class: "name" }, name), s.sample && h("p", null, "Sample")),
+      h("header", { class: "top" }, s.home ? h("button", { class: "name", type: "button", "data-key": "home", onclick: s.home }, name) : h("p", { class: "name" }, name), h("p", null, s.sample ? "Sample, test money" : "Test money")),
       this.main = h("main", null, h("div", { class: "ask" }, this.h1, this.known), this.slots.answers, this.slots.act, this.slots.rest));
   }
 
@@ -46,7 +46,7 @@ export class Screen {
     const lines = f.lines instanceof Instrument ? f.lines.el : f.lines ?? null;
     if (lines !== this.lines) { this.lines?.remove(); if (lines) this.slots.answers.after(lines); this.lines = lines; }
     // Nothing to choose: on a desktop the lines take the whole width, and the button stands beside the question.
-    this.main.classList.toggle("wide", f.lines instanceof Instrument && this.slots.answers.hidden);
+    this.main.classList.toggle("wide", f.lines instanceof Instrument && this.slots.answers.hidden === true);
     this.put(this.slots.act, f.act);
     this.put(this.slots.rest, f.rest);
   }

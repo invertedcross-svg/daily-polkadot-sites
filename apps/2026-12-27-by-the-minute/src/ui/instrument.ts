@@ -22,6 +22,8 @@ export interface View {
   until?: number;
   /** In the space the lines leave on the right: who can end it. */
   note?: string;
+  /** Nothing can start now: the lines show the price, and nothing on them moves. */
+  asleep?: boolean;
   /** It's over: the two sums have parted. */
   parted?: boolean;
 }
@@ -29,6 +31,8 @@ export interface View {
 const POINTS = 240;
 const EASE = (t: number) => 1 - (1 - t) ** 3;
 const MOVE = 200;
+/** Minutes between two figures on the scale. */
+const stepOf = (span: number): number => [5, 10, 20, 30, 60, 120, 240].find((n) => span / n <= 5.5) ?? 600;
 
 export class Instrument {
   readonly el: HTMLElement;
@@ -78,7 +82,7 @@ export class Instrument {
   }
   private to(n: number): void {
     const next = Math.max(0, Math.min(lasts(this.v!), n));
-    if (next !== this.v!.minute) this.move?.(next);
+    if (next !== this.v!.minute && !this.v!.asleep) this.move?.(next);
   }
   /** The scale runs one minute past the end, so the end is on it. */
   private span(): number { return lasts(this.v!) + 1; }
@@ -92,10 +96,12 @@ export class Instrument {
     if (this.from !== this.shape) this.began = performance.now();
 
     fill(this.ends, h("span", null, v.from), h("span", null, v.to));
-    const step = [5, 10, 20, 30, 60, 120, 240].find((n) => span / n <= 5.5) ?? 600;
+    this.el.classList.toggle("asleep", v.asleep === true);
+    this.el.classList.toggle("over", v.parted === true);
+    const step = stepOf(span), half = this.move ? 44 : 32;
     // A figure half behind the minute's flag reads as another figure: it steps aside.
-    const wide = this.plot.clientWidth || 350, flag = Math.max(44 / wide, Math.min(1 - 44 / wide, at));
-    fill(this.scale, Array.from({ length: Math.floor(span / step) + 1 }, (_, i) => h("span", { style: `left:${(i * step / span) * 100}%`, class: Math.abs(i * step / span - flag) < 60 / wide ? "off" : i * step / span > 0.97 && "end" }, i * step)));
+    const wide = this.plot.clientWidth || 350, flag = v.asleep || v.parted ? -1 : Math.max(half / wide, Math.min(1 - half / wide, at));
+    fill(this.scale, Array.from({ length: Math.floor(span / step) + 1 }, (_, i) => h("span", { style: `left:${(i * step / span) * 100}%`, class: Math.abs(i * step / span - flag) < (half + 14) / wide && "off" }, i * step)));
     this.plot.style.setProperty("--at", String(at));
     fill(this.note, v.note ?? null);
     // Out of the way while the clock is over it.
@@ -142,18 +148,20 @@ export class Instrument {
     const [yours, theirs, now] = ["--yours", "--theirs", "--now"].map((n) => css.getPropertyValue(n).trim()) as [string, string, string];
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, w, height);
-    const span = this.span(), tick = 14, thick = 6, top = thick / 2 + 8, deep = height - tick - 8 - top;
+    const span = this.span(), tick = 14, thick = 6, top = 15, deep = height - tick - 11 - top, step = stepOf(span);
+    // The two lines lie side by side, so where the sums are equal both can be seen.
+    const beside = (down: boolean) => (down ? -thick / 2 : thick / 2);
     const x = (m: number) => (m / span) * w;
 
     // The scale: a mark for each minute, or for each five when minutes would touch.
     const every = w / span >= 6 ? 1 : w / (span / 5) >= 6 ? 5 : 30;
     g.fillStyle = yours;
-    for (let m = 0; m <= span; m += every) g.fillRect(Math.min(w - 2, Math.max(0, x(m) - 1)), height - tick, 2, m % (every * 5) === 0 ? tick : tick / 2);
+    for (let m = 0; m <= span; m += every) g.fillRect(Math.min(w - 2, Math.max(0, x(m) - 1)), height - tick, 2, m % step === 0 ? tick : tick / 2);
 
     // Past where it stopped, or where the caller has said yes to, nothing is drawn as if it happened.
     const solid = v.until === undefined ? span : v.exact ?? v.minute;
     const line = (shape: number[], down: boolean, color: string) => {
-      const y = (i: number) => top + deep * (down ? shape[i]! : 1 - shape[i]!);
+      const y = (i: number) => top + beside(down) + deep * (down ? shape[i]! : 1 - shape[i]!);
       for (const [a, b, width] of [[0, solid, thick], [solid, v.until ?? span, 2]] as const) {
         if (b <= a) continue;
         g.save();
@@ -172,12 +180,18 @@ export class Instrument {
     line(white, true, theirs);
     line(dark, false, yours);
 
-    // This minute, and a pen on each line.
+    if (v.asleep) return;
+
+    // This minute, and a pen on each line. Where the caller is asked next, the two lines are closed off.
     const at = Math.min(v.exact ?? v.minute, lasts(v)), px = Math.max(1.5, Math.min(w - 1.5, x(at)));
     g.fillStyle = now;
     g.fillRect(px - 1.5, 0, 3, height);
+    if (v.exact !== undefined && v.until !== undefined && v.until > v.exact) {
+      const s = Number(costOf(v, Math.floor(v.until + 1e-6)) * 10_000n / v.limit) / 10_000, [a, b] = [top + deep * s - thick / 2, top + deep * (1 - s) + thick / 2];
+      g.fillRect(x(v.until) - 1, Math.min(a, b), 2, Math.abs(a - b));
+    }
     const share = Number(costOf(v, Math.floor(at)) * 10_000n / v.limit) / 10_000;
-    for (const [y, color] of [[top + deep * share, theirs], [top + deep * (1 - share), yours]] as const) {
+    for (const [y, color] of [[top + beside(true) + deep * share, theirs], [top + beside(false) + deep * (1 - share), yours]] as const) {
       const s = 9, cx = Math.max(s, Math.min(w - s, px));
       g.fillStyle = now;
       g.fillRect(cx - s, y - s, s * 2, s * 2);

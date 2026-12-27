@@ -33,7 +33,7 @@ const REFUSED: Record<string, string> = {
   NotAsked: "Someone else already took it.",
   NotYours: "Only the people on this page can do that.",
   AlreadyThere: "They can already answer.",
-  Full: "8 people can answer a page. Take someone off first.",
+  Full: "8 people can answer a page. Remove someone first.",
   BadWords: "One of those is too long.",
   BadTerms: "Check the price.",
   BadAmount: "That doesn’t cover one minute.",
@@ -47,7 +47,7 @@ export function trouble(f: Failure, sent: Sent = "no"): string {
     case "no-host": return "Open this in the Polkadot app to use money.";
     case "no-account": return "Sign in to the Polkadot app first.";
     case "not-allowed": return "The app may not send for this page. Allow it, then try again.";
-    case "declined": return "You turned it down. Nothing was sent.";
+    case "declined": return "You said no in the app. Nothing was sent.";
     case "timeout": return "The network took too long. Try again.";
     case "reverted": return REFUSED[f.name] ?? "It was refused. Nothing moved.";
     case "cash-short": return `That takes ${money(f.need)} and you have ${money(f.have)}.`;

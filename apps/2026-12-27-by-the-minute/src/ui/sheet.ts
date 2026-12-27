@@ -2,6 +2,7 @@
 // It stays up from the check to the block, and says each step in words.
 
 import type { Call, Contract } from "../chain/ports.ts";
+import { parseCash } from "../domain/cash.ts";
 import { trouble } from "../domain/words.ts";
 import { canRetry, underway, type Tx } from "../state/tx.ts";
 import { fill, h } from "./h.ts";
@@ -15,7 +16,7 @@ export interface Ask {
   /** Made when the person has opened the sheet, so a prompt for the account comes from a tap. */
   call(c: Contract, sum: string): Call | Promise<Call>;
   /** A sum to type, in dollars. */
-  sum?: { label: string; value: string };
+  sum?: { label: string };
   done(): void;
 }
 
@@ -37,9 +38,9 @@ export class Sheet {
   private title = h("h2", { id: "ask", tabindex: "-1" });
   private promise = h("p", { class: "promise" });
   private rows = h("dl", null);
-  private sum = h("input", { id: "sum", inputmode: "decimal", autocomplete: "off", maxlength: 7, "data-key": "sum", oninput: () => { this.check(); } });
+  private sum = h("input", { id: "sum", inputmode: "decimal", autocomplete: "off", maxlength: 7, "data-key": "sum", oninput: () => { this.check(); this.draw(); } });
   private label = h("label", { for: "sum" });
-  private field = h("p", { class: "field" }, this.label, this.sum);
+  private field = h("div", { class: "sum" }, this.label, h("span", { class: "typed" }, "$", this.sum));
   private foot = h("div", { class: "act", "aria-live": "polite" });
   /** The person put the sheet away. */
   onClose: () => void = () => undefined;
@@ -61,7 +62,7 @@ export class Sheet {
     fill(this.promise, ask.promise ?? null);
     this.field.hidden = !ask.sum;
     fill(this.label, ask.sum?.label ?? null);
-    this.sum.value = ask.sum?.value ?? "";
+    this.sum.value = "";
     fill(this.rows, ask.rows.map(([k, v]) => h("div", null, h("dt", null, k), h("dd", null, v))));
     lock(true);
     this.el.showModal();
@@ -70,10 +71,12 @@ export class Sheet {
     this.check();
   }
 
+  /** A sum was asked for and there is none yet. */
+  private blank(): boolean { return this.ask?.sum !== undefined && parseCash(this.sum.value) === null; }
   private turn = 0;
   private check(): void {
     const { ask } = this, mine = ++this.turn;
-    if (!ask) return;
+    if (!ask || this.blank()) return;
     const go = (call: Call) => { if (this.ask === ask && mine === this.turn) void this.tx.check(call); };
     void this.contract().then((c) => ask.call(c, this.sum.value)).then(go, () => go({ fn: "", args: [] }));
   }
@@ -107,6 +110,6 @@ export class Sheet {
     fill(this.foot, wait
       // "Not now" keeps its place, so the sheet does not drop under a thumb.
       ? [h("button", { class: "go", type: "button", disabled: true, "data-key": "yes" }, wait), h("span", { class: "plain gone", "aria-hidden": "true" })]
-      : [h("button", { class: "go", type: "button", "data-key": "yes", disabled: t.phase !== "review", onclick: () => void this.tx.confirm() }, typeof ask.button === "string" ? ask.button : ask.button(this.sum.value)), no]);
+      : [h("button", { class: "go", type: "button", "data-key": "yes", disabled: t.phase !== "review" || this.blank(), onclick: () => void this.tx.confirm() }, typeof ask.button === "string" ? ask.button : ask.button(this.sum.value)), no]);
   }
 }

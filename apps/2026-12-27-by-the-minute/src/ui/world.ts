@@ -235,7 +235,7 @@ export class World {
   remind(until: number | null): void {
     if (this.demo) return;
     const old = this.reminder;
-    this.reminder = old.then((id) => { if (id !== null) void cancelNotification(id); return until === null ? null : notify("By the Minute: still talking? The clock is about to stand still.", undefined, until - 60); }).catch(() => null);
+    this.reminder = old.then((id) => { if (id !== null) void cancelNotification(id); return until === null ? null : notify("By the Minute: still talking? The clock is about to pause.", undefined, until - 60); }).catch(() => null);
   }
   /** Opens the product's room in Chats. False when it can only be found by hand. */
   async chat(): Promise<boolean> {

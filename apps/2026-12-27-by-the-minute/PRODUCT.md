@@ -70,7 +70,7 @@ The sample opens on a call that is running, and three sellers can be tried: a tu
 - **Starting:** the seller says ready, then the caller starts it. Unanswered for 15 minutes, all of it can be taken back, and before that too.
 - **Any seller:** setup is name, what for and price. The sample holds three trades and changes between them.
 - **Chat:** ask, ready, start, still talking, stop and the receipt all work there.
-- **Honest wording:** the clock counts to the block Stop lands in, a few seconds after the tap, and the page says so.
+- **Honest wording:** the clock counts to the block Stop lands in, a few seconds after the tap. The sheet says a seller is paid seconds after it stops.
 
 **What a stranger still sees:** each page and its price, which accounts paid it, when, how long and how much. The number and the question are sealed.
 

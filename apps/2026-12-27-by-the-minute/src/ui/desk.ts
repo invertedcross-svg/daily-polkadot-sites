@@ -7,7 +7,7 @@ import { callFrame, type CallWays } from "./call.ts";
 import { h, type Child } from "./h.ts";
 import { Instrument } from "./instrument.ts";
 import { copier, go, plain, Screen, type Shell } from "./parts.ts";
-import { usual } from "./price.ts";
+import { opening, usual } from "./price.ts";
 import { World } from "./world.ts";
 
 export interface DeskWays extends CallWays { change(): void; people(): void; call(id: number): void; chat(): void }
@@ -16,7 +16,7 @@ export class Desk {
   readonly screen: Screen;
   private lines = new Instrument();
   private shape = new Instrument((n) => { this.minute = n; this.update(); });
-  private minute = 10;
+  private minute = -1;
   private copy = copier();
   private told = "";
   /** The call this screen saw running: its two sums stay up until the seller turns away. */
@@ -40,6 +40,7 @@ export class Desk {
     }
     const { free, doing } = w.state.get(), open = p.open, isFree = free > w.now(), mine = p.owner === w.me();
     const done = asks.filter((x) => x.state === "over" && x.mins > 0), limit = usual(p.terms.rate);
+    if (this.minute < 0) this.minute = opening(p.terms).minute;
     this.shape.set({ rate: p.terms.rate, free: p.terms.free, limit, minute: this.minute, from: `They put in ${money(limit)}`, to: "You earn", dark: "yours", white: "goes back" });
     const pick = (on: boolean, key: string, big: string, small: string) => h("button", { class: "key", type: "button", "data-key": key, disabled: doing !== null, "aria-pressed": String(isFree === on), onclick: () => void w.sayFree(on) }, h("b", null, big), h("span", null, small));
     const link = pageLink(p.id);
@@ -52,10 +53,10 @@ export class Desk {
         ? [go(w, "copy", this.copy.words("Copy my link"), () => void this.copy.copy(link)), this.copy.shown()]
         : go(w, "open", "Open it again", () => void w.send("open", () => setOpenCall(p.id, true))),
       rest: h("div", { class: "links" },
-        mine && plain(w, "change", "Change page", ways.change),
+        mine && plain(w, "change", "Edit page", ways.change),
         mine && plain(w, "people", "Who can answer", ways.people),
         mine && open && plain(w, "close", "Close page", () => void w.send("close", () => setOpenCall(p.id, false))),
-        plain(w, "chat", this.told || "Answer from Chats", () => { void w.chat().then((ok) => { if (!ok) { this.told = w.sample ? "Works in the Polkadot app" : "Look for By the Minute in Chats"; this.update(); } }); })),
+        plain(w, "chat", this.told || "Open the chat", () => { void w.chat().then((ok) => { if (!ok) { this.told = w.sample ? "Works in the Polkadot app" : "Look for By the Minute in Chats"; this.update(); } }); })),
     });
   }
 }

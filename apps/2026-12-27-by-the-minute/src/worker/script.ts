@@ -95,7 +95,7 @@ export function makeScript(kept: Kept): Script {
     const asks = now >= a.until - 60;
     if (asks && usedUp(a)) e.push({ key: `used:${a.id}:${a.until}`, text: `That’s all ${limit}. Type a sum to go on, like “5”.`, catchUp: true, notify: `That’s all ${limit}` });
     else if (asks) {
-      e.push({ key: `still:${a.id}:${a.until}`, text: `Still talking? ${whole(minutes(mins))}, ${money(cost)}.`, catchUp: true, notify: "Still talking? The clock is about to stand still" });
+      e.push({ key: `still:${a.id}:${a.until}`, text: `Still talking? ${whole(minutes(mins))}, ${money(cost)}.`, catchUp: true, notify: "Still talking? The clock is about to pause" });
       o.push({ id: `keep:${a.id}`, title: "Keep going" });
     }
     o.push({ id: `stop:${a.id}`, title: "Stop the clock" });
@@ -115,7 +115,7 @@ export function makeScript(kept: Kept): Script {
       o.push({ id: `reach:${a.id}`, title: `How to reach ${other}` }, { id: `stop:${a.id}`, title: "Not now" });
     } else if (a.state === "running") {
       e.push({ key: key("on"), text: p.terms.walkIn ? `Someone is in ${p.terms.name}, up to ${limit}.` : `Running with ${other}.`, catchUp: true, notify: p.terms.walkIn ? `Someone is in ${p.terms.name}` : `The clock is running with ${other}` });
-      if (still(a, now)) e.push({ key: `s-still:${a.id}:${a.until}`, text: `The clock stands still at ${whole(minutes(mins))}, ${money(cost)}.`, catchUp: true });
+      if (still(a, now)) e.push({ key: `s-still:${a.id}:${a.until}`, text: `The clock is paused at ${whole(minutes(mins))}, ${money(cost)}.`, catchUp: true });
       o.push({ id: `stop:${a.id}`, title: "Stop the clock" }, { id: `free:${a.id}`, title: "End it for nothing" });
     }
   }

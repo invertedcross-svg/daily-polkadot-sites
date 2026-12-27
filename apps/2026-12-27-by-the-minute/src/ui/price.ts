@@ -39,7 +39,7 @@ export function priceScreen(d: Draft, o: Shell & { button: string; pick(i: numbe
   const lines = new Instrument((n) => { minute = n; show(); }, free);
   const set = (rate: bigint) => { d.rate = rate; ({ limit, minute } = opening(d)); };
 
-  const other = h("input", { id: "other", inputmode: "decimal", autocomplete: "off", maxlength: 7, placeholder: "1.50", "data-key": "price", "aria-label": "Your price per minute", value: d.other ?? "", oninput: () => {
+  const other = h("input", { id: "other", inputmode: "decimal", autocomplete: "off", maxlength: 7, "data-key": "price", "aria-label": "Your price per minute", value: d.other ?? "", oninput: () => {
     d.other = other.value;
     const v = parseCash(other.value);
     if (v !== null && v > 0n && v <= 1000n * UNIT) set(v);
@@ -52,15 +52,15 @@ export function priceScreen(d: Draft, o: Shell & { button: string; pick(i: numbe
     const v = d.other === null ? d.rate : parseCash(d.other);
     fill(keys, PICKS.map((p, i) => h("button", { class: "key", type: "button", "data-key": `p${i}`, "aria-pressed": String(d.other === null && d.rate === p.rate), onclick: () => { Object.assign(d, { other: null, free: p.free, every: p.every, walkIn: p.walkIn }); set(p.rate); o.pick(i); show(); } },
       h("b", null, money(p.rate)), h("span", { data: true }, p.what))),
-      h("button", { class: "key", type: "button", "data-key": "other", "aria-pressed": String(d.other !== null), onclick: () => { d.other ??= ""; show(); other.focus(); } }, h("b", null, "Other")));
+      h("button", { class: "key", type: "button", "data-key": "other", "aria-pressed": String(d.other !== null), onclick: () => { if (d.other === null) { d.other = other.value = "1.50"; set(150n * CENT); } show(); other.focus(); other.select(); } }, h("b", null, "Other")));
     typed.hidden = d.other === null;
     less.disabled = d.free === 0;
     more.disabled = d.free === 15;
     fill(count, d.free);
-    lines.set({ rate: d.rate, free: d.free, limit, minute, from: `They put in ${money(limit)}`, to: "You earn", dark: "yours", white: "goes back", note: "Either side stops the clock" });
+    lines.set({ rate: d.rate, free: d.free, limit, minute, from: `They put in ${money(limit)}`, to: "You earn", dark: "yours", white: "goes back", note: "Either side can stop" });
     screen.draw({
       title: "What’s your price per minute?", answers: [keys, typed], lines,
-      act: go(null, "go", o.button.replace("%", money(d.rate)), o.next, { off: v === null || v === 0n || v > 1000n * UNIT }),
+      act: go(null, "go", o.button, o.next, { off: v === null || v === 0n || v > 1000n * UNIT }),
     });
   }
   show();

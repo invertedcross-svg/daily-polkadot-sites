@@ -106,7 +106,7 @@ async function open(app: App, root: HTMLElement, stage: Stage | null): Promise<v
     switch (to.at) {
       case "price":
         void w.visit(null);
-        set({ screen: priceScreen(draft, { sample: shell.sample, home: editing === null ? undefined : home, button: editing === null ? "Get my %/min link" : "Keep %/min", pick: (i) => { trade = i; draft.name = draft.about = ""; }, next: () => { if (editing === null) go({ at: "about" }); else history.back(); } }) });
+        set({ screen: priceScreen(draft, { sample: shell.sample, home: editing === null ? undefined : home, button: editing === null ? "Get my link" : "Keep this price", pick: (i) => { trade = i; draft.name = draft.about = ""; }, next: () => { if (editing === null) go({ at: "about" }); else history.back(); } }) });
         break;
       case "about": {
         void w.visit(null);
@@ -165,12 +165,12 @@ async function open(app: App, root: HTMLElement, stage: Stage | null): Promise<v
     const t = terms();
     if (editing !== null) {
       const id = editing;
-      ask({ title: "Save your page?", rows: [["New price", price(t)], ["Calls already asked", "Keep the old price"], ["Fee", "The app pays it"]], button: "Save it", call: () => setPageCall(id, t), done: () => go({ at: "desk", id }) });
+      ask({ title: "Save your page?", rows: [["New price", price(t)], ["Calls already asked", "Keep the old price"], ["Costs you", "Nothing"]], button: "Save it", call: () => setPageCall(id, t), done: () => go({ at: "desk", id }) });
       return;
     }
     ask({
       title: "Put your page up?",
-      rows: [["Everyone can see", `${t.name}, what they get, and the price`], ["You’re paid", "As soon as the clock stops, in test money"], ["Later", "Change it or close it any time"], ["Fee", "The app pays it"]],
+      rows: [["Everyone can see", t.walkIn ? "This page, and what each visit paid" : "This page, and what each call paid"], ["You’re paid", "Seconds after the clock stops"], ["Later", "Edit it or close it any time"], ["Costs you", "Nothing"]],
       button: "Put it up",
       call: async () => openPageCall(t, (await w.appName()) || t.name.slice(0, 24), (await w.keys()).public),
       done: () => { void w.ownPage().then((p) => { if (p) go({ at: "desk", id: p.id }, true); }); },
@@ -192,7 +192,7 @@ async function open(app: App, root: HTMLElement, stage: Stage | null): Promise<v
       if (move) parts.push(h("button", { type: "button", "data-key": "next", onclick: () => { move.run(); void w.moved(); } }, move.say));
       if (a && a.state !== "over" && page) {
         const seller = me !== a.caller, to = seller ? a.caller : page.owner;
-        parts.push(h("button", { type: "button", "data-key": "swap", onclick: () => { c.as(to); if (where && samePlace(where, { at: "call", id: a.id })) void w.read(); else go({ at: "call", id: a.id }); } }, seller ? "Caller’s phone" : "Seller’s phone"));
+        parts.push(h("button", { type: "button", "data-key": "swap", onclick: () => { c.as(to); if (where && samePlace(where, { at: "call", id: a.id })) void w.read(); else go({ at: "call", id: a.id }); } }, seller ? "Caller’s side" : "Seller’s side"));
       }
     }
     strip.hidden = parts.length === 0;
@@ -232,9 +232,8 @@ function quiet(shell: Shell, text: string, again?: () => void): Live {
 }
 function torn(shell: Shell, home: () => void): Live {
   const screen = new Screen(shell), { rate, free } = draftOf(), { limit, minute } = opening({ rate, free });
-  const lines = new Instrument((n) => set(n));
-  const set = (n: number) => lines.set({ rate, free, limit, minute: n, from: `They put in ${money(limit)}`, to: "You earn", dark: "yours", white: "goes back" });
-  set(minute);
+  const lines = new Instrument();
+  lines.set({ rate, free, limit, minute, asleep: true, from: `They put in ${money(limit)}`, to: "You earn", dark: "yours", white: "goes back" });
   screen.draw({ title: "This link is broken", known: h("p", null, "Ask for it again, or sell your own time."), lines, act: button(null, "home", "Set my price", home) });
   return { screen };
 }
