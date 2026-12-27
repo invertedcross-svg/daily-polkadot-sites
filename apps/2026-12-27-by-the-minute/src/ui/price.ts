@@ -31,7 +31,7 @@ export function priceScreen(d: Draft, o: Shell & { button: string; pick(i: numbe
   // The same two buttons all along, so a keyboard keeps its place.
   const less = h("button", { class: "step", type: "button", "data-key": "free-less", "aria-label": "One free minute less", onclick: step(-1) }, "−");
   const more = h("button", { class: "step", type: "button", "data-key": "free-more", "aria-label": "One free minute more", onclick: step(1) }, "+");
-  const count = h("output");
+  const count = h("output", null);
   const free = h("div", { class: "inside", role: "group", "aria-label": "Free minutes at the start" }, h("span", null, "Free minutes"), h("div", null, less, count, more));
   const lines = new Instrument((n) => { minute = n; show(); }, free);
   const set = (rate: bigint) => { d.rate = rate; ({ limit, minute } = opening(d)); };
