@@ -57,9 +57,10 @@ export function sealFor(c: C, page: number, note: Note): string {
   const d = c.peek();
   return seal(packNote(note), d.pages[page - 1]!.people.map((p) => p.key), bytes(d.asks.length + 1)) ?? "0x";
 }
-export const asking = (c: C, n: Name, page: number, dollars: number): C => {
+export const asking = (c: C, n: Name, page: number, dollars: number): C => askFor(c, n, page, BigInt(dollars) * UNIT);
+const askFor = (c: C, n: Name, page: number, sum: bigint): C => {
   const p = c.peek().pages[page - 1]!, note = NOTES[n];
-  return as(c, n).run(askCall(c, page, p.version, BigInt(dollars) * UNIT, note && !p.terms.walkIn ? sealFor(c, page, note) : "0x"));
+  return as(c, n).run(askCall(c, page, p.version, sum, note && !p.terms.walkIn ? sealFor(c, page, note) : "0x"));
 };
 const last = (c: C) => c.peek().asks.length;
 const until = (c: C, id = last(c)) => c.peek().asks[id - 1]!.until;
@@ -171,8 +172,8 @@ export function nextMove(c: C, me: string): { say: string; run(): void } | null 
   if (!a) {
     const p = d.pages.reduce((at, x, i) => (x.owner === me ? i + 1 : at), 0);
     if (p === 0 || !d.pages[p - 1]!.open) return null;
-    const t = d.pages[p - 1]!.terms, dollars = t.rate === UNIT * 3n ? 30 : t.walkIn ? 24 : 15;
-    return { say: t.walkIn ? "Theo walks in" : "Theo asks", run: () => { if (BigInt(dollars) * UNIT < t.rate) return; asking(c, "theo", p, dollars); c.as(me); } };
+    const t = d.pages[p - 1]!.terms, sum = t.rate * BigInt(t.walkIn ? 60 : t.rate >= 2n * UNIT ? 10 : 15);
+    return { say: t.walkIn ? "Theo walks in" : "Theo asks", run: () => { c.fund(PEOPLE.theo, sum); askFor(c, "theo", p, sum); c.as(me); } };
   }
   const seller = d.pages[a.page - 1]!, first = nameOf(seller.owner === me ? a.caller : a.who ?? seller.owner);
   if (a.caller === me) return a.state === "asked" ? { say: `${first} is ready`, run: by(seller.owner, () => c.run(readyCall(id))) } : null;
