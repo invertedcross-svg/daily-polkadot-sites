@@ -231,7 +231,9 @@ function quiet(shell: Shell, text: string, again?: () => void): Live {
   return { screen };
 }
 function torn(shell: Shell, home: () => void): Live {
-  const screen = new Screen(shell);
-  screen.draw({ title: "This link is broken", known: h("p", null, "Ask for it again, or sell your own time."), act: button(null, "home", "Set my price", home) });
+  const screen = new Screen(shell), lines = new Instrument(), { rate, free } = draftOf();
+  // The two lines, broken off.
+  lines.set({ rate, free, limit: opening({ rate, free }).limit, minute: 7, until: 7, from: "", to: "", dark: "", white: "", waiting: true, still: true });
+  screen.draw({ title: "This link is broken", known: h("p", null, "Ask for it again."), lines, act: button(null, "home", "Sell your own time", home) });
   return { screen };
 }

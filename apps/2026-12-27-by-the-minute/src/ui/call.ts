@@ -57,7 +57,7 @@ export function callFrame(w: World, p: PageSeen, a: AskSeen, lines: Instrument, 
     : { ...base, title: `Too late for ${other}`, known: h("p", null, "15 minutes went by, so it’s off."), act: go(w, "stop", `Send ${limit} back`, stop) };
 
   if (a.state === "asked") return mine
-    ? { ...base, title: `Waiting for ${other}`, known: h("p", null, `${other} can answer until ${clock(a.at + WAIT)}.`), act: plain(w, "stop", "Take it back", stop) }
+    ? { ...base, title: `Waiting for ${other}`, known: h("p", null, `${other} can answer until ${clock(a.at + WAIT)}.`), act: plain(w, "stop", `Take ${limit} back`, stop) }
     : { ...base, title: `Can you take ${other}?`, known: [note(w, a), h("p", null, `${limit} is already held for you. Answer by ${clock(a.at + WAIT)}.`)],
       act: go(w, "ready", "I’m ready", () => void w.send("ready", () => readyCall(a.id)), { also: plain(w, "stop", "Not now", stop) }) };
 
@@ -66,7 +66,7 @@ export function callFrame(w: World, p: PageSeen, a: AskSeen, lines: Instrument, 
     return mine
       ? { ...base, title: `${other} is ready`, known: h("p", null, `${other} calls you. Start when you’re talking.`),
         act: go(w, "start", "Start the clock", () => void w.send("start", () => startCall(a.id)).then((ok) => { const b = w.state.get().asks[0]; if (ok && b) w.remind(b.until); }), { also: plain(w, "stop", `Take ${limit} back`, stop) }) }
-      : { ...base, title: `Reach ${other} now`, known: [note(w, a), h("p", null, `The clock starts when ${other} taps Start.`)], ...reach(n?.reach ?? "", plain(w, "stop", "I can’t after all", stop)) };
+      : { ...base, title: `Reach ${other} now`, known: [note(w, a), h("p", null, `${other} starts the clock.`)], ...reach(n?.reach ?? "", plain(w, "stop", "I can’t after all", stop)) };
   }
 
   // Running, or standing still.

@@ -3,7 +3,7 @@
 
 import { askCall, type PageSeen } from "../chain/minute.ts";
 import { formatCash, parseCash } from "../domain/cash.ts";
-import { lasts, leftBehind, WAIT } from "../domain/meter.ts";
+import { counted, lasts, leftBehind, seconds, WAIT } from "../domain/meter.ts";
 import { packNote, seal, type Note } from "../domain/seal.ts";
 import { clock, money, price } from "../domain/words.ts";
 import { fill, h, set } from "./h.ts";
@@ -67,15 +67,15 @@ export class PageScreen {
     const { terms: t } = p, now = w.now(), who = World.seller(p);
     if (ch.limit < t.rate) ch.limit = startWith(p);
     const inside = t.walkIn && p.running > 0 ? asks.find((a) => a.state === "running") : undefined, busy = inside !== undefined && !leftBehind(inside, now);
-    const total = lasts({ ...t, limit: ch.limit });
+    const total = lasts({ ...t, limit: ch.limit }), earns = `${t.walkIn ? t.name : who} earns`;
     if (this.minute < 0) this.minute = Math.round(total * 0.65);
     this.minute = Math.min(this.minute, total);
-    this.lines.set({ rate: t.rate, free: t.free, limit: ch.limit, minute: this.minute, from: `You put in ${money(ch.limit)}`, to: `${t.walkIn ? t.name : who} earns`, dark: "theirs", white: "yours", note: "Stop any time" });
+    this.lines.set({ rate: t.rate, free: t.free, limit: ch.limit, minute: this.minute, from: `You put in ${money(ch.limit)}`, to: earns, dark: "theirs", white: "yours", note: "Stop any time" });
     const head = { title: t.name, named: true };
     const facts = [t.about !== "" && h("p", { data: true }, t.about), h("p", { data: true }, price(t)), p.calls > 0 && h("p", null, `${p.calls} ${t.walkIn ? "visit" : "call"}${p.calls === 1 ? "" : "s"} so far`)];
 
-    if (!p.open) { this.screen.draw({ ...head, known: [h("p", { class: "loud" }, "Closed for now"), facts], act: go(w, "look", "Check again", () => void w.read(), { also: plain(w, "own", "Sell your own time", ways.own) }) }); return; }
-    if (busy) { this.screen.draw({ ...head, known: [h("p", { class: "loud" }, `In use, until ${clock(inside!.until + WAIT)} at the latest`), facts], act: go(w, "look", "Check again", () => void w.read()) }); return; }
+    if (!p.open) { this.lines.set({ rate: t.rate, free: t.free, limit: ch.limit, minute: 0, from: `Say you put in ${money(ch.limit)}`, to: earns, dark: "", white: "", waiting: true, still: true }); this.screen.draw({ ...head, lines: this.lines, known: [h("p", { class: "loud" }, "Closed for now"), facts], act: go(w, "look", "Check again", () => void w.read(), { also: plain(w, "own", "Sell your own time", ways.own) }) }); return; }
+    if (busy) { const a = inside!; this.lines.set({ rate: a.rate, free: a.free, limit: a.limit, minute: counted(a, now).mins, exact: seconds(a, now) / 60, until: Math.min(lasts(a), (a.done + a.until - a.since) / 60), from: `They put in ${money(a.limit)}`, to: earns, dark: "", white: "", waiting: true }); this.screen.draw({ ...head, lines: this.lines, known: [h("p", { class: "loud" }, `In use, until ${clock(inside!.until + WAIT)} at the latest`), facts], act: go(w, "look", "Check again", () => void w.read()) }); return; }
 
     const picks = steps(p).map((n) => BigInt(n) * t.rate), v = ch.typed === null ? ch.limit : parseCash(ch.typed);
     fill(this.keys, picks.map((sum, i) => h("button", { class: "key", type: "button", "data-key": `m${i}`, "aria-pressed": String(ch.typed === null && ch.limit === sum), onclick: () => { ch.typed = null; ch.limit = sum; this.minute = -1; this.update(); } },
@@ -84,7 +84,7 @@ export class PageScreen {
     this.typed.hidden = ch.typed === null;
     const off = v === null || v < t.rate || lasts({ ...t, limit: v }) > 1440;
     this.screen.draw({
-      ...head, lines: this.lines, known: [free > now && h("p", { class: "loud" }, "Free now"), facts], answers: [this.most, this.keys, this.typed],
+      ...head, lines: this.lines, known: [h("p", { class: "loud" }, t.walkIn || free > now ? "Free now" : "Might not be free now"), facts], answers: [this.most, this.keys, this.typed],
       act: t.walkIn ? go(w, "go", `Start with ${money(ch.limit)}`, () => ways.ask(putIn(w, p, ch, ways.asked)), { off }) : go(w, "go", `Ask ${who}`, ways.reach, { off }),
     });
   }

@@ -10,8 +10,8 @@ import type { Ask } from "./sheet.ts";
 import { World } from "./world.ts";
 
 /** Everyone who can answer a page. `more` is what stands beside a name. */
-const list = (p: PageSeen, more: (x: Person, name: string, i: number) => Child, extra: Child = null, now = false): HTMLElement =>
-  h("section", { class: "list" }, now ? h("h2", null, "Who answers") : h("h2", { data: true }, p.terms.name), h("ul", null, p.people.map((x, i): Child => {
+const list = (p: PageSeen, more: (x: Person, name: string, i: number) => Child, extra: Child = null): HTMLElement =>
+  h("section", { class: "list" }, h("h2", null, "People"), h("ul", null, p.people.map((x, i): Child => {
     const name = x.name || `Person ${i + 1}`;
     return h("li", null, h("span", { data: true }, name), x.who === p.owner ? h("span", null, "owner") : more(x, name, i));
   }), extra));
@@ -64,7 +64,7 @@ export class JoinScreen {
     });
   }
   /** Who is there already. On a phone the name and the button come first, and there is no room for more. */
-  private others(p: PageSeen): HTMLElement { const el = list(p, () => h("span", null, "answers"), null, true); el.classList.add("beside"); return el; }
+  private others(p: PageSeen): HTMLElement { const el = list(p, () => null); el.classList.add("beside"); return el; }
   private async reply(id: number): Promise<void> {
     const who = (await this.w.signIn().catch(() => null))?.me() ?? null;
     this.asked = who === null;
@@ -87,7 +87,7 @@ export class AddScreen {
     if (w.me() !== p.owner) { this.screen.draw({ title: "This is for the owner", known: h("p", null, `Only the owner of ${p.terms.name} can let people in.`), act: go(w, "me", "Sign in", () => void w.signIn().then(() => w.read())) }); return; }
     this.screen.draw({
       title: `Let ${name} answer?`, known: h("p", null, `${name} will read callers’ notes for ${p.terms.name}. The money still goes to you.`),
-      lines: list(p, () => h("span", null, "answers"), h("li", null, h("span", { data: true }, name), h("span", null, "not yet")), true),
+      lines: list(p, () => null, h("li", null, h("span", { data: true }, name), h("span", null, "not yet"))),
       act: go(w, "add", `Let ${name} in`, () => void w.send("add", () => addPersonCall(p.id, x)).then((ok) => { if (ok) this.done(); }), { also: plain(w, "no", "Not now", this.done) }),
     });
   }

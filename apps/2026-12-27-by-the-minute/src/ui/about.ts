@@ -18,6 +18,8 @@ export function aboutScreen(d: Draft, o: Shell & { /** In the sample, what someb
   const how = h("div", { class: "keys", role: "group", "aria-label": "How you meet" });
   const pick = (walkIn: boolean, key: string, big: string, small: string) => h("button", { class: "key", type: "button", "data-key": key, "aria-pressed": String(d.walkIn === walkIn), onclick: () => { if (d.walkIn !== walkIn) { d.walkIn = walkIn; d.every = walkIn ? 30 : 10; } show(); } }, h("b", null, big), h("span", null, small));
 
+  const often = h("div", { class: "row" });
+
   function show(): void {
     fill(how, pick(false, "call", "By phone", "you call them"), pick(true, "walk", "In person", "they walk in"));
     fill(card,
@@ -26,12 +28,12 @@ export function aboutScreen(d: Draft, o: Shell & { /** In the sample, what someb
       h("p", { class: "cost", data: true }, price(d)));
     const { limit, minute } = opening(d);
     lines.set({ rate: d.rate, free: d.free, limit, minute, from: `You put in ${money(limit)}`, to: `${d.name || "You"} ${d.name ? "earns" : "earn"}`, dark: "theirs", white: "yours" });
+    fill(often, stepper({ key: "every", before: "Check on them every", value: `${d.every} min`, less: () => { d.every -= 5; show(); }, more: () => { d.every += 5; show(); }, min: d.every <= 5, max: d.every >= 120 }));
     screen.draw({
       title: "What should they see?",
       known: h("button", { class: "word", type: "button", "data-key": "price", onclick: o.price }, "Change the price"),
-      answers: [name, about, how], lines: pane,
+      answers: [name, about, how, often], lines: pane,
       act: go(null, "go", o.button, o.next, { off: !fits(d.name, 1, 40) || !fits(d.about, 0, 80) }),
-      rest: h("div", { class: "row" }, stepper({ key: "every", before: "Check on them every", value: `${d.every} min`, less: () => { d.every -= 5; show(); }, more: () => { d.every += 5; show(); }, min: d.every <= 5, max: d.every >= 120 })),
     });
   }
   show();

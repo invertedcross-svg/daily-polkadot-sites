@@ -24,6 +24,8 @@ export interface View {
   note?: string;
   /** Nothing has started: the lines alone say how it will go. */
   waiting?: boolean;
+  /** Only the price is told: no clock on the lines. With `until`, they break off there. */
+  still?: boolean;
   /** It's over: the two sums have parted. */
   parted?: boolean;
 }
@@ -95,15 +97,16 @@ export class Instrument {
     this.from = old && !still() && (old.rate !== v.rate || old.free !== v.free || old.limit !== v.limit) ? this.now() : this.shape;
     if (this.from !== this.shape) this.began = performance.now();
 
+    this.ends.hidden = v.from === "";
     fill(this.ends, h("span", null, v.from), h("span", null, v.to));
     this.el.classList.toggle("waiting", v.waiting === true);
     // From the start to the stop the lines keep their height, so nothing jumps when the clock does.
-    this.el.classList.toggle("steady", v.exact !== undefined || v.parted === true);
+    this.el.classList.toggle("steady", v.exact !== undefined || v.parted === true || (v.waiting === true && !v.still));
     this.el.classList.toggle("over", v.parted === true);
-    const step = stepOf(span), half = this.move ? 50 : 38;
+    const step = stepOf(span), half = this.move ? 50 : 34;
     // A figure half behind the minute's flag reads as another figure: it steps aside.
     const wide = this.plot.clientWidth || 350, flag = v.waiting || v.parted ? -1 : Math.max(half / wide, Math.min(1 - half / wide, at));
-    fill(this.scale, Array.from({ length: Math.floor(span / step) + 1 }, (_, i) => h("span", { style: `left:${(i * step / span) * 100}%`, class: Math.abs(i * step / span - flag) < (half + 14) / wide && "off" }, i * step)));
+    fill(this.scale, Array.from({ length: Math.floor(span / step) + 1 }, (_, i) => h("span", { style: `left:${(i * step / span) * 100}%`, class: Math.abs(i * step / span - flag) < (half + 14) / wide ? "off" : i * step / span > 0.97 && "end" }, i * step)));
     this.plot.style.setProperty("--at", String(at));
     fill(this.note, v.note ?? null);
     // Out of the way while the clock is over it.
@@ -120,9 +123,13 @@ export class Instrument {
     // The same figures in the other color, shown only where the dark side reaches (style.css, .dark).
     fill(this.dark, h("i", { "data-f": paid, "data-l": v.dark }), h("i", { "data-f": back, "data-l": v.white }));
     const long = paid.length + back.length > 9, share = Number((cost * 10_000n) / v.limit) / 100;
-    // Once parted, the two blocks are two receipts and no scale: each is wide enough for its own sum.
-    const least = ((long ? 133 : 112) / wide) * 100, parted = v.parted === true && cost > 0n && cost < v.limit;
-    this.bar.style.setProperty("--cut", `${parted ? Math.max(least, Math.min(100 - least, share)) : share}%`);
+    const parted = v.parted === true && cost > 0n && cost < v.limit;
+    this.bar.style.setProperty("--cut", `${share}%`);
+    this.bar.style.setProperty("--at", String(at));
+    // A block too narrow for its own sum has it beside it.
+    const need = ((long ? 133 : 112) / wide) * 100;
+    this.bar.classList.toggle("slim-back", parted && 100 - share < need);
+    this.bar.classList.toggle("slim-paid", parted && share < need);
     this.bar.classList.toggle("long", long);
     this.bar.classList.toggle("parted", parted);
     // The moment it stops, and not when an old call is opened: the minute's line comes down and parts them.
@@ -143,27 +150,28 @@ export class Instrument {
   private paint(): void {
     const { v, canvas } = this;
     if (!v || !canvas.clientWidth) return;
-    const w = canvas.clientWidth, height = canvas.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
-    if (canvas.width !== Math.round(w * dpr)) canvas.width = Math.round(w * dpr);
+    // The canvas is wider than the lines, so a pen at either end is whole.
+    const over = 10, w = canvas.clientWidth - over * 2, height = canvas.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    if (canvas.width !== Math.round(canvas.clientWidth * dpr)) canvas.width = Math.round(canvas.clientWidth * dpr);
     if (canvas.height !== Math.round(height * dpr)) canvas.height = Math.round(height * dpr);
     const g = canvas.getContext("2d")!, css = getComputedStyle(canvas);
     const [yours, theirs, now] = ["--yours", "--theirs", "--now"].map((n) => css.getPropertyValue(n).trim()) as [string, string, string];
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.clearRect(0, 0, w, height);
+    g.setTransform(dpr, 0, 0, dpr, over * dpr, 0);
+    g.clearRect(-over, 0, w + over * 2, height);
     const span = this.span(), tick = 14, thick = 6, top = 15, deep = height - tick - 11 - top, step = stepOf(span);
-    // The two lines lie side by side, so where the sums are equal both can be seen.
-    const beside = (down: boolean) => (down ? -thick / 2 : thick / 2);
+    // Where the two sums are equal the lines lie side by side, so both can be seen.
+    const beside = (down: boolean, share: number) => (Math.abs(share - 0.5) > 1e-3 ? 0 : down ? -thick / 2 : thick / 2);
     const x = (m: number) => (m / span) * w;
 
     // The scale: a mark for each minute, or for each five when minutes would touch.
     const every = w / span >= 6 ? 1 : w / (span / 5) >= 6 ? 5 : 30;
     g.fillStyle = yours;
-    for (let m = 0; m <= span; m += every) g.fillRect(Math.min(w - 2, Math.max(0, x(m) - 1)), height - tick, 2, m % step === 0 ? tick : tick / 2);
+    for (let m = 0; m <= span; m += every) g.fillRect(x(m) - 1, height - tick, 2, m % step === 0 ? tick : tick / 2);
 
     // Past where it stopped, or where the caller has said yes to, nothing is drawn as if it happened.
     const solid = v.until === undefined ? span : v.exact ?? v.minute;
     const line = (shape: number[], down: boolean, color: string) => {
-      const y = (i: number) => top + beside(down) + deep * (down ? shape[i]! : 1 - shape[i]!);
+      const y = (i: number) => top + beside(down, shape[i]!) + deep * (down ? shape[i]! : 1 - shape[i]!);
       for (const [a, b, width] of [[0, solid, thick], [solid, v.until ?? span, 2]] as const) {
         if (b <= a) continue;
         g.save();
@@ -171,7 +179,11 @@ export class Instrument {
         g.rect(x(a), 0, x(b) - x(a) + (b >= span ? 0 : width === thick ? thick / 2 : -1.5), height);
         g.clip();
         g.beginPath();
-        for (let i = 0; i <= POINTS; i++) { const px = (i / POINTS) * w; if (i === 0) g.moveTo(px, y(i)); else { if (Math.abs(shape[i]! - shape[i - 1]!) > 1e-4) g.lineTo(px, y(i - 1)); g.lineTo(px, y(i)); } }
+        for (let i = 0; i <= POINTS; i++) {
+          // A step stands on its minute, not on the nearest of the points.
+          const up = i > 0 && Math.abs(shape[i]! - shape[i - 1]!) > 1e-4, m = (i / POINTS) * span, px = up ? x(Math.floor(m + 1e-9)) : x(m);
+          if (i === 0) g.moveTo(px, y(i)); else { if (up) g.lineTo(px, y(i - 1)); g.lineTo(px, y(i)); }
+        }
         g.strokeStyle = color;
         g.lineWidth = width;
         g.stroke();
@@ -182,18 +194,20 @@ export class Instrument {
     line(white, true, theirs);
     line(dark, false, yours);
 
+    if (v.still) return;
+
     // This minute, and a pen on each line. Where the caller is asked next, the two lines are closed off.
-    const at = Math.min(v.exact ?? v.minute, lasts(v)), px = Math.max(1.5, Math.min(w - 1.5, x(at)));
+    const at = Math.min(v.exact ?? v.minute, lasts(v)), px = x(at);
     g.fillStyle = now;
     g.fillRect(px - 1.5, 0, 3, height);
     if (v.exact !== undefined && v.until !== undefined && v.until > v.exact) {
-      const s = Number(costOf(v, Math.floor(v.until + 1e-6)) * 10_000n / v.limit) / 10_000, [a, b] = [top + deep * s - thick / 2, top + deep * (1 - s) + thick / 2];
+      const s = Number(costOf(v, Math.floor(v.until + 1e-6)) * 10_000n / v.limit) / 10_000, [a, b] = [top + deep * s, top + deep * (1 - s)];
       const tall = Math.max(24, Math.abs(a - b));
       g.fillRect(x(v.until) - 1, (a + b - tall) / 2, 2, tall);
     }
     const share = Number(costOf(v, Math.floor(at)) * 10_000n / v.limit) / 10_000;
-    for (const [y, color] of [[top + beside(true) + deep * share, theirs], [top + beside(false) + deep * (1 - share), yours]] as const) {
-      const s = 9, cx = Math.max(s, Math.min(w - s, px));
+    for (const [y, color] of [[top + beside(true, share) + deep * share, theirs], [top + beside(false, share) + deep * (1 - share), yours]] as const) {
+      const s = 9, cx = px;
       g.fillStyle = now;
       g.fillRect(cx - s, y - s, s * 2, s * 2);
       g.fillStyle = color;
