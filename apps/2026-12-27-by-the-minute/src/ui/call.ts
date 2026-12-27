@@ -114,6 +114,6 @@ function note(w: World, a: AskSeen): Child {
 function reach(to: string, also: Child): Pick<Frame, "answers" | "act"> {
   const digits = to.replace(/[^\d+]/g, "");
   const href = /^\S+@\S+\.\S+$/.test(to) ? `mailto:${to}` : digits.length >= 7 && /^[\d+().\s-]+$/.test(to) ? `tel:${digits}` : null;
-  return href ? { act: [h("a", { class: "go", href, "data-key": "reach" }, href.startsWith("tel:") ? "Call " : "Write to ", h("span", { data: true }, to)), also] }
+  return href ? { act: [h("a", { class: "go", href, "data-key": "reach" }, href.startsWith("tel:") ? "Call" : "Write to", h("span", { data: true }, to)), also] }
     : { answers: to !== "" && h("p", { class: "reach", data: true }, to), act: also };
 }

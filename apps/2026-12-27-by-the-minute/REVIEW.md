@@ -10,7 +10,7 @@ SCORES
 |---|---|
 | 16 minutes with 2 free at $1 pays $14, and $1 comes back | `test_sixteenMinutesWithTwoFreeIsFourteen` |
 | Nobody pays past their limit, or for minutes that weren't counted | `testFuzz_nobodyPaysMoreThanTheirMinutes`, `src/domain/meter.test.ts` (property) |
-| No answer to "Still talking?" and the money stands still | `test_clockStandsStillUntilTheCallerKeepsOn` |
+| No answer to "Still talking?" and the clock pauses | `test_clockStandsStillUntilTheCallerKeepsOn` |
 | A forgotten Stop costs one stretch at most | `test_forgottenStopCostsOneStretch` |
 | Unanswered, or never started: all of it comes back | `test_unansweredGoesBack`, `test_readyThenNeverStarted` |
 | The seller can end it for less, never for more | `test_sellerEndsItForLess`, `test_sellerCannotTakeMoreThanTheClock` |

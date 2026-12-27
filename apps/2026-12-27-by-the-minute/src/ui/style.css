@@ -63,7 +63,7 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 .inside span { font-size: var(--small); line-height: 1.2; }
 .inside div { display: flex; align-items: center; }
 .inside output { min-width: 1.75rem; text-align: center; font-weight: 700; }
-.note { position: absolute; right: 0; top: calc(50% - 1rem); transform: translateY(-50%); max-width: 6rem; text-align: right; font-size: var(--small); line-height: 1.2; pointer-events: none; transition: opacity var(--press) linear; }
+.note { position: absolute; right: 0; top: calc(50% - 1rem); transform: translateY(-50%); max-width: 6.5rem; text-wrap: balance; text-align: right; font-size: var(--small); line-height: 1.2; pointer-events: none; transition: opacity var(--press) linear; }
 .note.off { opacity: 0; }
 .scale .off { visibility: hidden; }
 .plot { position: relative; flex: 1; min-height: 12rem; max-height: 32rem; margin-top: 0.25rem; }
@@ -116,6 +116,7 @@ a.go { display: grid; grid-auto-flow: column; justify-content: center; align-ite
 .link { background: var(--theirs); padding: 0.75rem 1rem; user-select: all; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.75rem; min-height: 3rem; border-top: 2px solid var(--yours); }
 .row:first-child { border-top: 0; }
+p.row { min-height: 0; }
 main > .rest:has(> .links) { margin-top: calc(var(--narrow) - var(--gap)); }
 .field + .keys { margin-top: 0.5rem; }
 .row output { min-width: 3.2rem; text-align: center; font-weight: 700; }
@@ -175,7 +176,7 @@ dt { font-weight: 700; }
   .key { min-height: 6rem; }
   .keys.tiles { grid-template-columns: 1fr 1fr; }
   .answers:has(.tiles) { align-self: stretch; display: flex; flex-direction: column; }
-  .answers .tiles { flex: 1; grid-auto-rows: minmax(6rem, 9rem); }
+  .answers .tiles { flex: 1; grid-auto-rows: minmax(6rem, 10rem); }
   /* No bar on the right to stand level with: the button follows the answers. */
   main:has(> .list) { grid-template-rows: auto auto auto 1fr; }
   .tiles .key b { font-size: var(--ask); }

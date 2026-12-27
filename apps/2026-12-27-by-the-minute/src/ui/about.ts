@@ -31,7 +31,7 @@ export function aboutScreen(d: Draft, o: Shell & { hint: { name: string; about: 
       known: h("button", { class: "word", type: "button", "data-key": "price", onclick: o.price }, "Change the price"),
       answers: [name, about, how], lines: pane,
       act: go(null, "go", o.button, o.next, { off: !fits(d.name, 1, 40) || !fits(d.about, 0, 80) }),
-      rest: h("div", { class: "row" }, stepper({ key: "every", before: d.walkIn ? "Ask them “still there?” every" : "Ask them “still talking?” every", value: `${d.every} min`, less: () => { d.every -= 5; show(); }, more: () => { d.every += 5; show(); }, min: d.every <= 5, max: d.every >= 120 })),
+      rest: h("div", { class: "row" }, stepper({ key: "every", before: d.walkIn ? "Ask “still there?” every" : "Ask “still talking?” every", value: `${d.every} min`, less: () => { d.every -= 5; show(); }, more: () => { d.every += 5; show(); }, min: d.every <= 5, max: d.every >= 120 })),
     });
   }
   show();

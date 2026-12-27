@@ -29,7 +29,7 @@ function putIn(w: World, p: PageSeen, ch: Choice, done: () => void): Ask {
       [`${t.walkIn ? t.name : who} gets`, price(t)],
       ["Stopping", t.walkIn ? "Any time" : "Either of you, any time"],
       ...(t.walkIn ? [] : [["No answer", "Take it all back"] as const]),
-      ["Until then", `Held on Polkadot, where ${t.walkIn ? "nobody" : who} can’t take it`],
+      ["Until then", `Held on Polkadot, where ${t.walkIn ? t.name : who} can’t take it`],
       ["Everyone can see", t.walkIn ? "What you paid" : "What you paid, not your note"],
       ["Fee", "None"],
     ],
