@@ -1,0 +1,12 @@
+{
+  "name": "by-the-minute-dec27.paseo",
+  "displayName": "By the Minute",
+  "description": "Set a price for your time and share one link. The money runs while you're both there, and either of you can stop it.",
+  "category": "work",
+  "bar": {
+    "depth": ["multiparty", "realtime", "crypto"],
+    "stack": ["contracts", "assets", "statements", "app"],
+    "capabilities": ["contract", "signer", "assets", "statement-store", "chat", "notifications", "username", "host-storage", "encryption"]
+  },
+  "originality": { "shape": "meter", "nearest": ["nine-left-dec21", "clocked-on-dec22", "sign-off-dec16"] }
+}
