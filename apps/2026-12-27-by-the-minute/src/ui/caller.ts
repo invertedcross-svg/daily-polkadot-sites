@@ -43,7 +43,7 @@ export class PageScreen {
   readonly screen: Screen;
   private lines = new Instrument((n) => { this.minute = n; this.update(); });
   private minute = -1;
-  private keys = h("div", { class: "keys", role: "group", "aria-label": "The most you’ll spend" });
+  private keys = h("div", { class: "keys four", role: "group", "aria-label": "The most you’ll spend" });
   private other: HTMLInputElement;
   private typed: HTMLElement;
   private most = h("h2", null, "What’s the most you’ll spend?");
@@ -66,7 +66,7 @@ export class PageScreen {
     const total = lasts({ ...t, limit: ch.limit });
     if (this.minute < 0) this.minute = Math.round(total * 0.6);
     this.minute = Math.min(this.minute, total);
-    this.lines.set({ rate: t.rate, free: t.free, limit: ch.limit, minute: this.minute, from: `You put in ${money(ch.limit)}`, to: `${t.walkIn ? t.name : who} gets`, dark: "theirs", white: "yours" });
+    this.lines.set({ rate: t.rate, free: t.free, limit: ch.limit, minute: this.minute, from: `You put in ${money(ch.limit)}`, to: `${t.walkIn ? t.name : who} earns`, dark: "theirs", white: "yours", note: "Stop any time" });
     const head = { title: t.name, named: true, lines: this.lines };
     const facts = [t.about !== "" && h("p", { data: true }, t.about), h("p", { data: true }, price(t))];
 
@@ -83,7 +83,6 @@ export class PageScreen {
     this.screen.draw({
       ...head, known: [facts, free > now && h("p", { class: "loud" }, "Free now")], answers: [this.most, this.keys, this.typed],
       act: t.walkIn ? go(w, "go", "Start the clock", () => ways.ask(putIn(w, p, ch, ways.asked)), { off }) : go(w, "go", `Ask ${who}`, ways.reach, { off }),
-      rest: h("p", { class: "row" }, "Stop any time. The rest comes back."),
     });
   }
 }
@@ -108,7 +107,7 @@ export class ReachScreen {
     const { w, ch, ways } = this, { page: p } = w.state.get();
     if (!p) return;
     const who = World.seller(p), n = p.people.length;
-    this.lines.set({ rate: p.terms.rate, free: p.terms.free, limit: ch.limit, minute: 0, from: `You put in ${money(ch.limit)}`, to: `${who} gets`, dark: "theirs", white: "yours" });
+    this.lines.set({ rate: p.terms.rate, free: p.terms.free, limit: ch.limit, minute: 0, from: `You put in ${money(ch.limit)}`, to: `${who} earns`, dark: "theirs", white: "yours" });
     this.screen.draw({
       title: `How can ${who} reach you?`, known: h("p", null, n > 1 ? `Only the ${n} people who answer here see it.` : "Nobody else can see it."),
       answers: this.fields, lines: this.lines,

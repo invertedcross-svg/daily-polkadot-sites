@@ -35,7 +35,7 @@ export class Desk {
     }
     const { free, doing } = w.state.get(), open = p.open, isFree = free > w.now(), mine = p.owner === w.me();
     const done = asks.filter((x) => x.state === "over" && x.mins > 0), limit = usual(p.terms.rate);
-    this.shape.set({ rate: p.terms.rate, free: p.terms.free, limit, minute: this.minute, from: `They put in ${money(limit)}`, to: "You get", dark: "yours", white: "goes back" });
+    this.shape.set({ rate: p.terms.rate, free: p.terms.free, limit, minute: this.minute, from: `They put in ${money(limit)}`, to: "You earn", dark: "yours", white: "goes back" });
     const pick = (on: boolean, key: string, big: string, small: string) => h("button", { class: "key", type: "button", "data-key": key, disabled: doing !== null, "aria-pressed": String(isFree === on), onclick: () => void w.sayFree(on) }, h("b", null, big), h("span", null, small));
     const link = pageLink(p.id);
     this.screen.draw({

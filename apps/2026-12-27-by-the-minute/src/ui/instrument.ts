@@ -12,7 +12,7 @@ export interface View {
   minute: number;
   /** Where the line stands between two minutes, for a clock that is running. */
   exact?: number;
-  /** Over the lines: whose start and whose end. */
+  /** Over the lines, each in its line's color: what one side put in, and what the other gets. */
   from: string; to: string;
   /** Under the two sums. */
   dark: string; white: string;
@@ -20,6 +20,8 @@ export interface View {
   paid?: bigint;
   /** Minutes at which the clock stands still. Lines past it are thin, because nobody has said yes to them. */
   until?: number;
+  /** In the space the lines leave on the right: who can end it. */
+  note?: string;
   /** It's over: the two sums have parted. */
   parted?: boolean;
 }
@@ -37,6 +39,7 @@ export class Instrument {
   private grip = h("div", { class: "grip" });
   private white = h("div", { class: "white" });
   private dark = h("div", { class: "dark", "aria-hidden": "true" });
+  private note = h("p", { class: "note" });
   private bar = h("div", { class: "bar" }, this.white, this.dark);
   private v: View | null = null;
   private shape: number[] = [];
@@ -46,9 +49,10 @@ export class Instrument {
   private move: ((n: number) => void) | null;
 
   /** `move` is called when the person drags the clock. Without it the line only shows where it is. */
-  constructor(move: ((n: number) => void) | null = null) {
+  constructor(move: ((n: number) => void) | null = null, /** A control in the space the lines leave on the left. */ inside: HTMLElement | null = null) {
     this.move = move;
-    this.plot.append(this.canvas, this.scale, this.grip);
+    this.plot.append(this.canvas, this.scale, this.grip, this.note);
+    if (inside) { inside.addEventListener("pointerdown", (e) => e.stopPropagation()); this.plot.append(inside); }
     this.el = h("section", { class: "instrument", "aria-label": "The money, minute by minute" }, this.ends, this.plot, this.bar);
     new ResizeObserver(() => this.draw()).observe(this.canvas);
     if (move) this.listen();
@@ -91,6 +95,9 @@ export class Instrument {
     const step = [5, 10, 20, 30, 60, 120, 240].find((n) => span / n <= 5.5) ?? 600;
     fill(this.scale, Array.from({ length: Math.floor(span / step) + 1 }, (_, i) => h("span", { style: `left:${(i * step / span) * 100}%`, class: i * step / span > 0.97 && "end" }, i * step)));
     this.plot.style.setProperty("--at", String(at));
+    fill(this.note, v.note ?? null);
+    // Out of the way while the clock is over it.
+    this.note.classList.toggle("off", at > 0.68);
     fill(this.grip, `${v.minute}${NB}min`);
     if (this.move) {
       this.grip.setAttribute("aria-valuemin", "0");

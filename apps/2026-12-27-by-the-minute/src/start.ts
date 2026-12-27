@@ -233,7 +233,7 @@ function quiet(shell: Shell, text: string, again?: () => void): Live {
 function torn(shell: Shell, home: () => void): Live {
   const screen = new Screen(shell), { rate, free } = draftOf(), { limit, minute } = opening({ rate, free });
   const lines = new Instrument((n) => set(n));
-  const set = (n: number) => lines.set({ rate, free, limit, minute: n, from: `They put in ${money(limit)}`, to: "You get", dark: "yours", white: "goes back" });
+  const set = (n: number) => lines.set({ rate, free, limit, minute: n, from: `They put in ${money(limit)}`, to: "You earn", dark: "yours", white: "goes back" });
   set(minute);
   screen.draw({ title: "This link is broken", known: h("p", null, "Ask for it again, or sell your own time."), lines, act: button(null, "home", "Set my price", home) });
   return { screen };
