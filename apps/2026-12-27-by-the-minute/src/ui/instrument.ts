@@ -46,7 +46,11 @@ export class Instrument {
   private white = h("div", { class: "white" });
   private dark = h("div", { class: "dark", "aria-hidden": "true" });
   private note = h("p", { class: "note" });
-  private bar = h("div", { class: "bar" }, this.white, this.dark);
+  /** Blue, from the minute down to where the money splits: the two are seldom level. */
+  private join = h("div", { class: "join", "aria-hidden": "true" });
+  /** The sum of a block that is too narrow for it. */
+  private loose = h("p", { class: "loose", "aria-hidden": "true" });
+  private bar = h("div", { class: "bar" }, this.white, this.dark, this.loose, this.join);
   private v: View | null = null;
   private shape: number[] = [];
   private from: number[] = [];
@@ -106,7 +110,7 @@ export class Instrument {
     const step = stepOf(span), half = this.move ? 50 : 34;
     // A figure half behind the minute's flag reads as another figure: it steps aside.
     const wide = this.plot.clientWidth || 350, flag = v.waiting || v.parted ? -1 : Math.max(half / wide, Math.min(1 - half / wide, at));
-    fill(this.scale, Array.from({ length: Math.floor(span / step) + 1 }, (_, i) => h("span", { style: `left:${(i * step / span) * 100}%`, class: Math.abs(i * step / span - flag) < (half + 14) / wide ? "off" : i * step / span > 0.97 && "end" }, i * step)));
+    fill(this.scale, Array.from({ length: Math.floor(span / step) + 1 }, (_, i) => h("span", { style: `left:${(i * step / span) * 100}%`, class: Math.abs(i * step / span - flag) < (half + 14) / wide ? "off" : i * step / span > 0.97 && "end" }, i === 0 && flag < 0 ? `0${NB}min` : i * step)));
     this.plot.style.setProperty("--at", String(at));
     fill(this.note, v.note ?? null);
     // Out of the way while the clock is over it.
@@ -123,13 +127,19 @@ export class Instrument {
     // The same figures in the other color, shown only where the dark side reaches (style.css, .dark).
     fill(this.dark, h("i", { "data-f": paid, "data-l": v.dark }), h("i", { "data-f": back, "data-l": v.white }));
     const long = paid.length + back.length > 9, share = Number((cost * 10_000n) / v.limit) / 100;
-    const parted = v.parted === true && cost > 0n && cost < v.limit;
+    const parted = v.parted === true;
     this.bar.style.setProperty("--cut", `${share}%`);
     this.bar.style.setProperty("--at", String(at));
-    // A block too narrow for its own sum has it beside it.
-    const need = ((long ? 133 : 112) / wide) * 100;
-    this.bar.classList.toggle("slim-back", parted && 100 - share < need);
-    this.bar.classList.toggle("slim-paid", parted && share < need);
+    this.join.style.setProperty("--from", String(Math.min(at, share / 100)));
+    this.join.style.setProperty("--wide", String(Math.abs(at - share / 100)));
+    this.join.classList.toggle("left", at > share / 100);
+    // A block too narrow for its own sum has it beside it, on the ground. Both blocks give way alike, so they stay true to each other.
+    const need = ((long ? 150 : 124) / wide) * 100, small = !parted ? "" : 100 - share < need ? "back" : share < need ? "paid" : "", k = small ? 1 - need / 100 : 1;
+    this.bar.classList.toggle("slim-back", small === "back");
+    this.bar.classList.toggle("slim-paid", small === "paid");
+    this.bar.style.setProperty("--dark", small ? `${share * k}%` : `calc(${share}% - 9px)`);
+    this.bar.style.setProperty("--white", small ? `${(100 - share) * k}%` : `calc(${100 - share}% - 9px)`);
+    fill(this.loose, small && h("b", null, small === "back" ? back : paid), small && h("span", null, small === "back" ? v.white : v.dark));
     this.bar.classList.toggle("long", long);
     this.bar.classList.toggle("parted", parted);
     // The moment it stops, and not when an old call is opened: the minute's line comes down and parts them.
@@ -172,7 +182,7 @@ export class Instrument {
     const solid = v.until === undefined ? span : v.exact ?? v.minute;
     const line = (shape: number[], down: boolean, color: string) => {
       const y = (i: number) => top + beside(down, shape[i]!) + deep * (down ? shape[i]! : 1 - shape[i]!);
-      for (const [a, b, width] of [[0, solid, thick], [solid, v.until ?? span, 2]] as const) {
+      for (const [a, b, width] of [[0, solid, thick], [solid, v.until ?? span, 3]] as const) {
         if (b <= a) continue;
         g.save();
         g.beginPath();

@@ -32,6 +32,8 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 .mark { -webkit-text-stroke: 0.04em currentColor; }
 .apostrophe { margin: 0 -0.05em 0 0.01em; }
 .known { display: grid; gap: 0.25rem; margin-top: 0.625rem; max-width: 34em; }
+/* The bold cut draws its spaces narrower than the regular. */
+.name, .ends, .grip, .loud, .quote, label, dt, .plain, .promise, .strip button { word-spacing: 0.1em; }
 .loud { font-weight: 700; }
 .quote { font-weight: 700; }
 .word { justify-self: start; min-height: 2.75rem; text-align: left; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -46,7 +48,8 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 .key:active { box-shadow: inset 0 0 0 4px var(--yours); }
 .typed { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.25rem; min-width: 0; background: var(--theirs); box-shadow: inset 0 0 0 2px var(--yours); padding: 0 1rem; font-size: var(--say); min-height: 3.5rem; }
 .typed input { flex: 1; min-width: min(6rem, 40vw); width: 6rem; border: 0; background: none; outline: none; font-weight: 700; height: 3.5rem; padding: 0; }
-.typed:focus-within { box-shadow: inset 0 0 0 4px var(--now); }
+/* Typing is black, chosen is blue. */
+.typed:focus-within { box-shadow: inset 0 0 0 4px var(--yours); caret-color: var(--now); }
 .typed .per { font: 400 var(--text)/1.2 "Inria Sans", sans-serif; }
 .field { display: grid; gap: 0.25rem; }
 .field label { font-weight: 700; }
@@ -76,6 +79,7 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 .scale { position: absolute; inset: auto 0 0; height: 1.75rem; font-size: var(--small); line-height: 1.75rem; }
 .scale span { position: absolute; transform: translateX(-50%); }
 .scale .end { transform: translateX(-67%); }
+.scale span:first-child { transform: translateX(-0.28em); }
 .grip {
   position: absolute; bottom: 0; left: clamp(var(--half), calc(var(--at) * 100%), calc(100% - var(--half))); transform: translateX(-50%); --half: 2.125rem;
   min-width: 4.25rem; padding: 0 0.5rem; height: 1.875rem; line-height: 1.875rem; text-align: center; background: var(--now); color: var(--theirs); font-weight: 700; white-space: nowrap;
@@ -85,27 +89,38 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 .drags .grip::after { content: " ›"; }
 .drags .grip { transition: left var(--slide) var(--straight); }
 
-.waiting .grip, .waiting .bar, .over .grip { display: none; }
+.waiting .grip, .waiting .bar, .over .grip, .over .join { display: none; }
 
 .bar { position: relative; margin-top: var(--gap); --cut: 0%; }
 .white, .dark { display: flex; justify-content: space-between; gap: var(--gap); padding: 0.75rem 0.875rem 0.5rem; }
 .white { background: var(--theirs); transition: clip-path var(--part) var(--straight); }
 .dark { position: absolute; inset: 0; background: var(--yours); color: var(--theirs); clip-path: inset(0 calc(100% - var(--cut)) 0 0); transition: clip-path var(--slide) var(--straight); }
-.white p, .dark i { display: flex; flex-direction: column; font-style: normal; line-height: 1.3; }
+.white p, .dark i, .loose { display: flex; flex-direction: column; font-style: normal; line-height: 1.3; }
 .white p:last-child, .dark i:last-child { align-items: flex-end; text-align: right; }
-.white b, .dark i::before { font-size: min(var(--big), 22vw); line-height: 0.8; letter-spacing: -0.02em; font-variant-numeric: proportional-nums; padding-top: 0.05em; }
+.white b, .loose b, .dark i::before { font-size: min(var(--big), 22vw); line-height: 0.8; letter-spacing: -0.02em; font-variant-numeric: proportional-nums; padding-top: 0.05em; }
 .dark i::before { content: attr(data-f); }
 .dark i::after { content: attr(data-l); }
-.long .white b, .long .dark i::before { font-size: min(var(--ask), 12vw); line-height: 0.9; padding-top: 1.625rem; }
+.long .white b, .long .loose b, .long .dark i::before { font-size: min(var(--ask), 12vw); line-height: 0.9; padding-top: 1.625rem; }
 /* Over: the clock's line has cut the money in two, and each side has its own. */
 .white { clip-path: inset(0 0 0 0); }
-.parted .white { clip-path: inset(0 0 0 calc(var(--cut) + 9px)); }
-.parted .dark { clip-path: inset(0 calc(100% - var(--cut) + 9px) 0 0); }
+.parted .white { clip-path: inset(0 0 0 calc(100% - var(--white))); }
+.parted .dark { clip-path: inset(0 calc(100% - var(--dark)) 0 0); }
 .just .dark, .just .white { transition-delay: 480ms; transition-duration: var(--part); }
 .just::after { content: ""; position: absolute; top: calc(var(--gap) * -1); bottom: 0; left: calc(var(--cut) - 1.5px); width: 3px; background: var(--now); transform-origin: top; opacity: 0; animation: cut 760ms var(--straight); }
-/* A block too narrow for its own sum: the sum stands on the other side of the gap. */
-.slim-back .white p:last-child, .slim-back .dark i:last-child { margin-right: calc(100% - var(--cut) + 6px); }
-.slim-paid .white p:first-child, .slim-paid .dark i:first-child { margin-left: calc(var(--cut) + 6px); }
+/* A block too narrow for its own sum: the sum stands beside it, between the two. */
+.loose { position: absolute; top: 0; padding: 0.75rem 0.5rem 0.5rem; }
+.loose:empty { display: none; }
+.slim-back .loose { right: var(--white); align-items: flex-end; text-align: right; }
+.slim-paid .loose { left: var(--dark); }
+.just .loose { animation: show var(--part) 480ms linear backwards; }
+@keyframes show { from { opacity: 0; } }
+.slim-back .white p:last-child, .slim-back .dark i:last-child, .slim-paid .white p:first-child, .slim-paid .dark i:first-child { opacity: 0; }
+/* One blue step, from the minute to the split. */
+.join { position: absolute; top: calc(var(--gap) * -1); height: calc(var(--gap) / 2 + 1.5px); left: calc(var(--from) * 100% - 1.5px); width: calc(var(--wide) * 100% + 3px); border: solid var(--now); border-width: 0 0 3px 3px; }
+.join::after { content: ""; position: absolute; top: 0; right: 0; width: 3px; height: var(--gap); background: var(--now); clip-path: inset(calc(var(--gap) / 2 - 1.5px) 0 0 0); }
+.join.left { border-width: 0 3px 3px 0; }
+.join.left::after { right: auto; left: 0; }
+.drags + .bar .join { transition: left var(--slide) var(--straight), width var(--slide) var(--straight); }
 /* The line comes down from its minute and slides to where the money splits. */
 @keyframes cut { 0% { opacity: 1; transform: scaleY(0); left: calc(var(--at) * 100% - 1.5px); } 30% { opacity: 1; transform: none; left: calc(var(--at) * 100% - 1.5px); } 62%, 80% { opacity: 1; transform: none; left: calc(var(--cut) - 1.5px); } 100% { opacity: 0; transform: none; left: calc(var(--cut) - 1.5px); } }
 
@@ -114,7 +129,7 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 .go { min-height: 4rem; padding: 0.5rem 1rem; background: var(--now); color: var(--theirs); font-size: var(--say); line-height: 1; transition: transform var(--press) linear; }
 a.go { display: grid; grid-auto-flow: column; justify-content: center; align-items: center; gap: 0.2em; text-decoration: none; }
 .go:active { transform: translateY(2px); }
-.go:disabled { background: var(--key); color: var(--yours); opacity: 0.7; cursor: default; transform: none; }
+.go:disabled { opacity: 0.4; cursor: default; transform: none; }
 .plain { min-height: 3rem; padding: 0.5rem 0.75rem; font-weight: 700; background: var(--key); }
 .plain:active { background: var(--theirs); }
 .plain:disabled { opacity: 0.7; cursor: default; }
@@ -195,7 +210,7 @@ dt { font-weight: 700; }
   main.wide .plot { min-height: max(17rem, min(26rem, calc(100dvh - 33rem))); }
   .wide > .act > :only-child { grid-column: 1 / -1; }
   .wide .plain { min-height: 4rem; }
-  .long .white b, .long .dark i::before { font-size: var(--big); line-height: 0.8; padding-top: 0.05em; }
+  .long .white b, .long .loose b, .long .dark i::before { font-size: var(--big); line-height: 0.8; padding-top: 0.05em; }
   main > .rest:has(> .links) { margin-top: calc(var(--narrow) - 1.25rem); }
   .instrument, .pane, .list { grid-area: lines; margin-top: 0; }
   .pane { display: flex; flex-direction: column; gap: 1.25rem; }
@@ -204,6 +219,12 @@ dt { font-weight: 700; }
   .plot { min-height: 14rem; max-height: none; }
   .card h2 { font-size: var(--ask); }
   .white, .dark { padding: 1.25rem 1.25rem 0.875rem; }
+  .loose { padding: 1.25rem 0.75rem 0.875rem; }
+  /* A list has the room the lines have elsewhere. */
+  .list h2 { font-size: var(--ask); padding-bottom: 1rem; }
+  .list li, .list:has(button) li { min-height: 5rem; }
+  .list li > :first-child, .list li b { font: 700 var(--say)/1 "Smooch Sans Variable", "Smooch Sans", sans-serif; }
+  .list li b { min-width: 4rem; }
   .strip { max-width: 78rem; padding: 0 3rem 2rem; }
   .strip p { width: auto; margin-right: 0.5rem; }
   .sheet { margin: auto; max-width: 34rem; }
