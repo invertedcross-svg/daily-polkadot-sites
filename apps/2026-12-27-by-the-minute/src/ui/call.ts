@@ -57,7 +57,7 @@ export function callFrame(w: World, p: PageSeen, a: AskSeen, lines: Instrument, 
     : { ...base, title: `Too late for ${other}`, known: h("p", null, "15 minutes went by, so it’s off."), act: go(w, "stop", `Send ${limit} back`, stop) };
 
   if (a.state === "asked") return mine
-    ? { ...base, title: `Waiting for ${other}`, known: h("p", null, `There’s time to answer until ${clock(a.at + WAIT)}.`), act: go(w, "stop", `Take ${limit} back`, stop) }
+    ? { ...base, title: `Waiting for ${other}`, known: h("p", null, `There’s time to answer until ${clock(a.at + WAIT)}.`), act: plain(w, "stop", `Take ${limit} back`, stop) }
     : { ...base, title: `Can you take ${other}?`, known: [note(w, a), h("p", null, `Up to ${minutes(lasts(a))}. Answer by ${clock(a.at + WAIT)}.`)],
       act: go(w, "ready", "I’m ready", () => void w.send("ready", () => readyCall(a.id)), { also: plain(w, "stop", "Not now", stop) }) };
 
