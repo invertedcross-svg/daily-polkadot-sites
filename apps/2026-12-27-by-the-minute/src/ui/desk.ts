@@ -1,7 +1,7 @@
 // A seller's own page: who's asking now, and when nobody is, whether they're free and how to be found.
 
 import { setOpenCall, type AskSeen, type PageSeen } from "../chain/minute.ts";
-import { clock, minutes, money, price } from "../domain/words.ts";
+import { clock, minutes, money, price, when } from "../domain/words.ts";
 import { pageLink } from "../site.ts";
 import { callFrame, type CallWays } from "./call.ts";
 import { h, type Child } from "./h.ts";
@@ -48,7 +48,7 @@ export class Desk {
       title: !open ? "Your page is closed" : p.terms.walkIn ? "Nobody’s in" : "Are you free now?",
       known: h("p", { data: true }, `${p.terms.name}, ${price(p.terms)}`),
       answers: open && !p.terms.walkIn && h("div", { class: "keys tiles", role: "group", "aria-label": "Free now" }, pick(true, "free", "Yes", isFree ? `until ${clock(free)}` : "for an hour"), pick(false, "busy", "No", "they can still ask")),
-      lines: done.length > 0 ? receipts(w, done, p.terms.walkIn ? "visit" : "call") : this.shape,
+      lines: done.length > 0 ? receipts(w, done) : this.shape,
       act: open || !mine
         ? [go(w, "copy", this.copy.words("Copy my link"), () => void this.copy.copy(link)), this.copy.shown()]
         : go(w, "open", "Open it again", () => void w.send("open", () => setOpenCall(p.id, true))),
@@ -56,15 +56,15 @@ export class Desk {
         mine && plain(w, "change", "Edit page", ways.change),
         mine && plain(w, "people", "Who can answer", ways.people),
         mine && open && plain(w, "close", "Close page", () => void w.send("close", () => setOpenCall(p.id, false))),
-        plain(w, "chat", this.told || "Open the chat", () => { void w.chat().then((ok) => { if (!ok) { this.told = w.sample ? "Works in the Polkadot app" : "Look for By the Minute in Chats"; this.update(); } }); })),
+        plain(w, "chat", this.told || "Answer in chat", () => { void w.chat().then((ok) => { if (!ok) { this.told = w.sample ? "Works in the Polkadot app" : "Look for By the Minute in Chats"; this.update(); } }); })),
     });
   }
 }
 
-function receipts(w: World, all: readonly AskSeen[], what: string): HTMLElement {
+function receipts(w: World, all: readonly AskSeen[]): HTMLElement {
   const sum = all.reduce((x, a) => x + a.paid, 0n);
-  return h("section", { class: "list" }, h("h2", null, `${money(sum)} from ${all.length} ${what}${all.length === 1 ? "" : "s"}`),
-    h("ul", null, all.map((a): Child => h("li", { data: true }, h("span", null, w.caller(a)), h("span", null, clock(a.endedAt)), h("span", null, minutes(a.mins)), h("b", null, money(a.paid))))));
+  return h("section", { class: "list" }, h("h2", null, `${money(sum)} so far`),
+    h("ul", null, all.map((a): Child => h("li", { data: true }, h("span", null, w.caller(a)), h("span", null, when(a.endedAt, w.now())), h("span", null, minutes(a.mins)), h("b", null, money(a.paid))))));
 }
 
 /** Somebody's page as they'd say it: for callers' screens. */

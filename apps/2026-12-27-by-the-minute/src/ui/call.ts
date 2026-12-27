@@ -5,7 +5,7 @@ import { keepOnCall, readyCall, startCall, stopCall, stopForCall, type AskSeen, 
 import { parseCash } from "../domain/cash.ts";
 import { counted, lasts, leftBehind, runsTo, seconds, still, usedUp, WAIT } from "../domain/meter.ts";
 import { clock, minutes, money } from "../domain/words.ts";
-import { h, type Child } from "./h.ts";
+import { h, set, type Child } from "./h.ts";
 import { Instrument } from "./instrument.ts";
 import { go, plain, Screen, type Frame, type Shell } from "./parts.ts";
 import type { Ask } from "./sheet.ts";
@@ -38,7 +38,7 @@ export function callFrame(w: World, p: PageSeen, a: AskSeen, lines: Instrument, 
   lines.set({
     rate: a.rate, free: a.free, limit: a.limit, minute: mins, ...(running ? { exact: seconds(a, now) / 60, until: Math.min(lasts(a), (a.done + a.until - a.since) / 60) } : over && mins > 0 ? { until: mins } : {}),
     from: mine ? `You put in ${limit}` : `${other} put in ${limit}`, to: mine ? `${other} earns` : "You earn",
-    dark: over ? "paid" : mine ? "theirs" : "yours", white: over ? "back" : mine ? "yours" : "goes back", ...(over ? { paid: a.paid, parted: true } : {}),
+    dark: over ? "paid" : mine ? "theirs" : "yours", white: over ? (mine ? "back to you" : "returned") : mine ? "yours" : "goes back", waiting: !running && !(over && mins > 0), ...(over ? { paid: a.paid, parted: true } : {}),
   });
   const stop = () => { void w.send("stop", () => stopCall(a.id)).then((ok) => { if (ok && mine) w.remind(null); }); };
   const keep = () => { void w.send("keep", (c) => keepOnCall(c, a.id)).then((ok) => { if (ok) w.remind(runsTo(a, now)); }); };
@@ -53,12 +53,12 @@ export function callFrame(w: World, p: PageSeen, a: AskSeen, lines: Instrument, 
   }
 
   if (!running && leftBehind(a, now)) return mine
-    ? { ...base, title: a.state === "asked" ? "Nobody answered" : "It never started", known: h("p", null, `15 minutes went by. Your ${limit} is yours.`), act: go(w, "stop", `Take ${limit} back`, stop) }
+    ? { ...base, title: a.state === "asked" ? "Nobody answered" : "It never started", known: h("p", null, "15 minutes went by."), act: go(w, "stop", `Take ${limit} back`, stop) }
     : { ...base, title: `Too late for ${other}`, known: h("p", null, "15 minutes went by, so it’s off."), act: go(w, "stop", `Send ${limit} back`, stop) };
 
   if (a.state === "asked") return mine
-    ? { ...base, title: `Waiting for ${other}`, known: h("p", null, `${other} can answer until ${clock(a.at + WAIT)}.`), act: plain(w, "stop", `Take ${limit} back`, stop) }
-    : { ...base, title: `Can you take ${other}?`, known: [note(w, a), h("p", null, `Up to ${minutes(lasts(a))}. Answer by ${clock(a.at + WAIT)}.`)],
+    ? { ...base, title: `Waiting for ${other}`, known: h("p", null, `${other} can answer until ${clock(a.at + WAIT)}.`), act: plain(w, "stop", "Take it back", stop) }
+    : { ...base, title: `Can you take ${other}?`, known: [note(w, a), h("p", null, `${limit} is already held for you. Answer by ${clock(a.at + WAIT)}.`)],
       act: go(w, "ready", "I’m ready", () => void w.send("ready", () => readyCall(a.id)), { also: plain(w, "stop", "Not now", stop) }) };
 
   if (a.state === "ready") {
@@ -70,33 +70,33 @@ export function callFrame(w: World, p: PageSeen, a: AskSeen, lines: Instrument, 
   }
 
   // Running, or standing still.
-  const less = plain(w, "less", "End it for less", () => ways.ask({
-    title: "End it for less?", promise: `The clock says ${money(counted(a, w.now()).cost)} so far. You can’t change this later.`, sum: { label: `${other} pays` },
-    rows: [["The rest", `Goes back to ${other}`], ["Costs you", "Nothing else"]], button: (s) => { const v = parseCash(s); return v === null ? "End it for less" : `End it for ${money(v)}`; },
+  const less = plain(w, "less", "Stop for less", () => ways.ask({
+    title: "Stop for less?", promise: `The clock says ${money(counted(a, w.now()).cost)} so far. You can’t change this later.`, sum: { label: `${other} pays` },
+    rows: [["The rest", `Goes back to ${other}`]], button: (s) => { const v = parseCash(s); return v === null ? "Stop for less" : `Stop for ${money(v)}`; },
     call: (_c, s) => stopForCall(a.id, parseCash(s) ?? 0n), done: () => void w.moved(),
   }));
   if (!mine) return {
     ...base, title: room ? `${other} is in` : stands ? "The clock is paused" : `Talking to ${other}`,
     known: h("p", null, stands ? (usedUp(a) ? `${other}’s ${limit} is used up.` : `${other} hasn’t said to go on.`) : `${here(w, other, now)}${other} gets ${room ? "“Still there?”" : "“Still talking?”"} at ${clock(a.until)}.`),
-    act: go(w, "stop", stands ? "End it" : "Stop the clock", stop, { also: less }),
+    act: go(w, "stop", "Stop and get paid", stop, { also: less }),
   };
   const all = usedUp(a);
   if (now >= a.until - EARLY && all) {
     const add = a.rate * 5n;
     const more = (sum: bigint) => ways.ask({
-      title: `Add ${money(sum)}?`, promise: "What you don’t use comes back.", rows: [["That buys", minutes(Number(sum / a.rate))], ["In all", money(a.limit + sum)], ["Fee", "None"]],
+      title: `Add ${money(sum)}?`, rows: [["That buys", minutes(Number(sum / a.rate))], ["In all", money(a.limit + sum)], ["Fee", "None"]],
       button: `Add ${money(sum)}`, call: (c) => keepOnCall(c, a.id, sum), done: () => void w.moved(),
     });
-    return { ...base, title: `That’s all ${limit}`, known: h("p", null, stands ? "The clock is paused." : `It pauses at ${clock(a.until)}.`), act: go(w, "add", `Add ${money(add)}`, () => more(add), { also: plain(w, "stop", stands ? "End it" : "Stop the clock", stop) }) };
+    return { ...base, title: `That’s all ${limit}`, known: h("p", null, stands ? "The clock is paused." : `It pauses at ${clock(a.until)}.`), act: go(w, "add", `Add ${money(add)}`, () => more(add), { also: plain(w, "stop", "Stop and pay", stop) }) };
   }
   if (now >= a.until - EARLY) return {
     ...base, title: room ? "Still there?" : "Still talking?", known: h("p", null, stands ? "The clock is paused." : `It pauses at ${clock(a.until)}.`),
-    act: go(w, "keep", "Keep going", keep, { also: plain(w, "stop", stands ? "End it" : "Stop the clock", stop) }),
+    act: go(w, "keep", "Keep going", keep, { also: plain(w, "stop", "Stop and pay", stop) }),
   };
   return {
     ...base, title: room ? `You’re at ${p.terms.name}` : `Talking to ${other}`,
     known: h("p", null, `${here(w, other, now)}${all ? `The ${limit} lasts until ${clock(a.until)}.` : `${room ? "“Still there?”" : "“Still talking?”"} comes up at ${clock(a.until)}.`}`),
-    act: go(w, "stop", "Stop the clock", stop),
+    act: go(w, "stop", "Stop and pay", stop),
   };
 }
 
@@ -114,6 +114,6 @@ function note(w: World, a: AskSeen): Child {
 function reach(to: string, also: Child): Pick<Frame, "answers" | "act"> {
   const digits = to.replace(/[^\d+]/g, "");
   const href = /^\S+@\S+\.\S+$/.test(to) ? `mailto:${to}` : digits.length >= 7 && /^[\d+().\s-]+$/.test(to) ? `tel:${digits}` : null;
-  return href ? { act: [h("a", { class: "go", href, "data-key": "reach" }, href.startsWith("tel:") ? "Call" : "Write to", h("span", { data: true }, to)), also] }
+  return href ? { act: [h("a", { class: "go", href, "data-key": "reach" }, href.startsWith("tel:") ? "Call" : "Write to", h("span", { data: true }, set(to))), also] }
     : { answers: to !== "" && h("p", { class: "reach", data: true }, to), act: also };
 }

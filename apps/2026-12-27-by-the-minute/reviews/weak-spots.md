@@ -7,6 +7,7 @@
 - **A forgotten Stop costs up to one stretch,** ten minutes for most pages, thirty for a room. After that the clock pauses.
 - **Nobody hears the call.** The product does not know if anyone is really talking. "Still there" comes from the other phone, and says nothing when it is off.
 - **A ready seller can fail to show.** Then the caller never starts, and takes it all back.
+- **Free minutes come back with every call.** Someone can stop at two minutes and ask again. The seller sees who asks and can say no, or set none free.
 - **A walk-in has nobody at the door.** The clock starts when the money goes in, so someone who pays from home is charged for an empty room until they stop.
 
 ## What a hostile person can do
@@ -36,12 +37,11 @@ Each page, its price, which accounts paid it, when, for how long and how much. T
 ## Finish, left as is
 
 - **The bar under the lines and the blue line above it don't meet:** the line stands at the minute and the bar splits at the money. With free minutes the two differ, and drawing them level would make one of them false.
-- **A side at $0 has no color of its own:** a sliver would say some money had moved.
+- **When all of the money is on one side the bar has one color:** a sliver would say some was left.
 - **Sums with cents are set smaller on a phone:** two of them don't fit in the large size.
 - **After a stop, a small sum keeps enough room for its figure on a phone,** so $1 of $15 is drawn wider than a fifteenth. The two blocks are receipts by then, not a scale.
 - **The figure under the clock's flag steps aside:** half hidden, it reads as another figure.
 - **On a phone, the questions for a caller stand without the lines:** those were on the screen before.
 - **Where lists are short the screen ends early,** on a phone and on a desktop. Nothing is added to fill it.
 - **Under a sheet, a picture of the whole page shows a strip that isn't dimmed.** On a real screen the sheet covers what can be seen.
-- **The apostrophe and the comma are thinner than the letters:** that is how the typeface draws them.
 - **"In the sample" moves with the length of the screen:** it is only there in the sample.

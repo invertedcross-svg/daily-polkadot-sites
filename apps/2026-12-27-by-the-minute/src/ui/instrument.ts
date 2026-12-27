@@ -22,8 +22,8 @@ export interface View {
   until?: number;
   /** In the space the lines leave on the right: who can end it. */
   note?: string;
-  /** Nothing can start now: the lines show the price, and nothing on them moves. */
-  asleep?: boolean;
+  /** Nothing has started: the lines alone say how it will go. */
+  waiting?: boolean;
   /** It's over: the two sums have parted. */
   parted?: boolean;
 }
@@ -82,7 +82,7 @@ export class Instrument {
   }
   private to(n: number): void {
     const next = Math.max(0, Math.min(lasts(this.v!), n));
-    if (next !== this.v!.minute && !this.v!.asleep) this.move?.(next);
+    if (next !== this.v!.minute) this.move?.(next);
   }
   /** The scale runs one minute past the end, so the end is on it. */
   private span(): number { return lasts(this.v!) + 1; }
@@ -96,17 +96,19 @@ export class Instrument {
     if (this.from !== this.shape) this.began = performance.now();
 
     fill(this.ends, h("span", null, v.from), h("span", null, v.to));
-    this.el.classList.toggle("asleep", v.asleep === true);
+    this.el.classList.toggle("waiting", v.waiting === true);
+    // From the start to the stop the lines keep their height, so nothing jumps when the clock does.
+    this.el.classList.toggle("steady", v.exact !== undefined || v.parted === true);
     this.el.classList.toggle("over", v.parted === true);
-    const step = stepOf(span), half = this.move ? 44 : 32;
+    const step = stepOf(span), half = this.move ? 50 : 38;
     // A figure half behind the minute's flag reads as another figure: it steps aside.
-    const wide = this.plot.clientWidth || 350, flag = v.asleep || v.parted ? -1 : Math.max(half / wide, Math.min(1 - half / wide, at));
+    const wide = this.plot.clientWidth || 350, flag = v.waiting || v.parted ? -1 : Math.max(half / wide, Math.min(1 - half / wide, at));
     fill(this.scale, Array.from({ length: Math.floor(span / step) + 1 }, (_, i) => h("span", { style: `left:${(i * step / span) * 100}%`, class: Math.abs(i * step / span - flag) < (half + 14) / wide && "off" }, i * step)));
     this.plot.style.setProperty("--at", String(at));
     fill(this.note, v.note ?? null);
     // Out of the way while the clock is over it.
     this.note.classList.toggle("off", at > 0.68);
-    fill(this.grip, `${v.minute}${NB}min`);
+    fill(this.grip, `${this.move ? `if${NB}` : ""}${v.minute}${NB}min`);
     if (this.move) {
       this.grip.setAttribute("aria-valuemin", "0");
       this.grip.setAttribute("aria-valuemax", String(total));
@@ -180,15 +182,14 @@ export class Instrument {
     line(white, true, theirs);
     line(dark, false, yours);
 
-    if (v.asleep) return;
-
     // This minute, and a pen on each line. Where the caller is asked next, the two lines are closed off.
     const at = Math.min(v.exact ?? v.minute, lasts(v)), px = Math.max(1.5, Math.min(w - 1.5, x(at)));
     g.fillStyle = now;
     g.fillRect(px - 1.5, 0, 3, height);
     if (v.exact !== undefined && v.until !== undefined && v.until > v.exact) {
       const s = Number(costOf(v, Math.floor(v.until + 1e-6)) * 10_000n / v.limit) / 10_000, [a, b] = [top + deep * s - thick / 2, top + deep * (1 - s) + thick / 2];
-      g.fillRect(x(v.until) - 1, Math.min(a, b), 2, Math.abs(a - b));
+      const tall = Math.max(24, Math.abs(a - b));
+      g.fillRect(x(v.until) - 1, (a + b - tall) / 2, 2, tall);
     }
     const share = Number(costOf(v, Math.floor(at)) * 10_000n / v.limit) / 10_000;
     for (const [y, color] of [[top + beside(true) + deep * share, theirs], [top + beside(false) + deep * (1 - share), yours]] as const) {

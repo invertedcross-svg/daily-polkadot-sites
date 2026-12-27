@@ -7,10 +7,10 @@ import { Instrument } from "./instrument.ts";
 import { field, go, Screen, stepper, type Shell } from "./parts.ts";
 import { opening, type Draft } from "./price.ts";
 
-export function aboutScreen(d: Draft, o: Shell & { hint: { name: string; about: string }; button: string; price(): void; next(): void }): Screen {
+export function aboutScreen(d: Draft, o: Shell & { /** In the sample, what somebody could write. */ hint: { name: string; about: string } | null; button: string; price(): void; next(): void }): Screen {
   const screen = new Screen(o);
-  const name = field({ id: "name", label: "Your name, or your business", hint: o.hint.name, value: d.name, max: 40, on: (v) => { d.name = v; show(); } });
-  const about = field({ id: "about", label: "What they get", hint: o.hint.about, value: d.about, max: 70, on: (v) => { d.about = v; show(); } });
+  const name = field({ id: "name", label: "Your name, or your business", hint: o.hint?.name, value: d.name, max: 40, on: (v) => { d.name = v; show(); } });
+  const about = field({ id: "about", label: "What they get", hint: o.hint?.about, value: d.about, max: 70, on: (v) => { d.about = v; show(); } });
   const card = h("section", { class: "card", "aria-label": "What they open" });
   // On a desktop there is room for the rest of what they will see.
   const lines = new Instrument(), pane = h("div", { class: "pane" }, card, lines.el);
@@ -21,17 +21,17 @@ export function aboutScreen(d: Draft, o: Shell & { hint: { name: string; about: 
   function show(): void {
     fill(how, pick(false, "call", "By phone", "you call them"), pick(true, "walk", "In person", "they walk in"));
     fill(card,
-      h("h2", { data: true }, d.name || o.hint.name),
-      h("p", { data: true }, d.about || o.hint.about),
+      h("h2", { data: true }, d.name || "Your name"),
+      h("p", { data: true }, d.about || "What they get"),
       h("p", { class: "cost", data: true }, price(d)));
     const { limit, minute } = opening(d);
-    lines.set({ rate: d.rate, free: d.free, limit, minute, from: `You put in ${money(limit)}`, to: `${d.name || o.hint.name} earns`, dark: "theirs", white: "yours" });
+    lines.set({ rate: d.rate, free: d.free, limit, minute, from: `You put in ${money(limit)}`, to: `${d.name || "You"} ${d.name ? "earns" : "earn"}`, dark: "theirs", white: "yours" });
     screen.draw({
       title: "What should they see?",
       known: h("button", { class: "word", type: "button", "data-key": "price", onclick: o.price }, "Change the price"),
       answers: [name, about, how], lines: pane,
       act: go(null, "go", o.button, o.next, { off: !fits(d.name, 1, 40) || !fits(d.about, 0, 80) }),
-      rest: h("div", { class: "row" }, stepper({ key: "every", before: d.walkIn ? "Ask “still there?” every" : "Ask “still talking?” every", value: `${d.every} min`, less: () => { d.every -= 5; show(); }, more: () => { d.every += 5; show(); }, min: d.every <= 5, max: d.every >= 120 })),
+      rest: h("div", { class: "row" }, stepper({ key: "every", before: "Check they’re still there every", value: `${d.every} min`, less: () => { d.every -= 5; show(); }, more: () => { d.every += 5; show(); }, min: d.every <= 5, max: d.every >= 120 })),
     });
   }
   show();

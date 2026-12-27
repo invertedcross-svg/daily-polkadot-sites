@@ -57,7 +57,7 @@ export function priceScreen(d: Draft, o: Shell & { button: string; pick(i: numbe
     less.disabled = d.free === 0;
     more.disabled = d.free === 15;
     fill(count, d.free);
-    lines.set({ rate: d.rate, free: d.free, limit, minute, from: `They put in ${money(limit)}`, to: "You earn", dark: "yours", white: "goes back", note: "Either side can stop" });
+    lines.set({ rate: d.rate, free: d.free, limit, minute, from: `They put in ${money(limit)}`, to: "You earn", dark: "yours", white: "goes back", note: "Either can stop" });
     screen.draw({
       title: "What’s your price per minute?", answers: [keys, typed], lines,
       act: go(null, "go", o.button, o.next, { off: v === null || v === 0n || v > 1000n * UNIT }),

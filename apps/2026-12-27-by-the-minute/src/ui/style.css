@@ -29,6 +29,9 @@ button.name { min-height: 2.75rem; margin: -0.5rem 0; text-decoration: underline
 h1, h2, .key b, .go, .bar b, .typed, .reach, .cost, .dark i::before { font-family: "Smooch Sans Variable", "Smooch Sans", sans-serif; font-weight: 700; }
 h1 { font-size: var(--ask); line-height: 0.95; letter-spacing: -0.02em; margin-left: -0.03em; }
 h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
+.mark { -webkit-text-stroke: 0.04em currentColor; }
+.apostrophe { margin: 0 -0.05em 0 0.01em; }
+.name, .ends, .grip, .loud, .quote, label, dt, .plain, .promise, .strip button { word-spacing: 0.14em; }
 .known { display: grid; gap: 0.25rem; margin-top: 0.625rem; max-width: 34em; }
 .loud { font-weight: 700; }
 .quote { font-weight: 700; }
@@ -42,8 +45,9 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 .key b { font-size: var(--say); line-height: 0.9; }
 .key[aria-pressed="true"] { box-shadow: inset 0 0 0 4px var(--now); }
 .key:active { box-shadow: inset 0 0 0 4px var(--yours); }
-.typed { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.25rem; min-width: 0; background: var(--theirs); box-shadow: inset 0 0 0 4px var(--now); padding: 0 1rem; font-size: var(--say); min-height: 3.5rem; }
+.typed { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.25rem; min-width: 0; background: var(--theirs); box-shadow: inset 0 0 0 2px var(--yours); padding: 0 1rem; font-size: var(--say); min-height: 3.5rem; }
 .typed input { flex: 1; min-width: min(6rem, 40vw); width: 6rem; border: 0; background: none; outline: none; font-weight: 700; height: 3.5rem; padding: 0; }
+.typed:focus-within { box-shadow: inset 0 0 0 2px var(--yours), inset 0 -5px 0 var(--now); }
 .typed .per { font: 400 var(--text)/1.2 "Inria Sans", sans-serif; }
 .field { display: grid; gap: 0.25rem; }
 .field label { font-weight: 700; }
@@ -73,16 +77,15 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 .scale span { position: absolute; transform: translateX(-50%); }
 .scale span:first-child { transform: none; }
 .grip {
-  position: absolute; bottom: 0; left: clamp(var(--half), calc(var(--at) * 100%), calc(100% - var(--half))); transform: translateX(-50%); --half: 2rem;
-  min-width: 4rem; padding: 0 0.5rem; height: 1.875rem; line-height: 1.875rem; text-align: center; background: var(--now); color: var(--theirs); font-weight: 700; white-space: nowrap;
+  position: absolute; bottom: 0; left: clamp(var(--half), calc(var(--at) * 100%), calc(100% - var(--half))); transform: translateX(-50%); --half: 2.375rem;
+  min-width: 4.75rem; padding: 0 0.5rem; height: 1.875rem; line-height: 1.875rem; text-align: center; background: var(--now); color: var(--theirs); font-weight: 700; white-space: nowrap;
 }
-.drags .grip { --half: 2.75rem; min-width: 5.5rem; }
+.drags .grip { --half: 3.125rem; min-width: 6.25rem; }
 .drags .grip::before { content: "‹ "; }
 .drags .grip::after { content: " ›"; }
 .drags .grip { transition: left var(--slide) var(--straight); }
 
-.asleep .grip, .asleep .bar, .over .grip { display: none; }
-.asleep .plot { cursor: default; }
+.waiting .grip, .waiting .bar, .over .grip { display: none; }
 
 .bar { position: relative; margin-top: var(--gap); --cut: 0%; }
 .white, .dark { display: flex; justify-content: space-between; gap: var(--gap); padding: 0.75rem 0.875rem 0.5rem; }
@@ -96,8 +99,8 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 .long .white b, .long .dark i::before { font-size: min(var(--ask), 12vw); line-height: 1.45; }
 /* Over: the clock's line has cut the money in two, and each side has its own. */
 .white { clip-path: inset(0 0 0 0); }
-.parted .white { clip-path: inset(0 0 0 calc(var(--cut) + 3px)); }
-.parted .dark { clip-path: inset(0 calc(100% - var(--cut) + 3px) 0 0); }
+.parted .white { clip-path: inset(0 0 0 calc(var(--cut) + 6px)); }
+.parted .dark { clip-path: inset(0 calc(100% - var(--cut) + 6px) 0 0); }
 .just .dark, .just .white { transition-delay: 190ms; transition-duration: var(--part); }
 .just::after { content: ""; position: absolute; top: calc(var(--gap) * -1); bottom: 0; left: calc(var(--cut) - 1.5px); width: 3px; background: var(--now); transform-origin: top; opacity: 0; animation: cut 620ms var(--straight); }
 @keyframes cut { 0% { opacity: 1; transform: scaleY(0); } 30%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
@@ -114,11 +117,12 @@ a.go { display: grid; grid-auto-flow: column; justify-content: center; align-ite
 .gone { visibility: hidden; }
 .trouble { font-weight: 700; padding: 0.25rem 0 0.5rem 0.75rem; border-left: 6px solid var(--yours); margin-bottom: 0.25rem; }
 .link { background: var(--theirs); padding: 0.75rem 1rem; user-select: all; }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.75rem; min-height: 3rem; border-top: 2px solid var(--yours); }
+.row { display: flex; align-items: center; gap: 0 0.75rem; min-height: 3rem; border-top: 2px solid var(--yours); }
 .row:first-child { border-top: 0; }
 p.row { min-height: 0; }
 main > .rest:has(> .links) { margin-top: calc(var(--narrow) - var(--gap)); }
 .field + .keys { margin-top: 0.5rem; }
+.row > :first-child { flex: 0 1 auto; }
 .row output { min-width: 3.2rem; text-align: center; font-weight: 700; }
 .step { width: 2.75rem; height: 2.75rem; background: var(--key); font-weight: 700; font-size: var(--text); line-height: 1; }
 .step:active { background: var(--theirs); }
@@ -126,7 +130,7 @@ main > .rest:has(> .links) { margin-top: calc(var(--narrow) - var(--gap)); }
 .links { display: grid; gap: var(--narrow); grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.4rem), 1fr)); }
 
 /* their side, and lists */
-.card { background: var(--theirs); padding: 1.25rem; display: grid; gap: 0.5rem; align-content: start; margin-top: 0.5rem; }
+.card { background: var(--theirs); padding: 1.25rem; display: grid; gap: 0.5rem; align-content: start; margin-top: 1rem; }
 .card .cost { font-size: var(--say); line-height: 1; }
 .list h2 { padding-bottom: 0.5rem; }
 .list { margin-top: 0.5rem; }
@@ -158,7 +162,11 @@ dt { font-weight: 700; }
 .strip button[aria-pressed="true"] { border-style: solid; }
 .strip button:active { background: var(--key); }
 
-@media (max-width: 59.99rem) { .beside { display: none; } }
+@media (max-width: 59.99rem) {
+  .beside { display: none; }
+  .steady { flex: none; }
+  .steady .plot { flex: none; height: clamp(12rem, calc(100dvh - 36.5rem), 26rem); }
+}
 @media (min-width: 60rem) {
   .page { flex: none; max-width: 78rem; padding: 2.5rem 3rem 2rem; }
   #app { flex: none; }
@@ -166,9 +174,10 @@ dt { font-weight: 700; }
   [data-place="app"] .top { padding: 3.5rem 0 0; }
   main {
     display: grid; column-gap: 5rem; row-gap: 1.25rem; min-height: min(36rem, calc(100dvh - 12rem));
-    grid-template-columns: minmax(0, 31.5rem) minmax(0, 1fr); grid-template-rows: auto 1fr auto auto;
-    grid-template-areas: "ask lines" "answers lines" "act lines" "rest rest";
+    grid-template-columns: minmax(0, 31.5rem) minmax(0, 1fr); grid-template-rows: auto 1fr auto;
+    grid-template-areas: "ask lines" "answers lines" "act lines";
   }
+  main:has(> .rest:not([hidden])) { grid-template-rows: auto 1fr auto auto; grid-template-areas: "ask lines" "answers lines" "act lines" "rest lines"; }
   .ask { grid-area: ask; } .answers { grid-area: answers; align-self: start; } main > .act { grid-area: act; align-self: end; } .rest { grid-area: rest; align-self: start; }
   h1 { font-size: var(--big); line-height: 0.86; letter-spacing: -0.03em; }
   .known { margin-top: 1rem; }
@@ -176,11 +185,11 @@ dt { font-weight: 700; }
   .key { min-height: 6rem; }
   .keys.tiles { grid-template-columns: 1fr 1fr; }
   .answers:has(.tiles) { align-self: stretch; display: flex; flex-direction: column; }
-  .answers .tiles { flex: 1; grid-auto-rows: minmax(6rem, 10rem); }
+  .answers .tiles { flex: 1; grid-auto-rows: minmax(6rem, 12rem); }
   /* No bar on the right to stand level with: the button follows the answers. */
-  main:has(> .list) { grid-template-rows: auto auto auto 1fr; }
+  main:has(> .list), main:not(:has(> .instrument, > .pane, > .list)) { grid-template-rows: auto auto auto 1fr; grid-template-areas: "ask lines" "answers lines" "act lines" "rest lines"; }
   .tiles .key b { font-size: var(--ask); }
-  .wide { grid-template-rows: auto 1fr auto; grid-template-areas: "ask act" "lines lines" "rest rest"; }
+  main.wide, main.wide:has(> .rest:not([hidden])) { grid-template-rows: auto 1fr auto; grid-template-areas: "ask act" "lines lines" "rest rest"; }
   .wide > .act { grid-template-columns: 1.5fr 1fr; }
   .wide > .act > :only-child { grid-column: 1 / -1; }
   .wide .plain { min-height: 4rem; }

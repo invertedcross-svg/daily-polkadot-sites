@@ -11,7 +11,7 @@ import { World } from "./world.ts";
 
 /** Everyone who can answer a page. `more` is what stands beside a name. */
 const list = (p: PageSeen, more: (x: Person, name: string, i: number) => Child, extra: Child = null, now = false): HTMLElement =>
-  h("section", { class: "list" }, now ? h("h2", null, "Who answers now") : h("h2", { data: true }, p.terms.name), h("ul", null, p.people.map((x, i): Child => {
+  h("section", { class: "list" }, now ? h("h2", null, "Who answers") : h("h2", { data: true }, p.terms.name), h("ul", null, p.people.map((x, i): Child => {
     const name = x.name || `Person ${i + 1}`;
     return h("li", null, h("span", { data: true }, name), x.who === p.owner ? h("span", null, "owner") : more(x, name, i));
   }), extra));
@@ -26,7 +26,7 @@ export class PeopleScreen {
     const { w } = this, { page: p } = w.state.get();
     if (!p) return;
     const off = (who: string, name: string) => () => this.ways.ask({
-      title: `Remove ${name}?`, rows: [["New calls", `${name} won’t see them`], ["Costs you", "Nothing"]], button: `Remove ${name}`,
+      title: `Remove ${name}?`, rows: [["New calls", `${name} won’t see them`]], button: `Remove ${name}`,
       call: () => removePersonCall(p.id, who), done: () => void w.moved(),
     });
     this.screen.draw({

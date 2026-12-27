@@ -6,7 +6,7 @@ export default {
   description: "Set a price for your time and share one link. The money runs while you're both there, and either of you can stop it.",
   icon: { path: "./icon.png", format: "png" },
   executables: [
-    { kind: "app", path: "./dist", appVersion: [1, 0, 6] },
-    { kind: "worker", path: "./dist-worker", appVersion: [1, 0, 6], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
+    { kind: "app", path: "./dist", appVersion: [1, 0, 7] },
+    { kind: "worker", path: "./dist-worker", appVersion: [1, 0, 7], entrypoint: "worker.js", includes: { chat: true, pocket: false } },
   ],
 };

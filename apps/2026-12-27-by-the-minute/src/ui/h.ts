@@ -35,3 +35,6 @@ export function fill(el: Element, ...children: Child[]): void {
 }
 
 export const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** The display face draws ’ + and , far lighter than its letters. In large type they get a stroke and stand closer. */
+export const set = (s: string): Child => s.split(/([’+,])/).map((x) => (/^[’+,]$/.test(x) ? h("span", { class: x === "’" ? "mark apostrophe" : "mark" }, x) : x));

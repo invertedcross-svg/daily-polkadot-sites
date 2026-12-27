@@ -1,6 +1,6 @@
 // The frame every screen shares: the name, one question, its answers, the lines, the button, the rest.
 
-import { fill, h, type Child } from "./h.ts";
+import { fill, h, set, type Child } from "./h.ts";
 import { Instrument } from "./instrument.ts";
 import type { World } from "./world.ts";
 
@@ -38,7 +38,7 @@ export class Screen {
 
   draw(f: Frame): void {
     if (this.h1.textContent !== f.title) {
-      this.h1.textContent = f.title;
+      fill(this.h1, set(f.title));
       this.h1.toggleAttribute("data-content", f.named === true);
     }
     this.put(this.known, f.known);
@@ -81,7 +81,7 @@ export function go(w: World | null, key: string, words: string, tap: () => void,
   const { doing, failed } = w?.state.get() ?? { doing: null, failed: null };
   return [
     failed && h("p", { class: "trouble", role: "alert" }, failed.text),
-    h("button", { class: "go", type: "button", "data-key": key, disabled: o.off === true || doing !== null, onclick: tap }, doing?.key === key ? `${doing.say}…` : words),
+    h("button", { class: "go", type: "button", "data-key": key, disabled: o.off === true || doing !== null, onclick: tap }, doing?.key === key ? `${doing.say}…` : set(words)),
     o.also];
 }
 export const plain = (w: World | null, key: string, words: string, tap: () => void): Child => {

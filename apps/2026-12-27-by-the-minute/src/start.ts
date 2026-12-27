@@ -112,7 +112,7 @@ async function open(app: App, root: HTMLElement, stage: Stage | null): Promise<v
         void w.visit(null);
         // The sample types for the person: each price on the first screen has a trade behind it.
         if (stage && editing === null && draft.name === "") Object.assign(draft, TRADES[draft.other === null ? trade : 1]);
-        const put = () => set({ screen: aboutScreen(draft, { ...shell, hint: TRADES[trade]!, button: editing === null ? "Make my page" : "Save it", price: () => (editing === null ? history.back() : go({ at: "price" })), next: save }) });
+        const put = () => set({ screen: aboutScreen(draft, { ...shell, hint: stage ? TRADES[trade]! : null, button: editing === null ? "Make my page" : "Save it", price: () => (editing === null ? history.back() : go({ at: "price" })), next: save }) });
         if (!stage && editing === null && draft.name === "") void w.appName().then((n) => { draft.name ||= n; if (where === to) put(); });
         put();
         break;
@@ -135,7 +135,7 @@ async function open(app: App, root: HTMLElement, stage: Stage | null): Promise<v
         if (mine !== null) return { at: "call", id: mine };
         if (choice?.page !== to.id) choice = { page: to.id, ch: { limit: 0n, typed: null, note: await w.saved() } };
         if (to.at === "reach" && choice.ch.limit === 0n) return { at: "page", id: to.id };
-        const caller = { ask, reach: () => go({ at: "reach", id: to.id }), own: () => go({ at: "price" }), asked: () => { void w.openCall(to.id).then((id) => { if (id !== null) go({ at: "call", id }, true); }); } };
+        const caller = { ask, reach: () => { void w.enter("go").then((ok) => { if (ok) go({ at: "reach", id: to.id }); }); }, own: () => go({ at: "price" }), asked: () => { void w.openCall(to.id).then((id) => { if (id !== null) go({ at: "call", id }, true); }); } };
         return to.at === "page" ? new PageScreen(w, choice.ch, shell, caller) : new ReachScreen(w, choice.ch, shell, caller);
       }); break;
       case "torn": void w.visit(null); set(torn(shell, home)); break;
@@ -170,7 +170,7 @@ async function open(app: App, root: HTMLElement, stage: Stage | null): Promise<v
     }
     ask({
       title: "Put your page up?",
-      rows: [["Everyone can see", t.walkIn ? "This page, and what each visit paid" : "This page, and what each call paid"], ["You’re paid", "Seconds after the clock stops"], ["Later", "Edit it or close it any time"], ["Costs you", "Nothing"]],
+      rows: [["Everyone can see", t.walkIn ? "This page, and what each visit paid" : "This page, and what each call paid"], ["Their money", t.walkIn ? "Held on Polkadot before they walk in" : "Held on Polkadot before you call"], ["You’re paid", "Seconds after the clock stops"], ["Later", "Edit it or close it any time"], ["Costs you", "Nothing"]],
       button: "Put it up",
       call: async () => openPageCall(t, (await w.appName()) || t.name.slice(0, 24), (await w.keys()).public),
       done: () => { void w.ownPage().then((p) => { if (p) go({ at: "desk", id: p.id }, true); }); },
@@ -231,9 +231,7 @@ function quiet(shell: Shell, text: string, again?: () => void): Live {
   return { screen };
 }
 function torn(shell: Shell, home: () => void): Live {
-  const screen = new Screen(shell), { rate, free } = draftOf(), { limit, minute } = opening({ rate, free });
-  const lines = new Instrument();
-  lines.set({ rate, free, limit, minute, asleep: true, from: `They put in ${money(limit)}`, to: "You earn", dark: "yours", white: "goes back" });
-  screen.draw({ title: "This link is broken", known: h("p", null, "Ask for it again, or sell your own time."), lines, act: button(null, "home", "Set my price", home) });
+  const screen = new Screen(shell);
+  screen.draw({ title: "This link is broken", known: h("p", null, "Ask for it again, or sell your own time."), act: button(null, "home", "Set my price", home) });
   return { screen };
 }

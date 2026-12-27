@@ -19,6 +19,12 @@ export function clock(at: number): string {
   return `${h % 12 || 12}:${String(m).padStart(2, "0")}${NB}${h < 12 ? "am" : "pm"}`;
 }
 
+/** The time today, and the day before that: "Dec 26". */
+export function when(at: number, now: number): string {
+  const day = (t: number) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: zone }).format(t * 1000);
+  return day(at) === day(now) ? clock(at) : day(at).replace(" ", NB);
+}
+
 const REFUSED: Record<string, string> = {
   Changed: "The price just changed. Look again before you ask.",
   PageClosed: "This page is closed for now.",
@@ -45,9 +51,9 @@ export function trouble(f: Failure, sent: Sent = "no"): string {
   if (sent === "unknown") return "It may still go through. Look again before you retry.";
   switch (f.code) {
     case "no-host": return "Open this in the Polkadot app to use money.";
-    case "no-account": return "Sign in to the Polkadot app first.";
+    case "no-account": return "This takes a Polkadot account.";
     case "not-allowed": return "The app may not send for this page. Allow it, then try again.";
-    case "declined": return "You said no in the app. Nothing was sent.";
+    case "declined": return "You didn’t approve it, so nothing was sent.";
     case "timeout": return "The network took too long. Try again.";
     case "reverted": return REFUSED[f.name] ?? "It was refused. Nothing moved.";
     case "cash-short": return `That takes ${money(f.need)} and you have ${money(f.have)}.`;

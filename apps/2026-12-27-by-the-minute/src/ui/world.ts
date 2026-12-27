@@ -101,6 +101,13 @@ export class World {
   }
   /** Asks the app for the account. It may prompt, so call it from a tap. */
   async signIn(): Promise<Contract> { return this.demo ? this.demo.contract : this.app.signer(); }
+  /** Before a form is filled in: whether this person can send it at all. Says what is missing beside the button. */
+  async enter(key: string): Promise<boolean> {
+    if (this.me() !== null) return true;
+    this.state.set({ doing: { key, say: "Signing in" }, failed: null });
+    try { await this.signIn(); this.state.set({ doing: null }); return true; }
+    catch (e) { this.state.set({ doing: null, failed: { key, text: trouble(toChainError(e).failure) } }); return false; }
+  }
   private any(): Contract | null { return this.demo?.contract ?? this.real; }
   me(): string | null { return this.any()?.me() ?? null; }
   now(): number { return this.any()?.now() ?? Math.floor(Date.now() / 1000); }

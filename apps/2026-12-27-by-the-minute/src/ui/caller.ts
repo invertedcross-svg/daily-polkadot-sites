@@ -6,7 +6,7 @@ import { formatCash, parseCash } from "../domain/cash.ts";
 import { lasts, leftBehind, WAIT } from "../domain/meter.ts";
 import { packNote, seal, type Note } from "../domain/seal.ts";
 import { clock, money, price } from "../domain/words.ts";
-import { fill, h } from "./h.ts";
+import { fill, h, set } from "./h.ts";
 import { Instrument } from "./instrument.ts";
 import { field, go, plain, Screen, type Shell } from "./parts.ts";
 import type { Ask } from "./sheet.ts";
@@ -49,7 +49,7 @@ export class PageScreen {
   private keys = h("div", { class: "keys tiles", role: "group", "aria-label": "The most you’ll spend" });
   private other: HTMLInputElement;
   private typed: HTMLElement;
-  private most = h("h2", null, "What’s the most you’ll spend?");
+  private most = h("h2", null, set("What’s the most you’ll spend?"));
   private w: World;
   private ch: Choice;
   private ways: CallerWays;
@@ -70,9 +70,9 @@ export class PageScreen {
     const total = lasts({ ...t, limit: ch.limit });
     if (this.minute < 0) this.minute = Math.round(total * 0.65);
     this.minute = Math.min(this.minute, total);
-    this.lines.set({ rate: t.rate, free: t.free, limit: ch.limit, minute: this.minute, from: `You put in ${money(ch.limit)}`, to: `${t.walkIn ? t.name : who} earns`, dark: "theirs", white: "yours", ...(p.open && !busy ? { note: "Stop any time" } : { asleep: true }) });
-    const head = { title: t.name, named: true, lines: this.lines };
-    const facts = [t.about !== "" && h("p", { data: true }, t.about), h("p", { data: true }, price(t))];
+    this.lines.set({ rate: t.rate, free: t.free, limit: ch.limit, minute: this.minute, from: `You put in ${money(ch.limit)}`, to: `${t.walkIn ? t.name : who} earns`, dark: "theirs", white: "yours", note: "Stop any time" });
+    const head = { title: t.name, named: true };
+    const facts = [t.about !== "" && h("p", { data: true }, t.about), h("p", { data: true }, price(t)), p.calls > 0 && h("p", null, `${p.calls} ${t.walkIn ? "visit" : "call"}${p.calls === 1 ? "" : "s"} so far`)];
 
     if (!p.open) { this.screen.draw({ ...head, known: [h("p", { class: "loud" }, "Closed for now"), facts], act: go(w, "look", "Check again", () => void w.read(), { also: plain(w, "own", "Sell your own time", ways.own) }) }); return; }
     if (busy) { this.screen.draw({ ...head, known: [h("p", { class: "loud" }, `In use, until ${clock(inside!.until + WAIT)} at the latest`), facts], act: go(w, "look", "Check again", () => void w.read()) }); return; }
@@ -84,8 +84,8 @@ export class PageScreen {
     this.typed.hidden = ch.typed === null;
     const off = v === null || v < t.rate || lasts({ ...t, limit: v }) > 1440;
     this.screen.draw({
-      ...head, known: [free > now && h("p", { class: "loud" }, "Free now"), facts], answers: [this.most, this.keys, this.typed],
-      act: t.walkIn ? go(w, "go", "Start the clock", () => ways.ask(putIn(w, p, ch, ways.asked)), { off }) : go(w, "go", `Ask ${who}`, ways.reach, { off }),
+      ...head, lines: this.lines, known: [free > now && h("p", { class: "loud" }, "Free now"), facts], answers: [this.most, this.keys, this.typed],
+      act: t.walkIn ? go(w, "go", `Start with ${money(ch.limit)}`, () => ways.ask(putIn(w, p, ch, ways.asked)), { off }) : go(w, "go", `Ask ${who}`, ways.reach, { off }),
     });
   }
 }
@@ -112,7 +112,7 @@ export class ReachScreen {
     const { w, ch, ways } = this, { page: p } = w.state.get();
     if (!p) return;
     const who = World.seller(p), n = p.people.length;
-    this.lines.set({ rate: p.terms.rate, free: p.terms.free, limit: ch.limit, minute: 0, from: `You put in ${money(ch.limit)}`, to: `${who} earns`, dark: "theirs", white: "yours" });
+    this.lines.set({ rate: p.terms.rate, free: p.terms.free, limit: ch.limit, minute: 0, from: `You put in ${money(ch.limit)}`, to: `${who} earns`, dark: "theirs", white: "yours", waiting: true });
     this.screen.draw({
       title: `How can ${who} reach you?`, known: h("p", null, n > 1 ? `Only the ${n} people who answer here see it.` : "Nobody else can see it."),
       answers: this.fields, lines: this.lines,

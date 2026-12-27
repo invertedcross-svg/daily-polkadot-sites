@@ -5,7 +5,7 @@ import type { Call, Contract } from "../chain/ports.ts";
 import { parseCash } from "../domain/cash.ts";
 import { trouble } from "../domain/words.ts";
 import { canRetry, underway, type Tx } from "../state/tx.ts";
-import { fill, h } from "./h.ts";
+import { fill, h, set } from "./h.ts";
 
 export interface Ask {
   title: string;
@@ -27,6 +27,8 @@ function lock(on: boolean): void {
   if (on) held = scrollY;
   style.position = on ? "fixed" : "";
   style.inset = on ? `${-held}px 0 auto` : "";
+  style.height = on ? `${innerHeight + held}px` : "";
+  style.overflow = on ? "hidden" : "";
   if (!on) scrollTo(0, held);
 }
 
@@ -57,7 +59,7 @@ export class Sheet {
   open(ask: Ask): void {
     this.tx.reset();
     this.ask = ask;
-    fill(this.title, ask.title);
+    fill(this.title, set(ask.title));
     this.promise.hidden = !ask.promise;
     fill(this.promise, ask.promise ?? null);
     this.field.hidden = !ask.sum;
@@ -103,7 +105,7 @@ export class Sheet {
     if (t.phase === "failed") {
       const again = canRetry(t);
       fill(this.foot, h("p", { class: "trouble", role: "alert" }, trouble(t.failure, t.sent)),
-        h("button", { class: "go", type: "button", "data-key": "yes", onclick: () => { if (again) this.check(); else this.dismiss(); } }, again ? "Try again" : "Look again"), no);
+        h("button", { class: "go", type: "button", "data-key": "yes", onclick: () => { if (again) this.check(); else this.dismiss(); } }, again ? (t.failure.code === "no-account" ? "Sign in" : "Try again") : "Look again"), no);
       return;
     }
     const wait = { permission: "Let the app send it…", approval: "Approve it in the app…", sending: "On its way…" }[t.phase as "sending"];
