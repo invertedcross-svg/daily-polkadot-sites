@@ -1,0 +1,128 @@
+{
+ "seed": "2026-12-27-by-the-minute",
+ "ledger_length": 22,
+ "layouts": [
+  "A01",
+  "A03",
+  "A05",
+  "A07",
+  "A08",
+  "A10",
+  "A11",
+  "A16",
+  "A19",
+  "A20",
+  "A23",
+  "A25",
+  "A26",
+  "A27",
+  "A31",
+  "A36"
+ ],
+ "languages": [
+  "B01",
+  "B02",
+  "B04",
+  "B06",
+  "B07",
+  "B09",
+  "B10",
+  "B11",
+  "B12",
+  "B13",
+  "B14",
+  "B15",
+  "B16",
+  "B17",
+  "B18",
+  "B19",
+  "B25",
+  "B27",
+  "B28",
+  "B29"
+ ],
+ "slack": 0,
+ "directions": [
+  {
+   "layout": "A20",
+   "layout_group": "sequence",
+   "language": "B07",
+   "language_kind": "D",
+   "medium": "canvas",
+   "ground": "midtone",
+   "type": "narrow",
+   "explain": "E4",
+   "motion": "mechanical",
+   "density": "dense",
+   "hue": "300-330",
+   "fonts": {
+    "display": [
+     "Smooch Sans",
+     "Archivo Narrow",
+     "Gambarino",
+     "Encode Sans"
+    ],
+    "text": [
+     "National Park",
+     "Frank Ruhl Libre",
+     "Uncut Sans",
+     "Inria Sans"
+    ]
+   }
+  },
+  {
+   "layout": "A03",
+   "layout_group": "object",
+   "language": "B09",
+   "language_kind": "D",
+   "medium": "3d",
+   "ground": "saturated",
+   "type": "narrow",
+   "explain": "E5",
+   "motion": "mechanical",
+   "density": "dense",
+   "hue": "180-210",
+   "fonts": {
+    "display": [
+     "Pathway Gothic One",
+     "Special Gothic",
+     "Stick No Bills",
+     "Smooch Sans"
+    ],
+    "text": [
+     "Alegreya Sans",
+     "Recia",
+     "Overpass",
+     "Golos Text"
+    ]
+   }
+  },
+  {
+   "layout": "A27",
+   "layout_group": "language",
+   "language": "B01",
+   "language_kind": "T",
+   "medium": "dom",
+   "ground": "white",
+   "type": "grotesque",
+   "explain": "E4",
+   "motion": "mechanical",
+   "density": "medium",
+   "hue": "210-240",
+   "fonts": {
+    "display": [
+     "Quilon",
+     "System sans",
+     "Overpass",
+     "BBH Hegarty"
+    ],
+    "text": [
+     "Bona Nova",
+     "Author",
+     "Zodiak",
+     "Synonym"
+    ]
+   }
+  }
+ ]
+}

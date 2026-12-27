@@ -1,0 +1,91 @@
+{
+  "seed": "2026-12-27-by-the-minute",
+  "axes": {
+    "layout": "A20",
+    "layout_group": "sequence",
+    "language": "B07",
+    "language_kind": "D",
+    "medium": "canvas",
+    "ground": "midtone",
+    "type": "narrow",
+    "explain": "E4",
+    "motion": "mechanical",
+    "density": "dense",
+    "hue": "300-330"
+  },
+  "vetoed": [],
+  "fact": "The same minute costs one person and pays the other, and either of them can end it.",
+  "fuse": {
+    "on_screen": "One clock draws two lines at once: what they put in falls while what you get rises, and the bar under them splits at the same minute.",
+    "first_thumb": "Answers the question with a price. The lines, the split and the button change to it."
+  },
+  "reference": {
+    "name": "Hewlett-Packard X-Y recorder",
+    "url": "https://spectrum.ieee.org/reviving-vintage-x-y-recorder",
+    "take": "A pen drawing a measured value against a plain scale: straight strokes, real ticks, no grid and nothing drawn that wasn't measured."
+  },
+  "schemes": "one",
+  "palette": [
+    {
+      "name": "ground",
+      "value": "#d1a9cf",
+      "job": "page ground"
+    },
+    {
+      "name": "yours",
+      "value": "#1d0f22",
+      "job": "the seller's money, and text"
+    },
+    {
+      "name": "theirs",
+      "value": "#ffffff",
+      "job": "the other side's money"
+    },
+    {
+      "name": "now",
+      "value": "#1238d6",
+      "job": "this minute, the chosen answer and the main button"
+    },
+    {
+      "name": "key",
+      "value": "#ead3e7",
+      "job": "answers not chosen"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Smooch Sans",
+      "role": "display"
+    },
+    {
+      "family": "Inria Sans",
+      "role": "text"
+    }
+  ],
+  "sizes": [
+    16,
+    17,
+    34,
+    44,
+    78
+  ],
+  "radius": [
+    0
+  ],
+  "motion": "The minute line slides along the scale in 200 ms and the two lines redraw to it, one after the other, in a straight move with no bounce.",
+  "bans": [
+    "a price and its button in one card",
+    "a flat lilac page with a red button",
+    "an animal or object as the picture",
+    "a taxi meter with lit digits",
+    "round avatars with a red and a green button"
+  ],
+  "voice": [
+    "Get my $1/min link",
+    "Running. 11 minutes, $9.",
+    "Nobody answered. Take your $15 back.",
+    "Set a price. Send the link.",
+    "Stopped at 16 minutes. $14 paid, $1 back."
+  ],
+  "first_screen": "At 390 by 844, on mauve. Top row at 24 to 48: 'By the Minute' left, 'Sample' right. The question 'What do you charge per minute?' in two lines of 44 px to y 138. Four square answers from y 152 to 226: $0.40 room hire, $1 tutor (chosen, blue outline), $3 adviser, Other. Two crossing lines from y 276 to 436, white falling from 'They put in $15', dark rising to 'You get', over a scale of 18 minutes, with a blue line at minute 11. Under it, from y 484 to 568, a bar split at the same place: '$9 yours at 11 minutes' on dark, '$6 theirs' on white, both 78 px. The blue button 'Get my $1/min link' from y 584 to 648. Then two rows: 'You talk or meet, first 2 minutes free' and 'Either one stops, the rest goes back'."
+}
