@@ -129,7 +129,8 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 .go { min-height: 4rem; padding: 0.5rem 1rem; background: var(--now); color: var(--theirs); font-size: var(--say); line-height: 1; transition: transform var(--press) linear; }
 a.go { display: grid; grid-auto-flow: column; justify-content: center; align-items: center; gap: 0.2em; text-decoration: none; }
 .go:active { transform: translateY(2px); }
-.go:disabled { opacity: 0.4; cursor: default; transform: none; }
+/* Pale, and still read: while it sends, the button says what to do in the app. */
+.go:disabled { background: color-mix(in srgb, var(--now) 35%, var(--key)); color: var(--yours); cursor: default; transform: none; }
 .plain { min-height: 3rem; padding: 0.5rem 0.75rem; font-weight: 700; background: var(--key); }
 .plain:active { background: var(--theirs); }
 .plain:disabled { opacity: 0.7; cursor: default; }
