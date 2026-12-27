@@ -1,0 +1,1111 @@
+{
+  "contract": "ByTheMinute",
+  "source": "ByTheMinute.sol",
+  "abi": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "cash_",
+          "type": "address",
+          "internalType": "contract ICash"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "error",
+      "name": "BadWords",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "BadTerms",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NoPage",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NoAsk",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotYours",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "AlreadyThere",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "Full",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "PageClosed",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "Changed",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "OwnPage",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "BadAmount",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InUse",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotAsked",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotReady",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotRunning",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "TooLate",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "TooEarly",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "UsedUp",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "AlreadyOver",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NoCash",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NothingOwed",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "TransferFailed",
+      "inputs": []
+    },
+    {
+      "type": "event",
+      "name": "PageSet",
+      "anonymous": false,
+      "inputs": [
+        {
+          "name": "page",
+          "type": "uint256",
+          "internalType": "uint256",
+          "indexed": true
+        },
+        {
+          "name": "owner",
+          "type": "address",
+          "internalType": "address",
+          "indexed": true
+        },
+        {
+          "name": "version",
+          "type": "uint32",
+          "internalType": "uint32",
+          "indexed": false
+        },
+        {
+          "name": "open",
+          "type": "bool",
+          "internalType": "bool",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "name": "PersonAdded",
+      "anonymous": false,
+      "inputs": [
+        {
+          "name": "page",
+          "type": "uint256",
+          "internalType": "uint256",
+          "indexed": true
+        },
+        {
+          "name": "who",
+          "type": "address",
+          "internalType": "address",
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "name": "PersonRemoved",
+      "anonymous": false,
+      "inputs": [
+        {
+          "name": "page",
+          "type": "uint256",
+          "internalType": "uint256",
+          "indexed": true
+        },
+        {
+          "name": "who",
+          "type": "address",
+          "internalType": "address",
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "name": "KeySet",
+      "anonymous": false,
+      "inputs": [
+        {
+          "name": "page",
+          "type": "uint256",
+          "internalType": "uint256",
+          "indexed": true
+        },
+        {
+          "name": "who",
+          "type": "address",
+          "internalType": "address",
+          "indexed": true
+        },
+        {
+          "name": "key",
+          "type": "bytes32",
+          "internalType": "bytes32",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "name": "Asked",
+      "anonymous": false,
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256",
+          "indexed": true
+        },
+        {
+          "name": "page",
+          "type": "uint256",
+          "internalType": "uint256",
+          "indexed": true
+        },
+        {
+          "name": "caller",
+          "type": "address",
+          "internalType": "address",
+          "indexed": true
+        },
+        {
+          "name": "limit",
+          "type": "uint64",
+          "internalType": "uint64",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "name": "Ready",
+      "anonymous": false,
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256",
+          "indexed": true
+        },
+        {
+          "name": "who",
+          "type": "address",
+          "internalType": "address",
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "name": "Started",
+      "anonymous": false,
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256",
+          "indexed": true
+        },
+        {
+          "name": "until",
+          "type": "uint40",
+          "internalType": "uint40",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "name": "KeptOn",
+      "anonymous": false,
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256",
+          "indexed": true
+        },
+        {
+          "name": "until",
+          "type": "uint40",
+          "internalType": "uint40",
+          "indexed": false
+        },
+        {
+          "name": "limit",
+          "type": "uint64",
+          "internalType": "uint64",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "name": "Over",
+      "anonymous": false,
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256",
+          "indexed": true
+        },
+        {
+          "name": "page",
+          "type": "uint256",
+          "internalType": "uint256",
+          "indexed": true
+        },
+        {
+          "name": "mins",
+          "type": "uint32",
+          "internalType": "uint32",
+          "indexed": false
+        },
+        {
+          "name": "paid",
+          "type": "uint64",
+          "internalType": "uint64",
+          "indexed": false
+        },
+        {
+          "name": "back",
+          "type": "uint64",
+          "internalType": "uint64",
+          "indexed": false
+        },
+        {
+          "name": "endedBy",
+          "type": "address",
+          "internalType": "address",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "openPage",
+      "inputs": [
+        {
+          "name": "terms",
+          "type": "tuple",
+          "internalType": "struct ByTheMinute.Terms",
+          "components": [
+            {
+              "name": "name",
+              "type": "string",
+              "internalType": "string"
+            },
+            {
+              "name": "about",
+              "type": "string",
+              "internalType": "string"
+            },
+            {
+              "name": "rate",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "free",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "every",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "walkIn",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ]
+        },
+        {
+          "name": "person",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "key",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setPage",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "terms",
+          "type": "tuple",
+          "internalType": "struct ByTheMinute.Terms",
+          "components": [
+            {
+              "name": "name",
+              "type": "string",
+              "internalType": "string"
+            },
+            {
+              "name": "about",
+              "type": "string",
+              "internalType": "string"
+            },
+            {
+              "name": "rate",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "free",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "every",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "walkIn",
+              "type": "bool",
+              "internalType": "bool"
+            }
+          ]
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setOpen",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "open",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "addPerson",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "who",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "internalType": "string"
+        },
+        {
+          "name": "key",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "removePerson",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "who",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setKey",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "key",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "ask",
+      "inputs": [
+        {
+          "name": "page",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "version",
+          "type": "uint32",
+          "internalType": "uint32"
+        },
+        {
+          "name": "limit",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "sealed_",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "start",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "keepOn",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "more",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "ready",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "stopFor",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "most",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "stop",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "withdraw",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "page",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "v",
+          "type": "tuple",
+          "internalType": "struct ByTheMinute.PageView",
+          "components": [
+            {
+              "name": "id",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "owner",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "at",
+              "type": "uint40",
+              "internalType": "uint40"
+            },
+            {
+              "name": "open",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "version",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "calls",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "running",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "mins",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "terms",
+              "type": "tuple",
+              "internalType": "struct ByTheMinute.Terms",
+              "components": [
+                {
+                  "name": "name",
+                  "type": "string",
+                  "internalType": "string"
+                },
+                {
+                  "name": "about",
+                  "type": "string",
+                  "internalType": "string"
+                },
+                {
+                  "name": "rate",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "free",
+                  "type": "uint16",
+                  "internalType": "uint16"
+                },
+                {
+                  "name": "every",
+                  "type": "uint16",
+                  "internalType": "uint16"
+                },
+                {
+                  "name": "walkIn",
+                  "type": "bool",
+                  "internalType": "bool"
+                }
+              ]
+            },
+            {
+              "name": "people",
+              "type": "tuple[]",
+              "internalType": "struct ByTheMinute.Person[]",
+              "components": [
+                {
+                  "name": "who",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "key",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "internalType": "string"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "asks",
+      "inputs": [
+        {
+          "name": "ids",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "list",
+          "type": "tuple[]",
+          "internalType": "struct ByTheMinute.AskView[]",
+          "components": [
+            {
+              "name": "id",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "page",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "caller",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "state",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "who",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "rate",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "free",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "every",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "limit",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "at",
+              "type": "uint40",
+              "internalType": "uint40"
+            },
+            {
+              "name": "startedAt",
+              "type": "uint40",
+              "internalType": "uint40"
+            },
+            {
+              "name": "since",
+              "type": "uint40",
+              "internalType": "uint40"
+            },
+            {
+              "name": "until",
+              "type": "uint40",
+              "internalType": "uint40"
+            },
+            {
+              "name": "done",
+              "type": "uint40",
+              "internalType": "uint40"
+            },
+            {
+              "name": "endedAt",
+              "type": "uint40",
+              "internalType": "uint40"
+            },
+            {
+              "name": "mins",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "paid",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "endedBy",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "sealed_",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "clock",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mins",
+          "type": "uint32",
+          "internalType": "uint32"
+        },
+        {
+          "name": "cost",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "asksOf",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "skip",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "max",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "asksBy",
+      "inputs": [
+        {
+          "name": "who",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "skip",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "max",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "pagesOf",
+      "inputs": [
+        {
+          "name": "who",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "skip",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "max",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256[]",
+          "internalType": "uint256[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "cash",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract ICash"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "pageCount",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "askCount",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "owed",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "WAIT",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "MOST_PEOPLE",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "MOST_SEALED",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    }
+  ]
+}
