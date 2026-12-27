@@ -16,9 +16,12 @@ import { World } from "./world.ts";
 export interface Choice { limit: bigint; typed: string | null; note: Note }
 export interface CallerWays { ask(a: Ask): void; reach(): void; asked(): void; own(): void }
 
-const steps = (p: PageSeen): readonly number[] => (p.terms.walkIn ? [30, 60, 120] : p.terms.rate * 5n < 1_000_000n ? [10, 20, 30] : [5, 10, 15]);
+export const steps = (p: Pick<PageSeen, "terms">): readonly number[] => (p.terms.walkIn ? [30, 60, 120] : p.terms.rate * 5n < 1_000_000n ? [10, 20, 30] : [5, 10, 15]);
 /** The usual choice: a quarter of an hour, or an hour in a room. */
-export const startWith = (p: PageSeen): bigint => p.terms.rate * BigInt(p.terms.walkIn ? 60 : p.terms.rate >= 2_000_000n ? 10 : 15);
+export const startWith = (p: Pick<PageSeen, "terms">): bigint => {
+  const [, two, three] = steps(p) as [number, number, number], { rate, walkIn } = p.terms;
+  return rate * BigInt(!walkIn && two === 10 && rate < 2_000_000n ? three : two);
+};
 
 /** The sheet where the money goes in. */
 function putIn(w: World, p: PageSeen, ch: Choice, done: () => void): Ask {
@@ -29,7 +32,7 @@ function putIn(w: World, p: PageSeen, ch: Choice, done: () => void): Ask {
       [`${t.walkIn ? t.name : who} gets`, price(t)],
       ["Stopping", t.walkIn ? "Any time" : "Either of you, any time"],
       ...(t.walkIn ? [] : [["No answer", "Take it all back"] as const]),
-      ["Until then", `Held on Polkadot, where ${t.walkIn ? t.name : who} can’t take it`],
+      ["Until it ends", `Held on Polkadot, where ${t.walkIn ? t.name : who} can’t take it`],
       ["Everyone can see", t.walkIn ? "What you paid" : "What you paid, not your note"],
       ["Fee", "None"],
     ],
@@ -113,7 +116,7 @@ export class ReachScreen {
     this.screen.draw({
       title: `How can ${who} reach you?`, known: h("p", null, n > 1 ? `Only the ${n} people who answer here see it.` : "Nobody else can see it."),
       answers: this.fields, lines: this.lines,
-      act: go(w, "go", `Ask ${who}`, () => { void w.save(ch.note); ways.ask(putIn(w, p, ch, ways.asked)); }, { off: ch.note.name === "" || ch.note.reach === "" }),
+      act: go(w, "go", `Put in ${money(ch.limit)}`, () => { void w.save(ch.note); ways.ask(putIn(w, p, ch, ways.asked)); }, { off: ch.note.name === "" || ch.note.reach === "" }),
     });
   }
 }
