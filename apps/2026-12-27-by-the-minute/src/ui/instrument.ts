@@ -94,8 +94,8 @@ export class Instrument {
     fill(this.ends, h("span", null, v.from), h("span", null, v.to));
     const step = [5, 10, 20, 30, 60, 120, 240].find((n) => span / n <= 5.5) ?? 600;
     // A figure half behind the minute's flag reads as another figure: it steps aside.
-    const flag = Math.max(0.11, Math.min(0.89, at));
-    fill(this.scale, Array.from({ length: Math.floor(span / step) + 1 }, (_, i) => h("span", { style: `left:${(i * step / span) * 100}%`, class: Math.abs(i * step / span - flag) < 0.13 ? "off" : i * step / span > 0.97 && "end" }, i * step)));
+    const wide = this.plot.clientWidth || 350, flag = Math.max(44 / wide, Math.min(1 - 44 / wide, at));
+    fill(this.scale, Array.from({ length: Math.floor(span / step) + 1 }, (_, i) => h("span", { style: `left:${(i * step / span) * 100}%`, class: Math.abs(i * step / span - flag) < 60 / wide ? "off" : i * step / span > 0.97 && "end" }, i * step)));
     this.plot.style.setProperty("--at", String(at));
     fill(this.note, v.note ?? null);
     // Out of the way while the clock is over it.
@@ -113,7 +113,7 @@ export class Instrument {
     fill(this.dark, h("i", { "data-f": paid, "data-l": v.dark }), h("i", { "data-f": back, "data-l": v.white }));
     const long = paid.length + back.length > 9, share = Number((cost * 10_000n) / v.limit) / 100;
     // Once parted, the two blocks are two receipts and no scale: each is wide enough for its own sum.
-    const least = long ? 38 : 32, parted = v.parted === true && cost > 0n && cost < v.limit;
+    const least = ((long ? 133 : 112) / wide) * 100, parted = v.parted === true && cost > 0n && cost < v.limit;
     this.bar.style.setProperty("--cut", `${parted ? Math.max(least, Math.min(100 - least, share)) : share}%`);
     this.bar.classList.toggle("long", long);
     this.bar.classList.toggle("parted", parted);

@@ -75,12 +75,12 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 .scale span:first-child { transform: none; }
 .scale .end { transform: translateX(-90%); }
 .grip {
-  position: absolute; bottom: 0; left: calc(var(--at) * 100%); transform: translateX(calc(var(--at) * -100%));
+  position: absolute; bottom: 0; left: clamp(2.75rem, calc(var(--at) * 100%), calc(100% - 2.75rem)); transform: translateX(-50%);
   min-width: 5.5rem; padding: 0 0.5rem; height: 1.875rem; line-height: 1.875rem; text-align: center; background: var(--now); color: var(--theirs); font-weight: 700; white-space: nowrap;
 }
 .drags .grip::before { content: "‹ "; }
 .drags .grip::after { content: " ›"; }
-.drags .grip { transition: left var(--slide) var(--straight), transform var(--slide) var(--straight); }
+.drags .grip { transition: left var(--slide) var(--straight); }
 
 .bar { position: relative; margin-top: var(--gap); --cut: 0%; }
 .white, .dark { display: flex; justify-content: space-between; gap: var(--gap); padding: 0.75rem 0.875rem 0.5rem; }
@@ -130,6 +130,7 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 .list li > :first-child { flex: 1; font-weight: 700; }
 .list .new { border: 2px dashed var(--yours); padding: 0 0.75rem; }
 .list li b { min-width: 4rem; text-align: right; }
+.list li span:nth-child(3) { min-width: 5.25rem; text-align: right; }
 
 /* the sheet */
 .sheet { width: 100%; max-width: 40rem; max-height: 92dvh; margin: auto auto 0; padding: 0; border: 0; background: var(--theirs); color: var(--yours); overflow: auto; }
@@ -169,10 +170,13 @@ dt { font-weight: 700; }
   .key { min-height: 6rem; }
   .keys.tiles { grid-template-columns: 1fr 1fr; }
   .answers:has(.tiles) { align-self: stretch; display: flex; flex-direction: column; }
-  .answers .tiles { flex: 1; grid-auto-rows: 1fr; }
+  .answers .tiles { flex: 1; grid-auto-rows: minmax(6rem, 9rem); }
+  /* No bar on the right to stand level with: the button follows the answers. */
+  main:has(> .list, > .card) { grid-template-rows: auto auto auto 1fr; }
   .tiles .key b { font-size: var(--ask); }
   .wide { grid-template-columns: minmax(0, 1fr) minmax(0, 31.5rem); grid-template-rows: auto 1fr auto; grid-template-areas: "ask act" "lines lines" "rest rest"; }
-  .wide > .act { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .wide > .act { grid-template-columns: 1.5fr 1fr; }
+  .wide > .act > :only-child { grid-column: 1 / -1; }
   .wide .go { min-height: 5rem; }
   .instrument, .card, .list { grid-area: lines; margin-top: 0; }
   .card { align-self: start; padding: 2rem; }
