@@ -6,7 +6,7 @@ This file is the whole route. Each stage has its own file in `recipe/`. Open a s
 
 ## What a finished product is
 
-1. **For a real person.** A specific person with a problem they meet every week, and a reason today's tools fail them.
+1. **For anyone, or any business of a kind.** People set it up themselves, with their own names, amounts and rules, in a few minutes. The problem is real and comes back every week, and today's tools fail at it. A named person appears only as sample content.
 2. **Better than what they would do anyway.** In their first minute it beats the group chat or the spreadsheet, and the Polkadot part is the reason.
 3. **A new kind of product.** Not a shape `docs/ideas.md` has retired, and not an earlier site with a new topic.
 4. **The first screen is the product.** On a phone, the thing you use is on screen when the page opens. No cover, no landing page, no tour.

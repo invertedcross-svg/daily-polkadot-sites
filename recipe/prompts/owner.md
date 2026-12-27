@@ -23,3 +23,7 @@ On design (19 Dec 2026):
 On sixteen sites together (21 Dec 2026):
 
 > this is currently subpar - still way too verbose, copy is bad, pages don't have enough variation in style, we need to make best use of the best types of design and technology for each project so they're not 'samey' and we also need to pay VERY close attention to typography/fonts, layouts, all of this
+
+On recent sites together (27 Dec 2026):
+
+> There's one issue with some of these sites recently: they are too specific. There is a possible generic version of this and other sites which would benefit everyone, or be able to be set up for a business or type of business, not a specific person or business, and these are extremely personalized

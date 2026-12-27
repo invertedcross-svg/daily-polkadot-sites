@@ -12,9 +12,11 @@ a. What is this product for? One sentence. If you are unsure, say what you would
 b. What would you touch first, and what do you expect to happen?
 c. Which words on the screen could be removed without losing anything?
 d. What is the largest thing on screen, and is it the most important?
+e. Who is it for? Name three quite different people or businesses who would think it is for them.
+   Does it look made for one particular person or business? Yes or no, and why.
 
 Part 2. Now look at the contact sheet.
-e. Which earlier first screen is NEW closest to, and what do they share (structure, type, color,
+f. Which earlier first screen is NEW closest to, and what do they share (structure, type, color,
    the kind of imagery)? If someone told you NEW came from the same template as that one, would
    you believe them? Answer yes or no and say why.
 
@@ -35,5 +37,5 @@ Finish with exactly these lines, in plain text with no bold and no "/5":
 Scores: purpose N, first action N, typography N, composition N, distinct N, economy N
 Total: N
 Verdict: pass | rework
-(pass needs every score 4 or more, and "no" in part 2e)
+(pass needs every score 4 or more, and "no" in part 2f and in part 1e)
 ```

@@ -7,7 +7,7 @@ You are reviewing a finished small web product that runs inside the Polkadot mob
 not build it. Earlier products from this maker passed every automated check and were still called
 toys by the owner, so look for the reasons she would say no. Read recipe/prompts/owner.md first.
 
-Walk the product as the person in "Person" would, following "Scenario". Use the link if you can
+Walk the product as each kind of user in "Person" would, following "Scenario". Use the link if you can
 open it; otherwise use the screenshots in order.
 
 Answer in plain words:
@@ -28,6 +28,7 @@ Toy tests. Answer yes or no to each, with one sentence. Any "yes" is a hard fail
 - The real flow stops somewhere and only the sample shows the core moment.
 - Nothing in it is hard: no rule, algorithm or protection a strong engineer would respect.
 - Nobody would come back.
+- It only fits the person or business in its sample: someone else can't set it up as their own.
 - It behaves the same in a browser tab as inside the Polkadot app.
 
 Score 1 to 5 with one sentence each: useful, better than today, uses the chain for real,
