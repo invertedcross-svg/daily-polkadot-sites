@@ -166,10 +166,10 @@ export function stageFor(hash: string, place: "app" | "browser"): Stage | null {
 /** What the other side does next in the story, on the sample only. Null when it's this phone's turn. */
 export function nextMove(c: C, me: string): { say: string; run(): void } | null {
   const d = c.peek(), mine = (id: number) => d.pages[id - 1]!.people.some((p) => p.who === me);
-  const i = d.asks.findLastIndex((a) => a.state !== "over" && (a.caller === me || mine(a.page))), a = d.asks[i], id = i + 1;
+  const id = d.asks.reduce((at, x, i) => (x.state !== "over" && (x.caller === me || mine(x.page)) ? i + 1 : at), 0), a = d.asks[id - 1];
   const by = (who: string, f: () => void) => () => { c.as(who); f(); c.as(me); };
   if (!a) {
-    const p = d.pages.findLastIndex((x) => x.owner === me) + 1;
+    const p = d.pages.reduce((at, x, i) => (x.owner === me ? i + 1 : at), 0);
     if (p === 0 || !d.pages[p - 1]!.open) return null;
     const t = d.pages[p - 1]!.terms, dollars = t.rate === UNIT * 3n ? 30 : t.walkIn ? 24 : 15;
     return { say: t.walkIn ? "Theo walks in" : "Theo asks", run: () => { if (BigInt(dollars) * UNIT < t.rate) return; asking(c, "theo", p, dollars); c.as(me); } };
