@@ -58,7 +58,7 @@ export class JoinScreen {
     const owner = p.people.find((x) => x.who === p.owner)?.name || "the owner";
     if (p.people.some((x) => x.who === w.me())) { this.screen.draw({ title: `You answer for ${p.terms.name}`, act: go(w, "desk", "Open the page", () => this.ways.desk(p.id)) }); return; }
     this.screen.draw({
-      title: `Answer for ${p.terms.name}?`, known: h("p", null, `Callers’ notes come to you too. The money goes to ${owner}.`), answers: this.input, lines: this.others(p),
+      title: `Answer for ${p.terms.name}?`, known: h("p", null, `You’ll read callers’ notes. The money goes to ${owner}.`), answers: this.input, lines: this.others(p),
       act: [go(w, "reply", this.copy.words(`Copy link for ${owner}`), () => void this.reply(p.id), { off: this.name === "" }), this.copy.shown()],
       rest: h("p", { class: "row" }, this.asked ? "Sign in to the Polkadot app first." : `${owner} opens it and lets you in.`),
     });
