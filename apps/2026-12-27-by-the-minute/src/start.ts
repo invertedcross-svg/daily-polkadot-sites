@@ -170,7 +170,7 @@ async function open(app: App, root: HTMLElement, stage: Stage | null): Promise<v
     }
     ask({
       title: "Put your page up?",
-      rows: [["Everyone can see", `${t.name}, what they get, and the price`], ["You’re paid", "As soon as a call stops, in test money"], ["Later", "Change it or close it any time"], ["Fee", "The app pays it"]],
+      rows: [["Everyone can see", `${t.name}, what they get, and the price`], ["You’re paid", "As soon as the clock stops, in test money"], ["Later", "Change it or close it any time"], ["Fee", "The app pays it"]],
       button: "Put it up",
       call: async () => openPageCall(t, (await w.appName()) || t.name.slice(0, 24), (await w.keys()).public),
       done: () => { void w.ownPage().then((p) => { if (p) go({ at: "desk", id: p.id }, true); }); },

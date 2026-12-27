@@ -18,7 +18,10 @@ export const PICKS = [
   { rate: 3n * UNIT, what: "adviser", puts: 30n * UNIT, free: 0, every: 10, walkIn: false },
 ] as const;
 /** A round sum that lasts about a quarter of an hour. */
-export const usual = (rate: bigint): bigint => PICKS.find((p) => p.rate === rate)?.puts ?? rate * 15n;
+export const usual = (rate: bigint): bigint => {
+  const quarter = rate * 15n, step = quarter >= 10n * UNIT ? 5n * UNIT : UNIT;
+  return PICKS.find((p) => p.rate === rate)?.puts ?? ((quarter + step / 2n) / step || 1n) * step;
+};
 export const draftOf = (i = 1): Draft => { const { rate, free, every, walkIn } = PICKS[i]!; return { rate, free, every, walkIn, name: "", about: "", other: null }; };
 
 /** The numbers a price starts from: a round limit, and a minute about two thirds of the way. */
@@ -43,7 +46,7 @@ export function priceScreen(d: Draft, o: Shell & { button: string; pick(i: numbe
     show();
   } });
   const typed = h("label", { class: "typed", for: "other" }, h("span", null, "$"), other, h("span", { class: "per" }, "a minute"));
-  const keys = h("div", { class: "keys four", role: "group", "aria-label": "Price per minute" });
+  const keys = h("div", { class: "keys tiles", role: "group", "aria-label": "Price per minute" });
 
   function show(): void {
     const v = d.other === null ? d.rate : parseCash(d.other);

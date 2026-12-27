@@ -72,12 +72,12 @@ export function callFrame(w: World, p: PageSeen, a: AskSeen, lines: Instrument, 
 
   // Running, or standing still.
   const less = plain(w, "less", "End it for less", () => ways.ask({
-    title: "End it for less?", promise: `The clock says ${money(cost)}. You can’t change this later.`, sum: { label: `${other} pays, in dollars`, value: "0" },
+    title: "End it for less?", promise: `The clock says ${money(counted(a, w.now()).cost)} so far. You can’t change this later.`, sum: { label: `${other} pays, in dollars`, value: "0" },
     rows: [["The rest", `Goes back to ${other}`], ["Fee", "The app pays it"]], button: (s) => `End it for ${money(parseCash(s) ?? 0n)}`,
     call: (_c, s) => stopForCall(a.id, parseCash(s) ?? 0n), done: () => void w.moved(),
   }));
   if (!mine) return {
-    ...base, title: room ? `${p.terms.name} is in use` : stands ? "The clock stands still" : `Talking to ${other}`,
+    ...base, title: room ? `${other} is in` : stands ? "The clock stands still" : `Talking to ${other}`,
     known: h("p", null, stands ? (usedUp(a) ? `${other}’s ${limit} is used up.` : `${other} hasn’t said to go on.`) : room ? `They’re asked again at ${clock(a.until)}.` : `${here(w, other, now)}${other} is asked again at ${clock(a.until)}.`),
     act: go(w, "stop", "Stop the clock", stop, { also: less }),
   };
@@ -95,7 +95,7 @@ export function callFrame(w: World, p: PageSeen, a: AskSeen, lines: Instrument, 
     act: go(w, "keep", "Keep going", keep, { also: plain(w, "stop", "Stop the clock", stop) }),
   };
   return {
-    ...base, title: room ? `You’re in ${p.terms.name}` : `Talking to ${other}`,
+    ...base, title: room ? `You’re at ${p.terms.name}` : `Talking to ${other}`,
     known: h("p", null, `${here(w, other, now)}${all ? `The ${limit} lasts until ${clock(a.until)}.` : `You’re asked again at ${clock(a.until)}.`}`),
     act: go(w, "stop", "Stop the clock", stop),
   };

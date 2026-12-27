@@ -27,8 +27,8 @@ function putIn(w: World, p: PageSeen, ch: Choice, done: () => void): Ask {
     title: `Put in ${sum}?`, promise: "What you don’t use comes back.",
     rows: [
       [`${t.walkIn ? t.name : who} gets`, `${money(t.rate)} for each whole minute${t.free ? ` after the first ${t.free}` : ""}`],
-      ["Stopping", t.walkIn ? "Any time. It lands a few seconds after your tap" : "Either of you, any time. It lands a few seconds after the tap"],
-      t.walkIn ? ["The clock", "Starts now"] : ["No answer", "Take it all back, any time before the clock starts"],
+      ["Stopping", t.walkIn ? "Any time. It takes a few seconds" : "Either of you. It takes a few seconds"],
+      t.walkIn ? ["The clock", "Starts now"] : ["No answer", "Take it all back"],
       ["Where it waits", `In a contract, not with ${t.walkIn ? t.name : who}. It’s test money`],
       ["Everyone can see", t.walkIn ? "The sums and the times" : "The sums and the times, not your note"],
       ["Fee", "The app pays it"],
@@ -43,7 +43,7 @@ export class PageScreen {
   readonly screen: Screen;
   private lines = new Instrument((n) => { this.minute = n; this.update(); });
   private minute = -1;
-  private keys = h("div", { class: "keys four", role: "group", "aria-label": "The most you’ll spend" });
+  private keys = h("div", { class: "keys tiles", role: "group", "aria-label": "The most you’ll spend" });
   private other: HTMLInputElement;
   private typed: HTMLElement;
   private most = h("h2", null, "What’s the most you’ll spend?");
@@ -81,7 +81,7 @@ export class PageScreen {
     this.typed.hidden = ch.typed === null;
     const off = v === null || v < t.rate || lasts({ ...t, limit: v }) > 1440;
     this.screen.draw({
-      ...head, known: [facts, free > now && h("p", { class: "loud" }, "Free now")], answers: [this.most, this.keys, this.typed],
+      ...head, known: [free > now && h("p", { class: "loud" }, "Free now"), facts], answers: [this.most, this.keys, this.typed],
       act: t.walkIn ? go(w, "go", "Start the clock", () => ways.ask(putIn(w, p, ch, ways.asked)), { off }) : go(w, "go", `Ask ${who}`, ways.reach, { off }),
     });
   }
@@ -97,6 +97,8 @@ export class ReachScreen {
   constructor(w: World, ch: Choice, shell: Shell, ways: CallerWays) {
     this.w = w; this.ch = ch; this.ways = ways;
     this.screen = new Screen(shell);
+    // On a phone the questions are the whole screen: the sums were on the one before.
+    this.lines.el.classList.add("beside");
     const { note } = ch, put = (k: keyof Note) => (v: string) => { note[k] = v; this.update(); };
     this.fields = [
       field({ id: "who", label: "Your name", value: note.name, max: 40, auto: "given-name", on: put("name") }),

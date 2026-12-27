@@ -93,7 +93,9 @@ export class Instrument {
 
     fill(this.ends, h("span", null, v.from), h("span", null, v.to));
     const step = [5, 10, 20, 30, 60, 120, 240].find((n) => span / n <= 5.5) ?? 600;
-    fill(this.scale, Array.from({ length: Math.floor(span / step) + 1 }, (_, i) => h("span", { style: `left:${(i * step / span) * 100}%`, class: i * step / span > 0.97 && "end" }, i * step)));
+    // A figure half behind the minute's flag reads as another figure: it steps aside.
+    const flag = Math.max(0.11, Math.min(0.89, at));
+    fill(this.scale, Array.from({ length: Math.floor(span / step) + 1 }, (_, i) => h("span", { style: `left:${(i * step / span) * 100}%`, class: Math.abs(i * step / span - flag) < 0.13 ? "off" : i * step / span > 0.97 && "end" }, i * step)));
     this.plot.style.setProperty("--at", String(at));
     fill(this.note, v.note ?? null);
     // Out of the way while the clock is over it.

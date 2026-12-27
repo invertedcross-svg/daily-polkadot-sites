@@ -66,6 +66,7 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 .inside output { min-width: 2.25rem; text-align: center; font-weight: 700; }
 .note { position: absolute; right: 0; top: calc(50% - 1rem); transform: translateY(-50%); max-width: 6rem; text-align: right; font-size: var(--small); line-height: 1.2; pointer-events: none; transition: opacity var(--press) linear; }
 .note.off { opacity: 0; }
+.scale .off { visibility: hidden; }
 .plot { position: relative; flex: 1; min-height: 12rem; max-height: 26rem; margin-top: 0.25rem; }
 .plot canvas { position: absolute; inset: 0 0 2rem; width: 100%; height: calc(100% - 2rem); }
 .plot.drags { cursor: ew-resize; touch-action: pan-y; }
@@ -150,6 +151,7 @@ dt { font-weight: 700; }
 .strip button[aria-pressed="true"] { border-style: solid; }
 .strip button:active { background: var(--key); }
 
+@media (max-width: 59.99rem) { .beside { display: none; } }
 @media (min-width: 60rem) {
   .page { flex: none; max-width: 78rem; padding: 2.5rem 3rem 2rem; }
   #app { flex: none; }
@@ -165,9 +167,12 @@ dt { font-weight: 700; }
   .known { margin-top: 1rem; }
   /* The answers fill the column, so the button stands level with the sums it is about. */
   .key { min-height: 6rem; }
-  .keys.four { grid-template-columns: 1fr 1fr; }
-  .answers:has(.four) { align-self: stretch; display: flex; flex-direction: column; }
-  .answers .four { flex: 1; grid-auto-rows: 1fr; }
+  .keys.tiles { grid-template-columns: 1fr 1fr; }
+  .answers:has(.tiles) { align-self: stretch; display: flex; flex-direction: column; }
+  .answers .tiles { flex: 1; grid-auto-rows: 1fr; }
+  .wide { grid-template-columns: minmax(0, 1fr) minmax(0, 31.5rem); grid-template-rows: auto 1fr auto; grid-template-areas: "ask act" "lines lines" "rest rest"; }
+  .wide > .act { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .wide .go { min-height: 5rem; }
   .instrument, .card, .list { grid-area: lines; margin-top: 0; }
   .card { align-self: start; padding: 2rem; }
   .plot { min-height: 20rem; max-height: none; }

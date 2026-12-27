@@ -27,12 +27,13 @@ export class Screen {
   private known = h("div", { class: "known" });
   private slots = { answers: h("div", { class: "answers" }), act: h("div", { class: "act" }), rest: h("div", { class: "rest" }) };
   private lines: HTMLElement | null = null;
+  private main: HTMLElement;
 
   constructor(s: Shell) {
     const name = "By the Minute";
     this.el = h("div", { class: "page" },
       h("header", { class: "top" }, s.home ? h("button", { class: "name", type: "button", "data-key": "home", onclick: s.home }, name) : h("p", { class: "name" }, name), s.sample && h("p", null, "Sample")),
-      h("main", null, h("div", { class: "ask" }, this.h1, this.known), this.slots.answers, this.slots.act, this.slots.rest));
+      this.main = h("main", null, h("div", { class: "ask" }, this.h1, this.known), this.slots.answers, this.slots.act, this.slots.rest));
   }
 
   draw(f: Frame): void {
@@ -44,6 +45,8 @@ export class Screen {
     this.put(this.slots.answers, f.answers);
     const lines = f.lines instanceof Instrument ? f.lines.el : f.lines ?? null;
     if (lines !== this.lines) { this.lines?.remove(); if (lines) this.slots.answers.after(lines); this.lines = lines; }
+    // Nothing to choose: on a desktop the lines take the whole width, and the button stands beside the question.
+    this.main.classList.toggle("wide", f.lines instanceof Instrument && this.slots.answers.hidden);
     this.put(this.slots.act, f.act);
     this.put(this.slots.rest, f.rest);
   }
