@@ -1,6 +1,6 @@
 // Everything this person gives or is in line for, newest first.
 import type { Seen } from "../chain/gives.ts";
-import { people, winners, type Turn } from "../domain/give.ts";
+import { NONE, people, winners, type Turn } from "../domain/give.ts";
 import { inline } from "../domain/when.ts";
 import { many } from "../domain/say.ts";
 import { el } from "./el.ts";
@@ -13,7 +13,7 @@ export function allPage(c: Ctx, turn: (s: Seen, now: number) => Turn): Shown {
   const line = (s: Seen): string => {
     if (s.g.giver !== me) { const t = turn(s, now); return WORDS[t] ?? `Draw ${inline(s.r.closesAt, now)}`; }
     if (s.r.phase === "open") return now >= s.r.closesAt ? "Time to draw" : `${people(s.r)} in line, draw ${inline(s.r.closesAt, now)}`;
-    return s.r.phase === "drawn" ? `${s.r.collected} of ${winners(s.r)} handed over` : s.r.phase === "off" ? "Called off" : "Drawing";
+    return s.r.phase === "drawn" ? s.g.place === "" ? (s.r.codes === NONE ? "Send the codes" : "Codes sent") : `${s.r.collected} of ${winners(s.r)} handed over` : s.r.phase === "off" ? "Called off" : "Drawing";
   };
   return {
     a: [say("Your giveaways"), null, el("ul", { class: "list" }, all.map((s, i) => el("li", {}, el("button", { type: "button", class: "row", "data-key": `row${s.id}`, onclick: () => c.go({ at: s.g.giver === me ? "give" : "take", id: s.id }) }, el("span", { class: "world", "data-world": `row${i}` }), el("span", { "data-content": true }, el("b", {}, many(s.r.count, s.g.what)), el("br"), line(s))))))],

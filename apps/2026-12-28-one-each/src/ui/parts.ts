@@ -45,7 +45,8 @@ export async function copy(text: string): Promise<boolean> {
 
 // ---------------------------------------------------------------- the worlds
 
-export const WHITE = "#f6f4ee", GOLD = "#ffb31a", CLOTH = "#fdf6fa";
+/** `FIRST` is whoever missed out: plain, without a thing, and at the front of the next line. */
+export const WHITE = "#f6f4ee", FIRST = "#7d78a8", CLOTH = "#fdf6fa";
 export interface Look { shape: number; color: number }
 const COLOR = (i: number): string => COLORS[i] ?? COLORS[0]!;
 const C30 = Math.cos(Math.PI / 6);
@@ -56,21 +57,28 @@ export function spread(n: number, some: number): Set<number> {
   return new Set(Array.from({ length: n }, (_, i) => i).sort((a, b) => ((a * 0.618) % 1) - ((b * 0.618) % 1)).slice(0, some));
 }
 
-/** People standing in a square: those who get one hold it, those who miss out are gold. */
+/** People in staggered rows, so nobody stands behind anybody: those who get one hold it, the others are plain. */
 export function crowd(n: number, miss: number, holds: Look | null): Lay {
   return (w, h) => {
-    const cols = Math.max(1, Math.ceil(Math.sqrt(n))), rows = Math.max(1, Math.ceil(n / cols)), gap = 1.12, span = (cols + rows - 2) * gap;
-    const scale = Math.min(w / (span * C30 + 0.9), h / (span * 0.5 + 1.75), 92), gold = spread(n, miss);
-    return {
-      scale, x: w / 2 - ((cols - rows) * gap * C30 * scale) / 2, y: (h - (span * 0.5 + 1.75) * scale) / 2 + 1.42 * scale,
-      actors: Array.from({ length: n }, (_, i): Actor => ({ key: `p${i}`, what: "person", x: (i % cols) * gap + wobble(i, 1), y: Math.floor(i / cols) * gap + wobble(i, 2), color: gold.has(i) ? GOLD : WHITE, ...(holds && !gold.has(i) ? { holds } : {}) })),
-    };
+    const step = 0.98, deep = 0.62, tall = 1.75;
+    const fit = (rows: number) => { const cols = Math.ceil(n / rows + (rows > 1 ? 0.5 : 0)); return { rows, cols, scale: Math.min(w / ((cols - 1) * step + 1.05), h / ((rows - 1) * deep + tall), 92) }; };
+    const { rows, cols, scale } = Array.from({ length: Math.min(6, Math.max(1, n)) }, (_, i) => fit(i + 1)).reduce((a, b) => (b.scale > a.scale ? b : a));
+    const without = spread(n, miss), actors: Actor[] = [];
+    for (let row = 0, i = 0; i < n; row++) {
+      // Every second row is one shorter, and stands in the gaps of the one before it.
+      const here = Math.min(n - i, rows > 1 && row % 2 ? cols - 1 : cols);
+      for (let k = 0; k < here; k++, i++) {
+        const u = (k - (here - 1) / 2) * step + ((cols - here) % 2 !== row % 2 ? step / 2 : 0) + wobble(i, 1), v = row * deep + wobble(i, 2) * 0.5;
+        actors.push({ key: `p${i}`, what: "person", x: v + u / (2 * C30), y: v - u / (2 * C30), color: without.has(i) ? FIRST : WHITE, ...(holds && !without.has(i) ? { holds } : {}) });
+      }
+    }
+    return { scale, x: w / 2, y: (h - ((rows - 1) * deep + tall) * scale) / 2 + 1.42 * scale, actors };
   };
 }
-/** People in line, gold first. On a tall floor they stand at the table; in a strip they fill its top. */
+/** People in line, those who missed out last time first. On a tall floor they stand at the table; in a strip they fill its top. */
 export function queue(firsts: number, rest: number, look: Look, stock: number): Lay {
   return (w, h) => {
-    const who = (i: number): Pick<Actor, "key" | "what" | "color"> => ({ key: `q${i}`, what: "person", color: i < firsts ? GOLD : WHITE });
+    const who = (i: number): Pick<Actor, "key" | "what" | "color"> => ({ key: `q${i}`, what: "person", color: i < firsts ? FIRST : WHITE });
     const line = (step: number) => Array.from({ length: Math.min(firsts + rest, Math.ceil(w / step) + 1) }, (_, i) => i);
     if (h <= 200) {
       const scale = Math.max(30, Math.min(54, h / 3.2));

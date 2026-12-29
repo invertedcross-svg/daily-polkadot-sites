@@ -32,7 +32,8 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .top h1, .top h1 button { font: 700 var(--text)/2.75rem var(--body); }
 [data-place="app"] .top { padding-left: 3.25rem; }
 .switch { display: flex; flex-wrap: wrap; align-items: center; column-gap: .875rem; }
-.switch button, .nav { min-height: 2.75rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.switch button, .nav { min-height: 2.75rem; }
+.nav, .switch [aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .switch [aria-pressed="true"] { font-weight: 700; text-decoration-thickness: 3px; }
 
 /* ---- words */
@@ -42,19 +43,20 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .a .foot { align-self: end; padding-top: .5rem; }
 
 /* ---- giving: the words are the form */
-.count { display: flex; flex-wrap: wrap; align-items: center; column-gap: .625rem; }
+.count { margin-top: .625rem; display: flex; flex-wrap: wrap; align-items: center; column-gap: .625rem; }
 .count > :first-child { flex-basis: 100%; }
 .count > :last-child { flex: 1 1 5rem; min-width: 0; }
 .count > .say:last-child { padding-left: .25rem; }
 .count .big { min-width: 1.2em; text-align: center; }
 .count input.big { width: auto; border: 0; background: none; padding-inline: 0; border-radius: 0; min-width: 0; }
-.step { flex: none; width: min(2.75rem, 14vw); height: min(2.75rem, 14vw); border-radius: 50%; background: var(--gold); display: grid; place-items: center; font: 700 var(--say)/1 var(--display); padding-top: .2em; }
-.step:active { background: #f09a00; }
+.step { flex: none; width: min(2.75rem, 14vw); height: min(2.75rem, 14vw); border-radius: 50%; background: var(--seam); display: grid; place-items: center; font: 700 var(--say)/1 var(--display); padding-top: .2em; }
+.step:active { background: var(--rose); }
 .step:disabled { background: none; box-shadow: inset 0 0 0 2px var(--ink); opacity: .45; cursor: default; }
 .live { font: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; min-height: 2.75rem; overflow-wrap: anywhere; }
 .live[aria-expanded="true"] { background: var(--ink); color: var(--seam); text-decoration: none; box-shadow: .4rem 0 0 var(--ink), -.4rem 0 0 var(--ink); }
 .live.blank { font-weight: 400; text-decoration-style: dashed; }
-.how { display: flex; flex-wrap: wrap; column-gap: 1.125rem; }
+.how { margin-top: .25rem; line-height: 2.75rem; }
+.how .live { display: inline; line-height: 1.35; padding-block: .7rem; text-decoration-thickness: 1px; }
 
 .edit { display: grid; gap: .875rem; }
 .edit label, .edit .ask { font: 700 var(--say)/1.2 var(--display); }
@@ -94,7 +96,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 
 /* ---- panels with a picture beside their words */
 .side { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; column-gap: 1rem; align-items: end; }
-.side .world { min-height: 8rem; margin-bottom: -.5rem; }
+.side .world { min-height: 7.5rem; margin-bottom: -.5rem; }
 .side > div:first-child { display: grid; gap: .75rem; align-content: end; }
 .over { display: grid; }
 .over .world { min-height: 6.25rem; margin: -1rem calc(-1 * var(--edge)) 0; }

@@ -4,7 +4,7 @@ import type { Failure, Sent } from "../chain/errors.ts";
 
 const refused: Record<string, string> = {
   AlreadyIn: "You’re in this one already.",
-  NotAPerson: "The Polkadot app hasn’t checked you yet. Do that in its settings, then try again.",
+  NotAPerson: "The Polkadot app hasn’t checked that you’re a real person. Its settings have the check.",
   NoProof: "The app didn’t answer. Try again.",
   NotOpen: "This one just closed.",
   NoneLeft: "Someone just took the last one.",
