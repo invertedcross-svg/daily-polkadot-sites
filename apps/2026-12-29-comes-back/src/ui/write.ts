@@ -64,7 +64,7 @@ export class Writer {
     const { t } = this;
     const who = t.to || "they", j = t.judge;
     return ["You lend ", { key: "thing", label: "What", text: t.thing || "something", empty: !t.thing }, " to ", { key: "to", label: "To whom", text: t.to || "someone", empty: !t.to }, ". The ", { key: "sum", label: "How much", text: money(t.amount) },
-      " deposit goes back ", { key: "day", label: "When", text: inline(t.backAt, now) }, ", unless something’s wrong and ",
+      " deposit returns ", { key: "day", label: "When", text: inline(t.backAt, now) }, ", unless something’s wrong and ",
       ...(j ? [{ data: who }, " or ", { key: "judge", label: "Who else decides", text: j.name }] : [{ key: "judge", label: "Who else decides", text: `${who} alone` }]), j || t.to ? " agrees." : " agree."];
   }
 

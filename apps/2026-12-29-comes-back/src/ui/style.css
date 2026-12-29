@@ -16,7 +16,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 /* ---- the scene. The sections' own colors are the still picture for a phone that can't draw the water. */
 #app { position: relative; }
 .water { position: absolute; top: 0; left: 0; z-index: 0; }
-.page { display: grid; grid-template-rows: auto 1fr; min-height: 100svh; }
+.page { display: grid; grid-template: auto 1fr / minmax(0, 1fr); min-height: 100svh; }
 .sea { background: linear-gradient(var(--deep), #0b6a70 70%, #3fb3a6) var(--deep); color: var(--foam); padding: calc(.75rem + env(safe-area-inset-top)) var(--edge) var(--surf); }
 .sand { background: var(--sand); padding: 0 0 calc(1.25rem + env(safe-area-inset-bottom)); display: grid; }
 .sand .in { display: grid; align-content: start; }
@@ -42,7 +42,8 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .live { display: inline; background: linear-gradient(var(--live), var(--live)) 0 calc(100% - .06em) / 100% .11em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0 .08em; }
 .live[aria-expanded="true"] { background-size: 100% .28em; background-position: 0 100%; }
 .live.blank { font-weight: 300; }
-.tied { white-space: nowrap; }
+.sea { container-type: inline-size; }
+@container (min-width: 17em) { .tied { white-space: nowrap; } }
 .big { font: 300 var(--big)/.95 var(--display); letter-spacing: -.035em; margin: 1.5rem 0 0 -.04em; }
 .line { font: 300 var(--say)/1.13 var(--display); letter-spacing: -.015em; margin-top: .25rem; }
 .line [data-content] { font-weight: 400; }
@@ -63,6 +64,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .marks { display: grid; align-content: space-between; }
 .marks.all { align-content: start; }
 /* One line alone is the day itself: the sand in front of it is the time that's left. */
+.marks:has(> .strong:only-child) { align-content: end; }
 .marks > .strong:only-child { margin-top: 7rem; }
 .mark { position: relative; display: flex; justify-content: space-between; gap: 1rem; padding: 3.375rem var(--edge) 0; min-height: 5.75rem; }
 .mark + .mark { padding-top: 3.75rem; }
@@ -115,7 +117,8 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 /* ---- a wide window: the water comes from the left, and the days run on to the right */
 @media (min-width: 900px) {
   .page { grid-template: 1fr / minmax(0, 1fr) minmax(26rem, 33vw); }
-  .sea { background: linear-gradient(90deg, var(--deep), #0b6a70 75%, #3fb3a6) var(--deep); padding: 2rem 7rem 2rem var(--edge); min-height: 100svh; }
+  .sea { background: linear-gradient(90deg, var(--deep), #0b6a70 75%, #3fb3a6) var(--deep); padding: 2rem 7rem 2rem var(--edge); min-height: 100svh; display: grid; grid-template-rows: auto 1fr; }
+  .sea > .in { align-self: center; padding-bottom: 4rem; }
   .say, .line { max-width: 46rem; line-height: 1.08; }
   .say { margin-top: 1.5rem; }
   .go { width: auto; min-width: 21rem; display: inline-grid; margin-top: 2rem; }
