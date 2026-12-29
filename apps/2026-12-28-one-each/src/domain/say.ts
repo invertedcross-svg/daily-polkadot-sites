@@ -1,7 +1,7 @@
 // The few sentences that change with what is given and when.
 
 import { WEEK, DAY, type Giveaway, type Offer, type Round } from "./give.ts";
-import { dayTime, inline, weekday } from "./when.ts";
+import { clock, dayTime, hourOf, inline, setDay, weekday } from "./when.ts";
 
 /** What people typed, trimmed and cut to length, never in the middle of a character. */
 export function tidy(s: string, max: number): string {
@@ -13,6 +13,18 @@ const SHAPES: readonly RegExp[] = [/loa(f|ves)|bread|bun|roll|cake|pastr/, /tick
 export const shapeFor = (what: string): number => { const i = SHAPES.findIndex((r) => r.test(what.toLowerCase())); return i < 0 ? 3 : i; };
 export const REPEATS = [0, DAY, WEEK, 2 * WEEK] as const;
 export const every = (s: number): string => (s === 0 ? "once" : s === DAY ? "every day" : s === WEEK ? "every week" : s === 2 * WEEK ? "every 2 weeks" : `every ${Math.round(s / 3600)} hours`);
+/** "the side door, until 12 pm": where to come, and the hour to come by, in the one line that is on chain. */
+export function spotOf(place: string): { spot: string; until: number | null } {
+  const m = /^(.*?),? until (\d{1,2})\s*(am|pm)$/i.exec(place), h = m ? Number(m[2]) : 0;
+  return m && h >= 1 && h <= 12 ? { spot: m[1]!, until: (h % 12) + (m[3]!.toLowerCase() === "pm" ? 12 : 0) } : { spot: place, until: null };
+}
+export const placed = (spot: string, until: number | null): string => (spot && until !== null ? `${spot}, until ${hour(until)}` : spot);
+export const hour = (h: number): string => clock(setDay(0, 0, h)).replace("\u00a0", " ");
+/** When the things not picked up are free for the next in line. Null when the giver set no hour. */
+export function lateAt(place: string, r: Pick<Round, "closesAt">): number | null {
+  const { until } = spotOf(place);
+  return until === null ? null : setDay(r.closesAt, until > hourOf(r.closesAt) ? 0 : 1, until);
+}
 /** When the next one is, for whoever missed out: "next week", "tomorrow", "next time". */
 export const nextTime = (s: number): string => (s === DAY ? "tomorrow" : s === WEEK ? "next week" : "next time");
 export const many = (count: number, what: string): string => `${count.toLocaleString("en-US")} ${what}`;

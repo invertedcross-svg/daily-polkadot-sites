@@ -59,13 +59,13 @@ async function main() {
   });
 
   const sendText = async (roomId: string, text: string) => {
-    await within(chat.sendMessage(roomId, { tag: "Text", value: { text } }, { alt: listLine(text) }), 10_000, "a message");
+    await within(chat.sendMessage(roomId, { tag: "Text", value: { text } }, { alt: listLine(text) }), 10_000, "message");
   };
   const post = async (roomId: string, text: string, options: readonly Option[]) => {
     if (SWITCHES.cardButtons && options.length > 0) {
       try {
         const payload = encodeCard({ room: roomId, text, options: [...options] });
-        await within(chat.sendMessage(roomId, { tag: "Custom", value: { messageType: CARD_TYPE, payload } }, { alt: listLine(text) }), 10_000, "a card");
+        await within(chat.sendMessage(roomId, { tag: "Custom", value: { messageType: CARD_TYPE, payload } }, { alt: listLine(text) }), 10_000, "card");
         return;
       } catch (e) { log.note("card", e); }
     }
@@ -92,7 +92,7 @@ async function main() {
 
   // dot.li runs the worker in a browser with no chat. Stay silent there: a notification would open a
   // permission prompt over the page.
-  try { home = await registerRoom(chat, log, HOME.source, HOME.name); } catch (e) { log.note("home room", e); }
+  try { home = await registerRoom(chat, log, HOME.source, HOME.name); } catch (e) { log.note("home", e); }
   if (home) {
     await store.set("home-room", home);
     const build = await store.get<string>("build");

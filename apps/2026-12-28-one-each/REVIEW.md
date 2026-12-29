@@ -15,6 +15,7 @@ REVIEWTABLE
 | Whoever missed out goes first next time | `test_whoever_missed_goes_first_next_time`, `test_a_turn_owed_waits_until_it_is_used` |
 | A number works once | `test_collecting_works_once_and_only_for_who_got_one` |
 | Passing it on helps the next in line | `test_passing_gives_it_to_the_next_in_line` |
+| What nobody came for goes to the next in line | `src/worker/script.test.ts` |
 | Each code opens on one phone | `src/domain/codes.test.ts` |
 
 ## Not tested inside the Polkadot app

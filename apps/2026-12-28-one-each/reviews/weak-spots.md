@@ -9,9 +9,10 @@
 
 ## What it cannot promise
 
-- **Two people, one identity each, is all it checks.** "A real person" is the lighter check the Polkadot app gives. "Checked in person" is the stronger one, and few people have it yet.
+- **Two people, one identity each, is all it checks.** "A real person" is the lighter check the Polkadot app gives. "One per person met" is the stronger one, and few people have it yet.
 - **With "anyone", one person can hold several accounts.** The page says so when the giver picks it.
-- **Nothing moves by itself.** Someone has to press "Do the draw". Anyone can, so a giver can't sit on it.
+- **No-shows need a press.** The giver can set an hour to come by. After it, one press passes what is left to the next in line. The old numbers still work, so someone late may find nothing left.
+- **Nothing moves by itself.** Someone has to press "Draw now". Anyone can, so a giver can't sit on it.
 - **A turn owed counts for one giveaway,** not for everything the same giver does.
 - **Codes are kept for two weeks,** and the test network can be reset.
 

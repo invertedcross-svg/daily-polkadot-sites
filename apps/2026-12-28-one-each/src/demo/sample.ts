@@ -14,7 +14,7 @@ export const EXAMPLES = ["loaves", "tickets", "keys"] as const;
 export type Example = (typeof EXAMPLES)[number];
 const SAT = at(2027, 1, 2, 10);
 export const DEALS: Record<Example, Offer & { tab: string }> = {
-  loaves: { tab: "Loaves", what: "loaves", from: "Corner Bakery", place: "the side door", count: 12, who: "person", closesAt: SAT, every: WEEK, shape: 0, color: 0 },
+  loaves: { tab: "Loaves", what: "loaves", from: "Corner Bakery", place: "the side door, until 12 pm", count: 12, who: "person", closesAt: SAT, every: WEEK, shape: 0, color: 0 },
   tickets: { tab: "Tickets", what: "Friday tickets", from: "The Assembly Rooms", place: "the box office", count: 20, who: "scanned", closesAt: at(2027, 1, 7, 18), every: WEEK, shape: 1, color: 1 },
   keys: { tab: "Keys", what: "beta keys", from: "Small Hours Games", place: "", count: 5, who: "person", closesAt: at(2027, 1, 8, 12), every: 0, shape: 2, color: 2 },
 };
@@ -51,6 +51,8 @@ const counter = (c: C): C => {
   for (const p of people(0, 16).filter((x) => mine(c, LOAVES, 1, x).got).slice(0, 5)) c.advance(200).as(p).run(collectCall(LOAVES, 1));
   return c;
 };
+/** Noon: 7 loaves nobody came for. */
+const unclaimed = (c: C): C => { counter(c); to(c, SAT + 2 * 3600 + 300); return c; };
 /** The Wednesday after: 9 in line for the next one, 3 of them owed a turn. */
 const wednesday = (c: C): C => {
   first(c);
@@ -78,7 +80,7 @@ const keys = (c: C): C => {
   return c;
 };
 
-export type Stage = "start" | "empty" | "declined" | "open" | "due" | "drawing" | "counter" | "codes" | "off" | "mine" | "join" | "first" | "stranger" | "in" | "got" | "code" | "missed" | "left" | "gone" | "passed";
+export type Stage = "start" | "empty" | "declined" | "open" | "due" | "waiting" | "unclaimed" | "drawing" | "counter" | "codes" | "off" | "mine" | "join" | "first" | "stranger" | "in" | "got" | "code" | "missed" | "left" | "gone" | "passed";
 const from = (id: number, round: number, crowd: string[], got: boolean) => (c: C) => crowd.find((p) => mine(c, id, round, p).got === got)!;
 interface Step { play(c: C): void; who: string | ((c: C) => string); opens: Place }
 const give = (id: number): Place => ({ at: "give", id }), take = (id: number): Place => ({ at: "take", id });
@@ -88,6 +90,8 @@ const STEPS: Record<Stage, Step> = {
   declined: { play: (c) => { wednesday(c).failNext = new ChainError({ code: "declined" }); }, who: GIVER, opens: { at: "write" } },
   open: { play: wednesday, who: GIVER, opens: give(LOAVES) },
   due: { play: saturday, who: GIVER, opens: give(LOAVES) },
+  waiting: { play: saturday, who: () => people(26, 27)[0]!, opens: take(LOAVES) },
+  unclaimed: { play: unclaimed, who: GIVER, opens: give(LOAVES) },
   drawing: { play: (c) => void saturday(c).as(GIVER).run(sealCall(LOAVES, 2)), who: NEW, opens: take(LOAVES) },
   counter: { play: counter, who: GIVER, opens: give(LOAVES) },
   codes: { play: keys, who: GIVER, opens: give(KEYS) },

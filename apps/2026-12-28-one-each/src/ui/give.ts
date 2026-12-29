@@ -3,10 +3,10 @@
 import { againCall, drawCall, moreCall, postCall, sealCall, stopCall, type Seen } from "../chain/gives.ts";
 import { readCodes } from "../domain/codes.ts";
 import { NONE, left, people, winners, type Mine, type Round } from "../domain/give.ts";
-import { crowdOf, drawAt, every, many, nextTime } from "../domain/say.ts";
+import { crowdOf, drawAt, every, lateAt, many, nextTime } from "../domain/say.ts";
 import { setDay } from "../domain/when.ts";
 import { el, said, type Kid } from "./el.ts";
-import { chip, copy, crowd, go, note, queue, quiet, say, share, status, tray, wait, world, type Ctx, type Shown } from "./parts.ts";
+import { BLOCK, DEAF, OWED, chip, copy, crowd, go, note, queue, quiet, say, share, status, tray, wait, world, type Ctx, type Shown } from "./parts.ts";
 
 /** The app can't say which block it is, so the second half of a draw waits this long. */
 export const WAIT = 14;
@@ -36,7 +36,7 @@ export class GivePage {
 
   give(s: Seen | null): Shown {
     const { c } = this, { now, trouble } = c.w.state.get();
-    if (!s) return { a: [say(trouble ? "Can’t reach it. Nothing is lost." : "Looking")], bar: trouble ? [go("Try again", () => void c.w.look())] : [] };
+    if (!s) return { a: [say(trouble ? DEAF : "Looking")], bar: trouble ? [go("Try again", () => void c.w.look())] : [] };
     const { round, r, two } = this.pick(s, now), g = s.g, id = s.id, look = { shape: g.shape, color: g.color };
     const n = people(r), pic = crowdOf(n, r.count), digital = g.place === "";
     const ask = (title: string, rows: [string, string][], yes: string, call: Parameters<typeof c.sheet.open>[0]["call"], first?: string) => c.sheet.open({ title, rows, yes, call, ...(first ? { first } : {}), done: async () => { this.open = null; this.text = ""; await c.w.look(); c.draw(); } });
@@ -48,12 +48,12 @@ export class GivePage {
       : null;
     const add = quiet(["Add more ", said(g.what)], () => { this.open = more ? null : "more"; c.draw(); }, "more");
     add.setAttribute("aria-expanded", more ? "true" : "false");
-    const stop = quiet(g.every ? "Stop repeating" : "Call it off", () => ask(g.every ? "Stop it?" : "Call it off?", [["This one", "Is called off"], ["Who’s owed a turn", "Still goes first next time"]], "Stop", async () => stopCall(id)), "stop");
+    const stop = quiet(g.every ? "Stop repeating" : "Call it off", () => ask("Call it off?", [["After this", OWED]], "Stop", async () => stopCall(id)), "stop");
     const again = (count: number) => { const at = setDay(now, 1, 10); ask(`${many(count, g.what)} more?`, [["The draw", drawAt({ ...r, closesAt: at }, now)], ["Goes first", "Whoever missed out"]], "Open it", async () => againCall(id, count, at)); };
 
     if (r.phase === "open") {
       const due = now >= r.closesAt;
-      const draw = () => ask("Draw now?", [["In line", String(n)], ["To give", many(r.count, g.what)], ["Who picks", n > r.count ? "A block of the network that doesn’t exist yet" : "Nobody: there’s enough for all"]], "Draw", async () => sealCall(id, round));
+      const draw = () => ask("Draw now?", [["In line", String(n)], ["To give", many(r.count, g.what)], ["Who picks", n > r.count ? BLOCK : "Nobody: enough for all"]], "Draw", async () => sealCall(id, round));
       return {
         a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(n)), say(n === 1 ? "wants one of your " : "want one of your ", said(many(r.count, g.what)), ".")), null, world("crowd"), el("p", { class: "say foot" }, due ? "Time’s up." : ["Draw ", said(drawAt(r, now)), g.every ? [", ", said(every(g.every))] : null, "."])],
         b: [more ?? el("div", { class: "over" }, world("line"), r.size[0] > 0 ? say(said(String(r.size[0])), r.size[0] === 1 ? " who missed out goes first." : " who missed out go first.") : say("Missed out? Go first ", said(nextTime(g.every)), "."))],
@@ -73,9 +73,11 @@ export class GivePage {
         worlds: { crowd: crowd(pic.people, share(pic.people, r.size[0], n), null) },
       };
     }
-    if (r.phase === "off") return { a: [say("Called off.")], b: [note("Whoever was owed a turn still goes first.")], bar: [go("Start it again", () => again(g.count))], c: [note("The same link works.")] };
+    if (r.phase === "off") return { a: [say("Called off.")], b: [note(OWED)], bar: [go("Start it again", () => again(g.count))], c: [note("The same link works.")] };
 
     const got = winners(r), over = left(r), todo = got - r.collected;
+    const wait4 = n - r.count - r.passed, late = lateAt(g.place, r), over4 = late !== null && now >= late;
+    const rest = () => ask(`Pass on the other ${todo}?`, [["Goes to", wait4 > 0 ? `The next ${Math.min(todo, wait4)} in line` : "Whoever comes"], ["If someone’s late", "Their number still works"]], "Pass them on", async () => moreCall(id, round, todo));
     const nums = this.numbers, codes = r.codes !== NONE;
     const send = () => {
       const list = readCodes(this.text);
@@ -88,8 +90,8 @@ export class GivePage {
     return {
       a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(digital ? got : r.collected)), digital ? say("won one of your ", said(many(r.count, g.what)), ".") : say("of ", said(many(got, g.what)), " handed over.")), null, world("tray"), el("p", { class: "say foot" }, over > 0 ? [said(String(over)), " left: first come, first served."] : [said(String(n - r.count - r.passed)), " missed out, and go first ", said(nextTime(g.every)), "."])],
       b: [more ?? el("div", {}, middle)],
-      bar: [digital && !codes ? go("Send the codes", list.length >= got && got > 0 ? send : null) : s.r.phase === "drawn" ? go("Give more away", () => again(g.count)) : null, status(this.set)],
-      c: [el("div", {}, s.r.phase === "open" && round !== s.round && people(s.r) > 0 ? note("Next time: ", said(String(people(s.r))), " in line.") : null, s.r.phase === "drawn" || (digital && !codes) ? null : quiet("Copy the link", copyLink, "link"), add, swap, g.every ? stop : null)],
+      bar: [digital && !codes ? go("Send the codes", list.length >= got && got > 0 ? send : null) : !digital && over4 && todo > 0 ? go(["Pass on the other ", said(String(todo))], rest) : s.r.phase === "drawn" ? go("Give more away", () => again(g.count)) : null, status(this.set)],
+      c: [el("div", {}, s.r.phase === "open" && round !== s.round && people(s.r) > 0 ? note("Next time: ", said(String(people(s.r))), " in line.") : null, s.r.phase === "drawn" || (digital && !codes) ? null : quiet("Copy the link", copyLink, "link"), !digital && todo > 0 ? (over4 ? null : quiet(["Pass on the other ", said(String(todo))], rest, "rest")) : add, swap, g.every ? stop : null)],
       worlds: { tray: digital ? crowd(pic.people, pic.miss, look) : tray(todo + over, look, r.count) },
     };
   }

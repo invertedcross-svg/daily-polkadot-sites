@@ -10,7 +10,7 @@ You set all of it: the thing in your own words, its shape and color, how many, w
 2. 16 people open the link and tap once. Being first changes nothing.
 3. On Saturday the contract draws 12 of them. Each gets a number.
 4. At the side door they press **I'm here**, and the baker's screen fills in.
-5. The other 4 go first next Saturday.
+5. At noon, loaves nobody came for go to the next in line. Whoever still missed out goes first next Saturday.
 
 ## What the chain does for them
 

@@ -2,10 +2,10 @@
 
 import { collectCall, drawCall, passCall, sealCall, type Seen } from "../chain/gives.ts";
 import { NONE, left, people, turnOf, type Mine, type Round, type Turn } from "../domain/give.ts";
-import { crowdOf, drawAt, every, many, nextTime, onDay } from "../domain/say.ts";
+import { crowdOf, drawAt, every, hour, many, nextTime, onDay, spotOf } from "../domain/say.ts";
 import { el, said, type Kid } from "./el.ts";
 import { WAIT } from "./give.ts";
-import { FIRST, WHITE, alone, cap, copy, crowd, go, note, queue, quiet, say, share, status, tray, wait, world, type Ctx, type Shown } from "./parts.ts";
+import { BLOCK, DEAF, OWED, FIRST, WHITE, alone, cap, copy, crowd, go, note, queue, quiet, say, share, status, tray, wait, world, type Ctx, type Shown } from "./parts.ts";
 import { WHO_WORDS } from "./write.ts";
 
 export class TakePage {
@@ -29,9 +29,9 @@ export class TakePage {
   take(s: Seen | null): Shown {
     const { c } = this, { now, trouble } = c.w.state.get();
     if (!c.inApp) return { a: [say("One each, for real people."), null, world("tray")], b: [say("Open it in the Polkadot app to take one.")], bar: [el("a", { class: "go", href: c.linkTo(-1) }, "Open the app")], worlds: { tray: tray(12, { shape: 3, color: 0 }) } };
-    if (!s) return { a: [say(trouble ? "Can’t reach it right now." : "Looking")], bar: trouble ? [go("Try again", () => void c.w.look())] : [] };
+    if (!s) return { a: [say(trouble ? DEAF : "Looking")], bar: trouble ? [go("Try again", () => void c.w.look())] : [] };
     const { round, r, turn, m, next } = this.pick(s, now), g = s.g, id = s.id, look = { shape: g.shape, color: g.color };
-    const n = people(r), pic = crowdOf(n, r.count), thing = said(many(r.count, g.what)), digital = g.place === "";
+    const spot = spotOf(g.place), n = people(r), pic = crowdOf(n, r.count), thing = said(many(r.count, g.what)), digital = g.place === "";
     const ask = (title: string, rows: [string, string][], yes: string, call: Parameters<typeof c.sheet.open>[0]["call"], first?: string, after?: () => void) => c.sheet.open({ title, rows, yes, call, ...(first ? { first } : {}), done: async () => { after?.(); await c.w.look(); c.draw(); } });
     const join = (to: number, when: Round) => ask(when.phase === "drawn" ? "Take one?" : "Get in line?", [["For", `One of the ${g.what}`], ["Where", cap(g.place) || "A code, sent here"], ...(when.phase === "drawn" ? [] : [["The draw", drawAt(when, now)] as [string, string]]), ["The giver sees", "A number, never a name"], ["For now", "A test, on the Paseo network"], ["Fee", "Covered by the app"]], "One for me", () => c.w.join(id, to, g), g.who === "account" ? undefined : "Say yes in the app: you’re a person");
     const mine = (color: string, holds: boolean, ...k: Kid[]) => el("div", { class: "side" }, el("div", {}, ...k), world(holds ? "holding" : color === FIRST ? "first" : "me"));
@@ -44,7 +44,7 @@ export class TakePage {
         a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(r.count)), say(said(g.what), ". One each.")), note(from, "Draw ", said(drawAt(r, now)), g.every ? [", ", said(every(g.every))] : null, "."), world("tray"), el("p", { class: "say foot" }, n === 0 ? "Nobody in line yet." : [said(String(n)), n === 1 ? " wants one so far." : " want one so far."])],
         b: [m.first ? mine(FIRST, false, say("You go first this time."), note("You missed out last time.")) : el("div", { class: "over" }, world("line"), say("Missed out? Go first ", said(nextTime(g.every)), "."))],
         bar: [go("One for me", () => join(round, r))],
-        c: [note(cap(WHO_WORDS[g.who].short), ".")], worlds,
+        c: [note(cap(WHO_WORDS[g.who].short), g.who === "account" ? "." : ". The Polkadot app checks.")], worlds,
       };
       case "in": return {
         a: [say("You’re in."), note("Draw ", said(drawAt(r, now)), "."), world("crowd"), el("p", { class: "say foot" }, said(String(n)), n === 1 ? " wants one, " : " want one, ", said(String(r.count)), " to give.")],
@@ -53,7 +53,7 @@ export class TakePage {
       };
       case "draw": return {
         a: [say("Time’s up."), note(said(String(n)), " in line for ", thing, "."), world("crowd")], b: [say("Anyone in line can start the draw.")],
-        bar: [go("Draw now", () => ask("Draw now?", [["In line", String(n)], ["To give", many(r.count, g.what)], ["Who picks", "A block of the network that doesn’t exist yet"]], "Draw", async () => sealCall(id, round)))], worlds,
+        bar: [go("Draw now", () => ask("Draw now?", [["In line", String(n)], ["To give", many(r.count, g.what)], ["Who picks", BLOCK]], "Draw", async () => sealCall(id, round)))], worlds,
       };
       case "drawing": {
         const key = `${id} ${round}`;
@@ -72,7 +72,7 @@ export class TakePage {
         };
         return {
           a: [el("div", {}, say("You got one. Your number:"), el("p", { class: "big", "data-content": true }, String(m.rank))), null, world("holding"), el("p", { class: "say foot", "data-content": true }, cap(g.place))],
-          b: [say("Press it when you’re at ", said(g.place), "."), note("It works once.")],
+          b: [say("Press it when you’re at ", said(spot.spot), "."), spot.until === null ? note("It works once.") : note("After ", said(hour(spot.until)), " it may go to the next in line.")],
           bar: [go("I’m here", () => ask("Are you there now?", [["You get", `One of the ${g.what}`], ["It works", "Once, so only press it there"]], "I’m here", async () => collectCall(id, round), undefined, () => { this.handed = now; }))],
           c: [el("div", {}, give)], worlds,
         };
@@ -83,12 +83,12 @@ export class TakePage {
       };
       case "missed": return {
         a: [say("Not this time."), note(said(String(n)), " wanted one, ", said(String(r.count)), " to give."), world("line")],
-        b: [mine(FIRST, false, say("You go first ", said(nextTime(g.every)), "."), note("Get in line any time before."))],
+        b: [mine(FIRST, false, say("You go first ", said(nextTime(g.every)), "."), next ? note("Get in line any time before.") : null)],
         bar: [this.set ? status(this.set) : joinNext], worlds,
       };
-      case "leftover": return { a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(left(r))), say(said(g.what), " left. One each.")), note(from), world("tray")], b: [say("First come, first served.")], bar: [go("One for me", () => join(round, r))], c: [note(cap(WHO_WORDS[g.who].short), ".")], worlds: { ...worlds, tray: tray(left(r), look, r.count) } };
+      case "leftover": return { a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(left(r))), say(said(g.what), " left. One each.")), note(from), world("tray")], b: [say("First come, first served.")], bar: [go("One for me", () => join(round, r))], c: [note(cap(WHO_WORDS[g.who].short), g.who === "account" ? "." : ". The Polkadot app checks.")], worlds: { ...worlds, tray: tray(left(r), look, r.count) } };
       case "passed": return { a: [say("Passed on."), note("The next in line has it."), world("line")], bar: [next ? joinNext : go("Your giveaways", () => c.go({ at: "all" }))], worlds };
-      case "off": return { a: [say("Called off."), note("The giver stopped this one.")], b: [say(m.first ? "You still go first next time." : "Nothing to do here.")], bar: [go("Your giveaways", () => c.go({ at: "all" }))], worlds };
+      case "off": return { a: [say("Called off."), null, world("line")], b: m.first ? [say(OWED)] : [], bar: [go("Your giveaways", () => c.go({ at: "all" }))], worlds };
       default: return { a: [say("All gone."), note(said(String(r.count)), " people got ", said(g.what), "."), world("line")], b: [say("Want to hear about the next one?")], bar: [this.set ? status(this.set) : joinNext], worlds };
     }
   }

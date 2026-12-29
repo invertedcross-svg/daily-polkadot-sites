@@ -23,6 +23,7 @@ export interface Shown { a: Kid[]; b?: Kid[]; bar?: Kid[]; c?: Kid[]; /** By the
 export const go = (text: Kid, tap: (() => void) | null, plain = false): HTMLButtonElement => el("button", { type: "button", class: plain ? "go plain" : "go", "data-key": plain ? "plain" : "go", disabled: tap === null, onclick: tap ?? undefined }, el("span", {}, text));
 export const quiet = (text: Kid, tap: () => void, key: string): HTMLButtonElement => el("button", { type: "button", class: "quiet", "data-key": key, onclick: tap }, text);
 export const say = (...k: Kid[]): HTMLElement => el("p", { class: "say" }, ...k);
+export const DEAF = "Can’t reach it right now.", BLOCK = "A block of the network that doesn’t exist yet", OWED = "Turns owed still count.";
 export const cap = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 export const note = (...k: Kid[]): HTMLElement => el("p", { class: "note" }, ...k);
 /** Where the button was, while there is nothing to press. */

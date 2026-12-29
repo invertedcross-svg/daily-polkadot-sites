@@ -4,7 +4,7 @@
 import { giveCall } from "../chain/gives.ts";
 import { DEALS, EXAMPLES, type Example } from "../demo/sample.ts";
 import { DAY, LONGEST, MOST, FROM_MAX, PLACE_MAX, WEEK, WHAT_MAX, type Offer, type Who } from "../domain/give.ts";
-import { REPEATS, crowdOf, every, many, nextTime, rhythm, shapeFor, tidy } from "../domain/say.ts";
+import { REPEATS, crowdOf, every, hour, many, nextTime, placed, rhythm, shapeFor, spotOf, tidy } from "../domain/say.ts";
 import { clock, daysTo, hourOf, monthDay, setDay, weekday } from "../domain/when.ts";
 import { el, said, type Kid } from "./el.ts";
 import { alone, cap, chip, crowd, go, note, queue, quiet, say, single, world, type Ctx, type Shown } from "./parts.ts";
@@ -64,7 +64,7 @@ export class Writer {
       a: [
         el("div", { class: "count" }, say("Give away"), this.step(-by, "fewer", "−"), el("input", { class: "big", id: "count", "data-key": "count", "data-content": true, inputmode: "numeric", "aria-label": "How many", style: `width:${0.6 * String(o.count).length}em`, maxlength: 6, value: String(o.count), onchange: (e) => { const n = Math.round(Number((e.target as HTMLInputElement).value)); this.set({ count: n >= 1 && n <= MOST ? n : o.count }); } }), this.step(by, "more", "+"),
           el("span", { class: "say" }, this.live("what", "What", o.what || "things", !o.what))),
-        el("div", { class: "how" }, this.live("when", "When the draw is", brief(o, now)), this.live("where", "Where", this.byCode ? "sent as a code" : o.place || "somewhere", !this.byCode && !o.place, !this.byCode), this.live("who", "Who", o.who === "person" ? "one each" : WHO_WORDS[o.who].short, false, false)),
+        el("div", { class: "how" }, this.live("when", "When the draw is", brief(o, now)), this.live("where", "Where", this.byCode ? "sent as a code" : spotOf(o.place).spot || "somewhere", !this.byCode && !o.place, !this.byCode), this.live("who", "Who", o.who === "person" ? "one each" : WHO_WORDS[o.who].short, false, false)),
         world("crowd"),
         el("p", { class: "say foot" }, said(String(want)), " want one? A draw picks ", said(String(o.count)), "."),
       ],
@@ -91,7 +91,7 @@ export class Writer {
     const offer = { ...o, what: o.what.trim(), place: this.byCode ? "" : o.place.trim() };
     c.sheet.open({
       title: `Give away ${many(o.count, o.what)}?`, yes: "Give them away",
-      rows: [["From", o.from], ["The draw", rhythm(o, now)], ["Who", cap(WHO_WORDS[o.who].short)], ["Where", this.byCode ? "Sent as a code after the draw" : cap(o.place)], ["Anyone sees", "Who from, what, where and how many"], ["For now", "A test, on the Paseo network"], ["Fee", "Covered by the app"]],
+      rows: [["From", o.from], ["The draw", rhythm(o, now)], ["Who", `${cap(WHO_WORDS[o.who].short)}${o.who === "account" ? "" : ", checked by the Polkadot app"}`], ["Where", this.byCode ? "Sent as a code after the draw" : cap(o.place)], ["Anyone sees", "Who from, what, where and how many"], ["For now", "A test, on the Paseo network"], ["Fee", "Covered by the app"]],
       call: async () => { await c.w.account(); return giveCall(offer); },
       done: async () => { await c.w.look(); const all = c.w.state.get().all ?? []; c.go(all[0] ? { at: "give", id: all[0].id } : { at: "all" }); },
     });
@@ -110,7 +110,13 @@ export class Writer {
         el("div", { class: "dots", role: "group", "aria-label": "Its color" }, COLORS.map((hex, i) => el("button", { type: "button", class: "dot", "data-key": `color${i}`, style: `background:${hex}`, "aria-label": `Color ${i + 1}`, "aria-pressed": o.color === i ? "true" : "false", onclick: () => this.set({ color: i }) }))),
       ]);
       case "from": return field("Who’s it from?", o.from, FROM_MAX, "Corner Bakery", (v) => this.set({ from: tidy(v, FROM_MAX) }), note("People see this on the link."));
-      case "where": return field("Where do they get it?", o.place, PLACE_MAX, "the side door", (v) => { this.byCode = false; this.set({ place: tidy(v, PLACE_MAX) }); }, el("div", { class: "chips" }, chip("Send a code instead", this.byCode, () => { this.byCode = !this.byCode; this.set({ place: "" }); }, "by-code")));
+      case "where": {
+        const { spot, until } = spotOf(o.place), from = hourOf(o.closesAt);
+        return field("Where do they get it?", spot, PLACE_MAX - 16, "the side door", (v) => { this.byCode = false; this.set({ place: placed(tidy(v, PLACE_MAX - 16), until) }); }, [
+          spot ? el("div", { class: "chips even", role: "group", "aria-label": "Until when" }, [null, 1, 2, 4, 8].map((n) => { const h = n === null ? null : (from + n) % 24; return chip(h === null ? "any time" : `until ${hour(h)}`, h === until, () => this.set({ place: placed(spot, h) }), `until${n}`, h !== null); })) : null,
+          el("div", { class: "chips" }, chip("Send a code instead", this.byCode, () => { this.byCode = !this.byCode; this.set({ place: "" }); }, "by-code")),
+        ]);
+      }
       case "who": return el("div", { class: "edit" }, el("p", { class: "ask" }, "Who can take one?"), el("div", { class: "chips even" }, (["person", "scanned", "account"] as const).map((k) => chip(WHO_WORDS[k].short, o.who === k, () => this.set({ who: k }), `who-${k}`))), note(WHO_WORDS[o.who].long), el("div", { class: "row2" }, this.ok()));
       default: return this.when(now);
     }

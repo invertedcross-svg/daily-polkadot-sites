@@ -32,6 +32,8 @@ test("one line sets up a giveaway, whatever is given", () => {
   assert.deepEqual(readOffer("give 1 old piano, 4 Mill Lane, ground floor, friday 8 am, anyone", now), { from: "", what: "old piano", place: "4 Mill Lane, ground floor", count: 1, who: "account", closesAt: at(2027, 1, 8, 8), every: 0, shape: 3, color: 0 });
   assert.equal(readOffer("50 beta keys, from Small Hours", now)!.closesAt, at(2027, 1, 2, 10));
   assert.equal(readOffer("50 beta keys, from Small Hours", now)!.from, "Small Hours");
+  assert.equal(readOffer("12 loaves, side door until noon, Saturday 10 am", now)!.place, "side door, until 12 pm");
+  assert.equal(readOffer("12 loaves, side door, Saturday 10 am, until 1 pm", now)!.place, "side door, until 1 pm");
   assert.equal(readOffer("hello", now), null);
   assert.equal(readOffer("0 loaves", now), null);
 });
@@ -70,4 +72,23 @@ test("from the first line to the counter, in the chat alone", async () => {
   assert.equal((await readSeen(c, 1)).r.count, 3);
   await giver.say("what?");
   assert.match(giver.last(), /To give, type it/);
+});
+
+test("what nobody came for goes to the next in line, and a late number still works", async () => {
+  const { c, phone } = town();
+  const giver = await phone(0);
+  await giver.say("1 loaves, side door until noon, saturday 10 am");
+  await giver.say("yes");
+  const { drawCall, joinCall, sealCall } = await import("../chain/gives.ts");
+  for (const n of [1, 2]) c.as(who(n)).run(joinCall(1, 1, NONE, fakeProof(who(n))));
+  c.advance(at(2027, 1, 2, 10) - c.now()).as(who(0)).run(sealCall(1, 1)).advance(12).run(drawCall(1, 1));
+  await giver.look();
+  assert.ok(!giver.options().includes("rest 1 1"));
+  c.advance(2 * 3600);
+  await giver.look();
+  assert.match(giver.last(), /1 loaves not picked up/);
+  await giver.say("1");
+  assert.match(giver.last(), /A late number still works/);
+  await giver.say("1");
+  for (const n of [1, 2]) assert.equal((c.as(who(n)), await readSeen(c, 1)).m.got, true);
 });
