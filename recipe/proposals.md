@@ -338,3 +338,8 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `tools/quality/sameness.mjs`
 - Change: leave text of under 4 characters out of the first-screen order.
 - Kind: script
+
+## 2026-12-28 One Each: a picture that broke the promise
+- File: `recipe/prompts/product-review.md`
+- Change: the product reviewer gets the frames of the core moment too, and says for each promise whether the picture keeps it.
+- Kind: stage

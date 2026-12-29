@@ -9,3 +9,4 @@
 2026-12-28 second finish pass: 72 rows, the ones people would notice fixed, the rest in reviews/finish-2.md.
 2026-12-28 commit 266f0e6: 32 px added to the direction's sizes, for the headline of screens whose news is a sentence and not a number. Design critic, round 3, on this commit.
 2026-12-28 commit 266f0e6: design critic, round 3, the last: rework, for motion (3), everything else 4 or 5. The result came up under the sheet, all at once, and people who go first stood there with nothing. Fixed after the round: the things come down one by one in view, first to whoever missed out before, yours last; trays have as many places as there are things; the crowd takes the whole width on a desktop. No critic has seen the fixes.
+2026-12-28 ship: a cut link has its own screen and picture; pictures, write-up and ledger in; preview dispatched from the branch. Not merged: the owner decides.

@@ -63,7 +63,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .live.part span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .live.part.blank span { text-decoration-style: dashed; }
 .live.part[aria-expanded="true"] { background: none; color: inherit; box-shadow: none; }
-.live.part[aria-expanded="true"] span { background: var(--ink); color: var(--seam); text-decoration: none; padding: .3rem .1em .3rem .2em; margin-left: -.2em; }
+.live.part[aria-expanded="true"] span { background: var(--ink); color: var(--seam); text-decoration: none; padding: .3rem .12em; }
 .note .live { text-decoration-thickness: 1px; }
 
 .edit { display: grid; gap: .875rem; }

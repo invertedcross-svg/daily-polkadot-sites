@@ -49,11 +49,11 @@ Polkadot is the reason. The app shows that a person is real without saying who, 
 
 The sample opens on Wednesday, January 6, 2027. Every word, number, day and place is the giver's to set.
 
-- **Tue, Dec 29:** a bakery gives 12 loaves, side door, Saturday 10 am, every week. 16 people get in line.
+- **Tue, Dec 29:** Corner Bakery gives 12 loaves, side door, Saturday 10 am, every week. 16 people get in line.
 - **Sat, Jan 2:** the draw gives 12 a number. They press "I'm here" at the side door, and the baker's screen fills in. 4 go home without.
 - **Wed, Jan 6:** 9 are in line for Saturday, 3 of them owed a turn.
 - **Sat, Jan 9:** 19 in line. The ones owed go first, the rest are drawn.
-- **The same week:** a game maker gives 5 beta keys to 7 people and sends each code to one phone.
+- **The same week:** Small Hours Games, a game maker, gives 5 beta keys to 7 people and sends each code to one phone.
 
 ## Scope
 

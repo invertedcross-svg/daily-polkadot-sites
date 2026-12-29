@@ -107,12 +107,14 @@ export function queue(firsts: number, rest: number, look: Look, stock: number, y
       return { scale, x: 0.44 * scale, y: 1.5 * scale, actors: line(1.3 * C30 * scale, 0.94 * scale).map((i): Actor => ({ ...who(i), x: i * 0.8, y: -i * 0.5 })) };
     }
     // Nine at most, in rows of as many as fit whole, one row in front of the other.
-    const scale = Math.min(w / 5.6, h / 3.4, 100), low = -0.62, all = Math.min(9, firsts + rest), wide = Math.max(1, Math.floor((w - (1.75 + 1.57 * C30 + 0.35) * scale) / (C30 * scale)) + 1), rows = Math.ceil(all / wide);
+    const scale = Math.min(w / 5.6, h / 3.4, 100), low = -0.62, all = Math.min(9, firsts + rest), wide = Math.max(1, Math.floor((w - (1.75 + 1.57 * C30 + 0.35) * scale) / (C30 * scale) - (firsts + rest > 3 && w < 480 ? 0.5 : 0)) + 1), rows = Math.ceil(all / wide);
+    // As many places on the table as there are things, in the middle of it.
+    const places = Math.min(12, wells), side = places <= 4 ? Math.max(1, places) : places <= 6 ? 3 : 4, left = (4 - side) * 0.265, back = (3 - Math.ceil(places / side)) * 0.2;
     return { scale, x: 1.75 * scale, y: h / 2 - (0.42 + (rows - 1) * 0.4) * scale, actors: [
       { key: "table", what: "table", x: -1.35, y: -0.7, z: low, size: [2.3, 1.35, 0.62], color: CLOTH },
-      ...Array.from({ length: Math.min(12, wells) }, (_, i): Actor => ({ key: `m${i}`, what: "table", x: -1.22 + (i % 4) * 0.53, y: -0.63 + Math.floor(i / 4) * 0.4, size: [0.34, 0.3, 0.012], color: MAT })),
-      ...Array.from({ length: Math.min(12, stock) }, (_, i): Actor => ({ key: `t${i}`, what: look.shape, x: -1.05 + (i % 4) * 0.53, y: -0.48 + Math.floor(i / 4) * 0.4, size: 0.95, color: COLOR(look.color) })),
-      ...Array.from({ length: all }, (_, i): Actor => { const k = i % wide, row = Math.floor(i / wide); return { ...who(i), x: 1.45 + k * 0.8 + row * 0.85, y: -0.12 - k * 0.2 + row * 0.85, z: low }; }),
+      ...Array.from({ length: Math.min(12, wells) }, (_, i): Actor => ({ key: `m${i}`, what: "table", x: -1.22 + left + (i % side) * 0.53, y: -0.63 + back + Math.floor(i / side) * 0.4, size: [0.34, 0.3, 0.012], color: MAT })),
+      ...Array.from({ length: Math.min(12, stock) }, (_, i): Actor => ({ key: `t${i}`, what: look.shape, x: -1.05 + left + (i % side) * 0.53, y: -0.48 + back + Math.floor(i / side) * 0.4, size: 0.95, color: COLOR(look.color) })),
+      ...Array.from({ length: all }, (_, i): Actor => { const k = i % wide, row = Math.floor(i / wide); return { ...who(i), x: 1.45 + (k + (row % 2) / 2) * 0.8 + row * 0.85, y: -0.12 - (k + (row % 2) / 2) * 0.2 + row * 0.85, z: low }; }),
     ] };
   };
 }

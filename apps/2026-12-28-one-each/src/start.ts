@@ -15,7 +15,7 @@ import { World } from "./state/world.ts";
 import { allPage } from "./ui/all.ts";
 import { calm, el, put } from "./ui/el.ts";
 import { GivePage } from "./ui/give.ts";
-import { beat, go, say, type Ctx, type Place, type Shown } from "./ui/parts.ts";
+import { beat, go, note, say, tray, world, type Ctx, type Place, type Shown } from "./ui/parts.ts";
 import { Sheet } from "./ui/sheet.ts";
 import { Stage as Scene, type Spot } from "./ui/stage.ts";
 import { TakePage } from "./ui/take.ts";
@@ -114,7 +114,7 @@ async function open(app: App, stage: Stage | null, inHost: boolean): Promise<voi
       case "all": return allPage(ctx, turn);
       case "give": return give.give(w.find(place.id));
       case "take": return take.take(ctx.inApp ? w.find(place.id) : null);
-      case "bad": return { a: [say("Part of this link is missing. Ask for it again.")], bar: [go("Give something away", () => ctx.go({ at: "write" }))] };
+      case "bad": return { a: [say("This link is cut short."), note("Ask for it again."), world("tray")], bar: [go("Give something away", () => ctx.go({ at: "write" }))], worlds: { tray: tray(0, { shape: 0, color: 0 }, 12) } };
     }
   };
   let last: Shown = { a: [] };

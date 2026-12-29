@@ -1,6 +1,6 @@
 # One Each
 
-<img src="public/hero/hero-start.png" alt="HEROSTART" width="260"> <img src="public/hero/hero-counter.png" alt="HEROCOUNTER" width="260"> <img src="public/hero/hero-got.png" alt="HEROGOT" width="260">
+<img src="public/hero/hero-start.png" alt="The first screen on a phone, a small form made of words: give away 12 loaves, with a minus and a plus, Saturdays, 10 am, at the side door, one each. Below, a crowd of 16 paper people, 12 of them holding a loaf and four in violet: 16 want one? A draw picks 12. Then a line with the violet people in front: whoever misses out goes first next week. A yellow button says Get the link, and under it is what they see: a button, One for me, from Corner Bakery." width="260"> <img src="public/hero/hero-counter.png" alt="The giver’s screen at the counter: 5 of 12 loaves handed over, a tray with seven left, and the line Number 10 just took one, above the numbers 1 to 12 with the used ones filled in." width="260"> <img src="public/hero/hero-got.png" alt="The screen of someone who got one: your number, 8, the side door, until 12 pm. A dark paper person holds a loaf. The yellow button says I’m here, to be pressed at the side door." width="260">
 
 For anyone with fewer of something than there are people who want it: say what you're giving, how many and when, and send one link. Everybody real gets one chance, and whoever misses out goes first next time.
 

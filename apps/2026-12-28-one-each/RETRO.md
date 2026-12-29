@@ -8,10 +8,11 @@
 - Who it's from was asked in the last step and shown nowhere on the first screen. Stage 4 let it through, the second reader caught it.
 - "Real people" and "scanned people" are the app's words for its checks, and nobody outside knows them. Stage 5 let it through, both readers caught it.
 - Commas between the choices put the first screen's order four traits close to an earlier build. Stage 6 made the change, the sameness check caught it.
+- In the picture of the draw, people who go first ended with nothing, which is the opposite of the promise. Stage 5 let it through, the last design critic caught it.
 
 ## Rounds
 
-ROUNDSOE
+First-screen critic 3 (23, 23, then 24 and a pass; lowest single score 3, for typography). Readers 2 (16 unsure screens, then 7). Finish pass 2 (93 rows, 72 rows). Product reviewer 3 (lowest 3 for better than today, 3 for living in the app, then a pass with 4 the lowest). Design critic 3, no pass (lowest 3 for layout, typography, motion and finish; 3 for layout, motion and finish; 3 for motion).
 
 ## Deal
 

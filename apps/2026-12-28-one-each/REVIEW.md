@@ -1,6 +1,12 @@
 # One Each: review
 
-REVIEWTABLE
+**The design review did not pass.** Its third and last round gave motion 3 of 5, and 4 or 5 for the rest: the draw's result came up all at once. That was changed afterwards, and no reviewer has seen the change.
+
+| Review | Rounds | Last scores |
+|---|---|---|
+| First screen | 3, passed in the third | 23, 23, 24 of 30 |
+| Design critic | 3, not passed | motion 3, the rest 4 or 5 |
+| Product reviewer | 3, passed in the third | 4 in every score. Needs in-app proof |
 
 ## Promises and their tests
 

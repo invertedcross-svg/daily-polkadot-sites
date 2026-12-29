@@ -10,6 +10,7 @@
     { "name": "start-review", "hash": "", "clicks": ["[data-key='go']"] },
     { "name": "start-declined", "hash": "#demo=declined", "wait": 1000, "clicks": ["[data-key='go']", ".sheet [data-key='yes']"] },
     { "name": "start-empty", "hash": "#demo=empty", "wait": 1000 },
+    { "name": "broken", "hash": "#demo=broken", "wait": 1000 },
     { "name": "open", "hash": "#demo=open", "wait": 1000 },
     { "name": "open-more", "hash": "#demo=open", "wait": 1000, "clicks": ["[data-key='more']"] },
     { "name": "due", "hash": "#demo=due", "wait": 1000 },

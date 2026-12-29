@@ -86,13 +86,14 @@ const willGet = (_c: C, id: number, round: number, crowd: string[]): string => {
   saturday(copy); copy.as(GIVER).run(sealCall(id, round)).advance(120).run(drawCall(id, round));
   return crowd.find((p) => mine(copy, id, round, p).got)!;
 };
-export type Stage = "start" | "empty" | "declined" | "open" | "due" | "waiting" | "ready" | "unclaimed" | "drawing" | "counter" | "codes" | "off" | "mine" | "join" | "first" | "stranger" | "in" | "got" | "code" | "missed" | "left" | "gone" | "passed";
+export type Stage = "start" | "empty" | "broken" | "declined" | "open" | "due" | "waiting" | "ready" | "unclaimed" | "drawing" | "counter" | "codes" | "off" | "mine" | "join" | "first" | "stranger" | "in" | "got" | "code" | "missed" | "left" | "gone" | "passed";
 const from = (id: number, round: number, crowd: string[], got: boolean) => (c: C) => crowd.find((p) => mine(c, id, round, p).got === got)!;
 interface Step { play(c: C): void; who: string | ((c: C) => string); opens: Place }
 const give = (id: number): Place => ({ at: "give", id }), take = (id: number): Place => ({ at: "take", id });
 const STEPS: Record<Stage, Step> = {
   start: { play: wednesday, who: GIVER, opens: { at: "write" } },
   empty: { play: (c) => void to(c, at(2026, 12, 29, 9)), who: NEW, opens: { at: "write" } },
+  broken: { play: wednesday, who: NEW, opens: { at: "bad" } },
   declined: { play: (c) => { wednesday(c).failNext = new ChainError({ code: "declined" }); }, who: GIVER, opens: { at: "write" } },
   open: { play: wednesday, who: GIVER, opens: give(LOAVES) },
   due: { play: saturday, who: GIVER, opens: give(LOAVES) },
