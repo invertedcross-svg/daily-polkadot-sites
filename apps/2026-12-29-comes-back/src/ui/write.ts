@@ -5,7 +5,7 @@ import { parseCash } from "../domain/cash.ts";
 import { LONGEST } from "../domain/deposit.ts";
 import { NAME_MAX, THING_MAX, inviteHash, lendHash, numberOf, tidy } from "../domain/link.ts";
 import { capital, money, whose } from "../domain/say.ts";
-import { clock, day, dayTime, daysTo, hourOf, inline, monthDay, setDay, weekday } from "../domain/when.ts";
+import { clock, dayTime, daysTo, hourOf, inline, monthDay, setDay, weekday } from "../domain/when.ts";
 import type { Judge, Known } from "../state/book.ts";
 import type { Terms } from "../state/world.ts";
 import { el, said } from "./el.ts";
@@ -18,6 +18,7 @@ type Key = "thing" | "to" | "sum" | "day" | "judge" | "from";
 const HOURS = [9, 12, 15, 18, 21];
 const SUMS = [50, 100, 150, 300];
 const FORTNIGHT = 14;
+const MONTHS = new Intl.DateTimeFormat("en-US", { month: "long" });
 
 export class Writer {
   t: Terms = { thing: "", to: "", amount: 50_000_000n, backAt: 0, judge: null };
@@ -65,13 +66,13 @@ export class Writer {
     const who = t.to || "they", j = t.judge;
     return ["You lend ", { key: "thing", label: "What", text: t.thing || "something", empty: !t.thing }, " to ", { key: "to", label: "To whom", text: t.to || "someone", empty: !t.to }, ", and the ", { key: "sum", label: "How much", text: money(t.amount) },
       " deposit returns ", { key: "day", label: "When", text: inline(t.backAt, now) }, ". Damage is paid only if ",
-      ...(j ? [[{ data: who }, " or ", { key: "judge", label: "Who else decides", text: j.name }]] : [{ key: "judge", label: "Who else decides", text: `${who} alone` }]), j || t.to ? " agrees." : " agree."];
+      ...(j ? [[{ data: who }, " or ", { key: "judge", label: "Who else decides", text: j.name } as Bit], " agrees."] : [{ key: "judge", label: "Who agrees", text: t.to ? `${who} agrees` : "they agree" } as Bit, "."])];
   }
 
   private examples(): HTMLElement | null {
     if (!this.c.w.sample) return null;
     const { now } = this.c.w.state.get();
-    return el("div", { class: "switch", role: "group", "aria-label": "Sample" }, el("span", {}, "Sample"), EXAMPLES.map((d) => el("button", { type: "button", "data-content": true, "data-key": `ex-${d}`, "aria-pressed": this.example === d ? "true" : "false", onclick: () => { this.start(d, now); this.c.draw(); } }, capital(d))));
+    return el("div", { class: "switch", role: "group", "aria-label": "Sample" }, el("span", {}, "Sample"), EXAMPLES.map((d) => el("button", { type: "button", "data-content": true, "data-key": `ex-${d}`, "aria-pressed": this.example === d ? "true" : "false", onclick: () => { this.start(d, now); this.c.go({ at: "write" }); } }, capital(d))));
   }
 
   write(): Shown {
@@ -85,9 +86,10 @@ export class Writer {
       this.c.go({ at: "send" });
     };
     return {
-      sea: [this.examples(), sentence(this.bits(now), this.open, this.tap), go(t.to ? ["Get ", said(whose(t.to)), " link"] : "Get the link", next)],
-      sand: this.open ? [this.editor(now)] : [marks(mark(day(now, now) === "Today" ? weekday(now) : day(now, now), [said(money(t.amount)), " is locked"]), mark(dayTime(t.backAt, now), [said(money(t.amount)), " back to ", said(t.to || "them")], true))],
-      gone: this.open ? 0 : 0.12,
+      top: this.examples(),
+      sea: [sentence(this.bits(now), this.open, this.tap), go(!t.thing ? "Name the thing" : !t.to ? "Name the borrower" : t.amount <= 0n ? "Pick a sum" : ["Get ", said(whose(t.to)), " link"], next)],
+      sand: this.open ? [this.editor(now)] : [marks(mark("Today", [said(money(t.amount)), " is locked"]), mark(dayTime(t.backAt, now), ["Back to ", said(t.to || "them")], true))],
+      gone: 0,
     };
   }
 
@@ -113,13 +115,16 @@ export class Writer {
     const on = daysTo(t.backAt, now), hour = hourOf(t.backAt);
     const first = this.page * FORTNIGHT;
     const last = (first + FORTNIGHT) * 86400 >= LONGEST;
+    const months = [...new Set([first, first + FORTNIGHT - 1].map((n) => MONTHS.format(new Date(setDay(now, n, 12) * 1000))))].join(" and ");
     return el("div", { class: "edit" },
-      el("div", { class: "days", role: "group", "aria-label": "The day it goes back" }, Array.from({ length: FORTNIGHT }, (_, i) => {
-        const n = first + i, d = setDay(now, n, hour);
-        return el("button", { type: "button", class: "day", "data-content": true, "data-key": `d${n}`, "aria-pressed": n === on ? "true" : "false", disabled: setDay(now, n, 21) <= now, "aria-description": monthDay(d), onclick: () => this.set({ backAt: d > now ? d : setDay(now, n, HOURS.find((h) => setDay(now, n, h) > now) ?? 21) }) }, el("small", {}, weekday(d).slice(0, 2)), " ", monthDay(d).split("\u00a0")[1]!);
+      el("p", { "data-content": true }, months),
+      el("div", { class: "days", role: "group", "aria-label": "The day it goes back" }, Array.from({ length: FORTNIGHT + 7 }, (_, k) => {
+        if (k < 7) return el("span", { class: "wd", "data-content": true, "aria-hidden": "true" }, weekday(setDay(now, first + k, hour)).slice(0, 2));
+        const n = first + k - 7, d = setDay(now, n, hour);
+        return el("button", { type: "button", class: "day", "data-content": true, "data-key": `d${n}`, "aria-pressed": n === on ? "true" : "false", disabled: setDay(now, n, 21) <= now, "aria-label": `${weekday(d)}, ${monthDay(d)}`, onclick: () => this.set({ backAt: d > now ? d : setDay(now, n, HOURS.find((h) => setDay(now, n, h) > now) ?? 21) }) }, monthDay(d).split("\u00a0")[1]!);
       })),
-      el("div", { class: "chips", role: "group", "aria-label": "The time" }, HOURS.map((h) => { const d = setDay(now, on, h); return el("button", { type: "button", class: "chip", "data-content": true, "data-key": `h${h}`, "aria-pressed": h === hour ? "true" : "false", disabled: d <= now, onclick: () => this.set({ backAt: d }) }, clock(d)); })),
-      el("div", { class: "row" }, this.page > 0 ? quiet("Earlier", () => { this.page--; this.c.draw(); }, "earlier") : null, last ? null : quiet("Later", () => { this.page++; this.c.draw(); }, "later"), quiet("OK", () => this.shut(), "ok")));
+      el("div", { class: "chips even", role: "group", "aria-label": "The time" }, HOURS.map((h) => { const d = setDay(now, on, h); return el("button", { type: "button", class: "chip", "data-content": true, "data-key": `h${h}`, "aria-pressed": h === hour ? "true" : "false", disabled: d <= now, onclick: () => this.set({ backAt: d }) }, clock(d)); })),
+      el("div", { class: "row" }, this.page > 0 ? quiet("Earlier days", () => { this.page--; this.c.draw(); }, "earlier") : null, last ? null : quiet("Later days", () => { this.page++; this.c.draw(); }, "later"), el("button", { type: "button", class: "chip", "data-key": "ok", onclick: () => this.shut() }, "OK")));
   }
   private deciders(): HTMLElement {
     const { w } = this.c, { t } = this;
@@ -145,8 +150,8 @@ export class Writer {
         judges.map((j) => el("button", { type: "button", class: "chip", "data-content": true, "data-key": `j-${j.name}`, "aria-pressed": t.judge?.name === j.name ? "true" : "false", disabled: !j.address, onclick: () => pick(j) }, j.name)),
         el("button", { type: "button", class: "chip", "data-key": "j-none", "aria-pressed": t.judge ? "false" : "true", onclick: () => pick(null) }, "Nobody")),
       el("label", { for: "edit" }, "Or ask someone you both trust"),
-      el("div", { class: "field" }, el("input", { id: "edit", "data-key": "edit", autocomplete: "off", maxlength: NAME_MAX, value: this.typing, oninput: (e) => { this.typing = (e.target as HTMLInputElement).value; } }), el("button", { type: "submit", class: "chip", "data-key": "ok" }, "Copy a link")),
-      el("p", { role: "status", class: "status" }, this.note || (t.judge?.address ? [said(whose(t.judge.name)), " number is ", said(numberOf(t.judge.address)), ". Check it with them."] : null)));
+      el("div", { class: "field" }, el("input", { id: "edit", "data-key": "edit", autocomplete: "off", maxlength: NAME_MAX, placeholder: "Their name", value: this.typing, oninput: (e) => { this.typing = (e.target as HTMLInputElement).value; this.c.draw(); } }), el("button", { type: "submit", class: "chip", "data-key": "ok", disabled: !this.typing.trim() }, "Copy a link")),
+      el("p", { role: "status", class: "status" }, this.note || (t.judge?.address ? ["Is ", said(whose(t.judge.name)), " account number ", said(numberOf(t.judge.address)), "? Ask them."] : null)));
   }
 
   // ---------------------------------------------------------------- the link
@@ -173,15 +178,16 @@ export class Writer {
       c.draw();
     };
     return {
+      top: this.examples(),
       sea: [
         sentence(["This link is for ", { data: t.to }, ", from ", { key: "from", label: "Your name", text: this.from || "your name", empty: !this.from }, ". Nothing starts until ", { data: t.to }, " puts the ", { data: money(t.amount) }, " down."], this.open, this.tap),
         this.photo ? el("div", { class: "shot" }, picture(this.photo, `${capital(t.thing)} today`)) : null,
         go(this.busy ? (this.photo ? "Say yes in the app" : "One moment") : made ? "Copy it again" : ["Copy ", said(whose(t.to)), " link"], this.busy ? null : () => void take()),
         this.note ? el("p", { role: "status", class: "status" }, this.note) : null,
         c.as && made ? quiet(["Open it as ", said(t.to)], () => c.as?.("priya", { at: "join", hash: lendHash(made.offer, made.key) }), "as") : null,
-        !made ? photoButton(this.photo ? "Take another" : "Add a photo of it today", (p) => { this.photo = p; this.note = p ? "" : "That picture didn’t open. Try another."; c.draw(); }) : null,
+        !made ? photoButton(this.photo ? "Take another" : ["Add a photo of ", said(t.thing)], (p) => { this.photo = p; this.note = p ? "" : "That picture didn’t open. Try another."; c.draw(); }) : null,
       ],
-      sand: this.open ? [this.editor(now)] : [marks(mark("Now", ["Waiting for ", said(t.to)]), mark(dayTime(t.backAt, now), [said(money(t.amount)), " back to ", said(t.to)], true))],
+      sand: this.open ? [this.editor(now)] : [marks(mark("Now", ["Waiting for ", said(t.to)]), mark(dayTime(t.backAt, now), ["Back to ", said(t.to)], true))],
       gone: 0,
     };
   }

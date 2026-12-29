@@ -29,3 +29,13 @@
 ## What a stranger still sees
 
 Three accounts, the sum, the day and how it ended.
+
+## Finish, left as is
+
+- "deposit returns" ends short on a phone: the day and the hour stay on one line, so nobody reads "Sunday, 6" and then "pm".
+- An empty stretch between the buttons and the wave is the time that is left. It shrinks as the day comes.
+- "Loans" is missing for someone who has none. There is nothing to open.
+- The day stands in the sentence and again on the sand. The sentence can be changed, the sand shows the order of things.
+- "Your loans" is the button when nothing else is left to do, and "Loans" the link above it.
+- A broken or late link has bare sand. There is no day to show.
+- In a screenshot of a whole page the sheet ends where the window does. On a phone it is at the bottom.

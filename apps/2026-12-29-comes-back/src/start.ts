@@ -122,10 +122,10 @@ async function open(app: App, stage: Stage | null, inHost: boolean): Promise<voi
   function draw(): void {
     const { mine, me } = w.state.get();
     last = shown();
-    const list = place.at !== "loans" && ((mine?.length ?? 0) > 0);
+    const list = (mine?.length ?? 0) > 0;
     put(top, el("h1", {}, place.at === "write" ? "Comes Back" : el("button", { type: "button", "data-key": "home", onclick: () => { if (place.at !== "write") ctx.go({ at: "write" }); } }, "Comes Back")),
-      list ? el("button", { type: "button", class: "nav", "data-key": "loans", onclick: () => ctx.go({ at: "loans" }) }, "Loans") : null,
-      become && place.at !== "write" && place.at !== "send" ? el("div", { class: "switch", role: "group", "aria-label": "Sample" }, el("span", {}, "Sample, as"), PLAYERS.map((who) => el("button", { type: "button", "data-content": true, "data-key": `as-${who}`, "aria-pressed": me === PEOPLE[who] ? "true" : "false", onclick: () => { void become(who).then(() => w.look()).then(() => { if (place.at === "loan" || place.at === "claim") ctx.go({ at: "loan", id: (place as { id: number }).id }); else ctx.go({ at: "loans" }); }); } }, capital(who)))) : null);
+      list ? el("button", { type: "button", class: "nav", "data-key": "loans", "aria-current": place.at === "loans" ? "page" : null, onclick: () => ctx.go({ at: "loans" }) }, "Loans") : null,
+      become && place.at !== "write" && place.at !== "send" ? el("div", { class: "switch", role: "group", "aria-label": "Sample" }, el("span", {}, "Sample, as"), PLAYERS.map((who) => el("button", { type: "button", "data-content": true, "data-key": `as-${who}`, "aria-pressed": me === PEOPLE[who] ? "true" : "false", onclick: () => { void become(who).then(() => w.look()).then(() => { if (place.at === "loan" || place.at === "claim") ctx.go({ at: "loan", id: (place as { id: number }).id }); else ctx.go({ at: "loans" }); }); } }, capital(who)))) : last.top ?? null);
     put(water, last.sea);
     put(shore, last.sand);
     page.classList.toggle("is-over", last.over === true);
@@ -139,7 +139,7 @@ async function open(app: App, stage: Stage | null, inHost: boolean): Promise<voi
     const strong = shore.querySelector(".mark.strong:last-child"), s = strong?.getBoundingClientRect();
     const from = side ? box.right : box.bottom + scrollY, to = s ? (side ? s.left : s.top + scrollY) : from;
     const edge = over ? sea.over() : from + Math.max(0, to - from - 26) * (last.gone ?? 0);
-    void sea.place({ width, height, edge: over ? (side ? width : height) + 200 : edge, side, surge: over && loans.flood });
+    void sea.place({ width, height, edge: over ? (side ? width : height) + 360 : edge, side, surge: over && loans.flood });
     if (over) loans.flood = false;
   }
 

@@ -2,6 +2,8 @@
 
 import { el } from "./el.ts";
 
+type Kid = Parameters<typeof el>[2];
+
 const SIDE = 960;
 const MOST = 90_000;
 
@@ -21,7 +23,7 @@ export async function shrink(file: Blob): Promise<Uint8Array | null> {
 }
 
 /** A button that takes a photo. `on` gets null when it could not be read. */
-export function photoButton(text: string, on: (photo: Uint8Array | null) => void): HTMLElement {
+export function photoButton(text: Kid, on: (photo: Uint8Array | null) => void): HTMLElement {
   return el("label", { class: "quiet file" }, text, el("input", { type: "file", accept: "image/*", class: "hide", onchange: (e) => {
     const f = (e.target as HTMLInputElement).files?.[0];
     if (f) void shrink(f).then(on);

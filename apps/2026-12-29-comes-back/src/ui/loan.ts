@@ -2,8 +2,8 @@
 
 import { acceptCall, answerCall, backCall, claimCall, decideCall, fineCall, type Mine } from "../chain/deposits.ts";
 import type { Call } from "../chain/ports.ts";
-import { formatCash, parseCash } from "../domain/cash.ts";
-import { ANSWER, NOBODY, dueAt, gone, roleOf, stageOf, waitsFor } from "../domain/deposit.ts";
+import { parseCash } from "../domain/cash.ts";
+import { ANSWER, NOBODY, SETTLE, dueAt, gone, roleOf, stageOf, waitsFor } from "../domain/deposit.ts";
 import { tidy, lendHash } from "../domain/link.ts";
 import { asAgreed, capital, money, namesOf, whose } from "../domain/say.ts";
 import type { Told } from "../domain/seal.ts";
@@ -38,7 +38,7 @@ export class LoanPage {
   constructor(c: Ctx) { this.c = c; }
 
   show(id: number): void { [this.id, this.sum, this.text, this.words, this.photo, this.open, this.set, this.flood, this.told, this.toldFor, this.shot] = [id, null, "", "", null, null, "", false, undefined, "", null]; }
-  private pick = (v: bigint) => { this.sum = v; this.text = formatCash(v); this.c.draw(); };
+  private pick = (v: bigint) => { this.sum = v; this.text = money(v); this.c.draw(); };
   private typed = (t: string) => { this.text = t; this.sum = parseCash(t); this.c.draw(); };
   /** What the lender said with a claim. It is fetched once, when it is first on screen. */
   private why(m: Mine): Kid {
@@ -54,7 +54,7 @@ export class LoanPage {
 
   private ask(title: string, rows: [string, string][], yes: string, call: Call | (() => Promise<Call>), home: boolean, photo = false): void {
     this.c.sheet.open({
-      title, yes, photo, rows: [...rows, ["Network", "Paseo, a test network. The app covers the fee."]],
+      title, yes, photo, rows: [...rows, ["Network", "Paseo, a test network"], ["Fee", "Covered by the app"]],
       call: async () => (typeof call === "function" ? call() : call),
       done: async () => { this.flood = home; await this.c.w.look(); this.sum = null; this.c.go({ at: "loan", id: this.id }); },
     });
@@ -69,9 +69,9 @@ export class LoanPage {
     const big = (v: bigint) => el("p", { class: "big", "data-content": true }, money(v));
     const line = (...k: Kid[]) => el("p", { class: "line" }, ...k);
     const thing = said(n.thing);
-    const past = mark(dayTime(l.lockedAt, now), [B.cloneNode(true), " put ", said(money(l.amount)), " down"]);
-    const claimed = l.claim > 0n ? mark(dayTime(l.claimedAt, now), [L.cloneNode(true), " asked for ", said(money(l.claim))]) : null;
-    const comes = mark(dayTime(due, now), [said(money(inIt)), " back to ", role === "borrower" ? "you" : B.cloneNode(true)], true);
+    const past = mark(dayTime(l.lockedAt, now), [role === "borrower" ? "You" : B.cloneNode(true), " put ", said(money(l.amount)), " down"]);
+    const claimed = l.claim > 0n ? mark(dayTime(l.claimedAt, now), [role === "lender" ? "You" : L.cloneNode(true), " asked for ", said(money(l.claim))]) : null;
+    const comes = mark(dayTime(due, now), [l.claim > 0n ? "If unsettled, back to " : "Back to ", role === "borrower" ? "you" : B.cloneNode(true)], true);
     const show = (sea: Kid[], sand: Kid[], more: Partial<Shown> = {}): Shown => ({ sea, sand, gone: gone(l, now), ...more });
 
     if (stage === "done") {
@@ -80,7 +80,7 @@ export class LoanPage {
       const what = role === "decider" ? [big(l.paid), line("went to ", L, ", and ", said(money(l.claim - l.paid)), " to ", B, ".")]
         : lent && l.paid > 0n ? [big(l.paid), line("is yours, for ", thing, ". The rest is home with ", B, ".")]
         : [big(kept), line(lent ? ["is home with ", B, "."] : ["is home with you."])];
-      return { sea: [...what, lent && n.sure ? go("Lend it again", () => this.onAgain(n.thing, l.amount)) : go("Your loans", () => this.c.go({ at: "loans" }))], sand: [marks(past, claimed, l.paid > 0n && !lent ? mark("Settled", [said(money(l.paid)), " to ", role === "decider" ? L.cloneNode(true) : L], true) : mark("Home", [said(money(kept)), role === "borrower" ? " with you" : [" with ", B.cloneNode(true)]], true))], over: true };
+      return { sea: [...what, lent && n.sure ? go(["Lend ", thing.cloneNode(true), " again"], () => this.onAgain(n.thing, l.amount)) : go("Your loans", () => this.c.go({ at: "loans" }))], sand: [marks(past, claimed, l.paid > 0n && !lent ? mark("Settled", [said(money(l.paid)), " to ", role === "decider" ? L.cloneNode(true) : L], true) : mark("Home", [said(money(kept)), role === "borrower" ? " with you" : [" with ", B.cloneNode(true)]], true))], over: true };
     }
     if (stage === "due") {
       const mineAgain = role === "borrower";
@@ -90,18 +90,18 @@ export class LoanPage {
     if (role === "lender") {
       if (stage === "held") {
         const wrong = !asAgreed(book, l);
-        return show([big(l.amount), wrong ? el("p", { class: "line", role: "alert" }, "This isn’t what your link said. Don’t hand it over.") : line("goes back to ", B, " ", said(when), "."),
-          go("Fine, send it back", () => this.ask(`Send ${money(l.amount)} back?`, [["To", capital(n.borrower)], ["Amount", cash(l.amount)], ["After this", "You can’t claim any of it"]], "Send it back", fineCall(id), true)),
+        return show([big(l.amount), wrong ? el("p", { class: "line", role: "alert" }, "This isn’t what your link said. Don’t hand it over.") : line("for ", thing, " goes back to ", B, " ", said(when), "."),
+          go(["Fine, send ", said(money(l.amount)), " back"], () => this.ask(`Send ${money(l.amount)} back?`, [["To", capital(n.borrower)], ["Amount", cash(l.amount)], ["After this", "You can’t claim any of it"]], "Send it back", fineCall(id), true)),
           quiet("Something’s wrong", () => { this.show(id); this.c.go({ at: "claim", id }); })], [marks(comes)]);
       }
       if (stage === "open" && l.offer > 0n) return show([big(l.offer), line("is what ", B, " offers of your ", said(money(l.claim)), "."),
-        go(["Take ", said(money(l.offer))], () => this.ask(`Take ${money(l.offer)}?`, [["To you", cash(l.offer)], [`To ${n.borrower}`, cash(l.claim - l.offer)], ["After this", "It’s over"]], `Take ${money(l.offer)}`, acceptCall(id, l.offer), l.offer < l.amount)), this.why(m)],
-        [marks(alone ? null : mark("Or wait", [D, " picks the sum"]), comes)]);
+        this.why(m), go(["Take ", said(money(l.offer))], () => this.ask(`Take ${money(l.offer)}?`, [["To you", cash(l.offer)], [`To ${n.borrower}`, cash(l.claim - l.offer)], ["After this", "It’s over"]], `Take ${money(l.offer)}`, acceptCall(id, l.offer), l.offer < l.amount))],
+        [marks(alone ? null : mark("If you wait", [D, " picks the sum"]), comes)]);
       return show([big(l.claim), line(stage === "open" ? [B, " says no."] : ["is what you asked ", B, " for."]), this.why(m)], [marks(alone ? null : mark(stage === "open" ? "Now" : dayTime(l.claimedAt + ANSWER, now), [D, stage === "open" ? " picks the sum" : " may step in"]), comes)]);
     }
     if (role === "borrower") {
-      if (stage === "held") return show([big(l.amount), line("comes back to you ", said(when), "."),
-        this.set ? el("p", { class: "status", role: "status" }, this.set) : go("Remind me then", () => void this.c.remind(`Comes Back: your ${money(l.amount)} is yours again.`, due, id).then((ok) => { this.set = ok ? "Set." : "The app said no to reminders. The chat tells you too."; this.c.draw(); }))], [marks(comes)]);
+      if (stage === "held") return show([big(l.amount), line("for ", thing, " is yours again ", said(when), "."),
+        this.set ? el("p", { class: "status", role: "status" }, this.set) : go(["Remind me ", said(when)], () => void this.c.remind(`Comes Back: your ${money(l.amount)} is yours again.`, due, id).then((ok) => { this.set = ok ? "Set." : "The app said no to reminders. The chat tells you too."; this.c.draw(); }))], [marks(comes)]);
       if (stage === "open") return show([big(l.offer), line(l.offer > 0n ? ["is your offer. ", L, " can take it", alone ? "." : [", or ", D, " picks the sum."]] : ["is your answer.", alone ? null : [" ", D, " picks the sum."]]), this.why(m)], [marks(comes)]);
       const v = this.sum, bad = v === null || v > l.claim;
       const send = () => this.ask(v === l.claim ? `Pay ${n.lender} ${money(v)}?` : v ? `Offer ${n.lender} ${money(v)}?` : `Tell ${n.lender} no?`,
@@ -116,7 +116,7 @@ export class LoanPage {
       const v = this.sum, bad = v === null || v > l.claim;
       const settle = () => this.ask(`Settle at ${money(v!)}?`, [[`To ${n.lender}`, cash(v!)], [`To ${n.borrower}`, cash(l.claim - v!)], ["After this", "It’s final"]], `Settle at ${money(v!)}`, decideCall(id, v!), false);
       return show([big(l.claim), line("is what ", L, " asks for. ", B, stage === "asked" ? " didn’t answer." : l.offer > 0n ? [" offers ", said(money(l.offer)), "."] : " says no."), this.why(m)],
-        [sums({ most: l.claim, now: v, text: this.text, label: `What should ${n.lender} get?`, tap: this.pick, typed: this.typed }), go(bad ? "Pick a sum" : ["Settle at ", said(money(v))], bad ? null : settle)]);
+        [sums({ most: l.claim, now: v, text: this.text, also: l.offer, label: `What should ${n.lender} get?`, tap: this.pick, typed: this.typed }), go(bad ? "Pick a sum" : ["Settle at ", said(money(v))], bad ? null : settle)]);
     }
     return show([big(l.amount), line("is held until ", said(when), ".")], [marks(comes)]);
   }
@@ -142,10 +142,10 @@ export class LoanPage {
       sea: [
         sentence(["Ask ", { data: n.borrower }, " for ", { key: "sum", label: "How much", text: v === null ? "how much" : money(v), empty: v === null }, " of the ", { data: money(l.amount) }, ". ", { key: "why", label: "What happened", text: this.words || "What happened?", empty: !this.words }], this.open, tap),
         this.photo ? el("div", { class: "shot" }, picture(this.photo, this.words || "The damage")) : null,
-        go(bad ? "Ask for it" : ["Ask for ", said(money(v))], next),
+        go(bad ? "Pick a sum" : !this.words ? "Say what happened" : ["Ask for ", said(money(v))], next),
         photoButton(this.photo ? "Take another photo" : "Add a photo", (p) => { this.photo = p; this.c.draw(); }),
       ],
-      sand: this.open ? [editor] : [marks(rest ? mark("Now", [said(money(rest)), " back to ", said(n.borrower)]) : null, mark("In a week", ["If nobody settles it, ", said(n.borrower), " gets it"], true))],
+      sand: this.open ? [editor] : [marks(rest ? mark("Now", [said(money(rest)), " back to ", said(n.borrower)]) : null, mark(dayTime(now + SETTLE, now), ["If unsettled, back to ", said(n.borrower)], true))],
       gone: gone(l, now),
     };
   }
@@ -158,14 +158,14 @@ export class LoanPage {
     const out = all.filter((m) => m.loan.state !== "done"), turn = out.filter((m) => waitsFor(m.loan, roleOf(m.loan, me), now)).length;
     const row = (m: Mine) => {
       const role = roleOf(m.loan, me), stage = stageOf(m.loan, now), n = namesOf(book, m.loan), hot = waitsFor(m.loan, role, now), l = m.loan;
-      const what = stage === "done" ? (l.paid > 0n ? [said(money(l.paid)), " paid"] : "Home") : stage === "due" ? "Home again" : hot ? "Waits for you" : stage === "held" ? said(dayTime(l.backAt, now)) : "Being settled";
-      return el("li", { class: hot ? "mark strong" : "mark" }, rowLine(hot), el("button", { type: "button", class: "loan", "data-key": `loan-${m.id}`, onclick: () => this.c.go({ at: "loan", id: m.id }) },
-        el("b", { "data-content": true }, capital(n.thing)), el("b", { class: "end", "data-content": true }, money(l.claim > 0n && stage !== "done" ? l.claim : l.amount)),
+      const what = stage === "done" ? (l.paid > 0n ? [said(money(l.paid)), " paid"] : "Back home") : stage === "due" ? "Home again" : hot ? "Waits for you" : stage === "held" ? said(dayTime(l.backAt, now)) : "Being settled";
+      return el("li", { class: hot ? "mark strong" : stage === "done" ? "mark past" : "mark" }, rowLine(hot), el("button", { type: "button", class: "loan", "data-key": `loan-${m.id}`, onclick: () => this.c.go({ at: "loan", id: m.id }) },
+        el("b", { "data-content": true }, capital(n.thing)), el("b", { class: "end", "data-content": true }, l.claim > 0n && stage !== "done" ? `${money(l.claim)} of ${money(l.amount)}` : money(l.amount)),
         el("span", {}, role === "lender" ? "To " : role === "borrower" ? "From " : "You settle for ", said(role === "lender" ? n.borrower : n.lender)), el("span", { class: hot ? "end hot" : "end" }, what)));
     };
     return {
       sea: [
-        trouble && !all.length ? el("p", { class: "say", role: "alert" }, "Can’t reach your loans. The money is where it was.") : el("p", { class: "say" }, out.length ? [`${out.length} out`, turn ? `, ${turn} ${turn === 1 ? "waits" : "wait"} for you.` : "."] : "Nothing out."),
+        trouble && !all.length ? el("p", { class: "say", role: "alert" }, "Can’t reach your loans. The money is where it was.") : el("p", { class: "say" }, out.length ? [`${out.length} ${out.length === 1 ? "loan" : "loans"} out`, turn ? `, ${turn} ${turn === 1 ? "waits" : "wait"} for you.` : "."] : "Nothing out."),
         trouble && !all.length ? go("Try again", () => void w.look().then(() => this.c.draw())) : go("Lend something", () => this.c.go({ at: "write" })),
       ],
       sand: [el("ul", { class: "marks all" }, waiting.map((k) => el("li", { class: "mark" }, rowLine(false), el("button", { type: "button", class: "loan", "data-key": `w-${k.offer.salt}`, onclick: () => void copy(this.c.linkTo(lendHash(k.offer, k.key))).then((ok) => { this.set = ok ? k.offer.salt : ""; this.c.draw(); }) },

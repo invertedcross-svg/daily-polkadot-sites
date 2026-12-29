@@ -29,6 +29,8 @@ type Kid = Parameters<typeof el>[2];
 export interface Shown {
   sea: Kid[];
   sand: Kid[];
+  /** What stands under the name at the top: the sample's other deals. */
+  top?: Kid;
   /** How far the water is on its way to the day, 0 to 1. */
   gone?: number;
   /** The money is home and the water covers everything. */
@@ -71,12 +73,12 @@ export const forBorrower = (o: Offer, now: number): Bit[] => [
 ];
 
 /** Picks a sum from nothing to `most`: a few that are likely, and any other by typing it. */
-export function sums(o: { most: bigint; now: bigint | null; label: string; tap(v: bigint): void; typed(text: string): void; text: string }): HTMLElement {
-  const steps = [...new Set([0n, o.most / 4n, o.most / 2n, (o.most * 3n) / 4n, o.most].map((v) => (v / 1_000_000n) * 1_000_000n || (v === 0n ? 0n : v)))];
+export function sums(o: { most: bigint; also?: bigint; now: bigint | null; label: string; tap(v: bigint): void; typed(text: string): void; text: string }): HTMLElement {
+  const steps = [...new Set([...(o.also ? [o.also] : []), ...[0n, o.most / 4n, o.most / 2n, (o.most * 3n) / 4n, o.most].map((v) => (v / 1_000_000n) * 1_000_000n || (v === 0n ? 0n : v))])].sort((a, b) => (a < b ? -1 : 1));
   return el("div", { class: "edit" },
     el("label", { for: "sum" }, o.label),
-    el("input", { id: "sum", "data-key": "sum", inputmode: "decimal", autocomplete: "off", maxlength: 12, value: o.text, oninput: (e) => o.typed((e.target as HTMLInputElement).value) }),
-    el("div", { class: "chips", role: "group", "aria-label": o.label }, steps.map((v) => el("button", { type: "button", class: "chip", "data-content": true, "data-key": `sum-${v}`, "aria-pressed": o.now === v ? "true" : "false", onclick: () => o.tap(v) }, money(v)))));
+    el("input", { id: "sum", "data-key": "sum", inputmode: "decimal", autocomplete: "off", maxlength: 12, placeholder: "$", value: o.text, oninput: (e) => o.typed((e.target as HTMLInputElement).value) }),
+    el("div", { class: "chips even", role: "group", "aria-label": o.label }, steps.map((v) => el("button", { type: "button", class: "chip", "data-content": true, "data-key": `sum-${v}`, "aria-pressed": o.now === v ? "true" : "false", onclick: () => o.tap(v) }, money(v)))));
 }
 export async function copy(text: string): Promise<boolean> {
   try { await navigator.clipboard.writeText(text); return true; } catch { /* a frame may refuse it */ }
