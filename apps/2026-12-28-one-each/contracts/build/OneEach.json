@@ -1,0 +1,1034 @@
+{
+  "contract": "OneEach",
+  "source": "OneEach.sol",
+  "solc": "0.8.28+commit.7893614a.Emscripten.clang",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "context_",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "AlreadyDone",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "AlreadyIn",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BadCount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BadTime",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BadWords",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "DidNotGet",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NoGiveaway",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NoneLeft",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotAPerson",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotDrawn",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotIn",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotOpen",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotYours",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "opensAt",
+          "type": "uint256"
+        }
+      ],
+      "name": "TooEarly",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint32",
+          "name": "rank",
+          "type": "uint32"
+        }
+      ],
+      "name": "Collected",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "seed",
+          "type": "bytes32"
+        }
+      ],
+      "name": "Drawn",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "giver",
+          "type": "address"
+        }
+      ],
+      "name": "Given",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "first",
+          "type": "bool"
+        }
+      ],
+      "name": "Joined",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint32",
+          "name": "extra",
+          "type": "uint32"
+        }
+      ],
+      "name": "More",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint32",
+          "name": "count",
+          "type": "uint32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "closesAt",
+          "type": "uint64"
+        }
+      ],
+      "name": "Opened",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "Passed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "codes",
+          "type": "bytes32"
+        }
+      ],
+      "name": "Posted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "drawBlock",
+          "type": "uint64"
+        }
+      ],
+      "name": "Sealed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        }
+      ],
+      "name": "Stopped",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "LONGEST",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MOST",
+      "outputs": [
+        {
+          "internalType": "uint32",
+          "name": "",
+          "type": "uint32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint32",
+          "name": "count",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "closesAt",
+          "type": "uint64"
+        }
+      ],
+      "name": "again",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        }
+      ],
+      "name": "collect",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "context",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        }
+      ],
+      "name": "draw",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "what",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "place",
+              "type": "string"
+            },
+            {
+              "internalType": "uint32",
+              "name": "count",
+              "type": "uint32"
+            },
+            {
+              "internalType": "enum OneEach.Who",
+              "name": "who",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint64",
+              "name": "closesAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint32",
+              "name": "every",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "shape",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint8",
+              "name": "color",
+              "type": "uint8"
+            }
+          ],
+          "internalType": "struct OneEach.Offer",
+          "name": "o",
+          "type": "tuple"
+        }
+      ],
+      "name": "give",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        }
+      ],
+      "name": "giveaway",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "giver",
+              "type": "address"
+            },
+            {
+              "internalType": "enum OneEach.Who",
+              "name": "who",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint8",
+              "name": "shape",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint8",
+              "name": "color",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint32",
+              "name": "every",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "count",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "rounds",
+              "type": "uint32"
+            },
+            {
+              "internalType": "string",
+              "name": "what",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "place",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct OneEach.Giveaway",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "who",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "skip",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "most",
+          "type": "uint256"
+        }
+      ],
+      "name": "giveawaysOf",
+      "outputs": [
+        {
+          "internalType": "uint256[]",
+          "name": "ids",
+          "type": "uint256[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "box",
+          "type": "bytes32"
+        },
+        {
+          "components": [
+            {
+              "internalType": "uint8",
+              "name": "expectedStatus",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes",
+              "name": "proof",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "expectedAlias",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "ringIndex",
+              "type": "uint32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "context",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "revision",
+              "type": "uint32"
+            },
+            {
+              "internalType": "bytes",
+              "name": "message",
+              "type": "bytes"
+            }
+          ],
+          "internalType": "struct IPersonhood.ProofVerificationRequest",
+          "name": "proof",
+          "type": "tuple"
+        }
+      ],
+      "name": "join",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        }
+      ],
+      "name": "left",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "who",
+          "type": "address"
+        }
+      ],
+      "name": "mineIn",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "enum OneEach.State",
+              "name": "state",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint8",
+              "name": "part",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint32",
+              "name": "index",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "rank",
+              "type": "uint32"
+            },
+            {
+              "internalType": "bool",
+              "name": "got",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "first",
+              "type": "bool"
+            }
+          ],
+          "internalType": "struct OneEach.Mine",
+          "name": "m",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint32",
+          "name": "extra",
+          "type": "uint32"
+        }
+      ],
+      "name": "more",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        }
+      ],
+      "name": "pass",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "part",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "from",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "most",
+          "type": "uint256"
+        }
+      ],
+      "name": "people",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "internalType": "enum OneEach.State",
+              "name": "state",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "box",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "key",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct OneEach.Entry[]",
+          "name": "list",
+          "type": "tuple[]"
+        },
+        {
+          "internalType": "uint32[]",
+          "name": "ranks",
+          "type": "uint32[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "seed",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "n",
+          "type": "uint256"
+        }
+      ],
+      "name": "placeOf",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "codes",
+          "type": "bytes32"
+        }
+      ],
+      "name": "post",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        }
+      ],
+      "name": "roundOf",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "enum OneEach.Phase",
+              "name": "phase",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint32",
+              "name": "count",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32[3]",
+              "name": "size",
+              "type": "uint32[3]"
+            },
+            {
+              "internalType": "uint32",
+              "name": "passed",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "collected",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "closesAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "drawBlock",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "drawnAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "seed",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "codes",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct OneEach.Round",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "round",
+          "type": "uint256"
+        }
+      ],
+      "name": "seal",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        }
+      ],
+      "name": "stop",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "total",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x60a0604052348015600e575f5ffd5b50604051612fbe380380612fbe833981016040819052602b916032565b6080526048565b5f602082840312156041575f5ffd5b5051919050565b608051612f576100675f395f81816102ea01526122e80152612f575ff3fe608060405234801561000f575f5ffd5b5060043610610132575f3560e01c806378fd9657116100b4578063a1f5719511610079578063a1f57195146102ac578063b64a8218146102bf578063cfa6f827146102d2578063d0496d6a146102e5578063d2b8035a1461030c578063f52069f91461031f575f5ffd5b806378fd965714610217578063799b31e8146102375780637d49ee5e1461025757806388ec06511461027957806392c1e50714610299575f5ffd5b80633ce123fe116100fa5780633ce123fe146101ab5780633fc91ba1146101be578063416f9391146101d15780634ce08855146101e45780636299f8cf14610204575f5ffd5b80630573ea94146101365780632077ac471461014b5780632afdb7341461016f5780632ddbd13a1461019057806334a1f10314610198575b5f5ffd5b610149610144366004612479565b610340565b005b610155620186a081565b60405163ffffffff90911681526020015b60405180910390f35b61018261017d366004612479565b6103e6565b604051908152602001610166565b6101825f5481565b6101826101a6366004612499565b610473565b6101826101b93660046124c2565b6105aa565b6101496101cc366004612479565b610847565b6101496101df366004612499565b610931565b6101f76101f236600461250f565b6109c7565b604051610166919061253f565b610149610212366004612581565b610ad6565b61022a610225366004612598565b610b82565b60405161016691906125f2565b61024a610245366004612581565b610d9e565b604051610166919061268d565b6102616283d60081565b6040516001600160401b039091168152602001610166565b61028c610287366004612479565b610fb9565b6040516101669190612782565b6101496102a7366004612855565b6110e6565b6101496102ba366004612953565b6111fe565b6101496102cd366004612a60565b6115d3565b6101496102e0366004612479565b611687565b6101827f000000000000000000000000000000000000000000000000000000000000000081565b61014961031a366004612479565b611747565b61033261032d366004612a90565b611849565b604051610166929190612b07565b5f5f61034c8484611a8a565b50805460ff60a01b1916600160a11b17815560028201805492945090925063ffffffff909116905f61037d83612ba8565b91906101000a81548163ffffffff021916908363ffffffff16021790555050336001600160a01b0316847f1851c32bd0562f46aa872eba79da4d693ba4b8780fcb0cd58c7fd7d8ba5ce091856040516103d891815260200190565b60405180910390a350505050565b5f5f6103f28484611c5b565b60018101549091505f9063ffffffff600160401b820481169161042091640100000000820481169116612be0565b61042a9190612be0565b600283015483549192505f9161044e9163ffffffff90811691610100900416612be0565b905081811161045d575f610467565b6104678282612bf3565b93505050505b92915050565b5f60028210156104845750816105a3565b815f6002610493836001612be0565b61049d9190612c1a565b90505b818110156104d25790508060026104b78286612c1a565b6104c19084612be0565b6104cb9190612c1a565b90506104a0565b50826104de8280612c2d565b10156104f257806104ee81612c44565b9150505b5f806104fe8387612c1a565b6105088488612c5c565b90925090505f5b600481101561057c5760408051602081018a905290810182905260608101839052829085908190608001604051602081830303815290604052805190602001205f1c61055b9190612c5c565b6105659086612be0565b61056f9190612c5c565b909350915060010161050f565b50806105888484612c2d565b6105929190612be0565b95505050828410156104f257839150505b9392505050565b5f6105b58280612c6f565b159050806105ce5750603c6105ca8380612c6f565b9050115b806105e7575060786105e36020840184612c6f565b9050115b156106055760405163e910819960e01b815260040160405180910390fd5b61061560c0830160a08401612cb8565b63ffffffff161580159061063f5750610e1061063760c0840160a08501612cb8565b63ffffffff16105b1561065d5760405163384b9a2960e21b815260040160405180910390fd5b5f5f815461066a90612c44565b91829055505f818152600160205260409020909150336106906080850160608601612cd1565b6106a060e0860160c08701612cef565b6106b1610100870160e08801612cef565b845460ff838116600160a81b0260ff60a81b19918416600160b01b029190911661ffff60a81b19909216919091171780865585905f908590839060ff60a01b1916600160a01b836002811115610709576107096125ca565b02179055508591906101000a8154816001600160a01b0302191690836001600160a01b03160217905550505050508260a001602081019061074a9190612cb8565b61075a6060850160408601612cb8565b825467ffffffffffffffff60b81b1916600160d81b63ffffffff9283160263ffffffff60b81b191617600160b81b929091169190910217815561079d8380612c6f565b60028301916107ad919083612d7e565b506107bb6020840184612c6f565b60038301916107cb919083612d7e565b50335f81815260076020908152604080832080546001810182559084529183209091018590555184917f4bdfa999fa034a970c1352151c7e336f4df92aa05c54b2e032d6959b53ed0d3091a3610841828261082c6060870160408801612cb8565b61083c60a0880160808901612e37565b611ca8565b50919050565b5f6108528383611c5b565b90506001815460ff16600481111561086c5761086c6125ca565b1461088a57604051631bb5f5b360e31b815260040160405180910390fd5b6002810154600160401b90046001600160401b03164210156108db576002810154604051630a8d68c960e21b8152600160401b9091046001600160401b031660048201526024015b60405180910390fd5b8054600182015463ffffffff61010090920482169161090591640100000000810482169116612be0565b1161091b576109168383835f611e22565b505050565b805460ff19166002178155610916838383611f46565b61093a83611fbc565b505f6109468484611c5b565b90506003815460ff166004811115610960576109606125ca565b1461097e576040516361ee4f6b60e11b815260040160405180910390fd5b60048101829055604080518481526020810184905285917feba013f767d0fa59728121b82f28905f30339c22886b8400ca8d0f9f0df2180891015b60405180910390a250505050565b6001600160a01b0383165f90815260076020526040812054606091818510156109f9576109f48583612bf3565b6109fb565b5f5b905083811115610a085750825b806001600160401b03811115610a2057610a2061287e565b604051908082528060200260200182016040528015610a49578160200160208202803683370190505b5092505f5b81811015610acc576001600160a01b0387165f9081526007602052604090208187610a7a600187612bf3565b610a849190612bf3565b610a8e9190612bf3565b81548110610a9e57610a9e612bcc565b905f5260205f200154848281518110610ab957610ab9612bcc565b6020908102919091010152600101610a4e565b5050509392505050565b5f610ae082611fbc565b805463ffffffff60b81b191681555f83815260026020908152604080832060018086015463ffffffff1685529252909120919250815460ff166004811115610b2a57610b2a6125ca565b03610b3b57805460ff191660041781555b600182015460405163ffffffff909116815283907f52b6b9d1672a7686b4e4fc93956fe428e964937964b8b188b55166f2ad86cd54906020015b60405180910390a2505050565b6040805160c0810182525f8082526020808301829052828401829052606083018290526080830182905260a08301829052868252600581528382206001600160a01b038616835290529182205490918115610bfd575f8681526004602090815260408083208884528252808320858452909152902054610bff565b5f5b9050805f03610c2c578115801590610c1d5750610c1d868387611ff8565b151560a0840152506105a39050565b5f868152600360209081526040808320888452825280832084831c84529091528120610c59600184612e50565b63ffffffff1681548110610c6f57610c6f612bcc565b5f918252602090912060039091020180549091506001600160a01b03868116911614610c9d575050506105a3565b5f878152600260209081526040808320898452825290912082549091600160a01b90910460ff169084901c610cd3600186612e50565b602086811c1560a08a0181905263ffffffff831660408b015260ff8416918a019190915288846003811115610d0a57610d0a6125ca565b6003811115610d1b57610d1b6125ca565b90525060039250610d2a915050565b815460ff166004811115610d4057610d406125ca565b03610d9357610d588186602001518760400151612173565b63ffffffff908116606087015260028201548254610d80929182169161010090910416612be0565b606086015163ffffffff16111560808601525b505050509392505050565b60408051610120810182525f8082526020820181905291810182905260608082018390526080820183905260a0820183905260c082019290925260e08101829052610100810191909152610df182612299565b60408051610120810190915281546001600160a01b03811682529091906020830190600160a01b900460ff166002811115610e2e57610e2e6125ca565b6002811115610e3f57610e3f6125ca565b8152815460ff600160a81b820481166020840152600160b01b820416604083015263ffffffff600160b81b820481166060840152600160d81b9091048116608083015260018301541660a082015260028201805460c090920191610ea290612d08565b80601f0160208091040260200160405190810160405280929190818152602001828054610ece90612d08565b8015610f195780601f10610ef057610100808354040283529160200191610f19565b820191905f5260205f20905b815481529060010190602001808311610efc57829003601f168201915b50505050508152602001600382018054610f3290612d08565b80601f0160208091040260200160405190810160405280929190818152602001828054610f5e90612d08565b8015610fa95780601f10610f8057610100808354040283529160200191610fa9565b820191905f5260205f20905b815481529060010190602001808311610f8c57829003601f168201915b5050505050815250509050919050565b610fc1612406565b610fcb8383611c5b565b6040805161014081019091528154909190829060ff166004811115610ff257610ff26125ca565b6004811115611003576110036125ca565b81528154610100900463ffffffff16602082015260408051606081018083529190920191906001840190600390825f855b82829054906101000a900463ffffffff1663ffffffff168152602001906004019060208260030104928301926001038202915080841161103457505050928452505050600282015463ffffffff808216602084015264010000000082041660408301526001600160401b03600160401b820481166060840152600160801b820481166080840152600160c01b9091041660a0820152600382015460c082015260049091015460e0909101529392505050565b6110ef83611fbc565b505f6110fb8484611c5b565b90506004815460ff166004811115611115576111156125ca565b0361113357604051631bb5f5b360e31b815260040160405180910390fd5b63ffffffff8216158061116257508054620186a0906111609063ffffffff85811691610100900416612be0565b115b1561118057604051630fe33f7d60e11b815260040160405180910390fd5b80548290829060019061119f908490610100900463ffffffff16612e6c565b92506101000a81548163ffffffff021916908363ffffffff160217905550837fd6b72484446ca5f75d8b80eea6d2838d4b7c6704c6f9ec04a0c04874eb0f9e3d84846040516109b992919091825263ffffffff16602082015260400190565b5f61120885612299565b90505f6112158686611c5b565b90505f808354600160a01b900460ff166002811115611236576112366125ca565b1461125657825461125190600160a01b900460ff16856122ce565b611258565b335b5f8881526004602090815260408083208a845282528083208484529091529020549091501515806112ba57505f87815260046020908152604080832089845282528083208a845260058352818420338552835281842054845290915290205415155b156112d857604051632de0270560e01b815260040160405180910390fd5b600180835460ff1660048111156112f1576112f16125ca565b03611342576002830154600160401b90046001600160401b0316421061132a57604051631bb5f5b360e31b815260040160405180910390fd5b611335888389611ff8565b1561133d57505f5b6113a9565b6003835460ff16600481111561135a5761135a6125ca565b036113905761136988886103e6565b5f03611388576040516367309b4560e11b815260040160405180910390fd5b5060026113a9565b604051631bb5f5b360e31b815260040160405180910390fd5b5f8881526005602090815260408083203384529091529020541580156113d9575083546001600160a01b03163314155b1561140057335f908152600760209081526040822080546001810182559083529120018890555b5f88815260056020908152604080832033845282528083208590558a835260068252808320858452909152902054871115611451575f88815260066020908152604080832085845290915290208790555b5f8881526003602081815260408084208b855282528084208585528252808420815160808101835233815260018185018181529382018d905260608201899052825490810183559186529290942082519484020180546001600160a01b031981166001600160a01b03909616958617825591519294909384926001600160a81b03191690911790600160a01b9084908111156114ef576114ef6125ca565b02179055506040820151816001015560608201518160020155505082600101816003811061151f5761151f612bcc565b6008918282040191900660040281819054906101000a900463ffffffff1661154690612ba8565b825463ffffffff9182166101009390930a83810292021916179091555f8981526004602090815260408083208b8452825280832086845282529182902084821b909317909255805189815283159281019290925233918a917fd290fd00bef726ef0a2d42967e810635789dfe1603da55a12e8ff8bb78f86d77910160405180910390a35050505050505050565b5f6115dd84611fbc565b5f858152600260209081526040808320600185015463ffffffff16845290915290205490915060ff16600381600481111561161a5761161a6125ca565b1415801561163a57506004816004811115611637576116376125ca565b14155b15611658576040516361ee4f6b60e11b815260040160405180910390fd5b815463ffffffff60d81b1916600160d81b63ffffffff86160217825561168085838686611ca8565b5050505050565b5f5f5f6116948585611a8a565b815460ff60a01b1916600360a01b178255600283018054939650919450925064010000000090910463ffffffff169060046116ce83612ba8565b91906101000a81548163ffffffff021916908363ffffffff16021790555050336001600160a01b0316857fd2a6613e10c7b45c47662988e19acab8a0fdc7bb2a9b8ba167b11c2c0400b704868460405161173892919091825263ffffffff16602082015260400190565b60405180910390a35050505050565b5f6117528383611c5b565b90506002815460ff16600481111561176c5761176c6125ca565b1461178a57604051631bb5f5b360e31b815260040160405180910390fd5b6002810154600160801b90046001600160401b031643116117d5576002810154604051630a8d68c960e21b8152600160801b9091046001600160401b031660048201526024016108d2565b6002810154600160801b90046001600160401b0316405f819003611803576117fe848484611f46565b611843565b6040805160208101839052908101859052606081018490526118439085908590859060800160405160208183030381529060405280519060200120611e22565b50505050565b6060805f6118578888611c5b565b5f8981526003602090815260408083208b845282528083208a84529091528120805492935091871015611896578154611891908890612bf3565b611898565b5f5b9050858111156118a55750845b806001600160401b038111156118bd576118bd61287e565b60405190808252806020026020018201604052801561191757816020015b61190460408051608081019091525f808252602082019081526020015f81526020015f81525090565b8152602001906001900390816118db5790505b509450806001600160401b038111156119325761193261287e565b60405190808252806020026020018201604052801561195b578160200160208202803683370190505b5093505f5b81811015611a7c5782611973828a612be0565b8154811061198357611983612bcc565b5f9182526020918290206040805160808101909152600392830290910180546001600160a01b03811683529193909290840191600160a01b900460ff16908111156119d0576119d06125ca565b60038111156119e1576119e16125ca565b815260200160018201548152602001600282015481525050868281518110611a0b57611a0b612bcc565b60209081029190910101526003845460ff166004811115611a2e57611a2e6125ca565b03611a7457611a47848a611a42848c612be0565b612173565b858281518110611a5957611a59612bcc565b602002602001019063ffffffff16908163ffffffff16815250505b600101611960565b505050509550959350505050565b5f5f5f611a978585611c5b565b92506003835460ff166004811115611ab157611ab16125ca565b14611acf576040516361ee4f6b60e11b815260040160405180910390fd5b5f858152600560209081526040808320338452909152812054908115611b15575f8781526004602090815260408083208984528252808320858452909152902054611b17565b5f5b9050805f03611b395760405163dae3bbdf60e01b815260040160405180910390fd5b5f878152600360209081526040808320898452825280832084831c84529091529020611b66600183612e50565b63ffffffff1681548110611b7c57611b7c612bcc565b5f918252602090912060039091020180549094506001600160a01b03163314611bb85760405163dae3bbdf60e01b815260040160405180910390fd5b60018454600160a01b900460ff166003811115611bd757611bd76125ca565b14611bf557604051630bdb902160e41b815260040160405180910390fd5b611c0985602083901c611a42600185612e50565b60028601548654919450611c2c9163ffffffff9182169161010090910416612be0565b8363ffffffff161115611c5257604051638aba04c160e01b815260040160405180910390fd5b50509250925092565b5f828152600260209081526040808320848452909152812090815460ff166004811115611c8a57611c8a6125ca565b0361046d5760405163dd08e84b60e01b815260040160405180910390fd5b63ffffffff82161580611cc35750620186a063ffffffff8316115b15611ce157604051630fe33f7d60e11b815260040160405180910390fd5b42816001600160401b0316111580611d0d5750611d016283d60042612be0565b816001600160401b0316115b15611d2b5760405163384b9a2960e21b815260040160405180910390fd5b5f8481526002602052604081206001850180548391908290611d529063ffffffff16612ba8565b825461010092830a63ffffffff8181021990921692821690810292909217909355835260208084019490945260409283015f206002810180546fffffffffffffffff00000000000000001916600160401b6001600160401b038a1690810291909117909155815464ffffffffff191689851693840260ff191617600190811783558a01548551941684529483019190915281830193909352905191925086917f09677c225be024f1f0412b249d92b1a3589a44f586d20abe3836b4f0e434d9a79181900360600190a25050505050565b6002820180546001600160c01b0316600160c01b426001600160401b0316021790556003808301829055825460ff1916178255604080518481526020810183905285917f83070c0c5e17664ac8f0a05515f863b2cb2f4f0dc5ccae45e05983c0dfdd7001910160405180910390a25f84815260016020526040812080549091600160b81b90910463ffffffff169003611ebb5750611843565b60028301545f90611edc90600160401b90046001600160401b031642612bf3565b8254909150611f3e908790849063ffffffff600160d81b8204811691600160b81b900416611f0a8187612c1a565b611f15906001612be0565b611f1f9190612c2d565b600289015461083c9190600160401b90046001600160401b0316612be0565b505050505050565b611f51436002612be0565b60028201805467ffffffffffffffff60801b1916600160801b6001600160401b03938416810291909117918290556040805186815291909204909216602083015284917ff58e363b9f19920348d208be18243bfdcbcf632c3e46b5b3e6da4f57492f58049101610b75565b5f611fc682612299565b80549091506001600160a01b03163314611ff3576040516304a636d360e41b815260040160405180910390fd5b919050565b5f83815260066020908152604080832085845290915281205480158061201e5750828110155b1561202c575f9150506105a3565b5f858152600460208181526040808420858552825280842088855282528084205489855260028352818520868652835293209083901c91815460ff166004811115612079576120796125ca565b0361208d575060ff161592506105a3915050565b6003815460ff1660048111156120a5576120a56125ca565b141580612120575060015f898152600360209081526040808320888452825280832060ff8716845290915290206120dd600186612e50565b63ffffffff16815481106120f3576120f3612bcc565b5f918252602090912060039182020154600160a01b900460ff169081111561211d5761211d6125ca565b14155b15612131575f9450505050506105a3565b600281015481546121509163ffffffff90811691610100900416612be0565b6121608284611a42600188612e50565b63ffffffff161198975050505050505050565b5f8260ff166002036121bc57600184015482906121a09063ffffffff640100000000820481169116612e6c565b6121aa9190612e6c565b6121b5906001612e6c565b90506105a3565b60038401545f901561224f5761224a8560030154856040516020016121ee92919091825260ff16602082015260400190565b604051602081830303815290604052805190602001208463ffffffff16876001018760ff166003811061222357612223612bcc565b600891828204019190066004029054906101000a900463ffffffff1663ffffffff16610473565b612257565b8263ffffffff165b90508060ff85161561227357600186015463ffffffff16612275565b5f5b63ffffffff166122859190612be0565b612290906001612be0565b95945050505050565b5f81815260016020526040902080546001600160a01b0316611ff35760405163dd08e84b60e01b815260040160405180910390fd5b5f8260028111156122e1576122e16125ca565b60ff1682527f00000000000000000000000000000000000000000000000000000000000000006080830152604080513360601b6bffffffffffffffffffffffff19166020820152815160148183030181526034909101825260c08401528201515f0361236057604051632d5228b560e11b815260040160405180910390fd5b6040516318a3103b60e31b8152630a0100009063c51881d890612387908590600401612e88565b602060405180830381865afa9250505080156123c0575060408051601f3d908101601f191682019092526123bd91810190612f02565b60015b6123dd57604051632d5228b560e11b815260040160405180910390fd5b806123fb57604051632d5228b560e11b815260040160405180910390fd5b505060400151919050565b60408051610140810182525f808252602082015290810161242561245b565b81525f6020820181905260408201819052606082018190526080820181905260a0820181905260c0820181905260e09091015290565b60405180606001604052806003906020820280368337509192915050565b5f5f6040838503121561248a575f5ffd5b50508035926020909101359150565b5f5f5f606084860312156124ab575f5ffd5b505081359360208301359350604090920135919050565b5f602082840312156124d2575f5ffd5b81356001600160401b038111156124e7575f5ffd5b820161010081850312156105a3575f5ffd5b80356001600160a01b0381168114611ff3575f5ffd5b5f5f5f60608486031215612521575f5ffd5b61252a846124f9565b95602085013595506040909401359392505050565b602080825282518282018190525f918401906040840190835b81811015612576578351835260209384019390920191600101612558565b509095945050505050565b5f60208284031215612591575f5ffd5b5035919050565b5f5f5f606084860312156125aa575f5ffd5b83359250602084013591506125c1604085016124f9565b90509250925092565b634e487b7160e01b5f52602160045260245ffd5b600481106125ee576125ee6125ca565b9052565b5f60c0820190506126048284516125de565b60ff602084015116602083015263ffffffff604084015116604083015263ffffffff606084015116606083015260808301511515608083015260a0830151151560a083015292915050565b600381106125ee576125ee6125ca565b5f81518084528060208401602086015e5f602082860101526020601f19601f83011685010191505092915050565b602081526126a76020820183516001600160a01b03169052565b5f60208301516126ba604084018261264f565b50604083015160ff8116606084015250606083015160ff8116608084015250608083015163ffffffff811660a08401525060a083015163ffffffff811660c08401525060c083015163ffffffff811660e08401525060e083015161012061010084015261272b61014084018261265f565b9050610100840151601f1984830301610120850152612290828261265f565b600581106125ee576125ee6125ca565b805f5b600381101561184357815163ffffffff1684526020938401939091019060010161275d565b5f6101808201905061279582845161274a565b60208301516127ac602084018263ffffffff169052565b5060408301516127bf604084018261275a565b50606083015163ffffffff811660a084015250608083015163ffffffff811660c08401525060a08301516001600160401b03811660e08401525060c08301516001600160401b0381166101008401525060e08301516001600160401b03811661012084015250610100830151610140830152610120909201516101609091015290565b803563ffffffff81168114611ff3575f5ffd5b5f5f5f60608486031215612867575f5ffd5b83359250602084013591506125c160408501612842565b634e487b7160e01b5f52604160045260245ffd5b60405160e081016001600160401b03811182821017156128b4576128b461287e565b60405290565b803560ff81168114611ff3575f5ffd5b5f82601f8301126128d9575f5ffd5b81356001600160401b038111156128f2576128f261287e565b604051601f8201601f19908116603f011681016001600160401b03811182821017156129205761292061287e565b604052818152838201602001851015612937575f5ffd5b816020850160208301375f918101602001919091529392505050565b5f5f5f5f60808587031215612966575f5ffd5b84359350602085013592506040850135915060608501356001600160401b03811115612990575f5ffd5b850160e081880312156129a1575f5ffd5b6129a9612892565b6129b2826128ba565b815260208201356001600160401b038111156129cc575f5ffd5b6129d8898285016128ca565b602083015250604082810135908201526129f460608301612842565b606082015260808281013590820152612a0f60a08301612842565b60a082015260c08201356001600160401b03811115612a2c575f5ffd5b612a38898285016128ca565b60c08301525094979396509194505050565b80356001600160401b0381168114611ff3575f5ffd5b5f5f5f60608486031215612a72575f5ffd5b83359250612a8260208501612842565b91506125c160408501612a4a565b5f5f5f5f5f60a08688031215612aa4575f5ffd5b505083359560208501359550604085013594606081013594506080013592509050565b5f8151808452602084019350602083015f5b82811015612afd57815163ffffffff16865260209586019590910190600101612ad9565b5093949350505050565b604080825283519082018190525f9060208501906060840190835b81811015612b7657835180516001600160a01b0316845260208082015190612b4c908601826125de565b50604081810151908501526060908101519084015260209390930192608090920191600101612b22565b50508381036020850152612b8a8186612ac7565b9695505050505050565b634e487b7160e01b5f52601160045260245ffd5b5f63ffffffff821663ffffffff8103612bc357612bc3612b94565b60010192915050565b634e487b7160e01b5f52603260045260245ffd5b8082018082111561046d5761046d612b94565b8181038181111561046d5761046d612b94565b634e487b7160e01b5f52601260045260245ffd5b5f82612c2857612c28612c06565b500490565b808202811582820484141761046d5761046d612b94565b5f60018201612c5557612c55612b94565b5060010190565b5f82612c6a57612c6a612c06565b500690565b5f5f8335601e19843603018112612c84575f5ffd5b8301803591506001600160401b03821115612c9d575f5ffd5b602001915036819003821315612cb1575f5ffd5b9250929050565b5f60208284031215612cc8575f5ffd5b6105a382612842565b5f60208284031215612ce1575f5ffd5b8135600381106105a3575f5ffd5b5f60208284031215612cff575f5ffd5b6105a3826128ba565b600181811c90821680612d1c57607f821691505b60208210810361084157634e487b7160e01b5f52602260045260245ffd5b601f82111561091657805f5260205f20601f840160051c81016020851015612d5f5750805b601f840160051c820191505b81811015611680575f8155600101612d6b565b6001600160401b03831115612d9557612d9561287e565b612da983612da38354612d08565b83612d3a565b5f601f841160018114612dda575f8515612dc35750838201355b5f19600387901b1c1916600186901b178355611680565b5f83815260208120601f198716915b82811015612e095786850135825560209485019460019092019101612de9565b5086821015612e25575f1960f88860031b161c19848701351681555b505060018560011b0183555050505050565b5f60208284031215612e47575f5ffd5b6105a382612a4a565b63ffffffff828116828216039081111561046d5761046d612b94565b63ffffffff818116838216019081111561046d5761046d612b94565b6020815260ff82511660208201525f602083015160e06040840152612eb161010084018261265f565b90506040840151606084015263ffffffff6060850151166080840152608084015160a084015263ffffffff60a08501511660c084015260c0840151601f198483030160e0850152612290828261265f565b5f60208284031215612f12575f5ffd5b815180151581146105a3575f5ffdfea2646970667358221220c49bb371a4cf14e0cbd061b9d20f94d365d4287b6ff20f251a42bf8c41188e9164736f6c634300081c0033"
+}
