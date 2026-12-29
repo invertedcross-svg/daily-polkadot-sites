@@ -40,15 +40,15 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 @media (max-width: 899.9px) { .page:not(:has(.edit)) .sea:has(> .in > .say) { padding-bottom: calc(var(--surf) + 5.5rem); } }
 
 /* ---- the sentence */
-.say { font: 300 var(--say)/1.13 var(--display); letter-spacing: -.015em; margin: .5rem 0 0; overflow-wrap: anywhere; }
+.say { font: 300 min(var(--say), 15vw)/1.17 var(--display); letter-spacing: -.015em; margin: .5rem 0 0; overflow-wrap: anywhere; }
 .say [data-content] { font-weight: 400; }
 .live { display: inline; background: linear-gradient(var(--live), var(--live)) 0 calc(100% - .06em) / 100% .11em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0 .08em; margin-bottom: -.08em; }
 .live[aria-expanded="true"] { background-size: 100% .28em; background-position: 0 100%; }
 .live.blank { font-weight: 300; }
-.sea { container-type: inline-size; }
+.sea, .sand { container-type: inline-size; }
 @container (min-width: 17em) { .tied { white-space: nowrap; } }
 .big { font: 300 var(--big)/.95 var(--display); letter-spacing: -.035em; margin: 1.5rem 0 0 -.04em; }
-.line { font: 300 var(--say)/1.13 var(--display); letter-spacing: -.015em; margin-top: .25rem; }
+.line { font: 300 min(var(--say), 15vw)/1.13 var(--display); letter-spacing: -.015em; margin-top: .25rem; }
 .line [data-content] { font-weight: 400; }
 .note, .status { margin-top: 1rem; max-width: 34em; overflow-wrap: anywhere; }
 .note q { font-size: var(--name); line-height: 1.25; }
@@ -91,7 +91,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .chip[aria-pressed="true"], .day[aria-pressed="true"] { background: var(--ink); color: var(--foam); }
 .chip:disabled, .day:disabled { border-style: dashed; border-color: #6d6a5b; color: #54564c; font-weight: 400; cursor: default; }
 .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem; }
-.day { display: grid; place-items: center; align-content: center; min-height: 2.875rem; font-weight: 700; line-height: 1.15; }
+.day { font-size: min(1em, 4.5vw); display: grid; place-items: center; align-content: center; min-height: 2.875rem; font-weight: 700; line-height: 1.15; }
 .day small { font-size: inherit; font-weight: 400; }
 .sand .go { width: calc(100% - 2 * var(--edge)); margin-inline: var(--edge); max-width: 31rem; }
 .sand .go:disabled { color: var(--ink); }
@@ -108,6 +108,13 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .mark .loan .end { text-align: right; }
 .mark .loan .hot { font-weight: 700; }
 
+/* Text set much larger than usual: one thing under another. */
+@container (max-width: 15em) {
+  .loan { grid-template-columns: minmax(0, 1fr); }
+  .loan .end, .mark .loan .end, .mark span { text-align: left; }
+  .mark { flex-direction: column; justify-content: start; gap: 0; }
+}
+
 /* ---- the review */
 .sheet { width: min(100%, 32rem); max-height: 92svh; margin: auto auto 0; padding: 1.75rem var(--edge) calc(1.25rem + env(safe-area-inset-bottom)); border: 0; border-radius: var(--round) var(--round) 0 0; background: var(--foam); color: var(--ink); overflow: auto; }
 .sheet::backdrop { background: rgb(7 66 75 / .72); }
@@ -123,7 +130,8 @@ main:focus-visible, h2:focus-visible { outline: 0; }
   .page { grid-template: 1fr / minmax(0, 1fr) minmax(28rem, 38vw); }
   .sea { background: linear-gradient(90deg, var(--deep), #0b6a70 75%, #3fb3a6) var(--deep); padding: 2rem 7rem 2rem var(--edge); min-height: 100svh; display: grid; grid-template-rows: auto 1fr; }
   .sea > .in { align-self: center; padding-bottom: 4rem; }
-  .say, .line { max-width: 46rem; line-height: 1.08; }
+  .say, .line { max-width: 46rem; }
+  .line { line-height: 1.08; }
   .say { margin-top: 1.5rem; }
   .go { width: auto; min-width: 21rem; display: inline-grid; margin-top: 2rem; }
   .sea .go + .quiet { margin-left: 1.5rem; }
