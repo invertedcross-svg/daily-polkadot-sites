@@ -231,7 +231,7 @@ contract OneEachTest is Test {
         OneEach.Offer memory f = _offer(5, OneEach.Who.Scanned, 0);
         vm.prank(GIVER);
         uint256 id = o.give(f);
-        vm.mockCall(PERSONHOOD, "", abi.encode(false));
+        vm.mockCall(PERSONHOOD, bytes(""), abi.encode(false));
         _allow(1, "ana", _who(1)); // vouched for, not scanned
         vm.prank(_who(1));
         vm.expectRevert(OneEach.NotAPerson.selector);
@@ -246,7 +246,7 @@ contract OneEachTest is Test {
         vm.prank(_who(1));
         o.join(id, 1, 0, _proof("ana"));
         vm.clearMockedCalls();
-        vm.mockCallRevert(PERSONHOOD, "", "down");
+        vm.mockCallRevert(PERSONHOOD, bytes(""), bytes("down"));
         vm.prank(_who(3));
         vm.expectRevert(OneEach.NotAPerson.selector);
         o.join(id, 1, 0, _proof("bo"));
