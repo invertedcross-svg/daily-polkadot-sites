@@ -60,7 +60,7 @@ export function spread(n: number, some: number): Set<number> {
 /** People in staggered rows, so nobody stands behind anybody: those who get one hold it, the others are plain. */
 export function crowd(n: number, miss: number, holds: Look | null): Lay {
   return (w, h) => {
-    const step = 0.98, deep = 0.62, tall = 1.75;
+    const step = 0.98, deep = 0.78, tall = 1.75;
     const fit = (rows: number) => { const cols = Math.ceil(n / rows + (rows > 1 ? 0.5 : 0)); return { rows, cols, scale: Math.min(w / ((cols - 1) * step + 1.05), h / ((rows - 1) * deep + tall), 92) }; };
     const { rows, cols, scale } = Array.from({ length: Math.min(6, Math.max(1, n)) }, (_, i) => fit(i + 1)).reduce((a, b) => (b.scale > a.scale ? b : a));
     const without = spread(n, miss), actors: Actor[] = [];

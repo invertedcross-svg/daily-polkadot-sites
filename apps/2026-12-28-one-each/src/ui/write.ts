@@ -64,7 +64,7 @@ export class Writer {
       a: [
         el("div", { class: "count" }, say("Give away"), this.step(-by, "fewer", "−"), el("input", { class: "big", id: "count", "data-key": "count", "data-content": true, inputmode: "numeric", "aria-label": "How many", style: `width:${0.6 * String(o.count).length}em`, maxlength: 6, value: String(o.count), onchange: (e) => { const n = Math.round(Number((e.target as HTMLInputElement).value)); this.set({ count: n >= 1 && n <= MOST ? n : o.count }); } }), this.step(by, "more", "+"),
           el("span", { class: "say" }, this.live("what", "What", o.what || "things", !o.what))),
-        el("p", { class: "how" }, this.live("when", "When the draw is", brief(o, now)), this.byCode ? ", " : " at ", this.live("where", "Where", this.byCode ? "sent as a code" : o.place || "somewhere", !this.byCode && !o.place, !this.byCode), ", ", this.live("who", "Who", WHO_WORDS[o.who].short, false, false), "."),
+        el("div", { class: "how" }, this.live("when", "When the draw is", brief(o, now)), this.live("where", "Where", this.byCode ? "sent as a code" : o.place || "somewhere", !this.byCode && !o.place, !this.byCode), this.live("who", "Who", WHO_WORDS[o.who].short, false, false)),
         world("crowd"),
         el("p", { class: "say foot" }, said(String(want)), " want one? A draw picks ", said(String(o.count)), "."),
       ],
