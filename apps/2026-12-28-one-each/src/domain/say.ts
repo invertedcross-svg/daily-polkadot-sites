@@ -8,6 +8,9 @@ export function tidy(s: string, max: number): string {
   const t = [...s.replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, " ").replace(/\s+/g, " ").trimStart()].slice(0, max).join("");
   return new TextEncoder().encode(t).length <= max ? t : tidy([...t].slice(0, -1).join(""), max);
 }
+const SHAPES: readonly RegExp[] = [/loa(f|ves)|bread|bun|roll|cake|pastr/, /ticket|seat|place|pass\b|passes|spot|voucher/, /key|code|invite/, /(?!)/, /jar|jam|honey|candle|soup/, /plant|seed|herb|tree|flower|bulb|cutting/, /book|zine|comic|guide|cop(y|ies)|print/, /ball|toy/];
+/** Which of the shapes fits the words: a loaf for loaves, a plant for seedlings, and a box for anything else. */
+export const shapeFor = (what: string): number => { const i = SHAPES.findIndex((r) => r.test(what.toLowerCase())); return i < 0 ? 3 : i; };
 export const REPEATS = [0, DAY, WEEK, 2 * WEEK] as const;
 export const every = (s: number): string => (s === 0 ? "once" : s === DAY ? "every day" : s === WEEK ? "every week" : s === 2 * WEEK ? "every 2 weeks" : `every ${Math.round(s / 3600)} hours`);
 /** When the next one is, for whoever missed out: "next week", "tomorrow", "next time". */

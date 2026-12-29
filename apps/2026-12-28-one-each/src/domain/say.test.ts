@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import fc from "fast-check";
-import { crowdOf, every, nextTime, tidy } from "./say.ts";
+import { crowdOf, every, nextTime, tidy, shapeFor } from "./say.ts";
 
 test("what people type keeps its characters whole and fits the contract", () => {
   fc.assert(fc.property(fc.string({ unit: "grapheme", maxLength: 90 }), (s) => {
@@ -23,4 +23,7 @@ test("the rhythm is said the way people say it", () => {
   assert.equal(every(7 * 86400), "every week");
   assert.equal(nextTime(86400), "tomorrow");
   assert.equal(nextTime(0), "next time");
+});
+test("what is given picks its own shape until someone picks another", () => {
+  for (const [what, shape] of [["loaves", 0], ["Friday tickets", 1], ["beta keys", 2], ["old bikes", 3], ["jars of honey", 4], ["tomato seedlings", 5], ["signed copies", 6], ["", 3]] as const) assert.equal(shapeFor(what), shape, what);
 });

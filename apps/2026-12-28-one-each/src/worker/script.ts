@@ -5,7 +5,7 @@ import type { Failure } from "../chain/errors.ts";
 import { againCall, collectCall, drawCall, giveCall, joinCall, moreCall, passCall, readAll, sealCall, type Proof, type Seen } from "../chain/gives.ts";
 import type { Contract, Hex } from "../chain/ports.ts";
 import { WEEK, DAY, left, people, turnOf, winners, type Giveaway, type Mine, type Offer, type Round } from "../domain/give.ts";
-import { many, nextTime, rhythm, tidy } from "../domain/say.ts";
+import { many, nextTime, rhythm, shapeFor, tidy } from "../domain/say.ts";
 import { clock, inline, setDay } from "../domain/when.ts";
 import { APP_URL, LABEL, WEB_URL } from "../site.ts";
 import { giveHash } from "../domain/link.ts";
@@ -82,7 +82,7 @@ export function readOffer(text: string, now: number): Offer | null {
   const [head, ...rest] = text.split(",").map((s) => s.trim());
   const m = /^(?:give\s+)?(\d{1,6})\s+(.+)$/i.exec(head ?? "");
   if (!m || Number(m[1]) < 1) return null;
-  const o: Offer = { from: "", what: tidy(m[2]!, 60), place: "", count: Number(m[1]), who: "person", closesAt: 0, every: 0, shape: 3, color: 0 };
+  const o: Offer = { from: "", what: tidy(m[2]!, 60), place: "", count: Number(m[1]), who: "person", closesAt: 0, every: 0, shape: shapeFor(m[2]!), color: 0 };
   let [day, hour] = [-1, 10];
   for (const part of rest) {
     const low = part.toLowerCase();

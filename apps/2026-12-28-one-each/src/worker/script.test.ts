@@ -28,7 +28,7 @@ function town() {
 
 test("one line sets up a giveaway, whatever is given", () => {
   const now = at(2027, 1, 1, 9); // a Friday
-  assert.deepEqual(readOffer("12 loaves, side door, Saturday 10 am, every week", now), { from: "", what: "loaves", place: "side door", count: 12, who: "person", closesAt: at(2027, 1, 2, 10), every: WEEK, shape: 3, color: 0 });
+  assert.deepEqual(readOffer("12 loaves, side door, Saturday 10 am, every week", now), { from: "", what: "loaves", place: "side door", count: 12, who: "person", closesAt: at(2027, 1, 2, 10), every: WEEK, shape: 0, color: 0 });
   assert.deepEqual(readOffer("give 1 old piano, 4 Mill Lane, ground floor, friday 8 am, anyone", now), { from: "", what: "old piano", place: "4 Mill Lane, ground floor", count: 1, who: "account", closesAt: at(2027, 1, 8, 8), every: 0, shape: 3, color: 0 });
   assert.equal(readOffer("50 beta keys, from Small Hours", now)!.closesAt, at(2027, 1, 2, 10));
   assert.equal(readOffer("50 beta keys, from Small Hours", now)!.from, "Small Hours");

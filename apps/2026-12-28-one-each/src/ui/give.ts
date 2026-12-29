@@ -58,7 +58,7 @@ export class GivePage {
         b: [more ?? el("div", { class: "over" }, world("line"), r.size[0] > 0 ? say(said(String(r.size[0])), r.size[0] === 1 ? " who missed out goes first." : " who missed out go first.") : say("Missed out? First ", said(nextTime(g.every)), "."))],
         bar: [due ? go("Draw now", draw) : link, status(this.set)],
         c: [el("div", {}, add, swap, stop)],
-        worlds: { crowd: n ? crowd(pic.people, share(pic.people, r.size[0], n), null) : tray(r.count, look), line: queue(r.size[0], r.size[1], look, r.count) },
+        worlds: { crowd: n ? crowd(pic.people, share(pic.people, r.size[0], n), null) : tray(r.count, look), line: r.size[0] > 0 ? queue(r.size[0], r.size[1], look, r.count) : queue(2, 12, look, r.count) },
       };
     }
     if (r.phase === "sealed") {

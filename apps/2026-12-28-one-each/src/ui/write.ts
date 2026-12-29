@@ -4,7 +4,7 @@
 import { giveCall } from "../chain/gives.ts";
 import { DEALS, EXAMPLES, type Example } from "../demo/sample.ts";
 import { DAY, LONGEST, MOST, FROM_MAX, PLACE_MAX, WEEK, WHAT_MAX, type Offer, type Who } from "../domain/give.ts";
-import { REPEATS, crowdOf, every, many, nextTime, rhythm, tidy } from "../domain/say.ts";
+import { REPEATS, crowdOf, every, many, nextTime, rhythm, shapeFor, tidy } from "../domain/say.ts";
 import { clock, daysTo, hourOf, monthDay, setDay, weekday } from "../domain/when.ts";
 import { el, said, type Kid } from "./el.ts";
 import { alone, cap, chip, crowd, go, note, queue, quiet, say, single, world, type Ctx, type Shown } from "./parts.ts";
@@ -31,6 +31,8 @@ export class Writer {
   private page = 0;
   /** Sent as a code, instead of handed over somewhere. */
   private byCode = false;
+  /** Whether a shape was picked by hand. */
+  private shaped = false;
   private example: Example | null = null;
   private c: Ctx;
 
@@ -39,11 +41,11 @@ export class Writer {
   start(example: Example | null, now: number): void {
     [this.example, this.open, this.page] = [example, null, 0];
     const d = example ? DEALS[example] : null;
-    this.byCode = d?.place === "";
+    [this.byCode, this.shaped] = [d?.place === "", false];
     this.o = d ? { ...d, closesAt: coming(d.closesAt, now) } : { from: this.o.from, what: "", place: "", count: 12, who: "person", closesAt: setDay(now, 1, 10), every: 0, shape: 3, color: 0 };
   }
   private set(o: Partial<Offer>) { this.o = { ...this.o, ...o }; this.c.draw(); }
-  private tap(k: Key) { this.open = this.open === k ? null : k; this.page = 0; this.c.draw(); document.getElementById("edit")?.focus(); }
+  private tap(k: Key) { this.open = this.open === k ? null : k; this.page = 0; this.c.draw(); const box = document.getElementById("edit"); box?.focus(); if (box instanceof HTMLInputElement) box.select(); }
   private shut = (e?: Event) => { e?.preventDefault(); const k = this.open; this.open = null; this.c.draw(); document.querySelector<HTMLElement>(`[data-key="live-${k}"]`)?.focus({ preventScroll: true }); };
 
   private live(k: Key, label: string, text: string, blank = false, data = true): HTMLElement {
@@ -103,8 +105,8 @@ export class Writer {
       el("label", { for: "edit" }, label),
       el("div", { class: "field" }, el("input", { id: "edit", "data-key": "edit", autocomplete: "off", maxlength: max, placeholder: hint, value, oninput: (e) => on((e.target as HTMLInputElement).value) }), el("button", { type: "submit", class: "chip ok", "data-key": "ok" }, "OK")), more);
     switch (this.open) {
-      case "what": return field("What are you giving?", o.what, WHAT_MAX, "loaves, seats, bikes", (v) => this.set({ what: tidy(v, WHAT_MAX) }), [
-        el("div", { class: "things", role: "group", "aria-label": "Its shape" }, THINGS.map((t, i) => el("button", { type: "button", class: "thing", "data-content": true, "data-key": `shape${i}`, "data-world": `thing${i}`, "aria-pressed": o.shape === i ? "true" : "false", onclick: () => this.set({ shape: i }) }, t.name))),
+      case "what": return field("What are you giving?", o.what, WHAT_MAX, "loaves, seats, bikes", (v) => { const what = tidy(v, WHAT_MAX); this.set({ what, ...(this.shaped ? {} : { shape: shapeFor(what) }) }); }, [
+        el("div", { class: "things", role: "group", "aria-label": "Its shape" }, THINGS.map((t, i) => el("button", { type: "button", class: "thing", "data-content": true, "data-key": `shape${i}`, "data-world": `thing${i}`, "aria-pressed": o.shape === i ? "true" : "false", onclick: () => { this.shaped = true; this.set({ shape: i }); } }, t.name))),
         el("div", { class: "dots", role: "group", "aria-label": "Its color" }, COLORS.map((hex, i) => el("button", { type: "button", class: "dot", "data-key": `color${i}`, style: `background:${hex}`, "aria-label": `Color ${i + 1}`, "aria-pressed": o.color === i ? "true" : "false", onclick: () => this.set({ color: i }) }))),
       ]);
       case "from": return field("Who’s it from?", o.from, FROM_MAX, "Corner Bakery", (v) => this.set({ from: tidy(v, FROM_MAX) }), note("People see this on the link."));
