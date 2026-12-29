@@ -273,3 +273,68 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `recipe/1-pitch.md`, `recipe/ref/known-facts.md`
 - Change: a product with `bulletin` in its stack says in PRODUCT.md who stores the files again, when, and what a person sees before they go. Three product reviews asked for it. `known-facts.md` now says how to read the day (done).
 - Kind: stage
+
+## 2026-12-29 Comes Back: who holds the money
+- File: `recipe/3-first-screen.md`
+- Change: add to the self-check: "When money is locked, the first screen says who holds it."
+- Kind: stage
+
+## 2026-12-29 Comes Back: a deadline without a meaning
+- File: `recipe/4-build.md`
+- Change: next to every time on a screen, say what can no longer be done after it.
+- Kind: stage
+
+## 2026-12-29 Comes Back: "why?" in the chat
+- File: `recipe/4-build.md`, the template's `transcript.ts`
+- Change: the played chat always holds one "why?" and one "what is this?" from each person, and the answers name the thing asked about.
+- Kind: script
+
+## 2026-12-29 Comes Back: the chat had no beginning
+- File: `recipe/1-pitch.md`
+- Change: under `app`, PRODUCT.md lists which of start, join, act and end the chat can do. A missing one needs a reason.
+- Kind: stage
+
+## 2026-12-29 Comes Back: the big moment over too soon
+- File: `tools/quality/check.mjs`
+- Change: for a `motion` state, report when more than 80% of the changed pixels have changed within the first 400 ms, or while a dialog is still open.
+- Kind: script
+
+## 2026-12-29 Comes Back: one fact three times
+- File: `tools/quality/copy.mjs`
+- Change: report a day, a time or a sum that stands more than twice on one phone screen, data included.
+- Kind: script
+
+## 2026-12-29 Comes Back: short of test coins again
+- File: `.github/workflows/deploy.yml`
+- Change: the same as Going Dutch's entry of 2026-12-25: read the signer's balance first and top it up. It has now stopped two builds.
+- Kind: script
+
+## 2026-12-28 One Each: one color, two meanings
+- File: `recipe/2-direction.md`
+- Change: `direction.json` names what the accent means, once. A second use in the scene needs a color of its own.
+- Kind: stage
+
+## 2026-12-28 One Each: figures behind figures
+- File: `recipe/3-first-screen.md`
+- Change: for a scene with a count in it, the self-check counts the figures on the phone screenshot and compares it with the number on screen.
+- Kind: stage
+
+## 2026-12-28 One Each: an idea that passed and was not wanted
+- File: `recipe/1-pitch.md`
+- Change: before a drawing, name three businesses of different kinds and one person at home who would each use it this week. When one of the four needs a different product, pitch again.
+- Kind: stage
+
+## 2026-12-28 One Each: whose it is
+- File: `recipe/4-build.md`
+- Change: everything the maker of a thing can set is visible on the first screen as it will be seen, their name included.
+- Kind: stage
+
+## 2026-12-28 One Each: the app's words for its checks
+- File: `recipe/ref/known-facts.md`
+- Change: add plain words for the two personhood levels, tested on a reader: "one per person" for the first. The second has no good short name yet.
+- Kind: menu
+
+## 2026-12-28 One Each: a comma that counts as a screen element
+- File: `tools/quality/sameness.mjs`
+- Change: leave text of under 4 characters out of the first-screen order.
+- Kind: script
