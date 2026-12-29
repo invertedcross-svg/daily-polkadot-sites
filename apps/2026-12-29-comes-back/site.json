@@ -1,0 +1,12 @@
+{
+  "name": "comes-back-dec29.paseo",
+  "displayName": "Comes Back",
+  "description": "A deposit neither side holds. It goes back on the day, unless something's wrong and the borrower or a person you both know agrees.",
+  "category": "home",
+  "bar": {
+    "depth": ["multiparty", "crypto", "storage"],
+    "stack": ["contracts", "assets", "bulletin", "statements", "app"],
+    "capabilities": ["contract", "signer", "assets", "bulletin", "encryption", "statement-store", "chat", "notifications", "username", "host-storage"]
+  },
+  "originality": { "shape": "deposit", "nearest": ["sign-off-dec16", "nine-left-dec21", "who-has-it-dec11"] }
+}

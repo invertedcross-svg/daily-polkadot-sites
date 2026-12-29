@@ -1,0 +1,706 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "contract ICash",
+     "name": "cash_",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [],
+   "name": "AlreadyClaimed",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "AlreadyOver",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "BadDay",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    }
+   ],
+   "name": "LinkUsed",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NoAmount",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NoCash",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NoClaim",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NoLoan",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NotYours",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NothingOwed",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "offer",
+     "type": "uint256"
+    }
+   ],
+   "name": "OfferChanged",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "SamePerson",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "opensAt",
+     "type": "uint256"
+    }
+   ],
+   "name": "TooEarly",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "TooLate",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "TooMuch",
+   "type": "error"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "sum",
+     "type": "uint256"
+    }
+   ],
+   "name": "Answer",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "sum",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "note",
+     "type": "bytes32"
+    }
+   ],
+   "name": "Claim",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "lender",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "borrower",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "amount",
+     "type": "uint256"
+    }
+   ],
+   "name": "Locked",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "paid",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "returned",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "address",
+     "name": "by",
+     "type": "address"
+    }
+   ],
+   "name": "Settled",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "who",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "amount",
+     "type": "uint256"
+    }
+   ],
+   "name": "Withdrawn",
+   "type": "event"
+  },
+  {
+   "inputs": [],
+   "name": "ANSWER",
+   "outputs": [
+    {
+     "internalType": "uint64",
+     "name": "",
+     "type": "uint64"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "LONGEST",
+   "outputs": [
+    {
+     "internalType": "uint64",
+     "name": "",
+     "type": "uint64"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "SETTLE",
+   "outputs": [
+    {
+     "internalType": "uint64",
+     "name": "",
+     "type": "uint64"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint128",
+     "name": "offer",
+     "type": "uint128"
+    }
+   ],
+   "name": "accept",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint128",
+     "name": "sum",
+     "type": "uint128"
+    }
+   ],
+   "name": "answer",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    }
+   ],
+   "name": "back",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "cash",
+   "outputs": [
+    {
+     "internalType": "contract ICash",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint128",
+     "name": "sum",
+     "type": "uint128"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "note",
+     "type": "bytes32"
+    }
+   ],
+   "name": "claim",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "count",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint128",
+     "name": "sum",
+     "type": "uint128"
+    }
+   ],
+   "name": "decide",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    }
+   ],
+   "name": "fine",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "who",
+     "type": "address"
+    }
+   ],
+   "name": "howMany",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    }
+   ],
+   "name": "loan",
+   "outputs": [
+    {
+     "components": [
+      {
+       "internalType": "address",
+       "name": "borrower",
+       "type": "address"
+      },
+      {
+       "internalType": "uint64",
+       "name": "backAt",
+       "type": "uint64"
+      },
+      {
+       "internalType": "enum ComesBack.State",
+       "name": "state",
+       "type": "uint8"
+      },
+      {
+       "internalType": "bool",
+       "name": "answered",
+       "type": "bool"
+      },
+      {
+       "internalType": "address",
+       "name": "lender",
+       "type": "address"
+      },
+      {
+       "internalType": "uint64",
+       "name": "claimedAt",
+       "type": "uint64"
+      },
+      {
+       "internalType": "address",
+       "name": "decider",
+       "type": "address"
+      },
+      {
+       "internalType": "uint64",
+       "name": "lockedAt",
+       "type": "uint64"
+      },
+      {
+       "internalType": "uint128",
+       "name": "amount",
+       "type": "uint128"
+      },
+      {
+       "internalType": "uint128",
+       "name": "claim",
+       "type": "uint128"
+      },
+      {
+       "internalType": "uint128",
+       "name": "offer",
+       "type": "uint128"
+      },
+      {
+       "internalType": "uint128",
+       "name": "paid",
+       "type": "uint128"
+      },
+      {
+       "internalType": "bytes32",
+       "name": "terms",
+       "type": "bytes32"
+      },
+      {
+       "internalType": "bytes32",
+       "name": "note",
+       "type": "bytes32"
+      }
+     ],
+     "internalType": "struct ComesBack.Loan",
+     "name": "",
+     "type": "tuple"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "who",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "skip",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "most",
+     "type": "uint256"
+    }
+   ],
+   "name": "loansOf",
+   "outputs": [
+    {
+     "internalType": "uint256[]",
+     "name": "ids",
+     "type": "uint256[]"
+    },
+    {
+     "components": [
+      {
+       "internalType": "address",
+       "name": "borrower",
+       "type": "address"
+      },
+      {
+       "internalType": "uint64",
+       "name": "backAt",
+       "type": "uint64"
+      },
+      {
+       "internalType": "enum ComesBack.State",
+       "name": "state",
+       "type": "uint8"
+      },
+      {
+       "internalType": "bool",
+       "name": "answered",
+       "type": "bool"
+      },
+      {
+       "internalType": "address",
+       "name": "lender",
+       "type": "address"
+      },
+      {
+       "internalType": "uint64",
+       "name": "claimedAt",
+       "type": "uint64"
+      },
+      {
+       "internalType": "address",
+       "name": "decider",
+       "type": "address"
+      },
+      {
+       "internalType": "uint64",
+       "name": "lockedAt",
+       "type": "uint64"
+      },
+      {
+       "internalType": "uint128",
+       "name": "amount",
+       "type": "uint128"
+      },
+      {
+       "internalType": "uint128",
+       "name": "claim",
+       "type": "uint128"
+      },
+      {
+       "internalType": "uint128",
+       "name": "offer",
+       "type": "uint128"
+      },
+      {
+       "internalType": "uint128",
+       "name": "paid",
+       "type": "uint128"
+      },
+      {
+       "internalType": "bytes32",
+       "name": "terms",
+       "type": "bytes32"
+      },
+      {
+       "internalType": "bytes32",
+       "name": "note",
+       "type": "bytes32"
+      }
+     ],
+     "internalType": "struct ComesBack.Loan[]",
+     "name": "list",
+     "type": "tuple[]"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "lender",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "decider",
+     "type": "address"
+    },
+    {
+     "internalType": "uint128",
+     "name": "amount",
+     "type": "uint128"
+    },
+    {
+     "internalType": "uint64",
+     "name": "backAt",
+     "type": "uint64"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "terms",
+     "type": "bytes32"
+    }
+   ],
+   "name": "lock",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "id",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "name": "owed",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "",
+     "type": "bytes32"
+    }
+   ],
+   "name": "used",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "withdraw",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  }
+ ]
+}

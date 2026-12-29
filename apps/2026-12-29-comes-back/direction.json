@@ -1,0 +1,43 @@
+{
+  "seed": "2026-12-29-comes-back",
+  "axes": {"layout":"A27","layout_group":"language","language":"B19","language_kind":"M","medium":"shader","ground":"scene","type":"light","explain":"E1","motion":"continuous","density":"dense","hue":"300-330"},
+  "vetoed": [],
+  "fact": "The money leaves the borrower only if they agree or the person both picked says so, and silence sends it back.",
+  "fuse": {
+    "on_screen": "The sea is the deposit: it stands off the shore while it is held, and its edge creeps up the sand to the line marked with the day the money is due home.",
+    "first_thumb": "Tapping an underlined word changes it where it stands. A later day pushes its tide line further down the sand."
+  },
+  "reference": {
+    "name": "The tide tables at both ends of the Lindisfarne causeway",
+    "url": "https://en.wikipedia.org/wiki/Lindisfarne",
+    "take": "Both sides of the crossing read the same posted time, and the water keeps it whoever is asleep. Lines left on wet sand mark where the tide will reach."
+  },
+  "schemes": "one",
+  "palette": [
+    { "name": "ground", "value": "#07424b", "job": "the sea, under the sentence" },
+    { "name": "sand", "value": "#efc6a4", "job": "the shore, where the days are marked" },
+    { "name": "ink", "value": "#10272b", "job": "words and tide lines on sand" },
+    { "name": "foam", "value": "#f3faf7", "job": "words on the sea, the edge of the water, sheets" },
+    { "name": "go", "value": "#a71da5", "job": "the button that acts" },
+    { "name": "live", "value": "#f5aef2", "job": "the line under a word that can be changed" }
+  ],
+  "fonts": [ { "family": "Rokkitt", "role": "display" }, { "family": "Overpass", "role": "text" } ],
+  "sizes": [17, 22, 38, 96],
+  "radius": [0, 32],
+  "motion": "The water breathes 6 px up and down the sand in 9 s and its edge sits where the clock says; when money goes home it runs up the whole beach in 1400 ms.",
+  "bans": [
+    "fintech blue with a padlock or shield",
+    "house keys photographed on a table",
+    "a painted route with stops",
+    "boxed fields in a form",
+    "a countdown clock"
+  ],
+  "voice": [
+    "All fine, send it back",
+    "Priya’s money is down. Neither of you can touch it.",
+    "That link is used. Ask Dan for a new one.",
+    "Lend something. Tap a word to change it.",
+    "$150 is home with Priya."
+  ],
+  "first_screen": "At 390 by 844: the sea fills the top 586 px and the sand the rest, one picture edge to edge. 'Comes Back' in Overpass 700 at 22 px from x 20, y 28 to 50. A row at y 68 to 92 reads 'Sample' and four words, Trailer underlined. The sentence runs from y 116 to 440 at 38 px in Rokkitt light with its five live words heavier and underlined in pale pink. A full-width button, 60 px high, from y 462 to 522, 'Get Priya’s link'. The surf breaks at y 560 to 590. Two tide lines curve across the sand at y 660 and 760: under the first 'Friday' at the left and 'Neither of you can touch it' at the right, under the thicker second 'Sunday, 6 pm' and '$150 back to Priya'."
+}

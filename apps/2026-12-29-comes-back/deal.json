@@ -1,0 +1,120 @@
+{
+ "seed": "2026-12-29-comes-back",
+ "ledger_length": 22,
+ "layouts": [
+  "A01",
+  "A05",
+  "A07",
+  "A10",
+  "A11",
+  "A19",
+  "A20",
+  "A21",
+  "A23",
+  "A25",
+  "A26",
+  "A27",
+  "A31"
+ ],
+ "languages": [
+  "B01",
+  "B02",
+  "B04",
+  "B10",
+  "B11",
+  "B14",
+  "B15",
+  "B16",
+  "B17",
+  "B18",
+  "B19",
+  "B22",
+  "B23",
+  "B25",
+  "B28"
+ ],
+ "slack": 1,
+ "directions": [
+  {
+   "layout": "A27",
+   "layout_group": "language",
+   "language": "B19",
+   "language_kind": "M",
+   "medium": "shader",
+   "ground": "scene",
+   "type": "light",
+   "explain": "E1",
+   "motion": "continuous",
+   "density": "dense",
+   "hue": "300-330",
+   "fonts": {
+    "display": [
+     "Drafting Mono",
+     "Melodrama",
+     "Rokkitt",
+     "Italiana"
+    ],
+    "text": [
+     "Atkinson Hyperlegible Next",
+     "Overpass",
+     "Amulya",
+     "Ronzino"
+    ]
+   }
+  },
+  {
+   "layout": "A25",
+   "layout_group": "sequence",
+   "language": "B17",
+   "language_kind": "M",
+   "medium": "svg",
+   "ground": "midtone",
+   "type": "geometric",
+   "explain": "E4",
+   "motion": "spring",
+   "density": "sparse",
+   "hue": "120-150",
+   "fonts": {
+    "display": [
+     "Geologica",
+     "Chillax",
+     "Poiret One",
+     "Red Hat Display"
+    ],
+    "text": [
+     "Baskervville",
+     "Faculty Glyphic",
+     "Ronzino",
+     "Libertinus Serif"
+    ]
+   }
+  },
+  {
+   "layout": "A11",
+   "layout_group": "board",
+   "language": "B02",
+   "language_kind": "T",
+   "medium": "dom",
+   "ground": "saturated",
+   "type": "grotesque",
+   "explain": "E2",
+   "motion": "mechanical",
+   "density": "medium",
+   "hue": "120-150",
+   "fonts": {
+    "display": [
+     "Special Gothic",
+     "Overpass",
+     "System sans",
+     "Apfel Grotezk"
+    ],
+    "text": [
+     "Vollkorn",
+     "Synonym",
+     "Libertinus Serif",
+     "Atkinson Hyperlegible Next"
+    ]
+   }
+  }
+ ]
+}
