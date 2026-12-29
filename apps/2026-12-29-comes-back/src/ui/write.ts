@@ -66,7 +66,7 @@ export class Writer {
   private bits(now: number): Bit[] {
     const { t } = this;
     const who = t.to || "they", j = t.judge;
-    return ["You lend ", { key: "thing", label: "What", text: t.thing || "something", empty: !t.thing }, " to ", { key: "to", label: "To whom", text: t.to || "someone", empty: !t.to }, ". The ", { key: "sum", label: "How much", text: money(t.amount) },
+    return ["You lend ", { key: "thing", label: "What", text: t.thing || "something", empty: !t.thing }, " to ", { key: "to", label: "To whom", text: t.to || "someone", empty: !t.to }, ", and the ", { key: "sum", label: "How much", text: money(t.amount) },
       " deposit returns ", { key: "day", label: "When", text: tied(inline(t.backAt, now)) }, ". Damage is paid if ",
       ...(j ? [[{ data: who }, " agrees"], " or ", [{ key: "judge", label: "Who decides if you can’t agree", text: j.name }, " decides."] as Bit[]] : [{ key: "judge", label: "Who agrees", text: t.to ? `${who} agrees` : "they agree" } as Bit, "."])];
   }
@@ -90,7 +90,7 @@ export class Writer {
     return {
       top: this.examples(),
       sea: [sentence(this.bits(now), this.open, this.tap), go(!t.thing ? "Name the thing" : !t.to ? "Name the borrower" : t.amount <= 0n ? "Pick a sum" : ["Get ", said(whose(t.to)), " link"], next)],
-      sand: this.open ? [this.editor(now)] : [marks(mark("Held", [said(money(t.amount)), ", by neither of you"]), mark(dayTime(t.backAt, now), [said(money(t.amount)), " is ", said(t.to ? whose(t.to) : "theirs"), t.judge ? " again" : " again, unless they agree to pay"], true))],
+      sand: this.open ? [this.editor(now)] : [marks(mark("Held", [said(money(t.amount)), ", by a contract"]), mark(dayTime(t.backAt, now), [said(money(t.amount)), " to ", said(t.to || "them"), t.judge ? "" : ", unless they agree to pay"], true))],
       gone: 0,
     };
   }

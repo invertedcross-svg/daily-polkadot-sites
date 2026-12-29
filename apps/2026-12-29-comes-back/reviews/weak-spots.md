@@ -9,7 +9,7 @@
 ## What it cannot promise
 
 - **Nothing moves by itself.** From the day on, one tap by anyone sends the money home, and only to the borrower. Until then it sits in the contract.
-- **Late is late.** A lender who asks after the day gets nothing, even for a thing that never came back. The page tells the lender the day before.
+- **Late is late.** A lender who asks after the day gets nothing, even for a thing that never came back. The chat tells the lender three hours before, and the page says it is the last chance.
 - **A silent decider.** Seven days after a claim, unsettled money is the borrower's. A borrower with a friend who stays quiet can wait it out.
 - **The test network can be reset**, and claim photos are kept for two weeks.
 
@@ -37,5 +37,5 @@ Three accounts, the sum, the day and how it ended.
 - "Loans" is missing for someone who has none. There is nothing to open.
 - The day stands in the sentence and again on the sand. The sentence can be changed, the sand shows the order of things.
 - "Your loans" is the button when nothing else is left to do, and "Loans" the link above it.
-- A broken or late link has bare sand. There is no day to show.
+- A broken link has bare sand. There is no day to show.
 - In a screenshot of a whole page the sheet ends where the window does. On a phone it is at the bottom.

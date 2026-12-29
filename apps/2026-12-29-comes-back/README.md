@@ -1,6 +1,6 @@
 # Comes Back
 
-<img src="public/hero/hero-start.png" alt="The first screen on a phone: a beach seen from straight above. On the water, in large letters, one sentence: You lend the trailer to Priya, and the $150 deposit returns Sunday, 6 pm. Damage is paid if Priya agrees or Sam decides. The five words that can change are underlined, and a purple button says Get Priya’s link. Below the foam, two lines across the sand mark when the money is locked and when it goes back." width="260"> <img src="public/hero/hero-held.png" alt="The day itself. On the water a big $150 goes back to Priya today, 6 pm, for the trailer, with the buttons Fine, send $150 back and Something’s wrong. The tide is almost at the last line on the sand." width="260"> <img src="public/hero/hero-home.png" alt="Water covers the whole screen: $150 is home with Priya. Two foam lines keep the history, put down on Friday and home today." width="260">
+<img src="public/hero/hero-start.png" alt="The first screen on a phone: a beach seen from straight above. On the water, in large letters: You lend the trailer to Priya, and the $150 deposit returns Sunday, 6 pm. Damage is paid if Priya agrees or Sam decides. The words that can change are underlined, and a purple button says Get Priya’s link. Below the foam, two lines across the sand: held, $150, by a contract, and Sunday, 6 pm, $150 to Priya." width="260"> <img src="public/hero/hero-held.png" alt="The day itself. On the water: $150 for the trailer goes back to Priya, with the buttons Fine, send $150 back and Something’s wrong. The tide is almost at the last line on the sand, marked today, 6 pm, your last chance to ask for any of it." width="260"> <img src="public/hero/hero-home.png" alt="Water covers the whole screen: $150 is home with Priya. One foam line keeps the history: Priya put $150 down on Friday." width="260">
 
 For anyone who hands over something worth more than trust, and whoever borrows it: a deposit that neither side can touch, and that goes home unless something is wrong.
 
@@ -23,7 +23,7 @@ The contract is `contracts/ComesBack.sol`, on Paseo, a test network. The money i
 
 In the Polkadot app, open `comes-back-dec29.paseo`. In a browser: [comes-back-dec29.paseo.li](https://comes-back-dec29.paseo.li/), or [the sample](https://comes-back-dec29.paseo.li/#demo=start), which needs no account.
 
-The chat does the rest: "Fine", a claim, an answer.
+The chat does all of it too: "lend the drill to Noor 100 Sunday 6 pm" makes the link, and pasting a link there puts the money down.
 
 ## Not tested inside the app
 
