@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { lockCall, readLoan, rules, type World } from "../chain/deposits.ts";
 import { FakeContract } from "../chain/fake.ts";
 import { localStore } from "../chain/host.ts";
-import { DEALS, PEOPLE, WORDS, sampleBook, type Name } from "../demo/sample.ts";
+import { DEALS, PEOPLE, WORDS, phoneOf, sampleBook, type Name } from "../demo/sample.ts";
 import { UNIT } from "../domain/cash.ts";
 import { ANSWER, SETTLE } from "../domain/deposit.ts";
 import { termsOf } from "../domain/link.ts";
@@ -19,9 +19,10 @@ function town() {
   for (const who of Object.values(PEOPLE)) c.fund(who, 900n * UNIT);
   c.as(PEOPLE.priya).run(lockCall({ ...DEALS.trailer, terms: termsOf(DEALS.trailer) }));
   const phone = async (who: Name, book: Book = sampleBook(who)) => {
+    const desk = await phoneOf(c, who, book);
     const said: { text: string; options: string[] }[] = [];
     const bot = new Bot({
-      script: makeScript(async () => book), store: localStore(null), log: new Log(), memoryKey: `t ${who}`, contract: async () => c.as(PEOPLE[who]), canSign: () => true,
+      script: makeScript(() => desk.books.read(), desk), store: localStore(null), log: new Log(), memoryKey: `t ${who}`, contract: async () => c.as(PEOPLE[who]), canSign: () => true,
       openPage: async () => undefined, registerRoom: async () => who, notify: async () => undefined,
       post: async (_r, text, options) => { said.push({ text, options: options.map((o) => o.id) }); },
     });
@@ -99,5 +100,42 @@ test("words too long, a sum too high, or no sum at all get a useful answer", asy
   assert.match(bare.last(), /Use the page/);
   const eve = await t.phone("ida", emptyBook());
   await eve.say("hi");
-  assert.match(eve.last(), /Nothing open/);
+  assert.match(eve.last(), /Lend something/);
+});
+
+test("a loan from the first word to the money down, with no page", async () => {
+  const t = town();
+  const [dan, noor] = [await t.phone("dan"), await t.phone("noor", emptyBook())];
+  await dan.say("lend the drill to Noor");
+  assert.match(dan.last(), /lend the drill to Noor 100/);
+  await dan.say("Lend the drill to Noor, $100, Sunday 6 pm");
+  assert.match(dan.last(), /^Send this to Noor\. .*Sam decides\.\nhttps:/);
+  const link = dan.last().split("\n")[1]!;
+  await dan.say(link);
+  assert.match(dan.last(), /your own link/);
+  await noor.say(link);
+  assert.match(noor.last(), /^Put \$100 down for the drill\? A contract holds it, not Dan\. It’s yours again Sunday, 6\u00a0pm\. .*or Sam decides\.$/);
+  await noor.say("yes");
+  assert.equal(await t.purse("noor"), 800n);
+  await noor.look();
+  assert.match(noor.last(), /\$100 is down for the drill/);
+  await noor.say(link);
+  assert.match(noor.last(), /already used/);
+  await noor.say("#lend=broken");
+  assert.match(noor.last(), /missing/);
+  await dan.look();
+  assert.match(dan.last(), /Noor put down \$100 for the drill/);
+});
+
+test("“why?” gets what the lender said, and the lender hears once more before it is too late", async () => {
+  const t = town();
+  const [dan, priya] = [await t.phone("dan"), await t.phone("priya")];
+  t.c.advance(at(2027, 1, 3, 15, 30) - t.c.now());
+  await dan.look();
+  assert.match(dan.last(), /After that you can’t ask/);
+  await dan.say(`40 ${WORDS}`);
+  await dan.say("1");
+  await priya.look();
+  await priya.say("why?");
+  assert.match(priya.last(), new RegExp(`Dan says: “${WORDS}” Type what’s fair, from \\$0 to \\$40`));
 });

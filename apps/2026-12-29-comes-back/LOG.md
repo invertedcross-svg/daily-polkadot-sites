@@ -4,3 +4,4 @@
 2026-12-29 build, first pass: contract on Paseo with a two-loan smoke run, chat, 22 states. The first photographs showed commas starting lines, button words spread apart and past marks lost under the foam; all three fixed before any critic saw it.
 2026-12-29 first screen, round 1, commit 19c6a4b: 24, rework (typography 3). Taken from it: the last clause now says what is paid and who must agree, its names stay on one line, lines are evenly spaced, the desktop's right column gets a margin.
 2026-12-29 first screen, round 2, commit 507821a: 25, pass. Then the terms say what Sam does ("decides"), and the sand says whose $150 goes where. Finish check: 71 rows, fixed or listed. Reader 1 unsure on 7 screens, reader 2 on 6: buttons now name what is missing, the sums and the days.
+2026-12-29 design critic, round 1: rework (motion 3, economy 3, finish 3). Product reviewer, round 1: rework (better 3, app 3), no hard fails.

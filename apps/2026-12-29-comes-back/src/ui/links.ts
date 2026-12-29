@@ -40,8 +40,8 @@ export class LinkPage {
     }).catch((e: unknown) => { this.stop = toChainError(e).failure; this.c.draw(); });
     void this.c.w.firstPhoto(r.offer).then((p) => { if (p && this.hash === hash) { this.photo = picture(p, `${capital(r.offer.thing)}, before`); this.c.draw(); } }).catch(none);
   }
-  private broken(text: Kid, back = "Your loans"): Shown {
-    return { sea: [el("p", { class: "say", role: "alert" }, text), go(back, () => this.c.go({ at: this.c.w.state.get().mine?.length ? "loans" : "write" }))], sand: [], gone: 0 };
+  private broken(text: Kid, sand: Kid[] = []): Shown {
+    return { sea: [el("p", { class: "say", role: "alert" }, text), go("Your loans", () => this.c.go({ at: this.c.w.state.get().mine?.length ? "loans" : "write" }))], sand, gone: sand.length ? 1 : 0 };
   }
 
   // ---------------------------------------------------------------- the borrower
@@ -52,8 +52,8 @@ export class LinkPage {
     const { offer: o } = r, { w } = this.c, { me, now } = w.state.get();
     const day = inline(o.backAt, now || o.backAt - 86400);
     if (!this.c.inApp) return { sea: [sentence(forBorrower(o, Math.floor(Date.now() / 1000)), null, none), el("a", { class: "go", href: `${APP_URL}${this.hash}` }, "Open the Polkadot app")], sand: [marks(mark(dayTime(o.backAt, Math.floor(Date.now() / 1000)), "Back to you", true))] };
-    if (this.used) return this.broken(["Someone already used this link. Ask ", said(o.from), " for a new one."]);
-    if (now && o.backAt <= now) return this.broken(["This link ran out ", said(day), ". Ask ", said(o.from), " for a new one."]);
+    if (this.used) return this.broken(["Someone already used this link. Ask ", said(o.from), " for a new one."], [marks(mark(dayTime(o.backAt, now), "Back to whoever paid", true))]);
+    if (now && o.backAt <= now) return this.broken(["This link ran out ", said(day), ". Ask ", said(o.from), " for a new one."], [marks(mark(dayTime(o.backAt, now), ["Too late to lend ", said(o.thing)], true))]);
     if (me === o.lender) return this.broken(["This is your own link. Send it to ", said(o.to), "."]);
     const lock = () => this.c.sheet.open({
       title: `Put ${money(o.amount)} down?`, yes: `Put down ${money(o.amount)}`,
@@ -94,7 +94,7 @@ export class LinkPage {
     }
     return {
       sea: [sentence([{ data: i.from }, " lends things out, with a deposit. If a loan goes wrong and they can’t agree, you pick the sum."], null, none), go("I’ll do it", () => void agree()), this.note ? el("p", { role: "alert", class: "status" }, this.note) : null],
-      sand: [marks(mark("You see", "What both of them say"), mark("You never", "Hold the money", true))], gone: 0,
+      sand: [marks(mark("Until then", "Nothing to do"), mark("If they disagree", "You see both sides, and never hold the money", true))], gone: 0,
     };
   }
 }

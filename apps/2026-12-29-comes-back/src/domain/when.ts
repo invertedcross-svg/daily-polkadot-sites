@@ -38,6 +38,32 @@ export const dayTime = (t: number, now: number): string => `${day(t, now)}, ${cl
 /** The same inside a sentence: "today, 6 pm", "Sunday, 6 pm". */
 export const inline = (t: number, now: number): string => dayTime(t, now).replace(/^(Today|Tomorrow|Yesterday)/, (w) => w.toLowerCase());
 
+/** A day someone typed: "Sunday 6 pm", "tomorrow", "jan 14 9:30 am". The evening when they name no hour. Null when it isn't one, or is past. */
+export function readWhen(text: string, now: number): number | null {
+  const s = text.toLowerCase().replace(/\u00a0/g, " ").replace(/,/g, " ").trim();
+  const named = /^(today|tomorrow|(?:sun|mon|tue|wed|thu|fri|sat)[a-z]*|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{1,2}))\b\s*(?:at\s+)?(.*)$/.exec(s);
+  if (!named) return null;
+  const time = named[4] ? /^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/.exec(named[4]) : ["", "6", undefined, "pm"];
+  if (!time) return null;
+  let h = Number(time[1]);
+  if (time[3] ? h < 1 || h > 12 : h > 23) return null;
+  if (time[3]) h = (h % 12) + (time[3] === "pm" ? 12 : 0);
+  const m = Number(time[2] ?? 0), d = date(now);
+  const on = (days: number) => at(d.getFullYear(), d.getMonth() + 1, d.getDate() + days, h, m);
+  let t: number;
+  if (named[2]) {
+    const month = MONTHS.findIndex((x) => x.toLowerCase() === named[2]) + 1;
+    t = at(d.getFullYear(), month, Number(named[3]), h, m);
+    if (t <= now) t = at(d.getFullYear() + 1, month, Number(named[3]), h, m);
+  } else if (named[1] === "today") t = on(0);
+  else if (named[1] === "tomorrow") t = on(1);
+  else {
+    const n = (DAYS.findIndex((x) => x.toLowerCase().startsWith(named[1]!.slice(0, 3))) - d.getDay() + 7) % 7;
+    t = on(n) > now ? on(n) : on(n + 7);
+  }
+  return m < 60 && t > now ? t : null;
+}
+
 /** The local midnight that starts the day `n` days after `now`. */
 export const startOf = (now: number, n: number): number => { const d = date(now); return at(d.getFullYear(), d.getMonth() + 1, d.getDate() + n); };
 export const hourOf = (t: number): number => date(t).getHours();

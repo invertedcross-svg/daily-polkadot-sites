@@ -13,7 +13,7 @@
     { "name": "claim", "hash": "#demo=held", "wait": 1000, "clicks": ["[data-key='quiet']"] },
     { "name": "out", "hash": "#demo=out", "wait": 1000 },
     { "name": "due", "hash": "#demo=due", "wait": 1000 },
-    { "name": "asked", "hash": "#demo=asked", "wait": 1500, "clicks": ["[data-key='sum-20000000']"] },
+    { "name": "asked", "hash": "#demo=asked", "wait": 1500 },
     { "name": "offered", "hash": "#demo=offered", "wait": 1500 },
     { "name": "settle", "hash": "#demo=settle", "wait": 1500 },
     { "name": "settled", "hash": "#demo=settled", "wait": 1000 },

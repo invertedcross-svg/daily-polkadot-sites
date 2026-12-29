@@ -34,7 +34,7 @@ void main(){
   vec3 deep=vec3(.0021,.0545,.0704),mid=vec3(.0033,.1444,.162),shoal=vec3(.0497,.4564,.3813);
   vec3 sea=mix(deep,mid,1.-near(120.,520.,d));sea=mix(sea,shoal,pow(1.-near(0.,110.,d),1.3));
   float still=.35+.65*(1.-near(96.,124.,d));    // quiet under the words
-  sea+=glints(p*vec2(1.5,1.9))*(.05+.34*(1.-near(10.,170.,d)))*still*vec3(.55,.95,.85);
+  sea+=glints(p*vec2(1.5,1.9))*(.05+.34*(1.-near(10.,170.,d)))*still*vec3(.2,.95,.85);
   sea*=.9+.2*folds(vec2(p.x*.8,p.y*2.2),7,3);
   if(d<230.){
    vec2 w=vec2(folds(p*3.+t*.06,21,3),folds(p*3.+vec2(4,1)-t*.05,23,3))-.5;
@@ -49,8 +49,9 @@ void main(){
 }`;
 
 /** How far past the page the water goes when the money is home. */
-const OVER = 120;
-const SURGE = 1400;
+const OVER = 340;
+/** The money going home: long enough to see the water reach the line and pass it. */
+const SURGE = 1900;
 
 export class Sea {
   readonly canvas = document.createElement("canvas");
@@ -61,6 +62,7 @@ export class Sea {
   private from = 0;
   private began = -1;
   private ms = 0;
+  private slow = false;
   private side = false;
   private long = 0;
   private looping = false;
@@ -113,6 +115,7 @@ export class Sea {
     if (to !== this.want) {
       this.from = this.edge;
       this.want = to;
+      this.slow = o.surge === true;
       this.ms = this.edge === 0 || turned || calm() || this.frozen !== null ? 0 : o.surge ? SURGE : 500;
       this.began = performance.now();
       if (this.ms === 0) { this.edge = to; this.began = -1; }
@@ -138,7 +141,7 @@ export class Sea {
   private draw(now: number): void {
     if (this.began >= 0) {
       const k = this.ms ? Math.min(1, (now - this.began) / this.ms) : 1;
-      this.edge = this.from + (this.want - this.from) * (1 - (1 - k) ** 3);
+      this.edge = this.from + (this.want - this.from) * (this.slow ? k * k * (3 - 2 * k) : 1 - (1 - k) ** 3);
       if (k === 1) { this.began = -1; for (const f of this.settled.splice(0)) f(); }
     }
     const { gl, at } = this;

@@ -4,13 +4,15 @@
 import { answerCall, acceptCall, backCall, claimCall, fineCall, lockCall, rules, type Signal, type World } from "../chain/deposits.ts";
 import { ChainError } from "../chain/errors.ts";
 import { FakeFiles, type FakeContract } from "../chain/fake.ts";
+import { localStore } from "../chain/host.ts";
 import type { Files, Hex } from "../chain/ports.ts";
 import { UNIT } from "../domain/cash.ts";
 import { NOBODY } from "../domain/deposit.ts";
 import { inviteHash, keyFor, lendHash, termsOf, type Offer } from "../domain/link.ts";
 import { packTold, seal } from "../domain/seal.ts";
 import { at } from "../domain/when.ts";
-import type { Book } from "../state/book.ts";
+import { BOOK, type Book } from "../state/book.ts";
+import { World as Phone } from "../state/world.ts";
 import type { Scenario } from "./scenario.ts";
 
 export const PEOPLE = {
@@ -58,6 +60,17 @@ export const sampleBook = (who: Name, made = true): Book => ({
   judges: who === "dan" ? [{ name: "Sam", secret: SECRET, address: PEOPLE.sam }] : [],
   askers: who === "sam" ? { [PEOPLE.dan]: { from: "Dan", name: "Sam", secret: SECRET } } : {},
 });
+
+/** One person's phone for the chat, on a contract of its own making: for the tests and the transcript. */
+export async function phoneOf(c: FakeContract<World>, who: Name, book: Book = sampleBook(who)): Promise<Phone> {
+  const kv = localStore(null);
+  let n = 0;
+  await kv.set(BOOK, book);
+  return new Phone({
+    sample: true, kv, files: new FakeFiles(), reader: async () => c.as(PEOPLE[who]), signer: async () => c.as(PEOPLE[who]), username: async () => null,
+    live: { live: () => false, publish: async () => false, subscribe: () => () => undefined }, random: (k) => `0x${(++n).toString(16).padStart(k * 2, "0")}` as Hex,
+  });
+}
 
 /** The sample's files: what people add while they try it, and the photo behind Dan's claim. */
 export class SampleFiles implements Files {

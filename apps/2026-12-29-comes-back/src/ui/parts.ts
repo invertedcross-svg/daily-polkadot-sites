@@ -43,7 +43,7 @@ export const quiet = (text: Kid, tap: () => void, key = "quiet"): HTMLButtonElem
 /** A mark on the sand: when, and what becomes of the money then. */
 export function mark(when: string, what: Kid, strong = false): HTMLElement {
   const [flat, weight] = strong ? [0.35, 4] : [0.55, 1.5];
-  return el("li", { class: strong ? "mark strong" : "mark" }, tideLine(flat, weight, false), tideLine(flat, weight, true), el("b", {}, said(when)), el("span", {}, what));
+  return el("li", { class: strong ? "mark strong" : "mark" }, tideLine(flat, weight, false, when.length), tideLine(flat, weight, true, when.length), el("b", {}, said(when)), el("span", {}, what));
 }
 export const marks = (...kids: Kid[]): HTMLElement => el("ul", { class: "marks" }, ...kids);
 
@@ -65,10 +65,12 @@ function words(bits: readonly Bit[], open: string | null, tap: (key: string) => 
   });
 }
 
+/** A day and its hour on one line. */
+export const tied = (t: string): string => t.replace(", ", ",\u00a0");
 const sum = (o: { amount: bigint }) => money(o.amount);
 /** The deal as the borrower reads it. */
 export const forBorrower = (o: Offer, now: number): Bit[] => [
-  { data: o.from }, " lends you ", { data: o.thing }, ", and your ", { data: sum(o) }, " deposit comes back ", { data: inline(o.backAt, now) },
+  { data: o.from }, " lends you ", { data: o.thing }, ", and your ", { data: sum(o) }, " deposit comes back ", { data: tied(inline(o.backAt, now)) },
   ". Damage is paid if ", ...(o.decider === NOBODY ? ["you agree."] : ["you agree or ", [{ data: o.judge }, " decides."]]),
 ];
 

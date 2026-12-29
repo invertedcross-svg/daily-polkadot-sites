@@ -24,15 +24,21 @@ function folds(x: number, y: number, seed: number): number {
 export const shore = (p: number, scale: number, t = 2.5): number => { const u = p / scale; return 52 * (folds(u * 0.9 + 0.3, 0.4 + t * 0.03, 1) - 0.45) + 10 * Math.sin(u * 1.9 + 1.1); };
 
 const LONG = 1500;
-/** A line the tide left: the shore's own curve, flatter the older it is. */
-export function tideLine(flat: number, weight: number, down: boolean): SVGSVGElement {
+/** Where a line starts before its first point on screen, so it comes in at its full weight. */
+const LEAD = 80;
+/** A line the tide left: the shore's own curve, flatter the older it is. `turn` picks another stretch of shore. */
+export function tideLine(flat: number, weight: number, down: boolean, turn = 0): SVGSVGElement {
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(NS, "svg");
   const path = document.createElementNS(NS, "path");
-  const at: string[] = [];
-  for (let p = 0; p <= LONG; p += 10) { const q = (24 + shore(p, down ? 150 : 120) * flat).toFixed(1); at.push(down ? `${q} ${p}` : `${p} ${q}`); }
-  path.setAttribute("d", `M${at.join("L")}`);
-  path.setAttribute("stroke-width", String(weight));
+  const [there, back]: [string[], string[]] = [[], []];
+  for (let p = 0; p <= LONG; p += 10) {
+    const q = 24 + shore(p + turn * 470, down ? 150 : 120) * flat, half = (weight / 2) * Math.min(1, 0.1 + p / LEAD);
+    const point = (v: number) => (down ? `${v.toFixed(1)} ${p}` : `${p} ${v.toFixed(1)}`);
+    there.push(point(q - half));
+    back.unshift(point(q + half));
+  }
+  path.setAttribute("d", `M${there.join("L")}L${back.join("L")}Z`);
   svg.append(path);
   svg.setAttribute("width", String(down ? 48 : LONG));
   svg.setAttribute("height", String(down ? LONG : 48));

@@ -35,7 +35,8 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .is-over .sand { background: none; color: var(--foam); }
 .is-over .sea { background: none; padding-bottom: 1rem; }
 .is-over.page { background: linear-gradient(var(--deep), #0b6a70) var(--deep); }
-.is-over .tide { stroke: var(--foam); }
+.is-over .tide { fill: var(--foam); }
+.is-rising .sand .in { opacity: 0; }
 
 /* While nothing is being picked, the water runs further up the beach. */
 @media (max-width: 899.9px) {
@@ -81,16 +82,17 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .mark b { flex: none; white-space: nowrap; }
 .mark span { text-align: right; text-wrap: balance; }
 .mark.strong span { font-weight: 700; }
-.tide { position: absolute; top: 0; left: 0; width: 100%; overflow: auto; fill: none; stroke: var(--ink); pointer-events: none; }
+.tide { position: absolute; top: 0; left: -80px; width: calc(100% + 80px); overflow: hidden; fill: var(--ink); pointer-events: none; }
 .mark { overflow: clip; }
-.tide.down { display: none; width: 48px; height: 100%; }
+.tide.down { display: none; top: -80px; left: 0; width: 48px; height: calc(100% + 80px); }
 
 /* ---- choosing, where the sentence stays in view */
 .edit { padding: 2.25rem var(--edge) 0; max-width: 34rem; }
 .edit label, .edit > p { display: block; font-weight: 700; }
-.edit > p + p { font-weight: 400; margin-top: .5rem; }
+.edit > p + p, .edit > p:last-of-type:not(:first-child) { font-weight: 400; margin-top: .5rem; }
 .edit > p.status { font-weight: 400; min-height: 1.4em; }
 .edit input { width: 100%; min-width: 0; height: 3rem; background: transparent; border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; padding: 0; font-size: var(--name); }
+.edit ::placeholder { color: #54564c; opacity: 1; }
 .edit input:focus-visible { outline: 0; border-bottom-color: var(--go); }
 .field { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: end; }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .875rem 0; }
@@ -151,7 +153,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
   .sea .go + .quiet { margin-left: 1.5rem; }
   .switch { flex-basis: auto; }
   .top { justify-content: flex-start; column-gap: 2rem; }
-  .photo { max-height: 15rem; }
+  .photo { max-height: 21rem; }
   .sheet .go { width: 100%; min-width: 0; }
   .sand { padding: 0; }
   .sand .in { display: grid; align-content: center; }
@@ -161,7 +163,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
   .marks:not(.all) .mark { flex-direction: column; justify-content: center; gap: .25rem; padding: 0 2rem 0 3.5rem; font-size: var(--name); line-height: 1.25; overflow: visible; }
   .marks:not(.all) .mark span { text-align: left; }
   .marks:not(.all) .tide { display: none; }
-  .marks:not(.all) .tide.down { display: block; height: 100%; }
+  .marks:not(.all) .tide.down { display: block; }
   .edit { padding: 2rem 3rem 0 3.5rem; }
   .edit + .go, .sand .go { margin-left: 3.5rem; width: calc(100% - 6.5rem); max-width: 21rem; min-width: 0; }
   .sand .small { padding: 0 3rem 0 3.5rem; }
@@ -170,12 +172,16 @@ main:focus-visible, h2:focus-visible { outline: 0; }
   .is-over .marks:not(.all) { grid-auto-flow: row; min-height: 0; height: auto; align-content: center; gap: 2.5rem; }
   .is-over .marks:not(.all) .mark { padding: 3.25rem 2rem 0 0; overflow: clip; min-height: 7rem; justify-content: start; }
   .is-over .marks:not(.all) .tide { display: block; }
+  .is-over .tide { left: 0; width: 100%; }
+  .all .tide { left: 3.5rem; width: calc(100% - 3.5rem); }
   .is-over .marks:not(.all) .tide.down { display: none; }
   .sheet { margin: auto; border-radius: var(--round); }
 }
 
 /* ---- going from one screen to the next: the water stays, the words change */
 @media (prefers-reduced-motion: no-preference) {
+  .sand .in { transition: opacity 250ms; }
+  .is-rising .sand .in { transition: none; }
   .in > * { animation: come var(--fade) linear; }
   @keyframes come { from { opacity: 0; } }
 }

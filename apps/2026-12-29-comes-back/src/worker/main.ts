@@ -7,6 +7,7 @@
 // - Its own room comes first and reports what works, because the app shows no worker logs.
 
 import { getChatManager } from "@parity/product-sdk-host";
+import { bytesToHex } from "viem";
 import { ADDRESS } from "../chain/contract.ts";
 import { connect, hostInfo, notify, openLink, openStore, timeout } from "../chain/host.ts";
 import { PaseoContract } from "../chain/paseo.ts";
@@ -17,6 +18,7 @@ import { Bot } from "./bot.ts";
 import { CARD_TYPE, drawCards, encodeCard, type ChatManager } from "./card.ts";
 import { Log } from "./log.ts";
 import { BOOK, toBook } from "../state/book.ts";
+import { World } from "../state/world.ts";
 import { HOME, homeWords, makeScript } from "./script.ts";
 import { listLine, typedMessage, withOptions, type Option } from "./text.ts";
 
@@ -52,7 +54,15 @@ async function main() {
   if (!chat) return; // not inside the app
   const log = new Log();
   const store = await openStore(true);
-  const script = makeScript(async () => toBook(await store.get(BOOK)));
+  // The page's own way to make and remember links. The rooms for a decider's yes stay with the page.
+  let theContract: () => Promise<PaseoContract> = () => Promise.reject(new Error("still starting"));
+  const desk = new World({
+    sample: false, kv: store, reader: () => theContract(), signer: () => theContract(), username: async () => null,
+    files: { put: async () => { throw new Error("photos are added on the page"); }, get: async () => null },
+    live: { live: () => false, publish: async () => false, subscribe: () => () => undefined },
+    random: (n) => bytesToHex(crypto.getRandomValues(new Uint8Array(n))),
+  });
+  const script = makeScript(async () => toBook(await store.get(BOOK)), desk);
 
   const sendText = async (roomId: string, text: string) => {
     await within(chat.sendMessage(roomId, { tag: "Text", value: { text } }, { alt: listLine(text) }), 10_000, "a message");
@@ -99,7 +109,7 @@ async function main() {
 
   const session = await connect();
   let contract: PaseoContract | null = null;
-  const theContract = async () => {
+  theContract = async () => {
     contract ??= await PaseoContract.open();
     const signing = session?.signing() ?? null;
     contract.setSigning(signing);

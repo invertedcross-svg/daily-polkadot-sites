@@ -12,7 +12,7 @@ import type { App } from "./state/app.ts";
 import { BOOK } from "./state/book.ts";
 import type { Tx } from "./state/tx.ts";
 import { World } from "./state/world.ts";
-import { el, put } from "./ui/el.ts";
+import { calm, el, put } from "./ui/el.ts";
 import { LinkPage } from "./ui/links.ts";
 import { LoanPage } from "./ui/loan.ts";
 import type { Ctx, Place, Shown } from "./ui/parts.ts";
@@ -118,6 +118,7 @@ async function open(app: App, stage: Stage | null, inHost: boolean): Promise<voi
       case "invite": return links.invite();
     }
   };
+  let rising = 0;
   let last: Shown = { sea: [], sand: [] };
   function draw(): void {
     const { mine, me } = w.state.get();
@@ -138,9 +139,13 @@ async function open(app: App, stage: Stage | null, inHost: boolean): Promise<voi
     const width = document.documentElement.clientWidth, height = Math.min(1600, Math.max(innerHeight, page.offsetHeight));
     const strong = shore.querySelector(".mark.strong:last-child"), s = strong?.getBoundingClientRect();
     const from = side ? box.right : box.bottom + scrollY, to = s ? (side ? s.left : s.top + scrollY) : from;
-    const edge = over ? sea.over() : from + Math.max(0, to - from - 26) * (last.gone ?? 0);
-    void sea.place({ width, height, edge: over ? (side ? width : height) + 360 : edge, side, surge: over && loans.flood });
+    const edge = over ? sea.over() : from + Math.max(0, to - from - ((last.gone ?? 0) >= 1 ? -8 : 26)) * (last.gone ?? 0);
+    const surge = over && loans.flood && !calm();
+    void sea.place({ width, height, edge, side, surge });
     if (over) loans.flood = false;
+    // What stands on the sand comes back once the water has passed it.
+    if (surge) { page.classList.add("is-rising"); clearTimeout(rising); rising = window.setTimeout(() => page.classList.remove("is-rising"), 1250); }
+    else if (!over) page.classList.remove("is-rising");
   }
 
   // Where to begin: the sample's stage, a link, or the person's own loans.

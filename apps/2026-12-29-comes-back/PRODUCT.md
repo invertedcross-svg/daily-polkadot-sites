@@ -50,7 +50,7 @@ The sample opens on Friday, January 1, 2027, 10 am. Every name, sum and day is t
 - **Fri:** Dan lends the trailer to Priya, who found him through a neighbor. $150, back Sunday, 6 pm. Sam, who knows both, said yes to deciding. Priya puts it down at 10:20.
 - **Sun, 4 pm:** the trailer is home and a corner of the ramp has broken off. Dan asks for $40 with a photo. $110 goes back to Priya at once.
 - **Sun, 5 pm:** Priya offers $25. Dan takes it. $15 more goes back.
-- **Same week:** the hall's $100 from Leo came back by itself; the camera's $400 from Mei went back early; Noor's $300 for the flat is still out.
+- **Same week:** the hall's $100 was Leo's again at the hour, one tap away; the camera's $400 from Mei went back early; Noor's $300 for the flat is still out.
 
 ## Scope
 
@@ -61,7 +61,7 @@ The sample opens on Friday, January 1, 2027, 10 am. Every name, sum and day is t
 3. "Fine": back early, one tap.
 4. A claim: a sum, a reason, a photo, before the day. The rest goes back at once. (curtain rail)
 5. An answer: pay, offer less, or nothing. Then the decider picks a sum. (refuse and hang up)
-6. The chat does 3, 4 (without a photo) and 5, and says when the money is home.
+6. The chat starts a loan from one typed line, takes the deposit from a pasted link, does 3, 4 (without a photo) and 5, and says when the money is home.
 
 **Largest thing on screen:** the sentence; once money is down, the sum.
 
@@ -107,7 +107,7 @@ The sample opens on Friday, January 1, 2027, 10 am. Every name, sum and day is t
 - `StatementStoreClient`. Needs `StatementSubmit`.
 
 **`app`: chat, notifications, name**
-- Can do: settle all of it from the chat; hear when it's yours again.
+- Can do: lend, put the deposit down and settle from the chat; hear when it's yours again.
 - On a server: another app to install for one weekend.
 
 **Depth.** `multiparty`: held, claimed, answered, decided, each with a deadline and a way out. `crypto`: words and photos are sealed with a key only the three have. `storage`: photos fetched by fingerprint and checked.
