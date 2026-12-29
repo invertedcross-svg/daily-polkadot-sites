@@ -91,7 +91,7 @@ test("silence all round: it is the borrower’s again, one tap away", async () =
 test("words too long, a sum too high, or no sum at all get a useful answer", async () => {
   const t = town();
   const dan = await t.phone("dan");
-  for (const [text, want] of [["hello", /Type a sum/], ["151 light", /The most is \$150/], ["40", /With a photo/], ["40 the whole left side is scratched badly", /Too long/]] as const) {
+  for (const [text, want] of [["hello", /Type a sum/], ["151 light", /The most is \$150/], ["40", /Photo:/], ["40 the whole left side is scratched badly", /Too long/]] as const) {
     await dan.say(text);
     assert.match(dan.last(), want);
   }

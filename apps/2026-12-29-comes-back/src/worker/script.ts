@@ -20,7 +20,7 @@ export const HOME: { source: string; name: string; acts: boolean } = { source: `
 
 export interface Status { signedIn: boolean; account: boolean; rooms: number; problem: string | null; build: string; app: string }
 export const homeWords = {
-  hello: "I tell you when a deposit moves.",
+  hello: "I tell you when money moves.",
   updated: (build: string) => `Updated, build ${build}.`,
   status: (s: Status) => `${s.signedIn ? "Signed in" : "No account"}. Build ${s.build}, ${s.app}.${s.problem ? ` Last problem: ${s.problem}` : ""}`,
 };
@@ -41,7 +41,7 @@ const words: Words = {
   yes: "Yes",
   no: "No",
   dropped: "Nothing sent.",
-  sending: "Say yes in the app.",
+  sending: "Say yes when it asks.",
   expired: moved,
   busy: "One moment.",
   offline: away,
@@ -80,6 +80,7 @@ function tell(s: Seen, now: number): { events: Happening[]; options: Option[] } 
     if (stage === "done") say("done", `${capital(n.thing)}: ${l.paid > 0n ? `${money(l.paid)} went to ${n.lender}, the rest is home.` : `your ${all} is home.`}`);
   } else if (role === "decider") {
     if (stage === "held") say("named", `${capital(n.lender)} named you to settle loans.`, false);
+    if (stage === "done" && l.claim > 0n) say("over", "It’s settled.", false);
     if (stage === "open" || (stage === "asked" && now >= l.claimedAt + ANSWER)) say("judge", `${capital(n.lender)} asks for ${sum}.${wrong} ${stage === "open" ? `${capital(n.borrower)} ${did}` : `${capital(n.borrower)} hasn’t answered`}. Type what ${n.lender} should get, by ${when}.${see}`);
   }
   const options: Option[] = [];
@@ -103,7 +104,7 @@ export function makeScript(book: () => Promise<Book>, desk: Desk): Script {
     const tells = `${id} done`;
     switch (what) {
       case "fine": return { call: fineCall(id), review: `Send ${n.borrower} ${money(l.amount)} back? That ends it.`, done: "Sent.", tells };
-      case "wrong": return { say: `${how} With a photo: ${APP_URL}#loan=${id}` };
+      case "wrong": return { say: `${how} Photo: ${APP_URL}#loan=${id}` };
       case "accept": return { call: acceptCall(id, l.offer), review: `Take ${money(l.offer)} and end it?`, done: `${money(l.offer)} is yours.`, tells };
       case "pay": return { call: answerCall(id, l.claim), review: `Pay ${n.lender} ${money(l.claim)}? That ends it.`, done: "Paid.", tells };
       case "no": return { call: answerCall(id, 0n), review: `Tell ${n.lender} no?`, done: "Told them." };
@@ -144,7 +145,7 @@ export function makeScript(book: () => Promise<Book>, desk: Desk): Script {
     const over = (most: bigint): Reply => ({ say: `The most is ${money(most)}.` });
     if (judge) {
       const { id, loan: l, n } = judge;
-      return sum > l.claim ? over(l.claim) : { call: decideCall(id, sum), review: `${capital(n.lender)} gets ${money(sum)}, ${n.borrower} gets ${money(l.claim - sum)}. Final?`, done: "Settled." };
+      return sum > l.claim ? over(l.claim) : { call: decideCall(id, sum), review: `${capital(n.lender)} gets ${money(sum)}, ${n.borrower} gets ${money(l.claim - sum)}. Final?`, done: "Settled.", tells: `${id} over` };
     }
     if (asked) {
       const { id, loan: l, n } = asked;

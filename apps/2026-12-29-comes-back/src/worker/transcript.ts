@@ -50,8 +50,6 @@ async function play(): Promise<void> {
   await priya.say(link);
   await priya.say("yes");
   await all();
-  day("Saturday, 6:30 pm", at(2027, 1, 2, 18, 30));
-  await all();
   day("Sunday, 3:30 pm: the trailer is back in the yard", at(2027, 1, 3, 15, 30));
   await all();
   await dan.say("2");
