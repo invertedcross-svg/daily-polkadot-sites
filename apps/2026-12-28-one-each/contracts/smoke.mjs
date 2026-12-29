@@ -9,7 +9,7 @@ export default async function smoke({ read, send, deployer, ensureMapped, fund }
   const none = { expectedStatus: 0, proof: "0x", expectedAlias: `0x${"0".repeat(64)}`, ringIndex: 0, context: `0x${"0".repeat(64)}`, revision: 0, message: "0x" };
   const zero = `0x${"0".repeat(64)}`;
   const closesAt = BigInt(Math.floor(Date.now() / 1000) + 150);
-  await send("give", [{ what: "test loaf", place: "nowhere, this is a test", count: 1, who: 0, closesAt, every: 0, shape: 0, color: 0 }], alice);
+  await send("give", [{ from: "a test", what: "test loaf", place: "nowhere, this is a test", count: 1, who: 0, closesAt, every: 0, shape: 0, color: 0 }], alice);
   await send("join", [1n, 1n, zero, none], bob);
   await send("join", [1n, 1n, zero, none], dave);
   let twice = false;

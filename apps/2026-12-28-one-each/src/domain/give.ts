@@ -17,10 +17,11 @@ export const WEEK = 7 * 86400;
 export const DAY = 86400;
 export const WHAT_MAX = 60;
 export const PLACE_MAX = 120;
+export const FROM_MAX = 40;
 export const NONE = `0x${"0".repeat(64)}` as Hex;
 
 /** What the giver sets. All of it is theirs to choose. */
-export interface Offer { what: string; place: string; count: number; who: Who; closesAt: number; every: number; shape: number; color: number }
+export interface Offer { /** Who is giving, in their own words. The contract checks nothing about it. */ from: string; what: string; place: string; count: number; who: Who; closesAt: number; every: number; shape: number; color: number }
 export interface Giveaway extends Omit<Offer, "closesAt"> { giver: string; rounds: number }
 export interface Round {
   phase: Phase;

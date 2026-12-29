@@ -3,14 +3,14 @@
 
 import { giveCall } from "../chain/gives.ts";
 import { DEALS, EXAMPLES, type Example } from "../demo/sample.ts";
-import { DAY, LONGEST, MOST, PLACE_MAX, WEEK, WHAT_MAX, type Offer, type Who } from "../domain/give.ts";
+import { DAY, LONGEST, MOST, FROM_MAX, PLACE_MAX, WEEK, WHAT_MAX, type Offer, type Who } from "../domain/give.ts";
 import { REPEATS, crowdOf, every, many, nextTime, rhythm, tidy } from "../domain/say.ts";
 import { clock, daysTo, hourOf, monthDay, setDay, weekday } from "../domain/when.ts";
 import { el, said, type Kid } from "./el.ts";
 import { alone, chip, crowd, go, note, queue, quiet, say, single, world, type Ctx, type Shown } from "./parts.ts";
 import { COLORS, THINGS } from "./solid.ts";
 
-type Key = "what" | "when" | "where" | "who";
+type Key = "from" | "what" | "when" | "where" | "who";
 const HOURS = [8, 10, 12, 15, 18];
 const FORTNIGHT = 14;
 export const WHO_WORDS: Record<Who, { short: string; one: string; long: string }> = {
@@ -26,12 +26,12 @@ export class Writer {
   private example: Example | null = null;
   private c: Ctx;
 
-  constructor(c: Ctx) { this.c = c; this.o = { what: "", place: "", count: 12, who: "person", closesAt: 0, every: 0, shape: 3, color: 0 }; }
+  constructor(c: Ctx) { this.c = c; this.o = { from: "", what: "", place: "", count: 12, who: "person", closesAt: 0, every: 0, shape: 3, color: 0 }; }
 
   start(example: Example | null, now: number): void {
     [this.example, this.open, this.page] = [example, null, 0];
     const d = example ? DEALS[example] : null;
-    this.o = d ? { ...d, closesAt: d.closesAt > now ? d.closesAt : setDay(now, 4, hourOf(d.closesAt)) } : { what: "", place: "", count: 12, who: "person", closesAt: setDay(now, 1, 10), every: 0, shape: 3, color: 0 };
+    this.o = d ? { ...d, closesAt: d.closesAt > now ? d.closesAt : setDay(now, 4, hourOf(d.closesAt)) } : { from: this.o.from, what: "", place: "", count: 12, who: "person", closesAt: setDay(now, 1, 10), every: 0, shape: 3, color: 0 };
   }
   private set(o: Partial<Offer>) { this.o = { ...this.o, ...o }; this.c.draw(); }
   private tap(k: Key) { this.open = this.open === k ? null : k; this.page = 0; this.c.draw(); document.getElementById("edit")?.focus(); }
@@ -73,12 +73,13 @@ export class Writer {
     const { o, c } = this;
     if (!o.what) { this.open = null; this.tap("what"); return; }
     if (o.closesAt <= now) { this.open = null; this.tap("when"); return; }
+    if (!o.from) { void c.w.name().then((n) => { if (!this.o.from) this.o = { ...this.o, from: tidy(n, FROM_MAX) }; this.open = null; this.tap("from"); }); return; }
     this.open = null;
     c.draw();
     const offer = { ...o, what: o.what.trim(), place: o.place.trim() };
     c.sheet.open({
       title: `Give away ${many(o.count, o.what)}?`, yes: "Open it",
-      rows: [["The draw", rhythm(o, now)], ["Who", WHO_WORDS[o.who].long], ["Where", o.place || "Sent as a code after the draw"], ["Anyone sees", "What, where and how many"], ["Written on", "Paseo, a test network. The app covers the fee."]],
+      rows: [["From", o.from], ["The draw", rhythm(o, now)], ["Who", WHO_WORDS[o.who].long], ["Where", o.place || "Sent as a code after the draw"], ["Anyone sees", "Who from, what, where and how many"], ["Written on", "Paseo, a test network. The app covers the fee."]],
       call: async () => { await c.w.account(); return giveCall(offer); },
       done: async () => { await c.w.look(); const all = c.w.state.get().all ?? []; c.go(all[0] ? { at: "give", id: all[0].id } : { at: "all" }); },
     });
@@ -96,6 +97,7 @@ export class Writer {
         el("div", { class: "things", role: "group", "aria-label": "Its shape" }, THINGS.map((t, i) => el("button", { type: "button", class: "thing", "data-content": true, "data-key": `shape${i}`, "data-world": `thing${i}`, "aria-pressed": o.shape === i ? "true" : "false", onclick: () => this.set({ shape: i }) }, t.name))),
         el("div", { class: "dots", role: "group", "aria-label": "Its color" }, COLORS.map((hex, i) => el("button", { type: "button", class: "dot", "data-key": `color${i}`, style: `background:${hex}`, "aria-label": `Color ${i + 1}`, "aria-pressed": o.color === i ? "true" : "false", onclick: () => this.set({ color: i }) }))),
       ]);
+      case "from": return field("Who’s it from?", o.from, FROM_MAX, "Corner Bakery", (v) => this.set({ from: tidy(v, FROM_MAX) }), note("People see this on the link."));
       case "where": return field("Where do they get it?", o.place, PLACE_MAX, "the side door", (v) => this.set({ place: tidy(v, PLACE_MAX) }), note("Empty? You send each a code instead."));
       case "who": return el("div", { class: "edit" }, el("p", { class: "ask" }, "Who can take one?"), el("div", { class: "chips" }, (["person", "scanned", "account"] as const).map((k) => chip(WHO_WORDS[k].short, o.who === k, () => this.set({ who: k }), `who-${k}`))), note(WHO_WORDS[o.who].long), quiet("OK", () => this.shut(), "ok"));
       default: return this.when(now);

@@ -50,12 +50,12 @@ async function worldOn(app: App, stage: Stage | null): Promise<{ w: World; tx: T
       if (c.me() === null) { const kept = await kv.get<{ h160?: unknown }>("account").catch(() => null); c.watching = typeof kept?.h160 === "string" && /^0x[0-9a-f]{40}$/.test(kept.h160) ? kept.h160 : null; }
       return c;
     };
-    return { w: new World({ sample: false, reader, signer: () => app.signer(), kv, files: app.files, person: app.person, secret: (p) => secretFor(kv, p), random }), tx: app.tx };
+    return { w: new World({ sample: false, reader, signer: () => app.signer(), kv, files: app.files, person: app.person, username: () => app.username(), secret: (p) => secretFor(kv, p), random }), tx: app.tx };
   }
   const { contract, tx } = openStage(sample, stage, 210);
   const files = new FakeFiles(), secret = async () => new Uint8Array(32).fill(7);
   const w = new World({
-    sample: true, reader: async () => contract, signer: async () => contract, kv: localStore(null), files, secret, random: (n) => new Uint8Array(n).fill(9),
+    sample: true, reader: async () => contract, signer: async () => contract, kv: localStore(null), files, secret, username: async () => null, random: (n) => new Uint8Array(n).fill(9),
     person: async () => (stage === "stranger" ? { ok: false, why: "none" } : { ok: true, proof: fakeProof(contract.me()!) }),
   });
   if (stage === "code") await sampleCode(files, contract);

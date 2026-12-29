@@ -82,7 +82,7 @@ export function readOffer(text: string, now: number): Offer | null {
   const [head, ...rest] = text.split(",").map((s) => s.trim());
   const m = /^(?:give\s+)?(\d{1,6})\s+(.+)$/i.exec(head ?? "");
   if (!m || Number(m[1]) < 1) return null;
-  const o: Offer = { what: tidy(m[2]!, 60), place: "", count: Number(m[1]), who: "person", closesAt: 0, every: 0, shape: 3, color: 0 };
+  const o: Offer = { from: "", what: tidy(m[2]!, 60), place: "", count: Number(m[1]), who: "person", closesAt: 0, every: 0, shape: 3, color: 0 };
   let [day, hour] = [-1, 10];
   for (const part of rest) {
     const low = part.toLowerCase();

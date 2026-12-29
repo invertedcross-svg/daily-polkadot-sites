@@ -9,7 +9,7 @@ import type { Call } from "./ports.ts";
 
 const GIVER = "0x00000000000000000000000000000000000000a1";
 const who = (n: number) => `0x${(0x1000 + n).toString(16).padStart(40, "0")}`;
-const offer = (o: Partial<Offer> = {}): Offer => ({ what: "loaves", place: "the side door", count: 12, who: "person", closesAt: 10_000, every: 0, shape: 0, color: 0, ...o });
+const offer = (o: Partial<Offer> = {}): Offer => ({ from: "the bakery", what: "loaves", place: "the side door", count: 12, who: "person", closesAt: 10_000, every: 0, shape: 0, color: 0, ...o });
 const make = (o: Partial<Offer> = {}) => new FakeContract<World>(rules, 1000).as(GIVER).run(giveCall(offer(o)));
 const join = (c: FakeContract<World>, round: number, from: number, to: number) => { for (let n = from; n < to; n++) c.as(who(n)).run(joinCall(1, round, NONE, fakeProof(who(n)))); return c; };
 const draw = (c: FakeContract<World>, round: number, at: number) => { c.advance(Math.max(0, at - c.now())).as(GIVER).run(sealCall(1, round)); try { c.advance(10).run(drawCall(1, round)); } catch { /* there was enough for all */ } return c; };

@@ -14,9 +14,9 @@ export const EXAMPLES = ["loaves", "tickets", "keys"] as const;
 export type Example = (typeof EXAMPLES)[number];
 const SAT = at(2027, 1, 2, 10);
 export const DEALS: Record<Example, Offer & { tab: string }> = {
-  loaves: { tab: "Loaves", what: "loaves", place: "the side door", count: 12, who: "person", closesAt: SAT, every: WEEK, shape: 0, color: 0 },
-  tickets: { tab: "Tickets", what: "Friday tickets", place: "the box office", count: 20, who: "scanned", closesAt: at(2027, 1, 7, 18), every: WEEK, shape: 1, color: 1 },
-  keys: { tab: "Keys", what: "beta keys", place: "", count: 5, who: "person", closesAt: at(2027, 1, 8, 12), every: 0, shape: 2, color: 2 },
+  loaves: { tab: "Loaves", what: "loaves", from: "Corner Bakery", place: "the side door", count: 12, who: "person", closesAt: SAT, every: WEEK, shape: 0, color: 0 },
+  tickets: { tab: "Tickets", what: "Friday tickets", from: "The Assembly Rooms", place: "the box office", count: 20, who: "scanned", closesAt: at(2027, 1, 7, 18), every: WEEK, shape: 1, color: 1 },
+  keys: { tab: "Keys", what: "beta keys", from: "Small Hours Games", place: "", count: 5, who: "person", closesAt: at(2027, 1, 8, 12), every: 0, shape: 2, color: 2 },
 };
 export const CODE = "KITE-7Q2M-08XA";
 
@@ -107,7 +107,7 @@ const STEPS: Record<Stage, Step> = {
 export const OPENS = Object.fromEntries(Object.entries(STEPS).map(([k, s]) => [k, s.opens])) as Record<Stage, Place>;
 export const sample: Scenario<World, never, Stage> = {
   rules, start: at(2026, 12, 29, 8), seed: 28,
-  stages: Object.fromEntries(Object.entries(STEPS).map(([k, s]) => [k, { as: GIVER, play: (c: C) => { s.play(c); c.as(typeof s.who === "string" ? s.who : s.who(c)); } }])) as Scenario<World, never, Stage>["stages"],
+  stages: Object.fromEntries(Object.entries(STEPS).map(([k, s]) => [k, { as: GIVER, play: (c: C) => { s.play(c); c.as(typeof s.who === "string" ? s.who : s.who(c)); } }])) as unknown as Scenario<World, never, Stage>["stages"],
 };
 
 /** The stage an address opens on: "#demo=<stage>", or the start of the sample outside the app. */

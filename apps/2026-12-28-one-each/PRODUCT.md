@@ -59,7 +59,7 @@ The sample opens on Wednesday, January 6, 2027. Every word, number, day and plac
 
 **Core action:** get in line once, and get one or go first next time.
 
-1. The giver's words: what, its look, how many, where, when, how often, who may take one. (manual sifting)
+1. The giver's words: who from, what, its look, how many, where, when, how often, who may take one. (manual sifting)
 2. One per real person. Two strengths, or anyone. (fake registrations)
 3. A draw, not a race. Owed turns go first. (messed up)
 4. The counter: a number, a button that works once, a screen that fills in.
@@ -105,6 +105,7 @@ The sample opens on Wednesday, January 6, 2027. Every word, number, day and plac
 
 **`app`: chat and reminders**
 - Can do: run Saturday from the chat; hear "number 7, the side door".
+- The giver's name starts as their name in the app (`getUserId`) and is theirs to change, so nothing vouches for it.
 - Needs notifications. Without them: the page.
 
 **Depth.** `identity`: the alias decides who may join and who goes first. `crypto`: each code is sealed to one phone (X25519, AES-GCM). `algorithm`: a Feistel permutation with cycle walking gives exactly as many winners as there are things, without sorting anyone (Black and Rogaway, 2002).

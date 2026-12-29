@@ -22,7 +22,7 @@
       "bulletin",
       "encryption",
       "chat",
-      "notifications",
+      "notifications", "username",
       "host-storage"
     ]
   },

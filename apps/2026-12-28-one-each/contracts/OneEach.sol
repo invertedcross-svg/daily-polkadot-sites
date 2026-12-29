@@ -58,6 +58,8 @@ contract OneEach {
 
     /// What the giver sets. All of it is theirs to choose.
     struct Offer {
+        /// Who is giving, in their own words: nothing here checks it.
+        string from;
         string what;
         string place;
         uint32 count;
@@ -79,6 +81,7 @@ contract OneEach {
         /// How many each new round starts with.
         uint32 count;
         uint32 rounds;
+        string from;
         string what;
         string place;
     }
@@ -168,12 +171,13 @@ contract OneEach {
     // ------------------------------------------------------------ the giver
 
     function give(Offer calldata o) external returns (uint256 id) {
-        if (bytes(o.what).length == 0 || bytes(o.what).length > 60 || bytes(o.place).length > 120) revert BadWords();
+        if (bytes(o.what).length == 0 || bytes(o.what).length > 60 || bytes(o.place).length > 120 || bytes(o.from).length > 40) revert BadWords();
         if (o.every != 0 && o.every < 1 hours) revert BadTime();
         id = ++total;
         Giveaway storage g = gives[id];
         (g.giver, g.who, g.shape, g.color) = (msg.sender, o.who, o.shape, o.color);
         (g.every, g.count) = (o.every, o.count);
+        g.from = o.from;
         g.what = o.what;
         g.place = o.place;
         mine[msg.sender].push(id);

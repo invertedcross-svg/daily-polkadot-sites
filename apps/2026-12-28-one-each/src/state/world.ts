@@ -20,6 +20,7 @@ export interface Deps {
   files: Files;
   /** The app's proof that one real person holds this account. */
   person(kind: "person" | "scanned", context: Hex): Promise<PersonAnswer>;
+  username(): Promise<string | null>;
   secret(purpose: string): Promise<Uint8Array>;
   random(bytes: number): Uint8Array;
 }
@@ -47,6 +48,8 @@ export class World {
     } catch (e) { this.state.set({ trouble: toChainError(e).failure }); }
   }
   find(id: number): Seen | null { return this.open.get(id) ?? this.state.get().all?.find((s) => s.id === id) ?? null; }
+  /** What the app calls this person: a start for the giver's own name. */
+  async name(): Promise<string> { return ((await this.d.username().catch(() => null)) ?? "").replace(/\.\d+$/, ""); }
   contract(): Promise<Contract> { return this.d.reader(); }
   async now(): Promise<number> { return (await this.d.reader()).now(); }
   async account(): Promise<string | null> { return (await this.d.signer()).me(); }

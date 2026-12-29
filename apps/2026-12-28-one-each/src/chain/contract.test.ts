@@ -25,7 +25,7 @@ test("finds this contract's events and skips everything else", () => {
 });
 
 test("every call exists in the ABI with as many arguments, and in the fake", () => {
-  const o = { what: "loaves", place: "", count: 1, who: "person", closesAt: 9, every: 0, shape: 0, color: 0 } as const;
+  const o = { from: "", what: "loaves", place: "", count: 1, who: "person", closesAt: 9, every: 0, shape: 0, color: 0 } as const;
   for (const c of [giveCall(o), joinCall(1, 1, "0x"), sealCall(1, 1), drawCall(1, 1), collectCall(1, 1), passCall(1, 1), moreCall(1, 1, 1), againCall(1, 1, 9), stopCall(1), postCall(1, 1, "0x")]) {
     const f = ABI.find((x) => x.type === "function" && x.name === c.fn);
     assert.ok(f && f.type === "function" && f.inputs.length === c.args.length, c.fn);

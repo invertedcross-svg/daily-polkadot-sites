@@ -21,7 +21,7 @@ contract OneEachTest is Test {
     // ------------------------------------------------------------ helpers
 
     function _offer(uint32 count, OneEach.Who who, uint32 every) private view returns (OneEach.Offer memory) {
-        return OneEach.Offer("loaves", "the side door", count, who, uint64(block.timestamp) + DAY, every, 1, 2);
+        return OneEach.Offer("the bakery", "loaves", "the side door", count, who, uint64(block.timestamp) + DAY, every, 1, 2);
     }
 
     function _give(uint32 count, uint32 every) private returns (uint256 id) {
@@ -70,11 +70,12 @@ contract OneEachTest is Test {
     // ------------------------------------------------------------ the giver sets it up
 
     function test_the_giver_sets_all_of_it() public {
-        OneEach.Offer memory f = OneEach.Offer("beta keys", "", 200, OneEach.Who.Person, uint64(block.timestamp) + DAY, 7 days, 3, 4);
+        OneEach.Offer memory f = OneEach.Offer("a studio", "beta keys", "", 200, OneEach.Who.Person, uint64(block.timestamp) + DAY, 7 days, 3, 4);
         vm.prank(GIVER);
         uint256 id = o.give(f);
         OneEach.Giveaway memory g = o.giveaway(id);
         assertEq(g.giver, GIVER);
+        assertEq(g.from, "a studio");
         assertEq(g.what, "beta keys");
         assertEq(g.place, "");
         assertEq(uint8(g.who), 1);
@@ -90,6 +91,10 @@ contract OneEachTest is Test {
     function test_what_cannot_be_given() public {
         OneEach.Offer memory f = _offer(1, OneEach.Who.Account, 0);
         f.what = "";
+        vm.expectRevert(OneEach.BadWords.selector);
+        o.give(f);
+        f = _offer(1, OneEach.Who.Account, 0);
+        f.from = "forty letters are enough for any name at all";
         vm.expectRevert(OneEach.BadWords.selector);
         o.give(f);
         f = _offer(0, OneEach.Who.Account, 0);

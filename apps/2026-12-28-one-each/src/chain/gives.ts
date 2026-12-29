@@ -28,7 +28,7 @@ export const postCall = (id: number, round: number, codes: Hex): Call => ({ fn: 
 
 type Raw = Record<string, unknown>;
 const low = (x: unknown) => String(x).toLowerCase();
-const toGive = (r: Raw): Giveaway => ({ giver: low(r.giver), who: WHO[Number(r.who)]!, shape: Number(r.shape), color: Number(r.color), every: Number(r.every), count: Number(r.count), rounds: Number(r.rounds), what: String(r.what), place: String(r.place) });
+const toGive = (r: Raw): Giveaway => ({ giver: low(r.giver), who: WHO[Number(r.who)]!, shape: Number(r.shape), color: Number(r.color), every: Number(r.every), count: Number(r.count), rounds: Number(r.rounds), from: String(r.from), what: String(r.what), place: String(r.place) });
 const toRound = (r: Raw): Round => ({
   phase: PHASES[Number(r.phase)]!, count: Number(r.count), size: (r.size as unknown[]).map(Number) as Round["size"], passed: Number(r.passed), collected: Number(r.collected),
   closesAt: Number(r.closesAt), drawBlock: Number(r.drawBlock), drawnAt: Number(r.drawnAt), seed: low(r.seed) as Hex, codes: low(r.codes) as Hex,
@@ -144,7 +144,7 @@ export const rules: Rules<World> = {
   calls: {
     give: (s, [offer], ctx) => {
       const o = offer as Raw;
-      if (String(o.what) === "" || String(o.what).length > 60 || String(o.place).length > 120) ctx.fail("BadWords");
+      if (String(o.what) === "" || String(o.what).length > 60 || String(o.place).length > 120 || String(o.from).length > 40) ctx.fail("BadWords");
       if (Number(o.every) !== 0 && Number(o.every) < 3600) ctx.fail("BadTime");
       const k: Kept = { g: toGive({ ...o, giver: ctx.me, rounds: 0 }), rounds: [], line: [], keyOf: new Map(), last: new Map() };
       s.gives.push(k);

@@ -35,6 +35,8 @@ export interface App {
   files: Files;
   /** A proof that one real person holds the account. It prompts. */
   person(kind: "person" | "scanned", context: Hex): Promise<PersonAnswer>;
+  /** The person's name in the app. It prompts. */
+  username(): Promise<string | null>;
 }
 
 /** Runs `make` once and keeps its answer, but tries again after a failure. */
@@ -83,6 +85,7 @@ export function boot(): App {
     retryAccount: async () => { await (await session())?.retry(); },
     tx: createTx(signer),
     files: new BulletinFiles(() => signing?.signer ?? null),
+    username: async () => (await (await session())?.username()) ?? null,
     person: async (kind, context) => (await (await session())?.person(kind, context)) ?? { ok: false, why: "none" },
   };
 }
