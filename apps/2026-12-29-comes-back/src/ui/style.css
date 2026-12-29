@@ -162,13 +162,13 @@ main:focus-visible, h2:focus-visible { outline: 0; }
   .sand .in { display: grid; align-content: center; }
   .marks:not(.all) { grid-auto-flow: column; grid-auto-columns: 1fr; align-content: stretch; height: 100%; min-height: 100svh; }
   .marks:has(> .strong:only-child):not(.all) { align-content: stretch; }
-  .marks:not(.all) > .strong:only-child { margin: 0 0 0 50%; padding-top: 0; }
-  .marks:not(.all) .mark { flex-direction: column; justify-content: center; gap: .25rem; padding: 0 2rem 0 3.5rem; font-size: var(--name); line-height: 1.25; overflow: visible; }
+  .marks:not(.all) > .strong:only-child { margin: 0 0 0 50%; padding-top: calc(50svh - 2.5rem); }
+  .marks:not(.all) .mark { flex-direction: column; justify-content: start; gap: .25rem; padding: calc(50svh - 2.5rem) 1.5rem 0 3.5rem; font-size: var(--name); line-height: 1.25; overflow: visible; }
   .marks:not(.all) .mark span { text-align: left; }
   .marks:not(.all) .tide { display: none; }
   .marks:not(.all) .tide.down { display: block; }
   .edit { padding: 2rem 3rem 0 3.5rem; }
-  .edit + .go, .sand .go { margin-left: 3.5rem; width: calc(100% - 6.5rem); max-width: 21rem; min-width: 0; }
+  .edit + .go, .sand .go { margin-left: 3.5rem; width: calc(100% - 6.5rem); max-width: 27.5rem; min-width: 0; }
   .sand .small { padding: 0 3rem 0 3.5rem; }
   .loan { padding: 3.25rem 3rem .5rem 3.5rem; }
   .all { align-self: center; }
@@ -185,7 +185,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .sand .in { transition: opacity 250ms; }
   .is-rising .sand .in { transition: none; }
-  .ghost .in { animation: gone 200ms 600ms linear both; }
+  .ghost .in { animation: gone 200ms 450ms linear both; }
   @keyframes gone { to { opacity: 0; } }
   .in > * { animation: come var(--fade) linear; }
   .ghost .in > * { animation: none; }

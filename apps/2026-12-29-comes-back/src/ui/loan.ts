@@ -81,12 +81,12 @@ export class LoanPage {
       const what = role === "decider" ? [big(l.paid), line("went to ", L, ", and ", said(money(l.claim - l.paid)), " to ", B, ".")]
         : lent && l.paid > 0n ? [big(l.paid), line("is yours, for ", thing, ". The rest is home with ", B, ".")]
         : [big(kept), line(lent ? ["is home with ", B, "."] : ["is home with you."])];
-      return { sea: [...what, lent && n.sure ? go(["Lend ", thing.cloneNode(true), " again"], () => this.onAgain(n.thing, l.amount)) : go("Your loans", () => this.c.go({ at: "loans" }))], sand: [marks(past, claimed, l.paid > 0n && role === "borrower" ? mark("Settled", [said(money(l.paid)), " to ", L], true) : null)], over: true };
+      return { sea: [...what, lent && n.sure ? go(["Lend ", thing.cloneNode(true), " again"], () => this.onAgain(n.thing, l.amount)) : go("Your loans", () => this.c.go({ at: "loans" }))], sand: [marks(past, claimed, l.paid === 0n ? mark("Home", "All of it", true) : mark("Settled", role === "borrower" ? [said(money(l.paid)), " to ", L] : null, true))], over: true };
     }
     if (stage === "due") {
       const mineAgain = role === "borrower";
       const send = () => this.ask(mineAgain ? `Take ${money(inIt)} back?` : `Send ${n.borrower} ${money(inIt)}?`, [["To", mineAgain ? "You" : capital(n.borrower)], ["Amount", cash(inIt)]], mineAgain ? "Take it back" : "Send it", backCall(id), true);
-      return show([big(inIt), line(mineAgain ? "is yours again." : ["is ", said(whose(capital(n.borrower))), " again."]), mineAgain ? note("It waits here until you take it.") : null, mineAgain || role === "lender" ? go(mineAgain ? "Take it back" : ["Send it to ", B.cloneNode(true)], send) : null], [marks(comes)]);
+      return show([big(inIt), line(mineAgain ? "is yours again." : ["is ", said(whose(capital(n.borrower))), " again."]), mineAgain ? note("It waits here until you take it.") : null, mineAgain || role === "lender" ? go(mineAgain ? "Take it back" : ["Send it to ", B.cloneNode(true)], send) : null], [marks(mark(dayTime(due, now), "It’s time", true))]);
     }
     if (role === "lender") {
       if (stage === "held") {

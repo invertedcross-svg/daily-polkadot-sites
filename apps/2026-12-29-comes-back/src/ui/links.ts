@@ -94,7 +94,7 @@ export class LinkPage {
     }
     return {
       sea: [sentence([{ data: i.from }, " lends things out, with a deposit. If a loan goes wrong and they can’t agree, you pick the sum."], null, none), go("I’ll do it", () => void agree()), this.note ? el("p", { role: "alert", class: "status" }, this.note) : null],
-      sand: [marks(mark("Until then", "Nothing to do"), mark("If they disagree", "You see both sides, and never hold the money", true))], gone: 0,
+      sand: [marks(mark("Until then", "Nothing to do"), mark("If they disagree", "You see both sides", true))], gone: 0,
     };
   }
 }

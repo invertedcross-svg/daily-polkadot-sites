@@ -17,7 +17,7 @@ float folds(vec2 p,int s,int n){float v=0.,a=.5;for(int i=0;i<n;i++){v+=a*noise(
 float glints(vec2 p){vec2 w=vec2(folds(p*.7+t*.05,9,3),folds(p*.7+vec2(5,2)-t*.04,13,3))*1.6;float n=noise(p+w,2),m=noise(p*1.9+vec2(-w.y,w.x),5);float r=1.-abs(2.*n-1.),q=1.-abs(2.*m-1.);return clamp(pow(r,9.)*.8+pow(q,11.)*.55,0.,1.);}
 float web(vec2 p,int s){vec2 i=floor(p);float a=9.,b=9.;for(int x=-1;x<2;x++)for(int y=-1;y<2;y++){vec2 c=i+vec2(x,y);float d=length(c+vec2(hash(c,s),hash(c,s+1))*.95-p);if(d<a){b=a;a=d;}else b=min(b,d);}return b-a;}
 float near(float a,float b,float x){return smoothstep(a,b,x);}
-float lace(float d,float at,float wide,float thin,float most,float w1,float w2,float where){float q=exp(-pow((d-at)/wide,2.))*near(.38,.56,where);float a=1.-smoothstep(thin*q*.45,thin*q+1e-4,w1),b=1.-smoothstep(.05*q,.2*q+1e-4,w2);return most*clamp(a*step(.02,q)+b*step(.3,q)*.7,0.,1.)*sqrt(q);}
+float lace(float d,float at,float wide,float thin,float most,float w1,float w2,float where){float q=exp(-pow((d-at)/wide,2.))*near(.34,.66,where);float a=1.-smoothstep(thin*q*.45,thin*q+1e-4,w1),b=1.-smoothstep(.05*q,.2*q+1e-4,w2);return most*clamp(a*step(.02,q)+b*step(.3,q)*.7,0.,1.)*sqrt(q);}
 void main(){
  vec2 c=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y)/px;
  vec2 g=side>.5?c.yx:c;                       // x along the shore, y toward it
