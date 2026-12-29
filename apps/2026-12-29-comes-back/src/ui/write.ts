@@ -65,8 +65,8 @@ export class Writer {
     const { t } = this;
     const who = t.to || "they", j = t.judge;
     return ["You lend ", { key: "thing", label: "What", text: t.thing || "something", empty: !t.thing }, " to ", { key: "to", label: "To whom", text: t.to || "someone", empty: !t.to }, ", and the ", { key: "sum", label: "How much", text: money(t.amount) },
-      " deposit returns ", { key: "day", label: "When", text: inline(t.backAt, now) }, ". Damage is paid only if ",
-      ...(j ? [[{ data: who }, " or ", { key: "judge", label: "Who else decides", text: j.name } as Bit], " agrees."] : [{ key: "judge", label: "Who agrees", text: t.to ? `${who} agrees` : "they agree" } as Bit, "."])];
+      " deposit returns ", { key: "day", label: "When", text: inline(t.backAt, now) }, ". Damage is paid if ",
+      ...(j ? [[{ data: who }, " agrees"], " or ", [{ key: "judge", label: "Who decides if you can’t agree", text: j.name }, " decides."] as Bit[]] : [{ key: "judge", label: "Who agrees", text: t.to ? `${who} agrees` : "they agree" } as Bit, "."])];
   }
 
   private examples(): HTMLElement | null {
@@ -88,7 +88,7 @@ export class Writer {
     return {
       top: this.examples(),
       sea: [sentence(this.bits(now), this.open, this.tap), go(!t.thing ? "Name the thing" : !t.to ? "Name the borrower" : t.amount <= 0n ? "Pick a sum" : ["Get ", said(whose(t.to)), " link"], next)],
-      sand: this.open ? [this.editor(now)] : [marks(mark("Today", [said(money(t.amount)), " is locked"]), mark(dayTime(t.backAt, now), ["Back to ", said(t.to || "them")], true))],
+      sand: this.open ? [this.editor(now)] : [marks(mark("Paid", [said(money(t.amount)), " locked"]), mark(dayTime(t.backAt, now), [said(money(t.amount)), " back to ", said(t.to || "them")], true))],
       gone: 0,
     };
   }
@@ -151,7 +151,7 @@ export class Writer {
         el("button", { type: "button", class: "chip", "data-key": "j-none", "aria-pressed": t.judge ? "false" : "true", onclick: () => pick(null) }, "Nobody")),
       el("label", { for: "edit" }, "Or ask someone you both trust"),
       el("div", { class: "field" }, el("input", { id: "edit", "data-key": "edit", autocomplete: "off", maxlength: NAME_MAX, placeholder: "Their name", value: this.typing, oninput: (e) => { this.typing = (e.target as HTMLInputElement).value; this.c.draw(); } }), el("button", { type: "submit", class: "chip", "data-key": "ok", disabled: !this.typing.trim() }, "Copy a link")),
-      el("p", { role: "status", class: "status" }, this.note || (t.judge?.address ? ["Is ", said(whose(t.judge.name)), " account number ", said(numberOf(t.judge.address)), "? Ask them."] : null)));
+      el("p", { role: "status", class: "status" }, this.note || (t.judge?.address ? ["Ask ", said(t.judge.name), " for their number. It should be ", said(numberOf(t.judge.address)), "."] : null)));
   }
 
   // ---------------------------------------------------------------- the link
@@ -187,7 +187,7 @@ export class Writer {
         c.as && made ? quiet(["Open it as ", said(t.to)], () => c.as?.("priya", { at: "join", hash: lendHash(made.offer, made.key) }), "as") : null,
         !made ? photoButton(this.photo ? "Take another" : ["Add a photo of ", said(t.thing)], (p) => { this.photo = p; this.note = p ? "" : "That picture didn’t open. Try another."; c.draw(); }) : null,
       ],
-      sand: this.open ? [this.editor(now)] : [marks(mark("Now", ["Waiting for ", said(t.to)]), mark(dayTime(t.backAt, now), ["Back to ", said(t.to)], true))],
+      sand: this.open ? [this.editor(now)] : [marks(mark("Now", ["Waiting for ", said(t.to)]), mark(dayTime(t.backAt, now), [said(money(t.amount)), " back to ", said(t.to)], true))],
       gone: 0,
     };
   }

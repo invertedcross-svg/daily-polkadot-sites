@@ -57,7 +57,7 @@ export class LinkPage {
     if (me === o.lender) return this.broken(["This is your own link. Send it to ", said(o.to), "."]);
     const lock = () => this.c.sheet.open({
       title: `Put ${money(o.amount)} down?`, yes: `Put down ${money(o.amount)}`,
-      rows: [["Amount", cash(o.amount)], ["Held by", `Neither of you: a contract on Paseo, a test network`], ["Yours again", capital(day)], [`${capital(o.from)} is paid if`, o.decider === NOBODY ? "You agree" : `You or ${o.judge} agrees`], ["Fee", "Covered by the app"]],
+      rows: [["Amount", cash(o.amount)], ["Held by", `Neither of you: a contract on Paseo, a test network`], ["Yours again", capital(day)], [`${capital(o.from)} is paid if`, o.decider === NOBODY ? "You agree" : `You agree or ${o.judge} decides`], ["Fee", "Covered by the app"]],
       call: async () => { await w.account(); return lockCall({ lender: o.lender, decider: o.decider, amount: o.amount, backAt: o.backAt, terms: termsOf(o) }); },
       done: async () => { await w.open(this.hash); await w.look(); const id = await w.used(o).catch(() => 0); this.c.go(id ? { at: "loan", id } : { at: "loans" }); },
     });
@@ -70,7 +70,7 @@ export class LinkPage {
         o.decider !== NOBODY ? quiet(["Who is ", said(o.judge), "?"], () => { this.who = !this.who; this.c.draw(); }, "who") : null,
       ],
       sand: [this.who ? el("div", { class: "edit" }, el("p", {}, said(o.from), " picked ", said(o.judge), " to settle it if you two can’t."), el("p", {}, "Don’t know ", said(o.judge), "? Ask for someone you both trust, before you pay."), el("p", {}, said(whose(o.judge)), " number: ", el("b", { "data-content": true }, numberOf(o.decider))))
-        : marks(mark("Today", [said(money(o.amount)), " is locked"]), mark(dayTime(o.backAt, now), "Back to you", true))],
+        : marks(mark("Paid", [said(money(o.amount)), " locked"]), mark(dayTime(o.backAt, now), [said(money(o.amount)), " back to you"], true))],
       gone: 0,
     };
   }

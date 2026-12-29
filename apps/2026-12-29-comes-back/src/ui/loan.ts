@@ -16,6 +16,7 @@ import { cash } from "./words.ts";
 
 const WORDS_MAX = 160;
 type Kid = Parameters<typeof el>[2];
+const note = (text: string) => el("p", { class: "note" }, text);
 const rowLine = (hot: boolean) => tideLine(hot ? 0.35 : 0.5, hot ? 4 : 1.5, false);
 
 export class LoanPage {
@@ -71,7 +72,7 @@ export class LoanPage {
     const thing = said(n.thing);
     const past = mark(dayTime(l.lockedAt, now), [role === "borrower" ? "You" : B.cloneNode(true), " put ", said(money(l.amount)), " down"]);
     const claimed = l.claim > 0n ? mark(dayTime(l.claimedAt, now), [role === "lender" ? "You" : L.cloneNode(true), " asked for ", said(money(l.claim))]) : null;
-    const comes = mark(dayTime(due, now), [l.claim > 0n ? "If unsettled, back to " : "Back to ", role === "borrower" ? "you" : B.cloneNode(true)], true);
+    const comes = mark(dayTime(due, now), [...(l.claim > 0n ? ["If nobody agrees, back to "] : [said(money(inIt)), " back to "]), role === "borrower" ? "you" : B.cloneNode(true)], true);
     const show = (sea: Kid[], sand: Kid[], more: Partial<Shown> = {}): Shown => ({ sea, sand, gone: gone(l, now), ...more });
 
     if (stage === "done") {
@@ -85,7 +86,7 @@ export class LoanPage {
     if (stage === "due") {
       const mineAgain = role === "borrower";
       const send = () => this.ask(mineAgain ? `Take ${money(inIt)} back?` : `Send ${n.borrower} ${money(inIt)}?`, [["To", mineAgain ? "You" : capital(n.borrower)], ["Amount", cash(inIt)]], mineAgain ? "Take it back" : "Send it", backCall(id), true);
-      return show([big(inIt), line(mineAgain ? "is yours again." : ["is ", said(whose(capital(n.borrower))), " again."]), mineAgain || role === "lender" ? go(mineAgain ? "Take it back" : ["Send it to ", B.cloneNode(true)], send) : null], [marks(comes)]);
+      return show([big(inIt), line(mineAgain ? "is yours again." : ["is ", said(whose(capital(n.borrower))), " again."]), mineAgain ? note("It waits here until you take it.") : null, mineAgain || role === "lender" ? go(mineAgain ? "Take it back" : ["Send it to ", B.cloneNode(true)], send) : null], [marks(comes)]);
     }
     if (role === "lender") {
       if (stage === "held") {
@@ -145,7 +146,7 @@ export class LoanPage {
         go(bad ? "Pick a sum" : !this.words ? "Say what happened" : ["Ask for ", said(money(v))], next),
         photoButton(this.photo ? "Take another photo" : "Add a photo", (p) => { this.photo = p; this.c.draw(); }),
       ],
-      sand: this.open ? [editor] : [marks(rest ? mark("Now", [said(money(rest)), " back to ", said(n.borrower)]) : null, mark(dayTime(now + SETTLE, now), ["If unsettled, back to ", said(n.borrower)], true))],
+      sand: this.open ? [editor] : [marks(rest ? mark("Now", [said(money(rest)), " back to ", said(n.borrower)]) : null, mark(dayTime(now + SETTLE, now), ["If nobody agrees, back to ", said(n.borrower)], true))],
       gone: gone(l, now),
     };
   }
