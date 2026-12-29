@@ -29,7 +29,7 @@ export const DEAF = "Can’t reach it right now.", CHANCE = "Chance. Nobody know
 export const cap = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 export const note = (...k: Kid[]): HTMLElement => el("p", { class: "note" }, ...k);
 /** What the second floor promises. */
-export const promise = (when: string): HTMLElement => say("Whoever misses out goes first ", said(when), ".");
+export const promise = (when: string): HTMLElement => say("Whoever misses\u00a0out goes first ", said(when), ".");
 /** Where the button was, while there is nothing to press. */
 export const wait = (text: Kid): HTMLElement => el("p", { class: "wait", role: "status" }, text);
 /** Of a pictured crowd, how many stand out for `some` of the real `n`. */
@@ -63,11 +63,11 @@ export function spread(n: number, some: number): Set<number> {
 }
 
 /** What a crowd can show besides: which one is you, and the things still in the air while the draw is on. */
-export interface Extra { you?: boolean; air?: { look: Look; count: number; /** The draw is made: they are in the hands of those who got one. */ land?: boolean }; /** Whether you got one, once that is known. */ got?: boolean }
+export interface Extra { you?: boolean; air?: { look: Look; count: number; /** The draw is made: they are in the hands of those who got one. */ land?: boolean }; /** Room over the heads, for the same crowd with things in the air next. */ room?: boolean; /** Whether you got one, once that is known. */ got?: boolean }
 /** People in staggered rows, so nobody stands behind anybody: those who get one hold it, the others are plain. */
-export function crowd(n: number, miss: number, holds: Look | null, { you = false, air, got = true }: Extra = {}): Lay {
+export function crowd(n: number, miss: number, holds: Look | null, { you = false, air, room = false, got = true }: Extra = {}): Lay {
   return (w, h) => {
-    const step = 1, deep = 0.9, head = air ? 1.95 : 1.42, tall = head + 0.33;
+    const step = 1, deep = 0.9, head = air || room ? 1.95 : 1.42, tall = head + 0.33;
     const fit = (rows: number) => { const cols = Math.ceil(n / rows + (rows > 1 ? 0.5 : 0)); return { rows, cols, scale: Math.min(w / ((cols - 1) * step + 1.05), h / ((rows - 1) * deep + tall), h > 420 ? 140 : 92) }; };
     const { rows, cols, scale } = Array.from({ length: Math.min(6, Math.max(1, n)) }, (_, i) => fit(i + 1)).reduce((a, b) => (b.scale > a.scale ? b : a));
     const others = spread(you ? n - 1 : n, you && !got ? miss - 1 : miss), without = you && !got ? others.add(n - 1) : others, actors: Actor[] = [], spots: [number, number][] = [];
@@ -105,6 +105,7 @@ export function queue(firsts: number, rest: number, look: Look, stock: number, y
     const scale = Math.min(w / 5.6, h / 3.4, 100), low = -0.62;
     return { scale, x: 1.75 * scale, y: h / 2 - 0.42 * scale, actors: [
       { key: "table", what: "table", x: -1.35, y: -0.7, z: low, size: [2.3, 1.35, 0.62], color: CLOTH },
+      ...Array.from({ length: 12 }, (_, i): Actor => ({ key: `m${i}`, what: "table", x: -1.22 + (i % 4) * 0.53, y: -0.63 + Math.floor(i / 4) * 0.4, size: [0.34, 0.3, 0.012], color: MAT })),
       ...Array.from({ length: Math.min(12, stock) }, (_, i): Actor => ({ key: `t${i}`, what: look.shape, x: -1.05 + (i % 4) * 0.53, y: -0.48 + Math.floor(i / 4) * 0.4, size: 0.95, color: COLOR(look.color) })),
       ...line((w > 480 ? 0.9 : 1) * C30 * scale, (1.75 + 1.57 * C30 + 0.35) * scale).map((i): Actor => ({ ...who(i), x: 1.45 + i * 0.8, y: -0.12 - i * (w > 480 ? 0.1 : 0.2), z: low })),
     ] };

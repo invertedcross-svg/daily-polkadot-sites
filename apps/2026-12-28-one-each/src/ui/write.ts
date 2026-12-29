@@ -71,7 +71,7 @@ export class Writer {
       b: this.open ? [this.editor(now)] : [el("div", { class: "over" }, world("line"), promise(nextTime(o.every)))],
       bar: [go(!o.what ? "Say what it is" : !this.byCode && !o.place.trim() ? "Say where" : "Get the link", () => this.next(now))],
       c: [el("div", { class: "side" }, el("div", {}, say("They see"), go("One for me", c.w.sample ? () => c.go({ at: "take", id: 1 }) : null, true), note("From ", this.live("from", "Who it’s from", o.from || "your name", !o.from))), world("they"))],
-      worlds: { crowd: crowd(pic.people, pic.miss, look), line: queue(pic.miss, 12, look, o.count), they: alone("#f6f4ee", look), ...Object.fromEntries(THINGS.map((_, i) => [`thing${i}`, single({ shape: i, color: o.color }, 1.15, 0.58)])) },
+      worlds: { crowd: crowd(pic.people, pic.miss, look), line: queue(pic.miss, 12, look, o.count), they: alone("#f6f4ee", look), ...Object.fromEntries(THINGS.map((_, i) => [`thing${i}`, single({ shape: i, color: o.color }, 1.2, 0.52)])) },
     };
   }
   examples(): Kid {
@@ -114,7 +114,7 @@ export class Writer {
         const { spot, until } = spotOf(o.place), from = hourOf(o.closesAt);
         return field("Where do they get it?", spot, PLACE_MAX - 16, "the side door", (v) => { this.byCode = false; this.set({ place: placed(tidy(v, PLACE_MAX - 16), until) }); }, [
           spot ? el("div", { class: "chips times", role: "group", "aria-label": "Until when" }, el("span", {}, "Until"), [null, 1, 2, 4].map((n) => { const h = n === null ? null : (from + n) % 24; return chip(h === null ? "any time" : hour(h), h === until, () => this.set({ place: placed(spot, h) }), `until${n}`, h !== null); })) : null,
-          el("div", { class: "chips" }, chip("Send a code instead", this.byCode, () => { this.byCode = !this.byCode; this.set({ place: "" }); }, "by-code")),
+          quiet(this.byCode ? "Hand it over instead" : "Send a code instead", () => { this.byCode = !this.byCode; this.set({ place: "" }); }, "by-code"),
         ]);
       }
       case "who": return el("div", { class: "edit" }, el("p", { class: "ask" }, "Who can take one?"), el("div", { class: "chips even" }, (["person", "scanned", "account"] as const).map((k) => chip(WHO_WORDS[k].short, o.who === k, () => this.set({ who: k }), `who-${k}`))), note(WHO_WORDS[o.who].long), el("div", { class: "row2" }, this.ok()));

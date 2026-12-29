@@ -6,3 +6,4 @@
 2026-12-28 first screen fixes checked at 7523dce. Product reviewer, round 1: rework (better 3: no-shows, no time to come by), no hard fails.
 2026-12-28 commit eb7a2f7: first screen, round 2: 23, rework (typography 3). Design critic, round 1: rework (layout, typography, motion and finish 3). Product reviewer, round 2: rework (app 3), no hard fails.
 2026-12-28 commit cf5498b: first screen, round 3: 24, pass, every score 4. Product reviewer, round 3: pass, every score 4, in-app proof still needed. Design critic, round 2: rework (layout, motion and finish 3).
+2026-12-28 second finish pass: 72 rows, the ones people would notice fixed, the rest in reviews/finish-2.md.

@@ -56,7 +56,7 @@ export class GivePage {
       const draw = () => ask("Draw now?", [["In line", String(n)], ["To give", many(r.count, g.what)], ["Who picks", n > r.count ? CHANCE : "Nobody: enough for all"]], "Draw", async () => sealCall(id, round));
       return {
         a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(n)), say(n === 1 ? "wants one of your " : "want one of your ", said(many(r.count, g.what)), ".")), null, world("crowd"), el("p", { class: "say foot" }, due ? "Time’s up." : ["Draw ", said(drawAt(r, now)), g.every ? [", ", said(every(g.every))] : null, "."])],
-        b: [more ?? el("div", { class: "over" }, world("line"), r.size[0] > 0 ? say(said(String(r.size[0])), r.size[0] === 1 ? " who missed out goes first." : " who missed out go first.") : promise(nextTime(g.every)))],
+        b: [more ?? el("div", { class: "over" }, world("line"), r.size[0] > 0 ? say(said(String(r.size[0])), r.size[0] === 1 ? " who missed\u00a0out goes first." : " who missed\u00a0out go first.") : promise(nextTime(g.every)))],
         bar: [due ? go("Draw now", draw) : link, status(this.set)],
         c: [el("div", {}, add, swap, stop)],
         worlds: { crowd: n ? crowd(pic.people, share(pic.people, r.size[0], n), null) : tray(r.count, look), line: r.size[0] > 0 ? queue(r.size[0], r.size[1], look, r.count) : queue(2, 12, look, r.count) },

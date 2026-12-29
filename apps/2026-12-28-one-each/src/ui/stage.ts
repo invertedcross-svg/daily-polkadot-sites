@@ -123,7 +123,7 @@ export class Stage {
       const b = this.bodies.get(`${i} ${a.key}`)!;
       if (b.wait > 0) continue;
       const k = a.size ?? 1, size = typeof k === "number" ? ([k, k, k] as const) : k, solid = solidOf(a.what);
-      yield { solid, at: [b.x, b.y, b.z], size, tint: tintOf(a.color), shadow: solid.shadow * size[0] };
+      yield { solid, at: [b.x, b.y, b.z], size, tint: tintOf(a.color), shadow: (a.z ?? 0) > 1 ? 0 : solid.shadow * size[0] };
       if (a.holds) yield { solid: (THINGS[a.holds.shape] ?? THINGS[3]!).solid, at: [b.x + 0.19 * size[0], b.y + 0.19 * size[1], b.z + 0.42 * size[2]], size, tint: tintOf(COLORS[a.holds.color] ?? COLORS[0]!), shadow: 0 };
     }
   }
