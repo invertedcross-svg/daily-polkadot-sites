@@ -49,7 +49,7 @@ export class Writer {
   private shut = (e?: Event) => { e?.preventDefault(); const k = this.open; this.open = null; this.c.draw(); document.querySelector<HTMLElement>(`[data-key="live-${k}"]`)?.focus({ preventScroll: true }); };
 
   private live(k: Key, label: string, text: string, blank = false, data = true, before = "", after = ""): HTMLElement {
-    return el("button", { type: "button", class: `live${blank ? " blank" : ""}${before || after ? " part" : ""}`, "data-content": data && !blank && !before && !after, "data-key": `live-${k}`, "aria-label": `${label}: ${text}. Change it`, "aria-expanded": this.open === k ? "true" : "false", onclick: () => this.tap(k) }, before || after ? [before, el("span", { "data-content": data && !blank }, text), after] : text);
+    return el("button", { type: "button", class: `live${blank ? " blank" : ""}${before || after ? " part" : ""}`, "data-content": data && !blank, "data-key": `live-${k}`, "aria-label": `${label}: ${before}${text}${after} Change it`, "aria-expanded": this.open === k ? "true" : "false", onclick: () => this.tap(k) }, before || after ? [before, el("span", {}, text), after] : text);
   }
   private step(by: number, name: string, sign: string): HTMLElement {
     const to = this.o.count + by;
@@ -113,7 +113,7 @@ export class Writer {
       case "where": {
         const { spot, until } = spotOf(o.place), from = hourOf(o.closesAt);
         return field("Where do they get it?", spot, PLACE_MAX - 16, "the side door", (v) => { this.byCode = false; this.set({ place: placed(tidy(v, PLACE_MAX - 16), until) }); }, [
-          spot ? el("div", { class: "chips times", role: "group", "aria-label": "Until when" }, el("span", {}, "Until"), [null, 1, 2, 4, 8].map((n) => { const h = n === null ? null : (from + n) % 24; return chip(h === null ? "any time" : hour(h), h === until, () => this.set({ place: placed(spot, h) }), `until${n}`, h !== null); })) : null,
+          spot ? el("div", { class: "chips times", role: "group", "aria-label": "Until when" }, el("span", {}, "Until"), [null, 1, 2, 4].map((n) => { const h = n === null ? null : (from + n) % 24; return chip(h === null ? "any time" : hour(h), h === until, () => this.set({ place: placed(spot, h) }), `until${n}`, h !== null); })) : null,
           el("div", { class: "chips" }, chip("Send a code instead", this.byCode, () => { this.byCode = !this.byCode; this.set({ place: "" }); }, "by-code")),
         ]);
       }
