@@ -39,3 +39,9 @@ Three accounts, the sum, the day and how it ended.
 - "Your loans" is the button when nothing else is left to do, and "Loans" the link above it.
 - A broken link has bare sand. There is no day to show.
 - In a screenshot of a whole page the sheet ends where the window does. On a phone it is at the bottom.
+- The line and the foam meet on the day itself, and on a link that ran out. The water has come as far as the line.
+- A day within the week has a name, a later one a date: "Tuesday, 4 pm", "Jan 10, 4 pm".
+- "Pick a sum" opens the sums on one screen and waits for one on two others.
+- Names in the "Sample, as" row shift by a pixel or two when another one is chosen.
+- A finished loan ends on "Home" with no hour. The contract doesn't keep the hour it ended.
+- Sums are in dollars everywhere, and in test CASH on the sheet that is signed.

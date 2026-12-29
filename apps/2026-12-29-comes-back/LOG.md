@@ -7,3 +7,4 @@
 2026-12-29 design critic, round 1: rework (motion 3, economy 3, finish 3). Product reviewer, round 1: rework (better 3, app 3), no hard fails.
 2026-12-29 product reviewer, round 2: pass, 4 on every score, no hard fails, in-app proof still needed.
 2026-12-29 design critic, round 2, commit efbccde: rework (finish 3, everything else 4 or 5). Desktop labels now share a line, the home screen ends on the return, the buttons fit under the photo.
+2026-12-29 second finish pass: 36 rows, fixed or listed in weak-spots.md.

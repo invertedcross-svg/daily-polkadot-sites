@@ -42,8 +42,10 @@ export const quiet = (text: Kid, tap: () => void, key = "quiet"): HTMLButtonElem
 
 /** A mark on the sand: when, and what becomes of the money then. */
 export function mark(when: string, what: Kid, strong = false): HTMLElement {
-  const [flat, weight] = strong ? [0.35, 4] : [0.55, 1.5];
-  return el("li", { class: strong ? "mark strong" : "mark" }, tideLine(flat, weight, false, when.length), tideLine(flat, weight, true, when.length), el("b", {}, said(when)), el("span", {}, what));
+  const [flat, weight] = strong ? [0.35, 4] : [0.8, 1.5];
+  // The first thin line keeps the shore's own curve, so the water never touches it by chance.
+  const turn = strong ? when.length : 0;
+  return el("li", { class: strong ? "mark strong" : "mark" }, tideLine(flat, weight, false, turn), tideLine(flat, weight, true, turn), el("b", {}, said(tied(when))), el("span", {}, what));
 }
 export const marks = (...kids: Kid[]): HTMLElement => el("ul", { class: "marks" }, ...kids);
 
