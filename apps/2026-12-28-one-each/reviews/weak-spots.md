@@ -36,3 +36,12 @@
 ## What a stranger still sees
 
 What is given, by what name, where, how many, how many came, and for each person an account made for this site, the time and the outcome.
+
+## Finish, left as is
+
+- "Giveaways" is missing at the top for someone who has none. There is nothing to open.
+- The line in the pink strip shows as many people as fit whole. The number beside it is exact.
+- More than 20 people are drawn as 20, with the same share going home without.
+- The person looking is near black in the crowd, at the counter and in the line. Whoever goes first is violet.
+- "One for me" on the first screen works: it opens what the people with the link see.
+- "1 loaves": the giver types the word once, and it isn't bent to fit one.
