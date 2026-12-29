@@ -9,7 +9,7 @@ You set all of it: the thing in your own words, its shape and color, how many, w
 1. On Tuesday a bakery types "loaves", 12, side door, Saturday at 10, every week.
 2. 16 people open the link and tap once. Being first changes nothing.
 3. On Saturday the contract draws 12 of them. Each gets a number.
-4. At the side door they press **I'm at the counter**, and the baker's screen fills in.
+4. At the side door they press **I'm here**, and the baker's screen fills in.
 5. The other 4 go first next Saturday.
 
 ## What the chain does for them

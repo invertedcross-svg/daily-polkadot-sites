@@ -4,7 +4,7 @@ import type { Failure, Sent } from "../chain/errors.ts";
 
 const refused: Record<string, string> = {
   AlreadyIn: "You’re in this one already.",
-  NotAPerson: "The app hasn’t checked you’re a person yet. Do that in its settings first.",
+  NotAPerson: "The Polkadot app hasn’t checked you yet. Do that in its settings, then try again.",
   NoProof: "The app didn’t answer. Try again.",
   NotOpen: "This one just closed.",
   NoneLeft: "Someone just took the last one.",
@@ -18,7 +18,7 @@ const said: Partial<Record<Failure["code"], string>> = {
   "no-host": "This needs the Polkadot app.",
   "no-account": "Sign in to the Polkadot app first.",
   "not-allowed": "The app isn’t allowed to send. Try again and say yes.",
-  declined: "You said no in the app. Nothing happened.",
+  declined: "You said no in the Polkadot app. Nothing happened.",
   timeout: "The network is slow. Nothing happened.",
   "fees-short": "There isn’t enough for the network’s fee.",
   unconfirmed: "It may still go through. Look again in a minute.",

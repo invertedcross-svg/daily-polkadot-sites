@@ -57,7 +57,7 @@ test("from the first line to the counter, in the chat alone", async () => {
   const [won, lost] = /number 1/.test(a.all()) ? [a, b] : [b, a];
   assert.match(lost.all(), /You go first next week/);
   await won.say("1");
-  assert.match(won.last(), /at the counter now/);
+  assert.match(won.last(), /are you there now/i);
   await won.say("1");
   await giver.look();
   assert.match(giver.all(), /1 of 1 loaves handed over/);

@@ -3,7 +3,7 @@
 ## What it does not prove
 
 - **That the thing exists.** Nobody checks that there are 12 loaves, or that the giver's name is theirs. The name is typed by the giver.
-- **That it was handed over.** Pressing "I'm at the counter" says the person says they are there. The giver sees the number appear and hands the thing to the phone in front of them.
+- **That it was handed over.** Pressing "I'm here" says the person says they are there. The giver sees the number appear and hands the thing to the phone in front of them.
 - **That a winner needs it, or keeps it.** A ticket or a code can be sold once it is out.
 - **The personhood proof on a phone.** The contract's side is tested against a stand-in for the network's own check. No verified person has got in line from a phone yet.
 
@@ -26,7 +26,7 @@
 
 ## What a confused person could do
 
-- **Press "I'm at the counter" at home.** The question says to press it at the counter. The number is then used, and the giver still sees it on the screen.
+- **Press "I'm here" at home.** The question asks whether they are there now. The number is then used, and the giver still sees it on the screen.
 - **Two tabs.** Every tap is checked against the contract before it is signed.
 - **A refresh while signing.** The page reads the contract again and shows what is true.
 

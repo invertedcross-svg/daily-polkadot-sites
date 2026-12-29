@@ -123,7 +123,7 @@ async function open(app: App, stage: Stage | null, inHost: boolean): Promise<voi
     last = shown();
     put(top, el("h1", {}, place.at === "write" ? "One Each" : el("button", { type: "button", "data-key": "home", onclick: () => ctx.go({ at: "write" }) }, "One Each")),
       place.at === "write" ? writer.examples() : null,
-      place.at !== "all" && !(place.at === "write" && stage) && all?.length ? el("button", { type: "button", class: "nav", "data-key": "all", onclick: () => ctx.go({ at: "all" }) }, "Yours") : null);
+      place.at !== "all" && !(place.at === "write" && stage) && all?.length ? el("button", { type: "button", class: "nav", "data-key": "all", onclick: () => ctx.go({ at: "all" }) }, "Giveaways") : null);
     put(a, last.a);
     put(b, last.b?.length ? el("div", { class: "in" }, last.b) : null);
     put(bar, last.bar ?? []);

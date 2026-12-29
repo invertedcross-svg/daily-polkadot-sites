@@ -67,7 +67,7 @@ function tell(s: Seen, round: number, r: Round, m: Mine, me: string, now: number
   if (turn === "draw" && m.state === "in") offer("seal", `Draw for ${g.what}`);
   if (turn === "drawing" && m.state === "in") offer("draw", `See if I got one`);
   if (turn === "got") {
-    if (g.place) { say("got", `You got one of the ${g.what}: number ${m.rank}, ${g.place}.`); offer("collect", "I’m at the counter, hand it over"); }
+    if (g.place) { say("got", `You got one of the ${g.what}: number ${m.rank}, ${g.place}.`); offer("collect", "I’m here, hand it over"); }
     else if (BigInt(r.codes) > 0n) say("code", `Your code for ${g.what} is here: ${APP_URL}${giveHash(id)}`);
     else say("got", `You got one of the ${g.what}. The code follows.`);
     if (g.place || BigInt(r.codes) === 0n) offer("pass", `Pass my ${g.what} on`);
@@ -108,7 +108,7 @@ export function makeScript(d: Deps): Script {
       case "join": return { call: joinCall(id, round, await d.box(), await d.proof(g)), done: r.phase === "drawn" ? "It’s yours." : `You’re in. Draw ${inline(r.closesAt, now)}.`, tells: tells("in") };
       case "seal": return { call: sealCall(id, round), done: people(r) > r.count ? "Names are in. A block nobody has seen yet picks." : "Enough for everyone." };
       case "draw": return { call: drawCall(id, round), done: "Drawn." };
-      case "collect": return { call: collectCall(id, round), review: "Are you at the counter now? It works once.", done: `Handed over, ${clock(now)}.` };
+      case "collect": return { call: collectCall(id, round), review: "Are you there now? It works once.", done: `Handed over, ${clock(now)}.` };
       case "pass": return { call: passCall(id, round), review: "Give yours to the next in line? You can’t take it back.", done: "Passed on." };
       default: { const at = g.every ? r.closesAt + g.every : setDay(now, 1, 10); return { call: againCall(id, g.count, at), review: `${many(g.count, g.what)} again, draw ${inline(at, now)}?`, done: `Open. Same link: ${WEB_URL}${giveHash(id)}` }; }
     }

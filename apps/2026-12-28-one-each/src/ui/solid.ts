@@ -43,19 +43,21 @@ function slab(outline: readonly (readonly [number, number])[], y: number, d: num
 }
 
 const PERSON: Solid = { shadow: 0.3, faces: [...lathe([[0.3, 0], [0.19, 0.86]], 10), ...lathe([[0.1, 0.88], [0.2, 0.95], [0.245, 1.08], [0.2, 1.21], [0.08, 1.29]], 10)] };
+/** Longer than it is wide. */
+const long = (faces: Face[]): Face[] => faces.map((f) => ({ ...f, at: f.at.map(([x, y, z]): P3 => [x * 1.4, y * 0.9, z]) }));
 const TABLE: Solid = { shadow: 0, faces: box(0, 0, 0, 1, 1, 1) };
 
-const [LEAF, PAPER, STEEL] = ["#4c9a5b", "#f6f4ee", "#c9d3dc"].map(rgb) as [RGB, RGB, RGB];
+const [LEAF, PAPER, STEEL, CRUST] = ["#4c9a5b", "#f6f4ee", "#c9d3dc", "#8a4a1d"].map(rgb) as [RGB, RGB, RGB, RGB];
 /** What can be given away, each about 0.4 across, standing on the ground at the middle. */
 export const THINGS: { name: string; solid: Solid }[] = [
-  { name: "Loaf", solid: { shadow: 0.2, faces: lathe([[0.17, 0], [0.2, 0.1], [0.1, 0.2]], 8) } },
-  { name: "Ticket", solid: { shadow: 0.16, faces: [...slab([[-0.24, 0], [0.24, 0], [0.24, 0.28], [-0.24, 0.28]], -0.03, 0.06), ...slab([[0.08, 0], [0.12, 0], [0.12, 0.28], [0.08, 0.28]], 0.03, 0.005, PAPER)] } },
-  { name: "Key", solid: { shadow: 0.12, faces: [...slab([[-0.045, 0], [0.13, 0], [0.13, 0.05], [0.045, 0.05], [0.045, 0.1], [0.1, 0.1], [0.1, 0.15], [0.045, 0.15], [0.045, 0.24], [-0.045, 0.24]], -0.03, 0.06), ...slab(Array.from({ length: 8 }, (_, i) => { const a = (Math.PI * (2 * i + 1)) / 8; return [0.13 * Math.cos(a), 0.34 + 0.13 * Math.sin(a)] as const; }), -0.03, 0.06), ...slab(Array.from({ length: 6 }, (_, i) => { const a = (Math.PI * (2 * i + 1)) / 6; return [0.05 * Math.cos(a), 0.36 + 0.05 * Math.sin(a)] as const; }), 0.03, 0.004, rgb("#1d1430"))] } },
-  { name: "Box", solid: { shadow: 0.2, faces: [...box(-0.18, -0.18, 0, 0.36, 0.36, 0.28), ...box(-0.19, -0.05, 0, 0.38, 0.1, 0.29, PAPER)] } },
-  { name: "Jar", solid: { shadow: 0.17, faces: [...lathe([[0.15, 0], [0.17, 0.06], [0.17, 0.22], [0.12, 0.28]], 10), ...lathe([[0.13, 0.28], [0.13, 0.35]], 10, STEEL)] } },
-  { name: "Plant", solid: { shadow: 0.17, faces: [...lathe([[0.11, 0], [0.16, 0.18]], 8), ...lathe([[0.03, 0.18], [0.2, 0.3], [0.13, 0.44], [0, 0.56]], 7, LEAF)] } },
-  { name: "Book", solid: { shadow: 0.2, faces: [...box(-0.2, -0.15, 0, 0.4, 0.3, 0.05), ...box(-0.18, -0.14, 0.05, 0.37, 0.28, 0.07, PAPER), ...box(-0.2, -0.15, 0.12, 0.4, 0.3, 0.05)] } },
-  { name: "Ball", solid: { shadow: 0.17, faces: lathe([[0.06, 0], [0.15, 0.05], [0.19, 0.17], [0.15, 0.29], [0.06, 0.34]], 9) } },
+  { name: "loaf", solid: { shadow: 0.21, faces: [...long(lathe([[0.15, 0], [0.19, 0.08], [0.16, 0.17], [0.06, 0.22]], 8)), ...[-0.11, 0, 0.11].flatMap((x) => box(x - 0.012, -0.07, 0.2, 0.024, 0.14, 0.03, CRUST))] } },
+  { name: "ticket", solid: { shadow: 0.16, faces: [...slab([[-0.24, 0], [0.24, 0], [0.24, 0.28], [-0.24, 0.28]], -0.03, 0.06), ...slab([[0.08, 0], [0.12, 0], [0.12, 0.28], [0.08, 0.28]], 0.03, 0.005, PAPER)] } },
+  { name: "key", solid: { shadow: 0.12, faces: [...slab([[-0.045, 0], [0.13, 0], [0.13, 0.05], [0.045, 0.05], [0.045, 0.1], [0.1, 0.1], [0.1, 0.15], [0.045, 0.15], [0.045, 0.24], [-0.045, 0.24]], -0.03, 0.06), ...slab(Array.from({ length: 8 }, (_, i) => { const a = (Math.PI * (2 * i + 1)) / 8; return [0.13 * Math.cos(a), 0.34 + 0.13 * Math.sin(a)] as const; }), -0.03, 0.06), ...slab(Array.from({ length: 6 }, (_, i) => { const a = (Math.PI * (2 * i + 1)) / 6; return [0.05 * Math.cos(a), 0.36 + 0.05 * Math.sin(a)] as const; }), 0.03, 0.004, rgb("#1d1430"))] } },
+  { name: "box", solid: { shadow: 0.2, faces: [...box(-0.18, -0.18, 0, 0.36, 0.36, 0.28), ...box(-0.19, -0.05, 0, 0.38, 0.1, 0.29, PAPER)] } },
+  { name: "jar", solid: { shadow: 0.17, faces: [...lathe([[0.15, 0], [0.17, 0.06], [0.17, 0.22], [0.12, 0.28]], 10), ...lathe([[0.13, 0.28], [0.13, 0.35]], 10, STEEL)] } },
+  { name: "plant", solid: { shadow: 0.17, faces: [...lathe([[0.11, 0], [0.16, 0.18]], 8), ...lathe([[0.03, 0.18], [0.2, 0.3], [0.13, 0.44], [0, 0.56]], 7, LEAF)] } },
+  { name: "book", solid: { shadow: 0.2, faces: [...box(-0.2, -0.15, 0, 0.4, 0.3, 0.05), ...box(-0.18, -0.14, 0.05, 0.37, 0.28, 0.07, PAPER), ...box(-0.2, -0.15, 0.12, 0.4, 0.3, 0.05)] } },
+  { name: "ball", solid: { shadow: 0.17, faces: lathe([[0.06, 0], [0.15, 0.05], [0.19, 0.17], [0.15, 0.29], [0.06, 0.34]], 9) } },
 ];
 export const COLORS = ["#dd8a43", "#ef6a5b", "#7a5cd6", "#2f9e6e", "#2f62c9", "#f6f4ee"];
 export const SOLIDS = { person: PERSON, table: TABLE } as const;
