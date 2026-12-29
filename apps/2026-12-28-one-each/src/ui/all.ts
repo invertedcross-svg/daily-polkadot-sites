@@ -9,7 +9,7 @@ import { DEAF, go, note, crowd, say, tray, type Ctx, type Shown } from "./parts.
 const WORDS: Partial<Record<Turn, string>> = { got: "You got one", missed: "You go first next time", collected: "Picked up", passed: "Passed on", draw: "Time to draw", drawing: "Drawing", leftover: "Some left", gone: "All gone", off: "Called off" };
 export function allPage(c: Ctx, turn: (s: Seen, now: number) => Turn): Shown {
   const { all, me, now, trouble } = c.w.state.get();
-  if (!all?.length) return { a: [say(trouble ? DEAF : all ? "Nothing here yet." : "Looking"), all ? note("Give something away, or open someone’s link.") : null], bar: [trouble ? go("Try again", () => void c.w.look()) : go("Give something away", () => c.go({ at: "write" }))] };
+  if (!all?.length) return { a: [say(trouble ? DEAF : all ? "Nothing here yet." : "Looking"), all ? note("Or open someone’s link.") : null], bar: [trouble ? go("Try again", () => void c.w.look()) : go("Give something away", () => c.go({ at: "write" }))] };
   const line = (s: Seen): string => {
     if (s.g.giver !== me) { const t = turn(s, now); return WORDS[t] ?? `Draw ${inline(s.r.closesAt, now)}`; }
     if (s.r.phase === "open") return now >= s.r.closesAt ? "Time to draw" : `${people(s.r)} in line, draw ${inline(s.r.closesAt, now)}`;

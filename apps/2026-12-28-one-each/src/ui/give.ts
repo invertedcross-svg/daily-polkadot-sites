@@ -73,7 +73,7 @@ export class GivePage {
         worlds: { crowd: crowd(pic.people, share(pic.people, r.size[0], n), null, { air: { look, count: pic.people - pic.miss, turn: now } }) },
       };
     }
-    if (r.phase === "off") return { a: [say("Called off.")], b: [note(OWED)], bar: [go("Start it again", () => again(g.count))], c: [note("The same link works.")] };
+    if (r.phase === "off") return { a: [say("Called off.")], b: [note(OWED)], bar: [go("Start it again", () => again(g.count))], c: [null] };
 
     const got = winners(r), over = left(r), todo = got - r.collected;
     const wait4 = n - r.count - r.passed, late = lateAt(g.place, r), over4 = late !== null && now >= late;
@@ -86,7 +86,7 @@ export class GivePage {
     const list = readCodes(this.text);
     const middle: Kid = digital
       ? codes ? [say("The codes are out."), note("Each phone opens its own.")] : [el("div", { class: "edit" }, el("label", { for: "edit" }, "Paste ", said(String(got)), " codes, one to a line"), el("textarea", { id: "edit", "data-key": "edit", value: this.text, oninput: (e) => { this.text = (e.target as HTMLTextAreaElement).value; c.draw(); } }), list.length ? note(said(String(list.length)), " of ", said(String(got)), " here.") : null)]
-      : [say(todo === 0 ? "Everyone has been." : nums?.done.length ? ["Number ", said(String(nums.done.at(-1))), " just took one."] : "Nobody at the counter yet."), el("ul", { class: "numbers", "aria-label": "Numbers handed over" }, Array.from({ length: Math.min(60, r.count + r.passed) }, (_, i) => el("li", { "data-content": true, class: nums?.done.at(-1) === i + 1 && todo > 0 ? "done now" : nums?.done.includes(i + 1) ? "done" : nums?.gave.includes(i + 1) || i + 1 > n ? "gave" : "" }, String(i + 1))))];
+      : [say(todo === 0 ? "Everyone has been." : nums?.done.length ? ["Number ", said(String(nums.done.at(-1))), " just took one."] : "Nobody here yet."), el("ul", { class: "numbers", "aria-label": "Numbers handed over" }, Array.from({ length: Math.min(60, r.count + r.passed) }, (_, i) => el("li", { "data-content": true, class: nums?.done.at(-1) === i + 1 && todo > 0 ? "done now" : nums?.done.includes(i + 1) ? "done" : nums?.gave.includes(i + 1) || i + 1 > n ? "gave" : "" }, String(i + 1))))];
     return {
       a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(digital ? got : r.collected)), digital ? say("won one of your ", said(many(r.count, g.what)), ".") : over4 ? say(said(g.what), " handed over.") : say("of ", said(many(got, g.what)), " handed over.")), null, world("tray"), el("p", { class: "say foot" }, over > 0 ? [said(String(over)), " left: first come, first served."] : [said(String(n - r.count - r.passed)), " missed out, and go first ", said(nextTime(g.every)), "."])],
       b: [more ?? el("div", {}, middle)],

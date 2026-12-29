@@ -1,7 +1,7 @@
 // The pieces the screens are made of, and the small worlds they show.
 
 import type { World } from "../state/world.ts";
-import { el, type Kid } from "./el.ts";
+import { el, said, type Kid } from "./el.ts";
 import type { Sheet } from "./sheet.ts";
 import { COLORS } from "./solid.ts";
 import type { Actor, Spot } from "./stage.ts";
