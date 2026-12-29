@@ -66,7 +66,7 @@ function words(bits: readonly Bit[], open: string | null, tap: (key: string) => 
 const sum = (o: { amount: bigint }) => money(o.amount);
 /** The deal as the borrower reads it. */
 export const forBorrower = (o: Offer, now: number): Bit[] => [
-  { data: o.from }, " lends you ", { data: o.thing }, ". Your ", { data: sum(o) }, " deposit comes back ", { data: inline(o.backAt, now) },
+  { data: o.from }, " lends you ", { data: o.thing }, ", and your ", { data: sum(o) }, " deposit comes back ", { data: inline(o.backAt, now) },
   ". Damage is paid only if ", ...(o.decider === NOBODY ? ["you agree."] : [["you or ", { data: o.judge }], " agrees."]),
 ];
 

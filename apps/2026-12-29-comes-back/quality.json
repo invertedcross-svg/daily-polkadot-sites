@@ -1,15 +1,15 @@
 {
   "timezone": "America/New_York",
   "states": [
-    { "name": "start", "hash": "" },
+    { "name": "start", "hash": "", "hero": true },
     { "name": "start-word", "hash": "", "clicks": ["[data-key='live-day']"] },
     { "name": "start-decider", "hash": "", "clicks": ["[data-key='live-judge']"] },
     { "name": "send", "hash": "", "clicks": ["[data-key='go']"] },
     { "name": "join", "hash": "#demo=join", "wait": 1200 },
     { "name": "join-review", "hash": "#demo=join", "wait": 1200, "clicks": ["[data-key='go']"] },
     { "name": "loans", "hash": "#demo=loans", "wait": 1000 },
-    { "name": "held", "hash": "#demo=held", "wait": 1000 },
-    { "name": "home", "hash": "#demo=held", "wait": 1000, "clicks": ["[data-key='go']", ".sheet [data-key='yes']"], "motion": true },
+    { "name": "held", "hash": "#demo=held", "wait": 1000, "hero": true },
+    { "name": "home", "hash": "#demo=held", "wait": 1000, "clicks": ["[data-key='go']", ".sheet [data-key='yes']"], "motion": true, "hero": true },
     { "name": "claim", "hash": "#demo=held", "wait": 1000, "clicks": ["[data-key='quiet']"] },
     { "name": "out", "hash": "#demo=out", "wait": 1000 },
     { "name": "due", "hash": "#demo=due", "wait": 1000 },

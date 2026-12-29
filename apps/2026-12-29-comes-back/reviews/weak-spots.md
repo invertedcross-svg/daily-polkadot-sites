@@ -1,0 +1,31 @@
+# Weak spots
+
+## What it does not prove
+
+- **What the thing was like.** The photo of today shows what the lender chose to show. Its fingerprint is in the link, so it can't be swapped later, but nothing says it is honest.
+- **Who anyone is.** There are accounts and the names people typed. The page says so by asking the borrower who the decider is.
+- **That the decider is fair.** A lender can name a friend, or their own second account. The contract refuses the same account twice and cannot see two accounts of one person. The borrower sees the decider before any money moves, and with "nobody" only the borrower's yes can pay.
+
+## What it cannot promise
+
+- **Nothing moves by itself.** From the day on, one tap by anyone sends the money home, and only to the borrower. Until then it sits in the contract.
+- **Late is late.** A lender who asks after the day gets nothing, even for a thing that never came back. The page tells the lender the day before.
+- **A silent decider.** Seven days after a claim, unsettled money is the borrower's. A borrower with a friend who stays quiet can wait it out.
+- **The test network can be reset**, and claim photos are kept for two weeks.
+
+## What a hostile person could do
+
+- **Send the link on.** Whoever opens it can put the money down. It works once, and the money returns to whoever put it down.
+- **Change the offer while it is being taken.** The lender's yes names the sum, and the contract refuses another one.
+- **Block the money.** If an account can't be paid, its share waits for it and the other side is paid.
+- **Claim everything on the last minute.** The borrower then has two days before the decider can act alone.
+
+## What a confused person could do
+
+- **Two tabs.** Every tap is checked against the contract before it is signed, and a tap that no longer fits says why.
+- **A refresh while signing.** The page reads the contract again and shows what is true. An unknown outcome says so.
+- **Losing the phone.** The words and photos are sealed with a key in the link and in the app's storage. The sum, the day and the buttons still work without it.
+
+## What a stranger still sees
+
+Three accounts, the sum, the day and how it ended.

@@ -36,6 +36,9 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .is-over.page { background: linear-gradient(var(--deep), #0b6a70) var(--deep); }
 .is-over .tide { stroke: var(--foam); }
 
+/* While nothing is being picked, the water runs further up the beach. */
+@media (max-width: 899.9px) { .page:not(:has(.edit)) .sea:has(> .in > .say) { padding-bottom: calc(var(--surf) + 5.5rem); } }
+
 /* ---- the sentence */
 .say { font: 300 var(--say)/1.13 var(--display); letter-spacing: -.015em; margin: .5rem 0 0; overflow-wrap: anywhere; }
 .say [data-content] { font-weight: 400; }
@@ -101,7 +104,8 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .loan .end { text-align: right; font-weight: inherit; }
 .loan b.end { font-weight: 700; }
 .loan .hot { font-weight: 700; color: var(--go); }
-.mark .loan span { font-weight: 400; }
+.mark .loan span { font-weight: 400; text-align: left; }
+.mark .loan .end { text-align: right; }
 .mark .loan .hot { font-weight: 700; }
 
 /* ---- the review */
@@ -129,6 +133,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
   .sand { padding: 0; }
   .sand .in { display: grid; align-content: center; }
   .marks:not(.all) { grid-auto-flow: column; grid-auto-columns: 1fr; align-content: stretch; height: 100%; min-height: 100svh; }
+  .marks:has(> .strong:only-child):not(.all) { align-content: stretch; }
   .marks:not(.all) > .strong:only-child { margin: 0 0 0 48%; }
   .marks:not(.all) .mark { flex-direction: column; justify-content: center; gap: .25rem; padding: 0 2rem 0 3.5rem; font-size: var(--name); line-height: 1.25; overflow: visible; }
   .marks:not(.all) .mark span { text-align: left; }
