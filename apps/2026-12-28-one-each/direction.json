@@ -4,8 +4,8 @@
   "vetoed": [],
   "fact": "Everyone who takes one is one real person, nobody can say which, and whoever misses out today goes first next time.",
   "fuse": {
-    "on_screen": "Identical faceless game pieces fill the first panel, those who get one holding it and those who miss out in gold; the gold ones walk to the front of the line in the second.",
-    "first_thumb": "Plus and minus change how many there are to give: a thing drops into another pair of hands, one gold piece turns white, and the line in the next panel gets shorter."
+    "on_screen": "Identical faceless game pieces fill the first panel, those who get one holding it and those who miss out in plain violet; the violet ones walk to the front of the line in the second.",
+    "first_thumb": "Plus and minus change how many there are to give: a thing drops into another pair of hands, one violet piece turns white, and the line in the next panel gets shorter."
   },
   "reference": {
     "name": "The wooden people of family board games",
@@ -17,7 +17,8 @@
     { "name": "ground", "value": "#a5dbf2", "job": "the first floor: what there is and who wants it" },
     { "name": "rose", "value": "#f59cc0", "job": "the second floor: the line" },
     { "name": "lime", "value": "#d9f2c4", "job": "the third floor: the other side" },
-    { "name": "gold", "value": "#ffb31a", "job": "what can be pressed, and who goes first" },
+    { "name": "gold", "value": "#ffb31a", "job": "the one thing to press" },
+    { "name": "plain", "value": "#7d78a8", "job": "who missed out, and goes first next time" },
     { "name": "ink", "value": "#1d1430", "job": "words and outlines" },
     { "name": "seam", "value": "#ffffff", "job": "between the floors, sheets" }
   ],
@@ -39,5 +40,5 @@
     "Give something away, or open someone’s link.",
     "Number 7, the side door."
   ],
-  "first_screen": "At 390 by 844: three painted floors with 8 px white seams. The sky floor runs from y 0 to 420. 'One Each' in League Spartan 700 at 22 px from x 20, y 14 to 44, with Loaves, Tickets and Keys underlined at the right. A row at y 60 to 120 reads 'Give away', a gold minus, 12 at 60 px, a gold plus, and 'loaves' underlined; under it at 17 px the day, the place and who may take one, each underlined. 16 low-poly pieces stand from y 170 to 380, 12 holding a loaf and 4 in gold. 'If 16 want one, a draw picks 12.' closes the floor. The rose floor from y 428 to 570 has a table and a line of pieces, gold first, over 'Missed out? First next week.' A gold button, 60 px high, from y 586 to 646: 'Get a link to share'. The lime floor fills the rest: 'What they see', an outlined 'One for me', 'One per real person. No names.', and one piece holding a loaf."
+  "first_screen": "At 390 by 844: three painted floors with 8 px white seams. The sky floor runs from y 0 to 420. 'One Each' in League Spartan 700 at 22 px from x 20, y 14 to 44, with Loaves, Tickets and Keys underlined at the right. A row at y 60 to 120 reads 'Give away', a white minus, 12 at 60 px, a white plus, and 'loaves' underlined; under it at 17 px the day, the place and who may take one, each underlined. 16 low-poly pieces stand from y 170 to 380, 12 holding a loaf and 4 in plain violet. '16 want one? A draw picks 12.' closes the floor. The rose floor from y 428 to 570 has a line of pieces, violet first, over 'Missed out? Go first next week.' A gold button, 60 px high, from y 586 to 646: 'Get the link'. The lime floor fills the rest: 'They see', an outlined 'One for me', who it is from, and one piece holding a loaf."
 }
