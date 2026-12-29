@@ -39,7 +39,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 /* ---- the sentence */
 .say { font: 300 var(--say)/1.13 var(--display); letter-spacing: -.015em; margin: .5rem 0 0; overflow-wrap: anywhere; }
 .say [data-content] { font-weight: 400; }
-.live { display: inline; background: linear-gradient(var(--live), var(--live)) 0 calc(100% - .06em) / 100% .11em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0 .08em; }
+.live { display: inline; background: linear-gradient(var(--live), var(--live)) 0 calc(100% - .06em) / 100% .11em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0 .08em; margin-bottom: -.08em; }
 .live[aria-expanded="true"] { background-size: 100% .28em; background-position: 0 100%; }
 .live.blank { font-weight: 300; }
 .sea { container-type: inline-size; }
@@ -116,7 +116,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 
 /* ---- a wide window: the water comes from the left, and the days run on to the right */
 @media (min-width: 900px) {
-  .page { grid-template: 1fr / minmax(0, 1fr) minmax(26rem, 33vw); }
+  .page { grid-template: 1fr / minmax(0, 1fr) minmax(28rem, 38vw); }
   .sea { background: linear-gradient(90deg, var(--deep), #0b6a70 75%, #3fb3a6) var(--deep); padding: 2rem 7rem 2rem var(--edge); min-height: 100svh; display: grid; grid-template-rows: auto 1fr; }
   .sea > .in { align-self: center; padding-bottom: 4rem; }
   .say, .line { max-width: 46rem; line-height: 1.08; }
@@ -130,7 +130,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
   .sand .in { display: grid; align-content: center; }
   .marks:not(.all) { grid-auto-flow: column; grid-auto-columns: 1fr; align-content: stretch; height: 100%; min-height: 100svh; }
   .marks:not(.all) > .strong:only-child { margin: 0 0 0 48%; }
-  .marks:not(.all) .mark { flex-direction: column; justify-content: center; gap: .25rem; padding: 0 .75rem 0 3.5rem; font-size: var(--name); line-height: 1.25; overflow: visible; }
+  .marks:not(.all) .mark { flex-direction: column; justify-content: center; gap: .25rem; padding: 0 2rem 0 3.5rem; font-size: var(--name); line-height: 1.25; overflow: visible; }
   .marks:not(.all) .mark span { text-align: left; }
   .marks:not(.all) .tide { display: none; }
   .marks:not(.all) .tide.down { display: block; height: 100%; }

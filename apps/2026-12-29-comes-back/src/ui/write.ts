@@ -64,8 +64,8 @@ export class Writer {
     const { t } = this;
     const who = t.to || "they", j = t.judge;
     return ["You lend ", { key: "thing", label: "What", text: t.thing || "something", empty: !t.thing }, " to ", { key: "to", label: "To whom", text: t.to || "someone", empty: !t.to }, ". The ", { key: "sum", label: "How much", text: money(t.amount) },
-      " deposit returns ", { key: "day", label: "When", text: inline(t.backAt, now) }, ", unless something’s wrong and ",
-      ...(j ? [{ data: who }, " or ", { key: "judge", label: "Who else decides", text: j.name }] : [{ key: "judge", label: "Who else decides", text: `${who} alone` }]), j || t.to ? " agrees." : " agree."];
+      " deposit returns ", { key: "day", label: "When", text: inline(t.backAt, now) }, ". Damage is paid only if ",
+      ...(j ? [[{ data: who }, " or ", { key: "judge", label: "Who else decides", text: j.name }]] : [{ key: "judge", label: "Who else decides", text: `${who} alone` }]), j || t.to ? " agrees." : " agree."];
   }
 
   private examples(): HTMLElement | null {
@@ -86,7 +86,7 @@ export class Writer {
     };
     return {
       sea: [this.examples(), sentence(this.bits(now), this.open, this.tap), go(t.to ? ["Get ", said(whose(t.to)), " link"] : "Get the link", next)],
-      sand: this.open ? [this.editor(now)] : [marks(mark(day(now, now) === "Today" ? weekday(now) : day(now, now), "Nobody can touch it"), mark(dayTime(t.backAt, now), [said(money(t.amount)), " back to ", said(t.to || "them")], true))],
+      sand: this.open ? [this.editor(now)] : [marks(mark(day(now, now) === "Today" ? weekday(now) : day(now, now), ["The ", said(money(t.amount)), " is locked"]), mark(dayTime(t.backAt, now), [said(money(t.amount)), " back to ", said(t.to || "them")], true))],
       gone: this.open ? 0 : 0.12,
     };
   }

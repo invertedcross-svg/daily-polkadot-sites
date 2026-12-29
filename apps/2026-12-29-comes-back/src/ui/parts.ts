@@ -47,22 +47,27 @@ export const marks = (...kids: Kid[]): HTMLElement => el("ul", { class: "marks" 
 
 /** A word in the sentence that can be changed. */
 export interface Live { key: string; text: string; label: string; empty?: boolean }
-export type Bit = string | Live | { data: string };
+/** A list of bits stays on one line. */
+export type Bit = string | Live | { data: string } | Bit[];
+const long = (b: Bit): number => (typeof b === "string" ? b.length : Array.isArray(b) ? b.reduce((n, x) => n + long(x), 0) : "data" in b ? b.data.length : b.text.length);
 /** The sentence. Live words are buttons, and what people typed is told apart from the product's words. */
 export const sentence = (bits: readonly Bit[], open: string | null, tap: (key: string) => void): HTMLElement =>
-  el("p", { class: "say" }, bits.map((b, i) => {
+  el("p", { class: "say" }, words(bits, open, tap));
+function words(bits: readonly Bit[], open: string | null, tap: (key: string) => void): Kid[] {
+  return bits.map((b, i): Kid => {
     if (typeof b === "string") return typeof bits[i - 1] === "object" ? b.replace(/^[.,]/, "") : b;
     // A comma or a full stop stays on the line of the word it follows.
     const next = bits[i + 1], stop = typeof next === "string" ? /^[.,]/.exec(next)?.[0] : undefined;
-    const word = "data" in b ? said(b.data) : el("button", { type: "button", class: b.empty ? "live blank" : "live", "data-content": true, "data-key": `live-${b.key}`, "aria-label": `${b.label}: ${b.text}. Change it`, "aria-expanded": open === b.key ? "true" : "false", onclick: () => tap(b.key) }, b.text);
+    const word = Array.isArray(b) ? el("span", { class: long(b) < 17 ? "tied" : "" }, words(b, open, tap)) : "data" in b ? said(b.data) : el("button", { type: "button", class: b.empty ? "live blank" : "live", "data-content": true, "data-key": `live-${b.key}`, "aria-label": `${b.label}: ${b.text}. Change it`, "aria-expanded": open === b.key ? "true" : "false", onclick: () => tap(b.key) }, b.text);
     return stop ? el("span", { class: "tied" }, word, stop) : word;
-  }));
+  });
+}
 
 const sum = (o: { amount: bigint }) => money(o.amount);
 /** The deal as the borrower reads it. */
 export const forBorrower = (o: Offer, now: number): Bit[] => [
   { data: o.from }, " lends you ", { data: o.thing }, ". Your ", { data: sum(o) }, " deposit comes back ", { data: inline(o.backAt, now) },
-  ", unless something’s wrong and you", ...(o.decider === NOBODY ? [" agree."] : [" or ", { data: o.judge }, " agrees."]),
+  ". Damage is paid only if ", ...(o.decider === NOBODY ? ["you agree."] : [["you or ", { data: o.judge }], " agrees."]),
 ];
 
 /** Picks a sum from nothing to `most`: a few that are likely, and any other by typing it. */
