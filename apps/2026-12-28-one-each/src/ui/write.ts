@@ -13,6 +13,7 @@ import { COLORS, THINGS } from "./solid.ts";
 type Key = "from" | "what" | "when" | "where" | "who";
 const HOURS = [8, 10, 12, 15, 18];
 const FORTNIGHT = 14;
+const MONTHS = new Intl.DateTimeFormat("en-US", { month: "long" });
 export const WHO_WORDS: Record<Who, { short: string; one: string; who: string; long: string }> = {
   person: { short: "real people", one: "One per real person. No names.", who: "Real people, one each", long: "The Polkadot app vouches that someone is real, and never says who." },
   scanned: { short: "scanned people", one: "One per scanned person. No names.", who: "Scanned people, one each", long: "The app has scanned them. Few people have this yet." },
@@ -22,7 +23,7 @@ export const WHO_WORDS: Record<Who, { short: string; one: string; who: string; l
 /** The same hour on the same day of the week, still to come. */
 const coming = (at: number, now: number): number => { let days = daysTo(at, now); while (setDay(now, days, hourOf(at)) <= now) days += 7; return setDay(now, days, hourOf(at)); };
 /** "Saturdays, 10 am": a weekly draw in two words, when the first one is within the week. */
-const brief = (o: Offer, now: number): string => (o.every === 7 && o.closesAt - now < WEEK ? `${weekday(o.closesAt)}s, ${clock(o.closesAt)}` : rhythm(o, now));
+const brief = (o: Offer, now: number): string => (o.every === WEEK && o.closesAt - now < WEEK ? `${weekday(o.closesAt)}s, ${clock(o.closesAt)}` : rhythm(o, now));
 
 export class Writer {
   o: Offer;
@@ -56,14 +57,14 @@ export class Writer {
     const by = o.count >= 100 ? 10 : 1;
     return {
       a: [
-        el("div", { class: "count" }, say("Give away"), this.step(-by, "fewer", "−"), el("input", { class: "big", id: "count", "data-key": "count", "data-content": true, inputmode: "numeric", "aria-label": "How many", style: `width:${0.66 * String(o.count).length}em`, maxlength: 6, value: String(o.count), onchange: (e) => { const n = Math.round(Number((e.target as HTMLInputElement).value)); this.set({ count: n >= 1 && n <= MOST ? n : o.count }); } }), this.step(by, "more", "+"),
+        el("div", { class: "count" }, say("Give away"), this.step(-by, "fewer", "−"), el("input", { class: "big", id: "count", "data-key": "count", "data-content": true, inputmode: "numeric", "aria-label": "How many", style: `width:${0.6 * String(o.count).length}em`, maxlength: 6, value: String(o.count), onchange: (e) => { const n = Math.round(Number((e.target as HTMLInputElement).value)); this.set({ count: n >= 1 && n <= MOST ? n : o.count }); } }), this.step(by, "more", "+"),
           el("span", { class: "say" }, this.live("what", "What", o.what || "things", !o.what))),
         el("div", { class: "how" }, this.live("when", "When the draw is", brief(o, now)), this.live("where", "Where", o.place || "sent as a code", false, o.place !== ""), this.live("who", "Who", WHO_WORDS[o.who].short, false, false)),
         world("crowd"),
         el("p", { class: "say foot" }, "If ", said(String(want)), " want one, a draw picks ", said(String(o.count)), "."),
       ],
       b: this.open ? [this.editor(now)] : [el("div", { class: "over" }, world("line"), say("Missed out? First ", said(nextTime(o.every)), "."))],
-      bar: [go("Get the link", () => this.next(now))],
+      bar: [go(o.what ? "Get the link" : "Say what it is", () => this.next(now))],
       c: [el("div", { class: "side" }, el("div", {}, say("What they see"), go("One for me", c.w.sample ? () => c.go({ at: "take", id: 1 }) : null, true), note(WHO_WORDS[o.who].one)), world("they"))],
       worlds: { crowd: crowd(pic.people, pic.miss, look), line: queue(pic.miss, 5, look, o.count), they: alone("#f6f4ee", look), ...Object.fromEntries(THINGS.map((_, i) => [`thing${i}`, single({ shape: i, color: o.color }, 1.15, 0.58)])) },
     };
@@ -71,7 +72,7 @@ export class Writer {
   examples(): Kid {
     if (!this.c.w.sample) return null;
     const { now } = this.c.w.state.get();
-    return el("div", { class: "switch", role: "group", "aria-label": "Sample" }, EXAMPLES.map((e) => el("button", { type: "button", "data-content": true, "data-key": `ex-${e}`, "aria-pressed": this.example === e ? "true" : "false", onclick: () => { this.start(e, now); this.c.draw(); } }, DEALS[e].tab)));
+    return el("div", { class: "switch", role: "group", "aria-label": "Sample" }, el("span", {}, "Sample"), EXAMPLES.map((e) => el("button", { type: "button", "data-content": true, "data-key": `ex-${e}`, "aria-pressed": this.example === e ? "true" : "false", onclick: () => { this.start(e, now); this.c.draw(); } }, DEALS[e].tab)));
   }
 
   private next(now: number): void {
@@ -104,19 +105,23 @@ export class Writer {
       ]);
       case "from": return field("Who’s it from?", o.from, FROM_MAX, "Corner Bakery", (v) => this.set({ from: tidy(v, FROM_MAX) }), note("People see this on the link."));
       case "where": return field("Where do they get it?", o.place, PLACE_MAX, "the side door", (v) => this.set({ place: tidy(v, PLACE_MAX) }), note("Empty? You send each a code instead."));
-      case "who": return el("div", { class: "edit" }, el("p", { class: "ask" }, "Who can take one?"), el("div", { class: "chips" }, (["person", "scanned", "account"] as const).map((k) => chip(WHO_WORDS[k].short, o.who === k, () => this.set({ who: k }), `who-${k}`))), note(WHO_WORDS[o.who].long), quiet("OK", () => this.shut(), "ok"));
+      case "who": return el("div", { class: "edit" }, el("p", { class: "ask" }, "Who can take one?"), el("div", { class: "chips" }, (["person", "scanned", "account"] as const).map((k) => chip(WHO_WORDS[k].short, o.who === k, () => this.set({ who: k }), `who-${k}`))), note(WHO_WORDS[o.who].long), el("div", { class: "row2" }, this.ok()));
       default: return this.when(now);
     }
   }
+  private ok = (): HTMLElement => el("button", { type: "button", class: "chip", "data-key": "ok", onclick: () => this.shut() }, "OK");
   private when(now: number): HTMLElement {
     const { o } = this, on = daysTo(o.closesAt, now), hour = hourOf(o.closesAt), first = this.page * FORTNIGHT;
+    const months = [...new Set([first, first + FORTNIGHT - 1].map((n) => MONTHS.format(new Date(setDay(now, n, 12) * 1000))))].join(" and ");
     return el("div", { class: "edit" },
-      el("div", { class: "days", role: "group", "aria-label": "The day of the draw" }, Array.from({ length: FORTNIGHT }, (_, i) => {
-        const n = first + i, d = setDay(now, n, hour);
-        return el("button", { type: "button", class: "day", "data-content": true, "data-key": `d${n}`, "aria-pressed": n === on ? "true" : "false", disabled: setDay(now, n, 18) <= now, "aria-description": monthDay(d), onclick: () => this.set({ closesAt: d > now ? d : setDay(now, n, HOURS.find((h) => setDay(now, n, h) > now) ?? 18) }) }, el("small", {}, weekday(d).slice(0, 2)), " ", monthDay(d).split("\u00a0")[1]!);
+      el("p", { class: "ask", "data-content": true }, months),
+      el("div", { class: "days", role: "group", "aria-label": "The day of the draw" }, Array.from({ length: FORTNIGHT + 7 }, (_, k) => {
+        if (k < 7) return el("span", { class: "wd", "data-content": true, "aria-hidden": "true" }, weekday(setDay(now, first + k, hour)).slice(0, 2));
+        const n = first + k - 7, d = setDay(now, n, hour);
+        return el("button", { type: "button", class: "day", "data-content": true, "data-key": `d${n}`, "aria-pressed": n === on ? "true" : "false", disabled: setDay(now, n, 18) <= now, "aria-label": `${weekday(d)}, ${monthDay(d)}`, onclick: () => this.set({ closesAt: d > now ? d : setDay(now, n, HOURS.find((h) => setDay(now, n, h) > now) ?? 18) }) }, monthDay(d).split("\u00a0")[1]!);
       })),
-      el("div", { class: "chips", role: "group", "aria-label": "The time" }, HOURS.map((h) => { const d = setDay(now, on, h); return chip(clock(d), h === hour, () => this.set({ closesAt: d }), `h${h}`, true, d <= now); })),
-      el("div", { class: "chips", role: "group", "aria-label": "How often" }, REPEATS.map((s) => chip(every(s), o.every === s, () => this.set({ every: s }), `every${s}`, true))),
-      el("div", {}, this.page > 0 ? quiet("Earlier", () => { this.page--; this.c.draw(); }, "earlier") : null, (first + FORTNIGHT) * DAY < LONGEST - WEEK ? quiet("Later", () => { this.page++; this.c.draw(); }, "later") : null, quiet("OK", () => this.shut(), "ok")));
+      el("div", { class: "chips even", role: "group", "aria-label": "The time" }, HOURS.map((h) => { const d = setDay(now, on, h); return chip(clock(d), h === hour, () => this.set({ closesAt: d }), `h${h}`, true, d <= now); })),
+      el("div", { class: "chips even", role: "group", "aria-label": "How often" }, REPEATS.map((s) => chip(every(s), o.every === s, () => this.set({ every: s }), `every${s}`, true))),
+      el("div", { class: "row2" }, this.page > 0 ? quiet("Earlier days", () => { this.page--; this.c.draw(); }, "earlier") : null, (first + FORTNIGHT) * DAY < LONGEST - WEEK ? quiet("Later days", () => { this.page++; this.c.draw(); }, "later") : null, this.ok()));
   }
 }
