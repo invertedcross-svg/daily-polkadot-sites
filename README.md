@@ -30,6 +30,8 @@ How each day's app is made is in [RECIPE.md](RECIPE.md): a short runbook whose s
 | 2026-12-24 | [Last Bunch](apps/2026-12-24-last-bunch/README.md) | One falling price for the last bunches on a market stall. Everyone who says yes pays the last price. | One giant price in modeling clay on lilac, Pally | https://last-bunch-dec24.paseo.li |
 | 2026-12-25 | [Going Dutch](apps/2026-12-25-going-dutch/README.md) | Use a set someone made with AI, and split what it cost. Each newcomer lowers everyone's share. | Information board in native restraint on mint, HTML, system rounded | https://going-dutch-dec25.paseo.li |
 | 2026-12-26 | [Any Requests](apps/2026-12-26-any-requests/README.md) | Put a dollar on a song at a piano bar. It goes to the pianist when it's played, or back to you. | A painted route line with bus scrollwork, drawn SVG, Texturina | https://any-requests-dec26.paseo.li |
+| 2026-12-28 | [One Each](apps/2026-12-28-one-each/README.md) | Give anything out by link, one to a person. Too many people is a draw, and whoever misses out goes first next time. | Three painted floors of low-poly people, WebGL, League Spartan | https://one-each-dec28.paseo.li |
+| 2026-12-29 | [Comes Back](apps/2026-12-29-comes-back/README.md) | A deposit neither side can touch, behind anything you lend. It goes home unless something is wrong. | A sentence as the form on a beach from above, shader, Rokkitt | https://comes-back-dec29.paseo.li |
 
 Every site's contract, readable views, links and statement topics: [ECOSYSTEM.md](ECOSYSTEM.md).
 
