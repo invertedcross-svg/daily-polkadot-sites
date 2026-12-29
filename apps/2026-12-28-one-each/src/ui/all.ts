@@ -3,7 +3,7 @@ import type { Seen } from "../chain/gives.ts";
 import { people, winners, type Turn } from "../domain/give.ts";
 import { inline } from "../domain/when.ts";
 import { many } from "../domain/say.ts";
-import { el } from "./el.ts";
+import { el, said } from "./el.ts";
 import { go, note, say, single, type Ctx, type Shown } from "./parts.ts";
 
 const WORDS: Partial<Record<Turn, string>> = { got: "You got one", missed: "You go first next time", collected: "Picked up", passed: "Passed on", draw: "Time to draw", drawing: "Drawing", leftover: "Some left", gone: "All gone", off: "Called off" };
@@ -16,7 +16,7 @@ export function allPage(c: Ctx, turn: (s: Seen, now: number) => Turn): Shown {
     return s.r.phase === "drawn" ? `${s.r.collected} of ${winners(s.r)} handed over` : s.r.phase === "off" ? "Called off" : "Drawing";
   };
   return {
-    a: [say("Yours"), null, el("ul", { class: "list" }, all.map((s, i) => el("li", {}, el("button", { type: "button", class: "row", "data-key": `row${s.id}`, onclick: () => c.go({ at: s.g.giver === me ? "give" : "take", id: s.id }) }, el("span", { class: "world", "data-world": `row${i}` }), el("span", {}, el("b", { "data-content": true }, many(s.r.count, s.g.what)), el("br"), line(s))))))],
+    a: [say("Yours"), null, el("ul", { class: "list" }, all.map((s, i) => el("li", {}, el("button", { type: "button", class: "row", "data-key": `row${s.id}`, onclick: () => c.go({ at: s.g.giver === me ? "give" : "take", id: s.id }) }, el("span", { class: "world", "data-world": `row${i}` }), el("span", {}, el("b", { "data-content": true }, many(s.r.count, s.g.what)), el("br"), said(line(s)))))))],
     bar: [go("Give something away", () => c.go({ at: "write" }))],
     worlds: Object.fromEntries(all.map((s, i) => [`row${i}`, single({ shape: s.g.shape, color: s.g.color }, 0.8)])),
   };

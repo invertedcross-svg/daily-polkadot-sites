@@ -7,17 +7,22 @@ import { DAY, LONGEST, MOST, FROM_MAX, PLACE_MAX, WEEK, WHAT_MAX, type Offer, ty
 import { REPEATS, crowdOf, every, many, nextTime, rhythm, tidy } from "../domain/say.ts";
 import { clock, daysTo, hourOf, monthDay, setDay, weekday } from "../domain/when.ts";
 import { el, said, type Kid } from "./el.ts";
-import { alone, chip, crowd, go, note, queue, quiet, say, single, world, type Ctx, type Shown } from "./parts.ts";
+import { alone, cap, chip, crowd, go, note, queue, quiet, say, single, world, type Ctx, type Shown } from "./parts.ts";
 import { COLORS, THINGS } from "./solid.ts";
 
 type Key = "from" | "what" | "when" | "where" | "who";
 const HOURS = [8, 10, 12, 15, 18];
 const FORTNIGHT = 14;
-export const WHO_WORDS: Record<Who, { short: string; one: string; long: string }> = {
-  person: { short: "real people", one: "One per real person. No names.", long: "One per real person, vouched for by the Polkadot app" },
-  scanned: { short: "scanned people", one: "One per scanned person. No names.", long: "One per person the app has scanned" },
-  account: { short: "anyone", one: "One per account.", long: "One per account. Someone may hold several." },
+export const WHO_WORDS: Record<Who, { short: string; one: string; who: string; long: string }> = {
+  person: { short: "real people", one: "One per real person. No names.", who: "Real people, one each", long: "The Polkadot app vouches that someone is real, and never says who." },
+  scanned: { short: "scanned people", one: "One per scanned person. No names.", who: "Scanned people, one each", long: "The app has scanned them. Few people have this yet." },
+  account: { short: "anyone", one: "One per account.", who: "Any account, one each", long: "One per account. Someone may hold several." },
 };
+
+/** The same hour on the same day of the week, still to come. */
+const coming = (at: number, now: number): number => { let days = daysTo(at, now); while (setDay(now, days, hourOf(at)) <= now) days += 7; return setDay(now, days, hourOf(at)); };
+/** "Saturdays, 10 am": a weekly draw in two words, when the first one is within the week. */
+const brief = (o: Offer, now: number): string => (o.every === 7 && o.closesAt - now < WEEK ? `${weekday(o.closesAt)}s, ${clock(o.closesAt)}` : rhythm(o, now));
 
 export class Writer {
   o: Offer;
@@ -31,7 +36,7 @@ export class Writer {
   start(example: Example | null, now: number): void {
     [this.example, this.open, this.page] = [example, null, 0];
     const d = example ? DEALS[example] : null;
-    this.o = d ? { ...d, closesAt: d.closesAt > now ? d.closesAt : setDay(now, 4, hourOf(d.closesAt)) } : { from: this.o.from, what: "", place: "", count: 12, who: "person", closesAt: setDay(now, 1, 10), every: 0, shape: 3, color: 0 };
+    this.o = d ? { ...d, closesAt: coming(d.closesAt, now) } : { from: this.o.from, what: "", place: "", count: 12, who: "person", closesAt: setDay(now, 1, 10), every: 0, shape: 3, color: 0 };
   }
   private set(o: Partial<Offer>) { this.o = { ...this.o, ...o }; this.c.draw(); }
   private tap(k: Key) { this.open = this.open === k ? null : k; this.page = 0; this.c.draw(); document.getElementById("edit")?.focus(); }
@@ -51,16 +56,16 @@ export class Writer {
     const by = o.count >= 100 ? 10 : 1;
     return {
       a: [
-        el("div", { class: "count" }, say("Give away"), this.step(-by, "fewer", "−"), el("input", { class: "big", id: "count", "data-key": "count", "data-content": true, inputmode: "numeric", "aria-label": "How many", size: Math.max(1, String(o.count).length), maxlength: 6, value: String(o.count), onchange: (e) => { const n = Math.round(Number((e.target as HTMLInputElement).value)); this.set({ count: n >= 1 && n <= MOST ? n : o.count }); } }), this.step(by, "more", "+"),
-          el("span", { class: (o.what || "things").length > 7 ? "say wide" : "say" }, this.live("what", "What", o.what || "things", !o.what))),
-        el("div", { class: "how" }, this.live("when", "When the draw is", rhythm(o, now)), this.live("where", "Where", o.place || "sent as a code", false, o.place !== ""), this.live("who", "Who", WHO_WORDS[o.who].short, false, false)),
+        el("div", { class: "count" }, say("Give away"), this.step(-by, "fewer", "−"), el("input", { class: "big", id: "count", "data-key": "count", "data-content": true, inputmode: "numeric", "aria-label": "How many", style: `width:${0.66 * String(o.count).length}em`, maxlength: 6, value: String(o.count), onchange: (e) => { const n = Math.round(Number((e.target as HTMLInputElement).value)); this.set({ count: n >= 1 && n <= MOST ? n : o.count }); } }), this.step(by, "more", "+"),
+          el("span", { class: "say" }, this.live("what", "What", o.what || "things", !o.what))),
+        el("div", { class: "how" }, this.live("when", "When the draw is", brief(o, now)), this.live("where", "Where", o.place || "sent as a code", false, o.place !== ""), this.live("who", "Who", WHO_WORDS[o.who].short, false, false)),
         world("crowd"),
         el("p", { class: "say foot" }, "If ", said(String(want)), " want one, a draw picks ", said(String(o.count)), "."),
       ],
       b: this.open ? [this.editor(now)] : [el("div", { class: "over" }, world("line"), say("Missed out? First ", said(nextTime(o.every)), "."))],
-      bar: [go("Get a link to share", () => this.next(now))],
+      bar: [go("Get the link", () => this.next(now))],
       c: [el("div", { class: "side" }, el("div", {}, say("What they see"), go("One for me", c.w.sample ? () => c.go({ at: "take", id: 1 }) : null, true), note(WHO_WORDS[o.who].one)), world("they"))],
-      worlds: { crowd: crowd(pic.people, pic.miss, look), line: queue(pic.miss, 5, look, o.count), they: alone("#f6f4ee", look), ...Object.fromEntries(THINGS.map((_, i) => [`thing${i}`, single({ shape: i, color: o.color }, 0.95)])) },
+      worlds: { crowd: crowd(pic.people, pic.miss, look), line: queue(pic.miss, 5, look, o.count), they: alone("#f6f4ee", look), ...Object.fromEntries(THINGS.map((_, i) => [`thing${i}`, single({ shape: i, color: o.color }, 1.15, 0.58)])) },
     };
   }
   examples(): Kid {
@@ -79,7 +84,7 @@ export class Writer {
     const offer = { ...o, what: o.what.trim(), place: o.place.trim() };
     c.sheet.open({
       title: `Give away ${many(o.count, o.what)}?`, yes: "Open it",
-      rows: [["From", o.from], ["The draw", rhythm(o, now)], ["Who", WHO_WORDS[o.who].long], ["Where", o.place || "Sent as a code after the draw"], ["Anyone sees", "Who from, what, where and how many"], ["Written on", "Paseo, a test network. The app covers the fee."]],
+      rows: [["From", o.from], ["The draw", rhythm(o, now)], ["Who", WHO_WORDS[o.who].who], ["Where", cap(o.place) || "Sent as a code after the draw"], ["Anyone sees", "Who from, what, where and how many"], ["Written on", "Paseo, a test network. The app covers the fee."]],
       call: async () => { await c.w.account(); return giveCall(offer); },
       done: async () => { await c.w.look(); const all = c.w.state.get().all ?? []; c.go(all[0] ? { at: "give", id: all[0].id } : { at: "all" }); },
     });

@@ -1,6 +1,6 @@
 // The few sentences that change with what is given and when.
 
-import { WEEK, DAY, people, type Giveaway, type Offer, type Round } from "./give.ts";
+import { WEEK, DAY, type Giveaway, type Offer, type Round } from "./give.ts";
 import { dayTime, inline, weekday } from "./when.ts";
 
 /** What people typed, trimmed and cut to length, never in the middle of a character. */
@@ -17,7 +17,6 @@ export const many = (count: number, what: string): string => `${count.toLocaleSt
 export const rhythm = (o: Pick<Offer, "closesAt" | "every">, now: number): string => `${dayTime(o.closesAt, now)}${o.every ? `, ${every(o.every)}` : ""}`;
 export const drawAt = (r: Round, now: number): string => inline(r.closesAt, now);
 export const onDay = (t: number, now: number): string => { const d = inline(t, now); return d.startsWith("to") || d.startsWith("yes") ? d.split(",")[0]! : `on ${weekday(t)}`; };
-export const wanted = (r: Round): string => { const p = people(r); return p === 0 ? "Nobody yet" : p === 1 ? "1 wants one" : `${p} want one`; };
 
 /** How many people a picture of a crowd shows, and how many of them go home without. The numbers under it stay exact. */
 export function crowdOf(want: number, count: number, most = 20): { people: number; miss: number } {

@@ -3,7 +3,7 @@
 import { againCall, drawCall, moreCall, postCall, sealCall, stopCall, type Seen } from "../chain/gives.ts";
 import { readCodes } from "../domain/codes.ts";
 import { NONE, left, people, winners, type Mine, type Round } from "../domain/give.ts";
-import { crowdOf, drawAt, every, many, nextTime, wanted } from "../domain/say.ts";
+import { crowdOf, drawAt, every, many, nextTime } from "../domain/say.ts";
 import { setDay } from "../domain/when.ts";
 import { el, said, type Kid } from "./el.ts";
 import { chip, copy, crowd, go, note, queue, quiet, say, status, tray, world, type Ctx, type Shown } from "./parts.ts";
@@ -53,7 +53,7 @@ export class GivePage {
       const draw = () => ask("Draw now?", [["In line", String(n)], ["To give", many(r.count, g.what)], ["Who picks", n > r.count ? "A block of the network that doesn’t exist yet" : "Nobody: there’s enough for all"]], "Draw", async () => sealCall(id, round));
       return {
         a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(n)), say(n === 1 ? "wants one of your " : "want one of your ", said(many(r.count, g.what)), ".")), null, world("crowd"), el("p", { class: "say foot" }, due ? "Time’s up." : ["Draw ", said(drawAt(r, now)), g.every ? [", ", said(every(g.every))] : null, "."])],
-        b: [more ?? el("div", { class: "over" }, world("line"), r.size[0] > 0 ? say(said(String(r.size[0])), r.size[0] === 1 ? " goes first: missed out last time." : " go first: they missed out last time.") : say("Whoever misses out goes first ", said(nextTime(g.every)), "."))],
+        b: [more ?? el("div", { class: "over" }, world("line"), r.size[0] > 0 ? say(said(String(r.size[0])), r.size[0] === 1 ? " who missed out goes first." : " who missed out go first.") : say("Missed out? First ", said(nextTime(g.every)), "."))],
         bar: [due ? go("Draw now", draw) : share, status(this.set)],
         c: [el("div", {}, quiet("Add more", () => { this.open = more ? null : "more"; c.draw(); }, "more"), swap, stop)],
         worlds: { crowd: n ? crowd(pic.people, pic.miss, null) : tray(r.count, look), line: queue(r.size[0], r.size[1], look, r.count) },
@@ -86,8 +86,8 @@ export class GivePage {
       a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(digital ? got : r.collected)), digital ? say("got one of your ", said(many(r.count, g.what)), ".") : say("of ", said(many(got, g.what)), " handed over.")), null, world("tray"), el("p", { class: "say foot" }, over > 0 ? [said(String(over)), " left: first come, first served."] : [said(String(n - r.count - r.passed)), " missed out, and go first ", said(nextTime(g.every)), "."])],
       b: [more ?? el("div", {}, middle)],
       bar: [digital && !codes ? go("Send the codes", list.length >= got && got > 0 ? send : null) : s.r.phase === "drawn" ? go("Give more away", () => again(g.count)) : share, status(this.set)],
-      c: [el("div", {}, s.r.phase === "open" && round !== s.round ? note(said(wanted(s.r)), " next time.") : null, quiet("Add more", () => { this.open = more ? null : "more"; c.draw(); }, "more"), swap, g.every ? stop : null)],
-      worlds: { tray: digital ? crowd(pic.people, pic.miss, look) : tray(todo + over, look) },
+      c: [el("div", {}, s.r.phase === "open" && round !== s.round ? note("Next time: ", said(String(people(s.r))), " in line.") : null, quiet("Add more", () => { this.open = more ? null : "more"; c.draw(); }, "more"), swap, g.every ? stop : null)],
+      worlds: { tray: digital ? crowd(pic.people, pic.miss, look) : tray(todo + over, look, r.count) },
     };
   }
 }

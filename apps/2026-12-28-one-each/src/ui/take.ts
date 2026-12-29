@@ -5,7 +5,7 @@ import { NONE, left, people, turnOf, type Mine, type Round, type Turn } from "..
 import { crowdOf, drawAt, every, many, nextTime, onDay } from "../domain/say.ts";
 import { el, said, type Kid } from "./el.ts";
 import { WAIT } from "./give.ts";
-import { GOLD, WHITE, alone, copy, crowd, go, note, queue, quiet, say, status, tray, world, type Ctx, type Shown } from "./parts.ts";
+import { GOLD, WHITE, alone, cap, copy, crowd, go, note, queue, quiet, say, status, tray, world, type Ctx, type Shown } from "./parts.ts";
 import { WHO_WORDS } from "./write.ts";
 
 export class TakePage {
@@ -33,16 +33,15 @@ export class TakePage {
     const { round, r, turn, m, next } = this.pick(s, now), g = s.g, id = s.id, look = { shape: g.shape, color: g.color };
     const n = people(r), pic = crowdOf(n, r.count), thing = said(many(r.count, g.what)), digital = g.place === "";
     const ask = (title: string, rows: [string, string][], yes: string, call: Parameters<typeof c.sheet.open>[0]["call"], first?: string, after?: () => void) => c.sheet.open({ title, rows, yes, call, ...(first ? { first } : {}), done: async () => { after?.(); await c.w.look(); c.draw(); } });
-    const join = (to: number, when: Round) => ask("Take one?", [["What", g.what], ["From", g.from || "Someone with this link"], ["Where", g.place || "A code, on this phone"], ["Who", WHO_WORDS[g.who].long], ["The giver sees", "A number, never a name"], ...(when.phase === "drawn" ? [] : [["The draw", drawAt(when, now)] as [string, string]])], "One for me", () => c.w.join(id, to, g), g.who === "account" ? undefined : "Say yes in the app: you’re a person");
+    const join = (to: number, when: Round) => ask("Take one?", [["What", cap(g.what)], ["From", g.from || "Someone with this link"], ["Where", cap(g.place) || "A code, on this phone"], ["Who", WHO_WORDS[g.who].who], ["The giver sees", "A number, never a name"], ...(when.phase === "drawn" ? [] : [["The draw", drawAt(when, now)] as [string, string]])], "One for me", () => c.w.join(id, to, g), g.who === "account" ? undefined : "Say yes in the app: you’re a person");
     const mine = (color: string, holds: boolean, ...k: Kid[]) => el("div", { class: "side" }, el("div", {}, ...k), world(holds ? "holding" : color === GOLD ? "first" : "me"));
     const worlds = { crowd: crowd(pic.people, 0, null), tray: tray(r.count, look), holding: alone(WHITE, look), first: alone(GOLD, null), me: alone(WHITE, null), line: queue(Math.max(1, r.size[0]), 5, look, r.count) };
-    const who = g.from ? ["From ", said(g.from), ". "] : null;
-    const place = digital ? null : [said(g.place), ". "];
+    const where = [g.from, g.place].filter(Boolean).join(", "), from = where ? [said(cap(where)), ". "] : null;
     const joinNext = next ? go("One for me", () => join(s.round, next)) : go("Remind me", () => void this.remind(`One Each: look for more ${g.what}.`, now + 86400, id));
 
     switch (turn) {
       case "join": case "soon": return {
-        a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(r.count)), say(said(g.what), ". One each.")), note(who, place, "Draw ", said(drawAt(r, now)), g.every ? [", ", said(every(g.every))] : null, "."), world("tray"), el("p", { class: "say foot" }, n === 0 ? "Nobody in line yet." : [said(String(n)), n === 1 ? " wants one so far." : " want one so far."])],
+        a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(r.count)), say(said(g.what), ". One each.")), note(from, "Draw ", said(drawAt(r, now)), g.every ? [", ", said(every(g.every))] : null, "."), world("tray"), el("p", { class: "say foot" }, n === 0 ? "Nobody in line yet." : [said(String(n)), n === 1 ? " wants one so far." : " want one so far."])],
         b: [m.first ? mine(GOLD, false, say("You go first this time."), note("You missed out last time.")) : el("div", { class: "over" }, world("line"), say("Missed out? First ", said(nextTime(g.every)), "."))],
         bar: [go("One for me", () => join(round, r))],
         c: [note(WHO_WORDS[g.who].one)], worlds,
@@ -67,19 +66,19 @@ export class TakePage {
         const code = digital ? this.code?.text : null;
         const give = quiet("Pass it on", () => ask("Give yours up?", [["It goes to", "The next in line"], ["You can’t", "Take it back"]], "Pass it on", async () => passCall(id, round)), "pass");
         if (digital) return {
-          a: [say("You got one."), note(said(g.what), ". Only this phone can open it."), world("holding")],
+          a: [say("You got one."), note("Only this phone can open it."), world("holding")],
           b: code ? [say("Your code"), el("p", { class: "say", "data-content": true }, code)] : [say("The code comes here."), note("The giver sends them after the draw.")],
           bar: code ? [go("Copy the code", () => void copy(code).then((ok) => { this.set = ok ? "Copied." : code; c.draw(); })), status(this.set)] : [], c: code ? [] : [el("div", {}, give)], worlds,
         };
         return {
-          a: [el("div", {}, say("You got one. You’re number"), el("p", { class: "big", "data-content": true }, String(m.rank))), null, world("holding"), el("p", { class: "say foot", "data-content": true }, g.place)],
+          a: [el("div", {}, say("You got one. You’re number"), el("p", { class: "big", "data-content": true }, String(m.rank))), null, world("holding"), el("p", { class: "say foot", "data-content": true }, cap(g.place))],
           b: [say("Press this when you’re standing there."), note("It works once.")],
           bar: [go("I’m at the counter", () => ask("At the counter now?", [["You get", `One of the ${g.what}`], ["It works", "Once, so only press it there"]], "Hand it over", async () => collectCall(id, round), undefined, () => { this.handed = now; }))],
           c: [el("div", {}, give)], worlds,
         };
       }
       case "collected": return {
-        a: [el("div", {}, say(this.handed !== null ? "Number, handed over just now" : "Number, handed over"), el("p", { class: "big", "data-content": true }, String(m.rank))), null, world("holding"), this.handed !== null ? el("p", { class: "say foot" }, said(String(Math.max(0, now - this.handed))), " seconds ago") : null],
+        a: [el("div", {}, say("Handed over. Number"), el("p", { class: "big", "data-content": true }, String(m.rank))), null, world("holding"), this.handed !== null ? el("p", { class: "say foot" }, said(String(Math.max(0, now - this.handed))), " seconds ago") : null],
         b: [say("Enjoy it.")], bar: next ? [go("One for next time", () => join(s.round, next))] : [go("Your giveaways", () => c.go({ at: "all" }))], worlds,
       };
       case "missed": return {
@@ -87,7 +86,7 @@ export class TakePage {
         b: [mine(GOLD, false, say("You go first ", said(next ? onDay(next.closesAt, now) : nextTime(g.every)), "."), note("No need to be quick."))],
         bar: [this.set ? status(this.set) : joinNext], worlds,
       };
-      case "leftover": return { a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(left(r))), say("left. No draw needed.")), note(who, place), world("tray")], b: [say("First come, first served.")], bar: [go("One for me", () => join(round, r))], c: [note(WHO_WORDS[g.who].one)], worlds: { ...worlds, tray: tray(left(r), look) } };
+      case "leftover": return { a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(left(r))), say("left. No draw needed.")), note(from), world("tray")], b: [say("First come, first served.")], bar: [go("One for me", () => join(round, r))], c: [note(WHO_WORDS[g.who].one)], worlds: { ...worlds, tray: tray(left(r), look, r.count) } };
       case "passed": return { a: [say("Passed on."), note("The next in line has it."), world("line")], bar: [next ? joinNext : go("Your giveaways", () => c.go({ at: "all" }))], worlds };
       case "off": return { a: [say("Called off."), note("The giver stopped this one.")], b: [say(m.first ? "You still go first next time." : "Nothing to do here.")], bar: [go("Your giveaways", () => c.go({ at: "all" }))], worlds };
       default: return { a: [say("All gone."), note(said(String(r.count)), " went to ", said(String(r.count)), " people."), world("line")], b: [say("Get in line for the next one.")], bar: [this.set ? status(this.set) : joinNext], worlds };
