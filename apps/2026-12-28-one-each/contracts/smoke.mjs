@@ -15,9 +15,11 @@ export default async function smoke({ read, send, deployer, ensureMapped, fund }
   let twice = false;
   try { await read("join", [1n, 1n, zero, none], bob); } catch (e) { twice = /AlreadyIn/.test(String(e)); }
   if (!twice) throw new Error("Bob could join twice");
-  while (Date.now() / 1000 < Number(closesAt) + 12) await new Promise((r) => setTimeout(r, 3000));
+  // The chain's own clock runs behind this one, so ask it whether the time has come.
+  const until = async (fn) => { for (let i = 0; i < 60; i++) { try { await read(fn, [1n, 1n], bob); return; } catch (e) { if (!/TooEarly/.test(String(e))) throw e; } await new Promise((r) => setTimeout(r, 5000)); } throw new Error(`${fn} never opened`); };
+  await until("seal");
   await send("seal", [1n, 1n], bob);
-  await new Promise((r) => setTimeout(r, 15000));
+  await until("draw");
   await send("draw", [1n, 1n], bob);
   const [b, d] = [await read("mineIn", [1n, 1n, bob.h160]), await read("mineIn", [1n, 1n, dave.h160])];
   if (b.got === d.got) throw new Error("the draw did not pick exactly one");
