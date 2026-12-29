@@ -37,6 +37,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .is-over.page { background: linear-gradient(var(--deep), #0b6a70) var(--deep); }
 .is-over .tide { fill: var(--foam); }
 .is-rising .sand .in { opacity: 0; }
+.ghost { position: absolute; background: none; pointer-events: none; }
 
 /* While nothing is being picked, the water runs further up the beach. */
 @media (max-width: 899.9px) {
@@ -184,7 +185,10 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .sand .in { transition: opacity 250ms; }
   .is-rising .sand .in { transition: none; }
+  .ghost .in { animation: gone 200ms 600ms linear both; }
+  @keyframes gone { to { opacity: 0; } }
   .in > * { animation: come var(--fade) linear; }
+  .ghost .in > * { animation: none; }
   @keyframes come { from { opacity: 0; } }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

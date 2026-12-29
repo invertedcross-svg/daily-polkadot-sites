@@ -127,11 +127,23 @@ async function open(app: App, stage: Stage | null, inHost: boolean): Promise<voi
     put(top, el("h1", {}, place.at === "write" ? "Comes Back" : el("button", { type: "button", "data-key": "home", onclick: () => { if (place.at !== "write") ctx.go({ at: "write" }); } }, "Comes Back")),
       list ? el("button", { type: "button", class: "nav", "data-key": "loans", "aria-current": place.at === "loans" ? "page" : null, onclick: () => ctx.go({ at: "loans" }) }, "Loans") : null,
       become && place.at !== "write" && place.at !== "send" ? el("div", { class: "switch", role: "group", "aria-label": "Sample" }, el("span", {}, "Sample, as"), PLAYERS.map((who) => el("button", { type: "button", "data-content": true, "data-key": `as-${who}`, "aria-pressed": me === PEOPLE[who] ? "true" : "false", onclick: () => { void become(who).then(() => w.look()).then(() => { if (place.at === "loan" || place.at === "claim") ctx.go({ at: "loan", id: (place as { id: number }).id }); else ctx.go({ at: "loans" }); }); } }, capital(who)))) : last.top ?? null);
+    const leaving = last.over && loans.flood ? ghost() : null;
     put(water, last.sea);
     put(shore, last.sand);
     page.classList.toggle("is-over", last.over === true);
     page.dataset.at = place.at;
     fit();
+    if (leaving) root.append(leaving);
+  }
+  /** What stood on the sand stays there until the water has gone over it. */
+  function ghost(): HTMLElement | null {
+    if (calm() || sea.canvas.hidden) return null;
+    const old = shore.parentElement!, r = old.getBoundingClientRect(), g = old.cloneNode(true) as HTMLElement;
+    g.classList.add("ghost");
+    g.setAttribute("aria-hidden", "true");
+    g.style.cssText = `left:${r.left}px;top:${r.top + scrollY}px;width:${r.width}px;height:${r.height}px`;
+    setTimeout(() => g.remove(), 900);
+    return g;
   }
   /** Puts the water's edge where the sea section ends, and on toward the day. */
   function fit(): void {

@@ -75,7 +75,7 @@ function tell(s: Seen, now: number): { events: Happening[]; options: Option[] } 
     if (stage === "done" && l.claim > 0n) say("done", `${capital(n.thing)}: ${l.paid > 0n ? `${money(l.paid)} is yours.` : `all back with ${n.borrower}.`}`);
   } else if (role === "borrower") {
     if (stage === "held") say("held", `${all} is down for ${n.thing}. It’s yours again ${when}.`, false);
-    if (stage === "asked") say("asked", `${capital(n.lender)} asks for ${sum} for ${n.thing}.${wrong}${rest > 0n ? ` The other ${money(rest)} is back with you.` : ""} ${l.decider === NOBODY ? `No answer? It’s yours ${when}.` : `Or ${n.decider} decides.`}${see}`);
+    if (stage === "asked") say("asked", `${capital(n.lender)} asks for ${sum} for ${n.thing}.${wrong}${rest > 0n ? ` The other ${money(rest)} is back with you.` : ""} ${l.decider === NOBODY ? `No answer? It’s yours ${when}.` : `Or let ${n.decider} decide.`}${see}`);
     if (stage === "due") say(`due ${dueAt(l)}`, `${money(l.claim > 0n ? l.claim : l.amount)} for ${n.thing} is yours again.`);
     if (stage === "done") say("done", `${capital(n.thing)}: ${l.paid > 0n ? `${money(l.paid)} went to ${n.lender}, the rest is home.` : `your ${all} is home.`}`);
   } else if (role === "decider") {
