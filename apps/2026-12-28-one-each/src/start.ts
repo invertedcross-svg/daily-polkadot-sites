@@ -13,9 +13,9 @@ import type { App } from "./state/app.ts";
 import type { Tx } from "./state/tx.ts";
 import { World } from "./state/world.ts";
 import { allPage } from "./ui/all.ts";
-import { el, put } from "./ui/el.ts";
+import { calm, el, put } from "./ui/el.ts";
 import { GivePage } from "./ui/give.ts";
-import { go, say, type Ctx, type Place, type Shown } from "./ui/parts.ts";
+import { beat, go, say, type Ctx, type Place, type Shown } from "./ui/parts.ts";
 import { Sheet } from "./ui/sheet.ts";
 import { Stage as Scene, type Spot } from "./ui/stage.ts";
 import { TakePage } from "./ui/take.ts";
@@ -171,6 +171,7 @@ async function open(app: App, stage: Stage | null, inHost: boolean): Promise<voi
   void counter();
   // The seconds since a hand-over are what shows it is happening now.
   setInterval(() => { if (place.at === "take" && !document.hidden) void (stage ? w.look() : Promise.resolve(draw())); }, 1000);
+  setInterval(() => { if (!last.lively || calm() || document.hidden) return; beat.n++; last = shown(); lay(); }, 480);
   if (!stage) {
     const look = () => { if (!document.hidden) void w.look(); };
     setInterval(look, POLL);

@@ -88,7 +88,7 @@ test("what nobody came for goes to the next in line, and a late number still wor
   await giver.look();
   assert.match(giver.last(), /1 didn’t come for loaves/);
   await giver.say("1");
-  assert.match(giver.last(), /A late number still works/);
+  assert.match(giver.last(), /first come, first served/);
   await giver.say("1");
   for (const n of [1, 2]) assert.equal((c.as(who(n)), await readSeen(c, 1)).m.got, true);
 });

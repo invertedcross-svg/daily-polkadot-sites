@@ -34,6 +34,8 @@ const FRAGMENT = `#version 300 es
 precision mediump float;in vec3 c;uniform float a;out vec4 color;void main(){color=vec4(c*a,a);}`;
 const DISC: Solid = { shadow: 0, faces: [{ at: Array.from({ length: 24 }, (_, i) => { const t = (2 * Math.PI * i) / 24; return [Math.cos(t), Math.sin(t), 0] as const; }), tone: 1, own: [0, 0, 0] }] };
 
+const PLATE: Solid = { shadow: 0, faces: [{ at: [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], tone: 1, own: [0, 0, 0] }] };
+
 interface Body { a: Actor; z: number; v: number; x: number; y: number; vx: number; vy: number; wait: number }
 type Drawn = { solid: Solid; at: readonly [number, number, number]; size: readonly [number, number, number]; tint: RGB };
 const tints = new Map<string, RGB>();
@@ -143,6 +145,7 @@ export class Stage {
       const clip = [Math.round((c.left - base.left) * ratio), Math.round((c.top - base.top) * ratio), Math.round(c.width * ratio), Math.round(c.height * ratio)] as const;
       const all = [...this.drawn(i, s)];
       const shadows: Drawn[] = all.filter((d) => d.shadow > 0).map((d) => ({ solid: DISC, at: [d.at[0] + 0.2 * d.size[0], d.at[1] - 0.02, (d.at[2] > 0.5 ? 0 : d.at[2]) + 0.002], size: [d.shadow * 1.15, d.shadow * 1.15, 1], tint: [0, 0, 0] }));
+      for (const d of all) if (d.solid === SOLIDS.table && d.size[2] > 0.1) shadows.push({ solid: PLATE, at: [d.at[0] + 0.22, d.at[1] - 0.06, d.at[2] - 0.004], size: [d.size[0] + 0.06, d.size[1] + 0.14, 1], tint: [0, 0, 0] });
       if (gl) {
         gl.scissor(clip[0], h - clip[1] - clip[3], clip[2], clip[3]);
         gl.enable(gl.DEPTH_TEST);

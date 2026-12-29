@@ -18,12 +18,14 @@ export interface Ctx {
   remind(text: string, at: number, id: number): Promise<boolean>;
 }
 type Lay = (w: number, h: number) => Pick<Spot, "x" | "y" | "scale" | "actors">;
-export interface Shown { a: Kid[]; b?: Kid[]; bar?: Kid[]; c?: Kid[]; /** By the name of the element they stand in. */ worlds?: Record<string, Lay> }
+/** Counts up while the things are in the air. */
+export const beat = { n: 0 };
+export interface Shown { /** The things are in the air: draw again on every beat. */ lively?: boolean; a: Kid[]; b?: Kid[]; bar?: Kid[]; c?: Kid[]; /** By the name of the element they stand in. */ worlds?: Record<string, Lay> }
 
 export const go = (text: Kid, tap: (() => void) | null, plain = false): HTMLButtonElement => el("button", { type: "button", class: plain ? "go plain" : "go", "data-key": plain ? "plain" : "go", disabled: tap === null, onclick: tap ?? undefined }, el("span", {}, text));
 export const quiet = (text: Kid, tap: () => void, key: string): HTMLButtonElement => el("button", { type: "button", class: "quiet", "data-key": key, onclick: tap }, text);
 export const say = (...k: Kid[]): HTMLElement => el("p", { class: "say" }, ...k);
-export const DEAF = "Can’t reach it right now.", BLOCK = "A block of the network that doesn’t exist yet", OWED = "Turns owed still count.";
+export const DEAF = "Can’t reach it right now.", CHANCE = "Chance. Nobody can know it yet", OWED = "Turns owed still count.", LATE = "first come, first served";
 export const cap = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 export const note = (...k: Kid[]): HTMLElement => el("p", { class: "note" }, ...k);
 /** What the second floor promises. */
@@ -49,7 +51,7 @@ export async function copy(text: string): Promise<boolean> {
 // ---------------------------------------------------------------- the worlds
 
 /** `YOU` is the person looking. `FIRST` is whoever missed out: plain, without a thing, and at the front of the next line. */
-export const WHITE = "#f6f4ee", FIRST = "#7d78a8", YOU = "#332752", CLOTH = "#fdf6fa";
+export const WHITE = "#f6f4ee", FIRST = "#7d78a8", YOU = "#332752", CLOTH = "#fdf6fa", MAT = "#e9dcea";
 export interface Look { shape: number; color: number }
 const COLOR = (i: number): string => COLORS[i] ?? COLORS[0]!;
 const C30 = Math.cos(Math.PI / 6);
@@ -61,14 +63,14 @@ export function spread(n: number, some: number): Set<number> {
 }
 
 /** What a crowd can show besides: which one is you, and the things still in the air while the draw is on. */
-export interface Extra { you?: boolean; air?: { look: Look; count: number; turn: number } }
+export interface Extra { you?: boolean; air?: { look: Look; count: number; /** The draw is made: they are in the hands of those who got one. */ land?: boolean }; /** Whether you got one, once that is known. */ got?: boolean }
 /** People in staggered rows, so nobody stands behind anybody: those who get one hold it, the others are plain. */
-export function crowd(n: number, miss: number, holds: Look | null, { you = false, air }: Extra = {}): Lay {
+export function crowd(n: number, miss: number, holds: Look | null, { you = false, air, got = true }: Extra = {}): Lay {
   return (w, h) => {
     const step = 1, deep = 0.9, head = air ? 1.95 : 1.42, tall = head + 0.33;
-    const fit = (rows: number) => { const cols = Math.ceil(n / rows + (rows > 1 ? 0.5 : 0)); return { rows, cols, scale: Math.min(w / ((cols - 1) * step + 1.05), h / ((rows - 1) * deep + tall), 92) }; };
+    const fit = (rows: number) => { const cols = Math.ceil(n / rows + (rows > 1 ? 0.5 : 0)); return { rows, cols, scale: Math.min(w / ((cols - 1) * step + 1.05), h / ((rows - 1) * deep + tall), h > 420 ? 140 : 92) }; };
     const { rows, cols, scale } = Array.from({ length: Math.min(6, Math.max(1, n)) }, (_, i) => fit(i + 1)).reduce((a, b) => (b.scale > a.scale ? b : a));
-    const without = spread(you ? n - 1 : n, miss), actors: Actor[] = [], spots: [number, number][] = [];
+    const others = spread(you ? n - 1 : n, you && !got ? miss - 1 : miss), without = you && !got ? others.add(n - 1) : others, actors: Actor[] = [], spots: [number, number][] = [];
     for (let row = 0, i = 0; i < n; row++) {
       // Every second row is one shorter, and stands in the gaps of the one before it.
       const here = Math.min(n - i, rows > 1 && row % 2 ? cols - 1 : cols);
@@ -79,25 +81,32 @@ export function crowd(n: number, miss: number, holds: Look | null, { you = false
         actors.push({ key: `p${i}`, what: "person", x, y, color: me ? YOU : without.has(i) ? FIRST : WHITE, ...(holds && !without.has(i) ? { holds } : {}) });
       }
     }
-    // The things move along the crowd, one person a second, until the draw stops them.
-    if (air) for (let k = 0; k < Math.min(air.count, n); k++) { const [x, y] = spots[(k + air.turn) % n]!; actors.push({ key: `a${k}`, what: air.look.shape, x, y, z: 1.5, color: COLOR(air.look.color) }); }
+    // In the air they go from one person to another, all at once, in an order with no pattern to it.
+    if (air) {
+      const order = spots.map((_, i) => i).sort((a, b) => ((a * 0.618) % 1) - ((b * 0.618) % 1)), hands = order.filter((i) => !without.has(i));
+      for (let k = 0; k < Math.min(air.count, n); k++) {
+        const [x, y] = spots[air.land ? hands[k % hands.length]! : order[(k + beat.n * 3) % n]!]!;
+        actors.push({ key: `a${k}`, what: air.look.shape, x: x + (air.land ? 0.19 : 0), y: y + (air.land ? 0.19 : 0), z: air.land ? 0.42 : 1.5, color: COLOR(air.look.color) });
+      }
+    }
     return { scale, x: w / 2, y: (h - ((rows - 1) * deep + tall) * scale) / 2 + head * scale, actors };
   };
 }
 /** People in line, those who missed out last time first. On a tall floor they stand at the table; in a strip they fill its top. */
-export function queue(firsts: number, rest: number, look: Look, stock: number): Lay {
+export function queue(firsts: number, rest: number, look: Look, stock: number, you = -1): Lay {
   return (w, h) => {
-    const who = (i: number): Pick<Actor, "key" | "what" | "color"> => ({ key: `q${i}`, what: "person", color: i < firsts ? FIRST : WHITE });
-    const line = (step: number) => Array.from({ length: Math.min(firsts + rest, Math.ceil(w / step) + 1) }, (_, i) => i);
+    const who = (i: number): Pick<Actor, "key" | "what" | "color"> => ({ key: `q${i}`, what: "person", color: i === you ? YOU : i < firsts ? FIRST : WHITE });
+    // As many as fit whole.
+    const line = (step: number, from: number) => Array.from({ length: Math.min(firsts + rest, Math.max(1, Math.floor((w - from) / step) + 1)) }, (_, i) => i);
     if (h <= 200) {
       const scale = Math.max(30, Math.min(54, h / 3.2));
-      return { scale, x: 0.8 * scale, y: 1.5 * scale, actors: line(1.3 * C30 * scale).map((i): Actor => ({ ...who(i), x: i * 0.8, y: -i * 0.5 })) };
+      return { scale, x: 0.8 * scale, y: 1.5 * scale, actors: line(1.3 * C30 * scale, 1.3 * scale).map((i): Actor => ({ ...who(i), x: i * 0.8, y: -i * 0.5 })) };
     }
     const scale = Math.min(w / 5.6, h / 3.4, 100), low = -0.62;
     return { scale, x: 1.75 * scale, y: h / 2 - 0.42 * scale, actors: [
       { key: "table", what: "table", x: -1.35, y: -0.7, z: low, size: [2.3, 1.35, 0.62], color: CLOTH },
       ...Array.from({ length: Math.min(12, stock) }, (_, i): Actor => ({ key: `t${i}`, what: look.shape, x: -1.05 + (i % 4) * 0.53, y: -0.48 + Math.floor(i / 4) * 0.4, size: 0.95, color: COLOR(look.color) })),
-      ...line(0.9 * C30 * scale).map((i): Actor => ({ ...who(i), x: 1.45 + i * 0.8, y: -0.12 - i * (w > 480 ? 0.1 : 0.2), z: low })),
+      ...line((w > 480 ? 0.9 : 1) * C30 * scale, (1.75 + 1.57 * C30 + 0.35) * scale).map((i): Actor => ({ ...who(i), x: 1.45 + i * 0.8, y: -0.12 - i * (w > 480 ? 0.1 : 0.2), z: low })),
     ] };
   };
 }
@@ -107,9 +116,10 @@ export function tray(n: number, look: Look, of = n): Lay {
     const all = Math.min(24, Math.max(4, n, of)), shown = Math.min(24, n), cols = Math.max(2, Math.round(Math.sqrt(all * 1.4))), rows = Math.max(2, Math.ceil(all / cols)), step = 0.56;
     const [W, D] = [cols * step + 0.2, rows * step + 0.2], scale = Math.min(w / ((W + D) * C30 + 0.2), h / ((W + D) * 0.5 + 0.9), 96);
     // What is left stays around the middle of the table.
-    const slots = Array.from({ length: cols * rows }, (_, i) => [i % cols, Math.floor(i / cols)] as const).map((p, i) => ({ p, i, far: Math.hypot(p[0] - (cols - 1) / 2, p[1] - (rows - 1) / 2) })).sort((a, b) => a.far - b.far || a.i - b.i).slice(0, shown);
+    const places = Array.from({ length: cols * rows }, (_, i) => [i % cols, Math.floor(i / cols)] as const).map((p, i) => ({ p, i, far: Math.hypot(p[0] - (cols - 1) / 2, p[1] - (rows - 1) / 2) })).sort((a, b) => a.far - b.far || a.i - b.i), slots = places.slice(0, shown);
     return { scale, x: w / 2 - ((W - D) * C30 * scale) / 2, y: (h - ((W + D) * 0.5 + 0.5) * scale) / 2 + 0.12 * scale, actors: [
       { key: "table", what: "table", x: 0, y: 0, z: -0.5, size: [W, D, 0.5], color: CLOTH },
+      ...places.map(({ p, i }): Actor => ({ key: `m${i}`, what: "table", x: 0.2 + p[0] * step, y: 0.2 + p[1] * step, size: [0.36, 0.36, 0.012], color: MAT })),
       ...slots.map(({ p, i }): Actor => ({ key: `t${i}`, what: look.shape, x: 0.38 + p[0] * step, y: 0.38 + p[1] * step, color: COLOR(look.color) })),
     ] };
   };

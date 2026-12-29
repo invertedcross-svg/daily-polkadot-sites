@@ -18,7 +18,7 @@ export const HOME: { source: string; name: string; acts: boolean } = { source: `
 export interface Status { signedIn: boolean; account: boolean; rooms: number; problem: string | null; build: string; app: string }
 const how = "To give, type it: “12 loaves, side door, Saturday 10 am, every week”.";
 export const homeWords = {
-  hello: "I tell you how each draw goes.",
+  hello: "I tell you when there’s news.",
   updated: (build: string) => `Updated, build ${build}.`,
   status: (s: Status) => `${s.signedIn ? "Signed in" : "No account"}. Build ${s.build}, ${s.app}.${s.problem ? ` Last problem: ${s.problem}` : ""}`,
 };
@@ -50,6 +50,7 @@ function tell(s: Seen, round: number, r: Round, m: Mine, me: string, now: number
   const when = inline(r.closesAt, now), late = lateAt(g.place, r);
   if (g.giver === me) {
     if (r.phase === "open" && newest) {
+      if (round === 1) say("open", `Your link for ${g.what}: ${WEB_URL}${giveHash(id)}`, false);
       if (now >= r.closesAt) { say("due", `Time’s up: ${n} in line for ${what}.`); offer("seal", `Draw for ${g.what}`); }
       else if (n > 0) say(n > r.count ? "short" : "some", n > r.count ? `More want ${g.what} than there are. A draw ${when} settles it.` : `Someone’s in line for ${g.what}. Draw ${when}.`, n > r.count);
     }
@@ -113,10 +114,10 @@ export function makeScript(d: Deps): Script {
     const { id, g } = s, tells = (k: string) => `${id} ${round} ${k}`;
     switch (what) {
       case "join": return { call: joinCall(id, round, await d.box(), await d.proof(g)), done: r.phase === "drawn" ? "It’s yours." : `You’re in. Draw ${inline(r.closesAt, now)}.`, tells: tells("in") };
-      case "seal": return { call: sealCall(id, round), done: people(r) > r.count ? "Names are in. A block nobody has seen yet picks." : "Enough for everyone." };
+      case "seal": return { call: sealCall(id, round), done: people(r) > r.count ? "Names are in. Nobody knows who yet." : "Enough for everyone." };
       case "draw": return { call: drawCall(id, round), done: "Drawn." };
       case "collect": return { call: collectCall(id, round), review: "Are you there now? It works once.", done: `Number ${turnRank}, ${clock(now)}. Show this.` };
-      case "rest": { const todo = winners(r) - r.collected; return { call: moreCall(id, round, todo), review: `Pass on ${todo}? A late number still works.`, done: "Passed on." }; }
+      case "rest": { const todo = winners(r) - r.collected; return { call: moreCall(id, round, todo), review: `Pass on ${todo}? From now it’s first come, first served.`, done: "Passed on." }; }
       case "pass": return { call: passCall(id, round), review: "Give yours to the next in line? You can’t take it back.", done: "Passed on." };
       default: { const at = g.every ? r.closesAt + g.every : setDay(now, 1, 10); return { call: againCall(id, g.count, at), review: `${many(g.count, g.what)} again, draw ${inline(at, now)}?`, done: `Open. Same link: ${WEB_URL}${giveHash(id)}` }; }
     }
@@ -149,7 +150,7 @@ export function makeScript(d: Deps): Script {
       }
       const o = readOffer(text, now);
       if (!o) return { say: how };
-      return { call: giveCall(o), review: `Give away ${many(o.count, o.what)}, ${o.place || "sent as a code"}? ${rhythm(o, now)}. ${o.who === "person" ? "One per real person." : "One per account."}`, done: `Open. Share it from here: ${APP_URL}` };
+      return { call: giveCall(o), review: `Give away ${many(o.count, o.what)}, ${o.place || "sent as a code"}? ${rhythm(o, now)}. ${o.who === "person" ? "One per real person." : "One per account."}`, done: "It’s open." };
     },
   };
 }

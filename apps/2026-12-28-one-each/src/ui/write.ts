@@ -77,7 +77,7 @@ export class Writer {
   examples(): Kid {
     if (!this.c.w.sample) return null;
     const { now } = this.c.w.state.get();
-    return el("div", { class: "switch", role: "group", "aria-label": "Sample" }, el("span", {}, "Sample"), EXAMPLES.map((e) => el("button", { type: "button", "data-content": true, "data-key": `ex-${e}`, "aria-pressed": this.example === e ? "true" : "false", onclick: () => { this.start(e, now); this.c.draw(); } }, DEALS[e].tab)));
+    return el("div", { class: "switch", role: "group", "aria-label": "Sample" }, el("span", {}, "Sample:"), EXAMPLES.map((e) => el("button", { type: "button", "data-content": true, "data-key": `ex-${e}`, "aria-pressed": this.example === e ? "true" : "false", onclick: () => { this.start(e, now); this.c.draw(); } }, DEALS[e].tab)));
   }
 
   private next(now: number): void {

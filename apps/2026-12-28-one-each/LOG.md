@@ -5,3 +5,4 @@
 2026-12-28 first screen, round 1, commit 3760391: 23, rework (typography 3). Gold said "winner" and meant "missed out": whoever missed out is now a plain violet, and gold is only for the one thing to press. Finish check: 93 rows. Readers unsure on 16 screens, then on 7.
 2026-12-28 first screen fixes checked at 7523dce. Product reviewer, round 1: rework (better 3: no-shows, no time to come by), no hard fails.
 2026-12-28 commit eb7a2f7: first screen, round 2: 23, rework (typography 3). Design critic, round 1: rework (layout, typography, motion and finish 3). Product reviewer, round 2: rework (app 3), no hard fails.
+2026-12-28 commit cf5498b: first screen, round 3: 24, pass, every score 4. Product reviewer, round 3: pass, every score 4, in-app proof still needed. Design critic, round 2: rework (layout, motion and finish 3).

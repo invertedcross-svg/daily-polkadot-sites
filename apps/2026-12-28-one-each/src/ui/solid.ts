@@ -45,7 +45,8 @@ function slab(outline: readonly (readonly [number, number])[], y: number, d: num
 const PERSON: Solid = { shadow: 0.3, faces: [...lathe([[0.3, 0], [0.19, 0.86]], 10), ...lathe([[0.1, 0.88], [0.2, 0.95], [0.245, 1.08], [0.2, 1.21], [0.12, 1.28], [0, 1.31]], 10)] };
 /** Longer than it is wide. */
 const long = (faces: Face[]): Face[] => faces.map((f) => ({ ...f, at: f.at.map(([x, y, z]): P3 => [x * 1.4, y * 0.9, z]) }));
-const TABLE: Solid = { shadow: 0, faces: box(0, 0, 0, 1, 1, 1) };
+/** Its front is a step darker than its top, or the two would be one white shape. */
+const TABLE: Solid = { shadow: 0, faces: box(0, 0, 0, 1, 1, 1).map((f, i) => (i === 0 ? { ...f, tone: 0.88 } : f)) };
 
 const [LEAF, PAPER, STEEL, CRUST] = ["#4c9a5b", "#f6f4ee", "#c9d3dc", "#8a4a1d"].map(rgb) as [RGB, RGB, RGB, RGB];
 /** What can be given away, each about 0.4 across, standing on the ground at the middle. */

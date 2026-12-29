@@ -25,6 +25,7 @@
     { "name": "first", "hash": "#demo=first", "wait": 1000 },
     { "name": "in", "hash": "#demo=in", "wait": 1000 },
     { "name": "drawing", "hash": "#demo=waiting", "wait": 1000, "clicks": ["[data-key='go']", ".sheet [data-key='yes']"], "motion": true },
+    { "name": "result", "hash": "#demo=ready", "wait": 1000, "clicks": ["[data-key='go']", ".sheet [data-key='yes']"], "motion": true },
     { "name": "got", "hash": "#demo=got", "wait": 1000, "hero": true },
     { "name": "handed", "hash": "#demo=got", "wait": 1000, "clicks": ["[data-key='go']", ".sheet [data-key='yes']"] },
     { "name": "code", "hash": "#demo=code", "wait": 1500 },

@@ -2,7 +2,7 @@
 // people, numbers and draws every run. Nobody's name shows anywhere, because the giver never sees one.
 
 import { ChainError } from "../chain/errors.ts";
-import type { FakeContract } from "../chain/fake.ts";
+import { FakeContract } from "../chain/fake.ts";
 import { collectCall, drawCall, fakeProof, giveCall, joinCall, moreCall, passCall, rules, sealCall, type World } from "../chain/gives.ts";
 import { boxOf } from "../domain/codes.ts";
 import { WEEK, type Offer } from "../domain/give.ts";
@@ -80,7 +80,13 @@ const keys = (c: C): C => {
   return c;
 };
 
-export type Stage = "start" | "empty" | "declined" | "open" | "due" | "waiting" | "unclaimed" | "drawing" | "counter" | "codes" | "off" | "mine" | "join" | "first" | "stranger" | "in" | "got" | "code" | "missed" | "left" | "gone" | "passed";
+/** Who will get one, looked up by making the draw on a copy that is thrown away. */
+const willGet = (_c: C, id: number, round: number, crowd: string[]): string => {
+  const copy = new FakeContract<World>(rules, at(2026, 12, 29, 8));
+  saturday(copy); copy.as(GIVER).run(sealCall(id, round)).advance(120).run(drawCall(id, round));
+  return crowd.find((p) => mine(copy, id, round, p).got)!;
+};
+export type Stage = "start" | "empty" | "declined" | "open" | "due" | "waiting" | "ready" | "unclaimed" | "drawing" | "counter" | "codes" | "off" | "mine" | "join" | "first" | "stranger" | "in" | "got" | "code" | "missed" | "left" | "gone" | "passed";
 const from = (id: number, round: number, crowd: string[], got: boolean) => (c: C) => crowd.find((p) => mine(c, id, round, p).got === got)!;
 interface Step { play(c: C): void; who: string | ((c: C) => string); opens: Place }
 const give = (id: number): Place => ({ at: "give", id }), take = (id: number): Place => ({ at: "take", id });
@@ -91,6 +97,7 @@ const STEPS: Record<Stage, Step> = {
   open: { play: wednesday, who: GIVER, opens: give(LOAVES) },
   due: { play: saturday, who: GIVER, opens: give(LOAVES) },
   waiting: { play: saturday, who: () => people(26, 27)[0]!, opens: take(LOAVES) },
+  ready: { play: (c) => { saturday(c); c.as(GIVER).run(sealCall(LOAVES, 2)).advance(120); }, who: (c) => willGet(c, LOAVES, 2, people(20, 36)), opens: take(LOAVES) },
   unclaimed: { play: unclaimed, who: GIVER, opens: give(LOAVES) },
   drawing: { play: (c) => void saturday(c).as(GIVER).run(sealCall(LOAVES, 2)), who: NEW, opens: take(LOAVES) },
   counter: { play: counter, who: GIVER, opens: give(LOAVES) },
