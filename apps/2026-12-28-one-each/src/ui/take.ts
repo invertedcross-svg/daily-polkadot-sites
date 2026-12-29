@@ -37,15 +37,15 @@ export class TakePage {
     const join = (to: number, when: Round) => ask(when.phase === "drawn" ? "Take one?" : "Get in line?", [["For", `One of the ${g.what}`], ...(when.phase === "drawn" ? [] : [["The draw", drawAt(when, now)] as [string, string]]), ["Where", cap(g.place) || "A code, sent here"], ["The giver sees", "A number, never a name"], ["For now", "A test, on the Paseo network"], ["Fee", "Covered by the app"]], "One for me", () => c.w.join(id, to, g), g.who === "account" ? undefined : "Say yes in the app: you’re a person");
     const mine = (...k: Kid[]) => el("div", { class: "side" }, el("div", {}, ...k), world("me"));
     const late = lateAt(g.place, r), over4 = late !== null && now >= late, passed = m.rank > g.count;
-    const worlds = { crowd: crowd(pic.people, share(pic.people, r.size[0], n), null), tray: tray(r.count, look), holding: alone(YOU, look), me: alone(YOU, null), line: r.phase === "open" ? queue(n ? r.size[0] : 2, n ? r.size[1] : 12, look, r.count) : queue(turn === "missed" ? Math.max(1, n - r.count - r.passed) : 0, next ? next.size[1] : 12, look, 0, turn === "missed" ? 0 : -1) };
-    const where = [g.from, g.place].filter(Boolean).join(", "), from = where ? [said(cap(where)), ". "] : null;
+    const worlds = { crowd: crowd(pic.people, share(pic.people, r.size[0], n), null), tray: tray(r.count, look), holding: alone(YOU, look), me: alone(YOU, null), line: r.phase === "open" ? queue(n ? r.size[0] : 2, n ? r.size[1] : 12, look, r.count) : (turn === "missed" ? queue(Math.max(1, n - r.count - r.passed), 0, look, 0, 0, r.count) : queue(0, Math.min(n, r.count) || 1, look, 0, -1, r.count)) };
+    const where = [g.from, g.place].filter(Boolean).join(", ").replace(/ until (\d+) /, " until\u00a0$1\u00a0"), from = where ? [said(cap(where)), ". "] : null;
     const joinNext = next ? go("One for me", () => join(s.round, next)) : go("Remind me", () => void this.remind(`One Each: look for more ${g.what}.`, now + 86400, id));
 
     const air = { look, count: pic.people - pic.miss };
-    // The draw has just been made in front of this person: first the crowd it was made in, then their own part of it.
+    // The draw has just been made in front of this person: the things come down one by one, and theirs tells them.
     if ((turn === "got" || turn === "missed") && this.sealed?.key === `${id} ${round}`) {
-      if (this.shownAt === null) { this.shownAt = Date.now(); setTimeout(() => { this.sealed = null; this.shownAt = null; c.draw(); }, calm() ? 0 : 2600); }
-      return { a: [say(turn === "got" ? "You got one." : "Not this time."), note(thing, ", ", said(String(n)), " in line."), world("crowd")], b: [say("Nobody could choose.")], bar: [wait("")], worlds: { crowd: crowd(pic.people, pic.miss, null, { you: true, got: turn === "got", air: { ...air, land: true } }) } };
+      if (this.shownAt === null) { this.shownAt = Date.now(); setTimeout(() => { this.sealed = null; this.shownAt = null; c.draw(); }, calm() ? 0 : 2500); }
+      return { a: [say("Here they go."), note(said(String(n)), " in line for ", thing, "."), world("crowd")], b: [say(r.size[0] > 0 ? "First, whoever missed out last time." : "Nobody could choose.")], bar: [wait("A few seconds more")], worlds: { crowd: crowd(pic.people, share(pic.people, r.size[0], n), null, { you: true, got: turn === "got", air: { ...air, land: true } }) } };
     }
     switch (turn) {
       case "join": case "soon": return {
@@ -76,7 +76,7 @@ export class TakePage {
         const code = digital ? this.code?.text : null;
         const give = quiet("I can’t come", () => ask("Give yours up?", [["It goes to", "The next in line"], ["You can’t", "Take it back"]], "Pass it on", async () => passCall(id, round)), "pass");
         if (digital) return {
-          a: [say("You got one."), note(said(cap([g.what, g.from && `from ${g.from}`].filter(Boolean).join(", "))), code ? ". Only you can read it." : "."), world("holding")],
+          a: [say("You got one."), note(said(cap([g.what, g.from && `from ${g.from}`].filter(Boolean).join(", "))), code ? [".", el("br"), "Only you can read it."] : "."), world("holding")],
           b: code ? [el("p", { class: "code", "data-content": true, "aria-label": "Your code" }, code)] : [say("The code comes here."), note("The giver sends them after the draw.")],
           bar: code ? [go("Copy the code", () => void copy(code).then((ok) => { this.set = ok ? "Copied." : code; c.draw(); })), status(this.set)] : [], c: code ? [] : [el("div", {}, give)], worlds,
         };
@@ -93,7 +93,7 @@ export class TakePage {
       };
       case "missed": return {
         a: [say("Not this time."), note(said(String(n)), " wanted one, ", said(String(r.count)), " to give.", late !== null && !over4 ? [" One may come free after ", said(hour(spot.until!)), "."] : null), world("line")],
-        b: [mine(say("You go first ", said(nextTime(g.every)), "."), note("Nobody could choose."))],
+        b: [say("You go first ", said(nextTime(g.every)), "."), note("Nobody could choose.")],
         bar: [this.set ? status(this.set) : joinNext], worlds,
       };
       case "leftover": return { a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(left(r))), say(said(g.what), " left. One each.")), note(from), world("tray")], b: [say("First come, first served.")], bar: [go("One for me", () => join(round, r))], c: [note(g.who === "account" ? "One per account." : "The Polkadot app checks that you’re one person.")], worlds: { ...worlds, tray: tray(left(r), look) } };

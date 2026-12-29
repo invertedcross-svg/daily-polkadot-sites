@@ -63,7 +63,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .live.part span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .live.part.blank span { text-decoration-style: dashed; }
 .live.part[aria-expanded="true"] { background: none; color: inherit; box-shadow: none; }
-.live.part[aria-expanded="true"] span { background: var(--ink); color: var(--seam); text-decoration: none; padding: .3rem .2em; }
+.live.part[aria-expanded="true"] span { background: var(--ink); color: var(--seam); text-decoration: none; padding: .3rem .1em .3rem .2em; margin-left: -.2em; }
 .note .live { text-decoration-thickness: 1px; }
 
 .edit { display: grid; gap: .875rem; }
@@ -111,7 +111,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .side .note { margin-top: 0; }
 .side > div:first-child { display: grid; gap: .75rem; align-content: end; }
 .over { display: grid; }
-.over .world { min-height: 5.25rem; margin: -1rem calc(-1 * var(--edge)) 0; }
+.over .world { min-height: 5.25rem; margin: -1rem calc(-1 * var(--edge)) 0 0; }
 .over .say { max-width: 15rem; }
 
 /* ---- the numbers at the counter */
@@ -159,8 +159,10 @@ main:focus-visible, h2:focus-visible { outline: 0; }
   .page:not(:has(.count)) > .bar { align-self: center; padding: 1.5rem var(--edge) 1.5rem 2rem; }
   .page:not(:has(.count)) > .b { padding-inline: var(--edge) 2rem; }
   .page:not(:has(.count)) > .c { padding-inline: 2rem var(--edge); }
-  .page:not(:has(.count)) .over .world { margin-inline: -1rem 0; }
-  .page:not(:has(.count)) > .a .note { margin-top: 1rem; font: 700 var(--say)/1.2 var(--display); }
+  .page:not(:has(.count)) .over .world { margin-inline: 0; }
+  .page:not(:has(.count)) > .a .note { margin-top: .75rem; font-size: var(--say); }
+  /* A line under a sentence, not under a number: the crowd takes the whole width. */
+  .page:not(:has(.count)) > .a > .in > .say:first-child ~ [data-world="crowd"] { grid-area: 3 / 1 / 4 / -1; margin-top: .5rem; }
   .page:not(:has(.count)) > .b, .page:not(:has(.count)) > .c { align-content: center; }
   .page:not(:has(.count)) .side .world, .page:not(:has(.count)) .over .world { min-height: 8rem; }
   .page:not(:has(.count)) .over .say { max-width: none; }
@@ -176,7 +178,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
   .count > :first-child { flex-basis: auto; }
   .side { grid-template-columns: minmax(0, 1fr) 11rem; }
   .side .world { min-height: 14rem; }
-  .over .world { min-height: 10rem; margin: -1.75rem -2rem 0; }
+  .over .world { min-height: 10rem; margin: -1.75rem -2rem 0 0; }
   .list { grid-template-columns: 1fr 1fr; column-gap: 3rem; margin-top: 1.5rem; }
   .row { grid-template-columns: minmax(0, 1fr); }
   .row .world { height: 17rem; }

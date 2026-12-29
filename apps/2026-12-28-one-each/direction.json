@@ -23,7 +23,7 @@
     { "name": "seam", "value": "#ffffff", "job": "between the floors, sheets" }
   ],
   "fonts": [ { "family": "League Spartan", "role": "display" }, { "family": "Familjen Grotesk", "role": "text" } ],
-  "sizes": [17, 22, 60],
+  "sizes": [17, 22, 32, 60],
   "radius": [0, 32],
   "motion": "Pieces and things drop 2.4 steps, pass their mark by a twentieth and settle in 400 ms, each 22 ms after the last; whoever moves up the line walks there on the same spring.",
   "bans": [

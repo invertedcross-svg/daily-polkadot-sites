@@ -63,14 +63,14 @@ export function spread(n: number, some: number): Set<number> {
 }
 
 /** What a crowd can show besides: which one is you, and the things still in the air while the draw is on. */
-export interface Extra { you?: boolean; air?: { look: Look; count: number; /** The draw is made: they are in the hands of those who got one. */ land?: boolean }; /** Room over the heads, for the same crowd with things in the air next. */ room?: boolean; /** Whether you got one, once that is known. */ got?: boolean }
+export interface Extra { you?: boolean; air?: { look: Look; count: number; /** The draw is made: they come down one by one into the hands of those who got one, yours last. */ land?: boolean }; /** Room over the heads, for the same crowd with things in the air next. */ room?: boolean; /** Whether you got one, once that is known. */ got?: boolean }
 /** People in staggered rows, so nobody stands behind anybody: those who get one hold it, the others are plain. */
 export function crowd(n: number, miss: number, holds: Look | null, { you = false, air, room = false, got = true }: Extra = {}): Lay {
   return (w, h) => {
     const step = 1, deep = 0.9, head = air || room ? 1.95 : 1.42, tall = head + 0.33;
-    const fit = (rows: number) => { const cols = Math.ceil(n / rows + (rows > 1 ? 0.5 : 0)); return { rows, cols, scale: Math.min(w / ((cols - 1) * step + 1.05), h / ((rows - 1) * deep + tall), h > 420 ? 140 : 92) }; };
+    const fit = (rows: number) => { const cols = Math.ceil(n / rows + (rows > 1 ? 0.5 : 0)); return { rows, cols, scale: Math.min(w / ((cols - 1) * step + 1.05), h / ((rows - 1) * deep + tall), h > 420 || w > 800 ? 140 : 92) }; };
     const { rows, cols, scale } = Array.from({ length: Math.min(6, Math.max(1, n)) }, (_, i) => fit(i + 1)).reduce((a, b) => (b.scale > a.scale ? b : a));
-    const others = spread(you ? n - 1 : n, you && !got ? miss - 1 : miss), without = you && !got ? others.add(n - 1) : others, actors: Actor[] = [], spots: [number, number][] = [];
+    const without = spread(you ? n - 1 : n, miss), actors: Actor[] = [], spots: [number, number][] = [];
     for (let row = 0, i = 0; i < n; row++) {
       // Every second row is one shorter, and stands in the gaps of the one before it.
       const here = Math.min(n - i, rows > 1 && row % 2 ? cols - 1 : cols);
@@ -83,31 +83,36 @@ export function crowd(n: number, miss: number, holds: Look | null, { you = false
     }
     // In the air they go from one person to another, all at once, in an order with no pattern to it.
     if (air) {
-      const order = spots.map((_, i) => i).sort((a, b) => ((a * 0.618) % 1) - ((b * 0.618) % 1)), hands = order.filter((i) => !without.has(i));
-      for (let k = 0; k < Math.min(air.count, n); k++) {
-        const [x, y] = spots[air.land ? hands[k % hands.length]! : order[(k + beat.n * 3) % n]!]!;
-        actors.push({ key: `a${k}`, what: air.look.shape, x: x + (air.land ? 0.19 : 0), y: y + (air.land ? 0.19 : 0), z: air.land ? 0.42 : 1.5, color: COLOR(air.look.color) });
+      const order = spots.map((_, i) => i).sort((a, b) => ((a * 0.618) % 1) - ((b * 0.618) % 1));
+      const count = Math.min(air.count, n), mine = you && got, others = order.filter((i) => !(you && i === n - 1));
+      // Whoever missed out last time has one for certain, as far as they go.
+      const hands = [...others.filter((i) => without.has(i)), ...others.filter((i) => !without.has(i))].slice(0, mine ? count - 1 : count).sort((a, b) => ((a * 0.382) % 1) - ((b * 0.382) % 1));
+      if (mine) hands.push(n - 1);
+      for (let k = 0; k < Math.min(count, air.land ? hands.length : n); k++) {
+        const [x, y] = spots[air.land ? hands[k]! : order[(k + beat.n * 3) % n]!]!;
+        actors.push({ key: `a${k}`, what: air.look.shape, x: x + (air.land ? 0.19 : 0), y: y + (air.land ? 0.19 : 0), z: air.land ? 0.42 : 1.5, color: COLOR(air.look.color), ...(air.land ? { after: 0.15 + (k * 1.4) / count } : {}) });
       }
     }
     return { scale, x: w / 2, y: (h - ((rows - 1) * deep + tall) * scale) / 2 + head * scale, actors };
   };
 }
 /** People in line, those who missed out last time first. On a tall floor they stand at the table; in a strip they fill its top. */
-export function queue(firsts: number, rest: number, look: Look, stock: number, you = -1): Lay {
+export function queue(firsts: number, rest: number, look: Look, stock: number, you = -1, wells = stock): Lay {
   return (w, h) => {
     const who = (i: number): Pick<Actor, "key" | "what" | "color"> => ({ key: `q${i}`, what: "person", color: i === you ? YOU : i < firsts ? FIRST : WHITE });
     // As many as fit whole.
     const line = (step: number, from: number) => Array.from({ length: Math.min(firsts + rest, Math.max(1, Math.floor((w - from) / step) + 1)) }, (_, i) => i);
     if (h <= 200) {
       const scale = Math.max(30, Math.min(54, h / 3.2));
-      return { scale, x: 0.8 * scale, y: 1.5 * scale, actors: line(1.3 * C30 * scale, 1.3 * scale).map((i): Actor => ({ ...who(i), x: i * 0.8, y: -i * 0.5 })) };
+      return { scale, x: 0.44 * scale, y: 1.5 * scale, actors: line(1.3 * C30 * scale, 0.94 * scale).map((i): Actor => ({ ...who(i), x: i * 0.8, y: -i * 0.5 })) };
     }
-    const scale = Math.min(w / 5.6, h / 3.4, 100), low = -0.62;
-    return { scale, x: 1.75 * scale, y: h / 2 - 0.42 * scale, actors: [
+    // Nine at most, in rows of as many as fit whole, one row in front of the other.
+    const scale = Math.min(w / 5.6, h / 3.4, 100), low = -0.62, all = Math.min(9, firsts + rest), wide = Math.max(1, Math.floor((w - (1.75 + 1.57 * C30 + 0.35) * scale) / (C30 * scale)) + 1), rows = Math.ceil(all / wide);
+    return { scale, x: 1.75 * scale, y: h / 2 - (0.42 + (rows - 1) * 0.4) * scale, actors: [
       { key: "table", what: "table", x: -1.35, y: -0.7, z: low, size: [2.3, 1.35, 0.62], color: CLOTH },
-      ...Array.from({ length: 12 }, (_, i): Actor => ({ key: `m${i}`, what: "table", x: -1.22 + (i % 4) * 0.53, y: -0.63 + Math.floor(i / 4) * 0.4, size: [0.34, 0.3, 0.012], color: MAT })),
+      ...Array.from({ length: Math.min(12, wells) }, (_, i): Actor => ({ key: `m${i}`, what: "table", x: -1.22 + (i % 4) * 0.53, y: -0.63 + Math.floor(i / 4) * 0.4, size: [0.34, 0.3, 0.012], color: MAT })),
       ...Array.from({ length: Math.min(12, stock) }, (_, i): Actor => ({ key: `t${i}`, what: look.shape, x: -1.05 + (i % 4) * 0.53, y: -0.48 + Math.floor(i / 4) * 0.4, size: 0.95, color: COLOR(look.color) })),
-      ...line((w > 480 ? 0.9 : 1) * C30 * scale, (1.75 + 1.57 * C30 + 0.35) * scale).map((i): Actor => ({ ...who(i), x: 1.45 + i * 0.8, y: -0.12 - i * (w > 480 ? 0.1 : 0.2), z: low })),
+      ...Array.from({ length: all }, (_, i): Actor => { const k = i % wide, row = Math.floor(i / wide); return { ...who(i), x: 1.45 + k * 0.8 + row * 0.85, y: -0.12 - k * 0.2 + row * 0.85, z: low }; }),
     ] };
   };
 }

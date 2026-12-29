@@ -16,6 +16,8 @@ export interface Actor {
   z?: number;
   size?: number | readonly [number, number, number];
   color: string;
+  /** Seconds before it sets off for a new place. */
+  after?: number;
   /** What a person holds: a shape and its color. */
   holds?: { shape: number; color: number };
 }
@@ -83,7 +85,7 @@ export class Stage {
     spots.forEach((s, i) => {
       for (const a of s.actors) {
         const key = `${i} ${a.key}`, b = this.bodies.get(key), z = a.z ?? 0;
-        if (b) { b.a = a; if (jump) [b.x, b.y, b.z, b.v, b.vx, b.vy] = [a.x, a.y, z, 0, 0, 0]; next.set(key, b); }
+        if (b) { if (a.after && !jump && (b.a.x !== a.x || b.a.y !== a.y || b.a.z !== a.z)) b.wait = a.after; b.a = a; if (jump) [b.x, b.y, b.z, b.v, b.vx, b.vy] = [a.x, a.y, z, 0, 0, 0]; next.set(key, b); }
         else next.set(key, { a, x: a.x, y: a.y, z: jump ? z : z + 2.4, v: 0, vx: 0, vy: 0, wait: jump ? 0 : late++ * 0.022 });
       }
     });
@@ -121,7 +123,7 @@ export class Stage {
   private *drawn(i: number, s: Spot): Generator<Drawn & { shadow: number }> {
     for (const a of s.actors) {
       const b = this.bodies.get(`${i} ${a.key}`)!;
-      if (b.wait > 0) continue;
+      if (b.wait > 0 && !b.a.after) continue;
       const k = a.size ?? 1, size = typeof k === "number" ? ([k, k, k] as const) : k, solid = solidOf(a.what);
       yield { solid, at: [b.x, b.y, b.z], size, tint: tintOf(a.color), shadow: (a.z ?? 0) > 1 ? 0 : solid.shadow * size[0] };
       if (a.holds) yield { solid: (THINGS[a.holds.shape] ?? THINGS[3]!).solid, at: [b.x + 0.19 * size[0], b.y + 0.19 * size[1], b.z + 0.42 * size[2]], size, tint: tintOf(COLORS[a.holds.color] ?? COLORS[0]!), shadow: 0 };
