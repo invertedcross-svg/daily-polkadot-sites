@@ -47,9 +47,9 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 }
 
 /* ---- the sentence */
-.say { font: 300 min(var(--say), 15vw)/1.17 var(--display); letter-spacing: -.015em; margin: .5rem 0 0; overflow-wrap: anywhere; }
+.say { font: 300 min(var(--say), 15vw)/1.24 var(--display); letter-spacing: -.015em; margin: .5rem 0 0; overflow-wrap: anywhere; }
 .say [data-content] { font-weight: 400; }
-.live { display: inline; background: linear-gradient(var(--live), var(--live)) 0 calc(100% - .06em) / 100% .11em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0 .08em; margin-bottom: -.08em; }
+.live { display: inline; background: linear-gradient(var(--live), var(--live)) 0 calc(100% - .06em) / 100% .11em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0 .05em; }
 .live[aria-expanded="true"] { background-size: 100% .2em; background-position: 0 100%; }
 .live.blank { font-weight: 300; }
 .sea, .sand { container-type: inline-size; }
