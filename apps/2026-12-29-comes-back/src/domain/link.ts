@@ -43,7 +43,9 @@ const isAddress = (x: unknown): x is string => typeof x === "string" && HEX(40).
 const isHash = (x: unknown): x is Hex => typeof x === "string" && HEX(64).test(x);
 const isName = (x: unknown, max: number, empty = false): x is string => typeof x === "string" && x.length <= max && (empty || x.trim() !== "") && !/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/.test(x);
 /** A name as it may travel: one line, no control characters, not too long. */
-export const tidy = (text: string, max: number): string => text.replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+export const tidy = (text: string, max: number): string => whole(text.replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/\s+/g, " ").trim().slice(0, max)).trim();
+/** Without half a character at the end, or anywhere: it would not survive the trip. */
+const whole = (s: string): string => s.replace(/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g, "");
 
 const b64 = (bytes: Uint8Array): string => btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join("")).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const unb64 = (s: string): Uint8Array => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));

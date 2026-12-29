@@ -10,7 +10,7 @@ const name = (max: number) => fc.string({ minLength: 1, maxLength: max, unit: "g
 const offer: fc.Arbitrary<Offer> = fc.record({
   thing: name(THING_MAX), from: name(NAME_MAX), to: name(NAME_MAX), amount: fc.bigInt({ min: 1n, max: 10n ** 15n }), backAt: fc.integer({ min: 1, max: 4_000_000_000 }),
   lender: hex(20), who: fc.option(fc.tuple(name(NAME_MAX), hex(20))), photo: fc.option(fc.record({ blob: hex(32), print: hex(32) })), salt: fc.string({ maxLength: 12 }),
-}).map(({ who, ...o }) => ({ ...o, judge: who?.[0] ?? "", decider: who?.[1] ?? NOBODY }));
+}).map(({ who, photo, ...o }) => ({ ...o, photo: photo ? { ...photo } : null, judge: who?.[0] ?? "", decider: who?.[1] ?? NOBODY }));
 const SECRET = `0x${"5e".repeat(32)}` as Hex;
 
 test("property: a link reads back as the sentence it was made from", () => {
