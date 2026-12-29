@@ -89,6 +89,7 @@ export function readOffer(text: string, now: number): Offer | null {
     const d = DAYS.findIndex((x) => new RegExp(`\\b${x.slice(0, 3)}(${x.slice(3)})?\\b`).test(low)), h = /\b(\d{1,2})\s*(am|pm)\b/.exec(low);
     if (/^every\b|^(weekly|daily)$/.test(low)) o.every = /day|daily/.test(low) && d < 0 ? DAY : WEEK;
     else if (/^anyone$/.test(low)) o.who = "account";
+    else if (/^from\s/.test(low)) o.from = tidy(part.slice(5), 40);
     else if (d >= 0 || h || /^(today|tomorrow)\b/.test(low)) {
       if (h) hour = (Number(h[1]) % 12) + (h[2] === "pm" ? 12 : 0);
       day = low.startsWith("today") ? 0 : low.startsWith("tomorrow") ? 1 : d >= 0 ? (d - new Date(now * 1000).getDay() + 7) % 7 : day;
@@ -115,8 +116,9 @@ export function makeScript(d: Deps): Script {
   return {
     words,
     async look(c, me): Promise<RoomView[]> {
-      const told = (await readAll(c)).flatMap((s) => [...(s.before ? [tell(s, s.before.round, s.before.r, s.before.m, me, c.now(), false)] : []), tell(s, s.round, s.r, s.m, me, c.now(), true)]).reverse();
-      return [{ source: HOME.source, name: HOME.name, events: told.flatMap((t) => t.events), options: told.flatMap((t) => t.options).slice(-6) }];
+      const told = (await readAll(c)).flatMap((s) => [...(s.before ? [tell(s, s.before.round, s.before.r, s.before.m, me, c.now(), false)] : []), tell(s, s.round, s.r, s.m, me, c.now(), true)]);
+      // Events the oldest first, as a chat reads. What can be done now comes before what is for next time.
+      return [{ source: HOME.source, name: HOME.name, events: [...told].reverse().flatMap((t) => t.events), options: told.flatMap((t) => t.options).slice(0, 6) }];
     },
     async act(c, _me, _room, option) {
       const [what, id, round] = option.id.split(" "), s = (await readAll(c)).find((x) => x.id === Number(id));
