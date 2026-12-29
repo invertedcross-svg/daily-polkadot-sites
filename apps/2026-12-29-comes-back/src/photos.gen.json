@@ -1,0 +1,24 @@
+{
+  "ramp": {
+    "widths": [
+      640,
+      960
+    ],
+    "ratio": 0.7419,
+    "focus": "50% 50%",
+    "alt": "The back of a trailer with its ramp down. One corner of the ramp is broken off.",
+    "placeholder": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBQCdASoYACAAPuFcqE2opSQiMAwBEBwJQBbdKYD4KXoPGU4y+OLTRH6S4scXhWOAAAD+5z5+vdG1eqtrpH69AcP658DuFiB6XHuzpFlAbhwbj6M5BsVJbkvlrNL545+lxSmnkccdGKsCI9uw/l32i3sVKo/rh7Ve0LmrzlMHS5Jl8lgoDT1AAAA=",
+    "colour": "rgb(120 120 120)",
+    "credit": {
+      "title": "Tool trailer 2",
+      "maker": "Wikideas1",
+      "date": "2025-09-09",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Tool_trailer_2.webp",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "commons",
+      "line": "Tool trailer 2, Wikideas1, 2025-09-09. Wikimedia Commons, CC0."
+    }
+  }
+}
