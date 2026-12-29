@@ -1,6 +1,10 @@
 # Comes Back: review
 
-REVIEWTABLE
+| Review | Rounds | Last scores |
+|---|---|---|
+| First screen | 2, passed in the second | 24, 25 of 30 |
+| Design critic | 3, passed in the third | 4 or 5 in every score |
+| Product reviewer | 2, passed in the second | 4 in every score. Needs in-app proof |
 
 ## Promises and their tests
 

@@ -12,7 +12,7 @@
 
 ## Rounds
 
-ROUNDSCB
+First-screen critic 2 (24, then 25 and a pass; lowest single score 3, for typography). Readers 2 (7 unsure screens, then 6). Finish pass 2 (71 rows, 36 rows). Product reviewer 2 (lowest 3 for better than today and for living in the app, then a pass with 4 the lowest). Design critic 3 (lowest 3 for motion, economy and finish; 3 for finish; then a pass with 4 the lowest).
 
 ## Deal
 

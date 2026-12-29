@@ -9,3 +9,4 @@
 2026-12-29 design critic, round 2, commit efbccde: rework (finish 3, everything else 4 or 5). Desktop labels now share a line, the home screen ends on the return, the buttons fit under the photo.
 2026-12-29 second finish pass: 36 rows, fixed or listed in weak-spots.md.
 2026-12-29 design critic, round 3, commit 1c80123: pass, 4 or 5 on every score.
+2026-12-29 build, copy, critique and ship checks pass at b6472de. Retro written.
