@@ -91,13 +91,13 @@ test("silence all round: it is the borrower’s again, one tap away", async () =
 test("words too long, a sum too high, or no sum at all get a useful answer", async () => {
   const t = town();
   const dan = await t.phone("dan");
-  for (const [text, want] of [["hello", /Type a sum/], ["151 light", /The most is \$150/], ["40", /With a photo/], ["40 the whole left side is scratched badly", /Use the page/]] as const) {
+  for (const [text, want] of [["hello", /Type a sum/], ["151 light", /The most is \$150/], ["40", /With a photo/], ["40 the whole left side is scratched badly", /Too long/]] as const) {
     await dan.say(text);
     assert.match(dan.last(), want);
   }
   const bare = await t.phone("dan", emptyBook());
   await bare.say("40 broken light");
-  assert.match(bare.last(), /Use the page/);
+  assert.match(bare.last(), /Too long/);
   const eve = await t.phone("ida", emptyBook());
   await eve.say("hi");
   assert.match(eve.last(), /Lend something/);
@@ -109,7 +109,7 @@ test("a loan from the first word to the money down, with no page", async () => {
   await dan.say("lend the drill to Noor");
   assert.match(dan.last(), /lend the drill to Noor 100/);
   await dan.say("Lend the drill to Noor, $100, Sunday 6 pm");
-  assert.match(dan.last(), /^Send this to Noor\. .*Sam decides\.\nhttps:/);
+  assert.match(dan.last(), /^Send this to Noor\. .*if Noor agrees or Sam decides\.\nhttps:/);
   const link = dan.last().split("\n")[1]!;
   await dan.say(link);
   assert.match(dan.last(), /your own link/);
@@ -120,9 +120,9 @@ test("a loan from the first word to the money down, with no page", async () => {
   await noor.look();
   assert.match(noor.last(), /\$100 is down for the drill/);
   await noor.say(link);
-  assert.match(noor.last(), /already used/);
+  assert.match(noor.last(), /is used/);
   await noor.say("#lend=broken");
-  assert.match(noor.last(), /missing/);
+  assert.match(noor.last(), /broken/);
   await dan.look();
   assert.match(dan.last(), /Noor put down \$100 for the drill/);
 });
@@ -132,7 +132,7 @@ test("“why?” gets what the lender said, and the lender hears once more befor
   const [dan, priya] = [await t.phone("dan"), await t.phone("priya")];
   t.c.advance(at(2027, 1, 3, 15, 30) - t.c.now());
   await dan.look();
-  assert.match(dan.last(), /After that you can’t ask/);
+  assert.match(dan.last(), /Last chance to ask/);
   await dan.say(`40 ${WORDS}`);
   await dan.say("1");
   await priya.look();

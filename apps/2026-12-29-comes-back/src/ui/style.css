@@ -82,9 +82,11 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .mark b { flex: none; white-space: nowrap; }
 .mark span { text-align: right; text-wrap: balance; }
 .mark.strong span { font-weight: 700; }
-.tide { position: absolute; top: 0; left: -80px; width: calc(100% + 80px); overflow: hidden; fill: var(--ink); pointer-events: none; }
+.tide { position: absolute; top: 0; left: 0; width: 100%; overflow: auto; fill: var(--ink); pointer-events: none; }
+.tide path { transform: translateX(-80px); }
+.tide.down path { transform: translateY(-80px); }
 .mark { overflow: clip; }
-.tide.down { display: none; top: -80px; left: 0; width: 48px; height: calc(100% + 80px); }
+.tide.down { display: none; width: 48px; height: 100%; }
 
 /* ---- choosing, where the sentence stays in view */
 .edit { padding: 2.25rem var(--edge) 0; max-width: 34rem; }
@@ -153,7 +155,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
   .sea .go + .quiet { margin-left: 1.5rem; }
   .switch { flex-basis: auto; }
   .top { justify-content: flex-start; column-gap: 2rem; }
-  .photo { max-height: 21rem; }
+  .photo { max-height: 19rem; }
   .sheet .go { width: 100%; min-width: 0; }
   .sand { padding: 0; }
   .sand .in { display: grid; align-content: center; }
@@ -172,7 +174,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
   .is-over .marks:not(.all) { grid-auto-flow: row; min-height: 0; height: auto; align-content: center; gap: 2.5rem; }
   .is-over .marks:not(.all) .mark { padding: 3.25rem 2rem 0 0; overflow: clip; min-height: 7rem; justify-content: start; }
   .is-over .marks:not(.all) .tide { display: block; }
-  .is-over .tide { left: 0; width: 100%; }
+  .is-over .tide path, .all .tide path { transform: none; }
   .all .tide { left: 3.5rem; width: calc(100% - 3.5rem); }
   .is-over .marks:not(.all) .tide.down { display: none; }
   .sheet { margin: auto; border-radius: var(--round); }

@@ -24,7 +24,7 @@ function folds(x: number, y: number, seed: number): number {
 export const shore = (p: number, scale: number, t = 2.5): number => { const u = p / scale; return 52 * (folds(u * 0.9 + 0.3, 0.4 + t * 0.03, 1) - 0.45) + 10 * Math.sin(u * 1.9 + 1.1); };
 
 const LONG = 1500;
-/** Where a line starts before its first point on screen, so it comes in at its full weight. */
+/** How long a line takes to reach its full weight. style.css starts it this far off screen where it runs off the edge. */
 const LEAD = 80;
 /** A line the tide left: the shore's own curve, flatter the older it is. `turn` picks another stretch of shore. */
 export function tideLine(flat: number, weight: number, down: boolean, turn = 0): SVGSVGElement {

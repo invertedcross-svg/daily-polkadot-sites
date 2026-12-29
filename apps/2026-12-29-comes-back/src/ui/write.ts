@@ -66,7 +66,7 @@ export class Writer {
   private bits(now: number): Bit[] {
     const { t } = this;
     const who = t.to || "they", j = t.judge;
-    return ["You lend ", { key: "thing", label: "What", text: t.thing || "something", empty: !t.thing }, " to ", { key: "to", label: "To whom", text: t.to || "someone", empty: !t.to }, ", and the ", { key: "sum", label: "How much", text: money(t.amount) },
+    return ["You lend ", { key: "thing", label: "What", text: t.thing || "something", empty: !t.thing }, " to ", { key: "to", label: "To whom", text: t.to || "someone", empty: !t.to }, ". The ", { key: "sum", label: "How much", text: money(t.amount) },
       " deposit returns ", { key: "day", label: "When", text: tied(inline(t.backAt, now)) }, ". Damage is paid if ",
       ...(j ? [[{ data: who }, " agrees"], " or ", [{ key: "judge", label: "Who decides if you can’t agree", text: j.name }, " decides."] as Bit[]] : [{ key: "judge", label: "Who agrees", text: t.to ? `${who} agrees` : "they agree" } as Bit, "."])];
   }
@@ -90,7 +90,7 @@ export class Writer {
     return {
       top: this.examples(),
       sea: [sentence(this.bits(now), this.open, this.tap), go(!t.thing ? "Name the thing" : !t.to ? "Name the borrower" : t.amount <= 0n ? "Pick a sum" : ["Get ", said(whose(t.to)), " link"], next)],
-      sand: this.open ? [this.editor(now)] : [marks(mark("Paid", [said(money(t.amount)), ", held by neither of you"]), mark(dayTime(t.backAt, now), [said(money(t.amount)), " is ", said(t.to ? whose(t.to) : "theirs"), t.judge ? " again" : " again, unless they agree to pay"], true))],
+      sand: this.open ? [this.editor(now)] : [marks(mark("Held", [said(money(t.amount)), ", by neither of you"]), mark(dayTime(t.backAt, now), [said(money(t.amount)), " is ", said(t.to ? whose(t.to) : "theirs"), t.judge ? " again" : " again, unless they agree to pay"], true))],
       gone: 0,
     };
   }
@@ -126,7 +126,7 @@ export class Writer {
         return el("button", { type: "button", class: "day", "data-content": true, "data-key": `d${n}`, "aria-pressed": n === on ? "true" : "false", disabled: setDay(now, n, 21) <= now, "aria-label": `${weekday(d)}, ${monthDay(d)}`, onclick: () => this.set({ backAt: d > now ? d : setDay(now, n, HOURS.find((h) => setDay(now, n, h) > now) ?? 21) }) }, monthDay(d).split("\u00a0")[1]!);
       })),
       el("div", { class: "chips even", role: "group", "aria-label": "The time" }, HOURS.map((h) => { const d = setDay(now, on, h); return el("button", { type: "button", class: "chip", "data-content": true, "data-key": `h${h}`, "aria-pressed": h === hour ? "true" : "false", disabled: d <= now, onclick: () => this.set({ backAt: d }) }, clock(d)); })),
-      el("p", {}, "Leave yourself time to check it before then."),
+      el("p", {}, "Leave time to check it."),
       el("div", { class: "row" }, this.page > 0 ? quiet("Earlier days", () => { this.page--; this.c.draw(); }, "earlier") : null, last ? null : quiet("Later days", () => { this.page++; this.c.draw(); }, "later"), el("button", { type: "button", class: "chip", "data-key": "ok", onclick: () => this.shut() }, "OK")));
   }
   private deciders(): HTMLElement {
@@ -154,7 +154,7 @@ export class Writer {
         el("button", { type: "button", class: "chip", "data-key": "j-none", "aria-pressed": t.judge ? "false" : "true", onclick: () => pick(null) }, "Nobody")),
       el("label", { for: "edit" }, "Or ask someone you both trust"),
       el("div", { class: "field" }, el("input", { id: "edit", "data-key": "edit", autocomplete: "off", maxlength: NAME_MAX, placeholder: "Their name", value: this.typing, oninput: (e) => { this.typing = (e.target as HTMLInputElement).value; this.c.draw(); } }), el("button", { type: "submit", class: "chip", "data-key": "ok", disabled: !this.typing.trim() }, "Copy a link")),
-      el("p", { role: "status", class: "status" }, this.note || (t.judge?.address ? [said(whose(t.judge.name)), " own screen shows ", said(numberOf(t.judge.address)), ". Another number is another person."] : "If they don’t agree, all of it goes back.")));
+      el("p", { role: "status", class: "status" }, this.note || (t.judge?.address ? [said(whose(t.judge.name)), " own screen shows ", said(numberOf(t.judge.address)), "."] : "Then it goes back unless they agree.")));
   }
 
   // ---------------------------------------------------------------- the link
@@ -188,7 +188,7 @@ export class Writer {
         go(this.busy ? (this.photo ? "Say yes in the app" : "One moment") : made ? "Copy it again" : ["Copy ", said(whose(t.to)), " link"], this.busy ? null : () => void take()),
         this.note ? el("p", { role: "status", class: "status" }, this.note) : null,
         c.as && made ? quiet(["Open it as ", said(t.to)], () => c.as?.("priya", { at: "join", hash: lendHash(made.offer, made.key) }), "as") : null,
-        !made ? photoButton(this.photo ? "Take another" : ["Add a photo of ", said(t.thing)], (p) => { this.photo = p; this.note = p ? "" : "That picture didn’t open. Try another."; c.draw(); }) : null,
+        !made ? photoButton(this.photo ? "Take another" : ["Add a photo of ", said(t.thing)], (p) => { this.photo = p; this.note = p ? "" : "That picture didn’t open."; c.draw(); }) : null,
       ],
       sand: this.open ? [this.editor(now)] : [marks(mark("Now", ["Waiting for ", said(t.to)]), mark(dayTime(t.backAt, now), [said(money(t.amount)), " is ", said(whose(t.to)), " again"], true))],
       gone: 0,

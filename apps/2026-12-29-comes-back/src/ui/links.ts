@@ -53,7 +53,7 @@ export class LinkPage {
     const day = inline(o.backAt, now || o.backAt - 86400);
     if (!this.c.inApp) return { sea: [sentence(forBorrower(o, Math.floor(Date.now() / 1000)), null, none), el("a", { class: "go", href: `${APP_URL}${this.hash}` }, "Open the Polkadot app")], sand: [marks(mark(dayTime(o.backAt, Math.floor(Date.now() / 1000)), "Back to you", true))] };
     if (this.used) return this.broken(["Someone already used this link. Ask ", said(o.from), " for a new one."], [marks(mark(dayTime(o.backAt, now), "Back to whoever paid", true))]);
-    if (now && o.backAt <= now) return this.broken(["This link ran out ", said(day), ". Ask ", said(o.from), " for a new one."], [marks(mark(dayTime(o.backAt, now), ["Too late to lend ", said(o.thing)], true))]);
+    if (now && o.backAt <= now) return this.broken(["This link ran out ", said(day), ". Ask ", said(o.from), " for a new one."], [marks(mark(dayTime(o.backAt, now), "Too late", true))]);
     if (me === o.lender) return this.broken(["This is your own link. Send it to ", said(o.to), "."]);
     const lock = () => this.c.sheet.open({
       title: `Put ${money(o.amount)} down?`, yes: `Put down ${money(o.amount)}`,
