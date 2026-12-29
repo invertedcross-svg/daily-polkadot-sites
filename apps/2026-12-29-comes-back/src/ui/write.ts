@@ -55,7 +55,9 @@ export class Writer {
     this.typing = key === "sum" ? money(this.t.amount).slice(1) : "";
     this.page = 0;
     this.c.draw();
-    document.getElementById("edit")?.focus();
+    const box = document.getElementById("edit");
+    box?.focus();
+    if (box instanceof HTMLInputElement) box.select();
   };
   private shut = (e?: Event) => { e?.preventDefault(); const k = this.open; this.open = null; this.c.draw(); document.querySelector<HTMLElement>(`[data-key="live-${k}"]`)?.focus({ preventScroll: true }); };
 
