@@ -58,7 +58,7 @@ The sample opens on Friday, January 1, 2027, 10 am. Every name, sum and day is t
 
 1. The sentence: thing, person, sum, day, decider. One link. (friction)
 2. The borrower's page: same sentence, turned round, with the photo of today. (£229 on top)
-3. "All fine": back early, one tap.
+3. "Fine": back early, one tap.
 4. A claim: a sum, a reason, a photo, before the day. The rest goes back at once. (curtain rail)
 5. An answer: pay, offer less, or nothing. Then the decider picks a sum. (refuse and hang up)
 6. The chat does 3, 4 (without a photo) and 5, and says when the money is home.

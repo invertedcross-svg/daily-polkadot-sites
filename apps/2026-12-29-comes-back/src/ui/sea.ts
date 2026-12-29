@@ -40,7 +40,7 @@ void main(){
    vec2 w=vec2(folds(p*3.+t*.06,21,3),folds(p*3.+vec2(4,1)-t*.05,23,3))-.5;
    float w1=web(p*vec2(5,6.5)+w*2.4,11),w2=web(p*vec2(12,15)+w*4.,15),where=folds(vec2(p.x*1.6+2.,p.y*3.),25,3);
    float a=1.-near(3.,7.,d),b=(1.-near(6.,30.,d))*max(1.-near(.1,.3,w1),1.-near(.06,.22,w2));
-   float foam=max(a,b)+(lace(d,58.+22.*sin(p.x*2.1+1.5+t*.2),26.,.26,.95,w1,w2,where)+lace(d,128.+26.*sin(p.x*1.6+4.+t*.15),24.,.18,.6,w1,w2,where))*clamp((still-.35)/.65,0.,1.);
+   float foam=max(a,b)+(lace(d,mix(36.+12.*sin(p.x*2.1+1.5+t*.2),58.+22.*sin(p.x*2.1+1.5+t*.2),side),mix(18.,26.,side),.26,.95,w1,w2,where)+lace(d,128.+26.*sin(p.x*1.6+4.+t*.15),24.,.18,.6,w1,w2,where))*clamp((still-.35)/.65,0.,1.);
    sea=mix(sea,vec3(.89,.955,.92),clamp(foam,0.,1.));
   }
   col=mix(col,sea,near(-1.2,1.2,d));

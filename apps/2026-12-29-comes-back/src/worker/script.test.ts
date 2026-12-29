@@ -90,7 +90,7 @@ test("silence all round: it is the borrower’s again, one tap away", async () =
 test("words too long, a sum too high, or no sum at all get a useful answer", async () => {
   const t = town();
   const dan = await t.phone("dan");
-  for (const [text, want] of [["hello", /type a sum/], ["151 light", /The most is \$150/], ["40", /what happened/], ["40 the whole left side is scratched badly", /30 letters/]] as const) {
+  for (const [text, want] of [["hello", /Type a sum/], ["151 light", /The most is \$150/], ["40", /With a photo/], ["40 the whole left side is scratched badly", /Use the page/]] as const) {
     await dan.say(text);
     assert.match(dan.last(), want);
   }
@@ -99,5 +99,5 @@ test("words too long, a sum too high, or no sum at all get a useful answer", asy
   assert.match(bare.last(), /Use the page/);
   const eve = await t.phone("ida", emptyBook());
   await eve.say("hi");
-  assert.match(eve.last(), /Nothing is open/);
+  assert.match(eve.last(), /Nothing open/);
 });

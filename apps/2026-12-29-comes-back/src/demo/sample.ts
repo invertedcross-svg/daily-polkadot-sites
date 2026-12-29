@@ -65,7 +65,7 @@ export class SampleFiles implements Files {
   put(bytes: Uint8Array): Promise<Hex> { return this.own.put(bytes); }
   async get(digest: Hex): Promise<Uint8Array | null> {
     if (digest !== SHOWN) return this.own.get(digest);
-    const r = await fetch("./photos/ramp-640.webp").catch(() => null);
+    const r = await fetch("./photos/ramp-close.webp").catch(() => null);
     const after = r?.ok ? new Uint8Array(await r.arrayBuffer()) : null;
     return seal(packTold({ thing: DEALS.trailer.thing, from: "Dan", to: "Priya", words: WORDS, before: null, after }), keyTo("trailer"));
   }

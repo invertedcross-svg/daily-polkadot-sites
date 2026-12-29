@@ -63,8 +63,8 @@ export class Writer {
   private bits(now: number): Bit[] {
     const { t } = this;
     const who = t.to || "they", j = t.judge;
-    return ["You lend ", { key: "thing", label: "What", text: t.thing || "something", empty: !t.thing }, " to ", { key: "to", label: "To whom", text: t.to || "someone", empty: !t.to }, " for a ", { key: "sum", label: "How much", text: money(t.amount) },
-      " deposit. The money goes back ", { key: "day", label: "When", text: inline(t.backAt, now) }, ", unless something’s wrong and ",
+    return ["You lend ", { key: "thing", label: "What", text: t.thing || "something", empty: !t.thing }, " to ", { key: "to", label: "To whom", text: t.to || "someone", empty: !t.to }, ". The ", { key: "sum", label: "How much", text: money(t.amount) },
+      " deposit goes back ", { key: "day", label: "When", text: inline(t.backAt, now) }, ", unless something’s wrong and ",
       ...(j ? [{ data: who }, " or ", { key: "judge", label: "Who else decides", text: j.name }] : [{ key: "judge", label: "Who else decides", text: `${who} alone` }]), j || t.to ? " agrees." : " agree."];
   }
 
@@ -86,7 +86,7 @@ export class Writer {
     };
     return {
       sea: [this.examples(), sentence(this.bits(now), this.open, this.tap), go(t.to ? ["Get ", said(whose(t.to)), " link"] : "Get the link", next)],
-      sand: this.open ? [this.editor(now)] : [marks(mark(day(now, now) === "Today" ? weekday(now) : day(now, now), "Neither of you can touch it"), mark(dayTime(t.backAt, now), [said(money(t.amount)), " back to ", said(t.to || "them")], true))],
+      sand: this.open ? [this.editor(now)] : [marks(mark(day(now, now) === "Today" ? weekday(now) : day(now, now), "Nobody can touch it"), mark(dayTime(t.backAt, now), [said(money(t.amount)), " back to ", said(t.to || "them")], true))],
       gone: this.open ? 0 : 0.12,
     };
   }
@@ -116,7 +116,7 @@ export class Writer {
     return el("div", { class: "edit" },
       el("div", { class: "days", role: "group", "aria-label": "The day it goes back" }, Array.from({ length: FORTNIGHT }, (_, i) => {
         const n = first + i, d = setDay(now, n, hour);
-        return el("button", { type: "button", class: "day", "data-content": true, "data-key": `d${n}`, "aria-pressed": n === on ? "true" : "false", disabled: setDay(now, n, 21) <= now, "aria-label": `${weekday(d)}, ${monthDay(d)}`, onclick: () => this.set({ backAt: d > now ? d : setDay(now, n, HOURS.find((h) => setDay(now, n, h) > now) ?? 21) }) }, el("small", {}, weekday(d).slice(0, 2)), monthDay(d).split("\u00a0")[1]!);
+        return el("button", { type: "button", class: "day", "data-content": true, "data-key": `d${n}`, "aria-pressed": n === on ? "true" : "false", disabled: setDay(now, n, 21) <= now, "aria-description": monthDay(d), onclick: () => this.set({ backAt: d > now ? d : setDay(now, n, HOURS.find((h) => setDay(now, n, h) > now) ?? 21) }) }, el("small", {}, weekday(d).slice(0, 2)), " ", monthDay(d).split("\u00a0")[1]!);
       })),
       el("div", { class: "chips", role: "group", "aria-label": "The time" }, HOURS.map((h) => { const d = setDay(now, on, h); return el("button", { type: "button", class: "chip", "data-content": true, "data-key": `h${h}`, "aria-pressed": h === hour ? "true" : "false", disabled: d <= now, onclick: () => this.set({ backAt: d }) }, clock(d)); })),
       el("div", { class: "row" }, this.page > 0 ? quiet("Earlier", () => { this.page--; this.c.draw(); }, "earlier") : null, last ? null : quiet("Later", () => { this.page++; this.c.draw(); }, "later"), quiet("OK", () => this.shut(), "ok")));

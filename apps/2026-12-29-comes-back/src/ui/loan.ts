@@ -79,30 +79,30 @@ export class LoanPage {
       const lent = role === "lender";
       const what = role === "decider" ? [big(l.paid), line("went to ", L, ", and ", said(money(l.claim - l.paid)), " to ", B, ".")]
         : lent && l.paid > 0n ? [big(l.paid), line("is yours, for ", thing, ". The rest is home with ", B, ".")]
-        : [big(kept), line(lent ? ["is home with ", B, "."] : ["is home with you.", l.paid > 0n ? [" ", said(money(l.paid)), " went to ", L, "."] : null])];
-      return { sea: [...what, lent && n.sure ? go("Lend it again", () => this.onAgain(n.thing, l.amount)) : go("Your loans", () => this.c.go({ at: "loans" }))], sand: [], over: true };
+        : [big(kept), line(lent ? ["is home with ", B, "."] : ["is home with you."])];
+      return { sea: [...what, lent && n.sure ? go("Lend it again", () => this.onAgain(n.thing, l.amount)) : go("Your loans", () => this.c.go({ at: "loans" }))], sand: [marks(past, claimed, l.paid > 0n && !lent ? mark("Settled", [said(money(l.paid)), " to ", role === "decider" ? L.cloneNode(true) : L], true) : mark("Home", [said(money(kept)), role === "borrower" ? " with you" : [" with ", B.cloneNode(true)]], true))], over: true };
     }
     if (stage === "due") {
       const mineAgain = role === "borrower";
       const send = () => this.ask(mineAgain ? `Take ${money(inIt)} back?` : `Send ${n.borrower} ${money(inIt)}?`, [["To", mineAgain ? "You" : capital(n.borrower)], ["Amount", cash(inIt)]], mineAgain ? "Take it back" : "Send it", backCall(id), true);
-      return show([big(inIt), line(mineAgain ? "is yours again." : ["is ", said(whose(capital(n.borrower))), " again."]), mineAgain || role === "lender" ? go(mineAgain ? "Take it back" : ["Send it to ", B.cloneNode(true)], send) : null], [marks(claimed ?? past, comes)]);
+      return show([big(inIt), line(mineAgain ? "is yours again." : ["is ", said(whose(capital(n.borrower))), " again."]), mineAgain || role === "lender" ? go(mineAgain ? "Take it back" : ["Send it to ", B.cloneNode(true)], send) : null], [marks(comes)]);
     }
     if (role === "lender") {
       if (stage === "held") {
         const wrong = !asAgreed(book, l);
         return show([big(l.amount), wrong ? el("p", { class: "line", role: "alert" }, "This isn’t what your link said. Don’t hand it over.") : line("goes back to ", B, " ", said(when), "."),
-          go("All fine, send it back", () => this.ask(`Send ${money(l.amount)} back?`, [["To", capital(n.borrower)], ["Amount", cash(l.amount)], ["After this", "You can’t claim any of it"]], "Send it back", fineCall(id), true)),
-          quiet("Something’s wrong", () => { this.show(id); this.c.go({ at: "claim", id }); })], [marks(past, comes)]);
+          go("Fine, send it back", () => this.ask(`Send ${money(l.amount)} back?`, [["To", capital(n.borrower)], ["Amount", cash(l.amount)], ["After this", "You can’t claim any of it"]], "Send it back", fineCall(id), true)),
+          quiet("Something’s wrong", () => { this.show(id); this.c.go({ at: "claim", id }); })], [marks(comes)]);
       }
       if (stage === "open" && l.offer > 0n) return show([big(l.offer), line("is what ", B, " offers of your ", said(money(l.claim)), "."),
         go(["Take ", said(money(l.offer))], () => this.ask(`Take ${money(l.offer)}?`, [["To you", cash(l.offer)], [`To ${n.borrower}`, cash(l.claim - l.offer)], ["After this", "It’s over"]], `Take ${money(l.offer)}`, acceptCall(id, l.offer), l.offer < l.amount)), this.why(m)],
-        [marks(alone ? claimed : mark("Or wait", [D, " picks the sum"]), comes)]);
-      return show([big(l.claim), line(stage === "open" ? [B, " says no."] : ["is what you asked ", B, " for."]), this.why(m)], [marks(alone ? claimed : mark(stage === "open" ? "Now" : dayTime(l.claimedAt + ANSWER, now), [D, stage === "open" ? " picks the sum" : " may step in"]), comes)]);
+        [marks(alone ? null : mark("Or wait", [D, " picks the sum"]), comes)]);
+      return show([big(l.claim), line(stage === "open" ? [B, " says no."] : ["is what you asked ", B, " for."]), this.why(m)], [marks(alone ? null : mark(stage === "open" ? "Now" : dayTime(l.claimedAt + ANSWER, now), [D, stage === "open" ? " picks the sum" : " may step in"]), comes)]);
     }
     if (role === "borrower") {
       if (stage === "held") return show([big(l.amount), line("comes back to you ", said(when), "."),
-        this.set ? el("p", { class: "status", role: "status" }, this.set) : go("Remind me then", () => void this.c.remind(`Comes Back: your ${money(l.amount)} is yours again.`, due, id).then((ok) => { this.set = ok ? "Set." : "The app said no to reminders. The chat tells you too."; this.c.draw(); }))], [marks(past, comes)]);
-      if (stage === "open") return show([big(l.offer), line(l.offer > 0n ? ["is your offer. ", L, " can take it", alone ? "." : [", or ", D, " picks the sum."]] : ["is your answer.", alone ? null : [" ", D, " picks the sum."]]), this.why(m)], [marks(claimed, comes)]);
+        this.set ? el("p", { class: "status", role: "status" }, this.set) : go("Remind me then", () => void this.c.remind(`Comes Back: your ${money(l.amount)} is yours again.`, due, id).then((ok) => { this.set = ok ? "Set." : "The app said no to reminders. The chat tells you too."; this.c.draw(); }))], [marks(comes)]);
+      if (stage === "open") return show([big(l.offer), line(l.offer > 0n ? ["is your offer. ", L, " can take it", alone ? "." : [", or ", D, " picks the sum."]] : ["is your answer.", alone ? null : [" ", D, " picks the sum."]]), this.why(m)], [marks(comes)]);
       const v = this.sum, bad = v === null || v > l.claim;
       const send = () => this.ask(v === l.claim ? `Pay ${n.lender} ${money(v)}?` : v ? `Offer ${n.lender} ${money(v)}?` : `Tell ${n.lender} no?`,
         v === l.claim ? [[`To ${n.lender}`, cash(v)], ["After this", "It’s over"]] : [["If it’s taken", `${money(l.claim - v!)} is yours`], ["If not", alone ? `All ${money(l.claim)} is yours ${when}` : `${capital(n.decider)} picks the sum`]],
@@ -111,14 +111,14 @@ export class LoanPage {
         [sums({ most: l.claim, now: v, text: this.text, label: "What’s fair?", tap: this.pick, typed: this.typed }), go(bad ? "Pick a sum" : v === l.claim ? ["Pay ", said(money(v))] : v ? ["Offer ", said(money(v))] : "Pay nothing", bad ? null : send), el("p", { class: "small" }, "The other ", said(money(l.amount - l.claim)), " is back with you.")]);
     }
     if (role === "decider") {
-      if (stage === "held") return show([big(l.amount), line("is held for ", L, ". You pick the sum if it goes wrong.")], [marks(past, comes)]);
+      if (stage === "held") return show([big(l.amount), line("is held for ", L, ". You pick the sum if it goes wrong.")], [marks(comes)]);
       if (stage === "asked" && now < l.claimedAt + ANSWER) return show([big(l.claim), line("is what ", L, " asks for. ", B, " answers first."), this.why(m)], [marks(mark(dayTime(l.claimedAt + ANSWER, now), "Then you can settle it"), comes)]);
       const v = this.sum, bad = v === null || v > l.claim;
       const settle = () => this.ask(`Settle at ${money(v!)}?`, [[`To ${n.lender}`, cash(v!)], [`To ${n.borrower}`, cash(l.claim - v!)], ["After this", "It’s final"]], `Settle at ${money(v!)}`, decideCall(id, v!), false);
       return show([big(l.claim), line("is what ", L, " asks for. ", B, stage === "asked" ? " didn’t answer." : l.offer > 0n ? [" offers ", said(money(l.offer)), "."] : " says no."), this.why(m)],
         [sums({ most: l.claim, now: v, text: this.text, label: `What should ${n.lender} get?`, tap: this.pick, typed: this.typed }), go(bad ? "Pick a sum" : ["Settle at ", said(money(v))], bad ? null : settle)]);
     }
-    return show([big(l.amount), line("is held until ", said(when), ".")], [marks(past, comes)]);
+    return show([big(l.amount), line("is held until ", said(when), ".")], [marks(comes)]);
   }
 
   // ---------------------------------------------------------------- something's wrong

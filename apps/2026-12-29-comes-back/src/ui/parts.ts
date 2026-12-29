@@ -35,7 +35,7 @@ export interface Shown {
   over?: boolean;
 }
 
-export const go = (text: Kid, tap: (() => void) | null): HTMLButtonElement => el("button", { type: "button", class: "go", "data-key": "go", disabled: tap === null, onclick: tap ?? undefined }, text);
+export const go = (text: Kid, tap: (() => void) | null): HTMLButtonElement => el("button", { type: "button", class: "go", "data-key": "go", disabled: tap === null, onclick: tap ?? undefined }, el("span", {}, text));
 export const quiet = (text: Kid, tap: () => void, key = "quiet"): HTMLButtonElement => el("button", { type: "button", class: "quiet", "data-key": key, onclick: tap }, text);
 
 /** A mark on the sand: when, and what becomes of the money then. */
@@ -50,13 +50,18 @@ export interface Live { key: string; text: string; label: string; empty?: boolea
 export type Bit = string | Live | { data: string };
 /** The sentence. Live words are buttons, and what people typed is told apart from the product's words. */
 export const sentence = (bits: readonly Bit[], open: string | null, tap: (key: string) => void): HTMLElement =>
-  el("p", { class: "say" }, bits.map((b) => (typeof b === "string" ? b : "data" in b ? said(b.data)
-    : el("button", { type: "button", class: b.empty ? "live blank" : "live", "data-content": true, "data-key": `live-${b.key}`, "aria-label": `${b.label}: ${b.text}. Change it`, "aria-expanded": open === b.key ? "true" : "false", onclick: () => tap(b.key) }, b.text))));
+  el("p", { class: "say" }, bits.map((b, i) => {
+    if (typeof b === "string") return typeof bits[i - 1] === "object" ? b.replace(/^[.,]/, "") : b;
+    // A comma or a full stop stays on the line of the word it follows.
+    const next = bits[i + 1], stop = typeof next === "string" ? /^[.,]/.exec(next)?.[0] : undefined;
+    const word = "data" in b ? said(b.data) : el("button", { type: "button", class: b.empty ? "live blank" : "live", "data-content": true, "data-key": `live-${b.key}`, "aria-label": `${b.label}: ${b.text}. Change it`, "aria-expanded": open === b.key ? "true" : "false", onclick: () => tap(b.key) }, b.text);
+    return stop ? el("span", { class: "tied" }, word, stop) : word;
+  }));
 
 const sum = (o: { amount: bigint }) => money(o.amount);
 /** The deal as the borrower reads it. */
 export const forBorrower = (o: Offer, now: number): Bit[] => [
-  { data: o.from }, " lends you ", { data: o.thing }, " for a ", { data: sum(o) }, " deposit. The money comes back to you ", { data: inline(o.backAt, now) },
+  { data: o.from }, " lends you ", { data: o.thing }, ". Your ", { data: sum(o) }, " deposit comes back ", { data: inline(o.backAt, now) },
   ", unless something’s wrong and you", ...(o.decider === NOBODY ? [" agree."] : [" or ", { data: o.judge }, " agrees."]),
 ];
 
