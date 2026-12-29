@@ -132,7 +132,7 @@ main:focus-visible, h2:focus-visible { outline: 0; }
   .sea > .in { align-self: center; padding-bottom: 4rem; }
   .say, .line { max-width: 46rem; }
   .line { line-height: 1.08; }
-  .say { margin-top: 1.5rem; }
+  .say { margin-top: 1.5rem; text-wrap: balance; }
   .go { width: auto; min-width: 21rem; display: inline-grid; margin-top: 2rem; }
   .sea .go + .quiet { margin-left: 1.5rem; }
   .switch { flex-basis: auto; }

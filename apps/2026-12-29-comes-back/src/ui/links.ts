@@ -69,7 +69,7 @@ export class LinkPage {
         o.decider !== NOBODY ? quiet(["Who is ", said(o.judge), "?"], () => { this.who = !this.who; this.c.draw(); }, "who") : null,
       ],
       sand: [this.who ? el("div", { class: "edit" }, el("p", {}, said(o.from), " picked ", said(o.judge), " to settle it if you two can’t."), el("p", {}, "Don’t know ", said(o.judge), "? Ask for someone you both trust, before you pay."), el("p", {}, said(whose(o.judge)), " number: ", el("b", { "data-content": true }, numberOf(o.decider))))
-        : marks(mark(weekday(now), ["The ", said(money(o.amount)), " is locked"]), mark(dayTime(o.backAt, now), [said(money(o.amount)), " back to you"], true))],
+        : marks(mark(weekday(now), [said(money(o.amount)), " is locked"]), mark(dayTime(o.backAt, now), [said(money(o.amount)), " back to you"], true))],
       gone: 0.12,
     };
   }

@@ -86,7 +86,7 @@ export class Writer {
     };
     return {
       sea: [this.examples(), sentence(this.bits(now), this.open, this.tap), go(t.to ? ["Get ", said(whose(t.to)), " link"] : "Get the link", next)],
-      sand: this.open ? [this.editor(now)] : [marks(mark(day(now, now) === "Today" ? weekday(now) : day(now, now), ["The ", said(money(t.amount)), " is locked"]), mark(dayTime(t.backAt, now), [said(money(t.amount)), " back to ", said(t.to || "them")], true))],
+      sand: this.open ? [this.editor(now)] : [marks(mark(day(now, now) === "Today" ? weekday(now) : day(now, now), [said(money(t.amount)), " is locked"]), mark(dayTime(t.backAt, now), [said(money(t.amount)), " back to ", said(t.to || "them")], true))],
       gone: this.open ? 0 : 0.12,
     };
   }
