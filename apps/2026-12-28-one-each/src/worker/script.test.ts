@@ -86,7 +86,7 @@ test("what nobody came for goes to the next in line, and a late number still wor
   assert.ok(!giver.options().includes("rest 1 1"));
   c.advance(2 * 3600);
   await giver.look();
-  assert.match(giver.last(), /1 loaves not picked up/);
+  assert.match(giver.last(), /1 didn’t come for loaves/);
   await giver.say("1");
   assert.match(giver.last(), /A late number still works/);
   await giver.say("1");

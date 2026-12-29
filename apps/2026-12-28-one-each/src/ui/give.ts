@@ -6,7 +6,7 @@ import { NONE, left, people, winners, type Mine, type Round } from "../domain/gi
 import { crowdOf, drawAt, every, lateAt, many, nextTime } from "../domain/say.ts";
 import { setDay } from "../domain/when.ts";
 import { el, said, type Kid } from "./el.ts";
-import { BLOCK, DEAF, OWED, chip, copy, crowd, go, note, queue, quiet, say, share, status, tray, wait, world, type Ctx, type Shown } from "./parts.ts";
+import { BLOCK, DEAF, OWED, chip, copy, crowd, go, note, promise, queue, quiet, say, share, status, tray, wait, world, type Ctx, type Shown } from "./parts.ts";
 
 /** The app can't say which block it is, so the second half of a draw waits this long. */
 export const WAIT = 14;
@@ -56,7 +56,7 @@ export class GivePage {
       const draw = () => ask("Draw now?", [["In line", String(n)], ["To give", many(r.count, g.what)], ["Who picks", n > r.count ? BLOCK : "Nobody: enough for all"]], "Draw", async () => sealCall(id, round));
       return {
         a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(n)), say(n === 1 ? "wants one of your " : "want one of your ", said(many(r.count, g.what)), ".")), null, world("crowd"), el("p", { class: "say foot" }, due ? "Time’s up." : ["Draw ", said(drawAt(r, now)), g.every ? [", ", said(every(g.every))] : null, "."])],
-        b: [more ?? el("div", { class: "over" }, world("line"), r.size[0] > 0 ? say(said(String(r.size[0])), r.size[0] === 1 ? " who missed out goes first." : " who missed out go first.") : say("Missed out? Go first ", said(nextTime(g.every)), "."))],
+        b: [more ?? el("div", { class: "over" }, world("line"), r.size[0] > 0 ? say(said(String(r.size[0])), r.size[0] === 1 ? " who missed out goes first." : " who missed out go first.") : promise(nextTime(g.every)))],
         bar: [due ? go("Draw now", draw) : link, status(this.set)],
         c: [el("div", {}, add, swap, stop)],
         worlds: { crowd: n ? crowd(pic.people, share(pic.people, r.size[0], n), null) : tray(r.count, look), line: r.size[0] > 0 ? queue(r.size[0], r.size[1], look, r.count) : queue(2, 12, look, r.count) },
@@ -70,14 +70,14 @@ export class GivePage {
         a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(n)), say("in the draw for ", said(many(r.count, g.what)), ".")), null, world("crowd"), el("p", { class: "say foot" }, "A block nobody has seen yet picks.")],
         b: [say("Nobody can choose. Not even you.")],
         bar: [ready ? go("See who got one", () => ask("Finish the draw?", [["It shows", "Who got one, for everyone"]], "Show it", async () => drawCall(id, round))) : wait("A few seconds more")],
-        worlds: { crowd: crowd(pic.people, share(pic.people, r.size[0], n), null) },
+        worlds: { crowd: crowd(pic.people, share(pic.people, r.size[0], n), null, { air: { look, count: pic.people - pic.miss, turn: now } }) },
       };
     }
     if (r.phase === "off") return { a: [say("Called off.")], b: [note(OWED)], bar: [go("Start it again", () => again(g.count))], c: [note("The same link works.")] };
 
     const got = winners(r), over = left(r), todo = got - r.collected;
     const wait4 = n - r.count - r.passed, late = lateAt(g.place, r), over4 = late !== null && now >= late;
-    const rest = () => ask(`Pass on the other ${todo}?`, [["Goes to", wait4 > 0 ? `The next ${Math.min(todo, wait4)} in line` : "Whoever comes"], ["If someone’s late", "Their number still works"]], "Pass them on", async () => moreCall(id, round, todo));
+    const rest = () => ask(`Pass on the other ${todo}?`, [["Goes to", `The next ${Math.min(todo, wait4)} in line`], ["If someone’s late", "Their number still works"]], "Pass them on", async () => moreCall(id, round, todo));
     const nums = this.numbers, codes = r.codes !== NONE;
     const send = () => {
       const list = readCodes(this.text);
@@ -88,10 +88,10 @@ export class GivePage {
       ? codes ? [say("The codes are out."), note("Each phone opens its own.")] : [el("div", { class: "edit" }, el("label", { for: "edit" }, "Paste ", said(String(got)), " codes, one to a line"), el("textarea", { id: "edit", "data-key": "edit", value: this.text, oninput: (e) => { this.text = (e.target as HTMLTextAreaElement).value; c.draw(); } }), list.length ? note(said(String(list.length)), " of ", said(String(got)), " here.") : null)]
       : [say(todo === 0 ? "Everyone has been." : nums?.done.length ? ["Number ", said(String(nums.done.at(-1))), " just took one."] : "Nobody at the counter yet."), el("ul", { class: "numbers", "aria-label": "Numbers handed over" }, Array.from({ length: Math.min(60, r.count + r.passed) }, (_, i) => el("li", { "data-content": true, class: nums?.done.at(-1) === i + 1 && todo > 0 ? "done now" : nums?.done.includes(i + 1) ? "done" : nums?.gave.includes(i + 1) || i + 1 > n ? "gave" : "" }, String(i + 1))))];
     return {
-      a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(digital ? got : r.collected)), digital ? say("won one of your ", said(many(r.count, g.what)), ".") : say("of ", said(many(got, g.what)), " handed over.")), null, world("tray"), el("p", { class: "say foot" }, over > 0 ? [said(String(over)), " left: first come, first served."] : [said(String(n - r.count - r.passed)), " missed out, and go first ", said(nextTime(g.every)), "."])],
+      a: [el("div", {}, el("p", { class: "big", "data-content": true }, String(digital ? got : r.collected)), digital ? say("won one of your ", said(many(r.count, g.what)), ".") : over4 ? say(said(g.what), " handed over.") : say("of ", said(many(got, g.what)), " handed over.")), null, world("tray"), el("p", { class: "say foot" }, over > 0 ? [said(String(over)), " left: first come, first served."] : [said(String(n - r.count - r.passed)), " missed out, and go first ", said(nextTime(g.every)), "."])],
       b: [more ?? el("div", {}, middle)],
-      bar: [digital && !codes ? go("Send the codes", list.length >= got && got > 0 ? send : null) : !digital && over4 && todo > 0 ? go(["Pass on the other ", said(String(todo))], rest) : s.r.phase === "drawn" ? go("Give more away", () => again(g.count)) : null, status(this.set)],
-      c: [el("div", {}, s.r.phase === "open" && round !== s.round && people(s.r) > 0 ? note("Next time: ", said(String(people(s.r))), " in line.") : null, s.r.phase === "drawn" || (digital && !codes) ? null : quiet("Copy the link", copyLink, "link"), !digital && todo > 0 ? (over4 ? null : quiet(["Pass on the other ", said(String(todo))], rest, "rest")) : add, swap, g.every ? stop : null)],
+      bar: [digital && !codes ? go("Send the codes", list.length >= got && got > 0 ? send : null) : !digital && over4 && todo > 0 && wait4 > 0 ? go(["Pass on the other ", said(String(todo))], rest) : s.r.phase === "drawn" ? go("Give more away", () => again(g.count)) : null, status(this.set)],
+      c: [el("div", {}, s.r.phase === "open" && round !== s.round && people(s.r) > 0 ? note("Next time: ", said(String(people(s.r))), " in line.") : null, s.r.phase === "drawn" || (digital && !codes) ? null : quiet("Copy the link", copyLink, "link"), !digital && todo > 0 && wait4 > 0 ? (over4 ? null : quiet(["Pass on the other ", said(String(todo))], rest, "rest")) : add, swap, g.every ? stop : null)],
       worlds: { tray: digital ? crowd(pic.people, pic.miss, look) : tray(todo + over, look, r.count) },
     };
   }

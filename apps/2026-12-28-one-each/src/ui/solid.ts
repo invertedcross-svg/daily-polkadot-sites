@@ -42,7 +42,7 @@ function slab(outline: readonly (readonly [number, number])[], y: number, d: num
   return out;
 }
 
-const PERSON: Solid = { shadow: 0.3, faces: [...lathe([[0.3, 0], [0.19, 0.86]], 10), ...lathe([[0.1, 0.88], [0.2, 0.95], [0.245, 1.08], [0.2, 1.21], [0.08, 1.29]], 10)] };
+const PERSON: Solid = { shadow: 0.3, faces: [...lathe([[0.3, 0], [0.19, 0.86]], 10), ...lathe([[0.1, 0.88], [0.2, 0.95], [0.245, 1.08], [0.2, 1.21], [0.12, 1.28], [0, 1.31]], 10)] };
 /** Longer than it is wide. */
 const long = (faces: Face[]): Face[] => faces.map((f) => ({ ...f, at: f.at.map(([x, y, z]): P3 => [x * 1.4, y * 0.9, z]) }));
 const TABLE: Solid = { shadow: 0, faces: box(0, 0, 0, 1, 1, 1) };

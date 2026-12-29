@@ -7,7 +7,7 @@ import { DAY, LONGEST, MOST, FROM_MAX, PLACE_MAX, WEEK, WHAT_MAX, type Offer, ty
 import { REPEATS, crowdOf, every, hour, many, nextTime, placed, rhythm, shapeFor, spotOf, tidy } from "../domain/say.ts";
 import { clock, daysTo, hourOf, monthDay, setDay, weekday } from "../domain/when.ts";
 import { el, said, type Kid } from "./el.ts";
-import { alone, cap, chip, crowd, go, note, queue, quiet, say, single, world, type Ctx, type Shown } from "./parts.ts";
+import { alone, cap, chip, crowd, go, note, promise, queue, quiet, say, single, world, type Ctx, type Shown } from "./parts.ts";
 import { COLORS, THINGS } from "./solid.ts";
 
 type Key = "from" | "what" | "when" | "where" | "who";
@@ -48,8 +48,8 @@ export class Writer {
   private tap(k: Key) { this.open = this.open === k ? null : k; this.page = 0; this.c.draw(); const box = document.getElementById("edit"); box?.focus(); if (box instanceof HTMLInputElement) box.select(); }
   private shut = (e?: Event) => { e?.preventDefault(); const k = this.open; this.open = null; this.c.draw(); document.querySelector<HTMLElement>(`[data-key="live-${k}"]`)?.focus({ preventScroll: true }); };
 
-  private live(k: Key, label: string, text: string, blank = false, data = true): HTMLElement {
-    return el("button", { type: "button", class: blank ? "live blank" : "live", "data-content": data && !blank, "data-key": `live-${k}`, "aria-label": `${label}: ${text}. Change it`, "aria-expanded": this.open === k ? "true" : "false", onclick: () => this.tap(k) }, text);
+  private live(k: Key, label: string, text: string, blank = false, data = true, before = "", after = ""): HTMLElement {
+    return el("button", { type: "button", class: `live${blank ? " blank" : ""}${before || after ? " part" : ""}`, "data-content": data && !blank && !before && !after, "data-key": `live-${k}`, "aria-label": `${label}: ${text}. Change it`, "aria-expanded": this.open === k ? "true" : "false", onclick: () => this.tap(k) }, before || after ? [before, el("span", { "data-content": data && !blank }, text), after] : text);
   }
   private step(by: number, name: string, sign: string): HTMLElement {
     const to = this.o.count + by;
@@ -64,11 +64,11 @@ export class Writer {
       a: [
         el("div", { class: "count" }, say("Give away"), this.step(-by, "fewer", "−"), el("input", { class: "big", id: "count", "data-key": "count", "data-content": true, inputmode: "numeric", "aria-label": "How many", style: `width:${0.6 * String(o.count).length}em`, maxlength: 6, value: String(o.count), onchange: (e) => { const n = Math.round(Number((e.target as HTMLInputElement).value)); this.set({ count: n >= 1 && n <= MOST ? n : o.count }); } }), this.step(by, "more", "+"),
           el("span", { class: "say" }, this.live("what", "What", o.what || "things", !o.what))),
-        el("div", { class: "how" }, this.live("when", "When the draw is", brief(o, now)), this.live("where", "Where", this.byCode ? "sent as a code" : spotOf(o.place).spot || "somewhere", !this.byCode && !o.place, !this.byCode), this.live("who", "Who", o.who === "person" ? "one each" : WHO_WORDS[o.who].short, false, false)),
+        el("div", { class: "how" }, this.live("when", "When the draw is", brief(o, now), false, true, "", ","), this.live("where", "Where", this.byCode ? "sent as a code" : spotOf(o.place).spot || "somewhere", !this.byCode && !o.place, !this.byCode, this.byCode ? "" : "at ", ","), this.live("who", "Who", o.who === "person" ? "one each" : WHO_WORDS[o.who].short, false, false, "", ".")),
         world("crowd"),
         el("p", { class: "say foot" }, said(String(want)), " want one? A draw picks ", said(String(o.count)), "."),
       ],
-      b: this.open ? [this.editor(now)] : [el("div", { class: "over" }, world("line"), say("Missed out? Go first ", said(nextTime(o.every)), "."))],
+      b: this.open ? [this.editor(now)] : [el("div", { class: "over" }, world("line"), promise(nextTime(o.every)))],
       bar: [go(!o.what ? "Say what it is" : !this.byCode && !o.place.trim() ? "Say where" : "Get the link", () => this.next(now))],
       c: [el("div", { class: "side" }, el("div", {}, say("They see"), go("One for me", c.w.sample ? () => c.go({ at: "take", id: 1 }) : null, true), note("From ", this.live("from", "Who it’s from", o.from || "your name", !o.from))), world("they"))],
       worlds: { crowd: crowd(pic.people, pic.miss, look), line: queue(pic.miss, 12, look, o.count), they: alone("#f6f4ee", look), ...Object.fromEntries(THINGS.map((_, i) => [`thing${i}`, single({ shape: i, color: o.color }, 1.15, 0.58)])) },
@@ -113,7 +113,7 @@ export class Writer {
       case "where": {
         const { spot, until } = spotOf(o.place), from = hourOf(o.closesAt);
         return field("Where do they get it?", spot, PLACE_MAX - 16, "the side door", (v) => { this.byCode = false; this.set({ place: placed(tidy(v, PLACE_MAX - 16), until) }); }, [
-          spot ? el("div", { class: "chips even", role: "group", "aria-label": "Until when" }, [null, 1, 2, 4, 8].map((n) => { const h = n === null ? null : (from + n) % 24; return chip(h === null ? "any time" : `until ${hour(h)}`, h === until, () => this.set({ place: placed(spot, h) }), `until${n}`, h !== null); })) : null,
+          spot ? el("div", { class: "chips times", role: "group", "aria-label": "Until when" }, el("span", {}, "Until"), [null, 1, 2, 4, 8].map((n) => { const h = n === null ? null : (from + n) % 24; return chip(h === null ? "any time" : hour(h), h === until, () => this.set({ place: placed(spot, h) }), `until${n}`, h !== null); })) : null,
           el("div", { class: "chips" }, chip("Send a code instead", this.byCode, () => { this.byCode = !this.byCode; this.set({ place: "" }); }, "by-code")),
         ]);
       }

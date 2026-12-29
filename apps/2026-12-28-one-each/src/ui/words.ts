@@ -11,17 +11,17 @@ const refused: Record<string, string> = {
   DidNotGet: "This one went to someone else.",
   AlreadyDone: "That’s done already.",
   TooEarly: "Not yet. Try again in a moment.",
-  BadTime: "That time has passed. Pick a later one.",
-  BadWords: "That’s too long. Use fewer words.",
+  BadTime: "That time has passed.",
+  BadWords: "That’s too long.",
 };
 const said: Partial<Record<Failure["code"], string>> = {
   "no-host": "This needs the Polkadot app.",
   "no-account": "Sign in to the Polkadot app first.",
-  "not-allowed": "The app isn’t allowed to send. Try again and say yes.",
+  "not-allowed": "Try again and say yes in the app.",
   declined: "You said no in the Polkadot app. Nothing happened.",
   timeout: "The network is slow. Nothing happened.",
   "fees-short": "There isn’t enough for the network’s fee.",
-  unconfirmed: "It may still go through. Look again in a minute.",
+  unconfirmed: "It may still go through. Look again soon.",
 };
 export function trouble(f: Failure, sent: Sent = "no"): string {
   if (f.code === "reverted") return refused[f.name] ?? "That moved on. Look again.";

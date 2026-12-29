@@ -4,8 +4,8 @@
 import type { Failure } from "../chain/errors.ts";
 import { againCall, collectCall, drawCall, giveCall, joinCall, moreCall, passCall, readAll, sealCall, type Proof, type Seen } from "../chain/gives.ts";
 import type { Contract, Hex } from "../chain/ports.ts";
-import { WEEK, DAY, left, people, turnOf, winners, type Giveaway, type Mine, type Offer, type Round } from "../domain/give.ts";
-import { lateAt, many, nextTime, placed, rhythm, shapeFor, tidy } from "../domain/say.ts";
+import { WEEK, DAY, left, people, turnOf, winners, without, type Giveaway, type Mine, type Offer, type Round } from "../domain/give.ts";
+import { lateAt, many, nextTime, placed, spotOf, rhythm, shapeFor, tidy } from "../domain/say.ts";
 import { clock, inline, setDay } from "../domain/when.ts";
 import { APP_URL, LABEL, WEB_URL } from "../site.ts";
 import { giveHash } from "../domain/link.ts";
@@ -18,7 +18,7 @@ export const HOME: { source: string; name: string; acts: boolean } = { source: `
 export interface Status { signedIn: boolean; account: boolean; rooms: number; problem: string | null; build: string; app: string }
 const how = "To give, type it: “12 loaves, side door, Saturday 10 am, every week”.";
 export const homeWords = {
-  hello: "I tell you when it’s your turn.",
+  hello: "I tell you how each draw goes.",
   updated: (build: string) => `Updated, build ${build}.`,
   status: (s: Status) => `${s.signedIn ? "Signed in" : "No account"}. Build ${s.build}, ${s.app}.${s.problem ? ` Last problem: ${s.problem}` : ""}`,
 };
@@ -31,7 +31,7 @@ const words: Words = {
   yes: "Yes",
   no: "No",
   dropped: "Nothing sent.",
-  sending: "Say yes when it asks.",
+  sending: "The app asks you now.",
   expired: moved,
   busy: "One moment.",
   offline: away,
@@ -47,7 +47,7 @@ function tell(s: Seen, round: number, r: Round, m: Mine, me: string, now: number
   const events: Happening[] = [], options: Option[] = [];
   const say = (k: string, text: string, notify = true) => { events.push({ key: `${key} ${k}`, text, catchUp: true, ...(notify ? { notify: `One Each: ${text}` } : {}) }); };
   const offer = (does: string, title: string) => { options.push({ id: `${does} ${id} ${round}`, title }); };
-  const when = inline(r.closesAt, now);
+  const when = inline(r.closesAt, now), late = lateAt(g.place, r);
   if (g.giver === me) {
     if (r.phase === "open" && newest) {
       if (now >= r.closesAt) { say("due", `Time’s up: ${n} in line for ${what}.`); offer("seal", `Draw for ${g.what}`); }
@@ -56,9 +56,9 @@ function tell(s: Seen, round: number, r: Round, m: Mine, me: string, now: number
     if (r.phase === "sealed") offer("draw", `See who got ${g.what}`);
     if (r.phase === "drawn") {
       say("drawn", `${winners(r)} got ${g.what}, ${Math.max(0, n - r.count - r.passed)} didn’t.${g.place ? "" : ` Send the codes: ${APP_URL}${giveHash(id)}`}`);
-      if (r.collected > 0) say(`at ${r.collected}`, `${r.collected} of ${winners(r)} ${g.what} handed over.`, false);
-      const todo = winners(r) - r.collected, late = lateAt(g.place, r);
-      if (late !== null && now >= late && todo > 0) { say("late", `${todo} ${g.what} not picked up. Pass them on?`); offer("rest", `Pass on the other ${todo}`); }
+      const todo = winners(r) - r.collected;
+      if (r.collected > 0) say(`at ${r.collected}`, `${late !== null && now >= late ? r.collected : `${r.collected} of ${winners(r)}`} ${g.what} handed over.`, false);
+      if (late !== null && now >= late && todo > 0 && without(r) > 0) { say("late", `${todo} didn’t come for ${g.what}. Pass them on?`); offer("rest", `Pass on ${todo}`); }
       if (newest) offer("again", `Give ${what} again`);
     }
     return { events, options };
@@ -70,12 +70,12 @@ function tell(s: Seen, round: number, r: Round, m: Mine, me: string, now: number
   if (turn === "draw" && m.state === "in") offer("seal", `Draw for ${g.what}`);
   if (turn === "drawing" && m.state === "in") offer("draw", `See if I got one`);
   if (turn === "got") {
-    if (g.place) { say("got", `You got one of the ${g.what}: number ${m.rank}, ${g.place}.`); offer("collect", "I’m here, hand it over"); }
+    if (g.place) { say("got", `You got one of the ${g.what}: number ${m.rank}, ${late !== null && now >= late ? `${spotOf(g.place).spot}. Come now` : g.place}.`); offer("collect", "I’m here, hand it over"); }
     else if (BigInt(r.codes) > 0n) say("code", `Your code for ${g.what} is here: ${APP_URL}${giveHash(id)}`);
     else say("got", `You got one of the ${g.what}. The code follows.`);
     if (g.place || BigInt(r.codes) === 0n) offer("pass", `I can’t come for my ${g.what}`);
   }
-  if (turn === "missed") say("missed", `No luck with ${g.what} this time. You go first ${nextTime(g.every)}.`);
+  if (turn === "missed") say("missed", `No luck with ${g.what} this time.${late !== null && now < late ? " One may come free later." : ""} You go first ${nextTime(g.every)}.`);
   return { events, options };
 }
 
@@ -109,13 +109,14 @@ export function readOffer(text: string, now: number): Offer | null {
 
 export function makeScript(d: Deps): Script {
   const act = async (s: Seen, round: number, r: Round, what: string, now: number): Promise<Reply> => {
+    const turnRank = (round === s.round ? s.m : s.before!.m).rank;
     const { id, g } = s, tells = (k: string) => `${id} ${round} ${k}`;
     switch (what) {
       case "join": return { call: joinCall(id, round, await d.box(), await d.proof(g)), done: r.phase === "drawn" ? "It’s yours." : `You’re in. Draw ${inline(r.closesAt, now)}.`, tells: tells("in") };
       case "seal": return { call: sealCall(id, round), done: people(r) > r.count ? "Names are in. A block nobody has seen yet picks." : "Enough for everyone." };
       case "draw": return { call: drawCall(id, round), done: "Drawn." };
-      case "collect": return { call: collectCall(id, round), review: "Are you there now? It works once.", done: `Handed over, ${clock(now)}.` };
-      case "rest": { const todo = winners(r) - r.collected; return { call: moreCall(id, round, todo), review: `Pass on ${todo}? A late number still works.`, done: "The next in line know." }; }
+      case "collect": return { call: collectCall(id, round), review: "Are you there now? It works once.", done: `Number ${turnRank}, ${clock(now)}. Show this.` };
+      case "rest": { const todo = winners(r) - r.collected; return { call: moreCall(id, round, todo), review: `Pass on ${todo}? A late number still works.`, done: "Passed on." }; }
       case "pass": return { call: passCall(id, round), review: "Give yours to the next in line? You can’t take it back.", done: "Passed on." };
       default: { const at = g.every ? r.closesAt + g.every : setDay(now, 1, 10); return { call: againCall(id, g.count, at), review: `${many(g.count, g.what)} again, draw ${inline(at, now)}?`, done: `Open. Same link: ${WEB_URL}${giveHash(id)}` }; }
     }
@@ -123,9 +124,14 @@ export function makeScript(d: Deps): Script {
   return {
     words,
     async look(c, me): Promise<RoomView[]> {
-      const told = (await readAll(c)).flatMap((s) => [...(s.before ? [tell(s, s.before.round, s.before.r, s.before.m, me, c.now(), false)] : []), tell(s, s.round, s.r, s.m, me, c.now(), true)]);
+      const each = (await readAll(c)).map((s) => {
+        const now = c.now(), was = s.before ? tell(s, s.before.round, s.before.r, s.before.m, me, now, false) : null, is = tell(s, s.round, s.r, s.m, me, now, true);
+        // On the day itself "you go first next week" is news enough.
+        if (s.before && turnOf(s.before.r, s.before.m, now) === "missed" && now < s.before.r.closesAt + DAY / 2) is.events = is.events.filter((e) => !e.key.endsWith(" first"));
+        return was ? [was, is] : [is];
+      });
       // Events the oldest first, as a chat reads. What can be done now comes before what is for next time.
-      return [{ source: HOME.source, name: HOME.name, events: [...told].reverse().flatMap((t) => t.events), options: told.flatMap((t) => t.options).slice(0, 6) }];
+      return [{ source: HOME.source, name: HOME.name, events: [...each].reverse().flat().flatMap((t) => t.events), options: each.flat().flatMap((t) => t.options).slice(0, 6) }];
     },
     async act(c, _me, _room, option) {
       const [what, id, round] = option.id.split(" "), s = (await readAll(c)).find((x) => x.id === Number(id));

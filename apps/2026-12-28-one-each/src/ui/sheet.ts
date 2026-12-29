@@ -86,7 +86,7 @@ export class Sheet {
     }
     const no = el("button", { type: "button", class: "no", "data-key": "no", onclick: () => this.away() }, "Not now");
     const yes = (text: string, tap: (() => void) | null) => el("button", { type: "button", class: "go", "data-key": "yes", disabled: tap === null, onclick: tap ?? undefined }, text);
-    if (this.stop) put(this.foot, el("p", { role: "alert" }, trouble(this.stop)), yes("Try again", () => void (ask.first ? this.go() : this.check())), no);
+    if (this.stop) put(this.foot, el("p", { role: "alert" }, trouble(this.stop)), yes(this.stop.code === "reverted" && this.stop.name === "NotAPerson" ? "Check again" : "Try again", () => void (ask.first ? this.go() : this.check())), no);
     else if (this.ahead) put(this.foot, yes(ask.first ?? ask.yes, null), el("span", { class: "no", "aria-hidden": "true" }));
     else if (t.phase === "failed") {
       const again = canRetry(t);

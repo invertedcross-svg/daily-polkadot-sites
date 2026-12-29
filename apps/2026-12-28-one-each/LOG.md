@@ -4,3 +4,4 @@
 2026-12-29 contract on Paseo. 20 tests. Its trial run is a real draw between two test accounts; the first try stopped because the trial asked its own clock instead of the chain's.
 2026-12-28 first screen, round 1, commit 3760391: 23, rework (typography 3). Gold said "winner" and meant "missed out": whoever missed out is now a plain violet, and gold is only for the one thing to press. Finish check: 93 rows. Readers unsure on 16 screens, then on 7.
 2026-12-28 first screen fixes checked at 7523dce. Product reviewer, round 1: rework (better 3: no-shows, no time to come by), no hard fails.
+2026-12-28 commit eb7a2f7: first screen, round 2: 23, rework (typography 3). Design critic, round 1: rework (layout, typography, motion and finish 3). Product reviewer, round 2: rework (app 3), no hard fails.

@@ -61,7 +61,7 @@ export class Stage {
     this.canvas.addEventListener("webglcontextrestored", () => { this.meshes.clear(); this.setUp(); this.draw(); });
   }
   private setUp(): void {
-    const gl = this.canvas.getContext("webgl2", { antialias: true, powerPreference: "low-power" });
+    const gl = this.canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true, powerPreference: "low-power" });
     if (!gl) { this.flat = this.canvas.getContext("2d"); return; }
     const program = gl.createProgram();
     for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) { const s = gl.createShader(type)!; gl.shaderSource(s, source); gl.compileShader(s); gl.attachShader(program, s); }

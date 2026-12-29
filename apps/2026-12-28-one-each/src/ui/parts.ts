@@ -26,6 +26,8 @@ export const say = (...k: Kid[]): HTMLElement => el("p", { class: "say" }, ...k)
 export const DEAF = "Can’t reach it right now.", BLOCK = "A block of the network that doesn’t exist yet", OWED = "Turns owed still count.";
 export const cap = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 export const note = (...k: Kid[]): HTMLElement => el("p", { class: "note" }, ...k);
+/** What the second floor promises. */
+export const promise = (when: string): HTMLElement => say("Whoever misses out goes first ", said(when), ".");
 /** Where the button was, while there is nothing to press. */
 export const wait = (text: Kid): HTMLElement => el("p", { class: "wait", role: "status" }, text);
 /** Of a pictured crowd, how many stand out for `some` of the real `n`. */
@@ -46,8 +48,8 @@ export async function copy(text: string): Promise<boolean> {
 
 // ---------------------------------------------------------------- the worlds
 
-/** `FIRST` is whoever missed out: plain, without a thing, and at the front of the next line. */
-export const WHITE = "#f6f4ee", FIRST = "#7d78a8", CLOTH = "#fdf6fa";
+/** `YOU` is the person looking. `FIRST` is whoever missed out: plain, without a thing, and at the front of the next line. */
+export const WHITE = "#f6f4ee", FIRST = "#7d78a8", YOU = "#332752", CLOTH = "#fdf6fa";
 export interface Look { shape: number; color: number }
 const COLOR = (i: number): string => COLORS[i] ?? COLORS[0]!;
 const C30 = Math.cos(Math.PI / 6);
@@ -58,22 +60,28 @@ export function spread(n: number, some: number): Set<number> {
   return new Set(Array.from({ length: n }, (_, i) => i).sort((a, b) => ((a * 0.618) % 1) - ((b * 0.618) % 1)).slice(0, some));
 }
 
+/** What a crowd can show besides: which one is you, and the things still in the air while the draw is on. */
+export interface Extra { you?: boolean; air?: { look: Look; count: number; turn: number } }
 /** People in staggered rows, so nobody stands behind anybody: those who get one hold it, the others are plain. */
-export function crowd(n: number, miss: number, holds: Look | null): Lay {
+export function crowd(n: number, miss: number, holds: Look | null, { you = false, air }: Extra = {}): Lay {
   return (w, h) => {
-    const step = 0.98, deep = 0.78, tall = 1.75;
+    const step = 1, deep = 0.9, head = air ? 1.95 : 1.42, tall = head + 0.33;
     const fit = (rows: number) => { const cols = Math.ceil(n / rows + (rows > 1 ? 0.5 : 0)); return { rows, cols, scale: Math.min(w / ((cols - 1) * step + 1.05), h / ((rows - 1) * deep + tall), 92) }; };
     const { rows, cols, scale } = Array.from({ length: Math.min(6, Math.max(1, n)) }, (_, i) => fit(i + 1)).reduce((a, b) => (b.scale > a.scale ? b : a));
-    const without = spread(n, miss), actors: Actor[] = [];
+    const without = spread(you ? n - 1 : n, miss), actors: Actor[] = [], spots: [number, number][] = [];
     for (let row = 0, i = 0; i < n; row++) {
       // Every second row is one shorter, and stands in the gaps of the one before it.
       const here = Math.min(n - i, rows > 1 && row % 2 ? cols - 1 : cols);
       for (let k = 0; k < here; k++, i++) {
-        const u = (k - (here - 1) / 2) * step + ((cols - here) % 2 !== row % 2 ? step / 2 : 0) + wobble(i, 1), v = row * deep + wobble(i, 2) * 0.5;
-        actors.push({ key: `p${i}`, what: "person", x: v + u / (2 * C30), y: v - u / (2 * C30), color: without.has(i) ? FIRST : WHITE, ...(holds && !without.has(i) ? { holds } : {}) });
+        const u = (k - (here - 1) / 2) * step + ((cols - here) % 2 !== row % 2 ? step / 2 : 0) + wobble(i, 1) * 0.4, v = row * deep + wobble(i, 2) * 0.4;
+        const [x, y] = [v + u / (2 * C30), v - u / (2 * C30)], me = you && i === n - 1;
+        spots.push([x, y]);
+        actors.push({ key: `p${i}`, what: "person", x, y, color: me ? YOU : without.has(i) ? FIRST : WHITE, ...(holds && !without.has(i) ? { holds } : {}) });
       }
     }
-    return { scale, x: w / 2, y: (h - ((rows - 1) * deep + tall) * scale) / 2 + 1.42 * scale, actors };
+    // The things move along the crowd, one person a second, until the draw stops them.
+    if (air) for (let k = 0; k < Math.min(air.count, n); k++) { const [x, y] = spots[(k + air.turn) % n]!; actors.push({ key: `a${k}`, what: air.look.shape, x, y, z: 1.5, color: COLOR(air.look.color) }); }
+    return { scale, x: w / 2, y: (h - ((rows - 1) * deep + tall) * scale) / 2 + head * scale, actors };
   };
 }
 /** People in line, those who missed out last time first. On a tall floor they stand at the table; in a strip they fill its top. */
