@@ -1,24 +1,45 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { readJar, takeCall } from "../chain/example.ts";
-import { STAGES, sample, stageFor, stageFromHash } from "./sample.ts";
+import { fineCall, readLoan, readMine } from "../chain/deposits.ts";
+import { UNIT } from "../domain/cash.ts";
+import { stageOf } from "../domain/deposit.ts";
+import { openShort, readInvite, readLend, sealShort, termsOf } from "../domain/link.ts";
+import { DEALS, INVITE, PEOPLE, SHOWN, STAGES, TRAILER, WORDS, keyTo, linkTo, sample, stageFor, stageFromHash, type Deal, type Stage } from "./sample.ts";
 import { openStage, seeded } from "./scenario.ts";
+
+const open = (s: Stage) => openStage(sample, s, 0);
 
 test("every stage opens the same way twice", async () => {
   for (const stage of STAGES) {
-    const [a, b] = [openStage(sample, stage, 0), openStage(sample, stage, 0)];
-    assert.deepEqual(await readJar(a.contract), await readJar(b.contract));
+    const [a, b] = [open(stage), open(stage)];
+    assert.deepEqual(await readMine(a.contract), await readMine(b.contract));
     assert.equal(a.contract.clock, b.contract.clock);
     assert.equal(a.contract.me(), sample.stages[stage].as);
   }
-  assert.ok((await readJar(openStage(sample, "filled", 0).contract)).total > 0n);
 });
 
-test("the refused stage fails its send, for the error state", async () => {
-  const { contract, tx } = openStage(sample, "refused", 0);
-  contract.run({ fn: "put", args: [1n] });
-  await tx.check(takeCall());
+test("the sample tells the story in PRODUCT.md, to the cent", async () => {
+  const at = async (s: Stage) => { const { contract } = open(s); const l = await readLoan(contract, TRAILER); return { l, stage: stageOf(l, contract.now()) }; };
+  assert.deepEqual([(await at("held")).stage, (await at("due")).stage, (await at("asked")).stage, (await at("offered")).stage, (await at("settled")).stage], ["held", "due", "asked", "open", "done"]);
+  assert.equal((await at("asked")).l.note, SHOWN);
+  assert.equal(openShort(sealShort(WORDS, keyTo("trailer"))!, keyTo("trailer")), WORDS); // it would fit in the chat, too
+  assert.equal((await at("settled")).l.paid, 25n * UNIT);
+  const { contract } = open("settled");
+  assert.equal(await contract.cash(), 875n * UNIT); // Priya: 900 less the 25 she agreed to
+  assert.equal((await readMine(open("loans").contract)).length, 5);
+  assert.equal((await readMine(open("empty").contract)).length, 0);
+});
+
+test("the sample's links are real links", () => {
+  for (const d of Object.keys(DEALS) as Deal[]) { const r = readLend(linkTo(d)); assert.ok(r && r !== "bad" && termsOf(r.offer) === termsOf(DEALS[d])); }
+  const i = readInvite(INVITE);
+  assert.ok(i && i !== "bad" && i.lender === PEOPLE.dan);
+});
+
+test("the declined stage fails its send, for the error state", async () => {
+  const { tx } = open("declined");
+  await tx.check(fineCall(TRAILER));
   await tx.confirm();
   const s = tx.state.get();
   assert.ok(s.phase === "failed" && s.failure.code === "declined");
@@ -31,8 +52,8 @@ test("nothing in the demo reads the clock or rolls dice", () => {
 });
 
 test("the hash names a stage", () => {
-  assert.deepEqual(["#demo", "#demo=refused", "#demo=nope", "#jar=1"].map(stageFromHash), ["start", "refused", "start", null]);
+  assert.deepEqual(["#demo", "#demo=held", "#demo=nope", "#lend=1"].map(stageFromHash), ["start", "held", "start", null]);
   // the bare address: the sample in a plain browser, the person's own data in the Polkadot app
   assert.deepEqual([stageFor("", "browser"), stageFor("#", "browser"), stageFor("", "app")], ["start", "start", null]);
-  assert.deepEqual([stageFor("#demo=refused", "app"), stageFor("#jar=1", "browser")], ["refused", null]);
+  assert.deepEqual([stageFor("#demo=held", "app"), stageFor("#lend=1", "browser")], ["held", null]);
 });

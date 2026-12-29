@@ -2,8 +2,9 @@
 // its contract's rules once as a `Rules` object, and prepare(), send() and read() behave as Paseo
 // would: a call that would revert fails in prepare() with the same error name, and changes nothing.
 
+import { sha256 } from "viem";
 import { ChainError } from "./errors.ts";
-import type { Call, Contract, ContractEvent, Landed, Live, Prepared, SignalFrom, Step } from "./ports.ts";
+import type { Call, Contract, ContractEvent, Files, Hex, Landed, Live, Prepared, SignalFrom, Step } from "./ports.ts";
 
 /** What a rule can see and do while it runs. */
 export interface Ctx {
@@ -138,4 +139,11 @@ export class FakeLive<S> implements Live<S> {
     this.rooms.set(room, set.add(on));
     return () => { set.delete(on); };
   }
+}
+
+/** Files in memory, named by their real fingerprint. */
+export class FakeFiles implements Files {
+  private kept = new Map<Hex, Uint8Array>();
+  async put(bytes: Uint8Array): Promise<Hex> { const id = sha256(bytes); this.kept.set(id, bytes.slice()); return id; }
+  async get(digest: Hex): Promise<Uint8Array | null> { return this.kept.get(digest)?.slice() ?? null; }
 }

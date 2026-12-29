@@ -1,10 +1,11 @@
 // Everything below the interface, wired together. boot() returns at once: the state fills in as the
 // host answers, and the chain client loads on first use.
 
-import { signals, type Signal } from "../chain/example.ts";
+import { signals, type Signal } from "../chain/deposits.ts";
+import { BulletinFiles } from "../chain/files.ts";
 import { connect, followTheme, insideHost, openStore, type Session, type Theme } from "../chain/host.ts";
 import type { PaseoContract } from "../chain/paseo.ts";
-import type { KV, Live } from "../chain/ports.ts";
+import type { Files, KV, Live } from "../chain/ports.ts";
 import { LiveChannel } from "../chain/statements.ts";
 import { createStore, type Store } from "./store.ts";
 import { createTx, type Tx } from "./tx.ts";
@@ -34,6 +35,9 @@ export interface App {
   /** The one write in progress. Make another with createTx() when a screen needs its own. */
   tx: Tx;
   live: Live<Signal>;
+  files: Files;
+  /** The person's name in the app. It prompts. */
+  username(): Promise<string | null>;
 }
 
 /** Runs `make` once and keeps its answer, but tries again after a failure. */
@@ -54,6 +58,7 @@ export function boot(): App {
     if (inHost) void followTheme((theme) => state.set({ theme }));
   });
 
+  let signing: ReturnType<Session["signing"]> = null;
   const reader = lazy(async () => (await import("../chain/paseo.ts")).PaseoContract.open());
   const session = lazy(async (): Promise<Session | null> => {
     state.set({ account: { status: "waiting" } });
@@ -61,6 +66,7 @@ export function boot(): App {
     if (!s) return null;
     const show = () => {
       const a = s.signing();
+      signing = a;
       state.set({ account: a ? { status: "ready", address: a.address, h160: a.h160 } : { status: "waiting" } });
       // The worker reads this when the app gives it no account of its own.
       if (a) void kv.then((k) => k.set("account", { h160: a.h160 }));
@@ -81,5 +87,7 @@ export function boot(): App {
     retryAccount: async () => { await (await session())?.retry(); },
     tx: createTx(signer),
     live: new LiveChannel<Signal>(signals, h160),
+    files: new BulletinFiles(() => signing?.signer ?? null),
+    username: async () => (await (await session())?.username()) ?? null,
   };
 }

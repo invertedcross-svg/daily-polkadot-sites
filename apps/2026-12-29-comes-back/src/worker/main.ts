@@ -16,7 +16,8 @@ import { APP_URL } from "../site.ts";
 import { Bot } from "./bot.ts";
 import { CARD_TYPE, drawCards, encodeCard, type ChatManager } from "./card.ts";
 import { Log } from "./log.ts";
-import { HOME, homeWords, script } from "./script.ts";
+import { BOOK, toBook } from "../state/book.ts";
+import { HOME, homeWords, makeScript } from "./script.ts";
 import { listLine, typedMessage, withOptions, type Option } from "./text.ts";
 
 declare const __ROOM_ICON__: Hex | ""; // build-worker.mjs: icon.png as hex
@@ -51,6 +52,7 @@ async function main() {
   if (!chat) return; // not inside the app
   const log = new Log();
   const store = await openStore(true);
+  const script = makeScript(async () => toBook(await store.get(BOOK)));
 
   const sendText = async (roomId: string, text: string) => {
     await within(chat.sendMessage(roomId, { tag: "Text", value: { text } }, { alt: listLine(text) }), 10_000, "a message");

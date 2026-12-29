@@ -1,0 +1,26 @@
+/* The sea holds the money, the sand holds the days. One scheme: the scene is its own light. */
+:root {
+  --deep: #07424b;
+  --sand: #efc6a4;
+  --ink: #10272b;
+  --foam: #f3faf7;
+  --go: #a71da5;
+  --live: #f5aef2;
+
+  --text: 1.0625rem;
+  --name: 1.375rem;
+  --say: 2.375rem;
+  --big: 6rem;
+
+  --edge: 1.25rem;
+  --round: 2rem;
+  --surf: 4.25rem;
+  --fade: 240ms;
+
+  --display: "Rokkitt Variable", "Rokkitt fb", Rockwell, "Roboto Slab", serif;
+  --body: "Overpass Variable", "Overpass fb", "Highway Gothic", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (min-width: 900px) {
+  :root { --say: 3.75rem; --big: 9rem; --edge: 3rem; }
+}

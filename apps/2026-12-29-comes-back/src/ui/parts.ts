@@ -1,0 +1,79 @@
+// The pieces the screens are made of: the sentence, the tide lines, and the way to pick a sum.
+
+import { NOBODY } from "../domain/deposit.ts";
+import type { Offer } from "../domain/link.ts";
+import { money } from "../domain/say.ts";
+import { inline } from "../domain/when.ts";
+import type { World } from "../state/world.ts";
+import { el, said } from "./el.ts";
+import type { Sheet } from "./sheet.ts";
+import { tideLine } from "./tide.ts";
+
+export type Place =
+  | { at: "write" } | { at: "send" } | { at: "loans" } | { at: "join"; hash: string } | { at: "invite"; hash: string }
+  | { at: "loan"; id: number } | { at: "claim"; id: number } | { at: "yes"; hash: string };
+export interface Ctx {
+  w: World;
+  sheet: Sheet;
+  go(p: Place): void;
+  /** Draws the current screen again. */
+  draw(): void;
+  /** Opens a link to somewhere as one of the sample's people would. Null outside the sample. */
+  as: ((who: "dan" | "priya" | "sam", p: Place) => void) | null;
+  /** False in a plain browser with a real link: there is no account there. */
+  inApp: boolean;
+  linkTo(hash: string): string;
+  remind(text: string, at: number, id: number): Promise<boolean>;
+}
+type Kid = Parameters<typeof el>[2];
+export interface Shown {
+  sea: Kid[];
+  sand: Kid[];
+  /** How far the water is on its way to the day, 0 to 1. */
+  gone?: number;
+  /** The money is home and the water covers everything. */
+  over?: boolean;
+}
+
+export const go = (text: Kid, tap: (() => void) | null): HTMLButtonElement => el("button", { type: "button", class: "go", "data-key": "go", disabled: tap === null, onclick: tap ?? undefined }, text);
+export const quiet = (text: Kid, tap: () => void, key = "quiet"): HTMLButtonElement => el("button", { type: "button", class: "quiet", "data-key": key, onclick: tap }, text);
+
+/** A mark on the sand: when, and what becomes of the money then. */
+export function mark(when: string, what: Kid, strong = false): HTMLElement {
+  const [flat, weight] = strong ? [0.35, 4] : [0.55, 1.5];
+  return el("li", { class: strong ? "mark strong" : "mark" }, tideLine(flat, weight, false), tideLine(flat, weight, true), el("b", {}, said(when)), el("span", {}, what));
+}
+export const marks = (...kids: Kid[]): HTMLElement => el("ul", { class: "marks" }, ...kids);
+
+/** A word in the sentence that can be changed. */
+export interface Live { key: string; text: string; label: string; empty?: boolean }
+export type Bit = string | Live | { data: string };
+/** The sentence. Live words are buttons, and what people typed is told apart from the product's words. */
+export const sentence = (bits: readonly Bit[], open: string | null, tap: (key: string) => void): HTMLElement =>
+  el("p", { class: "say" }, bits.map((b) => (typeof b === "string" ? b : "data" in b ? said(b.data)
+    : el("button", { type: "button", class: b.empty ? "live blank" : "live", "data-content": true, "data-key": `live-${b.key}`, "aria-label": `${b.label}: ${b.text}. Change it`, "aria-expanded": open === b.key ? "true" : "false", onclick: () => tap(b.key) }, b.text))));
+
+const sum = (o: { amount: bigint }) => money(o.amount);
+/** The deal as the borrower reads it. */
+export const forBorrower = (o: Offer, now: number): Bit[] => [
+  { data: o.from }, " lends you ", { data: o.thing }, " for a ", { data: sum(o) }, " deposit. The money comes back to you ", { data: inline(o.backAt, now) },
+  ", unless something’s wrong and you", ...(o.decider === NOBODY ? [" agree."] : [" or ", { data: o.judge }, " agrees."]),
+];
+
+/** Picks a sum from nothing to `most`: a few that are likely, and any other by typing it. */
+export function sums(o: { most: bigint; now: bigint | null; label: string; tap(v: bigint): void; typed(text: string): void; text: string }): HTMLElement {
+  const steps = [...new Set([0n, o.most / 4n, o.most / 2n, (o.most * 3n) / 4n, o.most].map((v) => (v / 1_000_000n) * 1_000_000n || (v === 0n ? 0n : v)))];
+  return el("div", { class: "edit" },
+    el("label", { for: "sum" }, o.label),
+    el("input", { id: "sum", "data-key": "sum", inputmode: "decimal", autocomplete: "off", maxlength: 12, value: o.text, oninput: (e) => o.typed((e.target as HTMLInputElement).value) }),
+    el("div", { class: "chips", role: "group", "aria-label": o.label }, steps.map((v) => el("button", { type: "button", class: "chip", "data-content": true, "data-key": `sum-${v}`, "aria-pressed": o.now === v ? "true" : "false", onclick: () => o.tap(v) }, money(v)))));
+}
+export async function copy(text: string): Promise<boolean> {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* a frame may refuse it */ }
+  const box = el("textarea", { value: text, readonly: true, class: "hide" });
+  document.body.append(box);
+  box.select();
+  const ok = document.execCommand("copy");
+  box.remove();
+  return ok;
+}

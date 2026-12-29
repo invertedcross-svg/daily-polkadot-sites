@@ -2,13 +2,36 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ChainError } from "../chain/errors.ts";
-import { putCall, readJar, rules } from "../chain/example.ts";
 import { FakeContract } from "../chain/fake.ts";
 import { localStore } from "../chain/host.ts";
-import { UNIT } from "../domain/cash.ts";
-import { Bot, loadMemory, type Deps } from "./bot.ts";
+import { UNIT, formatCash, parseCash } from "../domain/cash.ts";
+import { putCall, readJar, rules, takeCall } from "../testing/jar.ts";
+import { Bot, loadMemory, type Deps, type Script } from "./bot.ts";
 import { Log } from "./log.ts";
-import { script } from "./script.ts";
+
+// The engine on a contract as small as can be. The product's own lines are tested in script.test.ts.
+const script: Script = {
+  words: {
+    ask: "[Reply with a number:]", yes: "[Yes]", no: "[No]", dropped: "[Dropped]", sending: "[Sending]", expired: "[Expired]", busy: "[Busy]", offline: "[Offline]", noAccount: "[No account]",
+    failure: (f, sent) => `[${f.code === "cash-short" ? "Not enough CASH" : f.code}]${sent === "unknown" ? " [It may still go through]" : ""}`,
+  },
+  async look(contract) {
+    const jar = await readJar(contract);
+    return [{
+      source: "jar", name: "[Jar]",
+      events: [{ key: "ready", text: "[Ready]", catchUp: true }, ...(jar.total >= 10n * UNIT ? [{ key: "ten", text: "[The jar reached 10 CASH]", catchUp: false, notify: "[Ten]" }] : [])],
+      options: [{ id: "see", title: "[See the jar]" }, ...(jar.mine > 0n ? [{ id: "take", title: `[Take out ${formatCash(jar.mine)}]` }] : [])],
+    }];
+  },
+  async act(contract, _me, _room, option) {
+    const jar = await readJar(contract);
+    return option.id === "take" ? { call: takeCall(), review: "[Take it?]", done: "[Took it]" } : { say: `[The jar holds ${formatCash(jar.total)}]` };
+  },
+  async read(_contract, _me, _room, text) {
+    const amount = parseCash(text);
+    return amount === null || amount === 0n ? { say: "[Type an amount]" } : { call: putCall(amount), review: "[Put it in?]", done: `[Put in ${formatCash(amount)}]` };
+  },
+};
 
 const [ANA, BEN] = ["0xa1", "0xb2"];
 const ROOM = "room-1";

@@ -48,7 +48,7 @@ Polkadot is the reason. Neither side holds the $150, and no company does. It pay
 The sample opens on Friday, January 1, 2027, 10 am. Every name, sum and day is the user's to set.
 
 - **Fri:** Dan lends the trailer to Priya, who found him through a neighbor. $150, back Sunday, 6 pm. Sam, who knows both, said yes to deciding. Priya puts it down at 10:20.
-- **Sun, 4 pm:** the trailer is home with a broken light. Dan asks for $40 with a photo. $110 goes back to Priya at once.
+- **Sun, 4 pm:** the trailer is home and a corner of the ramp has broken off. Dan asks for $40 with a photo. $110 goes back to Priya at once.
 - **Sun, 5 pm:** Priya offers $25. Dan takes it. $15 more goes back.
 - **Same week:** the hall's $100 from Leo came back by itself; the camera's $400 from Mei went back early; Noor's $300 for the flat is still out.
 
