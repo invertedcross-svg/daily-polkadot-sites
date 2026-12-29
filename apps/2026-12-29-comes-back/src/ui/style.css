@@ -102,7 +102,8 @@ main:focus-visible, h2:focus-visible { outline: 0; }
 .chip { min-height: 2.75rem; min-width: 2.75rem; padding: .2em .5rem 0; border: 2px solid var(--ink); font-weight: 700; text-align: center; }
 .chip[aria-pressed="true"], .day[aria-pressed="true"] { background: var(--ink); color: var(--foam); }
 .chip:disabled, .day:disabled { border-style: dashed; border-color: #6d6a5b; color: #54564c; font-weight: 400; cursor: default; }
-.even > .chip { flex: 1 1 3rem; }
+.even > .chip { flex: 1 1 auto; }
+.sums > .chip { flex-basis: 3rem; }
 .row { display: flex; align-items: center; column-gap: 1.25rem; margin-top: .875rem; }
 .row .quiet { margin: 0; }
 .row .chip { margin-left: auto; padding-inline: 1.5rem; }

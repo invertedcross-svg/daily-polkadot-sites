@@ -82,7 +82,7 @@ export function sums(o: { most: bigint; also?: bigint; now: bigint | null; label
   return el("div", { class: "edit" },
     el("label", { for: "sum" }, o.label),
     el("input", { id: "sum", "data-key": "sum", inputmode: "decimal", autocomplete: "off", maxlength: 12, placeholder: "$", value: o.text, oninput: (e) => o.typed((e.target as HTMLInputElement).value) }),
-    el("div", { class: "chips even", role: "group", "aria-label": o.label }, steps.map((v) => el("button", { type: "button", class: "chip", "data-content": true, "data-key": `sum-${v}`, "aria-pressed": o.now === v ? "true" : "false", onclick: () => o.tap(v) }, money(v)))));
+    el("div", { class: "chips even sums", role: "group", "aria-label": o.label }, steps.map((v) => el("button", { type: "button", class: "chip", "data-content": true, "data-key": `sum-${v}`, "aria-pressed": o.now === v ? "true" : "false", onclick: () => o.tap(v) }, money(v)))));
 }
 export async function copy(text: string): Promise<boolean> {
   try { await navigator.clipboard.writeText(text); return true; } catch { /* a frame may refuse it */ }
