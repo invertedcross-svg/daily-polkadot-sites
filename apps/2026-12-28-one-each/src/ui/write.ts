@@ -15,7 +15,7 @@ const HOURS = [8, 10, 12, 15, 18];
 const FORTNIGHT = 14;
 const MONTHS = new Intl.DateTimeFormat("en-US", { month: "long" });
 export const WHO_WORDS: Record<Who, { short: string; one: string; who: string; long: string }> = {
-  person: { short: "real people", one: "One per real person. No names.", who: "Real people, one each", long: "The Polkadot app vouches that someone is real, and never says who." },
+  person: { short: "real people", one: "One per person. No names.", who: "Real people, one each", long: "The Polkadot app vouches that someone is real, and never says who." },
   scanned: { short: "scanned people", one: "One per scanned person. No names.", who: "Scanned people, one each", long: "The app has scanned them. Few people have this yet." },
   account: { short: "anyone", one: "One per account.", who: "Any account, one each", long: "One per account. Someone may hold several." },
 };
@@ -61,11 +61,11 @@ export class Writer {
           el("span", { class: "say" }, this.live("what", "What", o.what || "things", !o.what))),
         el("div", { class: "how" }, this.live("when", "When the draw is", brief(o, now)), this.live("where", "Where", o.place || "sent as a code", false, o.place !== ""), this.live("who", "Who", WHO_WORDS[o.who].short, false, false)),
         world("crowd"),
-        el("p", { class: "say foot" }, "If ", said(String(want)), " want one, a draw picks ", said(String(o.count)), "."),
+        el("p", { class: "say foot" }, said(String(want)), " want one? A draw picks ", said(String(o.count)), "."),
       ],
       b: this.open ? [this.editor(now)] : [el("div", { class: "over" }, world("line"), say("Missed out? First ", said(nextTime(o.every)), "."))],
       bar: [go(o.what ? "Get the link" : "Say what it is", () => this.next(now))],
-      c: [el("div", { class: "side" }, el("div", {}, say("What they see"), go("One for me", c.w.sample ? () => c.go({ at: "take", id: 1 }) : null, true), note(WHO_WORDS[o.who].one)), world("they"))],
+      c: [el("div", { class: "side" }, el("div", {}, say("They see"), go("One for me", c.w.sample ? () => c.go({ at: "take", id: 1 }) : null, true), note(WHO_WORDS[o.who].one)), world("they"))],
       worlds: { crowd: crowd(pic.people, pic.miss, look), line: queue(pic.miss, 5, look, o.count), they: alone("#f6f4ee", look), ...Object.fromEntries(THINGS.map((_, i) => [`thing${i}`, single({ shape: i, color: o.color }, 1.15, 0.58)])) },
     };
   }
@@ -121,7 +121,7 @@ export class Writer {
         return el("button", { type: "button", class: "day", "data-content": true, "data-key": `d${n}`, "aria-pressed": n === on ? "true" : "false", disabled: setDay(now, n, 18) <= now, "aria-label": `${weekday(d)}, ${monthDay(d)}`, onclick: () => this.set({ closesAt: d > now ? d : setDay(now, n, HOURS.find((h) => setDay(now, n, h) > now) ?? 18) }) }, monthDay(d).split("\u00a0")[1]!);
       })),
       el("div", { class: "chips even", role: "group", "aria-label": "The time" }, HOURS.map((h) => { const d = setDay(now, on, h); return chip(clock(d), h === hour, () => this.set({ closesAt: d }), `h${h}`, true, d <= now); })),
-      el("div", { class: "chips even", role: "group", "aria-label": "How often" }, REPEATS.map((s) => chip(every(s), o.every === s, () => this.set({ every: s }), `every${s}`, true))),
+      el("div", { class: "chips even", role: "group", "aria-label": "How often" }, REPEATS.map((s) => chip(s === DAY ? "daily" : s === WEEK ? "weekly" : every(s), o.every === s, () => this.set({ every: s }), `every${s}`, true))),
       el("div", { class: "row2" }, this.page > 0 ? quiet("Earlier days", () => { this.page--; this.c.draw(); }, "earlier") : null, (first + FORTNIGHT) * DAY < LONGEST - WEEK ? quiet("Later days", () => { this.page++; this.c.draw(); }, "later") : null, this.ok()));
   }
 }
