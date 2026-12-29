@@ -1,0 +1,43 @@
+{
+  "seed": "2026-12-28-one-each",
+  "axes": {"layout":"A25","layout_group":"sequence","language":"B17","language_kind":"M","medium":"3d","ground":"scene","type":"geometric","explain":"E4","motion":"spring","density":"dense","hue":"60-90"},
+  "vetoed": [],
+  "fact": "Everyone who takes one is one real person, nobody can say which, and whoever misses out today goes first next time.",
+  "fuse": {
+    "on_screen": "Identical faceless game pieces fill the first panel, those who get one holding it and those who miss out in gold; the gold ones walk to the front of the line in the second.",
+    "first_thumb": "Plus and minus change how many there are to give: a thing drops into another pair of hands, one gold piece turns white, and the line in the next panel gets shorter."
+  },
+  "reference": {
+    "name": "The wooden people of family board games",
+    "url": "https://en.wikipedia.org/wiki/Meeple",
+    "take": "A person shown as a piece with no face: all the same shape, told apart by color alone, and moved one at a time."
+  },
+  "schemes": "one",
+  "palette": [
+    { "name": "ground", "value": "#a5dbf2", "job": "the first floor: what there is and who wants it" },
+    { "name": "rose", "value": "#f59cc0", "job": "the second floor: the line" },
+    { "name": "lime", "value": "#d9f2c4", "job": "the third floor: the other side" },
+    { "name": "gold", "value": "#ffb31a", "job": "what can be pressed, and who goes first" },
+    { "name": "ink", "value": "#1d1430", "job": "words and outlines" },
+    { "name": "seam", "value": "#ffffff", "job": "between the floors, sheets" }
+  ],
+  "fonts": [ { "family": "League Spartan", "role": "display" }, { "family": "Familjen Grotesk", "role": "text" } ],
+  "sizes": [17, 22, 60],
+  "radius": [0, 32],
+  "motion": "Pieces and things drop 2.4 steps, pass their mark by a twentieth and settle in 400 ms, each 22 ms after the last; whoever moves up the line walks there on the same spring.",
+  "bans": [
+    "a coupon or ticket stub with a dashed edge",
+    "a gift box with confetti",
+    "a countdown clock",
+    "a leaderboard of names",
+    "a progress bar of how many are left"
+  ],
+  "voice": [
+    "Get a link to share",
+    "You go first next week.",
+    "Someone just took the last one.",
+    "Give something away, or open someone’s link.",
+    "Number 7, the side door."
+  ],
+  "first_screen": "At 390 by 844: three painted floors with 8 px white seams. The sky floor runs from y 0 to 420. 'One Each' in League Spartan 700 at 22 px from x 20, y 14 to 44, with Loaves, Tickets and Keys underlined at the right. A row at y 60 to 120 reads 'Give away', a gold minus, 12 at 60 px, a gold plus, and 'loaves' underlined; under it at 17 px the day, the place and who may take one, each underlined. 16 low-poly pieces stand from y 170 to 380, 12 holding a loaf and 4 in gold. 'If 16 want one, a draw picks 12.' closes the floor. The rose floor from y 428 to 570 has a table and a line of pieces, gold first, over 'Missed out? First next week.' A gold button, 60 px high, from y 586 to 646: 'Get a link to share'. The lime floor fills the rest: 'What they see', an outlined 'One for me', 'One per real person. No names.', and one piece holding a loaf."
+}

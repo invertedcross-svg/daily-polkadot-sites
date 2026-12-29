@@ -1,0 +1,125 @@
+{
+ "seed": "2026-12-28-one-each",
+ "ledger_length": 22,
+ "layouts": [
+  "A01",
+  "A08",
+  "A10",
+  "A11",
+  "A12",
+  "A19",
+  "A21",
+  "A25",
+  "A26",
+  "A27",
+  "A31",
+  "A34"
+ ],
+ "languages": [
+  "B01",
+  "B02",
+  "B03",
+  "B04",
+  "B05",
+  "B06",
+  "B10",
+  "B11",
+  "B12",
+  "B14",
+  "B15",
+  "B16",
+  "B17",
+  "B18",
+  "B19",
+  "B22",
+  "B23",
+  "B25",
+  "B27",
+  "B28",
+  "B29"
+ ],
+ "slack": 0,
+ "directions": [
+  {
+   "layout": "A25",
+   "layout_group": "sequence",
+   "language": "B17",
+   "language_kind": "M",
+   "medium": "3d",
+   "ground": "scene",
+   "type": "geometric",
+   "explain": "E4",
+   "motion": "spring",
+   "density": "dense",
+   "hue": "60-90",
+   "fonts": {
+    "display": [
+     "Josefin Sans",
+     "Technor",
+     "Supreme",
+     "League Spartan"
+    ],
+    "text": [
+     "Bona Nova",
+     "Overpass",
+     "Familjen Grotesk",
+     "Brygada 1918"
+    ]
+   }
+  },
+  {
+   "layout": "A34",
+   "layout_group": "surface",
+   "language": "B01",
+   "language_kind": "T",
+   "medium": "dom",
+   "ground": "white",
+   "type": "grotesque",
+   "explain": "E5",
+   "motion": "instant",
+   "density": "medium",
+   "hue": "180-210",
+   "fonts": {
+    "display": [
+     "Ronzino",
+     "Switzer",
+     "Mozilla Headline",
+     "Ranade"
+    ],
+    "text": [
+     "Redaction",
+     "B612",
+     "System serif",
+     "Bespoke Sans"
+    ]
+   }
+  },
+  {
+   "layout": "A26",
+   "layout_group": "language",
+   "language": "B10",
+   "language_kind": "D",
+   "medium": "canvas",
+   "ground": "white",
+   "type": "geometric",
+   "explain": "E5",
+   "motion": "regroup",
+   "density": "sparse",
+   "hue": "0-30",
+   "fonts": {
+    "display": [
+     "Technor",
+     "Geologica",
+     "Supreme",
+     "League Spartan"
+    ],
+    "text": [
+     "Piazzolla",
+     "Golos Text",
+     "Apfel Grotezk",
+     "System serif"
+    ]
+   }
+  }
+ ]
+}

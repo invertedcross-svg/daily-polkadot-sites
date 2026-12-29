@@ -1,0 +1,24 @@
+/* Three painted floors, white seams, and gold for what you can press and for who goes first. */
+:root {
+  --sky: #a5dbf2;
+  --rose: #f59cc0;
+  --lime: #d9f2c4;
+  --seam: #ffffff;
+  --gold: #ffb31a;
+  --ink: #1d1430;
+
+  --text: 1.0625rem;
+  --say: 1.375rem;
+  --big: 3.75rem;
+
+  --edge: 1.25rem;
+  --gap: .5rem;
+  --round: 2rem;
+
+  --display: "League Spartan Variable", "League Spartan fb", "Century Gothic", Futura, sans-serif;
+  --body: "Familjen Grotesk Variable", "Familjen fb", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (min-width: 900px) {
+  :root { --say: 1.875rem; --big: 5.5rem; --edge: 3rem; }
+}

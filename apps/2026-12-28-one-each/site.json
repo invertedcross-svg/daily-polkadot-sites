@@ -1,0 +1,37 @@
+{
+  "name": "one-each-dec28.paseo",
+  "displayName": "One Each",
+  "description": "Give anything out by link, one to a person. If too many people come, a draw picks, and whoever missed out goes first next time.",
+  "category": "community",
+  "bar": {
+    "depth": [
+      "identity",
+      "crypto",
+      "algorithm"
+    ],
+    "stack": [
+      "contracts",
+      "identity",
+      "bulletin",
+      "app"
+    ],
+    "capabilities": [
+      "contract",
+      "signer",
+      "personhood",
+      "bulletin",
+      "encryption",
+      "chat",
+      "notifications",
+      "host-storage"
+    ]
+  },
+  "originality": {
+    "shape": "ration",
+    "nearest": [
+      "last-bunch-dec24",
+      "fair-shake-dec16",
+      "nine-left-dec21"
+    ]
+  }
+}
