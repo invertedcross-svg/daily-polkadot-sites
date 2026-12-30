@@ -343,3 +343,18 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `recipe/prompts/product-review.md`
 - Change: the product reviewer gets the frames of the core moment too, and says for each promise whether the picture keeps it.
 - Kind: stage
+
+## 2026-12-30 Comes Back and One Each: art that passed and wasn't good enough
+- File: `recipe/3-first-screen.md`, a new `recipe/prompts/artwork-critic.md`
+- Change: before any words go on, a fresh critic sees only the artwork, side by side with two or three finished pieces by named artists in the same medium, and says which one it would pay for and what gives ours away. The critics today compare a build with our own earlier builds, so a whole run of weak pictures passes. Both sites had 4 or 5 for imagery, and the owner turned the visuals down.
+- Kind: stage
+
+## 2026-12-30 Comes Back and One Each: pictures made before the page runs
+- File: `design/mediums.md`
+- Change: add `rendered`: models built and lit in Blender (`bpy` from PyPI runs here without a screen) and shipped as pictures. Live 3D and shaders written by hand reached simple shapes and a flat sea. The same hours in Blender gave sculpted people and a beach.
+- Kind: menu
+
+## 2026-12-30 Comes Back: a sea nobody saw
+- File: `tools/quality/local.mjs` and the CI shots
+- Change: one more set of first-screen shots with WebGL turned off, shown to the critics. In a browser where the shader didn't run, only two flat colors were left, and every check still passed.
+- Kind: script
