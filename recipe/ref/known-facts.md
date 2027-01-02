@@ -15,6 +15,8 @@ Proven in CI (15 Dec 2026):
 
 Proven in CI (16 Dec 2026): Alice held about 21 CASH, Bob 2, the others none; no dev account held USDt. 10 PAS bought about 18 CASH, so swap when Alice runs low.
 
+Proven in CI (2 Jan 2027, `tools/probe/fees.mjs`): the free credit (PGAS) pays a contract call's storage deposit as well as its fee. An account with PGAS and no PAS passes the dry run, and an account with neither fails it with `StorageDepositNotEnoughFunds`. The app hands the credit out after the account, and it lands some seconds later, so wait for it before the first dry run (`apps/2027-01-01-best-offer/src/chain/credit.ts`).
+
 Proven in CI (17 Dec 2026): a test referendum was submitted on Asset Hub, where OpenGov and Treasury live.
 
 Names belong to the deploy tool's shared testnet account unless someone signs in with the app (from docs). The tool may warn that DotNS is newer than it checked: harmless so far.
@@ -26,6 +28,7 @@ Names belong to the deploy tool's shared testnet account unless someone signs in
 | One statement per account per channel; a new one replaces the old. At least one topic each | from docs |
 | Bulletin keeps content for 201,600 blocks of 6 seconds: 14 days after it was last stored. Keep anything permanent in a contract | measured (probe of 26 Dec 2026) |
 | The chain says when content goes: `TransactionStorage.TransactionByContentHash(digest)` gives its newest block, and block + `RetentionPeriod` is the end. Code: `until()` in `apps/2026-12-25-going-dutch/src/chain/files.ts` | measured in CI; untested from a site |
+| The app's `BulletinAllowance` goes to the site's own allowance account, not to the person's account. An upload signed with the person's signer (`CloudStorageClient.store().send()`) is therefore turned away with `Invalid: Payment`, which reads like a missing network fee. Upload with `getPreimageManager()` and `submit(bytes)`: the app signs it. Example: `apps/2027-01-01-best-offer/src/chain/files.ts` | from the type files; the old way failed and the new way worked for a person in the app (2 Jan 2027) |
 | To keep content longer, store the same bytes again: the CID stays the same. `DataRenewal` can renew without the bytes, but charges a separate permanent allowance, and whether a product's account gets one is unknown | from the type files; storing again untested from a site |
 | A page can ask the app to sign plain bytes with the product's account (`signer.signBytes`, `signRaw` underneath, which wraps them in `<Bytes>`). What the person sees, and whether a refusal comes back as an error, is not known: treat no answer as a no after 90 s | from the SDK's type files; unproven on a phone |
 | The test network can be reset, and then every contract and log is gone. A product that checks a saved file against the chain must tell "the network has nothing" apart from "this file was changed" | from docs; found the hard way, 22 Dec 2026 |

@@ -36,6 +36,8 @@ export class Sheet {
   private foot = el("div", { "aria-live": "polite" });
   private stop: Failure | null = null;
   private ahead = false;
+  /** True when a check has gone on for long enough to say so. */
+  private slow = false;
 
   constructor(tx: Tx) {
     this.tx = tx;
@@ -77,7 +79,8 @@ export class Sheet {
     this.ahead = false;
     if (this.ask !== ask) return false;
     if (this.stop || !this.call) { this.draw(); return false; }
-    await this.tx.check(this.call);
+    const timer = setTimeout(() => { this.slow = true; this.draw(); }, 1500);
+    await this.tx.check(this.call).finally(() => { clearTimeout(timer); this.slow = false; });
     return this.tx.state.get().phase === "review";
   }
   private async go(): Promise<void> {
@@ -109,7 +112,7 @@ export class Sheet {
       const again = canRetry(t);
       put(this.foot, el("p", { role: "alert" }, trouble(t.failure, t.sent)), yes(again ? "Try again" : "Look again", () => { if (again) { this.tx.reset(); void this.check(); } else { this.shut(); void ask.done(); } }), no);
     } else if (underway(t)) put(this.foot, yes(WAIT[t.phase as "sending"], null), el("span", { class: "no", "aria-hidden": "true" }));
-    else if (t.phase === "checking") put(this.foot, yes(ask.yes, null), no);
+    else if (t.phase === "checking") put(this.foot, yes(this.slow ? "One moment" : ask.yes, null), no);
     else put(this.foot, yes(ask.yes, () => void this.go()), no);
   }
 }

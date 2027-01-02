@@ -14,7 +14,7 @@ Details: `docs/research/polkadot-stack.md`. Working code: `docs/research/prototy
 | An action the app finishes even if closed | raw `signing.createAndSubmitTransaction` | none listed | from the SDK source; not on dot.li | The signer path above |
 | Rules nobody can change | `ReviveApi.call`, then `Revive.call` (`contracts.md`); typed: `product-sdk-contracts` | `ChainSubmit` | reads and writes proven on a phone (17 and 18 Dec 2026) | Read-only view. Other sites' contracts: `ECOSYSTEM.md` |
 | Live presence and signals | `product-sdk-statement-store`: `StatementStoreClient`, `ChannelStore` | `StatementSubmit`, `StatementStoreAllowance` | live, proven in CI (15 Dec 2026); untested from a site | Poll the contract |
-| Files and photos by CID | `product-sdk-cloud-storage`: `CloudStorageClient`, `store(bytes).send()`, `fetchBytes(cid)` | `BulletinAllowance` | live, proven in CI (15 Dec 2026); untested from a site | Keep the small part in the contract |
+| Files and photos by CID | `product-sdk-cloud-storage`: `fetchBytes(cid)` to read; to store, `getPreimageManager()` and `submit(bytes)` from `product-sdk-host` | `BulletinAllowance` | live, proven in CI (15 Dec 2026); stored from a site in the app (2 Jan 2027) | Keep the small part in the contract |
 | Drafts and settings on this device | `getHostLocalStorage()`, or `createLocalKvStore` in `product-sdk-local-storage` | none | untested | `localStorage`, then memory |
 | Private content | `product-sdk-crypto` (sealed box, AES-GCM, XChaCha), `product-sdk-keys`, host `deriveEntropy` | none | untested in the app | `crypto.subtle` and a key in the link |
 | Names, not addresses | `signer.getUserId()`, `lookupUsername` (`product-sdk-individuality`) | none | untested | Ask for a name |

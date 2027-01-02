@@ -1,7 +1,7 @@
 // Putting something up. The form is the poster: the name is typed where it will stand, the photo goes
 // where the thing will be, and each bar holds one thing the seller decides.
 
-import { parseCash, formatCash } from "../domain/cash.ts";
+import { parseCash } from "../domain/cash.ts";
 import { BY_MAX, COLORS, NOTE_MAX, PLACE_MAX, THING_MAX, tidy, type Color } from "../domain/poster.ts";
 import { money } from "../domain/say.ts";
 import { clock, setDay, signTime, startOf, weekday } from "../domain/when.ts";
@@ -123,13 +123,13 @@ export class NewPage {
     const t = this.terms(), no = this.missing();
     put(this.foot, this.bad ? el("p", { role: "alert", class: "terms" }, this.bad) : null,
       go(no || "Put it up", "putup", no || this.busy ? null : () => this.up()),
-      t.floor && t.hold && t.hold >= t.floor ? el("p", { class: "terms" }, `Nobody can offer more than ${money(t.hold)}. Set it well above what you expect.`) : null);
+      t.floor && t.hold && t.hold >= t.floor ? el("p", { class: "terms" }, `Everyone puts in ${money(t.hold)}, so offers stay hidden. Nobody can offer more, so set it high.`) : null);
   }
   private up(): void {
     const t = this.terms(), { w, sheet } = this.ctx;
     sheet.open({
       title: `Put up ${t.name}?`,
-      rows: [["Offers", `${cash(t.floor!)} to ${formatCash(t.hold!)}`], ["Opens", signTime(t.opensAt, this.now)], ["Collect by", signTime(t.collectBy, this.now)], ["After that", "Only the whole sale can be called off"]],
+      rows: [["Offers", `${money(t.floor!)} to ${cash(t.hold!)}`], ["Opens", signTime(t.opensAt, this.now)], ["Collect by", signTime(t.collectBy, this.now)], ["After that", "Only the whole sale can be called off"]],
       yes: "Put it up", photo: true,
       call: () => w.list({ name: t.name, by: t.by, note: t.note, place: t.place, floor: t.floor!, hold: t.hold!, opensAt: t.opensAt, collectBy: t.collectBy }, { by: t.by, note: t.note, place: t.place, color: this.f.color, picture: this.made?.picture ?? null, image: this.made?.image ?? null }),
       done: async () => { await this.fill({ name: "", floor: "", hold: "", note: "" }, null); await w.look(); const id = await w.newest(); if (id) { void this.ctx.remind(`${t.name} is open.`, t.opensAt + 20, id); this.ctx.go({ at: "lot", id }); } },

@@ -33,7 +33,7 @@ export const homeWords = {
 const refused = "The app said no.", away = "I’m offline.", moved = "Closed now.", still = "Nothing moved.";
 const failed: Partial<Record<Failure["code"], string>> = {
   "no-account": signIn, "not-allowed": refused, declined: refused, timeout: away, reverted: moved,
-  "fees-short": "You’re short for the fee.",
+  "fees-short": "No fee credit yet. Try again soon.",
 };
 const words: Words = {
   ask: "Type a number:",

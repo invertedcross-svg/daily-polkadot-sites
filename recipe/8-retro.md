@@ -29,6 +29,7 @@ Time: 15 minutes. The recipe improves only if each build says where it fell shor
    - anything that failed or was skipped, first and plainly: failing checks, failing review scores, stages that ran out of rounds;
    - the dealt direction in one line (layout, language, medium, type) and the reference;
    - the ask, when there is no in-app proof: "Can you open <link> in the Polkadot app, go to its room in Chats, and send me a screenshot or a short recording?";
+   - the ask to try it, before the ask to merge: "Can you do <the main action> once in the Polkadot app, signed in, from <link>?" (`recipe/ref/signed-in.md`);
    - the ask to merge: "Shall I merge <branch> to main?";
    - what could not be tested inside the app, and how many entries you added to `recipe/proposals.md`.
 

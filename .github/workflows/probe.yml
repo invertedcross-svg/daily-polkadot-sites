@@ -26,6 +26,8 @@ jobs:
         run: |
           node tools/probe/probe.mjs | tee probe-report.md
           cat probe-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Who pays for a write
+        run: node tools/probe/fees.mjs | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: probe-report

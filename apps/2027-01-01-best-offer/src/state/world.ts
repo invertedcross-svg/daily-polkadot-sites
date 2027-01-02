@@ -3,7 +3,7 @@
 
 import { listCall, offerCall, openCall, readFull, readOwed, readSelling, readWanting, type Full, type Listed } from "../chain/bestoffer.ts";
 import type { Clock } from "../chain/clock.ts";
-import { toChainError, type Failure } from "../chain/errors.ts";
+import { ChainError, toChainError, type Failure } from "../chain/errors.ts";
 import type { Call, Contract, Files, Hex, KV } from "../chain/ports.ts";
 import { fits, type Seen } from "../domain/lot.ts";
 import { packPoster, tidy, unpackPoster, type Poster } from "../domain/poster.ts";
@@ -89,6 +89,12 @@ export class World {
   async stall(who: string): Promise<Listed[]> { return readSelling(await this.d.reader(), who); }
   async cash(): Promise<bigint | null> { return (await this.d.signer()).cash(); }
   async account(): Promise<string | null> { return (await this.d.signer()).me(); }
+  /** The person's address, for a step that needs it. */
+  private async signedIn(): Promise<string> {
+    const me = await this.account();
+    if (!me) throw new ChainError({ code: "no-account" });
+    return me;
+  }
   /** The second the offers of a thing come open. */
   static opensFor(opensAt: number): number { return secondOf(roundFor(opensAt)); }
 
@@ -140,8 +146,7 @@ export class World {
   }
   /** Locks an amount to the closing second. This phone keeps a copy first: it is the way in if the clock can't be reached. */
   async seal(f: Full, amount: bigint, name: string): Promise<Call> {
-    const c = await this.d.signer(), me = c.me();
-    if (!me) throw toChainError(new Error("no account"));
+    const me = await this.signedIn();
     const inside: Inside = { amount, salt: hex(this.d.random(24)), name: tidy(name, NAME_MAX) };
     await this.d.kv.set(`next:${kept(f.id)}`, { amount: amount.toString(), salt: inside.salt, name: inside.name });
     const sealed = shut(inside, this.d.clock.round(f.lot.opensAt), this.d.random(48), this.d.clock.key);
@@ -163,6 +168,7 @@ export class World {
   // ---------------------------------------------------------------- putting something up
 
   async list(t: Draft, p: Poster): Promise<Call> {
+    await this.signedIn(); // before the photo goes up, so nobody stores one and then has no account to list it with
     const bytes = packPoster(p), poster = await this.d.files.put(bytes);
     this.posters.set(poster, Promise.resolve(unpackPoster(bytes)));
     return listCall({ name: t.name, poster, floor: t.floor, hold: t.hold, opensAt: t.opensAt, collectBy: t.collectBy });

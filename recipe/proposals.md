@@ -308,3 +308,19 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `recipe/prompts/pitch-review.md`, `recipe/4-build.md`
 - Change: ask the pitch reviewer, and then the contract's tests, one more question: "How would someone do the very thing this product is meant to stop, and what does it cost them?" A winner could back out for nothing until the second product review, and it took a new contract to fix.
 - Kind: stage
+
+## 2027-01-01 Best Offer: a write that fails for everyone who is signed in
+- File: `starter/src/chain/host.ts`, `starter/src/state/app.ts`, `tools/recipe/check.mjs`
+- Change: take `Session.account()` from this app into the starter (it waits up to two minutes for the person's answer, where the starter stops at eight seconds and then says "sign in"). Add a build check: each write in `src/state` has a test whose signer and file store refuse until the account was asked for. The sample is always signed in, so it hides this.
+- Kind: script
+
+## 2027-01-01 Best Offer: a first write fails before the free credit has landed
+- File: `starter/src/chain/paseo.ts`, `starter/src/chain/host.ts`
+- Change: take `credit.ts`, `paid()` and the one-at-a-time `allow()` from this app. The starter checks a call before it asks for credit, so every new account's first write fails, and it can ask for two allowances at once, which some Android builds answer with silence.
+- Kind: script
+
+## 2027-01-01 Best Offer: photos sent with the wrong account
+- File: the `files.ts` of Sign Off, Clocked On, Fifty Across and Going Dutch
+- Change: take `put()` from this app. Each of them signs the upload with the person's account, which holds no allowance for files.
+- Kind: script
+- Done so far, as the owner asked on 2 Jan 2027: the notes. `recipe/ref/signed-in.md` covers this entry and the two above, and stages 4, 7 and 8 point to it. Still open: the same fixes in `starter/`, and the build check.
