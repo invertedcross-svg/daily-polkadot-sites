@@ -1,0 +1,687 @@
+[
+  {
+    "state": "home",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1748,
+    "overflow": 0,
+    "errors": [
+      "span \"Rosa\": text is 2px wider than its box",
+      "span \"Ana\": text is 2px wider than its box",
+      "span \"Tom\": text is 2px wider than its box",
+      "span \"Hannah, 15 min late\": text is 2px wider than its box",
+      "span \"Luis\": text is 2px wider than its box",
+      "span \"Priya\": text is 2px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-guest",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2554,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-book-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2856,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-booked",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2477,
+    "overflow": 0,
+    "errors": [
+      "h2#mine-h \"Your booking\": text is 89px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-plan",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2641,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"6:00 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 1, Seated\": text is 148px wider than its box",
+      "span.sr-only \"7:30 PM,\": text is 52px wider than its box",
+      "span.sr-only \", 2 people, table 2, Seated\": text is 150px wider than its box",
+      "span.sr-only \"9:30 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 3, Booked\": text is 154px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-plan-detail",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2938,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"6:00 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 1, Seated\": text is 148px wider than its box",
+      "span.sr-only \"7:30 PM,\": text is 52px wider than its box",
+      "span.sr-only \", 2 people, table 2, Seated\": text is 150px wider than its box",
+      "span.sr-only \"9:30 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 3, Booked\": text is 154px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-phone",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2651,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"6:00 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 1, Booked\": text is 151px wider than its box",
+      "span.sr-only \"7:30 PM,\": text is 52px wider than its box",
+      "span.sr-only \", 2 people, table 2, Booked\": text is 153px wider than its box",
+      "span.sr-only \"9:30 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 3, Booked\": text is 154px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "join-form",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1891,
+    "overflow": 0,
+    "errors": [
+      "span.hours-day \"Wednesday\": text is 9px wider than its box",
+      "output.sr-only \"6 tables for 2\": text is 103px wider than its box",
+      "output.sr-only \"4 tables for 4\": text is 104px wider than its box",
+      "output.sr-only \"2 tables for 6\": text is 103px wider than its box",
+      "output.sr-only \"0 tables for 8\": text is 104px wider than its box",
+      "\"Tuesday\" is drawn on top of select#j-slot"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1356,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1682,
+    "overflow": 0,
+    "errors": [
+      "span \"Rosa\": text is 2px wider than its box",
+      "span \"Ana\": text is 2px wider than its box",
+      "span \"Tom\": text is 2px wider than its box",
+      "span \"Hannah, 15 min late\": text is 2px wider than its box",
+      "span \"Luis\": text is 2px wider than its box",
+      "span \"Priya\": text is 2px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-guest",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2550,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-book-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2859,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-booked",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2489,
+    "overflow": 0,
+    "errors": [
+      "h2#mine-h \"Your booking\": text is 89px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-plan",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2635,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"6:00 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 1, Seated\": text is 148px wider than its box",
+      "span.sr-only \"7:30 PM,\": text is 52px wider than its box",
+      "span.sr-only \", 2 people, table 2, Seated\": text is 150px wider than its box",
+      "span.sr-only \"9:30 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 3, Booked\": text is 154px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-plan-detail",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2950,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"6:00 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 1, Seated\": text is 148px wider than its box",
+      "span.sr-only \"7:30 PM,\": text is 52px wider than its box",
+      "span.sr-only \", 2 people, table 2, Seated\": text is 150px wider than its box",
+      "span.sr-only \"9:30 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 3, Booked\": text is 154px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-phone",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2648,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"6:00 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 1, Booked\": text is 151px wider than its box",
+      "span.sr-only \"7:30 PM,\": text is 52px wider than its box",
+      "span.sr-only \", 2 people, table 2, Booked\": text is 153px wider than its box",
+      "span.sr-only \"9:30 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 3, Booked\": text is 154px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "join-form",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1912,
+    "overflow": 0,
+    "errors": [
+      "span.hours-day \"Wednesday\": text is 9px wider than its box",
+      "output.sr-only \"6 tables for 2\": text is 103px wider than its box",
+      "output.sr-only \"4 tables for 4\": text is 104px wider than its box",
+      "output.sr-only \"2 tables for 6\": text is 103px wider than its box",
+      "output.sr-only \"0 tables for 8\": text is 104px wider than its box",
+      "\"Tuesday\" is drawn on top of select#j-slot"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1336,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1741,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-guest",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2547,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-book-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2845,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-booked",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2464,
+    "overflow": 0,
+    "errors": [
+      "h2#mine-h \"Your booking\": text is 124px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-plan",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2614,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"6:00 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 1, Seated\": text is 148px wider than its box",
+      "span.sr-only \"7:30 PM,\": text is 52px wider than its box",
+      "span.sr-only \", 2 people, table 2, Seated\": text is 150px wider than its box",
+      "span.sr-only \"9:30 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 3, Booked\": text is 154px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-plan-detail",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2958,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"6:00 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 1, Seated\": text is 148px wider than its box",
+      "span.sr-only \"7:30 PM,\": text is 52px wider than its box",
+      "span.sr-only \", 2 people, table 2, Seated\": text is 150px wider than its box",
+      "span.sr-only \"9:30 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 3, Booked\": text is 154px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-phone",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2572,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"6:00 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 1, Booked\": text is 151px wider than its box",
+      "span.sr-only \"7:30 PM,\": text is 52px wider than its box",
+      "span.sr-only \", 2 people, table 2, Booked\": text is 153px wider than its box",
+      "span.sr-only \"9:30 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 3, Booked\": text is 154px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "join-form",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1882,
+    "overflow": 0,
+    "errors": [
+      "output.sr-only \"6 tables for 2\": text is 103px wider than its box",
+      "output.sr-only \"4 tables for 4\": text is 104px wider than its box",
+      "output.sr-only \"2 tables for 6\": text is 103px wider than its box",
+      "output.sr-only \"0 tables for 8\": text is 104px wider than its box",
+      "\"Tuesday\" is drawn on top of select#j-slot",
+      "\"Time zone\" is drawn on top of select.time"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1337,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1737,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-guest",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2552,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-book-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2881,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-booked",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2476,
+    "overflow": 0,
+    "errors": [
+      "h2#mine-h \"Your booking\": text is 124px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-plan",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2623,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"6:00 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 1, Seated\": text is 148px wider than its box",
+      "span.sr-only \"7:30 PM,\": text is 52px wider than its box",
+      "span.sr-only \", 2 people, table 2, Seated\": text is 150px wider than its box",
+      "span.sr-only \"9:30 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 3, Booked\": text is 154px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-plan-detail",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2963,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"6:00 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 1, Seated\": text is 148px wider than its box",
+      "span.sr-only \"7:30 PM,\": text is 52px wider than its box",
+      "span.sr-only \", 2 people, table 2, Seated\": text is 150px wider than its box",
+      "span.sr-only \"9:30 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 3, Booked\": text is 154px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-phone",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2579,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"6:00 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 1, Booked\": text is 151px wider than its box",
+      "span.sr-only \"7:30 PM,\": text is 52px wider than its box",
+      "span.sr-only \", 2 people, table 2, Booked\": text is 153px wider than its box",
+      "span.sr-only \"9:30 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 3, Booked\": text is 154px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "join-form",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1897,
+    "overflow": 0,
+    "errors": [
+      "output.sr-only \"6 tables for 2\": text is 103px wider than its box",
+      "output.sr-only \"4 tables for 4\": text is 104px wider than its box",
+      "output.sr-only \"2 tables for 6\": text is 103px wider than its box",
+      "output.sr-only \"0 tables for 8\": text is 104px wider than its box",
+      "\"Tuesday\" is drawn on top of select#j-slot",
+      "\"Time zone\" is drawn on top of select.time"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1352,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: nav.top-nav (235 to 372 of 360px)",
+      "span \"Rosa\": text is 2px wider than its box",
+      "span \"Ana\": text is 2px wider than its box",
+      "span \"Tom\": text is 2px wider than its box",
+      "span \"Hannah, 15 min late\": text is 2px wider than its box",
+      "span \"Luis\": text is 2px wider than its box",
+      "span \"Priya\": text is 2px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-guest",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: div.guest-cols (20 to 369 of 360px)",
+      "past the edge: div.days (20 to 369 of 360px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-book-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: div.guest-cols (20 to 369 of 360px)",
+      "past the edge: div.days (20 to 369 of 360px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-booked",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "h2#mine-h \"Your booking\": text is 89px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-plan",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"6:00 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 1, Seated\": text is 148px wider than its box",
+      "span.sr-only \"7:30 PM,\": text is 52px wider than its box",
+      "span.sr-only \", 2 people, table 2, Seated\": text is 150px wider than its box",
+      "span.sr-only \"9:30 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 3, Booked\": text is 154px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-plan-detail",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"6:00 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 1, Seated\": text is 148px wider than its box",
+      "span.sr-only \"7:30 PM,\": text is 52px wider than its box",
+      "span.sr-only \", 2 people, table 2, Seated\": text is 150px wider than its box",
+      "span.sr-only \"9:30 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 3, Booked\": text is 154px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-phone",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"6:00 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 1, Booked\": text is 151px wider than its box",
+      "span.sr-only \"7:30 PM,\": text is 52px wider than its box",
+      "span.sr-only \", 2 people, table 2, Booked\": text is 153px wider than its box",
+      "span.sr-only \"9:30 PM,\": text is 53px wider than its box",
+      "span.sr-only \", 2 people, table 3, Booked\": text is 154px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "join-form",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "span.hours-day \"Wednesday\": text is 9px wider than its box",
+      "output.sr-only \"6 tables for 2\": text is 103px wider than its box",
+      "output.sr-only \"4 tables for 4\": text is 104px wider than its box",
+      "output.sr-only \"2 tables for 6\": text is 103px wider than its box",
+      "output.sr-only \"0 tables for 8\": text is 104px wider than its box",
+      "\"Tuesday\" is drawn on top of select#j-slot"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: nav.top-nav (248 to 487 of 390px)",
+      "past the edge: h1#hero-h.hero-title.hero-in (20 to 438 of 390px)",
+      "past the edge: div.book-hero-side (20 to 438 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-guest",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: div.guest-cols (20 to 598 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-book-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: div.guest-cols (20 to 598 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-booked",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-plan",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: div.day-step (77 to 537 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-plan-detail",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: div.day-step (77 to 537 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-phone",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: div.day-step (77 to 537 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "join-form",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "text stays 18px when the reader asks for twice the size: set sizes in rem, not px"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: h1 (20 to 393 of 390px)",
+      "past the edge: p (20 to 393 of 390px)",
+      "past the edge: p (20 to 393 of 390px)",
+      "past the edge: div.row (20 to 393 of 390px)"
+    ],
+    "violations": []
+  }
+]

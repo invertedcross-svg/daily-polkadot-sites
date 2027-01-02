@@ -1,0 +1,467 @@
+{
+ "blocked": true,
+ "counts": {
+  "block": 8,
+  "count": 15,
+  "note": 1
+ },
+ "home": "home",
+ "sizes": [
+  10,
+  11,
+  12,
+  13,
+  15,
+  16,
+  17,
+  18,
+  20,
+  21,
+  22,
+  24,
+  26,
+  27,
+  28,
+  30,
+  34,
+  40,
+  42,
+  45,
+  54,
+  61,
+  64,
+  66
+ ],
+ "families": [
+  "League Gothic",
+  "Inter Tight",
+  "Arial"
+ ],
+ "loaded": [
+  "League Gothic|400|normal",
+  "Inter Tight|400|normal",
+  "Inter Tight|500|normal",
+  "Inter Tight|600|normal"
+ ],
+ "excuses": [],
+ "skipped": [
+  "stray-family and stray-size: no direction.json."
+ ],
+ "findings": [
+  {
+   "rule": "min-size",
+   "state": "home",
+   "where": "home small",
+   "selector": "small",
+   "text": "PM",
+   "measured": "10 px",
+   "limit": "12",
+   "over": 1.2,
+   "states": [
+    "home",
+    "demo-book-sheet",
+    "demo-guest"
+   ],
+   "hits": 15,
+   "level": "block"
+  },
+  {
+   "rule": "min-size",
+   "state": "demo-plan-detail",
+   "where": "demo-plan-detail span",
+   "selector": "span",
+   "text": "8:10 PM",
+   "measured": "11.2 px",
+   "limit": "12",
+   "over": 1.0714285714285714,
+   "states": [
+    "demo-plan-detail",
+    "demo-plan",
+    "demo-phone"
+   ],
+   "hits": 38,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-booked desktop",
+   "where": "demo-booked desktop p",
+   "selector": "p",
+   "text": "You're booked at Cevichería Marisol: Sat 19 Dec at 8:00 PM, table for 4.",
+   "measured": "You're",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-booked desktop",
+    "demo-booked"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-booked desktop",
+   "where": "demo-booked desktop p",
+   "selector": "p",
+   "text": "Write here anytime to change the time or the number of people, say you're running late, or ask the restaurant something.",
+   "measured": "you're",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-booked desktop",
+    "demo-booked"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-phone desktop",
+   "where": "demo-phone desktop span.bar-name",
+   "selector": "span.bar-name",
+   "text": "Camila's group",
+   "measured": "Camila's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-phone desktop",
+    "demo-phone",
+    "demo-plan desktop",
+    "demo-plan-detail desktop",
+    "demo-plan-detail",
+    "demo-plan"
+   ],
+   "hits": 10,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-plan desktop",
+   "where": "demo-plan desktop p.demo-words",
+   "selector": "p.demo-words",
+   "text": "Saturday, 8:10 PM, on Marisol's phone. Hannah is 15 minutes late, so her table is held longer.",
+   "measured": "Marisol's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-plan desktop",
+    "demo-plan-detail desktop",
+    "demo-plan-detail",
+    "demo-plan"
+   ],
+   "hits": 4,
+   "level": "block"
+  },
+  {
+   "rule": "fake-italic",
+   "state": "demo-plan desktop",
+   "where": "demo-plan desktop span.pi-note",
+   "selector": "Inter Tight 400 italic",
+   "text": "“Mum's birthday”",
+   "measured": "Inter Tight 400 italic",
+   "limit": "a loaded file",
+   "over": 1,
+   "states": [
+    "demo-plan desktop",
+    "demo-plan-detail desktop",
+    "demo-plan-detail",
+    "demo-plan"
+   ],
+   "hits": 8,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-plan desktop",
+   "where": "demo-plan desktop span.pi-note",
+   "selector": "span.pi-note",
+   "text": "“Mum's birthday”",
+   "measured": "“Mum's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-plan desktop",
+    "demo-plan-detail desktop",
+    "demo-plan-detail",
+    "demo-plan"
+   ],
+   "hits": 4,
+   "level": "block"
+  },
+  {
+   "rule": "crowded-scale",
+   "state": "demo-book-sheet",
+   "where": "demo-book-sheet",
+   "measured": "11/12, 12/13, 15/16, 16/17, 24/26, 26/27, 27/28, 28/30",
+   "limit": "steps of 1.1 or more",
+   "over": 8,
+   "states": [
+    "demo-book-sheet",
+    "demo-guest",
+    "demo-plan-detail",
+    "demo-plan",
+    "home",
+    "demo-phone",
+    "join-form",
+    "demo-booked"
+   ],
+   "hits": 8,
+   "level": "count"
+  },
+  {
+   "rule": "too-many-sizes",
+   "state": "demo-book-sheet",
+   "where": "demo-book-sheet",
+   "measured": "14: 11 12 13 15 16 17 24 26 27 28 30 34 40 61",
+   "limit": "5",
+   "over": 2.8,
+   "states": [
+    "demo-book-sheet",
+    "home",
+    "demo-guest",
+    "demo-plan-detail",
+    "demo-phone",
+    "demo-plan",
+    "join-form",
+    "demo-booked"
+   ],
+   "hits": 8,
+   "level": "count"
+  },
+  {
+   "rule": "too-many-weights",
+   "state": "demo-book-sheet",
+   "where": "demo-book-sheet",
+   "measured": "400 500 600 700",
+   "limit": "3",
+   "over": 1.3333333333333333,
+   "states": [
+    "demo-book-sheet",
+    "demo-guest",
+    "demo-plan-detail",
+    "demo-plan",
+    "home"
+   ],
+   "hits": 5,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "demo-book-sheet",
+   "where": "demo-book-sheet p.demo-words",
+   "selector": "p.demo-words",
+   "text": "Thursday, 11:04 PM. Daniel wants a table for four on Saturday at 8. The restaurant is closed, but he can still book.",
+   "measured": "13 px",
+   "limit": "16",
+   "over": 1.2307692307692308,
+   "states": [
+    "demo-book-sheet",
+    "demo-guest",
+    "demo-plan-detail",
+    "demo-plan"
+   ],
+   "hits": 4,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "demo-book-sheet",
+   "where": "demo-book-sheet p.hint",
+   "selector": "p.hint",
+   "text": "Only you and the restaurant can read your name, phone and note. They’re sealed before they leave your phone.",
+   "measured": "13 px",
+   "limit": "16",
+   "over": 1.2307692307692308,
+   "states": [
+    "demo-book-sheet",
+    "demo-guest",
+    "demo-plan-detail",
+    "demo-plan"
+   ],
+   "hits": 6,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "home",
+   "where": "home p.small",
+   "selector": "p.small",
+   "text": "Guests book, and restaurants sign up, in the Polkadot app on their phone. In a web browser you can look around, or open the test restaurant.",
+   "measured": "13 px",
+   "limit": "16",
+   "over": 1.2307692307692308,
+   "states": [
+    "home"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "home",
+   "where": "home p",
+   "selector": "p",
+   "text": "Reserved runs on Paseo, Polkadot’s test network, and deposits use test CASH. The booking contract, this page and the chat are open source.",
+   "measured": "13 px",
+   "limit": "16",
+   "over": 1.2307692307692308,
+   "states": [
+    "home"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "tap-size",
+   "state": "demo-plan-detail",
+   "where": "demo-plan-detail span.tag.olive",
+   "selector": "span.tag.olive",
+   "text": "Seated",
+   "measured": "13 px",
+   "limit": "14",
+   "over": 1.0769230769230769,
+   "states": [
+    "demo-plan-detail",
+    "demo-plan"
+   ],
+   "hits": 14,
+   "level": "count"
+  },
+  {
+   "rule": "tap-size",
+   "state": "demo-plan-detail",
+   "where": "demo-plan-detail span.tag",
+   "selector": "span.tag",
+   "text": "2 messages",
+   "measured": "13 px",
+   "limit": "14",
+   "over": 1.0769230769230769,
+   "states": [
+    "demo-plan-detail",
+    "demo-plan"
+   ],
+   "hits": 4,
+   "level": "count"
+  },
+  {
+   "rule": "tap-size",
+   "state": "demo-plan-detail",
+   "where": "demo-plan-detail span.tag.amber",
+   "selector": "span.tag.amber",
+   "text": "Late 15 · held 8:15 PM",
+   "measured": "13 px",
+   "limit": "14",
+   "over": 1.0769230769230769,
+   "states": [
+    "demo-plan-detail",
+    "demo-plan"
+   ],
+   "hits": 2,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "demo-book-sheet",
+   "where": "demo-book-sheet p.house",
+   "selector": "p.house",
+   "text": "Tables are kept 2 hours, free to cancel until 3 hours before, $10 a guest deposit for 6 or more, returned when you arrive.",
+   "measured": "15 px",
+   "limit": "16",
+   "over": 1.0666666666666667,
+   "states": [
+    "demo-book-sheet",
+    "demo-guest"
+   ],
+   "hits": 2,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "demo-phone",
+   "where": "demo-phone p.section-sub",
+   "selector": "p.section-sub",
+   "text": "For bookings that come by phone, text or in person. They go in the same book, so nobody gets double-booked.",
+   "measured": "15 px",
+   "limit": "16",
+   "over": 1.0666666666666667,
+   "states": [
+    "demo-phone"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "join-form",
+   "where": "join-form span",
+   "selector": "span",
+   "text": "Ask big groups for a deposit. It comes back when they arrive, and you keep it if they don’t show up or cancel late.",
+   "measured": "15 px",
+   "limit": "16",
+   "over": 1.0666666666666667,
+   "states": [
+    "join-form"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "missing-weight",
+   "state": "demo-book-sheet desktop",
+   "where": "demo-book-sheet desktop strong",
+   "selector": "Inter Tight 700",
+   "text": "House rules.",
+   "measured": "Inter Tight 700",
+   "limit": "a loaded file",
+   "over": 1,
+   "states": [
+    "demo-book-sheet desktop",
+    "demo-book-sheet",
+    "demo-guest desktop",
+    "demo-guest",
+    "demo-plan desktop",
+    "demo-plan-detail desktop",
+    "demo-plan-detail",
+    "demo-plan",
+    "home desktop",
+    "home"
+   ],
+   "hits": 10,
+   "level": "count"
+  },
+  {
+   "rule": "tabular",
+   "state": "home desktop",
+   "where": "home desktop span.nb-n",
+   "selector": "span.nb-n",
+   "text": "10",
+   "measured": "3 rows, proportional",
+   "limit": "tabular-nums",
+   "over": 1,
+   "states": [
+    "home desktop"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "loud-face",
+   "state": "demo-book-sheet",
+   "where": "demo-book-sheet",
+   "measured": "League Gothic on 29 blocks in the first screen",
+   "limit": "3",
+   "over": 9.666666666666666,
+   "states": [
+    "demo-book-sheet",
+    "demo-guest",
+    "home",
+    "demo-plan-detail",
+    "demo-plan",
+    "demo-phone",
+    "join-form"
+   ],
+   "hits": 7,
+   "level": "note"
+  }
+ ]
+}

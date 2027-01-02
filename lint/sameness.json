@@ -1,0 +1,71 @@
+{
+ "app": "2026-12-18-reserved",
+ "state": "home",
+ "fingerprint": {
+  "display": "league gothic",
+  "displayPx": 64,
+  "body": "inter tight",
+  "ground": "#0d0907",
+  "groundBand": "nearblack",
+  "groundLCh": [
+   0.144,
+   0.009,
+   51
+  ],
+  "accent": 126,
+  "radius": "1-4",
+  "mediaShare": 0,
+  "mediaBand": "none",
+  "skeleton": "bar h p btn t",
+  "words": 67,
+  "controls": 1,
+  "sil": "(present)"
+ },
+ "nearest": [
+  {
+   "app": "2026-12-22-clocked-on",
+   "shared": [
+    "image share (none)"
+   ],
+   "silhouette": 0.05
+  },
+  {
+   "app": "2027-01-01-best-offer",
+   "shared": [
+    "accent hue (126 and 122)"
+   ],
+   "silhouette": -0.1
+  },
+  {
+   "app": "2026-12-19-pens-down",
+   "shared": [
+    "corner radius 1-4"
+   ],
+   "silhouette": -0.12
+  },
+  {
+   "app": "2026-12-17-open-books",
+   "shared": [],
+   "silhouette": 0.28
+  }
+ ],
+ "findings": [
+  {
+   "id": "no-contract",
+   "level": "note",
+   "where": "2026-12-18-reserved",
+   "got": "no direction.json",
+   "limit": "new builds have one",
+   "fix": "Run the direction stage (recipe/2-direction.md)."
+  },
+  {
+   "id": "retired-ground",
+   "level": "block",
+   "where": "first screen",
+   "got": "#0d0907 reads as nearblack",
+   "limit": "white, coolpale, midtone, saturated, deep, split or scene",
+   "fix": "Both grounds are retired. Use the ground the draw dealt."
+  }
+ ],
+ "blocking": 1
+}
