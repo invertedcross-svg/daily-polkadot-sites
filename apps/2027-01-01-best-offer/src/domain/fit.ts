@@ -53,7 +53,7 @@ export function onPhone(name: string, measure: Measure, o: Outline, bars: { top:
   let h = Math.min(690, w / o.ratio);
   const x = !cut ? 178 : o.ratio <= 0.45 ? 165 : o.ratio < 0.7 ? 206 : 166;
   // A tall thing starts at the top edge; a low one stands at the foot of the bars.
-  let y = h > 424 ? 206 - (h - 424) * 0.714 : bars.bottom + 7 - h;
+  let y = h > 424 ? 198 - (h - 424) * 0.714 : bars.bottom - 5 - h;
   // A photo that keeps its background is a block in the grid, as tall as the bars.
   if (!cut) [h, y] = [bars.bottom - bars.top, bars.top];
   const thing = { x, y, w: h * o.ratio > w || !cut ? w : h * o.ratio, h };
@@ -80,8 +80,8 @@ export function onDesktop(name: string, measure: Measure, o: Outline, width: num
   const base = bars.top - 102; // every name stands on the same line
   let gap = 0;
   const spread = (width - 2 * M) / size - full;
-  const h = tall ? 1040 : cut ? Math.min((height - base) * 1.14, (panel - 330) / o.ratio) : height - bars.top, w = cut ? h * o.ratio : 470;
-  let x = Math.max(300, (270 + panel) / 2 - w / 2), y = tall ? 14 : height + h * 0.06 - h;
+  const h = tall ? 1040 : cut ? Math.min((height - base) * 1.07, (panel - 330) / o.ratio) : height - bars.top, w = cut ? h * o.ratio : 470;
+  let x = Math.max(300, (270 + panel) / 2 - w / 2), y = tall ? 14 : height - h;
   // A photo that keeps its background is a block in the grid: the bars end at it.
   if (!cut) [x, y] = [panel - 5 - w, bars.top];
   if (tall && words.length > 1) {

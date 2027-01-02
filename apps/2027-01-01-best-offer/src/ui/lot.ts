@@ -228,7 +228,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
       sheet.open({
         title: `${money(a)} for it?`,
         rows: [[mine ? "You have put in" : "You put in now", cash(l.hold)], ["If yours is best", `${money(l.hold - a)} back`], ["If it isn’t", `${money(l.hold)} back`], ["If you win and back out", `${money(l.hold - (tenth(l) < a ? tenth(l) : a))} back`], ["If two offer the same", "The first one wins"], ["Who can read it early", "Not the seller, not us"]],
-        field: { label: "Your name, shown at the end", value: name, max: NAME_MAX, set: (v) => { name = v; } },
+        field: { label: "Name shown at the end", value: name, max: NAME_MAX, set: (v) => { name = v; } },
         yes: mine ? "Change my offer" : "Seal my offer",
         call: async () => { await w.setName(name); return w.seal(f, a, name); },
         done: async () => { this.amount = null; this.changing = false; await w.sealed(f.id); void this.ctx.remind(`${l.name} is open.`, World.opensFor(l.opensAt), f.id); },

@@ -9,7 +9,11 @@
 - A winner could back out for free, and nobody asked the next best: stage 1 let it through, the product review caught it twice. It took a second contract.
 
 ## Rounds
-ROUNDS
+- Pitch: 2 rounds. House Money was sent back, Best Offer passed. Lowest: return 2.
+- First screen: 3 rounds, 24, 25, 26. Lowest: typography 3, in round 1.
+- Design: 2 rounds. Lowest: finish 3, then 4.
+- Product: 3 rounds. Lowest: better 3, 3, then 4.
+- Art directors, outside the recipe: three on the drawings, then ARTROUNDS on the real page. Lowest: finish 2, then 3.
 
 ## Deal
 Direction 1 of 3, no veto: A32, B20, archive, white, narrow, E4, instant. The museum photos and the slab carried it. Missing from the entries: what a photo that can't be cut out should look like. It became a block in the grid.
