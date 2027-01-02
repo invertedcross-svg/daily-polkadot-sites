@@ -58,5 +58,15 @@
   "widths": [
    2000
   ]
+ },
+ {
+  "name": "bike",
+  "source": "commons",
+  "id": 4143377,
+  "alt": "A red folding bicycle on a quay, a visitor's own snapshot",
+  "use": "An ordinary photo with a busy background, for a listing that keeps its background",
+  "widths": [
+   1024
+  ]
  }
 ]
