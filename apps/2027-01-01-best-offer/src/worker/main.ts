@@ -32,7 +32,7 @@ const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 /** `p`, or a rejection after `ms`. It clears its timer and always settles, so nothing is left to reject later. */
 const within = <T>(p: Promise<T>, ms: number, what: string) => new Promise<T>((resolve, reject) => {
-  const timer = setTimeout(() => reject(new Error(`no answer to ${what}`)), ms);
+  const timer = setTimeout(() => reject(new Error(`timeout: ${what}`)), ms);
   p.then((v) => { clearTimeout(timer); resolve(v); }, (e: unknown) => { clearTimeout(timer); reject(e); });
 });
 
@@ -41,7 +41,7 @@ async function registerRoom(chat: ChatManager, log: Log, source: string, name: s
     // Android refuses any config but this one.
     const request = { roomIdSource: source, name, icon: icon && { tag: "Inline" as const, value: icon }, config: { productSource: false, reactionDetails: false } };
     const { roomId } = await within(chat.registerRoom(request), 12_000, "room");
-    if (!roomId) throw new Error("no room");
+    if (!roomId) throw new Error("roomless");
     return roomId;
   };
   if (SWITCHES.roomIcon && __ROOM_ICON__) {

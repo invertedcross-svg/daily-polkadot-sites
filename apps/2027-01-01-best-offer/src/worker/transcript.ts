@@ -101,7 +101,7 @@ async function armchair(): Promise<void> {
   day("Sunday, 9:30 pm", at(2027, 1, 3, 21, 30));
   await all(jun, tomas, ana);
   await ana.say("lamp");
-  await ana.press("Say when I’m coming");
+  await ana.press("Pick a time");
   await ana.say("tomorrow 11 am");
   await ana.press("Yes");
   await all(jun);
@@ -139,7 +139,7 @@ async function auction(): Promise<void> {
   c.advance(at(2027, 1, 1, 18, 1) - c.now());
   head(`A school’s auction: ${crowd.length} offers, and one that was spoiled by its maker, Tomas`);
   const school = await phone("school"), tomas = await phone("tomas");
-  await school.press("Confirm the amounts");
+  await school.press("Confirm amounts");
   await school.press("Yes");
   day("Saturday, 7 am", at(2027, 1, 2, 7));
   await all(school, tomas);

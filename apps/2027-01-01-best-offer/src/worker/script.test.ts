@@ -58,7 +58,7 @@ test("an offer from a pasted link to the money in, with no page", async () => {
   for (const odd of ["a lot", "-5", "240.1234567"]) { await p.say(odd); assert.equal(p.last(), "Red guitar: type an amount, $150 to $400.", odd); }
   assert.equal(await p.purse(), 2000);
   await p.say("$240");
-  assert.equal(p.last(), "Offer $240 for Red guitar as You? $400 in test money goes in now. Win: $160 back. Lose: $400 back. Win and back out: $40 gone.");
+  assert.equal(p.last(), "Offer $240 for Red guitar as You? $400 in test money goes in now. Win: $160 back. Lose: $400 back. Back out: $40 gone.");
   assert.equal(await p.purse(), 2000);
   await p.press("No");
   await p.say("offer 240 for the guitar");
@@ -71,7 +71,7 @@ test("an offer from a pasted link to the money in, with no page", async () => {
   assert.match(p.last(), /Yours: \$240\.$/);
   await p.press("Change it");
   await p.say("285.50");
-  assert.match(p.last(), /^Offer \$285\.50 .* Your \$400 is already in\. Win: \$114\.50 back\. Lose: \$400 back\./);
+  assert.match(p.last(), /^Offer \$285\.50 .* \$400 is already in\. Win: \$114\.50 back\. Lose: \$400 back\./);
   await p.press("Yes");
   assert.equal(await p.purse(), 1600);
   await p.say("guitar");
@@ -89,7 +89,7 @@ test("the bounds themselves are fine, and a small offer never risks more than it
   const c = lamp(), p = await phone(c, "ana");
   await p.say(LINK);
   await p.say("$60");
-  assert.match(p.last(), /Win: \$0 back\. Lose: \$60 back\. Win and back out: \$6 gone\./);
+  assert.match(p.last(), /Win: \$0 back\. Lose: \$60 back\. Back out: \$6 gone\./);
   await p.say("$20");
   await p.say("yes");
   opened(c);
@@ -134,7 +134,7 @@ test("the second it opens everyone hears who has the best one; one tap pays, and
   await tomas.look();
   assert.equal(tomas.last(), "Red guitar. Yours for $310. $90 is back with you. Collect by Thursday, 6\u00a0pm: 12 Alder Street.");
   await noor.look();
-  assert.match(noor.last(), /^Red guitar\. Sold to Tomas for \$310\. You’re paid when they collect, by Thursday/);
+  assert.match(noor.last(), /^Red guitar\. Sold to Tomas for \$310\. Paid at pickup, by Thursday/);
   const before = await noor.purse();
   await yes(tomas, "I have it");
   await noor.look();
@@ -190,11 +190,11 @@ test("the winner gives it up: a tenth to the seller, and the next best steps in 
   assert.deepEqual(jun.titles(), ["Ask Ana"]);
   await yes(jun, "Ask Ana");
   await ana.look();
-  assert.match(ana.last(), /^Tall lamp\. The best offer backed out, and yours was next\. Still want it for \$35\? Answer by /);
+  assert.match(ana.last(), /^Tall lamp\. The best offer backed out\. You’re next\. Still want it for \$35\? Answer by /);
   assert.deepEqual(ana.titles(), ["I’ll take it", "No, thanks"]);
   await yes(ana, "I’ll take it");
   assert.match(ana.last(), /^Tall lamp\. Yours for \$35\. Collect by /);
-  await ana.press("Say when I’m coming");
+  await ana.press("Pick a time");
   await ana.say("tomorrow 3 pm");
   assert.equal(ana.last(), "Tall lamp: you come tomorrow, 3\u00a0pm?");
   await ana.press("Yes");
@@ -233,7 +233,7 @@ test("when the two disagree a tenth is lost to both", async () => {
   await yes(ana, "I never got it");
   assert.deepEqual([await ana.purse(), await jun.purse()], [1994, 2000]);
   await jun.look();
-  assert.equal(jun.last(), "Tall lamp. They say it was never handed over. $6 is lost to both of you.");
+  assert.equal(jun.last(), "Tall lamp. It fell through. $6 is lost to both of you.");
 });
 
 test("nobody says a word: all of it goes back", async () => {
@@ -262,8 +262,8 @@ test("an offer that won’t open costs its maker a tenth, and never anyone else"
   assert.match(leo.last(), /Yours wouldn’t open: that costs \$6\./);
   c.advance(13 * 3600); // late enough to settle, but the others must be written down first
   await jun.say("lamp");
-  assert.deepEqual(jun.titles(), ["Confirm the amounts"]);
-  await yes(jun, "Confirm the amounts");
+  assert.deepEqual(jun.titles(), ["Confirm amounts"]);
+  await yes(jun, "Confirm amounts");
   await yes(jun, "Finish the sale");
   assert.match(jun.last(), /\$6 is yours too: 1 wouldn’t open\./);
   await leo.look();
@@ -314,16 +314,16 @@ test("an old button opens the thing as it is now, and a lost send is told as it 
   assert.equal(await p.purse(), 2000);
   c.fund(PEOPLE.you, -1_940_000_000n);
   await p.say("240");
-  assert.equal(p.last(), "You have $60 and need $400. Nothing moved.");
+  assert.equal(p.last(), "You have $60, need $400. Nothing moved.");
   c.fund(PEOPLE.you, 1_940_000_000n);
   await p.say("240");
   c.advance(2 * DAY);
   await p.press("Yes");
-  assert.equal(p.last(), "That’s closed now. Nothing moved.");
+  assert.equal(p.last(), "Closed now. Nothing moved.");
   await p.say("240");
   assert.match(p.last(), /Tomas|It’s open/);
   await p.say("#99");
-  assert.equal(p.last(), "Nothing has that number.");
+  assert.equal(p.last(), "No such number.");
 });
 
 test("what was offered on the page is known in the chat, and what the chat offered is known after a restart", async () => {
