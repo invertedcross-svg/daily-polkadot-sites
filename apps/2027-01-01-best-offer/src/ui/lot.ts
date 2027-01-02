@@ -84,7 +84,7 @@ export class LotPage {
       el("div", { class: "amount" }, el("span", { "data-slot": "sum" }), key("\u2212", "Less", -1n), key("+", "More", 1n)),
       go(!mine ? "Seal my offer" : same ? "Your offer is in" : "Change my offer", "seal", same ? null : () => this.seal(f, mine)),
       el("p", { class: "sign" }, "Opens ", signTime(l.opensAt, now)),
-      el("p", { class: "terms" }, `${money(l.floor)} to ${money(l.hold)}. Everyone puts in ${money(l.hold)} and gets the rest back.`),
+      el("p", { class: "terms" }, `Offer ${money(l.floor)} to ${money(l.hold)}. Everyone puts in ${money(l.hold)} and gets the rest back.`),
       mine ? quiet("Take it back", "takeback", () => this.ask(takeBackCall(f.id), "Take your offer back?", [["Comes back to you", cash(l.hold)]], "Take it back")) : null,
       this.about(f),
       this.ctx.skip ? el("p", { class: "sample" }, "Sample. ", quiet("Skip to Sunday", "skip", () => this.ctx.skip!(World.opensFor(l.opensAt)))) : null,
@@ -169,7 +169,7 @@ export class LotPage {
       let name = n;
       sheet.open({
         title: `${money(a)} for it?`,
-        rows: [[mine ? "Already in" : "Goes in now", cash(l.hold)], ["If yours is best", `${money(l.hold - a)} back`], ["If it isn’t", `${money(l.hold)} back`], ["If you win and never collect", `${money(tenth(l) < a ? tenth(l) : a)} gone`]],
+        rows: [[mine ? "Already in" : "Goes in now", cash(l.hold)], ["If yours is best", `${money(l.hold - a)} back`], ["If it isn’t", `${money(l.hold)} back`], ["If you win and never collect", `${money(tenth(l) < a ? tenth(l) : a)} gone`], ["Who can open it early", "Nobody"]],
         field: { label: "Name on it", value: name, max: NAME_MAX, set: (v) => { name = v; } },
         yes: mine ? "Change my offer" : "Seal my offer",
         call: async () => { await w.setName(name); return w.seal(f, a, name); },
