@@ -41,6 +41,11 @@ export function start(app: App): void {
   begin();
 }
 
+/** Where a link leads: one thing, everything a seller has, or the form. Null when it says nothing. */
+function placeIn(hash: string): Place | null {
+  const id = idFromHash(hash, "lot"), who = /^#stall=(0x[0-9a-f]{40})$/i.exec(hash)?.[1];
+  return id === "bad" ? { at: "lot", id: 999_999_999 } : id ? { at: "lot", id } : who ? { at: "stall", who: who.toLowerCase() } : hash === "#new" ? { at: "new" } : null;
+}
 interface Ground { w: World; tx: Tx; skip: ((to: number) => void) | null }
 /** The sample at one of its stages, or the chain. */
 async function groundOf(app: App, stage: Stage | null): Promise<Ground> {
@@ -73,9 +78,9 @@ async function open(app: App, stage: Stage | null): Promise<void> {
 
   const ctx: Ctx = {
     w, sheet, app, skip, sample: stage !== null,
-    go: (p) => { history.pushState(p, "", p.at === "lot" && !stage ? `#lot=${p.id}` : undefined); void enter(p); },
+    go: (p) => { history.pushState(p, "", stage ? undefined : p.at === "lot" ? `#lot=${p.id}` : p.at === "stall" ? `#stall=${p.who}` : p.at === "new" ? "#new" : "#"); void enter(p); },
     draw: () => draw(),
-    linkTo: (id) => (stage ? `${WEB_URL}#demo=start` : `${WEB_URL}#lot=${id}`),
+    linkTo: (what) => `${WEB_URL}#${stage ? "demo=start" : typeof what === "number" ? `lot=${what}` : `stall=${what}`}`,
     again: (l, p) => {
       const next: Place = { at: "new" };
       history.pushState(next, "");
@@ -153,13 +158,12 @@ async function open(app: App, stage: Stage | null): Promise<void> {
 
   await loadFaces();
   document.documentElement.style.setProperty("--u", `${frame().u}px`);
-  const id = idFromHash(location.hash, "lot");
-  const first: Place = stage ? OPENS[stage] : typeof id === "number" ? { at: "lot", id } : id === "bad" ? { at: "lot", id: 999_999_999 } : location.hash === "#new" ? { at: "new" } : { at: "home" };
+  const first: Place = stage ? OPENS[stage] : placeIn(location.hash) ?? { at: "home" };
   history.replaceState(first, "");
   await enter(first);
   if (stage === "new") await news.fill({ name: "Folding bike", floor: "80", hold: "250", place: "12 Alder Street", by: "Alder Street Finds", note: "New tires", color: "yellow" }, await fetch("./things/bike.webp").then((r) => r.blob()).catch(() => null));
   addEventListener("popstate", (e) => { sheet.away(); void enter((e.state as Place | null) ?? { at: "home" }); });
-  addEventListener("hashchange", () => { const n = idFromHash(location.hash, "lot"); if (typeof n === "number" && (place.at !== "lot" || place.id !== n)) void enter({ at: "lot", id: n }); });
+  addEventListener("hashchange", () => { const p = placeIn(location.hash); if (!stage && p && JSON.stringify(p) !== JSON.stringify(place)) void enter(p); });
   // A scroll bar that comes or goes changes the width without a resize event.
   new ResizeObserver(() => { draw(); bare.fit(); }).observe(document.documentElement);
   addEventListener("resize", () => { draw(); bare.fit(); });

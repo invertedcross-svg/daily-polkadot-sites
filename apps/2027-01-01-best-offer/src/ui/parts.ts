@@ -15,8 +15,8 @@ export interface Ctx {
   app: App;
   go(p: Place): void;
   draw(): void;
-  /** The address of a thing, to send to people. */
-  linkTo(id: number): string;
+  /** The address of a thing, or of everything a seller has up, to send to people. */
+  linkTo(what: number | string): string;
   /** A reminder on this phone when a thing opens. */
   remind(text: string, at: number, id: number): Promise<void>;
   /** The form, filled in with a thing that is up for sale again. */

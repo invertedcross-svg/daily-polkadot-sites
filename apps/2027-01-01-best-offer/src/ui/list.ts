@@ -6,7 +6,7 @@ import { money } from "../domain/say.ts";
 import { signTime } from "../domain/when.ts";
 import { breakName } from "../domain/fit.ts";
 import { el, put, said } from "./el.ts";
-import { go, type Ctx } from "./parts.ts";
+import { go, quiet, share, type Ctx } from "./parts.ts";
 import { frame } from "./stage.ts";
 import { measure } from "./text.ts";
 
@@ -25,6 +25,7 @@ export class ListPage {
   private ctx: Ctx;
   private posters = new Map<string, Poster | null>();
   private urls = new Map<string, string>();
+  private copied = false;
   private asking = new Set<string>();
 
   constructor(ctx: Ctx) { this.ctx = ctx; }
@@ -32,7 +33,7 @@ export class ListPage {
   draw(title: string, groups: readonly { name: string; list: readonly Listed[] }[], sell: boolean): void {
     const { me, now } = this.ctx.w.state.get();
     const full = groups.filter((g) => g.list.length), one = full.length === 1 && full[0]!.name;
-    put(this.el, el("h1", { class: "sign", "data-content": !sell }, one || title),
+    put(this.el, el("div", { class: "head" }, el("h1", { class: "sign", "data-content": !sell }, one || title), sell && me && groups[0]!.list.length ? quiet(this.copied ? "Link copied" : "Share all", "shareall", () => void share(this.ctx.linkTo(me), "For sale").then((c) => { this.copied = c; this.ctx.draw(); })) : null),
       full.map((g) => [g.name && !one ? el("h2", {}, g.name) : null, el("div", { class: "strips" }, g.list.map((x) => this.strip(x, now, me, this.most(g.list))))]),
       sell ? go("Sell something", "sell", () => this.ctx.go({ at: "new" })) : null);
     for (const g of groups) for (const x of g.list) void this.fetch(x.lot.poster);
