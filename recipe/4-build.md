@@ -9,7 +9,7 @@ Open what applies, and only that:
 | If the product | Read |
 |---|---|
 | (always) | `recipe/ref/engineering.md`, `starter/README.md` |
-| signs, pays or stores a file (nearly every product) | `recipe/ref/signed-in.md`: three failures every new person hit, and the files that fix them |
+| signs, pays or stores a file (nearly every product) | `recipe/ref/signed-in.md`: three failures that every new person hit, and the rules that stop them |
 | has a contract or moves money | `recipe/ref/contracts.md` |
 | (always: every product has a chat room) | `recipe/ref/chat-worker.md` |
 | uses a capability you have not used before | its row in `recipe/ref/stack.md`, then `recipe/ref/known-facts.md` |

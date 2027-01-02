@@ -5,13 +5,13 @@
 
 import { ChainError, type Files } from "./types.ts";
 import { askBulletin, timeout } from "./host.ts";
+import { getPieces, putPieces, store, type Uploads } from "./upload.ts";
 
 type Client = Awaited<ReturnType<typeof import("@parity/product-sdk-cloud-storage").CloudStorageClient.create>>;
 
 export class BulletinFiles implements Files {
   readonly kind = "bulletin" as const;
   private client: Promise<Client> | null = null;
-  private allowed = false;
 
   /** `signer` is the person's product-account signer from the Polkadot app, read on each store. */
   constructor(private signer: () => unknown | null) {}
@@ -29,29 +29,34 @@ export class BulletinFiles implements Files {
   }
 
   async put(bytes: Uint8Array, onStatus?: (s: string) => void): Promise<string> {
-    if (!this.allowed) {
-      onStatus?.("Asking the Polkadot app for file storage");
-      this.allowed = await askBulletin();
-      if (!this.allowed) throw new ChainError("The Polkadot app didn't give Sign Off file storage, so nothing was delivered.", "NoStorage");
-    }
-    onStatus?.("Storing the encrypted files on Bulletin");
-    const client = await timeout(this.open(), 20_000, null);
-    if (!client) throw new ChainError("Couldn't reach Bulletin, Paseo's file store. Nothing was delivered; try again in a minute.", "Bulletin");
-    try {
-      const r = await client.store(bytes).send();
-      if (!r.cid) throw new Error("no CID");
-      return r.cid.toString();
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      throw new ChainError(`Bulletin didn't store the files (${msg.slice(0, 100)}). Nothing was delivered.`, "Bulletin");
-    }
+    const { hashToCid } = await import("@parity/product-sdk-cloud-storage");
+    return putPieces(bytes, async (piece, n, of) => {
+      onStatus?.(of > 1 ? `Storing the encrypted files on Bulletin, ${n} of ${of}` : "Storing the encrypted files on Bulletin");
+      return hashToCid((await store(piece, UPLOADS)) as `0x${string}`).toString();
+    });
   }
 
   async get(cid: string): Promise<Uint8Array> {
     const client = await timeout(this.open(), 20_000, null);
     if (!client) throw new ChainError("Couldn't reach Bulletin, Paseo's file store. Try again in a minute.", "Bulletin");
-    const r = await client.fetchBytes(cid, { lookupTimeoutMs: 45_000 });
-    if (!r.ok) throw new ChainError("Bulletin couldn't find these files. They may have expired: ask for them to be shared again.", "Gone");
-    return r.value;
+    return getPieces(cid, async (one) => {
+      const r = await client.fetchBytes(one, { lookupTimeoutMs: 45_000 });
+      if (!r.ok) throw new ChainError("Bulletin couldn't find these files. They may have expired: ask for them to be shared again.", "Gone");
+      return r.value;
+    });
   }
 }
+
+/**
+ * The app signs an upload with the account that holds the file allowance. That is not the person's
+ * account, so an upload signed by the person is turned away with "Payment", however often the app says yes.
+ */
+const UPLOADS: Uploads = {
+  upload: async (bytes) => {
+    const app = await (await import("@parity/product-sdk-host")).getPreimageManager();
+    if (!app) throw new ChainError("Open Sign Off in the Polkadot app to deliver files.", "NoHost");
+    return timeout(app.submit(bytes), 120_000, null);
+  },
+  ask: askBulletin,
+  pause: (ms) => new Promise((r) => setTimeout(r, ms)),
+};

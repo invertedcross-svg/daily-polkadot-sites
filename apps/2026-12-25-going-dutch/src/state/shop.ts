@@ -174,7 +174,7 @@ export class Shop {
   }
   /** Whether joining this set stores its files again. Yes when nobody knows how long they have. */
   due(id: number): boolean { const { until, now } = this.state.get(), t = until[id]; return t === undefined || isDue(t, now); }
-  /** What everyone who joins does before paying. The answer is false when the files couldn't be stored: they are there today, so that stops nobody. Saying no does. */
+  /** What everyone who joins does before paying. The answer is false when the files couldn't be stored: they are there today, so that stops nobody. Having no account does. */
   async keepUp(id: number): Promise<boolean> {
     if (!this.due(id)) return true;
     try { await this.renew(id); return true; } catch (e) {

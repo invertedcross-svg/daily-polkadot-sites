@@ -69,3 +69,10 @@ test("retro wants its four headings and at most 30 lines", () => {
 test("an unknown stage name is a usage error", () => {
   assert.equal(run(app({}), "polish").status, 2);
 });
+test("build wants files stored through the app, and turns down an upload signed by the person", () => {
+  const site = JSON.stringify({ name: "fixture-dec22.paseo", displayName: "Fixture", bar: { stack: ["bulletin"] } });
+  const read = 'import { CloudStorageClient } from "@parity/product-sdk-cloud-storage"; const b = await c.fetchBytes(id);\n';
+  const line = (files) => run(app({ "site.json": site, "src/chain/files.ts": files }), "build").stdout.split("\n").find((l) => l.includes("claimed stack area"));
+  assert.match(line(`${read}await (await getPreimageManager()).submit(bytes);`), /found: bulletin/);
+  assert.match(line(`${read}await client.store(bytes).send();`), /not found: bulletin/);
+});

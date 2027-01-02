@@ -209,7 +209,7 @@ export class CreateScreen {
       note: "The Polkadot app asks you to approve it.",
       run: async (status) => {
         const chain = await this.ctx.paseo();
-        if (!chain.me() && this.ctx.session) await timeout(this.ctx.session.retry(), 15_000, null);
+        if (!chain.me() && this.ctx.session) await timeout(this.ctx.session.retry(), 120_000, null);
         const me = chain.me();
         if (!me) throw new ChainError(NOT_SIGNED_IN, "NoAccount", true);
         await this.ctx.store.set("pending", { link: Array.from(link), sealedTerms });

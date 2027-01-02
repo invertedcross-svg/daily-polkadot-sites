@@ -53,7 +53,7 @@ Include a chain area (any row but `app`), the `app` area, and two areas on the s
 | `assets` | Value or ownership moves in the core action | Showing a balance | `tx.` and `query.` on `Assets`, `Nfts`, `ForeignAssets`, `Balances`, `NominationPools` or `Staking` |
 | `identity` | Personhood or a ring-VRF alias changes what someone may do | Showing a username | `readPersonhoodState`, `createRingVRFProof`, `personhoodStatus`, `personhoodInfoByProof` or `0a010000` |
 | `statements` | Live signals change what people see or do | A ping nobody reads | the statement-store package, `.subscribe(`, and `.publish(` or `.submit(` |
-| `bulletin` | Content the product depends on, fetched by CID and verified, with expiry handled | An upload nobody reads back | the cloud-storage package, `.store(`, and `fetchBytes` or `.fetch(` |
+| `bulletin` | Content the product depends on, fetched by CID and verified, with expiry handled | An upload nobody reads back | the cloud-storage package, `getPreimageManager`, and `fetchBytes` or `.fetch(`. Not `.store(…).send()`: it signs with the wrong account (`signed-in.md`) |
 | `xcm` | Value or a message crosses chains in the core flow after a dry run | Mentioning XCM | `XcmPallet` or `PolkadotXcm`, and a dry run |
 | `governance` | People read, discuss or vote on real referenda, or the product's decisions tie to them | A link to Polkassembly | `Referenda` or `ConvictionVoting` |
 | `app` | A product chat where people act, plus one more surface in the core flow | Default sign-in only | a `worker` in the deploy config, `getChatManager`, and one other surface or host storage |

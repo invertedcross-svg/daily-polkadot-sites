@@ -12,12 +12,15 @@ import { encodeFunctionData, decodeFunctionResult, decodeErrorResult, bytesToHex
 import artifact from "../../contracts/build/SignOff.json";
 import book from "../../contracts/deployments.json";
 import { PHASES, type Person } from "../domain/job.ts";
+import { haveCredit } from "./credit.ts";
+import { creditAnswer } from "./host.ts";
 import { ChainError, ERROR_WORDS, NOT_SIGNED_IN, type Backend, type Call, type Hex, type Job, type Prepared, type SendStatus, type Stats, type Step } from "./types.ts";
 
 const ABI = artifact.abi as Abi;
 export const CONTRACT = book.contracts.SignOff.address as Hex;
 const PERSONHOOD = "0x000000000000000000000000000000000a010000" as Hex;
 const PERSON_ABI = [{ type: "function", name: "personhoodStatus", stateMutability: "view", inputs: [{ name: "who", type: "address" }, { name: "context", type: "bytes32" }], outputs: [{ name: "status", type: "uint8" }, { name: "contextAlias", type: "bytes32" }] }] as const;
+const SHORT = "Your free credit for the network's fee hasn't arrived. Try again in a minute.";
 const PGAS = 2_000_000_000; // the fee allowance asset on Paseo Asset Hub
 export const CASH_ID = 50_000_413; // pUSD, the asset behind the Polkadot app's CASH (probe, 16 Dec 2026)
 /** An asset's ERC20 address on Asset Hub: its id in the first four bytes, then 0x01200000 at the end. */
@@ -117,7 +120,7 @@ export class PaseoChain implements Backend {
   /** Inside the Polkadot app: asks for permission to send, right before the first signature. */
   askToSend: (() => Promise<boolean>) | null = null;
   /** Inside the Polkadot app: asks it to top up the PGAS fee allowance. */
-  topUpFees: (() => Promise<void>) | null = null;
+  topUpFees: (() => Promise<boolean>) | null = null;
   private maySend = false;
   /** The chat worker only: whose jobs to read when it can't sign (the page's account, read-only). */
   watching: string | null = null;
@@ -137,14 +140,22 @@ export class PaseoChain implements Backend {
     return Number(b);
   }
 
-  private async dryRaw(dest: Hex, input: Hex, value: bigint, origin: string): Promise<Dry> {
+  /**
+   * `unpaid`: the account has no credit yet. The app may hand it out with the first transaction, so
+   * a call that fails only for want of its deposit counts as checked.
+   */
+  private async dryRaw(dest: Hex, input: Hex, value: bigint, origin: string, unpaid = false): Promise<Dry> {
     const r = await withTimeout(
       this.chain.assetHub.apis.ReviveApi.call(origin, dest as never, value, undefined, undefined, hexToBytes(input) as never, { at: "best" }),
       20_000, "Paseo",
     );
     if (!r.result.success) {
       const why = JSON.stringify(r.result.value ?? "", (_k, v) => (typeof v === "bigint" ? v.toString() : v));
-      if (/Balance|Funds|NotEnough/i.test(why)) throw new ChainError("Your Sign Off account can't cover this: it needs the CASH, and a little test PAS for Paseo's storage deposit.", "Funds");
+      if (/Balance|Funds|NotEnough/i.test(why)) {
+        const most = r.max_storage_deposit as { type: string; value: bigint };
+        if (unpaid && most.type === "Charge") return { data: "0x", weight: r.weight_required as Dry["weight"], deposit: most.value };
+        throw new ChainError(`${SHORT} The app said: ${creditAnswer}. ${why.slice(0, 120)}`, "Funds");
+      }
       throw new ChainError("Paseo couldn't run that just now. Try again in a moment.", "DryRun");
     }
     const out = r.result.value as { flags: number; data: Uint8Array | { asHex(): string } };
@@ -154,8 +165,8 @@ export class PaseoChain implements Backend {
     return { data, weight: r.weight_required as Dry["weight"], deposit: dep.type === "Charge" ? dep.value : 0n };
   }
 
-  private dry(fn: string, args: readonly unknown[], value = 0n, origin?: string): Promise<Dry> {
-    return this.dryRaw(CONTRACT, encodeFunctionData({ abi: ABI, functionName: fn, args }), value, origin ?? this.signing?.address ?? READER);
+  private dry(fn: string, args: readonly unknown[], value = 0n, origin?: string, unpaid = false): Promise<Dry> {
+    return this.dryRaw(CONTRACT, encodeFunctionData({ abi: ABI, functionName: fn, args }), value, origin ?? this.signing?.address ?? READER, unpaid);
   }
 
   private async read<T>(fn: string, args: readonly unknown[] = []): Promise<T> {
@@ -203,6 +214,7 @@ export class PaseoChain implements Backend {
 
   async prepare(call: Call): Promise<Prepared> {
     if (!this.signing) throw new ChainError(NOT_SIGNED_IN, "NoAccount");
+    const unpaid = !(await this.paid(this.signing));
     const [fn, args, value] = argsOf(call);
     if (call.fn === "lock") {
       const held = await this.balance();
@@ -210,11 +222,11 @@ export class PaseoChain implements Backend {
       if ((await this.allowance()) < call.value) {
         // lock can't be dry-run until the approval is on chain, so send checks it after step 1.
         const approve = encodeFunctionData({ abi: ERC20, functionName: "approve", args: [CONTRACT, call.value] });
-        const dryApprove = await this.dryRaw(CASH, approve, 0n, this.signing.address);
+        const dryApprove = await this.dryRaw(CASH, approve, 0n, this.signing.address, unpaid);
         return { call, value: call.value, deposit: dryApprove.deposit, token: { fn, args, dry: null, approve: { input: approve, dry: dryApprove } } };
       }
     }
-    const dry = await this.dry(fn, args, value, this.signing.address);
+    const dry = await this.dry(fn, args, value, this.signing.address, unpaid);
     return { call, value: call.fn === "lock" ? call.value : value, deposit: dry.deposit, token: { fn, args, dry } };
   }
 
@@ -235,7 +247,6 @@ export class PaseoChain implements Backend {
       if (!(await this.askToSend())) throw new ChainError("Sign Off wasn't allowed to send in the Polkadot app, so nothing was sent.", "Denied", true);
       this.maySend = true;
     }
-    if (sign.pgas && this.topUpFees) await this.ensureFees(sign.address);
     let dry = tok.dry;
     if (tok.approve) {
       // Step 1 of 2: let the contract take this job's CASH. Nothing is locked yet.
@@ -252,16 +263,21 @@ export class PaseoChain implements Backend {
     return { block };
   }
 
-  /** Fees inside the app come from PGAS, an allowance the app tops up; ask only when it's low. */
-  private async ensureFees(address: string) {
-    let units = 0n;
-    try {
-      const q = this.chain.assetHub.query as unknown as { Assets: { Account: { getValue(id: number, who: string, o: object): Promise<{ balance: bigint } | undefined> } } };
-      const acct = await withTimeout(q.Assets.Account.getValue(PGAS, address, { at: "best" }), 10_000, "Paseo");
-      units = BigInt(acct?.balance ?? 0n);
-    } catch { return; }
-    if (units >= 10_000_000_000n) return;
-    await this.topUpFees?.();
+  /**
+   * Fees and storage deposits inside the app come from its free credit (PGAS), which lands some
+   * seconds after the account. Waits for it. False when there is none yet.
+   */
+  private async paid({ address, pgas }: Signing): Promise<boolean> {
+    const ask = this.topUpFees;
+    if (!pgas || !ask) return true;
+    const q = this.chain.assetHub.query as unknown as { Assets: { Account: { getValue(id: number, who: string, o: object): Promise<{ balance: bigint } | undefined> } }; System: { Account: { getValue(who: string, o: object): Promise<{ data: { free: bigint } }> } } };
+    const balance = async () => {
+      try { return BigInt((await withTimeout(q.Assets.Account.getValue(PGAS, address, { at: "best" }), 10_000, "Paseo"))?.balance ?? 0n); } catch { return null; }
+    };
+    if (await haveCredit({ balance, ask, pause: (ms) => new Promise((r) => setTimeout(r, ms)) })) return true;
+    // An account somebody funded with 1 PAS pays its own way.
+    const own = await withTimeout(q.System.Account.getValue(address, { at: "best" }), 10_000, "Paseo").catch(() => null);
+    return (own?.data.free ?? 0n) >= 10_000_000_000n;
   }
 
   /** The signer's CASH (pUSD on Asset Hub), in base units. */
@@ -309,7 +325,7 @@ function watch(tx: Watchable, sign: Signing, onStatus?: (s: SendStatus) => void)
           const words = /reject|cancel|denied|declin/i.test(msg)
             ? "You didn't approve it in the Polkadot app, so nothing was sent."
             : /Payment|balance|funds/i.test(msg)
-              ? "Your Sign Off account couldn't pay for this. It needs the CASH, and a little test PAS for Paseo's storage deposit."
+              ? `${SHORT} The app said: ${creditAnswer}. ${msg.slice(0, 120)}`
               : "It wasn't sent: " + msg.slice(0, 140);
           done(() => reject(new ChainError(words, "Submit", true)));
         },

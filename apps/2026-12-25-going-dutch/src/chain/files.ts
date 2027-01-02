@@ -3,8 +3,8 @@
 // fingerprint stays the same, and the two weeks start over. The chain says itself when that was.
 // The adapter is the one Fifty Across uses, with until() added.
 
-import { ChainError, detailOf, submitFailure } from "./errors.ts";
-import { insideHost, timeout } from "./host.ts";
+import { ChainError, detailOf } from "./errors.ts";
+import { allow, insideHost, timeout } from "./host.ts";
 import type { Files, Hex, Till } from "./ports.ts";
 
 type Sdk = typeof import("@parity/product-sdk-cloud-storage");
@@ -21,7 +21,6 @@ interface Shelf {
 
 export class BulletinFiles implements Files {
   private client: Promise<Client> | null = null;
-  private allowed = false;
   private signer: () => unknown;
   private own: (digest: Hex) => Promise<Uint8Array | null>;
 
@@ -41,18 +40,20 @@ export class BulletinFiles implements Files {
   }
 
   async put(bytes: Uint8Array): Promise<Hex> {
-    if (!this.signer()) throw new ChainError({ code: "no-account" });
-    const client = await this.ready();
-    if (!this.allowed) {
-      const { requestResourceAllocation } = await import("@parity/product-sdk-host");
-      const r = await timeout(requestResourceAllocation([{ tag: "BulletinAllowance", value: undefined }]), 60_000, null);
-      this.allowed = r?.ok === true && r.value[0] === "Allocated";
-      if (!this.allowed) throw new ChainError({ code: "not-allowed" });
-    }
-    const sent = await timeout(client.store(bytes).send().then((r) => ({ cid: r.cid?.toString() ?? "", why: "no content ID" }), (e: unknown) => ({ cid: "", why: detailOf(e) })), 120_000, null);
-    if (!sent) throw new ChainError({ code: "unconfirmed" }, "unknown");
-    if (!sent.cid) throw submitFailure(sent.why, false);
-    return (await sdk()).cidToPreimageKey(sent.cid).toLowerCase() as Hex;
+    if (!(await insideHost())) throw new ChainError({ code: "no-host" });
+    const key = await store(bytes, {
+      // The app signs this with the account that holds the allowance. That is not the person's account, so
+      // an upload signed by the person is turned away with "Payment", however often the app says yes.
+      upload: async (b) => {
+        const app = await (await import("@parity/product-sdk-host")).getPreimageManager();
+        if (!app) throw new ChainError({ code: "no-host" });
+        return timeout(app.submit(b), 120_000, null);
+      },
+      ask: () => allow({ tag: "BulletinAllowance", value: undefined }),
+      pause: (ms) => new Promise((r) => setTimeout(r, ms)),
+    });
+    if (!(await hasDigest(bytes, key))) throw new ChainError({ code: "photo", detail: "a different fingerprint" });
+    return key;
   }
 
   async get(digest: Hex): Promise<Uint8Array | null> {
@@ -71,6 +72,31 @@ export class BulletinFiles implements Files {
     if (!r) throw new ChainError({ code: "timeout", during: "files" });
     const [spot, keeps, head] = r;
     return spot ? { at: Math.floor(Date.now() / 1000) + (spot[0] + keeps - head) * BLOCK, stored: spot[0] } : null;
+  }
+}
+
+export interface Uploads {
+  /** The key that the app stored the bytes under, or null when it gave no answer. */
+  upload(bytes: Uint8Array): Promise<string | null>;
+  ask(): Promise<boolean>;
+  pause(ms: number): Promise<void>;
+}
+/** Stores the bytes through the app. The app finds the allowance itself, so it is asked for only when a try fails. */
+export async function store(bytes: Uint8Array, u: Uploads, tries = 4): Promise<Hex> {
+  for (let left = tries - 1; ; left--) {
+    try {
+      const key = await u.upload(bytes);
+      if (key === null) throw new ChainError({ code: "photo", detail: "no answer" }, "unknown");
+      return key.toLowerCase() as Hex;
+    } catch (e) {
+      if (e instanceof ChainError) throw e;
+      const why = detailOf(e);
+      if (/reject|cancel|denied|declin/i.test(why) && !/payment|invalid/i.test(why)) throw new ChainError({ code: "not-allowed" });
+      if (left === 0) throw new ChainError({ code: "photo", detail: why.slice(0, 160) });
+      // A fresh allowance takes some seconds to land.
+      if (left === tries - 1) await u.ask();
+      await u.pause(6000);
+    }
   }
 }
 
