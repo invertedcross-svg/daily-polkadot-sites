@@ -1,9 +1,10 @@
-// The contract, the live signals and their clock in memory, for tests and the demo. A product writes
+// The contract and its clock in memory, for tests and the demo. A product writes
 // its contract's rules once as a `Rules` object, and prepare(), send() and read() behave as Paseo
 // would: a call that would revert fails in prepare() with the same error name, and changes nothing.
 
+import { sha256 } from "viem";
 import { ChainError } from "./errors.ts";
-import type { Call, Contract, ContractEvent, Landed, Live, Prepared, SignalFrom, Step } from "./ports.ts";
+import type { Call, Contract, ContractEvent, Files, Hex, Landed, Prepared, Step } from "./ports.ts";
 
 /** What a rule can see and do while it runs. */
 export interface Ctx {
@@ -119,23 +120,9 @@ export class FakeContract<S> implements Contract {
   }
 }
 
-/** Live signals in memory. Phones that share one hear each other. */
-export class FakeLive<S> implements Live<S> {
-  /** False acts as if the statement store cannot be reached. */
-  works = true;
-  /** Whose signals publish() sends. */
-  from: SignalFrom = { who: "guest", at: 0 };
-  private rooms = new Map<string, Set<(s: S, from: SignalFrom) => void>>();
-
-  live() { return this.works; }
-  async publish(room: string, signal: S): Promise<boolean> {
-    if (!this.works) return false;
-    for (const f of [...(this.rooms.get(room) ?? [])]) f(structuredClone(signal), { ...this.from });
-    return true;
-  }
-  subscribe(room: string, on: (s: S, from: SignalFrom) => void): () => void {
-    const set = this.rooms.get(room) ?? new Set();
-    this.rooms.set(room, set.add(on));
-    return () => { set.delete(on); };
-  }
+/** Files in memory, named by their real fingerprint. */
+export class FakeFiles implements Files {
+  private kept = new Map<Hex, Uint8Array>();
+  async put(bytes: Uint8Array): Promise<Hex> { const id = sha256(bytes); this.kept.set(id, bytes.slice()); return id; }
+  async get(digest: Hex): Promise<Uint8Array | null> { return this.kept.get(digest)?.slice() ?? null; }
 }

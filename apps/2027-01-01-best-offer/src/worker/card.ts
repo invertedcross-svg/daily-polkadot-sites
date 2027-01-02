@@ -61,7 +61,7 @@ export function drawCards(press: (room: string, optionId: string) => Promise<voi
   return (request) => ({
     subscribe(observer) {
       const card = decodeCard(request.payload);
-      if (!card) { observer.error?.(new Error("unreadable card")); return { unsubscribe: () => undefined }; }
+      if (!card) { observer.error?.(new Error("unreadable")); return { unsubscribe: () => undefined }; }
       const draw = () => observer.next?.(cardTree(card, pressed.get(request.messageId) ?? null));
       const stop = request.subscribeActions((id) => {
         if (pressed.get(request.messageId) || !card.options.some((o) => o.id === id)) return;

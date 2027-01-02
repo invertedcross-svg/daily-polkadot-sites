@@ -1,40 +1,142 @@
-// EXAMPLE, rewrite it: the chat's sample. It plays the scenario through the real bot on the fake
-// chain and writes the conversation, so you, the fresh reader and the reviewers can read the chat
-// before anyone holds a phone. Keep the frame; replace what is said in `play` with your scenario's
-// lines, in its order and with its names. Nothing here may be typed-in product text: every line the
-// product says comes out of the bot.
+// The chat's sample: the week in PRODUCT.md through the real bot on the fake chain, on several phones,
+// so the fresh reader and the reviewers can read the chat before anyone holds a phone. Every line the
+// product says comes out of the bot, and every button is pressed by its own words.
 // Run: npm run chat-sample -- <file>     (the checks write .quality/chat-transcript.md)
-import { putCall, rules } from "../chain/example.ts";
-import { FakeContract } from "../chain/fake.ts";
-import { localStore } from "../chain/host.ts";
-import { UNIT } from "../domain/cash.ts";
-import { Bot } from "./bot.ts";
-import { Log } from "./log.ts";
-import { HOME, script } from "./script.ts";
+import { GUITAR_OFFERS, PEOPLE, type Name } from "../demo/sample.ts";
+import { at } from "../domain/when.ts";
+import { itemLink } from "../site.ts";
+import { HOME } from "./script.ts";
+import { emptyTown, offers, phone as ring, putUp, type Town } from "./test/town.ts";
 
-const [ME, OTHER] = ["0xa1", "0xb2"];
-const ROOM = "room-1";
 const lines: string[] = [];
-const contract = new FakeContract(rules, 1000).fund(ME, 50n * UNIT).fund(OTHER, 50n * UNIT).as(ME);
-const bot = new Bot({
-  script, store: localStore(null), log: new Log(), memoryKey: "chat",
-  contract: async () => contract, canSign: () => true, registerRoom: async () => ROOM,
-  openPage: async () => { lines.push("  (the page opens)"); },
-  post: async (_room, text, options) => { lines.push(`${HOME.name}: ${text}`); if (options.length) lines.push(`  buttons: ${options.map((o) => o.title).join(" | ")}`); },
-  notify: async (text) => { lines.push(`  (notification: ${text})`); },
-});
-const say = async (who: string, text: string) => { lines.push(`${who}: ${text}`); await bot.onText(ROOM, text); };
+let c: Town;
+const capital = (who: string) => who[0]!.toUpperCase() + who.slice(1);
 
-async function play(): Promise<void> {
-  await bot.start();
-  await bot.tick();
-  await say("[Person]", "5");
-  await say("[Person]", "1");
-  contract.as(OTHER).run(putCall(3n * UNIT)).as(ME); // someone else acts, and the room hears of it
-  await bot.tick();
+async function phone(who: Name, name = capital(who)) {
+  const p = await ring(c, who, { hear: ({ text, options }) => {
+    lines.push(`${HOME.name}, to ${name}: ${text.replace(/\n/g, "\n    ")}`);
+    if (options.length) lines.push(`  buttons: ${options.map((o) => o.title).join(" | ")}`);
+  } });
+  return {
+    look: p.look,
+    say: async (text: string) => { lines.push(`${name}: ${text}`); await p.say(text); },
+    press: async (title: string) => { lines.push(`${name} presses: ${title}`); const n = p.pages.length; await p.press(title); if (p.pages.length > n) lines.push("  (the page opens)"); },
+  };
+}
+type P = Awaited<ReturnType<typeof phone>>;
+const head = (text: string) => { lines.push(`\n## ${text}\n`); };
+const day = (text: string, t: number) => { head(text); c.advance(t - c.now()); };
+const all = async (...ps: P[]) => { for (const p of ps) await p.look(); };
+
+async function guitar(): Promise<void> {
+  c = emptyTown(at(2026, 12, 28, 9));
+  putUp(c, "noor", { name: "Red guitar", floor: 150, hold: 400, opensAt: at(2027, 1, 3, 18), collectBy: at(2027, 1, 7, 18) });
+  putUp(c, "noor", { name: "Round trumpet", floor: 40, hold: 120, opensAt: at(2027, 1, 4, 9), collectBy: at(2027, 1, 7, 18) });
+  for (const o of GUITAR_OFFERS) { c.advance(o.at - c.now()); offers(c, PEOPLE[o.who], 1, 400, o.dollars, o.name); }
+  offers(c, PEOPLE.leo, 2, 120, 60, "Leo");
+  c.advance(at(2027, 1, 2, 17) - c.now());
+  head("Saturday, 5 pm: Noor’s shop, and Kim, who is new and was sent a link");
+  const noor = await phone("noor");
+  const kim = await phone("nobody", "Kim");
+  await kim.say(itemLink("lot", 1));
+  await kim.press("Make an offer");
+  await kim.say("100");
+  await kim.say("$500");
+  await kim.say("call me Kim");
+  await kim.say("240");
+  await kim.press("Yes");
+  await all(noor, kim);
+  await kim.say("when does it open?");
+  await kim.press("Change it");
+  await kim.say("290");
+  await kim.say("yes");
+  await all(noor, kim);
+  await noor.say("red guitar");
+  await noor.say("what’s the best one so far?");
+  await noor.say("trumpet");
+  await noor.press("Call it off");
+  await noor.press("No");
+  await noor.say("call it off");
+  await noor.press("Yes");
+  await noor.say("hello");
+  await noor.press("Sell something");
+  const ana = await phone("ana");
+  await ana.press("Take it back");
+  await ana.press("Yes");
+  await ana.say("thanks");
+  const tomas = await phone("tomas");
+  const ines = await phone("ines");
+  day("Sunday, 6 pm", at(2027, 1, 3, 18, 1));
+  await all(noor, tomas, kim, ines);
+  await noor.press("Pay it out");
+  await noor.press("Yes");
+  await all(noor, tomas, kim, ines);
+  await kim.say("hi");
+  day("Tuesday, 11 am: Tomas is at the counter", at(2027, 1, 5, 11));
+  await all(noor, tomas);
+  await tomas.say("where do I collect it?");
+  await tomas.press("I have it");
+  await tomas.press("Yes");
+  await all(noor, tomas);
 }
 
-await play();
+async function armchair(): Promise<void> {
+  c = emptyTown(at(2026, 12, 29, 7));
+  putUp(c, "jun", { name: "Violet armchair", floor: 60, hold: 200, opensAt: at(2027, 1, 2, 21), collectBy: at(2027, 1, 4, 12) });
+  putUp(c, "jun", { name: "Tall lamp", floor: 20, hold: 60, opensAt: at(2027, 1, 2, 21), collectBy: at(2027, 1, 4, 12) });
+  head("The same week, Jun is moving. Saturday, 9 pm: an armchair and a lamp have opened");
+  for (const [who, n] of [["ana", 130], ["ines", 95], ["tomas", 140]] as const) offers(c, PEOPLE[who], 1, 200, n, capital(who));
+  offers(c, PEOPLE.ana, 2, 60, 35, "Ana");
+  c.advance(at(2027, 1, 2, 21, 1) - c.now());
+  const jun = await phone("jun"), tomas = await phone("tomas"), ana = await phone("ana");
+  await jun.press("Violet armchair");
+  await jun.press("Pay it out");
+  await jun.press("Yes");
+  await all(jun, tomas, ana);
+  await ana.say("lamp");
+  await ana.press("My things");
+  await ana.press("Pay it out");
+  await ana.press("Yes");
+  await all(jun);
+  day("Sunday, 9:30 pm", at(2027, 1, 3, 21, 30));
+  await all(jun, tomas, ana);
+  day("Monday, 1 pm: nobody came for the armchair, and Jun was out when Ana came for the lamp", at(2027, 1, 4, 13));
+  await all(jun, tomas, ana);
+  await ana.press("I never got it");
+  await ana.press("Yes");
+  await jun.say("armchair");
+  await jun.press("Nobody came");
+  await jun.press("Yes");
+  await all(jun, tomas, ana);
+  day("Wednesday, 2 pm: no answer from Tomas", at(2027, 1, 6, 14));
+  await all(jun, tomas);
+  await jun.press("Finish it");
+  await jun.press("Yes");
+  await all(jun, tomas);
+}
+
+async function auction(): Promise<void> {
+  c = emptyTown(at(2026, 12, 29, 7));
+  putUp(c, "school", { name: "Paris chair", floor: 50, hold: 150, opensAt: at(2027, 1, 1, 18), collectBy: at(2027, 1, 4, 18) });
+  const crowd = Object.values(PEOPLE).filter((p) => p !== PEOPLE.school);
+  crowd.forEach((p, i) => offers(c, p, 1, 150, 60 + i * 5, `Guest ${i + 1}`, i === 2));
+  c.advance(at(2027, 1, 1, 18, 1) - c.now());
+  head(`A school’s auction: ${crowd.length} offers, and one that was spoiled by its maker, Tomas`);
+  const school = await phone("school"), tomas = await phone("tomas");
+  await school.press("Write down amounts");
+  await school.press("Yes");
+  day("Saturday, 7 am", at(2027, 1, 2, 7));
+  await all(school, tomas);
+  await school.press("Pay it out");
+  await school.press("Yes");
+  await school.press("Pay the rest");
+  await school.press("Yes");
+  await all(school, tomas);
+}
+
+await guitar();
+await armchair();
+await auction();
 const text = `# The chat, played on the sample\n\nNot a capture from the Polkadot app: this is the product's own worker code on the fake chain.\n\n${lines.join("\n")}\n`;
 // Node only, and the page's tsconfig has no Node types: hence the two small declarations.
 declare const process: { argv: string[]; stdout: { write(s: string): void } };

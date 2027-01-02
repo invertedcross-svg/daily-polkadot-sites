@@ -16,6 +16,12 @@ export interface Happening {
   catchUp: boolean;
   /** Also a notification. Only for something the person asked to hear about. */
   notify?: string;
+  /** What to do about this one, in place of the room's options. None: the options shown before it still stand. */
+  options?: Option[];
+  /** Only remember it: the person did this themselves. */
+  silent?: boolean;
+  /** Not worth saying once the event of this key has been told. */
+  unless?: string;
 }
 
 /** One room as it should be now. */
@@ -25,16 +31,21 @@ export interface RoomView {
   name: string;
   events: Happening[];
   options: Option[];
+  /** The first message ever in this room. It covers everything in `events` at that moment. */
+  opening?: { text: string; options: Option[] };
+  /** The script's act() checks by itself that an option still applies, and may offer more than `options`. */
+  checks?: boolean;
 }
 
 export type Reply =
-  | { say: string }
+  /** `options` in place of the room's. `page`: also open the page there. */
+  | { say: string; options?: Option[]; page?: string }
   /**
    * A contract call. With `review`, the bot posts it with a yes and a no, and sends after the yes:
    * always give one when money moves or something is given up. Without, the call only records what
    * the person just said (a vote, a log line), so their message is itself the yes.
    */
-  | { call: Call; review?: string; done: string; /** The event that `done` already tells. */ tells?: string };
+  | { call: Call; review?: string; done: string; /** The event that `done` already tells. */ tells?: string; /** What to offer after `done`, in place of the room's options. */ then?: Option[]; /** What to say in place of `done`, read back once it has landed. Null when it can't be read yet. */ after?(): Promise<{ text: string; options: Option[] } | null> };
 
 export interface Script {
   /** The rooms this person should have, from the contract as it is now. */
@@ -70,7 +81,7 @@ export interface Deps {
   contract(): Promise<Contract>;
   /** False when no approval can be asked for from here. Then the page opens instead. */
   canSign(): boolean;
-  openPage(): Promise<unknown>;
+  openPage(url?: string): Promise<unknown>;
   registerRoom(source: string, name: string): Promise<string>;
   /** Sends a message with its options, as text or as a card. */
   post(roomId: string, text: string, options: readonly Option[]): Promise<void>;
@@ -168,12 +179,21 @@ export class Bot {
     if (this.busy.has(roomId) || now - (this.waiting.get(roomId)?.at ?? -QUESTION) < QUESTION) return;
     this.waiting.delete(roomId);
     const late = !this.looked.has(view.source);
+    const hello = `${view.source} hello`;
+    if (view.opening && !(hello in this.memory.posted)) {
+      await this.post(roomId, view.opening.text, view.opening.options);
+      for (const k of [hello, ...view.events.map((e) => `${view.source} ${e.key}`)]) this.memory.posted[k] = now;
+    }
     for (const e of view.events) {
       const key = `${view.source} ${e.key}`;
-      if (key in this.memory.posted) continue;
+      if (key in this.memory.posted || (e.unless !== undefined && `${view.source} ${e.unless}` in this.memory.posted)) continue;
       this.memory.posted[key] = now;
-      if ((first || late) && !e.catchUp) continue; // marked as said, so a late start does not replay the past
-      try { await this.post(roomId, e.text, view.options); } catch (err) { delete this.memory.posted[key]; throw err; }
+      if (e.silent || ((first || late) && !e.catchUp)) continue; // marked as said, so a late start does not replay the past
+      const before = this.memory.offers[roomId];
+      try {
+        await this.post(roomId, e.text, e.options ?? view.options);
+        if (e.options?.length === 0 && before) this.memory.offers[roomId] = before;
+      } catch (err) { delete this.memory.posted[key]; throw err; }
       // Never on a late look: the moment has passed, and the permission prompt would cover the page.
       if (e.notify && !first && !late) void this.d.notify(e.notify).catch((err: unknown) => this.d.log.note("notify", err));
     }
@@ -209,10 +229,14 @@ export class Bot {
       if (!room) return await this.post(roomId, script.words.expired, []);
       if (option?.id === NO) return await this.post(roomId, script.words.dropped, room.options);
       if (option?.id === YES) return asked ? await this.run(contract, me, roomId, room, asked) : await this.post(roomId, script.words.expired, room.options);
-      const current = option && room.options.find((o) => o.id === option.id);
+      const current = option && (room.checks ? option : room.options.find((o) => o.id === option.id));
       if (option && !current) return await this.post(roomId, script.words.expired, room.options);
       const reply = current ? await script.act(contract, me, room, current) : await script.read(contract, me, room, text);
-      if ("say" in reply) return await this.post(roomId, reply.say, room.options);
+      if ("say" in reply) {
+        await this.post(roomId, reply.say, reply.options ?? room.options);
+        if (reply.page) await this.d.openPage(reply.page);
+        return;
+      }
       if (!this.d.canSign()) {
         await this.post(roomId, script.words.noAccount, room.options);
         await this.d.openPage();
@@ -231,12 +255,15 @@ export class Bot {
     }
   }
 
-  private async run(contract: Contract, me: string, roomId: string, room: RoomView, w: Pick<Waiting, "call" | "done" | "tells">): Promise<void> {
+  private async run(contract: Contract, me: string, roomId: string, room: RoomView, w: Pick<Waiting, "call" | "done" | "tells" | "then" | "after">): Promise<void> {
     const prepared = await contract.prepare(w.call); // again, because state may have moved since the question
     await this.post(roomId, this.d.script.words.sending, []);
     await contract.send(prepared);
-    if (w.tells) this.memory.posted[`${room.source} ${w.tells}`] = contract.now();
+    const told = w.after ? await w.after().catch(() => null) : null;
+    if (w.tells && (told || !w.after)) this.memory.posted[`${room.source} ${w.tells}`] = contract.now();
     // The call has landed: from here on, trouble with a read must not read as a failed call.
+    if (told) return this.post(roomId, told.text, told.options);
+    if (w.then) return this.post(roomId, w.done, w.then);
     const fresh = await this.d.script.look(contract, me).then((v) => v.find((x) => x.source === room.source) ?? room, () => room);
     await this.post(roomId, w.done, fresh.options);
   }
