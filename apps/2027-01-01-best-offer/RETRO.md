@@ -13,7 +13,7 @@
 - First screen: 3 rounds, 24, 25, 26. Lowest: typography 3, in round 1.
 - Design: 2 rounds. Lowest: finish 3, then 4.
 - Product: 3 rounds. Lowest: better 3, 3, then 4.
-- Art directors, outside the recipe: three on the drawings, then ARTROUNDS on the real page. Lowest: finish 2, then 3.
+- Art directors, outside the recipe: three on the drawings, then six on the real page. The last said ready. Lowest: finish 2, then 3 to the end.
 
 ## Deal
 Direction 1 of 3, no veto: A32, B20, archive, white, narrow, E4, instant. The museum photos and the slab carried it. Missing from the entries: what a photo that can't be cut out should look like. It became a block in the grid.

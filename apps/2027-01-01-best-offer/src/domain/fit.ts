@@ -51,7 +51,7 @@ export function onPhone(name: string, measure: Measure, o: Outline, bars: { top:
   const M = 15, right = 376;
   const w = !cut ? 212 : o.ratio <= 0.5 ? 286 : o.ratio >= 0.7 ? 334 : 286 + (o.ratio - 0.5) * 240;
   let h = Math.min(690, w / o.ratio);
-  const x = !cut ? 178 : o.ratio <= 0.45 ? 165 : o.ratio < 0.7 ? 206 : 166;
+  const x = !cut ? 178 : o.ratio <= 0.45 ? 180 : o.ratio < 0.7 ? 206 : 166;
   // A tall thing starts at the top edge; a low one stands at the foot of the bars.
   let y = h > 424 ? 198 - (h - 424) * 0.714 : bars.bottom - 5 - h;
   // A photo that keeps its background is a block in the grid, as tall as the bars.
