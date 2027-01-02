@@ -20,11 +20,17 @@ pragma solidity ^0.8.28;
 //   payBack    anyone. Sends the next sums back when there were too many for one call.
 //   gotIt      the buyer. Pays the seller the price.
 //   noShow     the seller, once the collecting day has passed. Says the buyer never came.
-//   object     the buyer, once the collecting day has passed. Says it was never handed over, and the
-//              price comes back.
-//   finish     anyone. Two days after noShow with no word from the buyer, a tenth of the sum (never
-//              more than the price) is the seller's and the rest goes back. Two days after the
-//              collecting day with no word from anyone, all of it goes back.
+//   coming     the buyer, before the collecting day has passed. Says when they will be there.
+//   drop       the buyer, at any time. Gives it up: a tenth of the sum (never more than the price) is
+//              the seller's and the rest comes back at once.
+//   object     the buyer, within two days of noShow. Says it was never handed over. Nobody can know who
+//              is right, so neither gains: the tenth is lost to both, and the rest comes back.
+//   finish     anyone. Two days after noShow with no word from the buyer, the tenth is the seller's and
+//              the rest goes back. Two days after the collecting day with no word from anyone, all of
+//              it goes back.
+//   askNext    the seller, when a sale fell through. Asks whoever came next, at their own price. They
+//              have two days. Nobody asked is bound to anything, and the seller can go on down the list.
+//   stepIn     whoever was asked. Puts in the price, and has three days to collect.
 //   withdraw   anyone, their own money, if a payment to them could not be delivered.
 // There is no owner. Nobody can stop it, change it, or take from it any other way.
 
@@ -43,7 +49,8 @@ contract BestOffer {
         Missed,
         Done,
         Unsold,
-        CalledOff
+        CalledOff,
+        Asked
     }
 
     enum Mark {
@@ -67,6 +74,9 @@ contract BestOffer {
         uint64 listedAt;
         /// When the seller said that the buyer never came.
         uint64 missedAt;
+        /// When the next best was asked, and when the buyer says they will be there.
+        uint64 askedAt;
+        uint64 comesAt;
         /// How many offers have opened, and how many have been paid back.
         uint32 shown;
         uint32 paidTo;
@@ -97,12 +107,16 @@ contract BestOffer {
     uint64 public constant WAIT = 12 hours;
     /// How long the other side has to answer at pickup.
     uint64 public constant ANSWER = 2 days;
+    /// How long someone who steps in has to collect.
+    uint64 public constant STEPPED = 3 days;
 
     /// Passed in, so tests can use a mock token. On Paseo: 0x02faf21d00000000000000000000000001200000.
     ICash public immutable cash;
     uint256 public count;
     /// Payments that could not be delivered, waiting for their owner.
     mapping(address => uint256) public owed;
+    /// Tenths that two people disagreed about. They stay here for good.
+    uint256 public lost;
     mapping(uint256 => Lot) private lots;
     mapping(uint256 => Offer[]) private offers;
     /// Where a person's offer is, counted from 1. 0 when they have none.
@@ -119,6 +133,8 @@ contract BestOffer {
     event Sold(uint256 indexed id, address indexed buyer, uint256 price);
     event Unsold(uint256 indexed id);
     event Missed(uint256 indexed id);
+    event Coming(uint256 indexed id, uint64 at);
+    event Asked(uint256 indexed id, address indexed who, uint256 price);
     /// `toSeller` of the price went to the seller, the rest back to the buyer.
     event Finished(uint256 indexed id, uint256 toSeller, uint256 toBuyer);
     event Withdrawn(address indexed who, uint256 amount);
@@ -139,6 +155,7 @@ contract BestOffer {
     error AlreadyOver();
     error NothingOwed();
     error NoCash();
+    error StillPaying();
 
     constructor(ICash cash_) {
         cash = cash_;
@@ -268,9 +285,65 @@ contract BestOffer {
     function object(uint256 id) external {
         Lot storage l = _waiting(id);
         if (msg.sender != l.buyer) revert NotYours();
-        if (block.timestamp < l.collectBy) revert TooEarly(l.collectBy);
-        if (l.state == State.Missed && block.timestamp >= l.missedAt + ANSWER) revert TooLate();
-        _finish(id, l, 0);
+        if (l.state != State.Missed) revert TooEarly(l.collectBy);
+        if (block.timestamp >= l.missedAt + ANSWER) revert TooLate();
+        uint128 tenth = _tenth(l);
+        lost += tenth;
+        _end(id, l, 0, l.price - tenth);
+    }
+
+    function coming(uint256 id, uint64 at) external {
+        Lot storage l = _waiting(id);
+        if (msg.sender != l.buyer) revert NotYours();
+        if (l.state != State.Sold || block.timestamp >= l.collectBy) revert TooLate();
+        if (at < block.timestamp || at > l.collectBy) revert BadTime();
+        l.comesAt = at;
+        emit Coming(id, at);
+    }
+
+    function drop(uint256 id) external {
+        Lot storage l = lots[id];
+        if (l.state == State.Asked) {
+            // Saying no to the seller's question costs nothing.
+            if (msg.sender != l.buyer) revert NotYours();
+            _end(id, l, 0, 0);
+            return;
+        }
+        _waiting(id);
+        if (msg.sender != l.buyer) revert NotYours();
+        _finish(id, l, _tenth(l));
+    }
+
+    function askNext(uint256 id) external {
+        Lot storage l = lots[id];
+        if (l.state == State.None) revert NoLot();
+        if (msg.sender != l.seller) revert NotYours();
+        bool quiet = l.state == State.Asked && block.timestamp >= l.askedAt + ANSWER;
+        if (!quiet && (l.state != State.Done || l.paid == l.price)) revert AlreadyOver();
+        // Who is best decides what goes back to whom, so everyone has theirs before that changes.
+        if (l.paidTo < offers[id].length) revert StillPaying();
+        uint256 next = _after(id, l.best);
+        if (next == 0) revert NothingLeft();
+        Offer storage o = offers[id][next - 1];
+        l.best = uint32(next);
+        l.buyer = o.who;
+        l.price = o.amount;
+        l.state = State.Asked;
+        l.askedAt = uint64(block.timestamp);
+        (l.paid, l.missedAt, l.comesAt) = (0, 0, 0);
+        emit Asked(id, o.who, o.amount);
+    }
+
+    function stepIn(uint256 id) external {
+        Lot storage l = lots[id];
+        if (l.state == State.None) revert NoLot();
+        if (l.state != State.Asked) revert AlreadyOver();
+        if (msg.sender != l.buyer) revert NotYours();
+        if (block.timestamp >= l.askedAt + ANSWER) revert TooLate();
+        l.state = State.Sold;
+        l.collectBy = uint64(block.timestamp) + STEPPED;
+        emit Sold(id, msg.sender, l.price);
+        _pull(l.price);
     }
 
     function finish(uint256 id) external {
@@ -278,8 +351,7 @@ contract BestOffer {
         bool missed = l.state == State.Missed;
         uint256 due = (missed ? l.missedAt : l.collectBy) + ANSWER;
         if (block.timestamp < due) revert TooEarly(due);
-        uint128 tenth = l.hold / 10;
-        _finish(id, l, missed ? (tenth < l.price ? tenth : l.price) : 0);
+        _finish(id, l, missed ? _tenth(l) : 0);
     }
 
     function withdraw() external {
@@ -346,12 +418,31 @@ contract BestOffer {
         o.amount = amount;
         l.shown++;
         emit Opened(id, o.who, amount);
-        if (l.best != 0) {
-            Offer storage b = offers[id][l.best - 1];
-            // The same sum twice: whoever came first.
-            if (amount < b.amount || (amount == b.amount && (o.at > b.at || (o.at == b.at && place > l.best)))) return;
-        }
+        if (l.best != 0 && _under(offers[id], place, l.best)) return;
         l.best = uint32(place);
+    }
+
+    /// Whether the offer at `a` stands below the one at `b`. The same sum twice: whoever came first.
+    function _under(Offer[] storage all, uint256 a, uint256 b) private view returns (bool) {
+        Offer storage x = all[a - 1];
+        Offer storage y = all[b - 1];
+        if (x.amount != y.amount) return x.amount < y.amount;
+        return x.at != y.at ? x.at > y.at : a > b;
+    }
+
+    /// The best open offer that stands below the one at `than`, or 0.
+    function _after(uint256 id, uint256 than) private view returns (uint256 next) {
+        Offer[] storage all = offers[id];
+        for (uint256 i = 1; i <= all.length; i++) {
+            if (all[i - 1].mark != Mark.Open || i == than || !_under(all, i, than)) continue;
+            if (next == 0 || _under(all, next, i)) next = i;
+        }
+    }
+
+    /// What backing out costs: a tenth of the sum, never more than the price.
+    function _tenth(Lot storage l) private view returns (uint128) {
+        uint128 tenth = l.hold / 10;
+        return tenth < l.price ? tenth : l.price;
     }
 
     /// The outcome is written before any CASH moves.
@@ -396,9 +487,12 @@ contract BestOffer {
     }
 
     function _finish(uint256 id, Lot storage l, uint128 toSeller) private {
+        _end(id, l, toSeller, l.price - toSeller);
+    }
+
+    function _end(uint256 id, Lot storage l, uint128 toSeller, uint128 toBuyer) private {
         l.state = State.Done;
         l.paid = toSeller;
-        uint128 toBuyer = l.price - toSeller;
         emit Finished(id, toSeller, toBuyer);
         _give(l.seller, toSeller);
         _give(l.buyer, toBuyer);

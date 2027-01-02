@@ -79,8 +79,8 @@ contract Thief {
         place.takeBack(id);
     }
 
-    function object() external {
-        place.object(id);
+    function drop() external {
+        place.drop(id);
     }
 
     function withdraw() external {
@@ -93,6 +93,8 @@ contract Thief {
         try place.payBack(id) { again++; } catch {}
         try place.settle(id) { again++; } catch {}
         try place.object(id) { again++; } catch {}
+        // The first payment can come while the sale is still on: giving it up then is their right.
+        if (calls > 1) try place.drop(id) { again++; } catch {}
         try place.finish(id) { again++; } catch {}
         try place.withdraw() { again++; } catch {}
     }
@@ -1016,20 +1018,22 @@ contract BestOfferTest is Shop {
         _holds(0);
     }
 
-    /// Attack: a seller who keeps the thing and says the buyer never came. The buyer's word undoes it.
-    function test_noShowThenObject() public {
+    /// Attack: a seller who keeps the thing and says the buyer never came, or a buyer who never came
+    /// and says it was never handed over. Neither gains by it.
+    function test_whenTheyDisagreeNeitherGains() public {
         uint256 id = _sold();
         vm.warp(COLLECT + 1 hours);
         vm.prank(sal);
         place.noShow(id);
         vm.warp(COLLECT + 1 hours + ANSWER - 1);
         _expectEvent();
-        emit BestOffer.Finished(id, 0, 70 * D);
+        emit BestOffer.Finished(id, 0, 60 * D);
         vm.prank(ben);
         place.object(id);
-        _has(ben, 1000);
+        _has(ben, 990);
         _has(sal, 1000);
-        _holds(0);
+        _holds(10);
+        assertEq(place.lost(), 10 * D);
     }
 
     function test_noShowThenTheyCameAfterAll() public {
@@ -1043,19 +1047,191 @@ contract BestOfferTest is Shop {
         _holds(0);
     }
 
-    function test_objectAlone() public {
+    /// Attack: a buyer who never came, and says so first so that it costs nothing.
+    function test_noObjectingBeforeTheSellerSpeaks() public {
         uint256 id = _sold();
-        vm.warp(COLLECT - 1);
+        vm.warp(COLLECT + 1);
         vm.expectRevert(abi.encodeWithSelector(BestOffer.TooEarly.selector, uint256(COLLECT)));
         vm.prank(ben);
         place.object(id);
-        vm.warp(COLLECT);
+        _is(id, BestOffer.State.Sold);
+    }
+
+    // ------------------------------------------------------------ giving it up, and who comes next
+
+    function test_dropPaysTheSellerATenthAtOnce() public {
+        uint256 id = _sold();
+        vm.expectRevert(BestOffer.NotYours.selector);
+        vm.prank(sal);
+        place.drop(id);
+        _expectEvent();
+        emit BestOffer.Finished(id, 10 * D, 60 * D);
         vm.prank(ben);
-        place.object(id);
+        place.drop(id);
         _is(id, BestOffer.State.Done);
-        _has(ben, 1000);
-        _has(sal, 1000);
+        _has(sal, 1010);
+        _has(ben, 990);
         _holds(0);
+        vm.expectRevert(BestOffer.AlreadyOver.selector);
+        vm.prank(ben);
+        place.drop(id);
+    }
+
+    function test_dropAfterANoShowCostsTheSame() public {
+        uint256 id = _sold();
+        vm.warp(COLLECT);
+        vm.prank(sal);
+        place.noShow(id);
+        vm.prank(ben);
+        place.drop(id);
+        _has(sal, 1010);
+        _has(ben, 990);
+        _holds(0);
+    }
+
+    function test_theBuyerSaysWhenTheyCome() public {
+        uint256 id = _sold();
+        vm.expectRevert(BestOffer.NotYours.selector);
+        vm.prank(sal);
+        place.coming(id, COLLECT - 1 hours);
+        vm.expectRevert(BestOffer.BadTime.selector);
+        vm.prank(ben);
+        place.coming(id, COLLECT + 1);
+        vm.expectRevert(BestOffer.BadTime.selector);
+        vm.prank(ben);
+        place.coming(id, uint64(block.timestamp) - 1);
+        _expectEvent();
+        emit BestOffer.Coming(id, COLLECT - 1 hours);
+        vm.prank(ben);
+        place.coming(id, COLLECT - 1 hours);
+        assertEq(place.lot(id).comesAt, COLLECT - 1 hours);
+        vm.warp(COLLECT);
+        vm.expectRevert(BestOffer.TooLate.selector);
+        vm.prank(ben);
+        place.coming(id, COLLECT);
+    }
+
+    /// Ann 30, Cat 50, Dee 50 a second later, and Ben who wins with 70 and gives it up.
+    function _fell() internal returns (uint256 id) {
+        id = _list();
+        _offer(id, ann, 30 * D);
+        _offer(id, cat, 50 * D);
+        vm.warp(START + 1);
+        _offer(id, dee, 50 * D);
+        _offer(id, ben, 70 * D);
+        vm.warp(OPENS);
+        _open(id, _who(ann, ben, cat, dee));
+        vm.prank(ben);
+        place.drop(id);
+    }
+
+    function test_theNextBestIsAskedInTurn() public {
+        uint256 id = _fell();
+        vm.expectRevert(BestOffer.NotYours.selector);
+        vm.prank(stranger);
+        place.askNext(id);
+        _expectEvent();
+        emit BestOffer.Asked(id, cat, 50 * D);
+        vm.prank(sal);
+        place.askNext(id);
+        _is(id, BestOffer.State.Asked);
+        _holds(0);
+        // Cat says no, which costs nothing. Dee offered the same a second later.
+        vm.prank(cat);
+        place.drop(id);
+        _has(cat, 1000);
+        vm.prank(sal);
+        place.askNext(id);
+        assertEq(place.lot(id).buyer, dee);
+        // Dee says nothing for two days, and then it is too late.
+        vm.expectRevert(BestOffer.AlreadyOver.selector);
+        vm.prank(sal);
+        place.askNext(id);
+        vm.warp(OPENS + ANSWER);
+        vm.expectRevert(BestOffer.TooLate.selector);
+        vm.prank(dee);
+        place.stepIn(id);
+        vm.prank(sal);
+        place.askNext(id);
+        assertEq(place.lot(id).buyer, ann);
+        vm.prank(ann);
+        place.stepIn(id);
+        _is(id, BestOffer.State.Sold);
+        assertEq(place.lot(id).collectBy, OPENS + ANSWER + 3 days);
+        _has(ann, 970);
+        _holds(30);
+        vm.prank(ann);
+        place.gotIt(id);
+        _has(sal, 1040);
+        _holds(0);
+        vm.expectRevert(BestOffer.AlreadyOver.selector);
+        vm.prank(sal);
+        place.askNext(id);
+    }
+
+    function test_nobodyLeftToAsk() public {
+        uint256 id = _list();
+        _offer(id, ben, 70 * D);
+        vm.warp(OPENS);
+        _open(id, _who(ben));
+        vm.prank(ben);
+        place.drop(id);
+        vm.expectRevert(BestOffer.NothingLeft.selector);
+        vm.prank(sal);
+        place.askNext(id);
+    }
+
+    /// Attack: stepping in for someone else, twice, or before being asked.
+    function test_onlyWhoeverWasAskedStepsIn() public {
+        uint256 id = _fell();
+        vm.expectRevert(BestOffer.AlreadyOver.selector);
+        vm.prank(cat);
+        place.stepIn(id);
+        vm.prank(sal);
+        place.askNext(id);
+        vm.expectRevert(BestOffer.NotYours.selector);
+        vm.prank(dee);
+        place.stepIn(id);
+        vm.prank(cat);
+        place.stepIn(id);
+        vm.expectRevert(BestOffer.AlreadyOver.selector);
+        vm.prank(cat);
+        place.stepIn(id);
+        // Whoever steps in and backs out pays the same as anyone.
+        vm.prank(cat);
+        place.drop(id);
+        _has(cat, 990);
+        _has(sal, 1020);
+        _holds(0);
+    }
+
+    /// Attack: changing who is best while sums are still on their way back.
+    function test_everyoneIsPaidBackBeforeTheNextIsAsked() public {
+        uint256 id = _list();
+        address[] memory who = _crowd(id, 12);
+        vm.warp(OPENS);
+        _open(id, who);
+        address buyer = place.lot(id).buyer;
+        vm.prank(buyer);
+        place.drop(id);
+        vm.expectRevert(BestOffer.StillPaying.selector);
+        vm.prank(sal);
+        place.askNext(id);
+        place.payBack(id);
+        vm.prank(sal);
+        place.askNext(id);
+        _is(id, BestOffer.State.Asked);
+    }
+
+    function test_noAskingWhileItIsGoing() public {
+        uint256 id = _sold();
+        vm.expectRevert(BestOffer.AlreadyOver.selector);
+        vm.prank(sal);
+        place.askNext(id);
+        vm.expectRevert(BestOffer.NoLot.selector);
+        place.askNext(9);
+        vm.expectRevert(BestOffer.NoLot.selector);
+        place.stepIn(9);
     }
 
     /// Attack: a seller who sells something that doesn't exist and waits. Silence pays them nothing.
@@ -1125,10 +1301,10 @@ contract BestOfferTest is Shop {
         vm.warp(COLLECT + 2 * ANSWER - 2);
         vm.prank(ben);
         place.object(id);
-        _has(ben, 1000);
+        _has(ben, 990);
         _has(cat, 990);
         _has(sal, 1010);
-        _holds(0);
+        _holds(10);
     }
 
     // ------------------------------------------------ paying out
@@ -1237,10 +1413,10 @@ contract BestOfferTest is Shop {
         _open(id, _who(address(thief)));
         assertEq(thief.calls(), 1); // the 30 over the price
         vm.warp(COLLECT);
-        thief.object();
+        thief.drop();
         assertEq(thief.calls(), 2);
         assertEq(thief.again(), 0);
-        _has(address(thief), 100);
+        _has(address(thief), 90);
         _holds(100);
     }
 
@@ -1357,7 +1533,8 @@ contract BestOfferMoneyTest is Shop {
     uint256 constant RICH = 10_000;
     uint256 time;
     /// What the seller got of the price of each sale.
-    mapping(uint256 => uint256) paidSeller;
+    mapping(uint256 => mapping(address => uint256)) out; // what backing out or buying cost each person
+    mapping(uint256 => bool) asked;
 
     function setUp() public {
         _begin();
@@ -1401,19 +1578,25 @@ contract BestOfferMoneyTest is Shop {
 
     function _gotIt(uint256 id) internal {
         BestOffer.Lot memory l = place.lot(id);
-        if (_try(l.buyer, abi.encodeCall(BestOffer.gotIt, (id)))) paidSeller[id] = l.price;
+        if (_try(l.buyer, abi.encodeCall(BestOffer.gotIt, (id)))) out[id][l.buyer] += l.price;
     }
 
     function _finish(uint256 id) internal {
         BestOffer.Lot memory l = place.lot(id);
         uint256 tenth = l.hold / 10 < l.price ? l.hold / 10 : l.price;
-        if (_try(stranger, abi.encodeCall(BestOffer.finish, (id))) && l.state == BestOffer.State.Missed) paidSeller[id] = tenth;
+        if (_try(stranger, abi.encodeCall(BestOffer.finish, (id))) && l.state == BestOffer.State.Missed) out[id][l.buyer] += tenth;
+    }
+
+    function _backOut(uint256 id, bool objects) internal {
+        BestOffer.Lot memory l = place.lot(id);
+        uint256 tenth = l.hold / 10 < l.price ? l.hold / 10 : l.price;
+        if (_try(l.buyer, objects ? abi.encodeCall(BestOffer.object, (id)) : abi.encodeCall(BestOffer.drop, (id))) && l.state != BestOffer.State.Asked) out[id][l.buyer] += tenth;
     }
 
     function _step(uint256 r) internal {
         uint256 id = 1 + (r >> 16) % 2;
         address who = _someone(r);
-        uint256 what = r % 16;
+        uint256 what = r % 20;
         if (what < 3) _bid(id, who, r);
         else if (what == 3) _try(who, abi.encodeCall(BestOffer.takeBack, (id)));
         else if (what < 6) _later(time + (r >> 32) % 36 hours);
@@ -1421,9 +1604,14 @@ contract BestOfferMoneyTest is Shop {
         else if (what == 9) _try(who, abi.encodeCall(BestOffer.settle, (id)));
         else if (what == 10) _try(who, abi.encodeCall(BestOffer.payBack, (id)));
         else if (what == 11) _gotIt(id);
-        else if (what == 12) _try((r >> 40) % 2 == 0 ? sal : place.lot(id).buyer, (r >> 40) % 2 == 0 ? abi.encodeCall(BestOffer.noShow, (id)) : abi.encodeCall(BestOffer.object, (id)));
+        else if (what == 12) _try(sal, abi.encodeCall(BestOffer.noShow, (id)));
         else if (what == 13) _finish(id);
         else if (what == 14) cash.block_(who, (r >> 40) % 2 == 0);
+        else if (what == 15) _backOut(id, (r >> 40) % 2 == 0);
+        else if (what == 16) _try(place.lot(id).buyer, abi.encodeCall(BestOffer.coming, (id, uint64(time))));
+        else if (what == 17) {
+            if (_try(sal, abi.encodeCall(BestOffer.askNext, (id)))) asked[id] = true;
+        } else if (what == 18) _try(place.lot(id).buyer, abi.encodeCall(BestOffer.stepIn, (id)));
         else if ((r >> 40) % 6 == 0) _try(sal, abi.encodeCall(BestOffer.callOff, (id)));
         else _try(who, abi.encodeCall(BestOffer.withdraw, ()));
     }
@@ -1441,7 +1629,7 @@ contract BestOfferMoneyTest is Shop {
     }
 
     function _check() internal view {
-        uint256 sum = _owes(1) + _owes(2) + place.owed(sal);
+        uint256 sum = _owes(1) + _owes(2) + place.owed(sal) + place.lost();
         for (uint256 i = 0; i < PEOPLE; i++) sum += place.owed(_person(i));
         assertEq(cash.balanceOf(address(place)), sum);
     }
@@ -1483,6 +1671,7 @@ contract BestOfferMoneyTest is Shop {
             if (all[i].mark != BestOffer.Mark.Open) continue;
             if (best == 0 || all[i].amount > all[best - 1].amount || (all[i].amount == all[best - 1].amount && all[i].at < all[best - 1].at)) best = i + 1;
         }
+        if (asked[id]) return; // then whoever came next stands there
         assertEq(l.best, best);
         if (best == 0) return;
         assertEq(l.buyer, all[best - 1].who);
@@ -1495,8 +1684,7 @@ contract BestOfferMoneyTest is Shop {
         BestOffer.Lot memory l = place.lot(id);
         uint256 spot = place.placeOf(id, who);
         if (spot == 0 || l.best == 0) return 0;
-        if (spot == l.best) return paidSeller[id];
-        return _markOf(id, who) == BestOffer.Mark.Shut ? l.hold / 10 : 0;
+        return out[id][who] + (_markOf(id, who) == BestOffer.Mark.Shut ? l.hold / 10 : 0);
     }
 
     function testFuzz_itHoldsWhatItOwes(uint256 seed, uint128 hold, uint128 floor) public {
@@ -1533,7 +1721,7 @@ contract BestOfferMoneyTest is Shop {
             made += cost;
             assertEq(cash.balanceOf(who), RICH * D - cost);
         }
-        assertEq(cash.balanceOf(sal), RICH * D + made);
-        assertEq(cash.balanceOf(address(place)), 0);
+        assertEq(cash.balanceOf(sal), RICH * D + made - place.lost());
+        assertEq(cash.balanceOf(address(place)), place.lost());
     }
 }

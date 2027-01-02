@@ -1,11 +1,12 @@
 // One tiny real sale on Paseo, run by the "Deploy contract to Paseo" workflow right after deploying.
 // A contract that fails this never gets its address saved. Alice sells. Bob offers 12 units (0.000012
 // CASH) and Dave 7, each with 20 units put in. Both are opened together, Bob wins, what is over goes
-// back, he says "got it", and Alice has her 12. The contract must hold nothing afterwards.
+// back. He gives it up for a tenth, Dave is asked and steps in at 7, says when he comes, and then "got
+// it". The contract must hold nothing afterwards.
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export default async function smoke({ viem, read, send, deployer, balance, assetAt, assetBalance, fund, ensureMapped, address }) {
-  const CASH_ID = 50000413, HOLD = 20n, FLOOR = 1n, SOLD = 2, DONE = 4; // the last two are the contract's State
+  const CASH_ID = 50000413, HOLD = 20n, FLOOR = 1n, SOLD = 2, DONE = 4, ASKED = 7; // the last three are the contract's State
   const cash = assetAt(CASH_ID);
   const alice = deployer("Alice"), bob = deployer("Bob"), dave = deployer("Dave");
   const same = (a, b) => a.toLowerCase() === b.toLowerCase();
@@ -73,11 +74,27 @@ export default async function smoke({ viem, read, send, deployer, balance, asset
   check((await held()) === 12n, "the contract does not hold the price");
   console.log("  both opened: Bob's for 12, and the rest went back in the same call");
 
-  await send("gotIt", [id], bob);
-  l = await read("lot", [id]);
-  check(l.state === DONE, `expected Done (${DONE}), got state ${l.state}`);
-  await got(alice, 12n, "the seller was paid");
-  await got(bob, -12n, "the buyer paid the price");
+  await send("drop", [id], bob);
+  await got(bob, -2n, "a tenth of the sum is gone");
+  await got(alice, 2n, "the tenth is the seller's");
   check((await held()) === 0n, "the contract still holds CASH");
-  console.log("  collected: Alice has her 12 and the contract holds nothing");
+  await send("askNext", [id], alice);
+  l = await read("lot", [id]);
+  check(l.state === ASKED && same(l.buyer, dave.h160) && l.price === 7n, `the next best was not asked: state ${l.state}, price ${l.price}`);
+  await send("approve", [address, 7n], dave, 0n, cash);
+  await send("stepIn", [id], dave);
+  l = await read("lot", [id]);
+  check(l.state === SOLD && l.collectBy > opensAt, `expected Sold (${SOLD}), got state ${l.state}`);
+  await send("coming", [id, l.collectBy - 3600n], dave);
+  check((await read("lot", [id])).comesAt === l.collectBy - 3600n, "the time was not kept");
+  console.log("  Bob gave it up for 2, and Dave stepped in at 7");
+
+  await send("gotIt", [id], dave);
+  l = await read("lot", [id]);
+  check(l.state === DONE && l.paid === 7n, `expected Done (${DONE}), got state ${l.state}`);
+  await got(alice, 9n, "the seller was paid");
+  await got(bob, -2n, "nothing more from Bob");
+  await got(dave, -7n, "the buyer paid the price");
+  check((await held()) === 0n, "the contract still holds CASH");
+  console.log("  collected: Alice has 9 and the contract holds nothing");
 }
