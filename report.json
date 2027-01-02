@@ -1,0 +1,2000 @@
+[
+  {
+    "state": "start",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1451,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-adviser",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1978,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-room",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1972,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-other",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1762,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-setup",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1868,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2330,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-new",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1574,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1590,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-asked",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1592,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-ready",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1579,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-running",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1591,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-less-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2088,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-still",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1584,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-stopped",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1586,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-page",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1581,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-harbor",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1580,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-room",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1585,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-reach",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1876,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2452,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-declined",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3015,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2185,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "waiting",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1594,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "nobody-late",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1582,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-start",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1576,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "talking",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1589,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "still-talking",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1590,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "used-up",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1580,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "add-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2179,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stopped",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2774,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-running",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1587,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-in-use",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1590,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-closed",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1578,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "people",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1567,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "people-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2063,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1572,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "let-in",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1570,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1556,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1378,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-adviser",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1968,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-room",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1961,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-other",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1754,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-setup",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1857,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2331,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-new",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1572,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1582,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-asked",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1593,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-ready",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1578,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-running",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1593,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-less-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2081,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-still",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1583,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-stopped",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1588,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-page",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1578,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-harbor",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1574,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-room",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1587,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-reach",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1877,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2447,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-declined",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3004,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2183,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "waiting",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1583,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "nobody-late",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1578,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-start",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1573,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "talking",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1585,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "still-talking",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1575,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "used-up",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1576,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "add-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2179,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stopped",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2784,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-running",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1581,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-in-use",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1586,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-closed",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1573,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "people",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1567,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "people-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2061,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1564,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "let-in",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1565,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1555,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1374,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-adviser",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1962,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-room",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1962,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-other",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1791,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-setup",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1876,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2346,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-new",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1577,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1583,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-asked",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1594,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-ready",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1584,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-running",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1586,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-less-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2090,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-still",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1590,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-stopped",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1590,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-page",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1580,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-harbor",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1580,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-room",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1583,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-reach",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1889,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2450,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-declined",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3007,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2186,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "waiting",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1589,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "nobody-late",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1576,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-start",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1579,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "talking",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1583,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "still-talking",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1577,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "used-up",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1581,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "add-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2181,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stopped",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2782,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-running",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1585,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-in-use",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1591,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-closed",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1580,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "people",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1567,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "people-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2067,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1571,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "let-in",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1569,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1560,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1377,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-adviser",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1968,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-room",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1961,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-other",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1768,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-setup",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1860,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2329,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-new",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1571,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1579,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-asked",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1592,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-ready",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1578,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-running",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1588,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-less-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2075,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-still",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1577,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-stopped",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1583,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-page",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1575,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-harbor",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1578,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-room",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1585,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-reach",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1872,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2442,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-declined",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3005,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2189,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "waiting",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1587,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "nobody-late",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1571,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-start",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1577,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "talking",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1586,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "still-talking",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1581,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "used-up",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1581,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "add-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2175,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stopped",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2769,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-running",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1587,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-in-use",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1585,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-closed",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1576,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "people",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1562,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "people-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2067,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1571,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "let-in",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1566,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1558,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-adviser",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-room",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-other",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-setup",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-new",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-asked",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-ready",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-running",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-less-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-still",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-stopped",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-page",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-harbor",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-room",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-reach",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-declined",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "waiting",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "nobody-late",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-start",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "talking",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "still-talking",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "used-up",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "add-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stopped",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-running",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-in-use",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-closed",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "people",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "people-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "let-in",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-adviser",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-room",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-other",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-setup",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-new",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "desk-asked",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-ready",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-running",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-less-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-still",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "seller-stopped",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-page",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-harbor",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-room",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-reach",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-declined",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "waiting",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "nobody-late",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "caller-start",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "talking",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "still-talking",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "used-up",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "add-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "stopped",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-running",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "room-in-use",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "page-closed",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "people",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "people-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "let-in",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-broken",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  }
+]

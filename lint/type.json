@@ -1,0 +1,66 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 0,
+  "note": 1
+ },
+ "home": "start",
+ "sizes": [
+  16,
+  17,
+  34,
+  44,
+  78
+ ],
+ "families": [
+  "Inria Sans",
+  "Smooch Sans Variable"
+ ],
+ "loaded": [
+  "Smooch Sans Variable|100 900|normal",
+  "Inria Sans|400|normal",
+  "Inria Sans|700|normal"
+ ],
+ "excuses": [],
+ "skipped": [],
+ "findings": [
+  {
+   "rule": "loud-face",
+   "state": "room-sheet",
+   "where": "room-sheet",
+   "measured": "Smooch Sans Variable on 10 blocks in the first screen",
+   "limit": "3",
+   "over": 3.3333333333333335,
+   "states": [
+    "room-sheet",
+    "start-other",
+    "caller-harbor",
+    "caller-page",
+    "caller-room",
+    "start-adviser",
+    "start",
+    "start-room",
+    "seller-less-sheet",
+    "add-sheet",
+    "desk-new",
+    "page-sheet",
+    "desk",
+    "people-sheet",
+    "caller-declined",
+    "caller-sheet",
+    "page-setup",
+    "room-running",
+    "seller-running",
+    "seller-still",
+    "seller-stopped",
+    "still-talking",
+    "stopped",
+    "talking",
+    "used-up"
+   ],
+   "hits": 25,
+   "level": "note"
+  }
+ ]
+}

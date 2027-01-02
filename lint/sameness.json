@@ -1,0 +1,60 @@
+{
+ "app": "2026-12-27-by-the-minute",
+ "state": "start",
+ "fingerprint": {
+  "display": "smooch sans",
+  "displayPx": 78,
+  "body": "inria sans",
+  "ground": "#d1a9cf",
+  "groundBand": "midtone",
+  "groundLCh": [
+   0.783,
+   0.069,
+   328
+  ],
+  "accent": 265,
+  "radius": "0",
+  "mediaShare": 0.34,
+  "mediaBand": "half",
+  "skeleton": "h btn t fig t btn t field t btn",
+  "words": 43,
+  "controls": 7,
+  "sil": "(present)"
+ },
+ "nearest": [
+  {
+   "app": "2027-01-01-best-offer",
+   "shared": [
+    "corner radius 0",
+    "image share (half)"
+   ],
+   "silhouette": 0.1
+  },
+  {
+   "app": "2026-12-20-the-usual",
+   "shared": [
+    "corner radius 0",
+    "image share (half)"
+   ],
+   "silhouette": 0.07
+  },
+  {
+   "app": "2026-12-24-last-bunch",
+   "shared": [
+    "midtone ground",
+    "image share (half)"
+   ],
+   "silhouette": 0.06
+  },
+  {
+   "app": "2026-12-21-nine-left",
+   "shared": [
+    "corner radius 0",
+    "image share (half)"
+   ],
+   "silhouette": -0.42
+  }
+ ],
+ "findings": [],
+ "blocking": 0
+}

@@ -1,0 +1,596 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 0,
+  "note": 7
+ },
+ "home": "start",
+ "screens": [
+  {
+   "screen": "add-sheet (dialog)",
+   "words": 11,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "caller-declined (dialog)",
+   "words": 60,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "caller-harbor",
+   "words": 39,
+   "dataWords": 14,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "caller-page",
+   "words": 37,
+   "dataWords": 15,
+   "first": null,
+   "pages": 1.2,
+   "longBlocks": 0
+  },
+  {
+   "screen": "caller-reach",
+   "words": 29,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "caller-room",
+   "words": 35,
+   "dataWords": 16,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "caller-sheet (dialog)",
+   "words": 52,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "caller-start",
+   "words": 32,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "desk-asked",
+   "words": 33,
+   "dataWords": 6,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "desk-new",
+   "words": 47,
+   "dataWords": 6,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "desk",
+   "words": 39,
+   "dataWords": 12,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "join",
+   "words": 32,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "let-in",
+   "words": 32,
+   "dataWords": 4,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "link-broken",
+   "words": 18,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "nobody-late",
+   "words": 25,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "page-closed",
+   "words": 28,
+   "dataWords": 15,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "page-setup",
+   "words": 39,
+   "dataWords": 9,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "page-sheet (dialog)",
+   "words": 45,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 3
+  },
+  {
+   "screen": "people",
+   "words": 33,
+   "dataWords": 3,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "people-sheet (dialog)",
+   "words": 12,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "room-in-use",
+   "words": 25,
+   "dataWords": 16,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "room-running",
+   "words": 33,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "room-sheet (dialog)",
+   "words": 40,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "seller-less-sheet (dialog)",
+   "words": 26,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "seller-ready",
+   "words": 32,
+   "dataWords": 6,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "seller-running",
+   "words": 37,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "seller-still",
+   "words": 40,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "seller-stopped",
+   "words": 31,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "start-adviser",
+   "words": 30,
+   "dataWords": 3,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "start-other",
+   "words": 32,
+   "dataWords": 3,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "start",
+   "words": 30,
+   "dataWords": 3,
+   "first": 30,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "start-room",
+   "words": 30,
+   "dataWords": 3,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "still-talking",
+   "words": 30,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "stopped",
+   "words": 27,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "talking",
+   "words": 31,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "used-up",
+   "words": 29,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "waiting",
+   "words": 30,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  }
+ ],
+ "readingGrade": 0.4,
+ "interface": {
+  "chain": 14,
+  "domain": 218,
+  "ui": 581,
+  "chat": 286
+ },
+ "docs": {
+  "README.md": 304,
+  "PRODUCT.md": 1018
+ },
+ "longestStrings": [
+  {
+   "text": "{…} will read callers’ notes for {…}. The money still goes to you.",
+   "words": 11,
+   "file": "src/ui/people.ts",
+   "line": 87,
+   "area": "ui"
+  },
+  {
+   "text": "By the Minute: still talking? The clock is about to pause.",
+   "words": 11,
+   "file": "src/ui/world.ts",
+   "line": 249,
+   "area": "ui"
+  },
+  {
+   "text": "The clock says {…} so far. You can’t change this later.",
+   "words": 10,
+   "file": "src/ui/call.ts",
+   "line": 74,
+   "area": "ui"
+  },
+  {
+   "text": "Callers can’t see that right now. They can still ask.",
+   "words": 10,
+   "file": "src/ui/world.ts",
+   "line": 241,
+   "area": "ui"
+  },
+  {
+   "text": "They open it and send you a link back.",
+   "words": 9,
+   "file": "src/ui/people.ts",
+   "line": 36,
+   "area": "ui"
+  },
+  {
+   "text": "Their note can’t be read on this phone.",
+   "words": 8,
+   "file": "src/ui/call.ts",
+   "line": 110,
+   "area": "ui"
+  },
+  {
+   "text": "Only the {…} people who answer here see it.",
+   "words": 8,
+   "file": "src/ui/caller.ts",
+   "line": 117,
+   "area": "ui"
+  },
+  {
+   "text": "They read callers’ notes. You get the money.",
+   "words": 8,
+   "file": "src/ui/people.ts",
+   "line": 33,
+   "area": "ui"
+  },
+  {
+   "text": "You’ll read callers’ notes. The money goes to {…}.",
+   "words": 8,
+   "file": "src/ui/people.ts",
+   "line": 60,
+   "area": "ui"
+  },
+  {
+   "text": "Only the owner of {…} can let people in.",
+   "words": 8,
+   "file": "src/ui/people.ts",
+   "line": 85,
+   "area": "ui"
+  },
+  {
+   "text": "This page, and what each visit paid",
+   "words": 7,
+   "file": "src/start.ts",
+   "line": 173,
+   "area": "ui"
+  },
+  {
+   "text": "This page, and what each call paid",
+   "words": 7,
+   "file": "src/start.ts",
+   "line": 173,
+   "area": "ui"
+  },
+  {
+   "text": "Held on Polkadot before they walk in",
+   "words": 7,
+   "file": "src/start.ts",
+   "line": 173,
+   "area": "ui"
+  },
+  {
+   "text": "Edit it or close it any time",
+   "words": 7,
+   "file": "src/start.ts",
+   "line": 173,
+   "area": "ui"
+  },
+  {
+   "text": "{…} is already held for you. Answer by {…}.",
+   "words": 7,
+   "file": "src/ui/call.ts",
+   "line": 61,
+   "area": "ui"
+  },
+  {
+   "text": "Held on Polkadot, where {…} can’t take it",
+   "words": 7,
+   "file": "src/ui/caller.ts",
+   "line": 35,
+   "area": "ui"
+  },
+  {
+   "text": "Look for By the Minute in Chats",
+   "words": 7,
+   "file": "src/ui/desk.ts",
+   "line": 59,
+   "area": "ui"
+  },
+  {
+   "text": "Held on Polkadot before you call",
+   "words": 6,
+   "file": "src/start.ts",
+   "line": 173,
+   "area": "ui"
+  },
+  {
+   "text": "15 minutes went by, so it’s off.",
+   "words": 6,
+   "file": "src/ui/call.ts",
+   "line": 57,
+   "area": "ui"
+  },
+  {
+   "text": "{…} calls you. Start when you’re talking.",
+   "words": 6,
+   "file": "src/ui/call.ts",
+   "line": 67,
+   "area": "ui"
+  },
+  {
+   "text": "{…}They’re asked to go on at {…}.",
+   "words": 6,
+   "file": "src/ui/call.ts",
+   "line": 80,
+   "area": "ui"
+  },
+  {
+   "text": "What you don’t use comes back.",
+   "words": 6,
+   "file": "src/ui/caller.ts",
+   "line": 30,
+   "area": "ui"
+  },
+  {
+   "text": "What you paid, not your note",
+   "words": 6,
+   "file": "src/ui/caller.ts",
+   "line": 36,
+   "area": "ui"
+  },
+  {
+   "text": "In use, until {…} at the latest",
+   "words": 6,
+   "file": "src/ui/caller.ts",
+   "line": 78,
+   "area": "ui"
+  },
+  {
+   "text": "Phone number, email or call link",
+   "words": 6,
+   "file": "src/ui/caller.ts",
+   "line": 108,
+   "area": "ui"
+  }
+ ],
+ "excuses": [],
+ "skipped": [
+  "design-words: no DESIGN.md."
+ ],
+ "findings": [
+  {
+   "rule": "label-long",
+   "state": "join",
+   "where": "join button.go",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.go",
+   "text": "Copy link for Mona",
+   "over": 1,
+   "states": [
+    "join"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "link-broken",
+   "where": "link-broken button.go",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.go",
+   "text": "Sell your own time",
+   "over": 1,
+   "states": [
+    "link-broken"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "page-closed",
+   "where": "page-closed button.plain",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.plain",
+   "text": "Sell your own time",
+   "over": 1,
+   "states": [
+    "page-closed"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "seller-ready",
+   "where": "seller-ready button.plain",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.plain",
+   "text": "I can’t after all",
+   "over": 1,
+   "states": [
+    "seller-ready"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "seller-running",
+   "where": "seller-running button.go",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.go",
+   "text": "Stop and get paid",
+   "over": 1,
+   "states": [
+    "seller-running",
+    "seller-still"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "seller-stopped",
+   "where": "seller-stopped button.go",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.go",
+   "text": "Back to my page",
+   "over": 1,
+   "states": [
+    "seller-stopped"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "boilerplate",
+   "where": "caller-harbor, add-sheet, caller-room",
+   "text": "What’s the most you’ll spend?",
+   "measured": "3 screens",
+   "limit": "under 3",
+   "over": 1,
+   "states": [],
+   "level": "note"
+  }
+ ]
+}
