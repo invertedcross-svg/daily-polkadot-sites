@@ -313,3 +313,8 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `starter/src/chain/host.ts`, `starter/src/state/app.ts`, `tools/recipe/check.mjs`
 - Change: take `Session.account()` from this app into the starter (it waits up to two minutes for the person's answer, where the starter stops at eight seconds and then says "sign in"). Add a build check: each write in `src/state` has a test whose signer and file store refuse until the account was asked for. The sample is always signed in, so it hides this.
 - Kind: script
+
+## 2027-01-01 Best Offer: a first write fails before the free credit has landed
+- File: `starter/src/chain/paseo.ts`, `starter/src/chain/host.ts`
+- Change: take `credit.ts`, `paid()` and the one-at-a-time `allow()` from this app. The starter checks a call before it asks for credit, so every new account's first write fails, and it can ask for two allowances at once, which some Android builds answer with silence.
+- Kind: script

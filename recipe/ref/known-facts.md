@@ -15,6 +15,8 @@ Proven in CI (15 Dec 2026):
 
 Proven in CI (16 Dec 2026): Alice held about 21 CASH, Bob 2, the others none; no dev account held USDt. 10 PAS bought about 18 CASH, so swap when Alice runs low.
 
+Proven in CI (2 Jan 2027, `tools/probe/fees.mjs`): the free credit (PGAS) pays a contract call's storage deposit as well as its fee. An account with PGAS and no PAS passes the dry run, and an account with neither fails it with `StorageDepositNotEnoughFunds`. The app hands the credit out after the account, and it lands some seconds later, so wait for it before the first dry run (`apps/2027-01-01-best-offer/src/chain/credit.ts`).
+
 Proven in CI (17 Dec 2026): a test referendum was submitted on Asset Hub, where OpenGov and Treasury live.
 
 Names belong to the deploy tool's shared testnet account unless someone signs in with the app (from docs). The tool may warn that DotNS is newer than it checked: harmless so far.

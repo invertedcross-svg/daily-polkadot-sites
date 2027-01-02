@@ -1,7 +1,8 @@
 // The real contract, on Paseo Asset Hub through pallet-revive.
 //
 // Reads are dry runs from a public account, so they work before anyone signs in. Writes are signed by
-// the product's account in the app and pay their fee from the app's free allowance (AsPgas).
+// the product's account in the app. The app's free credit (PGAS) pays the fee and the storage deposit, so
+// a check before it has landed fails: paid() waits for it.
 //
 // CASH is the pUSD asset. The contract pulls it through the asset's ERC20 address, whose allowance is
 // the asset's own approval. So an approval and the call go out as one batch with one signature.
@@ -14,6 +15,7 @@ import { AccountId } from "polkadot-api";
 import { encodeFunctionData, decodeFunctionResult, bytesToHex, hexToBytes } from "viem";
 import { ABI, ADDRESS, DEPLOYED, eventsOf, revertOf } from "./contract.ts";
 import { ChainError, detailOf } from "./errors.ts";
+import { haveCredit } from "./credit.ts";
 import { askToSend, insideHost, productName, rawHost, topUpFees } from "./host.ts";
 import type { Call, Contract, Hex, Landed, Prepared, Step } from "./ports.ts";
 import { SWITCHES } from "./switches.ts";
@@ -22,9 +24,10 @@ import { watch, type Watchable } from "./watch.ts";
 
 /** CASH on Asset Hub, 6 decimals. */
 export const CASH_ID = 50_000_413;
-/** The free fee allowance, as an asset. */
+/** The free credit for fees and storage deposits, as an asset. */
 const PGAS_ID = 2_000_000_000;
-const PGAS_LOW = 10_000_000_000n;
+/** PAS that covers a deposit by itself, for an account somebody funded: 1 PAS. */
+const PAS_ENOUGH = 10_000_000_000n;
 /** Any mapped account can dry-run a read. This is the public dev account Alice. */
 const READER = "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY";
 /** The contract's own Asset Hub account: its address followed by twelve 0xEE bytes. */
@@ -132,10 +135,20 @@ export class PaseoContract implements Contract {
     } catch { return 0n; }
   }
 
+  /** Makes sure that this account's fee and storage deposit are covered, so nobody has to buy anything. */
+  private async paid({ address, pgas }: Signing): Promise<void> {
+    if (!pgas) return;
+    const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+    if (await haveCredit({ balance: () => this.asset(PGAS_ID, address), ask: topUpFees, pause })) return;
+    const own = await within(this.chain.assetHub.query.System.Account.getValue(address, { at: "best" }), 10_000, "balance").catch(() => null);
+    if ((own?.data.free ?? 0n) < PAS_ENOUGH) throw new ChainError({ code: "fees-short" });
+  }
+
   async prepare(call: Call): Promise<Prepared> {
     if (!DEPLOYED) throw new ChainError({ code: "not-deployed" });
     const sign = this.signing;
     if (!sign) throw new ChainError({ code: "no-account" });
+    await this.paid(sign);
     const takes = call.takes ?? 0n;
     let approve = 0n;
     if (takes > 0n) {
@@ -181,7 +194,6 @@ export class PaseoContract implements Contract {
   }
 
   private async signed(tx: { createSubmitAndWatch: unknown }, sign: Signing, onStep: (step: Step) => void): Promise<Landed> {
-    if (sign.pgas && ((await this.asset(PGAS_ID, sign.address)) ?? PGAS_LOW) < PGAS_LOW) await topUpFees();
     const options = { mortality: { mortal: true, period: 256 }, ...(sign.pgas ? { customSignedExtensions: { AsPgas: { value: undefined } } } : {}) };
     return watch(() => (tx as Watchable).createSubmitAndWatch(sign.signer, options), onStep, (events) => eventsOf(events));
   }

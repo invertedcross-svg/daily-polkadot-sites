@@ -172,15 +172,23 @@ async function open(): Promise<Session | null> {
 async function allowances(): Promise<void> {
   for (const a of ALLOWANCES) await allow(a);
 }
-async function allow(what: (typeof ALLOWANCES)[number]): Promise<void> {
-  try {
-    const h = await sdk();
-    await timeout(h.requestResourceAllocation([what]), 60_000, null);
-  } catch { /* a convenience: the send says so when fees are short */ }
+type Allowance = (typeof ALLOWANCES)[number] | { readonly tag: "BulletinAllowance"; readonly value: undefined };
+let line: Promise<unknown> = Promise.resolve();
+/** Asks the app for an allowance, after whatever was asked before has its answer. True when it gave it. */
+export function allow(what: Allowance): Promise<boolean> {
+  const mine = line.then(async () => {
+    try {
+      const h = await sdk();
+      const r = await timeout(h.requestResourceAllocation([what]), 60_000, null);
+      return r?.ok === true && r.value[0] === "Allocated";
+    } catch { return false; }
+  });
+  line = mine;
+  return mine;
 }
 
-/** Tops up the free fee allowance when the account runs low. */
-export const topUpFees = (): Promise<void> => allow(FEES);
+/** Asks for more of the free credit that pays fees and storage deposits. */
+export const topUpFees = (): Promise<boolean> => allow(FEES);
 
 /** The app's "send transactions" permission. The contract adapter asks right before the first signature. */
 export async function askToSend(): Promise<boolean> {

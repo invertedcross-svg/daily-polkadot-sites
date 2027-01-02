@@ -3,7 +3,7 @@
 // anyone may store the same one again. The adapter is the one Going Dutch uses.
 
 import { ChainError, detailOf, submitFailure } from "./errors.ts";
-import { insideHost, timeout } from "./host.ts";
+import { allow, insideHost, timeout } from "./host.ts";
 import type { Files, Hex } from "./ports.ts";
 
 type Sdk = typeof import("@parity/product-sdk-cloud-storage");
@@ -34,15 +34,18 @@ export class BulletinFiles implements Files {
     if (!this.signer()) throw new ChainError({ code: "no-account" });
     const client = await this.ready();
     if (!this.allowed) {
-      const { requestResourceAllocation } = await import("@parity/product-sdk-host");
-      const r = await timeout(requestResourceAllocation([{ tag: "BulletinAllowance", value: undefined }]), 60_000, null);
-      this.allowed = r?.ok === true && r.value[0] === "Allocated";
+      this.allowed = await allow({ tag: "BulletinAllowance", value: undefined });
       if (!this.allowed) throw new ChainError({ code: "not-allowed" });
     }
-    const sent = await timeout(client.store(bytes).send().then((r) => ({ cid: r.cid?.toString() ?? "", why: "no content ID" }), (e: unknown) => ({ cid: "", why: detailOf(e) })), 120_000, null);
-    if (!sent) throw new ChainError({ code: "unconfirmed" }, "unknown");
-    if (!sent.cid) throw submitFailure(sent.why, false);
-    return (await sdk()).cidToPreimageKey(sent.cid).toLowerCase() as Hex;
+    for (let left = 4; ; left--) {
+      const sent = await timeout(client.store(bytes).send().then((r) => ({ cid: r.cid?.toString() ?? "", why: "no content ID" }), (e: unknown) => ({ cid: "", why: detailOf(e) })), 120_000, null);
+      if (!sent) throw new ChainError({ code: "unconfirmed" }, "unknown");
+      if (sent.cid) return (await sdk()).cidToPreimageKey(sent.cid).toLowerCase() as Hex;
+      const failed = submitFailure(sent.why, false);
+      // A fresh allowance takes some seconds to land, and until then the chain turns the file away unpaid.
+      if (failed.failure.code !== "fees-short" || left === 0) throw failed;
+      await new Promise((r) => setTimeout(r, 6000));
+    }
   }
 
   async get(digest: Hex): Promise<Uint8Array | null> {

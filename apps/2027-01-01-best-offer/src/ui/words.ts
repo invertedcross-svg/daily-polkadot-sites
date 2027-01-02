@@ -18,7 +18,7 @@ const said: Partial<Record<Failure["code"], string>> = {
   "not-allowed": "Try again, and say yes when the Polkadot app asks.",
   declined: "You said no, so nothing happened.",
   timeout: "The network is slow. Nothing happened.",
-  "fees-short": "There isn’t enough for the network’s fee.",
+  "fees-short": "Your free credit for the network’s fee hasn’t arrived. Try again in a minute.",
   unconfirmed: "It may still go through. Look again soon.",
   "already-sent": "That’s on its way already.",
 };
