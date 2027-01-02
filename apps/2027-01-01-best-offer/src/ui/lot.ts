@@ -25,6 +25,7 @@ export class LotPage {
   private amount: bigint | null = null;
   private name = "";
   private copied = false;
+  private html = "";
   private field: HTMLInputElement;
 
   constructor(ctx: Ctx) {
@@ -33,7 +34,7 @@ export class LotPage {
     this.field = el("input", { class: "sum", inputmode: "decimal", "aria-label": "Your offer", "data-key": "sum", "data-content": true, autocomplete: "off", onchange: () => this.typed(), onfocus: () => this.field.select(), onkeydown: (e) => { if ((e as KeyboardEvent).key === "Enter") this.field.blur(); } });
   }
   async show(): Promise<void> {
-    [this.amount, this.copied] = [null, false];
+    [this.amount, this.copied, this.html] = [null, false, ""];
     const f = this.full();
     this.poster = f ? await this.ctx.w.poster(f.lot.poster) : null;
     if (f) { this.name = f.lot.name; await this.stage.set(f.lot.name, this.poster); }
@@ -49,7 +50,11 @@ export class LotPage {
     const d = this.stage.busy ? this.opening() : this.now(f, v.seen, v.me, v.now);
     this.deal.className = `deal ${d.dark ? "is-dark" : ""}`;
     this.stage.el.classList.toggle("is-dark", d.dark === true);
-    put(this.deal, d.kids);
+    // Drawn again only when something changed, so a button is never swapped out from under a finger.
+    const next = el("div", {}, d.kids), html = next.innerHTML;
+    if (html === this.html) return;
+    this.html = html;
+    put(this.deal, [...next.childNodes]);
     // The field is one element for good, so typing in it survives a redraw.
     this.deal.querySelector("[data-slot=sum]")?.replaceWith(this.field);
   }
@@ -62,7 +67,7 @@ export class LotPage {
     const can = moves(l, offers.length, me, mine !== undefined, now);
     if (can.includes("offer")) return { kids: this.offer(f, mine !== undefined, now) };
     if (can.includes("callOff")) return { kids: [
-      el("p", { class: "sign" }, "Opens ", signTime(l.opensAt, now)),
+      el("p", { class: "sign" }, "Opens ", said(signTime(l.opensAt, now))),
       go(this.copied ? "Link copied" : "Share it", "share", () => void share(this.ctx.linkTo(f.id), l.name).then((c) => { this.copied = c; this.draw(); })),
       el("p", { class: "terms" }, offers.length ? `${count(offers.length, "offer")}, all shut. Nobody can read one early, not even you.` : "No offers yet. Send people the link."),
       this.about(f),
@@ -83,9 +88,9 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     const key = (sign: string, label: string, by: 1n | -1n) => el("button", { type: "button", class: "key", disabled: this.amount === (by > 0n ? l.hold : l.floor), "data-key": label, "aria-label": label, onclick: () => { this.amount = nudge(this.amount!, by, l); this.draw(); } }, sign);
     return [
       el("p", { class: "bar" }, el("span", { class: "sum" }, "$", el("i", {})), el("b", {}, "What others see")),
-      el("div", { class: "amount" }, el("label", { class: "put" }, el("span", { "data-slot": "sum" }), el("span", { class: "of" }, `of ${money(l.hold)}`)), key("\u2212", "Less", -1n), key("+", "More", 1n)),
+      el("div", { class: "amount" }, el("label", { class: "put" }, el("span", { "data-slot": "sum" }), el("span", { class: "of" }, "of ", said(money(l.hold)))), key("\u2212", "Less", -1n), key("+", "More", 1n)),
       go(!mine ? "Seal my offer" : same ? "Your offer is in" : "Change my offer", "seal", same ? null : () => this.seal(f, mine)),
-      el("p", { class: "sign" }, "Opens ", signTime(l.opensAt, now)),
+      el("p", { class: "sign" }, "Opens ", said(signTime(l.opensAt, now))),
       el("p", { class: "terms" }, `Everyone puts in ${money(l.hold)} and gets the rest back.`),
       mine ? quiet("Take it back", "takeback", () => this.ask(takeBackCall(f.id), "Take your offer back?", [["Comes back to you", cash(l.hold)]], "Take it back")) : null,
       this.about(f),
