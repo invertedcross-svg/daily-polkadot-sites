@@ -2,7 +2,7 @@
 // that only this phone knows.
 
 import { readMine, readUsed, yesSignal, type Mine, type Signal } from "../chain/deposits.ts";
-import { toChainError, type Failure } from "../chain/errors.ts";
+import { ChainError, toChainError, type Failure } from "../chain/errors.ts";
 import type { Contract, Files, Hex, KV, Live } from "../chain/ports.ts";
 import { NOBODY, type Loan } from "../domain/deposit.ts";
 import { isYesTo, keyFor, lendHash, openShort, proofOf, readYes, roomOf, sealShort, termsOf, yesHash, type Invite, type Offer, type Photo } from "../domain/link.ts";
@@ -63,6 +63,12 @@ export class World {
   async cash(): Promise<bigint | null> { return (await this.d.signer()).cash(); }
   /** The account that signs, asking for it when the app hasn't handed it over. */
   async account(): Promise<string | null> { return (await this.d.signer()).me(); }
+  /** The account, before anything is stored or checked: the app may still be asking the person for it. */
+  private async signedIn(): Promise<string> {
+    const me = await this.account();
+    if (!me) throw new ChainError({ code: "no-account" });
+    return me;
+  }
   find(id: number): Mine | null { return this.state.get().mine?.find((m) => m.id === id) ?? null; }
   /** The number of the loan a link became, or 0. */
   async used(o: Offer): Promise<number> { return readUsed(await this.d.reader(), o.lender, termsOf(o)); }
@@ -159,6 +165,7 @@ export class World {
     const { book } = this.state.get();
     const [key, k] = [keyOf(book, l), known(book, l.terms)];
     if (!key || !k) return null;
+    await this.signedIn();
     const before = await this.firstPhoto(k.offer);
     const short = after || before ? null : sealShort(words, key);
     if (short) return short;

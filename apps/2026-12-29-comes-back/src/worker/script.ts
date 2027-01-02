@@ -34,7 +34,7 @@ const failed: Partial<Record<Failure["code"], string>> = {
   timeout: away,
   reverted: moved,
   "cash-short": "There isn’t enough in the app.",
-  "fees-short": "There isn’t enough for the network’s fee.",
+  "fees-short": "Your free credit for the fee hasn’t arrived. Try again in a minute.",
 };
 const words: Words = {
   ask: "Reply with a number:",

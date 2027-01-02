@@ -3,7 +3,7 @@
 
 import { answerCall, acceptCall, backCall, claimCall, fineCall, lockCall, rules, type Signal, type World } from "../chain/deposits.ts";
 import { ChainError } from "../chain/errors.ts";
-import { FakeFiles, type FakeContract } from "../chain/fake.ts";
+import { FakeContract, FakeFiles } from "../chain/fake.ts";
 import { localStore } from "../chain/host.ts";
 import type { Files, Hex } from "../chain/ports.ts";
 import { UNIT } from "../domain/cash.ts";
@@ -104,6 +104,9 @@ const friday = (c: C) => lock(to(before(c), at(2027, 1, 1, 10, 20)), "trailer", 
 const sunday = (c: C) => to(friday(c), at(2027, 1, 3, 14));
 const asked = (c: C) => to(to(friday(c), at(2027, 1, 3, 16)).as(PEOPLE.dan).run(claimCall(TRAILER, 40n * UNIT, SHOWN)), at(2027, 1, 3, 16, 10));
 const offered = (c: C) => to(asked(c), at(2027, 1, 3, 17)).as(PEOPLE.priya).run(answerCall(TRAILER, 25n * UNIT));
+
+/** A contract where the trailer is out with Priya, for the tests. */
+export const openTrailer = (): C => sunday(new FakeContract(rules, at(2026, 12, 28, 9)));
 
 export const STAGES = ["start", "loans", "join", "held", "out", "due", "asked", "offered", "settle", "settled", "home", "invite", "short", "used", "late", "declined", "empty"] as const;
 export type Stage = (typeof STAGES)[number];
