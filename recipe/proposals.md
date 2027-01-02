@@ -318,3 +318,8 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `starter/src/chain/paseo.ts`, `starter/src/chain/host.ts`
 - Change: take `credit.ts`, `paid()` and the one-at-a-time `allow()` from this app. The starter checks a call before it asks for credit, so every new account's first write fails, and it can ask for two allowances at once, which some Android builds answer with silence.
 - Kind: script
+
+## 2027-01-01 Best Offer: photos sent with the wrong account
+- File: the `files.ts` of Sign Off, Clocked On, Fifty Across and Going Dutch
+- Change: take `put()` from this app. Each of them signs the upload with the person's account, which holds no allowance for files.
+- Kind: script

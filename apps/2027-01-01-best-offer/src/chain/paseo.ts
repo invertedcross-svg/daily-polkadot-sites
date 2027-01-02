@@ -16,7 +16,7 @@ import { encodeFunctionData, decodeFunctionResult, bytesToHex, hexToBytes } from
 import { ABI, ADDRESS, DEPLOYED, eventsOf, revertOf } from "./contract.ts";
 import { ChainError, detailOf } from "./errors.ts";
 import { haveCredit } from "./credit.ts";
-import { askToSend, insideHost, productName, rawHost, topUpFees } from "./host.ts";
+import { askToSend, creditAnswer, insideHost, productName, rawHost, topUpFees } from "./host.ts";
 import type { Call, Contract, Hex, Landed, Prepared, Step } from "./ports.ts";
 import { SWITCHES } from "./switches.ts";
 import { sendTracked } from "./tracked.ts";
@@ -86,7 +86,11 @@ export class PaseoContract implements Contract {
     } catch { /* keep the device's clock */ }
   }
 
-  private async dryRun(input: Hex, origin: string): Promise<Dry> {
+  /**
+   * `unpaid`: the account has no credit yet. The app may hand it out with the first transaction, so
+   * a call that fails only for want of its deposit counts as checked.
+   */
+  private async dryRun(input: Hex, origin: string, unpaid = false): Promise<Dry> {
     if (!DEPLOYED) throw new ChainError({ code: "not-deployed" });
     const r = await within(
       this.chain.assetHub.apis.ReviveApi.call(origin, ADDRESS as never, 0n, undefined, undefined, hexToBytes(input) as never, { at: "best" }),
@@ -94,7 +98,11 @@ export class PaseoContract implements Contract {
     );
     if (!r.result.success) {
       const why = JSON.stringify(r.result.value ?? "", (_k, v: unknown) => (typeof v === "bigint" ? v.toString() : v));
-      if (/Balance|Funds|NotEnough/i.test(why)) throw new ChainError({ code: "fees-short" });
+      if (/Balance|Funds|NotEnough/i.test(why)) {
+        const most = r.max_storage_deposit as { type: string; value: bigint };
+        if (unpaid && most.type === "Charge") return { data: "0x", weight: r.weight_required, deposit: most.value };
+        throw new ChainError({ code: "fees-short", detail: why.slice(0, 120) });
+      }
       if (/CodeNotFound|ContractNotFound/i.test(why)) throw new ChainError({ code: "no-contract" });
       throw new ChainError({ code: "dry-run", detail: why.slice(0, 200) });
     }
@@ -135,20 +143,20 @@ export class PaseoContract implements Contract {
     } catch { return 0n; }
   }
 
-  /** Makes sure that this account's fee and storage deposit are covered, so nobody has to buy anything. */
-  private async paid({ address, pgas }: Signing): Promise<void> {
-    if (!pgas) return;
+  /** Waits for the credit that covers this account's fee and storage deposit. False when it has none yet. */
+  private async paid({ address, pgas }: Signing): Promise<boolean> {
+    if (!pgas) return true;
     const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-    if (await haveCredit({ balance: () => this.asset(PGAS_ID, address), ask: topUpFees, pause })) return;
+    if (await haveCredit({ balance: () => this.asset(PGAS_ID, address), ask: topUpFees, pause })) return true;
     const own = await within(this.chain.assetHub.query.System.Account.getValue(address, { at: "best" }), 10_000, "balance").catch(() => null);
-    if ((own?.data.free ?? 0n) < PAS_ENOUGH) throw new ChainError({ code: "fees-short" });
+    return (own?.data.free ?? 0n) >= PAS_ENOUGH;
   }
 
   async prepare(call: Call): Promise<Prepared> {
     if (!DEPLOYED) throw new ChainError({ code: "not-deployed" });
     const sign = this.signing;
     if (!sign) throw new ChainError({ code: "no-account" });
-    await this.paid(sign);
+    const paid = await this.paid(sign);
     const takes = call.takes ?? 0n;
     let approve = 0n;
     if (takes > 0n) {
@@ -160,7 +168,7 @@ export class PaseoContract implements Contract {
     }
     const input = encodeFunctionData({ abi: ABI, functionName: call.fn, args: call.args });
     if (approve > 0n) await call.precheck?.();
-    const dry = approve > 0n ? null : await this.dryRun(input, sign.address);
+    const dry = approve > 0n ? null : await this.dryRun(input, sign.address, !paid);
     return { call, takes, deposit: dry?.deposit ?? 0n, checked: dry !== null, token: { input, dry, approve } satisfies Token };
   }
 

@@ -40,4 +40,25 @@ for (const [label, who] of Object.entries(kinds)) await say(`list() from ${label
   const r = await un.apis.ReviveApi.call(who, CONTRACT, 0n, undefined, undefined, hexToBytes(data), { at: "best" });
   return j({ ok: r.result.success, value: r.result.success ? { flags: r.result.value.flags } : r.result.value, weight: r.weight_required, deposit: r.storage_deposit, max: r.max_storage_deposit });
 });
+// Is the free credit being handed out at all? Claims in the last blocks, and what one person may take a day.
+console.log("\n# Free credit handed out\n");
+for (const k of ["PgasClaimAmount", "MaxClaimsPerPeriodPerPerson", "MaxClaimsPerPeriodPerLitePerson"]) await say(`Pgas.${k}`, async () => j(await un.constants.Pgas[k]()));
+await say("claims in the last 240 blocks", async () => {
+  const head = await client.getFinalizedBlock();
+  const now = Number(await un.query.Timestamp.Now.getValue({ at: head.hash }));
+  const numbers = Array.from({ length: 240 }, (_, i) => head.number - i);
+  const seen = [];
+  let hash = head.hash, last = now, looked = 0;
+  for (const _ of numbers) {
+    const h = await client.getBlockHeader(hash).catch(() => null);
+    if (!h) break;
+    const ev = await un.query.System.Events.getValue({ at: hash }).catch(() => null);
+    if (!ev) break;
+    looked++;
+    for (const e of ev) if (e.event.type === "Pgas" && e.event.value.type === "PgasClaimed") seen.push({ block: h.number, amount: e.event.value.value.amount, kind: e.event.value.value.collection });
+    hash = h.parentHash;
+  }
+  last = Number(await un.query.Timestamp.Now.getValue({ at: hash }).catch(() => now));
+  return `${seen.length} in ${looked} blocks (${Math.round((now - last) / 60000)} minutes). Latest: ${j(seen.slice(0, 4))}`;
+});
 client.destroy();

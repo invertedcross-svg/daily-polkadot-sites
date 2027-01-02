@@ -5,6 +5,7 @@
 // - Nothing here prompts on load. connect() and askToSend() do, so call them when a screen needs them.
 
 import type { DerivationIndex } from "@parity/product-sdk-host";
+import { detailOf } from "./errors.ts";
 import type { Signing } from "./paseo.ts";
 import type { KV } from "./ports.ts";
 import { APP_URL, LABEL, SITE_NAME } from "../site.ts";
@@ -174,14 +175,19 @@ async function allowances(): Promise<void> {
 }
 type Allowance = (typeof ALLOWANCES)[number] | { readonly tag: "BulletinAllowance"; readonly value: undefined };
 let line: Promise<unknown> = Promise.resolve();
+/** What the app answered when it was last asked for credit. */
+export let creditAnswer = "not asked";
 /** Asks the app for an allowance, after whatever was asked before has its answer. True when it gave it. */
 export function allow(what: Allowance): Promise<boolean> {
   const mine = line.then(async () => {
+    let answer = "no answer";
     try {
       const h = await sdk();
-      const r = await timeout(h.requestResourceAllocation([what]), 60_000, null);
-      return r?.ok === true && r.value[0] === "Allocated";
-    } catch { return false; }
+      const r = await timeout(h.requestResourceAllocation([what]), 120_000, null);
+      answer = r === null ? "no answer" : r.ok ? (r.value[0] ?? "nothing") : detailOf(r.error);
+    } catch (e) { answer = detailOf(e); }
+    if (what.tag === "SmartContractAllowance") creditAnswer = answer;
+    return answer === "Allocated";
   });
   line = mine;
   return mine;
