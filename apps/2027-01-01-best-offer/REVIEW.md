@@ -9,7 +9,7 @@
 | The best offer wins, and the earliest of two equal ones | `test_theBestOfferWins`, `test_aTieGoesToWhoeverCameFirst` |
 | Everyone else gets everything back | `test_fortyOffersPaidInPages`, `test_aBlockedAccountStopsNobody`, `testFuzz_itHoldsWhatItOwes` |
 | The seller is paid when the buyer says "I have it" | `test_gotItPaysTheSeller` |
-| A buyer who never comes loses at most a tenth, after two days to answer | `test_noShowAndNoWordCostsATenth`, `test_noShowHasItsTwoDays` |
+| A buyer who goes quiet loses at most a tenth, after two days to answer | `test_noShowAndNoWordCostsATenth`, `test_noShowHasItsTwoDays` |
 | Silence sends the money back | `test_silenceSendsItBack` |
 | A spoiled offer costs only its maker | `test_aBadOfferHoldsNobodyUp`, `test_hidingAnOfferCostsATenth` |
 
@@ -21,7 +21,7 @@ Everything in it: signing, CASH approval, the photo upload, the public clock's a
 
 ## Weak spots
 
-- It can't tell whether the thing is as described. Look before you tap "I have it".
+- It can't tell whether the thing is as described, or who didn't turn up. A winner who says it was never handed over gets everything back.
 - After closing, every amount and account is public for good.
 - Someone could open only their own offer and hope no other phone looks for twelve hours.
 - A photo with a busy room behind it keeps its background.
