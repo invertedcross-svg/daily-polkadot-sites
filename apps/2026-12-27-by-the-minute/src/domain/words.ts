@@ -1,5 +1,6 @@
 // The words the page and the chat share: money, times, and what went wrong.
 
+import { creditAnswer } from "../chain/host.ts";
 import type { Failure, Sent } from "../chain/errors.ts";
 import { formatCash } from "./cash.ts";
 
@@ -51,13 +52,13 @@ export function trouble(f: Failure, sent: Sent = "no"): string {
   if (sent === "unknown") return "It may still go through. Look again before you retry.";
   switch (f.code) {
     case "no-host": return "Open this in the Polkadot app to use money.";
-    case "no-account": return "This takes a Polkadot account.";
+    case "no-account": return "Sign in to the Polkadot app, and say yes when it asks.";
     case "not-allowed": return "The app may not send for this page. Allow it, then try again.";
     case "declined": return "You didn’t approve it, so nothing was sent.";
     case "timeout": return "The network took too long. Try again.";
     case "reverted": return REFUSED[f.name] ?? "It was refused. Nothing moved.";
     case "cash-short": return `That takes ${money(f.need)} and you have ${money(f.have)}.`;
-    case "fees-short": return "There’s nothing left for the network’s fee.";
+    case "fees-short": return `The app’s free credit for the fee isn’t here yet. Try again soon. The app said: ${creditAnswer}.`;
     case "not-deployed": case "no-contract": return "The clock isn’t answering. Try later.";
     case "dispatch": return "It arrived and was refused. Nothing moved.";
     case "unconfirmed": case "already-sent": return "It may still go through. Look again before you retry.";

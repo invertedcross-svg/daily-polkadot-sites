@@ -101,10 +101,12 @@ export class World {
   }
   /** Asks the app for the account. It may prompt, so call it from a tap. */
   async signIn(): Promise<Contract> { return this.demo ? this.demo.contract : this.app.signer(); }
+  /** Whether the app has handed the account over. me() can also be the account this page last used. */
+  private signed(): boolean { return this.demo ? this.me() !== null : this.app.state.get().account.status === "ready"; }
   /** Before a form is filled in: whether this person can send it at all. Says what is missing beside the button. */
   async enter(key: string): Promise<boolean> {
-    if (this.me() !== null) return true;
-    this.state.set({ doing: { key, say: "Signing in" }, failed: null });
+    if (this.signed()) return true;
+    this.state.set({ doing: { key, say: "Say yes in the app" }, failed: null });
     try { await this.signIn(); this.state.set({ doing: null }); return true; }
     catch (e) { this.state.set({ doing: null, failed: { key, text: trouble(toChainError(e).failure) } }); return false; }
   }
@@ -193,10 +195,12 @@ export class World {
    */
   async send(key: string, make: (c: Contract) => Call | Promise<Call>): Promise<boolean> {
     if (this.state.get().doing) return false;
-    this.state.set({ doing: { key, say: "Checking" }, failed: null });
+    this.state.set({ doing: { key, say: this.signed() ? "Checking" : "Say yes in the app" }, failed: null });
     try {
       this.tx.reset();
-      await this.tx.check(await make(await this.signIn()));
+      // The account comes first, before the call is even made.
+      const c = await this.signIn();
+      await this.tx.check(await make(c));
       await this.tx.confirm();
     } catch (e) {
       this.state.set({ doing: null, failed: { key, text: trouble(toChainError(e).failure) } });
@@ -232,7 +236,7 @@ export class World {
     const { page } = this.state.get();
     if (!page) return;
     const till = on ? this.now() + FREE_FOR : 0;
-    if (this.demo) this.demo.live.from = { who: this.me() ?? "", at: this.now() }; else await this.signIn();
+    if (this.demo) this.demo.live.from = { who: this.me() ?? "", at: this.now() }; else if (!(await this.enter("free"))) return;
     this.state.set({ free: till });
     if (!(await this.live.publish(roomOfPage(page.id), { kind: "free", till })) && !this.demo) this.state.set({ free: 0, failed: { key: "free", text: "Callers can’t see that right now. They can still ask." } });
   }
@@ -258,11 +262,14 @@ export class World {
     if (this.demo) return { ...(NOTES[(Object.keys(PEOPLE) as Name[]).find((n) => PEOPLE[n] === this.me())!] ?? { name: "", reach: "", about: "" }) };
     const m = await (await this.app.kv).get<Partial<Note>>("me").catch(() => null);
     if (typeof m?.name === "string") return { name: m.name, reach: typeof m.reach === "string" ? m.reach : "", about: "" };
-    return { name: ((await this.app.username().catch(() => null)) ?? "").split(/[.\s]/)[0]!.slice(0, 40), reach: "", about: "" };
+    return { name: ((await this.username()) ?? "").split(/[.\s]/)[0]!.slice(0, 40), reach: "", about: "" };
   }
   async save(n: Note): Promise<void> { if (!this.demo) await (await this.app.kv).set("me", { name: n.name, reach: n.reach }).catch(() => undefined); }
+  private known: Promise<string | null> | null = null;
+  /** The app asks before it gives a name away, so it is asked once, and a no is kept. */
+  private username(): Promise<string | null> { return (this.known ??= this.app.username().catch(() => null)); }
   /** The person's name in the app, for a page of their own. */
-  async appName(): Promise<string> { return this.demo ? nameOf(this.me()) : ((await this.app.username().catch(() => null)) ?? "").split(/[.\s]/)[0]!.slice(0, 24); }
+  async appName(): Promise<string> { return this.demo ? nameOf(this.me()) : ((await this.username()) ?? "").split(/[.\s]/)[0]!.slice(0, 24); }
 
   /** Their newest page, or null. */
   async ownPage(): Promise<PageSeen | null> {

@@ -42,7 +42,6 @@ export class JoinScreen {
   readonly screen: Screen;
   private copy = copier();
   private name = "";
-  private asked = false;
   private input: HTMLElement;
   private w: World;
   private ways: { desk(page: number): void };
@@ -60,15 +59,14 @@ export class JoinScreen {
     this.screen.draw({
       title: `Answer for ${p.terms.name}?`, known: h("p", null, `You’ll read callers’ notes. The money goes to ${owner}.`), answers: this.input, lines: this.others(p),
       act: [go(w, "reply", this.copy.words(`Copy link for ${owner}`), () => void this.reply(p.id), { off: this.name === "" }), this.copy.shown()],
-      rest: h("p", { class: "row" }, this.asked ? "Sign in to the Polkadot app first." : `${owner} opens it and lets you in.`),
+      rest: h("p", { class: "row" }, `${owner} opens it and lets you in.`),
     });
   }
   /** Who is there already. On a phone the name and the button come first, and there is no room for more. */
   private others(p: PageSeen): HTMLElement { const el = list(p, () => null); el.classList.add("beside"); return el; }
   private async reply(id: number): Promise<void> {
-    const who = (await this.w.signIn().catch(() => null))?.me() ?? null;
-    this.asked = who === null;
-    if (who === null) { this.update(); return; }
+    if (!(await this.w.enter("reply"))) return;
+    const who = (await this.w.signIn()).me()!;
     await this.copy.copy(addLink({ id, who, key: (await this.w.keys()).public, name: this.name }));
   }
 }
@@ -84,7 +82,7 @@ export class AddScreen {
     if (!p) return;
     const name = x.name || "this person";
     if (p.people.some((y) => y.who === x.who)) { this.screen.draw({ title: `${name} can answer`, known: h("p", { data: true }, p.terms.name), act: go(w, "people", "See who can", this.done) }); return; }
-    if (w.me() !== p.owner) { this.screen.draw({ title: "This is for the owner", known: h("p", null, `Only the owner of ${p.terms.name} can let people in.`), act: go(w, "me", "Sign in", () => void w.signIn().then(() => w.read())) }); return; }
+    if (w.me() !== p.owner) { this.screen.draw({ title: "This is for the owner", known: h("p", null, `Only the owner of ${p.terms.name} can let people in.`), act: go(w, "me", "Sign in", () => void w.enter("me").then((ok) => { if (ok) void w.read(); })) }); return; }
     this.screen.draw({
       title: `Let ${name} answer?`, known: h("p", null, `${name} will read callers’ notes for ${p.terms.name}. The money still goes to you.`),
       lines: list(p, () => null, h("li", null, h("span", { data: true }, name), h("span", null, "not yet"))),

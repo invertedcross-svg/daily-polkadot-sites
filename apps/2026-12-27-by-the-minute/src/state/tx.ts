@@ -61,8 +61,8 @@ export function txReduce(s: TxPhase, e: TxEvent): TxPhase {
 
 export interface Tx {
   state: Store<TxPhase>;
-  /** Checks a call and stops at "review" or "failed". */
-  check(call: Call): Promise<void>;
+  /** Checks a call and stops at "review" or "failed". `broken` is why the call could not even be made. */
+  check(call: Call, broken?: unknown): Promise<void>;
   /** The person's own confirming tap. Always ask for it: the app may sign without a prompt. */
   confirm(): Promise<void>;
   /** Back to idle. Refused while a signature or a broadcast is out. */
@@ -77,11 +77,12 @@ export function createTx(contract: () => Promise<Contract>, onLanded: (landed: L
   const failed = (e: unknown) => { const c = toChainError(e); go({ type: "failed", failure: c.failure, sent: c.sent }); };
   return {
     state,
-    async check(call) {
+    async check(call, broken) {
       if (underway(state.get())) return;
       const mine = ++run;
       go({ type: "check", call });
       try {
+        if (broken !== undefined) throw broken;
         const prepared = await (await contract()).prepare(call);
         if (mine === run) go({ type: "checked", prepared });
       } catch (e) {

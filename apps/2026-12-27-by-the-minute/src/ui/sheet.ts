@@ -80,13 +80,26 @@ export class Sheet {
     const { ask } = this, mine = ++this.turn;
     if (!ask || this.blank()) return;
     const go = (call: Call) => { if (this.ask === ask && mine === this.turn) void this.tx.check(call); };
-    void this.contract().then((c) => ask.call(c, this.sum.value)).then(go, () => go({ fn: "", args: [] }));
+    // The account first, before the call is made or anything is checked. The app may have to ask for it.
+    this.waits("Say yes in the app…");
+    void this.contract().then((c) => { if (mine === this.turn) this.waits("One moment…", 1500); return ask.call(c, this.sum.value); })
+      .then(go, (e: unknown) => { if (this.ask === ask && mine === this.turn) void this.tx.check({ fn: "", args: [] }, e); });
+  }
+  /** What the button says when the check takes long: a new account waits here for its first credit. */
+  private slow = "";
+  private timer: ReturnType<typeof setTimeout> | undefined;
+  private waits(say: string, after = 500): void {
+    clearTimeout(this.timer);
+    this.slow = "";
+    this.timer = setTimeout(() => { this.slow = say; this.draw(); }, after);
   }
 
   /** Once a signature is out the app cannot take it back, so the sheet stays. */
   dismiss(): void { if (this.ask && !underway(this.tx.state.get())) this.onClose(); }
   shut(): void {
     this.ask = null;
+    clearTimeout(this.timer);
+    this.turn++;
     this.tx.reset();
     if (this.el.open) { this.el.close(); lock(false); }
   }
@@ -112,6 +125,6 @@ export class Sheet {
     fill(this.foot, wait
       // "Not now" keeps its place, so the sheet does not drop under a thumb.
       ? [h("button", { class: "go", type: "button", disabled: true, "data-key": "yes" }, wait), h("span", { class: "plain gone", "aria-hidden": "true" })]
-      : [h("button", { class: "go", type: "button", "data-key": "yes", disabled: t.phase !== "review" || this.blank(), onclick: () => void this.tx.confirm() }, typeof ask.button === "string" ? ask.button : ask.button(this.sum.value)), no]);
+      : [h("button", { class: "go", type: "button", "data-key": "yes", disabled: t.phase !== "review" || this.blank(), onclick: () => void this.tx.confirm() }, t.phase !== "review" && !this.blank() && this.slow ? this.slow : typeof ask.button === "string" ? ask.button : ask.button(this.sum.value)), no]);
   }
 }
