@@ -38,7 +38,9 @@ main:focus { outline: none; }
 .bars .yours { font-weight: 700; }
 .bars li > :not(.sum), .bar b, .go span, .pick, .strip .when { position: relative; top: 0.07em; }
 .sum { font: 700 var(--row) / 1 "Mozilla Headline", sans-serif; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 0.1em; min-width: calc(var(--u) * 24 + 2.75rem); padding-right: 0.5em; flex: none; }
-.bars .sum { position: relative; top: -0.05em; }
+.bars .sum { position: relative; top: 0.04em; }
+.bars .sum i { position: relative; top: -0.04em; }
+.bars li > :not(.sum) { top: 0.12em; }
 .stage.has-photo .sum, .is-tight .sum { min-width: calc(var(--u) * 11 + 2.75rem); padding-right: 0.35em; }
 .sum i { display: block; width: 1.9em; height: 0.7em; background: var(--ink); }
 .bars .stuck .sum i { background: none; border: 2px solid var(--ink); }
