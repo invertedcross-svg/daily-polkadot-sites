@@ -1,0 +1,37 @@
+{
+  "name": "best-offer-jan01.paseo",
+  "displayName": "Best Offer",
+  "description": "Sell one thing to whoever offers most. Every offer stays shut until the same second, with the money already in.",
+  "category": "selling",
+  "bar": {
+    "depth": [
+      "crypto",
+      "multiparty",
+      "storage"
+    ],
+    "stack": [
+      "contracts",
+      "assets",
+      "bulletin",
+      "app"
+    ],
+    "capabilities": [
+      "contract",
+      "signer",
+      "bulletin",
+      "chat",
+      "notifications",
+      "host-storage",
+      "assets",
+      "username"
+    ]
+  },
+  "originality": {
+    "shape": "sealed-offers",
+    "nearest": [
+      "last-bunch-dec24",
+      "any-requests-dec26",
+      "sign-off-dec16"
+    ]
+  }
+}
