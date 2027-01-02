@@ -125,7 +125,7 @@ async function open(app: App, stage: Stage | null): Promise<void> {
     const seller = full && full !== "gone" ? full.lot.seller : null;
     put(top,
       el("button", { type: "button", class: "home", "data-key": "home", onclick: () => { if (place.at !== "home") ctx.go(stage && !busy ? { at: "new" } : { at: "home" }); } }, "Best Offer"),
-      place.at === "lot" && seller && lots.poster ? el("button", { type: "button", class: "by", "data-key": "by", onclick: () => ctx.go({ at: "stall", who: seller }) }, said(lots.poster.by)) : null);
+      place.at === "lot" && seller && lots.poster ? el("button", { type: "button", class: "by", "data-key": "by", "data-content": true, onclick: () => ctx.go({ at: "stall", who: seller }) }, said(lots.poster.by)) : null);
     if (place.at === "lot") {
       if (!full || full === "gone") document.documentElement.style.setProperty("--bar", COLORS.lime);
       if (full === "gone") mount("gone", () => nothing("No such thing", "This link leads nowhere. Ask for it again.", go("Sell something", "again", () => ctx.go({ at: "new" }))));
@@ -160,6 +160,8 @@ async function open(app: App, stage: Stage | null): Promise<void> {
   if (stage === "new") await news.fill({ name: "Folding bike", floor: "80", hold: "250", place: "12 Alder Street", by: "Alder Street Finds", note: "New tires", color: "yellow" }, await fetch("./things/bike.webp").then((r) => r.blob()).catch(() => null));
   addEventListener("popstate", (e) => { sheet.away(); void enter((e.state as Place | null) ?? { at: "home" }); });
   addEventListener("hashchange", () => { const n = idFromHash(location.hash, "lot"); if (typeof n === "number" && (place.at !== "lot" || place.id !== n)) void enter({ at: "lot", id: n }); });
+  // A scroll bar that comes or goes changes the width without a resize event.
+  new ResizeObserver(() => { draw(); bare.fit(); }).observe(document.documentElement);
   addEventListener("resize", () => { draw(); bare.fit(); });
   w.state.subscribe(() => draw());
 

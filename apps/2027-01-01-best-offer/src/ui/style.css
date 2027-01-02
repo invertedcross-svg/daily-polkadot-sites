@@ -66,7 +66,7 @@ main:focus { outline: none; }
 
 .sign { font: 700 var(--sign) / 1.05 "Mozilla Headline", sans-serif; margin: calc(var(--u) * 19) var(--m) 0; }
 .terms, .about, .sample, .line { margin: calc(var(--u) * 8) var(--m) 0; max-width: 32em; }
-.about { padding-bottom: calc(var(--u) * 2); }
+.about + .about { margin-top: 0; }
 .line { font-weight: 700; font-size: var(--row); line-height: 1.2; }
 .terms + .go, .about + .go, .line + .go, .sign + .go { margin-top: calc(var(--u) * 18); }
 .quiet { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; min-height: 44px; }

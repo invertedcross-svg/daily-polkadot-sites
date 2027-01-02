@@ -99,7 +99,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
   }
   private about(f: Full): Kid {
     const p = this.poster;
-    return p ? el("p", { class: "about" }, p.note ? [said(p.note), " "] : null, "Collect at ", said(p.place || p.by), ".") : el("p", { class: "about" }, `No. ${f.id}. The photo is gone: photos stay two weeks.`);
+    return p ? [p.note ? el("p", { class: "about", "data-content": true }, p.note) : null, el("p", { class: "about" }, "Collect at ", said(p.place || p.by), ".")] : el("p", { class: "about" }, `No. ${f.id}. The photo is gone: photos stay two weeks.`);
   }
   private typed(): void {
     const f = this.full(), v = parseCash(this.field.value);
@@ -146,8 +146,8 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     const by = signTime(l.collectBy, now), place = this.poster?.place || this.poster?.by || "", answer = signTime(l.missedAt + ANSWER, now);
     const has = (who: Kid, verb: string) => el("p", { class: "line" }, who, verb);
     const kids: Kid[] = [this.big(l.price)];
-    const have = () => go(l.state === "missed" ? "Yes, I have it" : "I have it", "gotit", () => this.ask(gotItCall(id), "Is it in your hands?", [["Goes to the seller", cash(l.price)], ["After that", "It can’t come back"]], "I have it"));
-    const never = () => go(`No, send my ${price} back`, "never", () => this.ask(objectCall(id), "It was never handed over?", [["Comes back to you", cash(l.price)]], "Send it back"));
+    const have = () => go("I have it", "gotit", () => this.ask(gotItCall(id), "Is it in your hands?", [["Goes to the seller", cash(l.price)], ["After that", "It can’t come back"]], "I have it"));
+    const never = () => go(`Send my ${price} back`, "never", () => this.ask(objectCall(id), "It was never handed over?", [["Comes back to you", cash(l.price)]], "Send it back"));
     if (l.state === "done") {
       if (buyer) kids.push(has(l.paid === l.price ? "Yours now" : "Back with you", ""), el("p", { class: "terms" }, l.paid === l.price ? "The seller has the money." : l.paid ? `${money(l.price - l.paid)} came back. ${money(l.paid)} went to the seller.` : `${price} came back.`));
       else if (seller) kids.push(has(l.paid === l.price ? "Paid" : l.paid ? `${money(l.paid)} is yours` : "It went back", ""), el("p", { class: "terms" }, l.paid === l.price ? `${price} is with you.` : l.paid ? "They never came. It’s yours to sell again." : "They said it was never handed over."));
