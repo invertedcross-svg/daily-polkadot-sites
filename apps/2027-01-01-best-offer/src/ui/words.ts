@@ -14,7 +14,7 @@ const refused: Record<string, string> = {
 };
 const said: Partial<Record<Failure["code"], string>> = {
   "no-host": "This needs the Polkadot app.",
-  "no-account": "The Polkadot app didn’t share your account. Say yes when it asks.",
+  "no-account": "Sign in to the Polkadot app, and say yes when it asks for your account.",
   "not-allowed": "Try again, and say yes when the Polkadot app asks.",
   declined: "You said no, so nothing happened.",
   timeout: "The network is slow. Nothing happened.",
