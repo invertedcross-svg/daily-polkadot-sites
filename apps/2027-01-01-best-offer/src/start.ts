@@ -90,14 +90,19 @@ async function open(app: App, stage: Stage | null): Promise<void> {
   };
   const lots = new LotPage(ctx), news = new NewPage(ctx), list = new ListPage(ctx);
 
+  /** True when a screen has taken long enough to say that it is coming. */
+  let slow = false;
   async function enter(p: Place): Promise<void> {
     place = p;
-    page.dataset.at = p.at;
-    await w.show(p.at === "lot" ? p.id : null);
+    slow = false;
+    const timer = setTimeout(() => { slow = true; draw(); }, 500);
+    await w.put(p.at === "lot" ? p.id : null);
     if (place !== p) return;
     if (p.at === "lot") await lots.show();
     if (p.at === "stall") { stall = { who: p.who, list: null, by: "" }; await showStall(p.who); }
     if (p.at === "new") news.show(w.state.get().now || Math.floor(Date.now() / 1000), !w.state.get().selling?.length);
+    clearTimeout(timer);
+    slow = true; // whatever is still missing now says so
     scrollTo(0, 0);
     draw();
     page.focus({ preventScroll: true });
@@ -115,6 +120,8 @@ async function open(app: App, stage: Stage | null): Promise<void> {
     bare.draw({ offers: [], seen: null, best: 0, me: null });
     return [bare.el, el("section", { class: "deal" }, el("p", { class: "line" }, terms), ...kids)];
   };
+  /** While the chain is read: the poster with nothing on it yet. */
+  const waiting = (): HTMLElement[] => { page.dataset.at = "lot"; bare.draw({ offers: [], seen: null, best: 0, me: null }); void bare.set("One moment", null); return [bare.el, el("section", { class: "deal" })]; };
   let shown = "";
   /** Puts a screen's own elements on the page, once. */
   function mount(key: string, kids: () => HTMLElement[]): void {
@@ -134,7 +141,7 @@ async function open(app: App, stage: Stage | null): Promise<void> {
     if (place.at === "lot") {
       if (!full || full === "gone") document.documentElement.style.setProperty("--bar", COLORS.lime);
       if (full === "gone") mount("gone", () => nothing("No such thing", "This link leads nowhere. Ask for it again.", go("Sell something", "again", () => ctx.go({ at: "new" }))));
-      else if (!full) mount(v.trouble ? "trouble" : "wait", () => (v.trouble ? nothing("Can’t reach it", trouble(v.trouble), go("Try again", "retry", () => void enter(place))) : []));
+      else if (!full || lots.of !== full.id) { if (v.trouble || slow) mount(v.trouble ? "trouble" : "wait", () => (v.trouble ? nothing("Can’t reach it", trouble(v.trouble), go("Try again", "retry", () => void enter(place))) : waiting())); }
       else {
         document.documentElement.style.setProperty("--bar", COLORS[lots.poster?.color ?? "lime"]);
         mount(`lot ${full.id}`, () => [lots.stage.el, lots.deal]);
@@ -150,7 +157,7 @@ async function open(app: App, stage: Stage | null): Promise<void> {
       news.fit();
       return;
     }
-    if (place.at === "home" && v.selling === null) { mount(v.trouble ? "trouble" : "wait", () => (v.trouble ? nothing("Can’t reach it", trouble(v.trouble), go("Try again", "retry", () => void enter(place))) : [])); return; }
+    if (place.at === "home" && v.selling === null) { if (v.trouble || slow) mount(v.trouble ? "trouble" : "wait", () => (v.trouble ? nothing("Can’t reach it", trouble(v.trouble), go("Try again", "retry", () => void enter(place))) : waiting())); return; }
     mount("list", () => [list.el]);
     if (place.at === "home") list.draw("Yours", [{ name: "You sell", list: v.selling ?? [] }, { name: "You offered", list: v.wanting ?? [] }], true);
     else list.draw(stall.by || "For sale", [{ name: "", list: stall.list ?? [] }], false);
@@ -160,6 +167,8 @@ async function open(app: App, stage: Stage | null): Promise<void> {
   document.documentElement.style.setProperty("--u", `${frame().u}px`);
   const first: Place = stage ? OPENS[stage] : placeIn(location.hash) ?? { at: "home" };
   history.replaceState(first, "");
+  const waits = setTimeout(shownNow, 1200);
+  w.state.subscribe(() => draw());
   await enter(first);
   if (stage === "new") await news.fill({ name: "Folding bike", floor: "80", hold: "250", place: "12 Alder Street", by: "Alder Street Finds", note: "New tires", color: "yellow" }, await fetch("./things/bike.webp").then((r) => r.blob()).catch(() => null));
   addEventListener("popstate", (e) => { sheet.away(); void enter((e.state as Place | null) ?? { at: "home" }); });
@@ -167,7 +176,6 @@ async function open(app: App, stage: Stage | null): Promise<void> {
   // A scroll bar that comes or goes changes the width without a resize event.
   new ResizeObserver(() => { draw(); bare.fit(); }).observe(document.documentElement);
   addEventListener("resize", () => { draw(); bare.fit(); });
-  w.state.subscribe(() => draw());
 
   // Nothing waits for a tap when the clock strikes: the page looks again at that second.
   let due = 0;
@@ -181,5 +189,7 @@ async function open(app: App, stage: Stage | null): Promise<void> {
     setInterval(look, POLL);
     document.addEventListener("visibilitychange", look);
   }
-  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.removeAttribute("data-wait")));
+  clearTimeout(waits);
+  shownNow();
+  function shownNow(): void { requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.removeAttribute("data-wait"))); }
 }

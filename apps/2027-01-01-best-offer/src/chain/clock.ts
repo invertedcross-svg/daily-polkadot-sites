@@ -26,12 +26,16 @@ export class Drand implements Clock {
   async number(opensAt: number): Promise<string | null> {
     const round = this.round(opensAt), have = this.known.get(round);
     if (have) return have;
-    this.asked ??= this.allow().catch(() => undefined);
-    await this.asked;
+    // Where the network is open already, nobody has to be asked.
+    const at = (await this.ask(round, 4_000)) ?? (await (this.asked ??= this.allow().catch(() => undefined)), await this.ask(round, 8_000));
+    if (at) this.known.set(round, at);
+    return at;
+  }
+  private async ask(round: number, wait: number): Promise<string | null> {
     for (const host of AT) {
       const body = fetch(`https://${host}/${CLOCK.hash}/public/${round}`).then((x) => (x.ok ? (x.json() as Promise<unknown>) : null)).catch(() => null);
-      const r = (await timeout(body, 8_000, null)) as { signature?: unknown } | null;
-      if (typeof r?.signature === "string" && isSigned(round, r.signature)) { this.known.set(round, r.signature); return r.signature; }
+      const r = (await timeout(body, wait, null)) as { signature?: unknown } | null;
+      if (typeof r?.signature === "string" && isSigned(round, r.signature)) return r.signature;
     }
     return null;
   }

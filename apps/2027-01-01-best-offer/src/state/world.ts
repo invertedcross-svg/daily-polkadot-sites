@@ -52,26 +52,38 @@ export class World {
 
   constructor(d: Deps) { this.d = d; this.sample = d.sample; }
 
-  /** Puts a thing on screen. */
-  async show(id: number | null): Promise<void> {
-    if (id !== this.id) { this.id = id; this.state.set({ full: null, mine: null, seen: null }); }
-    await this.look();
+  private turn(id: number | null): void { if (id !== this.id) { this.id = id; this.state.set({ full: null, mine: null, seen: null }); } }
+  /** Reads a thing, and its numbers when they are out. */
+  async show(id: number | null): Promise<void> { this.turn(id); await this.look(); }
+  /** The same for a screen: it is done once the thing itself is here, and the numbers follow. */
+  async put(id: number | null): Promise<void> {
+    this.turn(id);
+    const full = await this.fetch();
+    if (full) void this.reveal(full, this.state.get().now).catch(() => undefined); // the clock can take a while
   }
   /** Reads everything again. It never throws: `trouble` says what is wrong. */
   async look(): Promise<void> {
+    const full = await this.fetch();
+    if (full) await this.reveal(full, this.state.get().now).catch(() => undefined);
+  }
+  /** What the chain says now. */
+  private async fetch(): Promise<Full | null> {
     const id = this.id;
     try {
       const c = await this.d.reader(), me = c.me();
       const full = id === null ? null : await readFull(c, id).catch((e: unknown) => { if (toChainError(e).failure.code === "reverted") return "gone" as const; throw e; });
       const mine = id === null ? null : await this.mine(id);
-      if (this.id !== id) return;
-      this.state.set({ me, now: c.now(), full, mine, trouble: null });
-      if (full && full !== "gone") await this.reveal(full, c.now());
+      if (this.id !== id) return null;
+      const same = this.state.get().full, before = this.state.get().seen;
+      // What the chain has written down already shows at once. The rest waits for the clock.
+      const told = full && full !== "gone" ? (full.lot.state !== "selling" ? this.read(full, mine, me) : same && same !== "gone" && same.id === full.id ? before : null) : null;
+      this.state.set({ me, now: c.now(), full, mine, seen: told, trouble: null });
       if (me) {
         const [selling, wanting, owed] = await Promise.all([readSelling(c, me), readWanting(c, me), readOwed(c, me)]);
         this.state.set({ selling, wanting, owed });
       } else this.state.set({ selling: [], wanting: [], owed: 0n });
-    } catch (e) { this.state.set({ trouble: toChainError(e).failure }); }
+      return full === "gone" ? null : full;
+    } catch (e) { this.state.set({ trouble: toChainError(e).failure }); return null; }
   }
   /** What a seller has up. */
   async stall(who: string): Promise<Listed[]> { return readSelling(await this.d.reader(), who); }
@@ -99,19 +111,21 @@ export class World {
     if (lot.state === "calledoff" || now < World.opensFor(lot.opensAt) || !offers.length) { this.state.set({ seen: null }); return; }
     const known = offers.every((o) => this.opened.has(o.shut)), number = known ? null : await this.d.clock.number(lot.opensAt);
     const own = this.state.get().mine, me = this.state.get().me;
-    const seen: Seen[] = [];
-    for (const [i, o] of offers.entries()) {
-      if (!this.opened.has(o.shut) && number) {
-        this.opened.set(o.shut, unshut(o.shut, number));
-        await new Promise((r) => setTimeout(r, 0));
-      }
-      // Without the clock, a phone can still open its owner's.
-      const inside = this.opened.get(o.shut) ?? (o.who === me && own ? own : null), ok = fits(id, lot, o, inside);
-      seen.push({ who: o.who, at: o.at, place: i + 1, amount: ok ? inside.amount : o.open ? o.amount : null, name: ok ? inside.name : "", salt: ok ? inside.salt : null });
+    for (const o of offers) if (!this.opened.has(o.shut) && number) {
+      this.opened.set(o.shut, unshut(o.shut, number));
+      await new Promise((r) => setTimeout(r, 0));
     }
+    const seen = this.read(f, own, me);
     if (this.id !== id) return;
     // Nothing to show when neither the clock nor the chain has told.
     this.state.set({ seen: seen.some((s) => s.amount !== null && s.who !== me) || known || number || lot.state !== "selling" ? seen : null });
+  }
+  /** Each offer as far as it is known here. Without the clock, a phone can still open its owner's. */
+  private read({ id, lot, offers }: Full, own: Mine | null, me: string | null): Seen[] {
+    return offers.map((o, i) => {
+      const inside = this.opened.get(o.shut) ?? (o.who === me && own ? own : null), ok = fits(id, lot, o, inside);
+      return { who: o.who, at: o.at, place: i + 1, amount: ok ? inside.amount : o.open ? o.amount : null, name: ok ? inside.name : "", salt: ok ? inside.salt : null };
+    });
   }
   /** The call that writes the open amounts down and moves the money. */
   settling(f: Full, seen: readonly Seen[]): Call {

@@ -26,6 +26,9 @@ export class LotPage {
   private name = "";
   private copied = false;
   private html = "";
+  private looking = false;
+  /** The thing this page is set for. */
+  of: number | null = null;
   private field: HTMLInputElement;
 
   constructor(ctx: Ctx) {
@@ -36,9 +39,21 @@ export class LotPage {
   async show(): Promise<void> {
     [this.amount, this.copied, this.html] = [null, false, ""];
     const f = this.full();
-    this.poster = f ? await this.ctx.w.poster(f.lot.poster) : null;
-    if (f) { this.name = f.lot.name; await this.stage.set(f.lot.name, this.poster); }
+    if (!f) return;
+    this.name = f.lot.name;
+    // The photo can take a while to come. Everything else is here already, so it doesn't wait.
+    const coming = this.ctx.w.poster(f.lot.poster), now = await Promise.race([coming, new Promise<undefined>((r) => setTimeout(r, 400, undefined))]);
+    this.looking = now === undefined;
+    this.poster = now ?? null;
+    await this.stage.set(f.lot.name, this.poster);
+    this.of = f.id;
     this.draw();
+    if (now === undefined) void coming.then(async (p) => {
+      if (this.full()?.id !== f.id) return;
+      [this.looking, this.poster] = [false, p];
+      await this.stage.set(f.lot.name, p);
+      this.ctx.draw();
+    });
   }
   full(): Full | null { const { full } = this.ctx.w.state.get(); return full === "gone" ? null : full; }
   private best(f: Full, seen: readonly Seen[] | null): number { return f.lot.best || bestOf((seen ?? []).map((s) => ({ open: s.amount !== null, amount: s.amount ?? 0n, at: s.at }))); }
@@ -99,7 +114,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
   }
   private about(f: Full): Kid {
     const p = this.poster;
-    return p ? [p.note ? el("p", { class: "about", "data-content": true }, p.note) : null, el("p", { class: "about" }, "Collect at ", said(p.place || p.by), ".")] : el("p", { class: "about" }, `No. ${f.id}. The photo is gone: photos stay two weeks.`);
+    return p ? [p.note ? el("p", { class: "about", "data-content": true }, p.note) : null, el("p", { class: "about" }, "Collect at ", said(p.place || p.by), ".")] : el("p", { class: "about" }, this.looking ? "The photo is on its way." : "The photo is gone. Photos stay two weeks.");
   }
   private typed(): void {
     const f = this.full(), v = parseCash(this.field.value);
