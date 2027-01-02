@@ -1,0 +1,413 @@
+{
+ "blocked": true,
+ "counts": {
+  "block": 2,
+  "count": 0,
+  "note": 1
+ },
+ "home": "start",
+ "screens": [
+  {
+   "screen": "asked",
+   "words": 24,
+   "dataWords": 14,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "claim",
+   "words": 20,
+   "dataWords": 11,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "due",
+   "words": 20,
+   "dataWords": 5,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "held-declined (dialog)",
+   "words": 21,
+   "dataWords": 17,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "held",
+   "words": 23,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "home",
+   "words": 15,
+   "dataWords": 10,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "invite",
+   "words": 34,
+   "dataWords": 9,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "join",
+   "words": 27,
+   "dataWords": 13,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "join-review (dialog)",
+   "words": 16,
+   "dataWords": 23,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "link-late",
+   "words": 17,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "link-short (dialog)",
+   "words": 27,
+   "dataWords": 23,
+   "first": null,
+   "pages": null,
+   "longBlocks": 3
+  },
+  {
+   "screen": "link-used",
+   "words": 20,
+   "dataWords": 6,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "loans",
+   "words": 20,
+   "dataWords": 24,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "offered",
+   "words": 19,
+   "dataWords": 18,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "out",
+   "words": 15,
+   "dataWords": 7,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "send",
+   "words": 25,
+   "dataWords": 15,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "settle",
+   "words": 24,
+   "dataWords": 15,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "settled",
+   "words": 17,
+   "dataWords": 10,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "start-decider",
+   "words": 42,
+   "dataWords": 14,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "start-empty",
+   "words": 26,
+   "dataWords": 14,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "start",
+   "words": 24,
+   "dataWords": 16,
+   "first": 30,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "start-word",
+   "words": 28,
+   "dataWords": 25,
+   "first": null,
+   "pages": 1.2,
+   "longBlocks": 0
+  }
+ ],
+ "readingGrade": 1.6,
+ "interface": {
+  "chain": 17,
+  "domain": 11,
+  "ui": 915,
+  "chat": 313
+ },
+ "docs": {
+  "README.md": 274,
+  "PRODUCT.md": 1088
+ },
+ "longestStrings": [
+  {
+   "text": "#version 300 es precision highp float;precision highp int; uniform vec2 size;uniform float px,edge,t,side,scale;out vec4 color; float hash(vec2 p,int s){uvec3 q=uvec3(ivec3(ivec2(p),s))*uvec3(1597334673u,0xe35e67b1u,0xa6ca9d49u);uint n=(q.x^q.y^q.z)*1597334673u;n^=n>>15;n*=0x85ebca6bu;n^=n>>13;return float(n)/4294967295.;} float noise(vec2 p,int s){vec2 i=floor(p),f=p-i,u=f*f*(3.-2.*f);return mix(mix(hash(i,s),hash(i+vec2(1,0),s),u.x),mix(hash(i+vec2(0,1),s),hash(i+vec2(1,1),s),u.x),u.y);} float folds(vec2 p,int s,int n){float v=0.,a=.5;for(int i=0;i",
+   "words": 34,
+   "file": "src/ui/sea.ts",
+   "line": 11,
+   "area": "ui"
+  },
+  {
+   "text": "1.5){ // sand, darker where the water has just been vec3 dry=vec3(.861,.565,.371),wet=vec3(.482,.275,.188); float ripple=folds(vec2(p.x*1.2,p.y*7.+folds(p*2.,8,3)*1.5),6,4); col=mix(dry,wet,near(-70.,-4.,d));col*=.93+.1*ripple+.05*(hash(floor(c*2.),5)-.5); col*=1.-.35*exp(-pow((d+5.)/5.,2.)); } if(d>-1.5){ vec3 deep=vec3(.0021,.0545,.0704),mid=vec3(.0033,.1444,.162),shoal=vec3(.0497,.4564,.3813); vec3 sea=mix(deep,mid,1.-near(120.,520.,d));sea=mix(sea,shoal,pow(1.-near(0.,110.,d),1.3)); float still=.35+.65*(1.-near(96.,124.,d)); // quiet under the words sea+=glints(p*vec2(1.5,1.9))*(.05+.34*(1.-near(10.,170.,d)))*still*vec3(.2,.95,.85); sea*=.9+.2*folds(vec2(p.x*.8,p.y*2.2),7,3); if(d",
+   "words": 28,
+   "file": "src/ui/sea.ts",
+   "line": 27,
+   "area": "ui"
+  },
+  {
+   "text": "lends things out, with a deposit. If a loan goes wrong and they can’t agree, you pick the sum.",
+   "words": 19,
+   "file": "src/ui/links.ts",
+   "line": 96,
+   "area": "ui"
+  },
+  {
+   "text": ".5?c.yx:c; // x along the shore, y toward it vec2 p=g/scale; float line=edge+52.*(folds(vec2(p.x*.9+.3,.4+t*.03),1,3)-.45)+10.*sin(p.x*1.9+1.1)+5.*(2.*folds(vec2(p.x*5.,p.y*2.),4,2)-.8); float d=line-g.y;vec3 col; if(d",
+   "words": 17,
+   "file": "src/ui/sea.ts",
+   "line": 23,
+   "area": "ui"
+  },
+  {
+   "text": "n;i++){v+=a*noise(p,s+i);p=vec2(1.6*p.x+1.2*p.y+3.1,-1.2*p.x+1.6*p.y+1.7);a*=.5;}return v;} float glints(vec2 p){vec2 w=vec2(folds(p*.7+t*.05,9,3),folds(p*.7+vec2(5,2)-t*.04,13,3))*1.6;float n=noise(p+w,2),m=noise(p*1.9+vec2(-w.y,w.x),5);float r=1.-abs(2.*n-1.),q=1.-abs(2.*m-1.);return clamp(pow(r,9.)*.8+pow(q,11.)*.55,0.,1.);} float web(vec2 p,int s){vec2 i=floor(p);float a=9.,b=9.;for(int x=-1;x",
+   "words": 16,
+   "file": "src/ui/sea.ts",
+   "line": 16,
+   "area": "ui"
+  },
+  {
+   "text": "Sign in to the Polkadot app, and say yes when it asks for your account.",
+   "words": 15,
+   "file": "src/ui/words.ts",
+   "line": 21,
+   "area": "ui"
+  },
+  {
+   "text": "Your free credit for the network’s fee hasn’t arrived. Try again in a minute.",
+   "words": 14,
+   "file": "src/ui/words.ts",
+   "line": 25,
+   "area": "ui"
+  },
+  {
+   "text": "230.){ vec2 w=vec2(folds(p*3.+t*.06,21,3),folds(p*3.+vec2(4,1)-t*.05,23,3))-.5; float w1=web(p*vec2(5,6.5)+w*2.4,11),w2=web(p*vec2(12,15)+w*4.,15),where=folds(vec2(p.x*1.6+2.,p.y*3.),25,3); float a=1.-near(3.,7.,d),b=(1.-near(6.,30.,d))*max(1.-near(.1,.3,w1),1.-near(.06,.22,w2)); float foam=max(a,b)+(lace(d,mix(36.+12.*sin(p.x*2.1+1.5+t*.2),58.+22.*sin(p.x*2.1+1.5+t*.2),side),mix(18.,26.,side),.26,.95,w1,w2,where)+lace(d,128.+26.*sin(p.x*1.6+4.+t*.15),24.,.18,.6,w1,w2,where))*clamp((still-.35)/.65,0.,1.); sea=mix(sea,vec3(.89,.955,.92),clamp(foam,0.,1.)); } col=mix(col,sea,near(-1.2,1.2,d)); } color=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),1); }",
+   "words": 11,
+   "file": "src/ui/sea.ts",
+   "line": 39,
+   "area": "ui"
+  },
+  {
+   "text": "You have {…} in the Polkadot app. Add {…} there, then try again.",
+   "words": 11,
+   "file": "src/ui/words.ts",
+   "line": 30,
+   "area": "ui"
+  },
+  {
+   "text": "Part of this link is missing. Ask for it again.",
+   "words": 10,
+   "file": "src/ui/links.ts",
+   "line": 51,
+   "area": "ui"
+  },
+  {
+   "text": "Neither of you: a contract on Paseo, a test network",
+   "words": 10,
+   "file": "src/ui/links.ts",
+   "line": 60,
+   "area": "ui"
+  },
+  {
+   "text": "This isn’t what your link said. Don’t hand it over.",
+   "words": 10,
+   "file": "src/ui/loan.ts",
+   "line": 94,
+   "area": "ui"
+  },
+  {
+   "text": "? Ask for someone you both trust, before you pay.",
+   "words": 9,
+   "file": "src/ui/links.ts",
+   "line": 72,
+   "area": "ui"
+  },
+  {
+   "text": "Your last chance to ask for any of it",
+   "words": 9,
+   "file": "src/ui/loan.ts",
+   "line": 96,
+   "area": "ui"
+  },
+  {
+   "text": "The app said no. The chat tells you too.",
+   "words": 9,
+   "file": "src/ui/loan.ts",
+   "line": 105,
+   "area": "ui"
+  },
+  {
+   "text": "You said no in the Polkadot app. Nothing moved.",
+   "words": 9,
+   "file": "src/ui/words.ts",
+   "line": 23,
+   "area": "ui"
+  },
+  {
+   "text": "The photo didn’t save. Try again. The app said: {…}.",
+   "words": 9,
+   "file": "src/ui/words.ts",
+   "line": 33,
+   "area": "ui"
+  },
+  {
+   "text": "Copied. Send it to {…}: a yes shows up here.",
+   "words": 9,
+   "file": "src/ui/write.ts",
+   "line": 145,
+   "area": "ui"
+  },
+  {
+   "text": "If you two can’t agree, who picks the sum?",
+   "words": 9,
+   "file": "src/ui/write.ts",
+   "line": 151,
+   "area": "ui"
+  },
+  {
+   "text": "This is your own link. Send it to",
+   "words": 8,
+   "file": "src/ui/links.ts",
+   "line": 57,
+   "area": "ui"
+  },
+  {
+   "text": "knows. You’ll hear if there’s something to settle.",
+   "words": 8,
+   "file": "src/ui/links.ts",
+   "line": 91,
+   "area": "ui"
+  },
+  {
+   "text": "Open the first link again to see why.",
+   "words": 8,
+   "file": "src/ui/loan.ts",
+   "line": 52,
+   "area": "ui"
+  },
+  {
+   "text": ". You pick the sum if it goes wrong.",
+   "words": 8,
+   "file": "src/ui/loan.ts",
+   "line": 115,
+   "area": "ui"
+  },
+  {
+   "text": "Can’t reach your loans. The money is safe.",
+   "words": 8,
+   "file": "src/ui/loan.ts",
+   "line": 169,
+   "area": "ui"
+  },
+  {
+   "text": "Try again and say yes in the app.",
+   "words": 8,
+   "file": "src/ui/words.ts",
+   "line": 22,
+   "area": "ui"
+  }
+ ],
+ "excuses": [],
+ "skipped": [
+  "design-words: no DESIGN.md."
+ ],
+ "findings": [
+  {
+   "rule": "chat-words",
+   "where": "src/worker/",
+   "measured": "313 words",
+   "limit": 300,
+   "over": 1.0433333333333332,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "interface-words",
+   "where": "index.html and src/",
+   "measured": "926 words",
+   "limit": 900,
+   "over": 1.028888888888889,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "label-long",
+   "state": "home",
+   "where": "home span",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "span",
+   "text": "Lend the trailer again",
+   "over": 1,
+   "states": [
+    "home"
+   ],
+   "level": "note"
+  }
+ ]
+}

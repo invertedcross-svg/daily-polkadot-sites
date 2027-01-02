@@ -1,0 +1,9 @@
+# Tells: 2026-12-29-comes-back
+
+**Pass.** First viewport 0 (block at 3), worst screen 0 (block at 5), source 0 (block at 5), 0 distinct tells. Tells with one cause count once.
+
+
+Fix the ground and layout findings first: they clear several rows at once. Look an id up in design/tells.md.
+
+| id | level | what | where | measured | do this instead |
+|---|---|---|---|---|---|

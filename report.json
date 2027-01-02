@@ -1,0 +1,1190 @@
+[
+  {
+    "state": "start",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1620,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-word",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1799,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-decider",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1788,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1799,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2341,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join-review",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2644,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "loans",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2112,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "held",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2093,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2654,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "claim",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2387,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "out",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2106,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "due",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2092,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "asked",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2606,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offered",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2690,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "settle",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2692,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "settled",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2083,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "invite",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2089,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-short",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2621,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-used",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2334,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-late",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2331,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "held-declined",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2654,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-empty",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2085,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1494,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-word",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1782,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-decider",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1789,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1780,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2331,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join-review",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2636,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "loans",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2096,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "held",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2094,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2638,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "claim",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2395,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "out",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2092,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "due",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2091,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "asked",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2602,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offered",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2604,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "settle",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2693,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "settled",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2082,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "invite",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2086,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-short",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2646,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-used",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2344,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-late",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2340,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "held-declined",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2658,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-empty",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2091,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1672,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-word",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1960,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-decider",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1954,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2060,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2588,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join-review",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2881,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "loans",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2265,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "held",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2266,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2816,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "claim",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2558,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "out",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2269,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "due",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2265,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "asked",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3042,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offered",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2779,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "settle",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2775,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "settled",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2251,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "invite",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2261,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-short",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2887,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-used",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2603,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-late",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2598,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "held-declined",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2832,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-empty",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2262,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1672,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-word",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1962,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-decider",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1951,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1967,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2592,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join-review",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2896,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "loans",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2263,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "held",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2266,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2830,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "claim",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2567,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "out",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2267,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "due",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2268,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "asked",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2778,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offered",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2780,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "settle",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3036,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "settled",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2256,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "invite",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2264,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-short",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2885,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-used",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2593,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-late",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2590,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "held-declined",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2885,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-empty",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2321,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-word",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-decider",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join-review",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "loans",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "held",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "claim",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "out",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "due",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "asked",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offered",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "settle",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "settled",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "invite",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-short",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-used",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-late",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "held-declined",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-empty",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-word",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-decider",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "send",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join-review",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "loans",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "held",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "claim",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "out",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "due",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "asked",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "offered",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "settle",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "settled",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "invite",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-short",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-used",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "link-late",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "held-declined",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "start-empty",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "source": "commons",
+  "query": "category:\"Trailers\"",
+  "total": 50,
+  "checked": 50,
+  "failed": 0,
+  "refused": {
+    "license is CC BY-SA 3.0": 8,
+    "narrower than 961 px": 2,
+    "license is CC BY-SA 2.5": 1,
+    "license is CC BY 2.5": 1,
+    "license is CC BY 2.0": 7,
+    "license is CC BY-SA 2.0": 8,
+    "license is CC BY-SA 3.0 de": 3,
+    "license is CC BY-SA 4.0": 17
+  },
+  "items": [
+    {
+      "id": "15466977",
+      "title": "2011 (3)",
+      "maker": "Дмитрий Усынин",
+      "date": "01.09.2009",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:2011_(3).jpg",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "id": "17113020",
+      "title": "ABANDONED TRAILERS AND A WRECKED PLANE ON THE ERODED REMAINS OF A WINTER ICE STRIP (NEAR MILE 295). THE VIEW IS SOUTH SOUTHWEST ACROSS THE KANUTI RIVER. THESE REMAINS DATE BACK TO THE 1970-71 ICE ROAD WHEN A ROUGH TRAIL WAS CUT NORTH FROM THE YUKON RIVER TO SAGWON. THE NEW PIPELINE ROUTE PASSES WEST OF THIS POINT",
+      "maker": "Dennis Cowals",
+      "date": "August 1973 date QS:P571,+1973-08-00T00:00:00Z/10",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:ABANDONED_TRAILERS_AND_A_WRECKED_PLANE_ON_THE_ERODED_REMAINS_OF_A_WINTER_ICE_STRIP_(NEAR_MILE_295)._THE_VIEW_IS_SOUTH..._-_NARA_-_550540.jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:ABANDONED_TRAILERS_AND_A_WRECKED_PLANE_ON_THE_ERODED_REMAINS_OF_A_WINTER_ICE_STRIP_(NEAR_MILE_295)._THE_VIEW_IS_SOUTH..._-_NARA_-_550540.jpg",
+      "width": 3000,
+      "height": 2004
+    },
+    {
+      "id": "17566665",
+      "title": "20110830Wanderimker Reilingen6",
+      "maker": "AnRo0002",
+      "date": "Taken on 30 August 2011",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:20110830Wanderimker_Reilingen6.jpg",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 2500,
+      "height": 1875
+    }
+  ]
+}

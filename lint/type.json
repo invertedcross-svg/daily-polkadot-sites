@@ -1,0 +1,87 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 3,
+  "note": 0
+ },
+ "home": "start",
+ "sizes": [
+  17,
+  22,
+  38,
+  96
+ ],
+ "families": [
+  "Overpass Variable",
+  "Rokkitt Variable"
+ ],
+ "loaded": [
+  "Overpass Variable|100 900|normal",
+  "Rokkitt Variable|100 900|normal"
+ ],
+ "excuses": [],
+ "skipped": [],
+ "findings": [
+  {
+   "rule": "timid-scale",
+   "state": "start",
+   "where": "start",
+   "measured": "38 over 17 px, 2.2 times",
+   "limit": "3 times",
+   "over": 1.3421052631578947,
+   "states": [
+    "start"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "measure",
+   "state": "join",
+   "where": "join p.say",
+   "selector": "p.say",
+   "text": "Dan lends you the trailer, and your $150 deposit comes back Sunday, 6 pm. Damage is paid if you agree or Sam decides.",
+   "measured": "about 21 characters a line",
+   "limit": "28 at least",
+   "over": 1.3162393162393162,
+   "states": [
+    "join",
+    "join-review",
+    "link-short",
+    "invite",
+    "join desktop",
+    "join-review desktop",
+    "link-short desktop"
+   ],
+   "hits": 7,
+   "level": "count"
+  },
+  {
+   "rule": "display-leading",
+   "state": "claim desktop",
+   "where": "claim desktop p.say",
+   "selector": "p.say",
+   "text": "Ask Priya for of the $150.",
+   "measured": "1.24 at 60 px",
+   "limit": "1.15",
+   "over": 1.0782608695652174,
+   "states": [
+    "claim desktop",
+    "invite desktop",
+    "join desktop",
+    "join-review desktop",
+    "link-late desktop",
+    "link-short desktop",
+    "link-used desktop",
+    "send desktop",
+    "start-decider desktop",
+    "start desktop",
+    "start-empty desktop",
+    "start-word desktop"
+   ],
+   "hits": 12,
+   "level": "count"
+  }
+ ]
+}

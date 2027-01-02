@@ -1,0 +1,117 @@
+{
+  "source": "commons",
+  "query": "category:\"Automobile rear lights\"",
+  "total": 50,
+  "checked": 50,
+  "failed": 0,
+  "refused": {
+    "license is FAL": 2,
+    "license is CC BY-SA 3.0": 1,
+    "license is CC BY-SA 2.0": 6,
+    "license is CC BY-SA 3.0 it": 20,
+    "license is CC BY 2.0": 4,
+    "license is CC BY-SA 2.0 it": 1,
+    "license is CC BY 2.0 it": 2,
+    "license is CC BY 3.0": 1,
+    "license is CC BY-SA 4.0": 4,
+    "license is CC BY 4.0": 1
+  },
+  "items": [
+    {
+      "id": "11974624",
+      "title": "1930 Graham sedan tl",
+      "maker": "CZmarlin — Christopher Ziemnowicz, releases all rights but a photo credit would be appreciated if this image is used anywhere other than Wikipedia. Please leave a note at Wikipedia here . Thank you!",
+      "date": "2010-10-09",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:1930_Graham_sedan_tl.jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:1930_Graham_sedan_tl.jpg",
+      "width": 1944,
+      "height": 2592
+    },
+    {
+      "id": "17045243",
+      "title": "001 MiTo2",
+      "maker": "Pava",
+      "date": "",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:001_MiTo2.jpg",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 3240,
+      "height": 4320
+    },
+    {
+      "id": "24899623",
+      "title": "1926 Sunbeam Tourer pic-006",
+      "maker": "Alf van Beem",
+      "date": "2013-02-17 13:09:50",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:1926_Sunbeam_Tourer_pic-006.JPG",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 4608,
+      "height": 3456
+    },
+    {
+      "id": "30770095",
+      "title": "'14 Infiniti QX80 -- Rear (MIAS '14)",
+      "maker": "Bull-Doser",
+      "date": "2014-01-22",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:%2714_Infiniti_QX80_--_Rear_(MIAS_%2714).jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:%2714_Infiniti_QX80_--_Rear_(MIAS_%2714).jpg",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "id": "34797384",
+      "title": "1948 Nash Ambassador convertible AACA-Lakeland blue o",
+      "maker": "CZmarlin — Christopher Ziemnowicz, releases all rights but a photo credit would be appreciated if this image is used anywhere other than Wikipedia. Please leave a note at Wikipedia here . Thank you!",
+      "date": "2013-02-23 12:23:13",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:1948_Nash_Ambassador_convertible_AACA-Lakeland_blue_o.jpg",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 2592,
+      "height": 1936
+    },
+    {
+      "id": "110933214",
+      "title": "1932 Hudson 8 four-door sedan with dual side mounts in black at Doc's meet VA 5of7",
+      "maker": "CZmarlin — Christopher Ziemnowicz, a photo credit would be appreciated if this image is used anywhere other than Wikipedia.",
+      "date": "2021-05-08 12:42:11",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:1932_Hudson_8_four-door_sedan_with_dual_side_mounts_in_black_at_Doc%27s_meet_VA_5of7.jpg",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 3024,
+      "height": 4032
+    },
+    {
+      "id": "138851787",
+      "title": "\"car right side tail lamp",
+      "maker": "Arivumathi",
+      "date": "2023-10-13",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:%22car_right_side_tail_lamp.jpg",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 4160,
+      "height": 3120
+    },
+    {
+      "id": "139079558",
+      "title": "\"car left tail lamp",
+      "maker": "Arivumathi",
+      "date": "2023-10-17",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:%22car_left_tail_lamp.jpg",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 4160,
+      "height": 3120
+    }
+  ]
+}

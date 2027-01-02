@@ -1,0 +1,60 @@
+{
+ "app": "2026-12-29-comes-back",
+ "state": "start",
+ "fingerprint": {
+  "display": "rokkitt",
+  "displayPx": 38,
+  "body": "overpass",
+  "ground": "#07424b",
+  "groundBand": "scene",
+  "groundLCh": [
+   0.349,
+   0.057,
+   211
+  ],
+  "accent": 329,
+  "radius": "pill",
+  "mediaShare": 1,
+  "mediaBand": "most",
+  "skeleton": "scene btn p btn t",
+  "words": 35,
+  "controls": 6,
+  "sil": "(present)"
+ },
+ "nearest": [
+  {
+   "app": "2026-12-28-one-each",
+   "shared": [
+    "scene ground",
+    "corner radius pill",
+    "image share (most)"
+   ],
+   "silhouette": -0.16
+  },
+  {
+   "app": "2026-12-19-pens-down",
+   "shared": [
+    "scene ground",
+    "image share (most)"
+   ],
+   "silhouette": -0.21
+  },
+  {
+   "app": "2026-12-23-fifty-across",
+   "shared": [
+    "scene ground",
+    "image share (most)"
+   ],
+   "silhouette": -0.47
+  },
+  {
+   "app": "2026-12-26-any-requests",
+   "shared": [
+    "image share (most)"
+   ],
+   "silhouette": -0.06
+  }
+ ],
+ "findings": [],
+ "blocking": 0
+}

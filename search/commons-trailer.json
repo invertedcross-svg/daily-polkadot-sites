@@ -1,0 +1,135 @@
+{
+  "source": "commons",
+  "query": "trailer",
+  "total": 50,
+  "checked": 50,
+  "failed": 0,
+  "refused": {
+    "license is CC BY-SA 4.0": 26,
+    "license is CC BY-SA 3.0": 1,
+    "license is CC BY 4.0": 12,
+    "narrower than 961 px": 1
+  },
+  "items": [
+    {
+      "id": "154373088",
+      "title": "Gooseneck trailer 01",
+      "maker": "Wikideas1",
+      "date": "Taken on 22 October 2024, 13:00:19",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Gooseneck_trailer_01.jpg",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 3848,
+      "height": 1252
+    },
+    {
+      "id": "174782794",
+      "title": "Tool trailer 2",
+      "maker": "Wikideas1",
+      "date": "2025-09-09",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Tool_trailer_2.webp",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 2545,
+      "height": 3431
+    },
+    {
+      "id": "154373087",
+      "title": "Gooseneck trailer 02",
+      "maker": "Wikideas1",
+      "date": "Taken on 18 October 2024, 13:34:59",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Gooseneck_trailer_02.jpg",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 3970,
+      "height": 1019
+    },
+    {
+      "id": "174769417",
+      "title": "USFWS mass marking trailer 16 March 2011",
+      "maker": "USFWS",
+      "date": "2011-03-16",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:USFWS_mass_marking_trailer_16_March_2011.png",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:USFWS_mass_marking_trailer_16_March_2011.png",
+      "width": 1256,
+      "height": 944
+    },
+    {
+      "id": "121303566",
+      "title": "HomicidalTitle",
+      "maker": "Columbia Pictures",
+      "date": "1961",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:HomicidalTitle.jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:HomicidalTitle.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "121303561",
+      "title": "HomicidalIntroducing",
+      "maker": "Columbia Pictures",
+      "date": "1961",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:HomicidalIntroducing.jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:HomicidalIntroducing.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "121303559",
+      "title": "HomicidalGroup",
+      "maker": "Columbia Pictures",
+      "date": "1961",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:HomicidalGroup.jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:HomicidalGroup.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "121303564",
+      "title": "HomicidalTicket",
+      "maker": "Columbia Pictures",
+      "date": "1961",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:HomicidalTicket.jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:HomicidalTicket.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "121290874",
+      "title": "EITStefaniePowers",
+      "maker": "Columbia Pictures",
+      "date": "1962",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:EITStefaniePowers.jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:EITStefaniePowers.jpg",
+      "width": 1788,
+      "height": 1080
+    },
+    {
+      "id": "121290878",
+      "title": "EITTitle",
+      "maker": "Columbia Pictures",
+      "date": "1962",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:EITTitle.jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:EITTitle.jpg",
+      "width": 1788,
+      "height": 1080
+    }
+  ]
+}
