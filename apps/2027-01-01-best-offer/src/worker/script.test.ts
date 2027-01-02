@@ -37,7 +37,7 @@ test("a new person is told what it is, and sent to the page to sell", async () =
 
 test("hello lists what is going on, one line each, and a name or a number opens one", async () => {
   const noor = await phone(at("start"), "noor");
-  assert.equal(noor.last(), "Red guitar. 8 offers, all shut. Opens tomorrow, 6\u00a0pm.\nRound trumpet. 5 offers, all shut. Opens Monday, 9\u00a0am.");
+  assert.equal(noor.last(), "Red guitar. 8 offers, all shut. Opens tomorrow, 6\u00a0pm.\nRound trumpet. 5 offers, all shut. Opens Monday, 9\u00a0am.\nFolding bike. 3 offers, all shut. Opens Tuesday, 9\u00a0am.");
   for (const said of ["1", "red guitar", "the guitar", "#1", LINK, "Guitar?"]) {
     await noor.say("hello");
     await noor.say(said);
