@@ -7,7 +7,7 @@ import { ANSWER, WAIT, bestOf, missCost, moves, nudge, opener, tenth, type Seen 
 import type { Poster } from "../domain/poster.ts";
 import { NAME_MAX } from "../domain/seal.ts";
 import { count, money } from "../domain/say.ts";
-import { signTime } from "../domain/when.ts";
+import { signTime, weekday } from "../domain/when.ts";
 import { World } from "../state/world.ts";
 import { el, put, said } from "./el.ts";
 import { go, quiet, share, type Ctx } from "./parts.ts";
@@ -76,18 +76,20 @@ export class LotPage {
     const { lot: l } = f, had = this.ctx.w.state.get().mine;
     this.amount ??= mine && had ? had.amount : opener(l);
     this.field.value = money(this.amount);
-    this.field.style.fontSize = `calc(var(--price) * ${Math.min(1, 1.9 / Math.max(measure(this.field.value), 0.1)).toFixed(3)})`;
+const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / wide);
+    this.field.style.fontSize = `calc(var(--price) * ${fits.toFixed(3)})`;
+    this.field.style.width = `${(wide + 0.1).toFixed(3)}em`;
     const same = mine && had?.amount === this.amount;
-    const key = (sign: string, label: string, by: 1n | -1n) => el("button", { type: "button", class: "key", "data-key": label, "aria-label": label, onclick: () => { this.amount = nudge(this.amount!, by, l); this.draw(); } }, sign);
+    const key = (sign: string, label: string, by: 1n | -1n) => el("button", { type: "button", class: "key", disabled: this.amount === (by > 0n ? l.hold : l.floor), "data-key": label, "aria-label": label, onclick: () => { this.amount = nudge(this.amount!, by, l); this.draw(); } }, sign);
     return [
       el("p", { class: "bar" }, el("span", { class: "sum" }, "$", el("i", {})), el("b", {}, "What others see")),
-      el("div", { class: "amount" }, el("span", { "data-slot": "sum" }), key("\u2212", "Less", -1n), key("+", "More", 1n)),
+      el("div", { class: "amount" }, el("label", { class: "put" }, el("span", { "data-slot": "sum" }), el("span", { class: "of" }, `of ${money(l.hold)}`)), key("\u2212", "Less", -1n), key("+", "More", 1n)),
       go(!mine ? "Seal my offer" : same ? "Your offer is in" : "Change my offer", "seal", same ? null : () => this.seal(f, mine)),
       el("p", { class: "sign" }, "Opens ", signTime(l.opensAt, now)),
-      el("p", { class: "terms" }, `Offer ${money(l.floor)} to ${money(l.hold)}. Everyone puts in ${money(l.hold)} and gets the rest back.`),
+      el("p", { class: "terms" }, `Everyone puts in ${money(l.hold)} and gets the rest back.`),
       mine ? quiet("Take it back", "takeback", () => this.ask(takeBackCall(f.id), "Take your offer back?", [["Comes back to you", cash(l.hold)]], "Take it back")) : null,
       this.about(f),
-      this.ctx.skip ? el("p", { class: "sample" }, "Sample. ", quiet("Skip to Sunday", "skip", () => this.ctx.skip!(World.opensFor(l.opensAt)))) : null,
+      this.ctx.skip ? el("p", { class: "sample" }, "Sample. ", quiet(`Skip to ${weekday(l.opensAt)}`, "skip", () => this.ctx.skip!(World.opensFor(l.opensAt)))) : null,
     ];
   }
   private about(f: Full): Kid {

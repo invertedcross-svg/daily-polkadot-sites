@@ -73,16 +73,17 @@ export function onPhone(name: string, measure: Measure, o: Outline, bars: { top:
 /** On a desktop: the name on one line across the whole width, and the thing between its words or under it. */
 export function onDesktop(name: string, measure: Measure, o: Outline, width: number, height: number, bars: { top: number }, panel: number, cut: boolean): Poster {
   const M = 30, words = name.trim().split(/\s+/), full = measure(words.join(" ")), tall = cut && o.ratio < 0.5;
-  let size = Math.min(334, (width - 2 * M) / (full + (tall && words.length > 1 ? 0.12 : 0)));
+  let size = Math.min(334, (width - 2 * M) / (full + (tall && words.length > 1 ? 0.16 : 0)));
   const base = Math.min(306, 62 + size * CAP + Math.max(0, (bars.top - 96 - 62 - size * CAP) * 0.5));
   let gap = 0;
   const spread = (width - 2 * M) / size - full;
-  const h = tall ? 1040 : Math.min((height - base) * 1.14, (panel - 330) / o.ratio), w = h * o.ratio;
+  // A photo that keeps its background would hide letters, so it stands under the name.
+  const h = tall ? 1040 : Math.min(cut ? (height - base) * 1.14 : height - base - size * 0.19, (panel - 330) / o.ratio), w = h * o.ratio;
   let x = Math.max(300, (270 + panel) / 2 - w / 2), y = tall ? 14 : height + h * 0.06 - h;
   if (!cut) { y = height - h; }
   if (tall && words.length > 1) {
     // The neck goes into the space between two words, the one nearest the middle of the bars.
-    gap = Math.min(0.3, Math.max(0.12, spread / (words.length - 1)));
+    gap = Math.min(0.32, Math.max(0.16, spread / (words.length - 1)));
     const at = (0.5 * (base - size * X_HEIGHT + base) - y) / h, mid = (edge(o, "left", at) + edge(o, "right", at)) / 2;
     let best = Infinity, run = M;
     for (let i = 0; i < words.length - 1; i++) {

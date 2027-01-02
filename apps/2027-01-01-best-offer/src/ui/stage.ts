@@ -112,7 +112,7 @@ function rowsOf(s: Shown, opening: number): Row[] {
     const out = new Map((s.seen ? inOrder(s.seen) : []).slice(0, Math.max(0, opening - 1)).map((x) => [x.place, x.amount]));
     rows = s.offers.map((o, i) => ({ amount: out.get(i + 1) ?? null, key: String(i + 1), data: o.who !== s.me, text: o.who === s.me ? "Yours" : stamp(o.at), ...(o.who === s.me ? { mark: "yours" as const } : {}) }));
     rows.sort((a, b) => s.offers[Number(a.key) - 1]!.at - s.offers[Number(b.key) - 1]!.at);
-    if (rows.length > ROWS) rows = [{ amount: null, key: "more", text: `${rows.length - ROWS + 1} before` }, ...rows.slice(rows.length - ROWS + 1)];
+    if (rows.length > ROWS) rows = [{ amount: null, key: "more", text: `${rows.length - ROWS + 1} earlier` }, ...rows.slice(rows.length - ROWS + 1)];
   }
   while (rows.length < ROWS) rows[s.seen && !opening ? "unshift" : "push"]({ amount: null, text: "", mark: "blank", key: `b${rows.length}` });
   return rows;
