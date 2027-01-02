@@ -150,7 +150,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
   private who(s: Seen | undefined, me: string | null): Kid { return s && s.who !== me && s.name ? said(s.name) : this.plainWho(s, me); }
   private big(n: bigint): HTMLElement { const t = money(n); return el("p", { class: "big", style: `--fit:${Math.min(1, 2.05 / Math.max(measure(t), 0.1)).toFixed(3)}` }, said(t)); }
   /** For someone who didn’t get it: the seller’s other things. */
-  private others(f: Full): HTMLElement { return go("See what else they sell", "others", () => this.stall(f)); }
+  private others(f: Full): HTMLElement { return go("More from them", "others", () => this.stall(f)); }
   private again(text = "Sell something", tap = () => this.ctx.go({ at: "new" })): HTMLElement { return go(text, "again", tap); }
 
   // ---------------------------------------------------------------- after the sale
