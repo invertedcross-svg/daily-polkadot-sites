@@ -1,0 +1,1754 @@
+{
+ "app": "2026-12-28-one-each",
+ "skipped": [],
+ "blocked": false,
+ "reasons": [],
+ "gate": {
+  "fold": 3,
+  "screen": 5,
+  "source": 5,
+  "maxExcuses": 5
+ },
+ "score": {
+  "fold": 0,
+  "worst": 0,
+  "source": 0,
+  "ids": 1,
+  "blocking": []
+ },
+ "screens": [
+  {
+   "state": "broken",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "broken",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "broken",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "broken",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "code",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "code",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "code",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "code",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "codes",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "codes",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "codes",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "codes",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "counter",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "counter",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "counter",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "counter",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "drawing",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "drawing",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "drawing",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "drawing",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "due",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "due",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "due",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "due",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "first",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "first",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "first",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "first",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "gone",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "gone",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "gone",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "gone",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "got",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "got",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "got",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "got",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "handed",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "handed",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "handed",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "handed",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "in",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "in",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "in",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "in",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "join",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "join",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "join",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "join",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "join-review",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "join-review",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "join-review",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "join-review",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "left",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "left",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "left",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "left",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "mine",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "mine",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "mine",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "mine",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "missed",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "missed",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "missed",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "missed",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "off",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "off",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "off",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "off",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-more",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-more",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-more",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-more",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "result",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "result",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "result",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "result",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-declined",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-declined",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-declined",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-declined",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-empty",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-empty",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-empty",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-empty",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-keys",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-keys",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-keys",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-keys",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-review",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-review",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-review",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-review",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-what",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-what",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-what",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-what",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-when",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-when",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-when",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-when",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-where",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-where",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-where",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-where",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-who",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-who",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-who",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start-who",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "stranger",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "stranger",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "stranger",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "stranger",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "unclaimed",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "unclaimed",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "unclaimed",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "unclaimed",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "waiting",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "waiting",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "waiting",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "waiting",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  }
+ ],
+ "findings": [
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "codes",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "codes",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "counter",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "counter",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "got",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "got",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "handed",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "handed",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "left",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "left",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "open-more",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "open-more",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "open",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "open",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "result",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "result",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "h1",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "start-empty",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "h1",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "start-empty",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "h1",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "start-keys",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "h1",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "start-keys",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "h1",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "start",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "h1",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "start",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "h1",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "start-what",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "h1",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "start-what",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "h1",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "start-when",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "h1",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "start-when",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "h1",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "start-where",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "h1",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "start-where",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "h1",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "start-who",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "h1",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "start-who",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "unclaimed",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 19,
+   "el": "button",
+   "text": "One Each",
+   "measured": "largest text 22px, smallest 17px",
+   "state": "unclaimed",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  }
+ ],
+ "excused": [],
+ "excusesOverLimit": 0,
+ "waived": []
+}

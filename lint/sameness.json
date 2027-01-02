@@ -1,0 +1,62 @@
+{
+ "app": "2026-12-28-one-each",
+ "state": "start",
+ "fingerprint": {
+  "display": "league spartan",
+  "displayPx": 22,
+  "body": "league spartan",
+  "ground": "#ffffff",
+  "groundBand": "scene",
+  "groundLCh": [
+   1,
+   0,
+   null
+  ],
+  "accent": 77,
+  "radius": "pill",
+  "mediaShare": 1,
+  "mediaBand": "most",
+  "skeleton": "scene t field btn t btn t btn t",
+  "words": 32,
+  "controls": 8,
+  "sil": "(present)"
+ },
+ "nearest": [
+  {
+   "app": "2026-12-23-fifty-across",
+   "shared": [
+    "scene ground",
+    "accent hue (77 and 91)",
+    "image share (most)"
+   ],
+   "silhouette": 0.14
+  },
+  {
+   "app": "2026-12-29-comes-back",
+   "shared": [
+    "scene ground",
+    "corner radius pill",
+    "image share (most)"
+   ],
+   "silhouette": -0.16
+  },
+  {
+   "app": "2026-12-19-pens-down",
+   "shared": [
+    "scene ground",
+    "image share (most)"
+   ],
+   "silhouette": 0.38
+  },
+  {
+   "app": "2026-12-26-any-requests",
+   "shared": [
+    "accent hue (77 and 77)",
+    "image share (most)"
+   ],
+   "silhouette": 0.03
+  }
+ ],
+ "findings": [],
+ "blocking": 0
+}

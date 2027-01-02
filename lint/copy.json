@@ -1,0 +1,554 @@
+{
+ "blocked": true,
+ "counts": {
+  "block": 1,
+  "count": 0,
+  "note": 6
+ },
+ "home": "start",
+ "screens": [
+  {
+   "screen": "broken",
+   "words": 14,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "code",
+   "words": 13,
+   "dataWords": 7,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "codes",
+   "words": 23,
+   "dataWords": 6,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "counter",
+   "words": 22,
+   "dataWords": 4,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "drawing",
+   "words": 21,
+   "dataWords": 1,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "due",
+   "words": 22,
+   "dataWords": 3,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "first",
+   "words": 19,
+   "dataWords": 2,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "gone",
+   "words": 15,
+   "dataWords": 2,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "got",
+   "words": 23,
+   "dataWords": 9,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "handed",
+   "words": 18,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "in",
+   "words": 29,
+   "dataWords": 6,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "join",
+   "words": 25,
+   "dataWords": 14,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 2
+  },
+  {
+   "screen": "join-review (dialog)",
+   "words": 18,
+   "dataWords": 26,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "left",
+   "words": 20,
+   "dataWords": 5,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "mine",
+   "words": 7,
+   "dataWords": 10,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "missed",
+   "words": 24,
+   "dataWords": 3,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "off",
+   "words": 20,
+   "dataWords": 5,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "open-more",
+   "words": 20,
+   "dataWords": 7,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "open",
+   "words": 22,
+   "dataWords": 7,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "result",
+   "words": 23,
+   "dataWords": 9,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "start-declined (dialog)",
+   "words": 26,
+   "dataWords": 36,
+   "first": null,
+   "pages": null,
+   "longBlocks": 3
+  },
+  {
+   "screen": "start-empty",
+   "words": 32,
+   "dataWords": 7,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "start-keys",
+   "words": 30,
+   "dataWords": 12,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "start",
+   "words": 26,
+   "dataWords": 14,
+   "first": 28,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "start-review (dialog)",
+   "words": 18,
+   "dataWords": 36,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "start-what",
+   "words": 26,
+   "dataWords": 20,
+   "first": null,
+   "pages": 1.3,
+   "longBlocks": 0
+  },
+  {
+   "screen": "start-when",
+   "words": 26,
+   "dataWords": 30,
+   "first": null,
+   "pages": 1.2,
+   "longBlocks": 0
+  },
+  {
+   "screen": "start-where",
+   "words": 34,
+   "dataWords": 15,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "start-who",
+   "words": 51,
+   "dataWords": 12,
+   "first": null,
+   "pages": 1.2,
+   "longBlocks": 1
+  },
+  {
+   "screen": "stranger (dialog)",
+   "words": 32,
+   "dataWords": 26,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "unclaimed",
+   "words": 24,
+   "dataWords": 4,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "waiting",
+   "words": 17,
+   "dataWords": 1,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  }
+ ],
+ "readingGrade": 1.1,
+ "interface": {
+  "chain": 23,
+  "domain": 18,
+  "ui": 888,
+  "chat": 299
+ },
+ "docs": {
+  "README.md": 301,
+  "PRODUCT.md": 1056
+ },
+ "longestStrings": [
+  {
+   "text": "The Polkadot app hasn’t checked that you’re a real person. Its settings have the check.",
+   "words": 15,
+   "file": "src/ui/words.ts",
+   "line": 8,
+   "area": "ui"
+  },
+  {
+   "text": "Sign in to the Polkadot app, and say yes when it asks for your account.",
+   "words": 15,
+   "file": "src/ui/words.ts",
+   "line": 20,
+   "area": "ui"
+  },
+  {
+   "text": "The Polkadot app checks that each one is a real person. Nobody sees a name.",
+   "words": 15,
+   "file": "src/ui/write.ts",
+   "line": 18,
+   "area": "ui"
+  },
+  {
+   "text": "Your free credit for the network’s fee hasn’t arrived. Try again in a minute.",
+   "words": 14,
+   "file": "src/ui/words.ts",
+   "line": 24,
+   "area": "ui"
+  },
+  {
+   "text": "The Polkadot app has checked them face to face. Few people have this yet.",
+   "words": 14,
+   "file": "src/ui/write.ts",
+   "line": 19,
+   "area": "ui"
+  },
+  {
+   "text": "Can’t come after all? Say so once you’ve got one.",
+   "words": 10,
+   "file": "src/ui/take.ts",
+   "line": 60,
+   "area": "ui"
+  },
+  {
+   "text": "Open it in the Polkadot app to take one.",
+   "words": 9,
+   "file": "src/ui/take.ts",
+   "line": 32,
+   "area": "ui"
+  },
+  {
+   "text": "The app said no. The chat tells you too.",
+   "words": 9,
+   "file": "src/ui/take.ts",
+   "line": 106,
+   "area": "ui"
+  },
+  {
+   "text": "You said no in the Polkadot app. Nothing happened.",
+   "words": 9,
+   "file": "src/ui/words.ts",
+   "line": 22,
+   "area": "ui"
+  },
+  {
+   "text": "The codes didn’t save. Try again. The app said: {…}.",
+   "words": 9,
+   "file": "src/ui/words.ts",
+   "line": 30,
+   "area": "ui"
+  },
+  {
+   "text": "Say yes in the app: you’re a person",
+   "words": 8,
+   "file": "src/ui/take.ts",
+   "line": 37,
+   "area": "ui"
+  },
+  {
+   "text": "The Polkadot app checks that you’re one person.",
+   "words": 8,
+   "file": "src/ui/take.ts",
+   "line": 55,
+   "area": "ui"
+  },
+  {
+   "text": "Try again and say yes in the app.",
+   "words": 8,
+   "file": "src/ui/words.ts",
+   "line": 21,
+   "area": "ui"
+  },
+  {
+   "text": "It may still go through. Look again soon.",
+   "words": 8,
+   "file": "src/ui/words.ts",
+   "line": 25,
+   "area": "ui"
+  },
+  {
+   "text": "Say yes in the app: the file",
+   "words": 7,
+   "file": "src/ui/give.ts",
+   "line": 84,
+   "area": "ui"
+  },
+  {
+   "text": "If you miss out, you go first",
+   "words": 7,
+   "file": "src/ui/take.ts",
+   "line": 59,
+   "area": "ui"
+  },
+  {
+   "text": "One Each: the draw for {…} is on.",
+   "words": 7,
+   "file": "src/ui/take.ts",
+   "line": 60,
+   "area": "ui"
+  },
+  {
+   "text": "Anyone in line can start the draw.",
+   "words": 7,
+   "file": "src/ui/take.ts",
+   "line": 63,
+   "area": "ui"
+  },
+  {
+   "text": "Nobody can choose. Not even the giver.",
+   "words": 7,
+   "file": "src/ui/take.ts",
+   "line": 72,
+   "area": "ui"
+  },
+  {
+   "text": "The giver sends them after the draw.",
+   "words": 7,
+   "file": "src/ui/take.ts",
+   "line": 80,
+   "area": "ui"
+  },
+  {
+   "text": "Want to hear about the next one?",
+   "words": 7,
+   "file": "src/ui/take.ts",
+   "line": 102,
+   "area": "ui"
+  },
+  {
+   "text": "The network turned it down. Try again.",
+   "words": 7,
+   "file": "src/ui/words.ts",
+   "line": 32,
+   "area": "ui"
+  },
+  {
+   "text": "Sent as a code after the draw",
+   "words": 7,
+   "file": "src/ui/write.ts",
+   "line": 94,
+   "area": "ui"
+  },
+  {
+   "text": "Who from, what, where and how many",
+   "words": 7,
+   "file": "src/ui/write.ts",
+   "line": 94,
+   "area": "ui"
+  },
+  {
+   "text": "Nobody can choose. Not even you.",
+   "words": 6,
+   "file": "src/ui/give.ts",
+   "line": 71,
+   "area": "ui"
+  }
+ ],
+ "excuses": [],
+ "skipped": [
+  "design-words: no DESIGN.md."
+ ],
+ "findings": [
+  {
+   "rule": "interface-words",
+   "where": "index.html and src/",
+   "measured": "906 words",
+   "limit": 900,
+   "over": 1.0066666666666666,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "label-long",
+   "state": "codes",
+   "where": "codes button.quiet",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.quiet",
+   "text": "Add more beta keys",
+   "over": 1,
+   "states": [
+    "codes"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "in",
+   "where": "in span",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "span",
+   "text": "Remind me on Saturday",
+   "over": 1,
+   "states": [
+    "in"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "start-empty",
+   "where": "start-empty span",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "span",
+   "text": "Say what it is",
+   "over": 1,
+   "states": [
+    "start-empty"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "start-keys",
+   "where": "start-keys button.live.part",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.live.part",
+   "text": "sent as a code,",
+   "over": 1,
+   "states": [
+    "start-keys"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "start-where",
+   "where": "start-where button.quiet",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.quiet",
+   "text": "Send a code instead",
+   "over": 1,
+   "states": [
+    "start-where"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "start-who",
+   "where": "start-who button.chip",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.chip",
+   "text": "one per person met",
+   "over": 1,
+   "states": [
+    "start-who"
+   ],
+   "level": "note"
+  }
+ ]
+}

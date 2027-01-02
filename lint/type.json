@@ -1,0 +1,59 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 1,
+  "note": 1
+ },
+ "home": "start",
+ "sizes": [
+  17,
+  22,
+  32,
+  60
+ ],
+ "families": [
+  "Familjen Grotesk Variable",
+  "League Spartan Variable"
+ ],
+ "loaded": [
+  "Familjen Grotesk Variable|400 700|normal",
+  "League Spartan Variable|100 900|normal"
+ ],
+ "excuses": [],
+ "skipped": [],
+ "findings": [
+  {
+   "rule": "timid-scale",
+   "state": "start",
+   "where": "start",
+   "measured": "22 over 22 px, 1.0 times",
+   "limit": "3 times",
+   "over": 3,
+   "states": [
+    "start"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "loud-face",
+   "state": "start-declined",
+   "where": "start-declined",
+   "measured": "League Spartan Variable on 10 blocks in the first screen",
+   "limit": "3",
+   "over": 3.3333333333333335,
+   "states": [
+    "start-declined",
+    "start-review",
+    "start-who",
+    "join-review",
+    "stranger",
+    "in",
+    "join"
+   ],
+   "hits": 7,
+   "level": "note"
+  }
+ ]
+}
