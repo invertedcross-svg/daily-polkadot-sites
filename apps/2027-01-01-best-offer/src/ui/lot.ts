@@ -7,7 +7,7 @@ import { ANSWER, WAIT, bestOf, missCost, moves, nudge, opener, tenth, type Seen 
 import type { Poster } from "../domain/poster.ts";
 import { NAME_MAX } from "../domain/seal.ts";
 import { count, money } from "../domain/say.ts";
-import { signTime, weekday } from "../domain/when.ts";
+import { signTime } from "../domain/when.ts";
 import { World } from "../state/world.ts";
 import { el, put, said } from "./el.ts";
 import { go, quiet, share, type Ctx } from "./parts.ts";
@@ -25,6 +25,7 @@ export class LotPage {
   private amount: bigint | null = null;
   private name = "";
   private copied = false;
+  private changing = false;
   private html = "";
   private looking = false;
   /** The thing this page is set for. */
@@ -37,7 +38,7 @@ export class LotPage {
     this.field = el("input", { class: "sum", inputmode: "decimal", "aria-label": "Your offer", "data-key": "sum", "data-content": true, autocomplete: "off", onchange: () => this.typed(), onfocus: () => this.field.select(), onkeydown: (e) => { if ((e as KeyboardEvent).key === "Enter") this.field.blur(); } });
   }
   async show(): Promise<void> {
-    [this.amount, this.copied, this.html] = [null, false, ""];
+    [this.amount, this.copied, this.html, this.changing] = [null, false, "", false];
     const f = this.full();
     if (!f) return;
     this.name = f.lot.name;
@@ -82,7 +83,7 @@ export class LotPage {
     const can = moves(l, offers.length, me, mine !== undefined, now);
     if (can.includes("offer")) return { kids: this.offer(f, mine !== undefined, now) };
     if (can.includes("callOff")) return { kids: [
-      el("p", { class: "sign" }, "Opens ", said(signTime(l.opensAt, now))),
+      el("p", { class: "sign" }, "All open ", said(signTime(l.opensAt, now))),
       go(this.copied ? "Link copied" : "Share it", "share", () => void share(this.ctx.linkTo(f.id), l.name).then((c) => { this.copied = c; this.draw(); })),
       el("p", { class: "terms" }, offers.length ? "Nobody can read one early, not even you." : "No offers yet. Send people the link."),
       this.about(f),
@@ -96,6 +97,7 @@ export class LotPage {
     const { lot: l } = f, had = this.ctx.w.state.get().mine;
     this.amount ??= mine && had ? had.amount : opener(l);
     this.field.value = money(this.amount);
+    this.field.readOnly = mine && !this.changing;
 const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / wide);
     this.field.style.fontSize = `calc(var(--price) * ${fits.toFixed(3)})`;
     this.field.style.width = `${(wide + 0.1).toFixed(3)}em`;
@@ -103,13 +105,13 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     const key = (sign: string, label: string, by: 1n | -1n) => el("button", { type: "button", class: "key", disabled: this.amount === (by > 0n ? l.hold : l.floor), "data-key": label, "aria-label": label, onclick: () => { this.amount = nudge(this.amount!, by, l); this.draw(); } }, sign);
     return [
       mine ? null : el("p", { class: "bar" }, el("span", { class: "sum" }, "$", el("i", {})), el("b", {}, "Yours")),
-      el("div", { class: "amount" }, el("label", { class: "put" }, el("span", { "data-slot": "sum" }), el("span", { class: "of" }, "at most ", said(money(l.hold)))), key("\u2212", "Less", -1n), key("+", "More", 1n)),
-      same ? el("p", { class: "is-in" }, "Your offer is in") : go(mine ? "Change my offer" : "Seal my offer", "seal", () => this.seal(f, mine)),
-      el("p", { class: "sign" }, "Opens ", said(signTime(l.opensAt, now))),
+      el("div", { class: "amount" }, el("label", { class: "put" }, el("span", { "data-slot": "sum" }), el("span", { class: "of" }, "at most ", said(money(l.hold)))), mine && !this.changing ? el("button", { type: "button", class: "change", "data-key": "change", onclick: () => { this.changing = true; this.draw(); } }, "Change") : [key("\u2212", "Less", -1n), key("+", "More", 1n)]),
+      mine && !this.changing ? el("p", { class: "is-in" }, "Your offer is in") : go(mine ? "Change my offer" : "Seal my offer", "seal", same ? null : () => this.seal(f, mine)),
+      el("p", { class: "sign" }, "All open ", said(signTime(l.opensAt, now))),
       el("p", { class: "terms" }, mine ? "You can change it until then." : ["Best offer gets it. Everyone puts in ", said(money(l.hold)), " and gets back what they don’t spend."]),
-      mine ? quiet("Take it back", "takeback", () => this.ask(takeBackCall(f.id), "Take your offer back?", [["Comes back to you", cash(l.hold)]], "Take it back")) : null,
+      mine ? quiet(`Take my ${money(l.hold)} back`, "takeback", () => this.ask(takeBackCall(f.id), "Take your offer back?", [["Comes back to you", cash(l.hold)]], "Take it back")) : null,
       this.about(f),
-      this.ctx.skip ? el("p", { class: "sample" }, "Not a real sale. ", quiet(`Skip to ${weekday(l.opensAt)}`, "skip", () => this.ctx.skip!(World.opensFor(l.opensAt)))) : el("p", { class: "sample" }, quiet("Sell something", "sell", () => this.ctx.go({ at: "new" }))),
+      this.ctx.skip ? el("p", { class: "sample" }, "Not a real sale. ", quiet("See how it ends", "skip", () => this.ctx.skip!(World.opensFor(l.opensAt)))) : el("p", { class: "sample" }, quiet("Sell something", "sell", () => this.ctx.go({ at: "new" }))),
     ];
   }
   private about(f: Full): Kid {
@@ -127,7 +129,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     const { lot: l, offers } = f;
     if (!offers.length) return { kids: [el("p", { class: "sign" }, "Nobody made an offer"), this.again("Close it", () => this.ask(settleCall(f.id), "Close it?", [["Money", "None was in it"]], "Close it"))] };
     if (now < World.opensFor(l.opensAt)) return this.opening();
-    if (!seen) return { dark: true, kids: [el("p", { class: "big" }, "$", el("i", {})), el("p", { class: "line" }, "Almost open"), el("p", { class: "terms" }, "It’s taking longer than usual. They’ll open by themselves."), go("Look again", "look", () => void this.ctx.w.look())] };
+    if (!seen) return { dark: true, kids: [el("p", { class: "big" }, "$", el("i", {})), el("p", { class: "line" }, "Almost open"), el("p", { class: "terms" }, "It’s taking longer than usual. The offers open by themselves."), go("Look again", "look", () => void this.ctx.w.look())] };
     const b = seen[this.best(f, seen) - 1], stuck = seen.filter((s) => s.amount === null).length, unwritten = seen.some((s) => s.salt !== null && !offers[s.place - 1]!.open);
     const me = this.ctx.w.state.get().me, mine = offers.some((o) => o.who === me), back = b?.who === me ? l.hold - b.amount! : l.hold;
     const pay = mine && back > 0n ? `Get my ${money(back)} back` : "Pay everyone back";
@@ -156,13 +158,13 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     const owed = this.ctx.w.state.get().owed;
     const fetch = owed > 0n ? go(`Fetch ${money(owed)}`, "fetch", () => this.ask(withdrawCall(), "Fetch your money?", [["Comes to you", cash(owed)]], "Fetch it")) : null;
     if (l.state === "calledoff") return { kids: [el("p", { class: "sign" }, "Called off"), el("p", { class: "terms" }, mine ? `Your ${money(l.hold)} is back.` : "Every offer went back unopened."), rest, fetch, this.again()] };
-    if (l.state === "unsold") return { kids: [el("p", { class: "sign" }, "Nobody bought it"), el("p", { class: "terms" }, "Try a lower price."), rest, fetch, this.again("Put it up again", () => this.ctx.again(l, this.poster))] };
+    if (l.state === "unsold") return { kids: [el("p", { class: "sign" }, "Nobody bought it"), el("p", { class: "terms" }, "Lower the price and try again."), rest, fetch, this.again("Put it up again", () => this.ctx.again(l, this.poster))] };
 
     const by = signTime(l.collectBy, now), place = this.poster?.place || this.poster?.by || "", answer = signTime(l.missedAt + ANSWER, now);
     const has = (who: Kid, verb: string) => el("p", { class: "line" }, who, verb);
     const kids: Kid[] = [this.big(l.price)];
     const have = () => go("I have it", "gotit", () => this.ask(gotItCall(id), "Is it in your hands?", [["Goes to the seller", cash(l.price)], ["After that", "It can’t come back"]], "I have it"));
-    const never = () => go(`Send my ${price} back`, "never", () => this.ask(objectCall(id), "It was never handed over?", [["Comes back to you", cash(l.price)]], "Send it back"));
+    const never = () => go(`Get my ${price} back`, "never", () => this.ask(objectCall(id), "It was never handed over?", [["Comes back to you", cash(l.price)]], "Send it back"));
     if (l.state === "done") {
       if (buyer) kids.push(has(l.paid === l.price ? "Yours now" : "Back with you", ""), el("p", { class: "terms" }, l.paid === l.price ? "The seller has the money." : l.paid ? `${money(l.price - l.paid)} came back. ${money(l.paid)} went to the seller.` : `${price} came back.`));
       else if (seller) kids.push(has(l.paid === l.price ? "Paid" : l.paid ? `${money(l.paid)} is yours` : "It went back", ""), el("p", { class: "terms" }, l.paid === l.price ? `${price} is with you.` : l.paid ? "They never came. It’s yours to sell again." : "They said it was never handed over."));
@@ -193,11 +195,11 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
       let name = n;
       sheet.open({
         title: `${money(a)} for it?`,
-        rows: [[mine ? "Already in" : "Goes in now", cash(l.hold)], ["If yours is best", `${money(l.hold - a)} back`], ["If it isn’t", `${money(l.hold)} back`], ["If you never collect it", `${money(tenth(l) < a ? tenth(l) : a)} to the seller`], ["Who can open it early", "Nobody"]],
-        field: { label: "Name on it", value: name, max: NAME_MAX, set: (v) => { name = v; } },
+        rows: [[mine ? "You have put in" : "You put in now", cash(l.hold)], ["If yours is best", `${money(l.hold - a)} back`], ["If it isn’t", `${money(l.hold)} back`], ["If you win and never come", `${money(l.hold - (tenth(l) < a ? tenth(l) : a))} back`], ["Who can open it early", "Nobody"]],
+        field: { label: "Your name on it", value: name, max: NAME_MAX, set: (v) => { name = v; } },
         yes: mine ? "Change my offer" : "Seal my offer",
         call: async () => { await w.setName(name); return w.seal(f, a, name); },
-        done: async () => { this.amount = null; await w.sealed(f.id); void this.ctx.remind(`${l.name} is open.`, World.opensFor(l.opensAt), f.id); },
+        done: async () => { this.amount = null; this.changing = false; await w.sealed(f.id); void this.ctx.remind(`${l.name} is open.`, World.opensFor(l.opensAt), f.id); },
       });
     });
   }

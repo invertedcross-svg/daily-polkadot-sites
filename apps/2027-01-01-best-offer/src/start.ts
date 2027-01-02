@@ -170,7 +170,7 @@ async function open(app: App, stage: Stage | null): Promise<void> {
   const waits = setTimeout(shownNow, 1200);
   w.state.subscribe(() => draw());
   await enter(first);
-  if (stage === "new") await news.fill({ name: "Folding bike", floor: "80", hold: "250", place: "12 Alder Street", by: "Alder Street Finds", note: "New tires", color: "yellow" }, await fetch("./things/bike.webp").then((r) => r.blob()).catch(() => null));
+  if (stage === "new") await news.fill({ name: "Folding bike", floor: "60", hold: "200", day: 3, hour: 9, place: "12 Alder Street", by: "Alder Street Finds", note: "New tires. The bell is missing.", color: "yellow" }, await fetch("./things/bike.webp").then((r) => r.blob()).catch(() => null));
   addEventListener("popstate", (e) => { sheet.away(); void enter((e.state as Place | null) ?? { at: "home" }); });
   addEventListener("hashchange", () => { const p = placeIn(location.hash); if (!stage && p && JSON.stringify(p) !== JSON.stringify(place)) void enter(p); });
   // A scroll bar that comes or goes changes the width without a resize event.

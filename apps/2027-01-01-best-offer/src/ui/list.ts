@@ -12,7 +12,7 @@ import { measure } from "./text.ts";
 
 const state = (l: Listed["lot"], now: number, me: string | null): string => {
   switch (l.state) {
-    case "selling": return now >= l.opensAt ? "Open now" : `Offers open\n${signTime(l.opensAt, now)}`;
+    case "selling": return now >= l.opensAt ? "Open now" : `Offer until\n${signTime(l.opensAt, now)}`;
     case "sold": case "missed": return l.buyer === me ? `Yours for ${money(l.price)}` : `Sold for ${money(l.price)}`;
     case "done": return l.paid ? `Sold for ${money(l.price)}` : "Went back";
     case "unsold": return "Nobody bought it";
