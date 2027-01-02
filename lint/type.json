@@ -1,0 +1,64 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 1,
+  "note": 1
+ },
+ "home": "start",
+ "sizes": [
+  16,
+  20,
+  28,
+  64
+ ],
+ "families": [
+  "Pally",
+  "Chivo Variable"
+ ],
+ "loaded": [
+  "Pally|700|normal",
+  "Chivo Variable|100 900|normal"
+ ],
+ "excuses": [],
+ "skipped": [],
+ "findings": [
+  {
+   "rule": "tabular",
+   "state": "tell-sheet",
+   "where": "tell-sheet b",
+   "selector": "b",
+   "text": "$7.50",
+   "measured": "4 rows, proportional",
+   "limit": "tabular-nums",
+   "over": 1,
+   "states": [
+    "tell-sheet"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "loud-face",
+   "state": "tell-sheet",
+   "where": "tell-sheet",
+   "measured": "Pally on 11 blocks in the first screen",
+   "limit": "3",
+   "over": 3.6666666666666665,
+   "states": [
+    "tell-sheet",
+    "open-again",
+    "open-new",
+    "open-sheet",
+    "grower-hand-sheet",
+    "collect-sheet",
+    "grower-off-sheet",
+    "nobody-sheet",
+    "yes-declined",
+    "yes-sheet"
+   ],
+   "hits": 10,
+   "level": "note"
+  }
+ ]
+}
