@@ -2,6 +2,8 @@
 
 import type { App } from "../state/app.ts";
 import type { World } from "../state/world.ts";
+import type { Lot } from "../domain/lot.ts";
+import type { Poster } from "../domain/poster.ts";
 import { el } from "./el.ts";
 import type { Sheet } from "./sheet.ts";
 
@@ -17,6 +19,8 @@ export interface Ctx {
   linkTo(id: number): string;
   /** A reminder on this phone when a thing opens. */
   remind(text: string, at: number, id: number): Promise<void>;
+  /** The form, filled in with a thing that is up for sale again. */
+  again(l: Lot, p: Poster | null): void;
   /** Moves the sample's clock. */
   skip: ((to: number) => void) | null;
 }

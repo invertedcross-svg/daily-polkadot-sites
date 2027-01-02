@@ -46,11 +46,12 @@ export class NewPage {
     this.draw();
   }
   /** The sample's second screen: a photo that isn't a museum's. */
-  async fill(f: Partial<Fields>, photo: Blob | null): Promise<void> {
+  async fill(f: Partial<Fields>, photo: Blob | Made | null): Promise<void> {
     Object.assign(this.f, f);
     this.name.value = this.f.name;
     this.fields();
-    if (photo) await this.take(photo);
+    if (photo instanceof Blob) await this.take(photo);
+    else this.use(photo);
     this.draw();
   }
 
@@ -77,7 +78,7 @@ export class NewPage {
     put(this.swatches, (Object.keys(COLORS) as Color[]).map((c) => el("button", { type: "button", "aria-label": c, "aria-pressed": c === f.color ? "true" : "false", "data-key": `color-${c}`, style: `background:${COLORS[c]}`, onclick: () => { f.color = c; this.draw(); } })));
     const input = () => el("input", { type: "file", accept: "image/*", class: "hide", "data-key": "photo", onchange: (e) => { const p = (e.target as HTMLInputElement).files?.[0]; if (p) void this.take(p); } });
     put(this.window, this.made
-      ? [el("img", { src: this.url, alt: f.name || "Your photo", class: this.made.picture.cut ? "cut" : "whole" }), el("label", { class: "swap" }, "Another photo", input()), this.made.picture.cut ? quiet("Keep the background", "whole", () => void this.take(this.file!, true)) : null]
+      ? [el("img", { src: this.url, alt: f.name || "Your photo", class: this.made.picture.cut ? "cut" : "whole" }), el("label", { class: "swap" }, "Another photo", input()), this.made.picture.cut && this.file ? quiet("Keep the background", "whole", () => void this.take(this.file!, true)) : null]
       : el("label", { class: "add" }, el("b", { "aria-hidden": "true" }, "+"), this.busy ? "One moment" : "Add a photo", el("small", {}, "A plain wall behind it works best"), input()));
     this.fit();
     this.foots();
@@ -89,8 +90,13 @@ export class NewPage {
     const made = await make(file, whole);
     this.busy = false;
     this.bad = made ? "" : "That photo can’t be read. Try another.";
-    if (made) { this.made = made; if (this.url) URL.revokeObjectURL(this.url); this.url = URL.createObjectURL(new Blob([made.image as Uint8Array<ArrayBuffer>])); }
+    if (made) this.use(made);
     this.draw();
+  }
+  private use(made: Made | null): void {
+    this.made = made;
+    if (this.url) URL.revokeObjectURL(this.url);
+    this.url = made ? URL.createObjectURL(new Blob([made.image as Uint8Array<ArrayBuffer>])) : "";
   }
   fit(): void {
     const { wide, u, w } = frame(), text = this.f.name || HINT;
@@ -126,7 +132,7 @@ export class NewPage {
       rows: [["Offers", `${cash(t.floor!)} to ${formatCash(t.hold!)}`], ["Opens", signTime(t.opensAt, this.now)], ["Collect by", signTime(t.collectBy, this.now)], ["After that", "Only the whole sale can be called off"]],
       yes: "Put it up", photo: true,
       call: () => w.list({ name: t.name, by: t.by, note: t.note, place: t.place, floor: t.floor!, hold: t.hold!, opensAt: t.opensAt, collectBy: t.collectBy }, { by: t.by, note: t.note, place: t.place, color: this.f.color, picture: this.made?.picture ?? null, image: this.made?.image ?? null }),
-      done: async () => { await w.look(); const id = await w.newest(); if (id) { void this.ctx.remind(`${t.name} is open.`, t.opensAt + 20, id); this.ctx.go({ at: "lot", id }); } },
+      done: async () => { await this.fill({ name: "", floor: "", hold: "", note: "" }, null); await w.look(); const id = await w.newest(); if (id) { void this.ctx.remind(`${t.name} is open.`, t.opensAt + 20, id); this.ctx.go({ at: "lot", id }); } },
     });
   }
 }

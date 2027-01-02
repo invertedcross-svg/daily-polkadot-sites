@@ -141,7 +141,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     const owed = this.ctx.w.state.get().owed;
     const fetch = owed > 0n ? go(`Fetch ${money(owed)}`, "fetch", () => this.ask(withdrawCall(), "Fetch your money?", [["Comes to you", cash(owed)]], "Fetch it")) : null;
     if (l.state === "calledoff") return { kids: [el("p", { class: "sign" }, "Called off"), el("p", { class: "terms" }, mine ? `Your ${money(l.hold)} is back.` : "Every offer went back unopened."), rest, fetch, this.again()] };
-    if (l.state === "unsold") return { kids: [el("p", { class: "sign" }, "Nobody bought it"), el("p", { class: "terms" }, "Try a lower price."), rest, fetch, this.again("Put it up again")] };
+    if (l.state === "unsold") return { kids: [el("p", { class: "sign" }, "Nobody bought it"), el("p", { class: "terms" }, "Try a lower price."), rest, fetch, this.again("Put it up again", () => this.ctx.again(l, this.poster))] };
 
     const by = signTime(l.collectBy, now), place = this.poster?.place || this.poster?.by || "", answer = signTime(l.missedAt + ANSWER, now);
     const has = (who: Kid, verb: string) => el("p", { class: "line" }, who, verb);
@@ -152,7 +152,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
       if (buyer) kids.push(has(l.paid === l.price ? "Yours now" : "Back with you", ""), el("p", { class: "terms" }, l.paid === l.price ? "The seller has the money." : l.paid ? `${money(l.price - l.paid)} came back. ${money(l.paid)} went to the seller.` : `${price} came back.`));
       else if (seller) kids.push(has(l.paid === l.price ? "Paid" : l.paid ? `${money(l.paid)} is yours` : "It went back", ""), el("p", { class: "terms" }, l.paid === l.price ? `${price} is with you.` : l.paid ? "They never came. It’s yours to sell again." : "They said it was never handed over."));
       else kids.push(has("Sold", ""), mine ? el("p", { class: "terms" }, `Your ${money(l.hold)} is back.`) : null);
-      return { dark: true, kids: [...kids, rest, fetch, this.again(seller && l.paid !== l.price ? "Put it up again" : undefined)] };
+      return { dark: true, kids: [...kids, rest, fetch, seller && l.paid !== l.price ? this.again("Put it up again", () => this.ctx.again(l, this.poster)) : this.again()] };
     }
     if (buyer) {
       kids.push(has(l.state === "missed" ? "Did you get it?" : l.hold > l.price ? `It’s yours, and ${money(l.hold - l.price)} is back` : "It’s yours", ""));

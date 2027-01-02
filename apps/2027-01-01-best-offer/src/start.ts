@@ -6,6 +6,7 @@ import { localStore } from "./chain/host.ts";
 import { PretendClock } from "./chain/clock.ts";
 import { OPENS, SampleFiles, sample, stageFor, type Stage } from "./demo/sample.ts";
 import { openStage } from "./demo/scenario.ts";
+import { formatCash } from "./domain/cash.ts";
 import { COLORS } from "./domain/poster.ts";
 import { APP_URL, WEB_URL, idFromHash } from "./site.ts";
 import type { App } from "./state/app.ts";
@@ -75,6 +76,11 @@ async function open(app: App, stage: Stage | null): Promise<void> {
     go: (p) => { history.pushState(p, "", p.at === "lot" && !stage ? `#lot=${p.id}` : undefined); void enter(p); },
     draw: () => draw(),
     linkTo: (id) => (stage ? `${WEB_URL}#demo=start` : `${WEB_URL}#lot=${id}`),
+    again: (l, p) => {
+      const next: Place = { at: "new" };
+      history.pushState(next, "");
+      void enter(next).then(() => news.fill({ name: l.name, floor: formatCash(l.floor), hold: formatCash(l.hold), ...(p ? { by: p.by, place: p.place, note: p.note, color: p.color } : {}) }, p?.picture && p.image ? { picture: p.picture, image: p.image } : null));
+    },
     remind: async (text, at, id) => { if (!stage) await notify(text, `${APP_URL}#lot=${id}`, at); },
   };
   const lots = new LotPage(ctx), news = new NewPage(ctx), list = new ListPage(ctx);
