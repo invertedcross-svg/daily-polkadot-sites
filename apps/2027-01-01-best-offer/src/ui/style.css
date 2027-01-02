@@ -99,8 +99,8 @@ main:focus { outline: none; }
 .window .add b { font: 700 var(--price) / 0.7 "Overpass Variable", sans-serif; margin-bottom: auto; }
 .window .add small { font-size: inherit; font-weight: 500; }
 .window img { position: absolute; right: calc(var(--u) * -14); bottom: calc(var(--u) * -10); max-width: 112%; height: calc(var(--u) * 232); object-fit: contain; object-position: right bottom; }
-.window img.whole { right: 0; bottom: 0; width: auto; height: calc(var(--u) * 172); max-width: 86%; object-fit: cover; }
-.window .swap, .window .quiet { position: absolute; right: calc(100% + var(--u) * 8); white-space: nowrap; background: var(--paper); display: flex; align-items: center; text-decoration: underline; text-underline-offset: 0.25em; min-height: 44px; cursor: pointer; }
+.window img.whole { right: 0; bottom: 0; width: auto; height: calc(var(--u) * 158); max-width: 86%; object-fit: cover; }
+.window .swap, .window .quiet { position: absolute; left: calc(-92.3% + var(--m)); white-space: nowrap; background: var(--paper); display: flex; align-items: center; text-decoration: underline; text-underline-offset: 0.25em; min-height: 44px; cursor: pointer; }
 .window .swap { bottom: 0; }
 .window .quiet { bottom: 44px; }
 .intro { background: var(--ink); color: var(--paper); font-weight: 700; padding: calc(var(--u) * 12) var(--m); margin-bottom: calc(var(--u) * 3); }
@@ -128,7 +128,7 @@ main:focus { outline: none; }
 .strip { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem; overflow: clip; width: 100%; min-height: calc(var(--u) * 164); padding: calc(var(--u) * 12) var(--m); background: var(--bar); }
 .strip .name { line-height: 0.84; }
 .strip .name > span { display: block; }
-.strip .when { font-weight: 700; position: relative; z-index: 1; }
+.strip .when { font-weight: 700; position: relative; z-index: 1; max-width: calc(var(--u) * 140); line-height: 1.2; }
 .strip img { position: absolute; z-index: 1; right: calc(var(--u) * 8); top: calc(var(--u) * 10); height: calc(var(--u) * 190); max-width: 48%; object-fit: contain; object-position: right top; }
 .strip img.tall { height: calc(var(--u) * 430); right: calc(var(--u) * 20); max-width: none; transform: rotate(8deg); transform-origin: 50% 0; }
 .strip.has-photo img { top: 0; right: 0; height: 100%; max-width: 51%; object-fit: cover; object-position: center; }
@@ -165,7 +165,8 @@ main:focus { outline: none; }
   .window .add { height: calc(var(--u) * 360); }
   .window img { height: calc(var(--u) * 560); right: 0; bottom: calc(var(--u) * -20); }
   .window img.whole { height: calc(var(--u) * 372); max-width: 100%; }
-  .window .swap, .window .quiet { right: auto; left: calc(-28% + var(--u) * 30); }
+  .strip .when { max-width: none; }
+  .window .swap, .window .quiet { left: calc(-28% + var(--u) * 30); }
   .window .swap { bottom: calc(var(--u) * 20); }
   .window .quiet { bottom: calc(var(--u) * 20 + 44px); }
   .new .bars li { min-height: calc(var(--u) * 58); margin: 0 0 calc(var(--u) * 5) calc(var(--u) * 5); }
