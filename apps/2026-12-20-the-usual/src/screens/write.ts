@@ -48,7 +48,6 @@ export async function write(where: Where, o: WriteOpts): Promise<boolean> {
     demo: !!where.demo,
     run: async (status) => {
       const b = where.backend;
-      if (!b.me()) throw new ChainError(NOT_SIGNED_IN, "NoAccount");
       const p = await b.prepare(o.call());
       const r = await b.send(p, status);
       block = r.block;

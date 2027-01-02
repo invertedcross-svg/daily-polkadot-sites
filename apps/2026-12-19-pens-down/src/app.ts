@@ -75,10 +75,12 @@ export async function boot(root: HTMLElement) {
         return s;
       });
       const s = await sessionP;
+      if (!s) sessionP = null; // the next try connects again
       if (s) {
         chain.setSigning(s.signing());
         chain.askToSend = askToSend;
         chain.topUpFees = topUpFees;
+        chain.askAccount = async () => { await s.retry(); chain.setSigning(s.signing()); };
         s.onChange(() => chain.setSigning(s.signing()));
         rememberAccount(ctx, s);
       }
