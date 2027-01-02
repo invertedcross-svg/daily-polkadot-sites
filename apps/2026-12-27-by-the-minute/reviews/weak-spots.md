@@ -35,13 +35,13 @@ Each page, its price, which accounts paid it, when, for how long and how much. T
 
 ## Finish, left as is
 
-- **The bar under the lines and the blue line above it don't meet:** the line stands at the minute and the bar splits at the money. With free minutes the two differ.
+- **The blue line takes a step sideways above the blocks:** the clock stands at the minute, and the blocks are cut at the money. With free minutes the two differ.
 - **When all of the money is on one side the bar has one color:** a sliver would say some was left.
 - **Sums with cents are set smaller on a phone:** two of them don't fit in the large size.
 - **The figure under the clock's flag steps aside:** half hidden, it reads as another figure.
 - **Where lists are short the screen ends early,** on a phone and on a desktop.
 - **A strip under a sheet that isn't dimmed** only shows in a picture of the whole page.
-- **Where the two sums change places the lines share one upright,** so one of them is behind the other for that step.
+- **Where the two sums change places the white flight stands in front,** so a step or two of the dark one is hidden.
 - **Before the start the main button can sit a line lower than during the call:** the caller's note takes that line.
 - **The preview says "Lina Duarte earns" and her page says "Lina earns":** the page uses the first name of the account that answers, and that isn't known before it is made.
 - **On a phone, someone asked to join doesn't see who is there already:** the name and the button come first.

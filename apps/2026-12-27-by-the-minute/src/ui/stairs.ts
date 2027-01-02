@@ -40,7 +40,8 @@ export function cut(f: Flight, from: number, to: number): Flight | null {
 function under(f: Flight, x: number): number {
   const { tops, lefts, right, down } = f.whole ?? f, n = tops.length;
   const found = lefts.findIndex((_, i) => x <= (lefts[i + 1] ?? right)), i = found < 0 ? n - 1 : found;
-  const from = lefts[i]!, end = lefts[i + 1] ?? right, t = Math.max(0, Math.min(1, (x - from) / (end - from)));
+  // The last step may be a short one: the edge keeps its slope.
+  const from = lefts[i]!, end = lefts[i + 1] ?? (i > 0 ? Math.max(right, from * 2 - lefts[i - 1]!) : right), t = Math.max(0, Math.min(1, (x - from) / (end - from)));
   const [a, b] = down ? [tops[i]!, tops[i + 1] ?? tops[i]!] : [tops[i - 1] ?? tops[i]!, tops[i]!];
   return a + (b - a) * t;
 }
@@ -108,8 +109,10 @@ export function picture(g: Pen, o: Picture): void {
   const wide = Math.max(17, Math.min(34, w * 0.055)), d: Depth = { x: wide, y: wide * 0.58, thick: Math.max(8, Math.min(17, height * 0.042)) };
   const coin = wide * 0.56, top = o.still ? d.y + 2 : coin * 2 + 4, deep = height - tick - 8 - d.thick - top;
   const group = Math.max(1, Math.ceil(4 / (w / span)));
+  // The last landing is half a step, so the stairs' far end stands clear of the screen's edge.
+  const end = x(span - Math.max(0.5, Math.min(span / 20, group / 2)));
   const starts = moved.map((_, m) => m).filter((m) => m % group === 0);
-  const make = (down: boolean): Flight => ({ down, right: w, lefts: starts.map(x), tops: starts.map((m) => top + deep * (down ? moved[m]! : 1 - moved[m]!)) });
+  const make = (down: boolean): Flight => ({ down, right: end, lefts: starts.map(x), tops: starts.map((m) => top + deep * (down ? moved[m]! : 1 - moved[m]!)) });
   const flights = [make(false), make(true)];
   const paint = (faces: readonly Face[]) => {
     for (const f of faces) {
@@ -128,7 +131,7 @@ export function picture(g: Pen, o: Picture): void {
   });
 
   // Past where it stopped, or where the caller has said yes to, nothing stands as if it happened.
-  const px = x(at), solid = o.solid === null ? w : x(o.solid), last = o.until === null ? w : Math.max(solid, x(o.until));
+  const px = x(at), solid = o.solid === null ? end : x(o.solid), last = o.until === null ? end : Math.max(solid, x(o.until));
   g.save();
   g.beginPath();
   g.rect(-left, 0, all, height - tick - 3);

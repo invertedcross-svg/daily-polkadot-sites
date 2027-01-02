@@ -107,6 +107,9 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 .slab.a::before { background: color-mix(in srgb, var(--yours), var(--ground) 50%); }
 .slab.a::after { background: color-mix(in srgb, var(--yours), var(--ground) 20%); }
 .slab.b::before { background: var(--theirs); }
+/* Before they part, the two tops meet in one straight line. */
+.bar:not(.parted) .a::before { clip-path: polygon(0 0, calc(100% - var(--deep)) 0, 100% 100%, 0 100%); }
+.bar:not(.parted) .b::before { left: calc(var(--deep) * -1); }
 .slab.b::after { background: color-mix(in srgb, var(--ground), var(--yours) 34%); }
 .white { position: relative; }
 .white, .dark { display: flex; justify-content: space-between; gap: var(--gap); padding: 0.75rem 0.875rem 0.5rem; }
