@@ -17,7 +17,7 @@ export type Failure =
   /** The account holds less CASH than the call takes. Base units. */
   | { code: "cash-short"; need: bigint; have: bigint }
   /** The account cannot cover the fee or the storage deposit. */
-  | { code: "fees-short" }
+  | { code: "fees-short"; /** What the app or the chain said about it. */ detail?: string }
   /** contracts/deployments.json has no address yet. */
   | { code: "not-deployed" }
   /** The address holds no contract. */
@@ -60,6 +60,6 @@ export const toChainError = (e: unknown): ChainError => (e instanceof ChainError
 export function submitFailure(message: string, broadcast: boolean): ChainError {
   if (broadcast) return new ChainError({ code: "submit", detail: message.slice(0, 200) }, "unknown");
   if (/reject|cancel|denied|declin/i.test(message)) return new ChainError({ code: "declined" });
-  if (/payment|balance|funds/i.test(message)) return new ChainError({ code: "fees-short" });
+  if (/payment|balance|funds/i.test(message)) return new ChainError({ code: "fees-short", detail: message.slice(0, 120) });
   return new ChainError({ code: "submit", detail: message.slice(0, 200) });
 }

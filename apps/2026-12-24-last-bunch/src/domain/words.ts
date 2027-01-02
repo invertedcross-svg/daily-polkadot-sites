@@ -1,6 +1,7 @@
 // How the page and the chat write money, times and refusals: one voice, one format.
 
 import type { Failure, Sent } from "../chain/errors.ts";
+import { creditAnswer } from "../chain/host.ts";
 import { formatCash } from "./cash.ts";
 
 /** "$8.00". Always cents, and more places only when an amount has them. */
@@ -34,10 +35,10 @@ export function trouble(f: Failure, sent: Sent = "no"): string {
   switch (f.code) {
     case "reverted": return refusals[f.name] ?? "The sale just changed. Check it, then try again.";
     case "cash-short": return `You have ${usd(f.have)} and this takes ${usd(f.need)}. Add test CASH first.`;
-    case "fees-short": return "There’s no fee allowance left. Try again in a minute.";
+    case "fees-short": return `Your free credit for the fee isn’t here yet. Try again soon. The app said: ${creditAnswer}.`;
     case "declined": return "Your money never moved.";
     case "not-allowed": return "The app isn’t letting us send. Allow it, then try again.";
-    case "no-account": return "Sign in to the Polkadot app, then try again.";
+    case "no-account": return "Sign in, and say yes when the app asks.";
     case "no-host": return "Open this in the Polkadot app to pay.";
     case "timeout": return "The network is slow. Try again.";
     case "dispatch": return "It didn’t go through. Your money never moved.";
