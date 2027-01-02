@@ -1,5 +1,5 @@
 // The one sheet. It says what will happen to the money before anything is signed, and it stays until
-// the call is in a block. The way it drives a send is Going Dutch's.
+// the call is in a block.
 
 import type { Call } from "../chain/ports.ts";
 import { toChainError, type Failure } from "../chain/errors.ts";
@@ -10,6 +10,8 @@ import { trouble } from "./words.ts";
 export interface Ask {
   title: string;
   rows: readonly (readonly [string, string])[];
+  /** A field the person fills in on the sheet, such as the name on an offer. */
+  field?: { label: string; value: string; max: number; set(v: string): void };
   yes: string;
   /** Makes the call. It may have to store a photo first. */
   call(): Promise<Call>;
@@ -27,13 +29,14 @@ export class Sheet {
   private tx: Tx;
   private title = el("h2", { id: "sheet-title", tabindex: "-1" });
   private rows = el("dl");
+  private own = el("div", { class: "own" });
   private foot = el("div", { "aria-live": "polite" });
   private stop: Failure | null = null;
   private ahead = false;
 
   constructor(tx: Tx) {
     this.tx = tx;
-    this.el.append(this.title, this.rows, this.foot);
+    this.el.append(this.title, this.rows, this.own, this.foot);
     tx.state.subscribe(() => this.draw());
     this.el.addEventListener("cancel", (e) => { e.preventDefault(); this.away(); });
     this.el.addEventListener("click", (e) => { if (e.target === this.el) this.away(); });
@@ -44,10 +47,12 @@ export class Sheet {
     [this.ask, this.call, this.stop] = [ask, null, null];
     this.title.textContent = ask.title;
     put(this.rows, ask.rows.map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, said(v)))));
+    const f = ask.field;
+    put(this.own, f ? el("label", {}, el("span", {}, f.label), el("input", { value: f.value, maxlength: f.max, autocomplete: "off", "data-content": true, "data-key": "field", oninput: (e) => { f.set((e.target as HTMLInputElement).value); this.call = null; } })) : null);
     this.el.showModal();
     this.title.focus();
     this.draw();
-    if (!ask.photo) void this.check();
+    if (!ask.photo && !f) void this.check();
   }
   /** Checks the call, storing a photo first when there is one. */
   private async check(): Promise<boolean> {
@@ -87,7 +92,7 @@ export class Sheet {
     const no = el("button", { type: "button", class: "no", "data-key": "no", onclick: () => this.away() }, "Not now");
     const yes = (text: string, tap: (() => void) | null) => el("button", { type: "button", class: "go", "data-key": "yes", disabled: tap === null, onclick: tap ?? undefined }, text);
     if (this.stop) put(this.foot, el("p", { role: "alert" }, trouble(this.stop)), yes("Try again", () => void (ask.photo ? this.go() : this.check())), no);
-    else if (this.ahead) put(this.foot, yes(ask.photo ? "Say yes in the app: the photo" : ask.yes, null), el("span", { class: "no", "aria-hidden": "true" }));
+    else if (this.ahead) put(this.foot, yes(ask.photo ? "Sending the photo" : ask.yes, null), el("span", { class: "no", "aria-hidden": "true" }));
     else if (t.phase === "failed") {
       const again = canRetry(t);
       put(this.foot, el("p", { role: "alert" }, trouble(t.failure, t.sent)), yes(again ? "Try again" : "Look again", () => { if (again) { this.tx.reset(); void this.check(); } else { this.shut(); void ask.done(); } }), no);

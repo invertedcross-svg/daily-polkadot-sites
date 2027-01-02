@@ -1,0 +1,20 @@
+// The width of a text in the headline face, for fitting names and prices.
+
+const FACE = "700 100px 'Mozilla Headline'";
+let ctx: CanvasRenderingContext2D | null = null;
+const kept = new Map<string, number>();
+/** At size 1. Only right once the font has loaded. */
+export function measure(text: string): number {
+  const have = kept.get(text);
+  if (have !== undefined) return have;
+  ctx ??= document.createElement("canvas").getContext("2d");
+  if (!ctx) return text.length * 0.36;
+  ctx.font = FACE;
+  const w = ctx.measureText(text).width / 100;
+  kept.set(text, w);
+  return w;
+}
+export async function loadFaces(): Promise<void> {
+  await Promise.all([document.fonts.load(FACE), document.fonts.load("500 16px 'Overpass Variable'"), document.fonts.load("700 16px 'Overpass Variable'")]).catch(() => undefined);
+  kept.clear();
+}

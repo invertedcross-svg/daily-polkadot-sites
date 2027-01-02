@@ -1,8 +1,26 @@
 {
   "timezone": "America/New_York",
   "states": [
-    { "name": "start", "hash": "" },
-    { "name": "demo-start", "hash": "#demo=start", "wait": 1000 },
-    { "name": "demo-error", "hash": "#demo=refused", "wait": 1000 }
+    { "name": "start", "hash": "", "hero": true },
+    { "name": "seal", "hash": "", "clicks": ["[data-key='seal']"] },
+    { "name": "sealed", "hash": "#demo=sealed", "wait": 800 },
+    { "name": "open", "hash": "#demo=sealed", "wait": 800, "clicks": ["[data-key='skip']"], "motion": true, "hero": true },
+    { "name": "lost", "hash": "#demo=lost", "wait": 1200 },
+    { "name": "won", "hash": "#demo=won", "wait": 1200 },
+    { "name": "seller", "hash": "#demo=seller", "wait": 800 },
+    { "name": "sold", "hash": "#demo=sold", "wait": 1200 },
+    { "name": "stall", "hash": "#demo=stall", "wait": 1200, "hero": true },
+    { "name": "home", "hash": "#demo=home", "wait": 1200 },
+    { "name": "new", "hash": "#demo=new", "wait": 800 },
+    { "name": "new-empty", "hash": "#demo=empty", "wait": 800 },
+    { "name": "armchair-noone", "hash": "#demo=noone", "wait": 800 },
+    { "name": "armchair-missed", "hash": "#demo=missed", "wait": 800 },
+    { "name": "armchair-over", "hash": "#demo=over", "wait": 800 },
+    { "name": "chair-off", "hash": "#demo=off", "wait": 800 },
+    { "name": "quiet-closed", "hash": "#demo=quiet", "wait": 800 },
+    { "name": "seal-declined", "hash": "#demo=refused", "wait": 800, "clicks": ["[data-key='seal']", ".sheet [data-key='yes']"] },
+    { "name": "seal-short", "hash": "#demo=short", "wait": 800, "clicks": ["[data-key='seal']", ".sheet [data-key='yes']"] },
+    { "name": "clock-slow", "hash": "#demo=noclock", "wait": 800 },
+    { "name": "link-broken", "hash": "#demo=gone", "wait": 800 }
   ]
 }

@@ -1,0 +1,16 @@
+/* One scheme: white paper, black ink, and the color the seller picked for the bars. */
+@font-face { font-family: "Mozilla Headline"; src: url("./fonts/mozilla-headline-75-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+:root {
+  --paper: #ffffff;
+  --ink: #131410;
+  --bar: #c6f11f;
+  --off: #6b6d63;
+  /* One poster unit: 1/390 of a phone, 1/1280 of a desktop. */
+  --u: 1px;
+  --m: calc(var(--u) * 15);
+  --text: calc(var(--u) * 6 + 0.625rem);
+  --row: calc(var(--u) * 10 + 0.75rem);
+  --sign: calc(var(--u) * 26 + 0.75rem);
+  --price: calc(var(--u) * 50 + 0.75rem);
+  --press: 80ms;
+}

@@ -1,0 +1,55 @@
+// A seller's things, or a person's own: each one a strip of its own color with the thing on it.
+
+import type { Listed } from "../chain/bestoffer.ts";
+import { COLORS, type Poster } from "../domain/poster.ts";
+import { money } from "../domain/say.ts";
+import { signTime } from "../domain/when.ts";
+import { breakName } from "../domain/fit.ts";
+import { el, put, said } from "./el.ts";
+import { go, type Ctx } from "./parts.ts";
+import { frame } from "./stage.ts";
+import { measure } from "./text.ts";
+
+const state = (l: Listed["lot"], now: number, me: string | null): string => {
+  switch (l.state) {
+    case "selling": return now >= l.opensAt ? "Open now" : `Opens ${signTime(l.opensAt, now)}`;
+    case "sold": case "missed": return l.buyer === me ? `Yours for ${money(l.price)}` : `Sold for ${money(l.price)}`;
+    case "done": return l.paid ? `Sold for ${money(l.price)}` : "Went back";
+    case "unsold": return "Nobody bought it";
+    default: return "Called off";
+  }
+};
+
+export class ListPage {
+  readonly el = el("section", { class: "list" });
+  private ctx: Ctx;
+  private posters = new Map<string, Poster | null>();
+  private urls = new Map<string, string>();
+  private asking = new Set<string>();
+
+  constructor(ctx: Ctx) { this.ctx = ctx; }
+
+  draw(title: string, groups: readonly { name: string; list: readonly Listed[] }[], sell: boolean): void {
+    const { me, now } = this.ctx.w.state.get();
+    put(this.el, el("h1", { class: "sign", "data-content": title !== "Yours" }, title),
+      groups.filter((g) => g.list.length).map((g) => [g.name ? el("h2", {}, g.name) : null, el("div", { class: "strips" }, g.list.map((x) => this.strip(x, now, me)))]),
+      sell ? go("Sell something", "sell", () => this.ctx.go({ at: "new" })) : null);
+    for (const g of groups) for (const x of g.list) void this.fetch(x.lot.poster);
+  }
+  private async fetch(d: string): Promise<void> {
+    if (this.asking.has(d)) return;
+    this.asking.add(d);
+    const p = await this.ctx.w.poster(d);
+    this.posters.set(d, p);
+    if (p?.image) this.urls.set(d, URL.createObjectURL(new Blob([p.image as Uint8Array<ArrayBuffer>])));
+    this.ctx.draw();
+  }
+  private strip(x: Listed, now: number, me: string | null): HTMLElement {
+    const { lot: l } = x, p = this.posters.get(l.poster), url = this.urls.get(l.poster), o = p?.picture?.outline;
+    const { wide, u } = frame(), lines = breakName(l.name, measure, 2), size = Math.min(wide ? 84 : 66, (wide ? 250 : 210) / Math.max(...lines.map(measure)));
+    return el("button", { type: "button", class: `strip ${p?.picture && !p.picture.cut ? "has-photo" : ""}`, "data-key": `lot-${x.id}`, style: `--bar:${COLORS[p?.color ?? "lime"]}`, onclick: () => this.ctx.go({ at: "lot", id: x.id }) },
+      url && o ? el("img", { src: url, alt: "", style: `aspect-ratio:${o.ratio}`, class: o.ratio < 0.5 ? "tall" : null }) : null,
+      el("span", { class: "name", style: `font-size:${(size * u).toFixed(1)}px` }, lines.map((t) => el("span", {}, said(t)))),
+      el("span", { class: "when" }, said(state(l, now, me))));
+  }
+}
