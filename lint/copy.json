@@ -1,0 +1,858 @@
+{
+ "blocked": true,
+ "counts": {
+  "block": 35,
+  "count": 0,
+  "note": 6
+ },
+ "home": "home",
+ "screens": [
+  {
+   "screen": "broken-link",
+   "words": 50,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "demo-ask-sheet (dialog)",
+   "words": 75,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "demo-asked",
+   "words": 342,
+   "dataWords": 0,
+   "first": null,
+   "pages": 3.3,
+   "longBlocks": 13
+  },
+  {
+   "screen": "demo-paid",
+   "words": 287,
+   "dataWords": 0,
+   "first": null,
+   "pages": 3,
+   "longBlocks": 11
+  },
+  {
+   "screen": "demo-settled",
+   "words": 398,
+   "dataWords": 0,
+   "first": null,
+   "pages": 4.2,
+   "longBlocks": 15
+  },
+  {
+   "screen": "demo-sign-sheet (dialog)",
+   "words": 60,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 4
+  },
+  {
+   "screen": "demo-start",
+   "words": 289,
+   "dataWords": 0,
+   "first": null,
+   "pages": 3,
+   "longBlocks": 11
+  },
+  {
+   "screen": "home",
+   "words": 287,
+   "dataWords": 0,
+   "first": 123,
+   "pages": 2.6,
+   "longBlocks": 11
+  }
+ ],
+ "readingGrade": 4.9,
+ "interface": {
+  "ui": 1535,
+  "chain": 420,
+  "domain": 24,
+  "chat": 372
+ },
+ "docs": {
+  "README.md": 882,
+  "PRODUCT.md": 5541,
+  "DESIGN.md": 2148
+ },
+ "longestStrings": [
+  {
+   "text": "Every dollar in it was added by a curator as a top-up, and the page says so below. When a referendum proposes a Treasury spend to this fund, it shows here.",
+   "words": 31,
+   "file": "src/screens/fund.ts",
+   "line": 204,
+   "area": "ui"
+  },
+  {
+   "text": "Anyone doing the work asks for money from one line, with what it's for. The amount is held on the line at once, so two requests can't spend the same dollars.",
+   "words": 31,
+   "file": "src/screens/fund.ts",
+   "line": 303,
+   "area": "ui"
+  },
+  {
+   "text": "Voters approve the budget lines. People doing the work ask for money from a line, two of three curators sign in the Polkadot app, and every voter watches each line drain.",
+   "words": 31,
+   "file": "src/screens/home.ts",
+   "line": 22,
+   "area": "ui"
+  },
+  {
+   "text": "A curator starts a fund with its budget lines and curators, then proposes it in an OpenGov referendum that pays the fund's own address. Voters see the lines before they vote.",
+   "words": 31,
+   "file": "src/screens/home.ts",
+   "line": 39,
+   "area": "ui"
+  },
+  {
+   "text": "For a test fund, or while a treasury spend is on its way. The page labels this money as topped up by hand, apart from money that came from OpenGov.",
+   "words": 30,
+   "file": "src/screens/fund.ts",
+   "line": 477,
+   "area": "ui"
+  },
+  {
+   "text": "A curator noted this referendum. It has ended, and Paseo keeps only when it ended, not what it proposed, so the page can't confirm it paid this fund.",
+   "words": 28,
+   "file": "src/screens/fund.ts",
+   "line": 198,
+   "area": "ui"
+  },
+  {
+   "text": "Asking for money and signing happen with your Polkadot app account, so the fund can check who you are. Open this page in the Polkadot app to continue.",
+   "words": 28,
+   "file": "src/screens/fund.ts",
+   "line": 341,
+   "area": "ui"
+  },
+  {
+   "text": "If the person asking isn't verified, every curator signs. A curator can't sign their own payout from any account, and curators are paid only from their own line.",
+   "words": 28,
+   "file": "src/screens/home.ts",
+   "line": 42,
+   "area": "ui"
+  },
+  {
+   "text": "Curators see your request in the Polkadot app and sign it there or here. The amount is held on the line until they do, or for 30 days.",
+   "words": 27,
+   "file": "src/screens/fund.ts",
+   "line": 412,
+   "area": "ui"
+  },
+  {
+   "text": "If the Polkadot app hasn't verified the person asking, every curator has to sign. A curator never signs their own payout, from any of their accounts.",
+   "words": 26,
+   "file": "src/screens/fund.ts",
+   "line": 305,
+   "area": "ui"
+  },
+  {
+   "text": "The number of the referendum that approved this fund's money. The page then checks it on Paseo for everyone. It can be noted once.",
+   "words": 24,
+   "file": "src/screens/fund.ts",
+   "line": 495,
+   "area": "ui"
+  },
+  {
+   "text": "Anyone doing the work asks for money from one line and says what it's for. The amount is held on that line at once.",
+   "words": 24,
+   "file": "src/screens/home.ts",
+   "line": 40,
+   "area": "ui"
+  },
+  {
+   "text": "Part of the fund's address is missing, so it can't be opened. This often happens when a link is copied across two lines.",
+   "words": 23,
+   "file": "src/app.ts",
+   "line": 160,
+   "area": "ui"
+  },
+  {
+   "text": "Each curator gets the request in the Polkadot app's chat. The second signature pays the CASH straight to the person who asked.",
+   "words": 22,
+   "file": "src/screens/home.ts",
+   "line": 41,
+   "area": "ui"
+  },
+  {
+   "text": "The page reads the fund and the referendum from Paseo, so a voter sees each line, each payout and who signed it.",
+   "words": 22,
+   "file": "src/screens/home.ts",
+   "line": 43,
+   "area": "ui"
+  },
+  {
+   "text": "{…} would have {…} left, but the fund holds only {…} it can pay right now, so curators can't pay this until more arrives.",
+   "words": 21,
+   "file": "src/screens/fund.ts",
+   "line": 387,
+   "area": "ui"
+  },
+  {
+   "text": "Yours is the last signature needed, so the money moves as soon as Paseo confirms it. It can't be undone.",
+   "words": 20,
+   "file": "src/screens/fund.ts",
+   "line": 448,
+   "area": "ui"
+  },
+  {
+   "text": "The fund holds money that didn't come from a curator's top-up, but no open referendum on Paseo proposes it.",
+   "words": 19,
+   "file": "src/screens/fund.ts",
+   "line": 203,
+   "area": "ui"
+  },
+  {
+   "text": "The budget lines were fixed when the fund was made, before its referendum, and nobody can change them.",
+   "words": 18,
+   "file": "src/screens/fund.ts",
+   "line": 302,
+   "area": "ui"
+  },
+  {
+   "text": "The fund holds {…}, so this signature would be refused until more money arrives. Nothing would be sent.",
+   "words": 17,
+   "file": "src/screens/fund.ts",
+   "line": 445,
+   "area": "ui"
+  },
+  {
+   "text": "Other curators can still sign it unless too many say no. If it closes, {…} goes back on {…}.",
+   "words": 17,
+   "file": "src/screens/fund.ts",
+   "line": 463,
+   "area": "ui"
+  },
+  {
+   "text": "Two approvals in the Polkadot app: one lets the fund take the CASH, the second adds it.",
+   "words": 17,
+   "file": "src/screens/fund.ts",
+   "line": 479,
+   "area": "ui"
+  },
+  {
+   "text": "Voting starts once someone places its decision deposit. Without one, it times out and pays nothing.",
+   "words": 16,
+   "file": "src/screens/fund.ts",
+   "line": 192,
+   "area": "ui"
+  },
+  {
+   "text": "{…} of the {…} curators sign. The last signature pays the CASH straight to the person who asked.",
+   "words": 16,
+   "file": "src/screens/fund.ts",
+   "line": 304,
+   "area": "ui"
+  },
+  {
+   "text": "On Paseo, Polkadot's test network, with test CASH. Contract, page and chat bot are open source.",
+   "words": 16,
+   "file": "src/screens/home.ts",
+   "line": 45,
+   "area": "ui"
+  }
+ ],
+ "excuses": [],
+ "skipped": [],
+ "findings": [
+  {
+   "rule": "product-words",
+   "where": "PRODUCT.md",
+   "measured": "5541 words",
+   "limit": 1200,
+   "over": 4.6175,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "design-words",
+   "where": "DESIGN.md",
+   "measured": "2148 words",
+   "limit": 500,
+   "over": 4.296,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "first-screen-words",
+   "state": "home",
+   "where": "home",
+   "measured": "123 words",
+   "limit": 30,
+   "over": 4.1,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "demo-settled",
+   "where": "demo-settled",
+   "measured": "15 blocks",
+   "limit": 4,
+   "over": 3.75,
+   "list": [
+    "Sample. Paid. This is what any voter sees. Nothing here touches Paseo.",
+    "Guides, workshops and translations for new Polkadot users, approved by OpenGov for 2027.",
+    "2 of 3 curators sign each payout. Nobody signs their own payout. Curators are paid only from Curators. Only verified people can sign.",
+    "Two validator workshops in Lagos, 24 and 31 January",
+    "Curator pay for January: reviewing and paying requests",
+    "Portuguese translation of the staking and governance guides",
+    "Three workshops in Accra on setting up a wallet",
+    "Its proposal pays $60,000 for this fund's account (Treasury.spend). It was submitted after these budget lines were fixed, so voters saw these lines.",
+    "Treasury spend to this fund: #212 for $60,000 (paid).",
+    "Checked the newest 40 of 1,900 referenda on Paseo Asset Hub (sample figures).",
+    "The budget lines were fixed when the fund was made, before its referendum, and nobody can change them.",
+    "Anyone doing the work asks for money from one line, with what it's for. The amount is held on the line at once, so two requests can't spend the same dollars.",
+    "2 of the 3 curators sign. The last signature pays the CASH straight to the person who asked.",
+    "If the Polkadot app hasn't verified the person asking, every curator has to sign. A curator never signs their own payout, from any of their accounts.",
+    "Every request, signature and no stays on this page for voters to read."
+   ],
+   "states": [
+    "demo-settled"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "demo-asked",
+   "where": "demo-asked",
+   "measured": "13 blocks",
+   "limit": 4,
+   "over": 3.25,
+   "list": [
+    "Sample. Kemi asked. Ana, a curator, is about to sign. Nothing here touches Paseo.",
+    "Guides, workshops and translations for new Polkadot users, approved by OpenGov for 2027.",
+    "2 of 3 curators sign each payout. Nobody signs their own payout. Curators are paid only from Curators. Only verified people can sign.",
+    "Two validator workshops in Lagos, 24 and 31 January",
+    "2 of 3 curators sign. Closes in 30 days if unsigned. Curators also get it in the fund's room in Chats, in the Polkadot app.",
+    "Its proposal pays $60,000 for this fund's account (Treasury.spend). It was submitted after these budget lines were fixed, so voters saw these lines.",
+    "Treasury spend to this fund: #212 for $60,000 (paid).",
+    "Checked the newest 40 of 1,900 referenda on Paseo Asset Hub (sample figures).",
+    "The budget lines were fixed when the fund was made, before its referendum, and nobody can change them.",
+    "Anyone doing the work asks for money from one line, with what it's for. The amount is held on the line at once, so two requests can't spend the same dollars.",
+    "2 of the 3 curators sign. The last signature pays the CASH straight to the person who asked.",
+    "If the Polkadot app hasn't verified the person asking, every curator has to sign. A curator never signs their own payout, from any of their accounts.",
+    "Every request, signature and no stays on this page for voters to read."
+   ],
+   "states": [
+    "demo-asked"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-settled",
+   "where": "demo-settled",
+   "measured": "398 words",
+   "limit": 140,
+   "over": 2.842857142857143,
+   "states": [
+    "demo-settled"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "demo-paid",
+   "where": "demo-paid",
+   "measured": "11 blocks",
+   "limit": 4,
+   "over": 2.75,
+   "list": [
+    "Sample. Paid. This is what any voter sees. Nothing here touches Paseo.",
+    "Guides, workshops and translations for new Polkadot users, approved by OpenGov for 2027.",
+    "2 of 3 curators sign each payout. Nobody signs their own payout. Curators are paid only from Curators. Only verified people can sign.",
+    "Its proposal pays $60,000 for this fund's account (Treasury.spend). It was submitted after these budget lines were fixed, so voters saw these lines.",
+    "Treasury spend to this fund: #212 for $60,000 (paid).",
+    "Checked the newest 40 of 1,900 referenda on Paseo Asset Hub (sample figures).",
+    "The budget lines were fixed when the fund was made, before its referendum, and nobody can change them.",
+    "Anyone doing the work asks for money from one line, with what it's for. The amount is held on the line at once, so two requests can't spend the same dollars.",
+    "2 of the 3 curators sign. The last signature pays the CASH straight to the person who asked.",
+    "If the Polkadot app hasn't verified the person asking, every curator has to sign. A curator never signs their own payout, from any of their accounts.",
+    "Every request, signature and no stays on this page for voters to read."
+   ],
+   "states": [
+    "demo-paid"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "demo-start",
+   "where": "demo-start",
+   "measured": "11 blocks",
+   "limit": 4,
+   "over": 2.75,
+   "list": [
+    "Sample. Kemi is about to ask for $400 for two workshops. Nothing here touches Paseo.",
+    "Guides, workshops and translations for new Polkadot users, approved by OpenGov for 2027.",
+    "2 of 3 curators sign each payout. Nobody signs their own payout. Curators are paid only from Curators. Only verified people can sign.",
+    "Its proposal pays $60,000 for this fund's account (Treasury.spend). It was submitted after these budget lines were fixed, so voters saw these lines.",
+    "Treasury spend to this fund: #212 for $60,000 (paid).",
+    "Checked the newest 40 of 1,900 referenda on Paseo Asset Hub (sample figures).",
+    "The budget lines were fixed when the fund was made, before its referendum, and nobody can change them.",
+    "Anyone doing the work asks for money from one line, with what it's for. The amount is held on the line at once, so two requests can't spend the same dollars.",
+    "2 of the 3 curators sign. The last signature pays the CASH straight to the person who asked.",
+    "If the Polkadot app hasn't verified the person asking, every curator has to sign. A curator never signs their own payout, from any of their accounts.",
+    "Every request, signature and no stays on this page for voters to read."
+   ],
+   "states": [
+    "demo-start"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "home",
+   "where": "home",
+   "measured": "11 blocks",
+   "limit": 4,
+   "over": 2.75,
+   "list": [
+    "Voters approve the budget lines. People doing the work ask for money from a line, two of three curators sign in the Polkadot app, and every voter watches each line drain.",
+    "Voters see where it went the day it's paid, not in a report months later.",
+    "Curators sign on their phone, in the app or its chat, not in a multisig tool for developers.",
+    "Nobody signs their own payout, not even from a second account: the Polkadot app knows it's the same person.",
+    "Asking and signing happen in the Polkadot app. Here you can read any fund.",
+    "The lines are fixed first. A curator starts a fund with its budget lines and curators, then proposes it in an OpenGov referendum that pays the fund's own address. Voters see the lines before they vote.",
+    "Someone asks. Anyone doing the work asks for money from one line and says what it's for. The amount is held on that line at once.",
+    "Curators sign. Each curator gets the request in the Polkadot app's chat. The second signature pays the CASH straight to the person who asked.",
+    "The app checks who's who. If the person asking isn't verified, every curator signs. A curator can't sign their own payout from any account, and curators are paid only from their own line.",
+    "Everyone can read it. The page reads the fund and the referendum from Paseo, so a voter sees each line, each payout and who signed it.",
+    "On Paseo, Polkadot's test network, with test CASH. Contract, page and chat bot are open source."
+   ],
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "readme-words",
+   "where": "README.md",
+   "measured": "882 words",
+   "limit": 350,
+   "over": 2.52,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-asked",
+   "where": "demo-asked",
+   "measured": "342 words",
+   "limit": 140,
+   "over": 2.442857142857143,
+   "states": [
+    "demo-asked"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-start",
+   "where": "demo-start",
+   "measured": "289 words",
+   "limit": 140,
+   "over": 2.0642857142857145,
+   "states": [
+    "demo-start"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-paid",
+   "where": "demo-paid",
+   "measured": "287 words",
+   "limit": 140,
+   "over": 2.05,
+   "states": [
+    "demo-paid"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "home",
+   "where": "home",
+   "measured": "287 words",
+   "limit": 140,
+   "over": 2.05,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-asked",
+   "where": "demo-asked p.demo-words",
+   "measured": "4 sentences",
+   "limit": 2,
+   "selector": "p.demo-words",
+   "text": "Sample. Kemi asked. Ana, a curator, is about to sign. Nothing here touches Paseo.",
+   "over": 2,
+   "states": [
+    "demo-asked"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-asked",
+   "where": "demo-asked p.rule",
+   "measured": "4 sentences",
+   "limit": 2,
+   "selector": "p.rule",
+   "text": "2 of 3 curators sign each payout. Nobody signs their own payout. Curators are paid only from Curators. Only verified people can sign.",
+   "over": 2,
+   "states": [
+    "demo-asked",
+    "demo-paid",
+    "demo-settled",
+    "demo-start"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-paid",
+   "where": "demo-paid p.demo-words",
+   "measured": "4 sentences",
+   "limit": 2,
+   "selector": "p.demo-words",
+   "text": "Sample. Paid. This is what any voter sees. Nothing here touches Paseo.",
+   "over": 2,
+   "states": [
+    "demo-paid",
+    "demo-settled"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "interface-words",
+   "where": "index.html and src/",
+   "measured": "1559 words",
+   "limit": 900,
+   "over": 1.7322222222222223,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-settled",
+   "where": "demo-settled",
+   "measured": "4.2 screens",
+   "limit": 2.5,
+   "over": 1.6725118483412325,
+   "states": [
+    "demo-settled"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-asked",
+   "where": "demo-asked p.need",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.need",
+   "text": "2 of 3 curators sign. Closes in 30 days if unsigned. Curators also get it in the fund's room in Chats, in the Polkadot app.",
+   "over": 1.5,
+   "states": [
+    "demo-asked"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-start",
+   "where": "demo-start p.demo-words",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.demo-words",
+   "text": "Sample. Kemi is about to ask for $400 for two workshops. Nothing here touches Paseo.",
+   "over": 1.5,
+   "states": [
+    "demo-start"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "home",
+   "where": "home span",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "span",
+   "text": "The lines are fixed first. A curator starts a fund with its budget lines and curators, then proposes it in an OpenGov referendum that pays the fund's own address. Voters see the lines before they vote.",
+   "over": 1.5,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "home",
+   "where": "home span",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "span",
+   "text": "Someone asks. Anyone doing the work asks for money from one line and says what it's for. The amount is held on that line at once.",
+   "over": 1.5,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "home",
+   "where": "home span",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "span",
+   "text": "Curators sign. Each curator gets the request in the Polkadot app's chat. The second signature pays the CASH straight to the person who asked.",
+   "over": 1.5,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "home",
+   "where": "home span",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "span",
+   "text": "The app checks who's who. If the person asking isn't verified, every curator signs. A curator can't sign their own payout from any account, and curators are paid only from their own line.",
+   "over": 1.5,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "home",
+   "where": "home p.lede",
+   "measured": "26 words",
+   "limit": 18,
+   "selector": "p.lede",
+   "text": "Voters approve the budget lines. People doing the work ask for money from a line, two of three curators sign in the Polkadot app, and every voter watches each line drain.",
+   "over": 1.4444444444444444,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "home",
+   "where": "home span",
+   "measured": "24 words",
+   "limit": 18,
+   "selector": "span",
+   "text": "The lines are fixed first. A curator starts a fund with its budget lines and curators, then proposes it in an OpenGov referendum that pays the fund's own address. Voters see the lines before they vote.",
+   "over": 1.3333333333333333,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-asked",
+   "where": "demo-asked",
+   "measured": "3.3 screens",
+   "limit": 2.5,
+   "over": 1.328436018957346,
+   "states": [
+    "demo-asked"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "chat-words",
+   "where": "src/worker/",
+   "measured": "372 words",
+   "limit": 300,
+   "over": 1.24,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "home",
+   "where": "home span",
+   "measured": "22 words",
+   "limit": 18,
+   "selector": "span",
+   "text": "Everyone can read it. The page reads the fund and the referendum from Paseo, so a voter sees each line, each payout and who signed it.",
+   "over": 1.2222222222222223,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-paid",
+   "where": "demo-paid",
+   "measured": "3.0 screens",
+   "limit": 2.5,
+   "over": 1.1829383886255924,
+   "states": [
+    "demo-paid"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-start",
+   "where": "demo-start",
+   "measured": "3.0 screens",
+   "limit": 2.5,
+   "over": 1.1815165876777252,
+   "states": [
+    "demo-start"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "home",
+   "where": "home li",
+   "measured": "19 words",
+   "limit": 18,
+   "selector": "li",
+   "text": "Nobody signs their own payout, not even from a second account: the Polkadot app knows it's the same person.",
+   "over": 1.0555555555555556,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "home",
+   "where": "home span",
+   "measured": "19 words",
+   "limit": 18,
+   "selector": "span",
+   "text": "The app checks who's who. If the person asking isn't verified, every curator signs. A curator can't sign their own payout from any account, and curators are paid only from their own line.",
+   "over": 1.0555555555555556,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "home",
+   "where": "home",
+   "measured": "2.6 screens",
+   "limit": 2.5,
+   "over": 1.0445497630331755,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "chain-words",
+   "where": "src/chain/",
+   "measured": "420 words",
+   "limit": 300,
+   "over": 1.4,
+   "states": [],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "broken-link",
+   "where": "broken-link a.btn.primary",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "a.btn.primary",
+   "text": "Open the Paseo fund",
+   "over": 1,
+   "states": [
+    "broken-link",
+    "home"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "broken-link",
+   "where": "broken-link a.btn.quiet",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "a.btn.quiet",
+   "text": "See the sample fund",
+   "over": 1,
+   "states": [
+    "broken-link"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "demo-asked",
+   "where": "demo-asked button.btn.ghost",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.btn.ghost",
+   "text": "Ask to be paid",
+   "over": 1,
+   "states": [
+    "demo-asked"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "demo-paid",
+   "where": "demo-paid button.btn.primary",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.btn.primary",
+   "text": "Ask to be paid",
+   "over": 1,
+   "states": [
+    "demo-paid",
+    "demo-settled",
+    "demo-start"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "home",
+   "where": "home a.btn.ghost",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "a.btn.ghost",
+   "text": "See a sample fund",
+   "over": 1,
+   "states": [
+    "home"
+   ],
+   "level": "note"
+  }
+ ]
+}

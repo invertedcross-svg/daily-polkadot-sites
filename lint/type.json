@@ -1,0 +1,632 @@
+{
+ "blocked": true,
+ "counts": {
+  "block": 18,
+  "count": 13,
+  "note": 1
+ },
+ "home": "home",
+ "sizes": [
+  14,
+  15,
+  16,
+  21,
+  22,
+  24,
+  26,
+  28,
+  32
+ ],
+ "families": [
+  "Newsreader",
+  "IBM Plex Sans",
+  "Arial"
+ ],
+ "loaded": [
+  "Newsreader|600|normal",
+  "IBM Plex Sans|400|normal",
+  "IBM Plex Sans|600|normal",
+  "Newsreader|400|normal",
+  "IBM Plex Sans|500|normal"
+ ],
+ "excuses": [],
+ "skipped": [
+  "stray-family and stray-size: no direction.json."
+ ],
+ "findings": [
+  {
+   "rule": "straight-quotes",
+   "state": "broken-link desktop",
+   "where": "broken-link desktop p",
+   "selector": "p",
+   "text": "Part of the fund's address is missing, so it can't be opened. This often happens when a link is copied across two lines.",
+   "measured": "fund's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "broken-link desktop",
+    "broken-link"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-ask-sheet desktop",
+   "where": "demo-ask-sheet desktop label",
+   "selector": "label",
+   "text": "What it's for",
+   "measured": "it's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-ask-sheet desktop",
+    "demo-ask-sheet"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-ask-sheet desktop",
+   "where": "demo-ask-sheet desktop p",
+   "selector": "p",
+   "text": "Its proposal pays $60,000 for this fund's account (Treasury.spend). It was submitted after these budget lines were fixed, so voters saw these lines.",
+   "measured": "fund's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-ask-sheet desktop",
+    "demo-ask-sheet",
+    "demo-asked desktop",
+    "demo-asked",
+    "demo-paid desktop",
+    "demo-paid",
+    "demo-settled desktop",
+    "demo-settled",
+    "demo-sign-sheet desktop",
+    "demo-sign-sheet",
+    "demo-start desktop",
+    "demo-start"
+   ],
+   "hits": 12,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-ask-sheet desktop",
+   "where": "demo-ask-sheet desktop li",
+   "selector": "li",
+   "text": "Anyone doing the work asks for money from one line, with what it's for. The amount is held on the line at once, so two requests can't spend the same dollars.",
+   "measured": "it's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-ask-sheet desktop",
+    "demo-ask-sheet",
+    "demo-asked desktop",
+    "demo-asked",
+    "demo-paid desktop",
+    "demo-paid",
+    "demo-settled desktop",
+    "demo-settled",
+    "demo-sign-sheet desktop",
+    "demo-sign-sheet",
+    "demo-start desktop",
+    "demo-start"
+   ],
+   "hits": 12,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-ask-sheet desktop",
+   "where": "demo-ask-sheet desktop li",
+   "selector": "li",
+   "text": "If the Polkadot app hasn't verified the person asking, every curator has to sign. A curator never signs their own payout, from any of their accounts.",
+   "measured": "hasn't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-ask-sheet desktop",
+    "demo-ask-sheet",
+    "demo-asked desktop",
+    "demo-asked",
+    "demo-paid desktop",
+    "demo-paid",
+    "demo-settled desktop",
+    "demo-settled",
+    "demo-sign-sheet desktop",
+    "demo-sign-sheet",
+    "demo-start desktop",
+    "demo-start"
+   ],
+   "hits": 12,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-asked desktop",
+   "where": "demo-asked desktop p.req-link",
+   "selector": "p.req-link",
+   "text": "Read what it's for",
+   "measured": "it's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-asked desktop",
+    "demo-asked",
+    "demo-settled desktop",
+    "demo-settled",
+    "demo-sign-sheet desktop",
+    "demo-sign-sheet"
+   ],
+   "hits": 6,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-asked desktop",
+   "where": "demo-asked desktop button.btn.primary",
+   "selector": "button.btn.primary",
+   "text": "Sign Kemi's $400",
+   "measured": "Kemi's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-asked desktop",
+    "demo-asked"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-asked desktop",
+   "where": "demo-asked desktop p.need",
+   "selector": "p.need",
+   "text": "2 of 3 curators sign. Closes in 30 days if unsigned. Curators also get it in the fund's room in Chats, in the Polkadot app.",
+   "measured": "fund's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-asked desktop",
+    "demo-asked",
+    "demo-sign-sheet desktop",
+    "demo-sign-sheet"
+   ],
+   "hits": 4,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-settled desktop",
+   "where": "demo-settled desktop li.mark.waiting",
+   "selector": "li.mark.waiting",
+   "text": "Ana: can't sign (it's theirs)",
+   "measured": "can't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-settled desktop",
+    "demo-settled"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-sign-sheet desktop",
+   "where": "demo-sign-sheet desktop p.demo-words",
+   "selector": "p.demo-words",
+   "text": "Sample. Ana signed. Tomasz's signature will pay it. Nothing here touches Paseo.",
+   "measured": "Tomasz's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-sign-sheet desktop",
+    "demo-sign-sheet"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-sign-sheet desktop",
+   "where": "demo-sign-sheet desktop p.sheet-lede",
+   "selector": "p.sheet-lede",
+   "text": "Yours is the last signature needed, so the money moves as soon as Paseo confirms it. It can't be undone.",
+   "measured": "can't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-sign-sheet desktop",
+    "demo-sign-sheet"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop li",
+   "selector": "li",
+   "text": "Voters see where it went the day it's paid, not in a report months later.",
+   "measured": "it's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop li",
+   "selector": "li",
+   "text": "Nobody signs their own payout, not even from a second account: the Polkadot app knows it's the same person.",
+   "measured": "it's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop span",
+   "selector": "span",
+   "text": "The lines are fixed first. A curator starts a fund with its budget lines and curators, then proposes it in an OpenGov referendum that pays the fund's own address. Voters see the lines before they vote.",
+   "measured": "fund's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop span",
+   "selector": "span",
+   "text": "The app checks who's who. If the person asking isn't verified, every curator signs. A curator can't sign their own payout from any account, and curators are paid only from their own line.",
+   "measured": "who's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop span",
+   "selector": "span",
+   "text": "Curators sign. Each curator gets the request in the Polkadot app's chat. The second signature pays the CASH straight to the person who asked.",
+   "measured": "app's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop span",
+   "selector": "span",
+   "text": "Someone asks. Anyone doing the work asks for money from one line and says what it's for. The amount is held on that line at once.",
+   "measured": "it's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p.small",
+   "selector": "p.small",
+   "text": "On Paseo, Polkadot's test network, with test CASH. Contract, page and chat bot are open source.",
+   "measured": "Polkadot's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "crowded-scale",
+   "state": "demo-sign-sheet",
+   "where": "demo-sign-sheet",
+   "measured": "14/15, 15/16, 21/22, 22/24, 24/26, 26/28",
+   "limit": "steps of 1.1 or more",
+   "over": 6,
+   "states": [
+    "demo-sign-sheet",
+    "demo-ask-sheet",
+    "demo-asked",
+    "demo-paid",
+    "demo-settled",
+    "demo-start",
+    "broken-link",
+    "home"
+   ],
+   "hits": 8,
+   "level": "count"
+  },
+  {
+   "rule": "too-many-sizes",
+   "state": "demo-sign-sheet",
+   "where": "demo-sign-sheet",
+   "measured": "11: 12 14 15 16 19 21 22 24 26 28 32",
+   "limit": "5",
+   "over": 2.2,
+   "states": [
+    "demo-sign-sheet",
+    "demo-ask-sheet",
+    "demo-asked",
+    "demo-settled",
+    "demo-paid",
+    "demo-start"
+   ],
+   "hits": 6,
+   "level": "count"
+  },
+  {
+   "rule": "timid-scale",
+   "state": "home",
+   "where": "home",
+   "measured": "32 over 16.4 px, 2.0 times",
+   "limit": "3 times",
+   "over": 1.5374999999999999,
+   "states": [
+    "home"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "too-many-families",
+   "state": "demo-ask-sheet desktop",
+   "where": "demo-ask-sheet desktop",
+   "measured": "newsreader, ibm, system",
+   "limit": "2",
+   "over": 1.5,
+   "states": [
+    "demo-ask-sheet desktop",
+    "demo-ask-sheet",
+    "demo-asked desktop",
+    "demo-asked",
+    "demo-paid desktop",
+    "demo-paid",
+    "demo-settled desktop",
+    "demo-settled",
+    "demo-sign-sheet desktop",
+    "demo-sign-sheet",
+    "demo-start desktop",
+    "demo-start"
+   ],
+   "hits": 12,
+   "level": "count"
+  },
+  {
+   "rule": "measure",
+   "state": "home desktop",
+   "where": "home desktop span",
+   "selector": "span",
+   "text": "The app checks who's who. If the person asking isn't verified, every curator signs. A curator can't sign their own payout from any account, and curators are paid only from their own line.",
+   "measured": "about 24 characters a line",
+   "limit": "28 at least",
+   "over": 1.1500389278167056,
+   "states": [
+    "home desktop"
+   ],
+   "hits": 5,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "demo-asked",
+   "where": "demo-asked p.need",
+   "selector": "p.need",
+   "text": "2 of 3 curators sign. Closes in 30 days if unsigned. Curators also get it in the fund's room in Chats, in the Polkadot app.",
+   "measured": "14.1 px",
+   "limit": "16",
+   "over": 1.1347517730496455,
+   "states": [
+    "demo-asked",
+    "demo-sign-sheet"
+   ],
+   "hits": 2,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "home",
+   "where": "home p.small",
+   "selector": "p.small",
+   "text": "On Paseo, Polkadot's test network, with test CASH. Contract, page and chat bot are open source.",
+   "measured": "14.1 px",
+   "limit": "16",
+   "over": 1.1347517730496455,
+   "states": [
+    "home"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "demo-ask-sheet",
+   "where": "demo-ask-sheet p.sheet-lede",
+   "selector": "p.sheet-lede",
+   "text": "Curators see your request in the Polkadot app and sign it there or here. The amount is held on the line until they do, or for 30 days.",
+   "measured": "14.5 px",
+   "limit": "16",
+   "over": 1.103448275862069,
+   "states": [
+    "demo-ask-sheet",
+    "demo-sign-sheet"
+   ],
+   "hits": 2,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "demo-ask-sheet",
+   "where": "demo-ask-sheet p.rule",
+   "selector": "p.rule",
+   "text": "2 of 3 curators sign each payout. Nobody signs their own payout. Curators are paid only from Curators. Only verified people can sign.",
+   "measured": "14.5 px",
+   "limit": "16",
+   "over": 1.103448275862069,
+   "states": [
+    "demo-ask-sheet",
+    "demo-asked",
+    "demo-paid",
+    "demo-settled",
+    "demo-sign-sheet",
+    "demo-start"
+   ],
+   "hits": 6,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "demo-ask-sheet",
+   "where": "demo-ask-sheet p",
+   "selector": "p",
+   "text": "Its proposal pays $60,000 for this fund's account (Treasury.spend). It was submitted after these budget lines were fixed, so voters saw these lines.",
+   "measured": "14.5 px",
+   "limit": "16",
+   "over": 1.103448275862069,
+   "states": [
+    "demo-ask-sheet",
+    "demo-asked",
+    "demo-paid",
+    "demo-settled",
+    "demo-sign-sheet",
+    "demo-start"
+   ],
+   "hits": 6,
+   "level": "count"
+  },
+  {
+   "rule": "kicker",
+   "state": "broken-link desktop",
+   "where": "broken-link desktop p.eyebrow",
+   "selector": "p.eyebrow",
+   "text": "Fund link",
+   "measured": "14.4 px caps above \"This fund link is incomp\"",
+   "limit": "none",
+   "over": 1,
+   "states": [
+    "broken-link desktop",
+    "demo-ask-sheet desktop",
+    "demo-ask-sheet",
+    "demo-asked desktop",
+    "demo-asked",
+    "demo-paid desktop",
+    "demo-paid",
+    "demo-settled desktop",
+    "demo-settled",
+    "demo-sign-sheet desktop",
+    "demo-sign-sheet",
+    "demo-start desktop",
+    "demo-start",
+    "home desktop",
+    "home"
+   ],
+   "hits": 15,
+   "level": "count"
+  },
+  {
+   "rule": "heading-wrap",
+   "state": "broken-link",
+   "where": "broken-link h1",
+   "selector": "h1",
+   "text": "This fund link is incomplete",
+   "measured": "no text-wrap",
+   "limit": "balance",
+   "over": 1,
+   "states": [
+    "broken-link",
+    "demo-ask-sheet",
+    "demo-asked",
+    "demo-paid",
+    "demo-settled",
+    "demo-sign-sheet",
+    "demo-start",
+    "home desktop",
+    "home"
+   ],
+   "hits": 9,
+   "level": "count"
+  },
+  {
+   "rule": "missing-weight",
+   "state": "demo-ask-sheet desktop",
+   "where": "demo-ask-sheet desktop p.demo-words",
+   "selector": "IBM Plex Sans 700",
+   "text": "Sample.",
+   "measured": "IBM Plex Sans 700",
+   "limit": "a loaded file",
+   "over": 1,
+   "states": [
+    "demo-ask-sheet desktop",
+    "demo-ask-sheet",
+    "demo-asked desktop",
+    "demo-asked",
+    "demo-paid desktop",
+    "demo-paid",
+    "demo-settled desktop",
+    "demo-settled",
+    "demo-sign-sheet desktop",
+    "demo-sign-sheet",
+    "demo-start desktop",
+    "demo-start"
+   ],
+   "hits": 12,
+   "level": "count"
+  },
+  {
+   "rule": "loud-face",
+   "state": "demo-ask-sheet",
+   "where": "demo-ask-sheet",
+   "measured": "Newsreader on 5 blocks in the first screen",
+   "limit": "3",
+   "over": 1.6666666666666667,
+   "states": [
+    "demo-ask-sheet",
+    "demo-sign-sheet",
+    "demo-asked"
+   ],
+   "hits": 3,
+   "level": "note"
+  }
+ ]
+}

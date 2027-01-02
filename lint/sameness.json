@@ -1,0 +1,71 @@
+{
+ "app": "2026-12-17-open-books",
+ "state": "home",
+ "fingerprint": {
+  "display": "newsreader",
+  "displayPx": 32,
+  "body": "ibm plex sans",
+  "ground": "#f9f6ee",
+  "groundBand": "cream",
+  "groundLCh": [
+   0.973,
+   0.011,
+   90
+  ],
+  "accent": null,
+  "radius": "pill",
+  "mediaShare": 0.13,
+  "mediaBand": "some",
+  "skeleton": "bar t h p btn p fig",
+  "words": 123,
+  "controls": 2,
+  "sil": "(present)"
+ },
+ "nearest": [
+  {
+   "app": "2026-12-24-last-bunch",
+   "shared": [
+    "corner radius pill"
+   ],
+   "silhouette": 0.2
+  },
+  {
+   "app": "2026-12-25-going-dutch",
+   "shared": [
+    "image share (some)"
+   ],
+   "silhouette": 0.1
+  },
+  {
+   "app": "2026-12-20-the-usual",
+   "shared": [
+    "cream ground"
+   ],
+   "silhouette": -0.08
+  },
+  {
+   "app": "2026-12-18-reserved",
+   "shared": [],
+   "silhouette": 0.26
+  }
+ ],
+ "findings": [
+  {
+   "id": "no-contract",
+   "level": "note",
+   "where": "2026-12-17-open-books",
+   "got": "no direction.json",
+   "limit": "new builds have one",
+   "fix": "Run the direction stage (recipe/2-direction.md)."
+  },
+  {
+   "id": "retired-ground",
+   "level": "block",
+   "where": "first screen",
+   "got": "#f9f6ee reads as cream",
+   "limit": "white, coolpale, midtone, saturated, deep, split or scene",
+   "fix": "Both grounds are retired. Use the ground the draw dealt."
+  }
+ ],
+ "blocking": 1
+}

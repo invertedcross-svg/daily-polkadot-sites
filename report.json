@@ -1,0 +1,485 @@
+[
+  {
+    "state": "home",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1513,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2304,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-ask-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2874,
+    "overflow": 0,
+    "errors": [
+      "\"$1,200 paid\" is drawn on top of button.line-btn",
+      "\"of $6,000\" is drawn on top of button.line-btn",
+      "\"$2,400 paid\" is drawn on top of input#ask-link",
+      "\"of $9,000\" is drawn on top of input#ask-link"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-asked",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2660,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-sign-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2970,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-paid",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2595,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-settled",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3019,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1332,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1473,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2300,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-ask-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2873,
+    "overflow": 0,
+    "errors": [
+      "\"$1,200 paid\" is drawn on top of button.line-btn",
+      "\"of $6,000\" is drawn on top of button.line-btn",
+      "\"$2,400 paid\" is drawn on top of input#ask-link",
+      "\"of $9,000\" is drawn on top of input#ask-link"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-asked",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2660,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-sign-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2969,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-paid",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2593,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-settled",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3014,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1335,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1362,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2233,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-ask-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2817,
+    "overflow": 0,
+    "errors": [
+      "\"$21,000\" is drawn on top of input#ask-link",
+      "\"left\" is drawn on top of input#ask-link",
+      "\"Checked the newest 40 of 1,900\" is drawn on top of input#ask-link"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-asked",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2540,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-sign-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2835,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-paid",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2539,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-settled",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2895,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1326,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1358,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2240,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-ask-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2812,
+    "overflow": 0,
+    "errors": [
+      "\"$21,000\" is drawn on top of input#ask-link",
+      "\"left\" is drawn on top of input#ask-link",
+      "\"Checked the newest 40 of 1,900\" is drawn on top of input#ask-link"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-asked",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2532,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-sign-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2837,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-paid",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2528,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-settled",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2906,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1334,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-ask-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "\"Guides\" is drawn on top of button.line-btn",
+      "\"$18,000\" is drawn on top of button.line-btn",
+      "\"left\" is drawn on top of button.line-btn",
+      "\"$0 paid\" is drawn on top of button.line-btn",
+      "\"of $18,000\" is drawn on top of button.line-btn",
+      "\"Workshops\" is drawn on top of button.line-btn"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-asked",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-sign-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-paid",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-settled",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: nav.top-nav (179 to 403 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: div.demo-row (16 to 481 of 390px)",
+      "past the edge: nav.stages (0 to 497 of 390px)",
+      "past the edge: button.btn.primary (39 to 459 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-ask-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: div.demo-row (16 to 481 of 390px)",
+      "past the edge: nav.stages (0 to 497 of 390px)",
+      "past the edge: button.btn.primary (39 to 459 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-asked",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: div.demo-row (16 to 481 of 390px)",
+      "past the edge: nav.stages (0 to 497 of 390px)",
+      "past the edge: button.btn.ghost (330 to 481 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-sign-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: div.demo-row (16 to 481 of 390px)",
+      "past the edge: nav.stages (0 to 497 of 390px)",
+      "past the edge: button.btn.primary (-2 to 407 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-paid",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: div.demo-row (16 to 481 of 390px)",
+      "past the edge: nav.stages (0 to 497 of 390px)",
+      "past the edge: button.btn.primary (39 to 459 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-settled",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: div.demo-row (16 to 481 of 390px)",
+      "past the edge: nav.stages (0 to 497 of 390px)",
+      "past the edge: button.btn.primary (39 to 459 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  }
+]
