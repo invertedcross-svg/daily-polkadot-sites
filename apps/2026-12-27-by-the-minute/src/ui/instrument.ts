@@ -5,6 +5,7 @@
 import { costOf, lasts } from "../domain/meter.ts";
 import { money, minutes, NB } from "../domain/words.ts";
 import { fill, h, still } from "./h.ts";
+import { picture } from "./stairs.ts";
 
 export interface View {
   rate: bigint; free: number; limit: bigint;
@@ -30,9 +31,10 @@ export interface View {
   parted?: boolean;
 }
 
-const POINTS = 240;
 const EASE = (t: number) => 1 - (1 - t) ** 3;
-const MOVE = 200;
+const MOVE = 320;
+/** How far the canvas reaches past the scale on the left. On the right the stairs' own depth needs more (style.css). */
+const LEFT = 10;
 /** Minutes between two figures on the scale. */
 const stepOf = (span: number): number => [5, 10, 20, 30, 60, 120, 240].find((n) => span / n <= 5.5) ?? 600;
 
@@ -50,10 +52,11 @@ export class Instrument {
   private join = h("div", { class: "join", "aria-hidden": "true" });
   /** The sum of a block that is too narrow for it. */
   private loose = h("p", { class: "loose", "aria-hidden": "true" });
-  private bar = h("div", { class: "bar" }, this.white, this.dark, this.loose, this.join);
+  private bar = h("div", { class: "bar" }, h("div", { class: "slab b", "aria-hidden": "true" }), h("div", { class: "slab a", "aria-hidden": "true" }), this.white, this.dark, this.loose, this.join);
   private v: View | null = null;
+  /** How much has moved at each minute, from 0 to 1, and the same for the price before this one. */
   private shape: number[] = [];
-  private from: number[] = [];
+  private from: number[] | null = null;
   private began = 0;
   private frame = 0;
   private move: ((n: number) => void) | null;
@@ -65,6 +68,7 @@ export class Instrument {
     if (inside) { inside.addEventListener("pointerdown", (e) => e.stopPropagation()); this.plot.append(inside); }
     this.el = h("section", { class: "instrument", "aria-label": "The money, minute by minute" }, this.ends, this.plot, this.bar);
     new ResizeObserver(() => this.draw()).observe(this.canvas);
+    void document.fonts.ready.then(() => this.draw());
     if (move) this.listen();
   }
 
@@ -97,9 +101,9 @@ export class Instrument {
     const old = this.v;
     this.v = v;
     const total = lasts(v), span = total + 1, cost = v.paid ?? costOf(v, v.minute), at = Math.min(v.exact ?? v.minute, total) / span;
-    this.shape = Array.from({ length: POINTS + 1 }, (_, i) => Number(costOf(v, Math.min(total, Math.floor((i / POINTS) * span + 1e-9))) * 10_000n / v.limit) / 10_000);
-    this.from = old && !still() && (old.rate !== v.rate || old.free !== v.free || old.limit !== v.limit) ? this.now() : this.shape;
-    if (this.from !== this.shape) this.began = performance.now();
+    const was = this.now();
+    this.shape = Array.from({ length: span }, (_, m) => Number(costOf(v, m) * 10_000n / v.limit) / 10_000);
+    if (old && (old.rate !== v.rate || old.free !== v.free || old.limit !== v.limit)) { this.from = still() ? null : was; this.began = performance.now(); }
 
     this.ends.hidden = v.from === "";
     fill(this.ends, h("span", null, v.from), h("span", null, v.to));
@@ -147,10 +151,11 @@ export class Instrument {
     this.draw();
   }
 
-  /** The shape as drawn at this moment, part of the way from the last one. */
-  private now(line = 0): number[] {
-    const t = this.from === this.shape ? 1 : EASE(Math.max(0, Math.min(1, (performance.now() - this.began - line * MOVE) / MOVE)));
-    return t >= 1 ? this.shape : this.shape.map((y, i) => (this.from[i] ?? y) + (y - (this.from[i] ?? y)) * t);
+  /** The stairs at this moment, part of the way from the last price to this one. */
+  private now(): number[] {
+    const { shape, from } = this, t = from ? EASE(Math.min(1, (performance.now() - this.began) / MOVE)) : 1;
+    if (!from || t >= 1) { this.from = null; return shape; }
+    return shape.map((y, m) => { const old = from[Math.min(from.length - 1, Math.floor(((m + 0.5) / shape.length) * from.length))] ?? y; return old + (y - old) * t; });
   }
 
   private draw(): void {
@@ -160,69 +165,19 @@ export class Instrument {
   private paint(): void {
     const { v, canvas } = this;
     if (!v || !canvas.clientWidth) return;
-    // The canvas is wider than the lines, so a pen at either end is whole.
-    const over = 10, w = canvas.clientWidth - over * 2, height = canvas.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
-    if (canvas.width !== Math.round(canvas.clientWidth * dpr)) canvas.width = Math.round(canvas.clientWidth * dpr);
+    const all = canvas.clientWidth, w = this.plot.clientWidth, height = canvas.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    if (canvas.width !== Math.round(all * dpr)) canvas.width = Math.round(all * dpr);
     if (canvas.height !== Math.round(height * dpr)) canvas.height = Math.round(height * dpr);
     const g = canvas.getContext("2d")!, css = getComputedStyle(canvas);
-    const [yours, theirs, now] = ["--yours", "--theirs", "--now"].map((n) => css.getPropertyValue(n).trim()) as [string, string, string];
-    g.setTransform(dpr, 0, 0, dpr, over * dpr, 0);
-    g.clearRect(-over, 0, w + over * 2, height);
-    const span = this.span(), tick = 14, thick = 6, top = 15, deep = height - tick - 11 - top, step = stepOf(span);
-    // Where the two sums are equal the lines lie side by side, so both can be seen.
-    const beside = (down: boolean, share: number) => (Math.abs(share - 0.5) > 1e-3 ? 0 : down ? -thick / 2 : thick / 2);
-    const x = (m: number) => (m / span) * w;
-
-    // The scale: a mark for each minute, or for each five when minutes would touch.
-    const every = w / span >= 6 ? 1 : w / (span / 5) >= 6 ? 5 : 30;
-    g.fillStyle = yours;
-    for (let m = 0; m <= span; m += every) g.fillRect(x(m) - 1, height - tick, 2, m % step === 0 ? tick : tick / 2);
-
-    // Past where it stopped, or where the caller has said yes to, nothing is drawn as if it happened.
-    const solid = v.until === undefined ? span : v.exact ?? v.minute;
-    const line = (shape: number[], down: boolean, color: string) => {
-      const y = (i: number) => top + beside(down, shape[i]!) + deep * (down ? shape[i]! : 1 - shape[i]!);
-      for (const [a, b, width] of [[0, solid, thick], [solid, v.until ?? span, 3]] as const) {
-        if (b <= a) continue;
-        g.save();
-        g.beginPath();
-        g.rect(x(a), 0, x(b) - x(a) + (b >= span ? 0 : width === thick ? thick / 2 : -1.5), height);
-        g.clip();
-        g.beginPath();
-        for (let i = 0; i <= POINTS; i++) {
-          // A step stands on its minute, not on the nearest of the points.
-          const up = i > 0 && Math.abs(shape[i]! - shape[i - 1]!) > 1e-4, m = (i / POINTS) * span, px = up ? x(Math.floor(m + 1e-9)) : x(m);
-          if (i === 0) g.moveTo(px, y(i)); else { if (up) g.lineTo(px, y(i - 1)); g.lineTo(px, y(i)); }
-        }
-        g.strokeStyle = color;
-        g.lineWidth = width;
-        g.stroke();
-        g.restore();
-      }
-    };
-    const white = this.now(0), dark = this.now(1);
-    line(white, true, theirs);
-    line(dark, false, yours);
-
-    if (v.still) return;
-
-    // This minute, and a pen on each line. Where the caller is asked next, the two lines are closed off.
-    const at = Math.min(v.exact ?? v.minute, lasts(v)), px = x(at);
-    g.fillStyle = now;
-    g.fillRect(px - 1.5, 0, 3, height);
-    if (v.exact !== undefined && v.until !== undefined && v.until > v.exact) {
-      const s = Number(costOf(v, Math.floor(v.until + 1e-6)) * 10_000n / v.limit) / 10_000, [a, b] = [top + deep * s, top + deep * (1 - s)];
-      const tall = Math.max(24, Math.abs(a - b));
-      g.fillRect(x(v.until) - 1, (a + b - tall) / 2, 2, tall);
-    }
-    const share = Number(costOf(v, Math.floor(at)) * 10_000n / v.limit) / 10_000;
-    for (const [y, color] of [[top + beside(true, share) + deep * share, theirs], [top + beside(false, share) + deep * (1 - share), yours]] as const) {
-      const s = 9, cx = px;
-      g.fillStyle = now;
-      g.fillRect(cx - s, y - s, s * 2, s * 2);
-      g.fillStyle = color;
-      g.fillRect(cx - s + 3, y - s + 3, s * 2 - 6, s * 2 - 6);
-    }
-    if (this.from !== this.shape) { if (performance.now() - this.began < MOVE * 2) this.draw(); else this.from = this.shape; }
+    const [ground, yours, theirs, now] = ["--ground", "--yours", "--theirs", "--now"].map((n) => css.getPropertyValue(n).trim()) as [string, string, string, string];
+    g.setTransform(dpr, 0, 0, dpr, LEFT * dpr, 0);
+    g.clearRect(-LEFT, 0, all, height);
+    picture(g, {
+      w, height, left: LEFT, all, moved: this.now(), step: stepOf(this.span()), still: v.still === true, colors: { ground, yours, theirs, now },
+      at: Math.min(v.exact ?? v.minute, lasts(v)), share: Number(costOf(v, Math.floor(v.exact ?? v.minute)) * 10_000n / v.limit) / 10_000,
+      solid: v.until === undefined ? null : v.exact ?? v.minute, until: v.until ?? null,
+    });
+    // Until the stairs have moved to a new price.
+    if (this.from) this.draw();
   }
 }

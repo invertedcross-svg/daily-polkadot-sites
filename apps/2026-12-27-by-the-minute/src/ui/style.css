@@ -74,7 +74,8 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 .note.off { opacity: 0; }
 .scale .off { visibility: hidden; }
 .plot { position: relative; flex: 1; min-height: 14rem; max-height: 32rem; margin-top: 0.5rem; }
-.plot canvas { position: absolute; inset: 0 -10px 2rem; width: calc(100% + 20px); height: calc(100% - 2rem); }
+/* The stairs have a depth, and it shows past the right end of the scale. */
+.plot canvas { position: absolute; inset: 0 auto 2rem -10px; width: calc(100% + 10px + var(--edge)); height: calc(100% - 2rem); }
 .plot.drags { cursor: ew-resize; touch-action: pan-y; }
 .scale { position: absolute; inset: auto 0 0; height: 1.75rem; font-size: var(--small); line-height: 1.75rem; word-spacing: 0.12em; }
 .scale span { position: absolute; transform: translateX(-50%); }
@@ -91,7 +92,23 @@ h2 { font-size: var(--say); line-height: 1; letter-spacing: -0.01em; }
 
 .waiting .grip, .waiting .bar, .over .grip, .over .join { display: none; }
 
-.bar { position: relative; margin-top: var(--gap); --cut: 0%; }
+.bar { position: relative; margin-top: calc(var(--gap) + 0.25rem); --cut: 0%; }
+/* The two sums are blocks cut from the same stone as the stairs: a top, and an end to the right. */
+.slab { --deep: 0.5rem; --high: 0.3rem; position: absolute; top: 0; bottom: 0; transition: width var(--slide) var(--straight); }
+.slab::before, .slab::after { content: ""; position: absolute; }
+.slab::before { left: 0; right: 0; bottom: 100%; height: var(--high); transform: skewX(-59deg); transform-origin: bottom; }
+.slab::after { left: 100%; top: 0; bottom: 0; width: var(--deep); transform: skewY(-31deg); transform-origin: left; }
+.slab.a { left: 0; width: var(--cut); }
+.slab.b { right: 0; width: calc(100% - var(--cut)); }
+.parted .slab { transition-duration: var(--part); }
+.parted .a { width: var(--dark); }
+.parted .b { width: var(--white); }
+.just .slab { transition-delay: 480ms; }
+.slab.a::before { background: color-mix(in srgb, var(--yours), var(--ground) 50%); }
+.slab.a::after { background: color-mix(in srgb, var(--yours), var(--ground) 20%); }
+.slab.b::before { background: var(--theirs); }
+.slab.b::after { background: color-mix(in srgb, var(--ground), var(--yours) 34%); }
+.white { position: relative; }
 .white, .dark { display: flex; justify-content: space-between; gap: var(--gap); padding: 0.75rem 0.875rem 0.5rem; }
 .white { background: var(--theirs); transition: clip-path var(--part) var(--straight); }
 .dark { position: absolute; inset: 0; background: var(--yours); color: var(--theirs); clip-path: inset(0 calc(100% - var(--cut)) 0 0); transition: clip-path var(--slide) var(--straight); }
@@ -218,6 +235,8 @@ dt { font-weight: 700; }
   .pane .plot { min-height: 12rem; }
   .card { margin-top: 0; padding: 1.5rem 2rem; }
   .plot { min-height: 14rem; max-height: none; }
+  .plot canvas { width: calc(100% + 50px); }
+  .slab { --deep: 0.75rem; --high: 0.45rem; }
   .card h2 { font-size: var(--ask); }
   .white, .dark { padding: 1.25rem 1.25rem 0.875rem; }
   .loose { padding: 1.25rem 0.75rem 0.875rem; }
