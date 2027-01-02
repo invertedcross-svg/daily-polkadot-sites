@@ -1,0 +1,62 @@
+{
+  "source": "commons",
+  "query": "bicycle hallway",
+  "total": 11,
+  "checked": 11,
+  "failed": 0,
+  "refused": {
+    "license is CC BY 4.0": 3,
+    "license is CC BY-SA 4.0": 3,
+    "license is CC BY 2.0": 1
+  },
+  "items": [
+    {
+      "id": "80257609",
+      "title": "A1A Scenic and Historic Coastal Byway - Hallway in Flagler College",
+      "maker": "A. E. Crane, U.S. Department of Transportation",
+      "date": "1995 – 2013",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:A1A_Scenic_and_Historic_Coastal_Byway_-_Hallway_in_Flagler_College_-_NARA_-_7716692.jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:A1A_Scenic_and_Historic_Coastal_Byway_-_Hallway_in_Flagler_College_-_NARA_-_7716692.jpg",
+      "width": 2175,
+      "height": 1548
+    },
+    {
+      "id": "41385774",
+      "title": "Fort Hood Warrior Transition Brigade's $62 million campus opens DVIDS594820",
+      "maker": "Gloria Montgomery",
+      "date": "Taken on 31 May 2012",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Fort_Hood_Warrior_Transition_Brigade%27s_$62_million_campus_opens_DVIDS594820.jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Fort_Hood_Warrior_Transition_Brigade%27s_$62_million_campus_opens_DVIDS594820.jpg",
+      "width": 1677,
+      "height": 687
+    },
+    {
+      "id": "41409850",
+      "title": "Fort Hood Warrior Transition Brigade's $62 million campus opens DVIDS595449",
+      "maker": "Gloria Montgomery",
+      "date": "Taken on 5 June 2012",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Fort_Hood_Warrior_Transition_Brigade%27s_$62_million_campus_opens_DVIDS595449.jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Fort_Hood_Warrior_Transition_Brigade%27s_$62_million_campus_opens_DVIDS595449.jpg",
+      "width": 2448,
+      "height": 3264
+    },
+    {
+      "id": "41311613",
+      "title": "Fort Hood Warrior Transition Brigade's $62 million campus opens DVIDS595446",
+      "maker": "Gloria Montgomery",
+      "date": "Taken on 5 June 2012",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Fort_Hood_Warrior_Transition_Brigade%27s_$62_million_campus_opens_DVIDS595446.jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Fort_Hood_Warrior_Transition_Brigade%27s_$62_million_campus_opens_DVIDS595446.jpg",
+      "width": 3104,
+      "height": 2392
+    }
+  ]
+}

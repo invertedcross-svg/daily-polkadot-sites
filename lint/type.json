@@ -1,0 +1,133 @@
+{
+ "blocked": true,
+ "counts": {
+  "block": 3,
+  "count": 0,
+  "note": 2
+ },
+ "home": "start",
+ "sizes": [
+  16,
+  22,
+  38,
+  62,
+  100,
+  114,
+  116,
+  141
+ ],
+ "families": [
+  "Overpass Variable",
+  "Mozilla Headline"
+ ],
+ "loaded": [
+  "Overpass Variable|100 900|normal",
+  "Mozilla Headline|700|normal"
+ ],
+ "excuses": [],
+ "skipped": [],
+ "findings": [
+  {
+   "rule": "stray-size",
+   "state": "link-broken",
+   "where": "link-broken span",
+   "selector": "99.6",
+   "text": "No",
+   "measured": "99.6 px",
+   "limit": "16, 22, 38, 62, 141",
+   "over": 1.3775100401606426,
+   "states": [
+    "link-broken"
+   ],
+   "hits": 3,
+   "level": "block"
+  },
+  {
+   "rule": "stray-size",
+   "state": "armchair-asked",
+   "where": "armchair-asked span",
+   "selector": "113.9",
+   "text": "Violet",
+   "measured": "113.9 px",
+   "limit": "16, 22, 38, 62, 141",
+   "over": 1.2379280070237049,
+   "states": [
+    "armchair-asked",
+    "armchair-fell",
+    "armchair-missed",
+    "armchair-noone",
+    "armchair-over"
+   ],
+   "hits": 10,
+   "level": "block"
+  },
+  {
+   "rule": "stray-size",
+   "state": "chair-off",
+   "where": "chair-off span",
+   "selector": "116",
+   "text": "Paris",
+   "measured": "116 px",
+   "limit": "16, 22, 38, 62, 141",
+   "over": 1.2155172413793103,
+   "states": [
+    "chair-off"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "loud-face",
+   "state": "seal-declined",
+   "where": "seal-declined",
+   "measured": "Mozilla Headline on 13 blocks in the first screen",
+   "limit": "3",
+   "over": 4.333333333333333,
+   "states": [
+    "seal-declined",
+    "seal",
+    "seal-short",
+    "start",
+    "seller",
+    "clock-slow",
+    "sealed",
+    "photo",
+    "chair-off"
+   ],
+   "hits": 9,
+   "level": "note"
+  },
+  {
+   "rule": "ragged-figures",
+   "state": "armchair-asked desktop",
+   "where": "armchair-asked desktop span",
+   "selector": "span",
+   "text": "$70",
+   "measured": "6 rows, left-aligned",
+   "limit": "right-aligned",
+   "over": 1,
+   "states": [
+    "armchair-asked desktop",
+    "armchair-asked",
+    "armchair-fell desktop",
+    "armchair-fell",
+    "armchair-missed desktop",
+    "armchair-missed",
+    "armchair-noone desktop",
+    "armchair-noone",
+    "armchair-over desktop",
+    "armchair-over",
+    "lost desktop",
+    "lost",
+    "open desktop",
+    "open",
+    "sold desktop",
+    "sold",
+    "won desktop",
+    "won"
+   ],
+   "hits": 18,
+   "level": "note"
+  }
+ ]
+}

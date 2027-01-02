@@ -1,0 +1,22 @@
+{
+  "source": "cleveland",
+  "query": "rocking chair",
+  "total": 1,
+  "checked": 1,
+  "failed": 0,
+  "refused": {},
+  "items": [
+    {
+      "id": "136668",
+      "title": "The Lantern Night Excursion of Zhong Kui",
+      "maker": "Yan Hui (Chinese, active 1270–1310)",
+      "date": "late 1200s–early 1300s",
+      "collection": "The Cleveland Museum of Art",
+      "page": "https://clevelandart.org/art/1961.206",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 3400,
+      "height": 231
+    }
+  ]
+}

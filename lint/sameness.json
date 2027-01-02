@@ -1,0 +1,60 @@
+{
+ "app": "2027-01-01-best-offer",
+ "state": "start",
+ "fingerprint": {
+  "display": "mozilla headline",
+  "displayPx": 62,
+  "body": "overpass",
+  "ground": "#ffffff",
+  "groundBand": "white",
+  "groundLCh": [
+   1,
+   0,
+   null
+  ],
+  "accent": 122,
+  "radius": "0",
+  "mediaShare": 0.45,
+  "mediaBand": "half",
+  "skeleton": "fig data t data t data t data t data t data t data t data t data t btn field btn t p data",
+  "words": 44,
+  "controls": 3,
+  "sil": "(present)"
+ },
+ "nearest": [
+  {
+   "app": "2026-12-22-clocked-on",
+   "shared": [
+    "text face overpass",
+    "white ground",
+    "corner radius 0"
+   ],
+   "silhouette": 0.13
+  },
+  {
+   "app": "2026-12-20-the-usual",
+   "shared": [
+    "corner radius 0",
+    "image share (half)"
+   ],
+   "silhouette": 0.31
+  },
+  {
+   "app": "2026-12-21-nine-left",
+   "shared": [
+    "corner radius 0",
+    "image share (half)"
+   ],
+   "silhouette": 0.02
+  },
+  {
+   "app": "2026-12-24-last-bunch",
+   "shared": [
+    "image share (half)"
+   ],
+   "silhouette": 0.19
+  }
+ ],
+ "findings": [],
+ "blocking": 0
+}

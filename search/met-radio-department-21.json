@@ -1,0 +1,11 @@
+{
+  "source": "met",
+  "query": "radio department:21",
+  "total": 12,
+  "checked": 12,
+  "failed": 0,
+  "refused": {
+    "isPublicDomain is not true": 12
+  },
+  "items": []
+}

@@ -1,0 +1,80 @@
+{
+  "source": "commons",
+  "query": "folding bicycle",
+  "total": 50,
+  "checked": 50,
+  "failed": 0,
+  "refused": {
+    "license is CC BY-SA 3.0": 11,
+    "license is CC BY-SA 4.0": 21,
+    "license is GFDL 1.2": 2,
+    "narrower than 961 px": 2,
+    "license is CC BY-SA 2.0": 2,
+    "license is CC BY 2.0": 3,
+    "license is CC BY 4.0": 2,
+    "license is CC BY-SA 3.0 pl": 2
+  },
+  "note": "File search failed (Search is currently too busy. Please try again later.) Used these categories instead: Category:Folding bicycles",
+  "items": [
+    {
+      "id": "1926717",
+      "title": "BicycleBersaglieri2",
+      "maker": "The original uploader was Risorgimento at English Wikipedia . ( Original text: Berliner Illustrations-Gesellschaft m. b. h. )",
+      "date": "( Original text: 1917 )",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:BicycleBersaglieri2.jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:BicycleBersaglieri2.jpg",
+      "width": 1200,
+      "height": 894
+    },
+    {
+      "id": "4143377",
+      "title": "Austrianfolderjeh",
+      "maker": "Jim.henderson",
+      "date": "2008",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Austrianfolderjeh.JPG",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Austrianfolderjeh.JPG",
+      "width": 2424,
+      "height": 1964
+    },
+    {
+      "id": "4769150",
+      "title": "Bianchi folder jeh",
+      "maker": "Jim.henderson",
+      "date": "2008-08",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Bianchi_folder_jeh.JPG",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Bianchi_folder_jeh.JPG",
+      "width": 2160,
+      "height": 1932
+    },
+    {
+      "id": "6944628",
+      "title": "Atlantic Av Q jeh",
+      "maker": "Jim.henderson",
+      "date": "Taken on 20 May 2009",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Atlantic_Av_Q_jeh.jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Atlantic_Av_Q_jeh.jpg",
+      "width": 4039,
+      "height": 2793
+    },
+    {
+      "id": "70903002",
+      "title": "111-SC-21990 - NARA - 55203676-cropped",
+      "maker": "War Department. Army War College. Historical Section. World War I Branch. ca. 1918-ca. 1948",
+      "date": "1918-10-05",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:111-SC-21990_-_NARA_-_55203676-cropped.jpg",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:111-SC-21990_-_NARA_-_55203676-cropped.jpg",
+      "width": 3938,
+      "height": 2432
+    }
+  ]
+}

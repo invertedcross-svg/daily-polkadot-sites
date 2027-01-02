@@ -1,0 +1,24 @@
+{
+  "source": "met",
+  "query": "armchair department:21",
+  "total": 169,
+  "checked": 72,
+  "failed": 0,
+  "refused": {
+    "isPublicDomain is not true": 71
+  },
+  "items": [
+    {
+      "id": "482541",
+      "title": "Armchair",
+      "maker": "Joseph Maria Olbrich",
+      "date": "1898",
+      "collection": "The Metropolitan Museum of Art",
+      "page": "https://www.metmuseum.org/art/collection/search/482541",
+      "rights": "Public domain, open access (CC0)",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 461,
+      "height": 870
+    }
+  ]
+}

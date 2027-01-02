@@ -1,0 +1,482 @@
+{
+ "blocked": true,
+ "counts": {
+  "block": 0,
+  "count": 1,
+  "note": 5
+ },
+ "home": "start",
+ "screens": [
+  {
+   "screen": "armchair-asked",
+   "words": 25,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "armchair-fell",
+   "words": 21,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "armchair-missed",
+   "words": 28,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "armchair-noone",
+   "words": 26,
+   "dataWords": 9,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "armchair-over",
+   "words": 15,
+   "dataWords": 9,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "chair-off",
+   "words": 15,
+   "dataWords": 10,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "clock-slow",
+   "words": 20,
+   "dataWords": 14,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "home",
+   "words": 8,
+   "dataWords": 15,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "link-broken",
+   "words": 12,
+   "dataWords": 3,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "lost",
+   "words": 14,
+   "dataWords": 10,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "new-empty",
+   "words": 43,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 2
+  },
+  {
+   "screen": "new",
+   "words": 35,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "open",
+   "words": 19,
+   "dataWords": 10,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "photo",
+   "words": 37,
+   "dataWords": 21,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "quiet-closed",
+   "words": 17,
+   "dataWords": 2,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "seal-declined (dialog)",
+   "words": 44,
+   "dataWords": 15,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "seal (dialog)",
+   "words": 39,
+   "dataWords": 15,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "seal-short (dialog)",
+   "words": 46,
+   "dataWords": 15,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "sealed",
+   "words": 32,
+   "dataWords": 28,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "seller",
+   "words": 21,
+   "dataWords": 32,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "sold",
+   "words": 22,
+   "dataWords": 10,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "stall",
+   "words": 4,
+   "dataWords": 21,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "start",
+   "words": 37,
+   "dataWords": 32,
+   "first": 29,
+   "pages": 1.1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "won",
+   "words": 36,
+   "dataWords": 11,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  }
+ ],
+ "readingGrade": 2.7,
+ "interface": {
+  "chain": 17,
+  "ui": 893,
+  "chat": 299
+ },
+ "docs": {
+  "README.md": 316,
+  "PRODUCT.md": 1074
+ },
+ "longestStrings": [
+  {
+   "text": "Everyone makes one hidden offer, with the money already in. The best one gets it.",
+   "words": 15,
+   "file": "src/ui/new.ts",
+   "line": 44,
+   "area": "ui"
+  },
+  {
+   "text": "Everyone puts in {…}, so offers stay hidden. Nobody can offer more, so set it high.",
+   "words": 15,
+   "file": "src/ui/new.ts",
+   "line": 126,
+   "area": "ui"
+  },
+  {
+   "text": "Sign in to the Polkadot app, and say yes when it asks for your account.",
+   "words": 15,
+   "file": "src/ui/words.ts",
+   "line": 18,
+   "area": "ui"
+  },
+  {
+   "text": "{…} is back with you. The two of you disagreed, so {…} is lost to both.",
+   "words": 14,
+   "file": "src/ui/lot.ts",
+   "line": 187,
+   "area": "ui"
+  },
+  {
+   "text": "Your free credit for the network’s fee hasn’t arrived. Try again in a minute.",
+   "words": 14,
+   "file": "src/ui/words.ts",
+   "line": 22,
+   "area": "ui"
+  },
+  {
+   "text": ". Say so, and {…} is yours if they don’t answer in two days.",
+   "words": 12,
+   "file": "src/ui/lot.ts",
+   "line": 204,
+   "area": "ui"
+  },
+  {
+   "text": "The best offer backed out, and yours was next. Answer by",
+   "words": 11,
+   "file": "src/ui/lot.ts",
+   "line": 179,
+   "area": "ui"
+  },
+  {
+   "text": "The seller says you never came. Answer by {…}, or {…} is theirs.",
+   "words": 11,
+   "file": "src/ui/lot.ts",
+   "line": 195,
+   "area": "ui"
+  },
+  {
+   "text": "Time’s up. If nobody says a word, it all comes back",
+   "words": 11,
+   "file": "src/ui/lot.ts",
+   "line": 199,
+   "area": "ui"
+  },
+  {
+   "text": "It’s taking longer than usual. The offers open by themselves.",
+   "words": 10,
+   "file": "src/ui/lot.ts",
+   "line": 133,
+   "area": "ui"
+  },
+  {
+   "text": "Tap when it’s in your hands: that pays the seller.",
+   "words": 10,
+   "file": "src/ui/lot.ts",
+   "line": 197,
+   "area": "ui"
+  },
+  {
+   "text": "Try again, and say yes when the Polkadot app asks.",
+   "words": 10,
+   "file": "src/ui/words.ts",
+   "line": 19,
+   "area": "ui"
+  },
+  {
+   "text": "to hide their offer, and gets the rest back.",
+   "words": 9,
+   "file": "src/ui/lot.ts",
+   "line": 111,
+   "area": "ui"
+  },
+  {
+   "text": "Nobody said a word, so it all went back.",
+   "words": 9,
+   "file": "src/ui/lot.ts",
+   "line": 188,
+   "area": "ui"
+  },
+  {
+   "text": "The photo didn’t save. Try again. The app said: {…}.",
+   "words": 9,
+   "file": "src/ui/words.ts",
+   "line": 29,
+   "area": "ui"
+  },
+  {
+   "text": "This link leads nowhere. Ask for it again.",
+   "words": 8,
+   "file": "src/start.ts",
+   "line": 142,
+   "area": "ui"
+  },
+  {
+   "text": "Nobody can read one early, not even you.",
+   "words": 8,
+   "file": "src/ui/lot.ts",
+   "line": 88,
+   "area": "ui"
+  },
+  {
+   "text": "The photo is gone. Photos stay two weeks.",
+   "words": 8,
+   "file": "src/ui/lot.ts",
+   "line": 119,
+   "area": "ui"
+  },
+  {
+   "text": "{…} won’t open. At {…} the sale goes on without.",
+   "words": 8,
+   "file": "src/ui/lot.ts",
+   "line": 141,
+   "area": "ui"
+  },
+  {
+   "text": "{…} is back with you, and {…} is the seller’s.",
+   "words": 8,
+   "file": "src/ui/lot.ts",
+   "line": 187,
+   "area": "ui"
+  },
+  {
+   "text": "Only the whole sale can be called off",
+   "words": 8,
+   "file": "src/ui/new.ts",
+   "line": 132,
+   "area": "ui"
+  },
+  {
+   "text": "It may still go through. Look again soon.",
+   "words": 8,
+   "file": "src/ui/words.ts",
+   "line": 23,
+   "area": "ui"
+  },
+  {
+   "text": "You have {…}. Add {…} in the Polkadot app first.",
+   "words": 8,
+   "file": "src/ui/words.ts",
+   "line": 27,
+   "area": "ui"
+  },
+  {
+   "text": "No offers yet. Send people the link.",
+   "words": 7,
+   "file": "src/ui/lot.ts",
+   "line": 88,
+   "area": "ui"
+  },
+  {
+   "text": "Best offer gets it. Everyone puts in",
+   "words": 7,
+   "file": "src/ui/lot.ts",
+   "line": 111,
+   "area": "ui"
+  }
+ ],
+ "excuses": [],
+ "skipped": [
+  "design-words: no DESIGN.md."
+ ],
+ "findings": [
+  {
+   "rule": "data-share",
+   "state": "stall",
+   "where": "stall",
+   "measured": "84% of words in 1 block(s)",
+   "limit": "70% with under 5 blocks",
+   "over": 1,
+   "states": [
+    "stall"
+   ],
+   "level": "count"
+  },
+  {
+   "rule": "label-long",
+   "state": "armchair-fell",
+   "where": "armchair-fell span",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "span",
+   "text": "Put it up again",
+   "over": 1,
+   "states": [
+    "armchair-fell",
+    "quiet-closed"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "armchair-missed",
+   "where": "armchair-missed span",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "span",
+   "text": "I never got it",
+   "over": 1,
+   "states": [
+    "armchair-missed"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "chair-off",
+   "where": "chair-off span",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "span",
+   "text": "The seller’s other things",
+   "over": 1,
+   "states": [
+    "chair-off",
+    "lost"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "photo",
+   "where": "photo button.quiet",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.quiet",
+   "text": "See how it ends",
+   "over": 1,
+   "states": [
+    "photo",
+    "sealed",
+    "start"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "won",
+   "where": "won button.quiet",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.quiet",
+   "text": "Say when you’re coming",
+   "over": 1,
+   "states": [
+    "won"
+   ],
+   "level": "note"
+  }
+ ]
+}
