@@ -74,7 +74,7 @@ contract BestOffer {
         uint64 listedAt;
         /// When the seller said that the buyer never came.
         uint64 missedAt;
-        /// When the next best was asked, and when the buyer says they will be there.
+        /// When the next best was asked (0 once they said no), and when the buyer says they will come.
         uint64 askedAt;
         uint64 comesAt;
         /// How many offers have opened, and how many have been paid back.
@@ -135,6 +135,7 @@ contract BestOffer {
     event Missed(uint256 indexed id);
     event Coming(uint256 indexed id, uint64 at);
     event Asked(uint256 indexed id, address indexed who, uint256 price);
+    event SaidNo(uint256 indexed id, address indexed who);
     /// `toSeller` of the price went to the seller, the rest back to the buyer.
     event Finished(uint256 indexed id, uint256 toSeller, uint256 toBuyer);
     event Withdrawn(address indexed who, uint256 amount);
@@ -304,9 +305,11 @@ contract BestOffer {
     function drop(uint256 id) external {
         Lot storage l = lots[id];
         if (l.state == State.Asked) {
-            // Saying no to the seller's question costs nothing.
+            // Saying no to the seller's question costs nothing, and the seller can ask on at once.
             if (msg.sender != l.buyer) revert NotYours();
-            _end(id, l, 0, 0);
+            if (l.askedAt == 0) revert AlreadyOver();
+            l.askedAt = 0;
+            emit SaidNo(id, msg.sender);
             return;
         }
         _waiting(id);

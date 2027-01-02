@@ -1140,6 +1140,9 @@ contract BestOfferTest is Shop {
         vm.prank(cat);
         place.drop(id);
         _has(cat, 1000);
+        vm.expectRevert(BestOffer.TooLate.selector);
+        vm.prank(cat);
+        place.stepIn(id);
         vm.prank(sal);
         place.askNext(id);
         assertEq(place.lot(id).buyer, dee);
