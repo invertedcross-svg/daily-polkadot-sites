@@ -19,7 +19,7 @@ Time: 45 minutes. `recipe/ref/deploy.md` has the commands.
 
 6. **Lists.** Add the row to the table in the root `README.md`: the date; the name, linked to the app's README; what it does in one sentence of at most 20 words; the look as the dealt layout, language, medium and display face in at most 12 words; the live link. Earlier rows are longer. Do not match them. Then add the entry in `ECOSYSTEM.md` with what this product offers others to read.
 
-7. **In-app proof.** If a capture from inside the Polkadot app exists, put it in `proof/`. If not, the report asks the owner for one.
+7. **In-app proof.** If a capture from inside the Polkadot app exists, put it in `proof/`. If not, the report asks the owner for one. It also asks the owner to do the main action once, signed in, before deciding on the merge (`recipe/ref/signed-in.md`).
 
 8. **Commit and push everything**: the README, `REVIEW.md`, the ledger line, the shot, the library and the two lists. The next build deals from the ledger on the branch, so an unpushed ledger line is a lost one. Do not merge.
 

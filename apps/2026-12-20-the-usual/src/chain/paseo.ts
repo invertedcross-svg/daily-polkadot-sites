@@ -20,12 +20,15 @@ import { RESULTS, costOf, type Bakery, type Result, type Usual, type WeekView } 
 import { nameToBytes32, bytes32ToName } from "../domain/names.ts";
 import { LiveChannel } from "./statements.ts";
 import { ChainError, ERROR_WORDS, NOT_SIGNED_IN, type Backend, type Call, type Hex, type Prepared, type SendStatus, type Signal } from "./types.ts";
+import { haveCredit } from "./credit.ts";
+import { creditAnswer } from "./host.ts";
 
 const ABI = artifact.abi as unknown as Abi;
 const ZERO_ADDR = "0x0000000000000000000000000000000000000000";
 export const CONTRACT = (((book as unknown as { contracts?: Record<string, { address?: string }> }).contracts?.TheUsual?.address) ?? ZERO_ADDR).toLowerCase() as Hex;
 /** False until the deploy workflow has written the real address. */
 export const DEPLOYED = CONTRACT !== ZERO_ADDR;
+const SHORT = "Your free credit for the network's fee hasn't arrived. Try again in a minute.";
 const PGAS = 2_000_000_000;
 export const CASH_ID = 50_000_413;
 const READER = "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY"; // any mapped account can dry-run a read
@@ -153,7 +156,11 @@ export class PaseoChain implements Backend {
 
   setSigning(s: Signing | null) { this.signing = s; }
   askToSend: (() => Promise<boolean>) | null = null;
-  topUpFees: (() => Promise<void>) | null = null;
+  topUpFees: (() => Promise<boolean>) | null = null;
+  /** Waits while the app asks the person for the account. */
+  askAccount: (() => Promise<unknown>) | null = null;
+  /** The account has no credit yet. The app may hand it out with the first transaction, so a check that fails only for want of the deposit passes. */
+  private unpaid = false;
   private maySend = false;
   /** The chat worker only: whose view to take when it can't sign. */
   watching: string | null = null;
@@ -176,7 +183,11 @@ export class PaseoChain implements Backend {
     );
     if (!r.result.success) {
       const why = JSON.stringify(r.result.value ?? "", (_k, v: unknown) => (typeof v === "bigint" ? v.toString() : v));
-      if (/Balance|Funds|NotEnough/i.test(why)) throw new ChainError("Your The Usual account can't cover this: it needs a little test PAS for Paseo's storage deposit.", "Funds");
+      if (/Balance|Funds|NotEnough/i.test(why)) {
+        const most = r.max_storage_deposit as { type: string; value: bigint };
+        if (this.unpaid && origin === this.signing?.address && most.type === "Charge") return { data: "0x", weight: r.weight_required as Dry["weight"], deposit: most.value };
+        throw new ChainError(`${SHORT} The app said: ${creditAnswer}. ${why.slice(0, 120)}`, "Funds");
+      }
       if (/CodeNotFound|ContractNotFound/i.test(why)) throw new ChainError("The Usual's contract isn't answering on Paseo. Try again later.", "NoContract");
       throw new ChainError("Paseo couldn't run that just now. Try again in a moment.", "DryRun");
     }
@@ -306,8 +317,10 @@ export class PaseoChain implements Backend {
   }
 
   async prepare(call: Call): Promise<Prepared> {
+    if (!this.signing) await this.askAccount?.();
     const sign = this.signing;
     if (!sign) throw new ChainError(NOT_SIGNED_IN, "NoAccount");
+    this.unpaid = !(await this.paid(sign));
     const fa = argsOf(call);
     let value = 0n;
     const allows = call.fn === "join" || call.fn === "change" || call.fn === "topUp" ? call.allowance : 0n;
@@ -339,7 +352,6 @@ export class PaseoChain implements Backend {
       if (!(await this.askToSend())) throw new ChainError("The Usual wasn't allowed to send in the Polkadot app, so nothing was sent.", "Denied", true);
       this.maySend = true;
     }
-    if (sign.pgas && this.topUpFees) await this.ensureFees(sign.address);
     const calls: unknown[] = [];
     if (tok.approve > 0n) {
       onStatus?.("approving");
@@ -366,14 +378,21 @@ export class PaseoChain implements Backend {
     return id === undefined ? { block } : { block, id };
   }
 
-  private async ensureFees(address: string) {
-    let units = 0n;
-    try {
-      const acct = await withTimeout(this.chain.assetHub.query.Assets.Account.getValue(PGAS, address, { at: "best" }), 10_000, "Paseo");
-      units = BigInt(acct?.balance ?? 0n);
-    } catch { return; }
-    if (units >= 10_000_000_000n) return;
-    await this.topUpFees?.();
+  /**
+   * Fees and storage deposits inside the app come from its free credit (PGAS), which lands some
+   * seconds after the account. Waits for it. False when there is none yet.
+   */
+  private async paid({ address, pgas }: Signing): Promise<boolean> {
+    const ask = this.topUpFees;
+    if (!pgas || !ask) return true;
+    const q = this.chain.assetHub.query as unknown as { Assets: { Account: { getValue(id: number, who: string, o: object): Promise<{ balance: bigint } | undefined> } }; System: { Account: { getValue(who: string, o: object): Promise<{ data: { free: bigint } }> } } };
+    const balance = async () => {
+      try { return BigInt((await withTimeout(q.Assets.Account.getValue(PGAS, address, { at: "best" }), 10_000, "Paseo"))?.balance ?? 0n); } catch { return null; }
+    };
+    if (await haveCredit({ balance, ask, pause: (ms) => new Promise((r) => setTimeout(r, ms)) })) return true;
+    // An account somebody funded with 1 PAS pays its own way.
+    const own = await withTimeout(q.System.Account.getValue(address, { at: "best" }), 10_000, "Paseo").catch(() => null);
+    return (own?.data.free ?? 0n) >= 10_000_000_000n;
   }
 
   // ---------------------------------------------------------------- the porch (statement store)
@@ -424,7 +443,7 @@ function watch(tx: Watchable, sign: Signing, onStatus?: (s: SendStatus) => void)
           const words = /reject|cancel|denied|declin/i.test(msg)
             ? "You didn't approve it in the Polkadot app, so nothing was sent."
             : /Payment|balance|funds/i.test(msg)
-              ? "Your The Usual account couldn't pay for this. It needs a little test PAS for Paseo's storage deposit."
+              ? `${SHORT} The app said: ${creditAnswer}. ${msg.slice(0, 120)}`
               : "It wasn't sent: " + msg.slice(0, 140);
           done(() => reject(new ChainError(words, "Submit", true)));
         },

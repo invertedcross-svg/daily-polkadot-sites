@@ -1,0 +1,149 @@
+{
+  "guitar": {
+    "widths": [
+      2000
+    ],
+    "ratio": 0.651,
+    "focus": "50% 50%",
+    "alt": "A red archtop guitar, about 1918",
+    "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwBQCdASoYACUAPulgpk2pJaOiNVQMASAdCWQAxchpTlY6YvSvYPhYhUMvpgv5VxgXgUcEkAAA/t61H8/8lCq9FjY363wZ9zRSKjGqThYMm8GslHdxMmo4ZgLMXMxAqSQVgXbnWJp4mb669rxp2H+fwfRJjzf1qZ9RiMSqkmXUQM7DwAA=",
+    "colour": "rgb(216 216 216)",
+    "credit": {
+      "title": "L-4 Archtop Guitar (serial no.",
+      "maker": "Gibson Mandolin-Guitar Manufacturing Co., Ltd.",
+      "date": "ca. 1918",
+      "collection": "The Metropolitan Museum of Art",
+      "page": "https://www.metmuseum.org/art/collection/search/506864",
+      "rights": "Public domain, open access (CC0)",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "met",
+      "line": "L-4 Archtop Guitar (serial no, Gibson Mandolin-Guitar Manufacturing Co., Ltd., ca. 1918. The Metropolitan Museum of Art, Public domain, open access (CC0)."
+    }
+  },
+  "chair": {
+    "widths": [
+      2000
+    ],
+    "ratio": 0.6165,
+    "focus": "50% 50%",
+    "alt": "A carved wooden chair with a crossed back, Paris, about 1900",
+    "placeholder": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBgCdASoYACcAPu1iqU2ppaQiMBVdUTAdiWUAyngsJ/tiqlcDoWUDyU3GQ9CuFvEN/Aj13CJXAAAA/ovj76slJGEtTxUBGIJ+cMfV0KOxupkIi4QEdZQJ4JdgwkSFh/h5KbDW4Dtc2/HamBcun+G9gT5hjvXdN842HB9FXays/g2i+hx7nQxZfVAAAA==",
+    "colour": "rgb(184 184 184)",
+    "credit": {
+      "title": "Side Chair",
+      "maker": "France, Paris",
+      "date": "c. 1900",
+      "collection": "The Cleveland Museum of Art",
+      "page": "https://clevelandart.org/art/1982.4",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "cleveland",
+      "line": "Side Chair, France, Paris, c. 1900. The Cleveland Museum of Art, CC0."
+    }
+  },
+  "armchair": {
+    "widths": [
+      2000
+    ],
+    "ratio": 0.8603,
+    "focus": "50% 50%",
+    "alt": "A gilt armchair in violet silk, about 1755",
+    "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQBACdASoYABwAPuVeo02pJSMiMAwBIByJZQDKAB6VZr/aQMNwD8Dx0j4AANq6J19wYi4CfuMmvcAXVOjc4iORblKpg7VJFGzPjZ7TxG2BWAAA",
+    "colour": "rgb(152 152 152)",
+    "credit": {
+      "title": "Armchair",
+      "maker": "Nicolas Heurtaut (French, 1720–1771)",
+      "date": "c. 1755",
+      "collection": "The Cleveland Museum of Art",
+      "page": "https://clevelandart.org/art/1989.160",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "cleveland",
+      "line": "Armchair, Nicolas Heurtaut (French, 1720–1771), c. 1755. The Cleveland Museum of Art, CC0."
+    }
+  },
+  "boots": {
+    "widths": [
+      2000
+    ],
+    "ratio": 1.487,
+    "focus": "50% 50%",
+    "alt": "A pair of rust-brown leather boots with black laces, 1790 to 1820",
+    "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBdgBByGcSG1OcVy19mkAAD+wz8dAW7YbCjXTboxbLsG9/peU8Dl62EBJswZu9yIJXDapWjErVMF0yo+j+ei5E3Tg2AA",
+    "colour": "rgb(200 200 200)",
+    "credit": {
+      "title": "Boots",
+      "maker": "British",
+      "date": "1790–1820",
+      "collection": "The Metropolitan Museum of Art",
+      "page": "https://www.metmuseum.org/art/collection/search/158359",
+      "rights": "Public domain, open access (CC0)",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "met",
+      "line": "Boots, British, 1790–1820. The Metropolitan Museum of Art, Public domain, open access (CC0)."
+    }
+  },
+  "horn": {
+    "widths": [
+      2000
+    ],
+    "ratio": 1.3333,
+    "focus": "50% 50%",
+    "alt": "A brass horn wound in a circle",
+    "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQBACdASoYABIAPu1mq04zpaQiMAgCcB2JQBlWg8x0kNVw03sZuLcyAADtdTrpxkxTZXiuRiihz6U7/CHaIGoVoIKQ86XMZAA=",
+    "colour": "rgb(168 168 168)",
+    "credit": {
+      "title": "Circular Trumpet",
+      "maker": "French",
+      "date": "ca. 1830",
+      "collection": "The Metropolitan Museum of Art",
+      "page": "https://www.metmuseum.org/art/collection/search/824266",
+      "rights": "Public domain, open access (CC0)",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "met",
+      "line": "Circular Trumpet, French, ca. 1830. The Metropolitan Museum of Art, Public domain, open access (CC0)."
+    }
+  },
+  "trumpet": {
+    "widths": [
+      2000
+    ],
+    "ratio": 1.7131,
+    "focus": "50% 50%",
+    "alt": "A brass valve trumpet",
+    "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAwCdASoYAA4APu1orU6ppiSiMAgBMB2JZQAAUjnEsNm3nCe4AP7e7C8IWNb2BLE9kDMP2nA23D0tJnXeS7s6fooAAA==",
+    "colour": "rgb(200 200 200)",
+    "credit": {
+      "title": "Valve Trumpet",
+      "maker": "Elbridge G. Wright",
+      "date": "ca. 1845",
+      "collection": "The Metropolitan Museum of Art",
+      "page": "https://www.metmuseum.org/art/collection/search/503553",
+      "rights": "Public domain, open access (CC0)",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "met",
+      "line": "Valve Trumpet, Elbridge G. Wright, ca. 1845. The Metropolitan Museum of Art, Public domain, open access (CC0)."
+    }
+  },
+  "bike": {
+    "widths": [
+      1024
+    ],
+    "ratio": 1.2339,
+    "focus": "50% 50%",
+    "alt": "A red folding bicycle on a quay, a visitor's own snapshot",
+    "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABwBACdASoYABMAPu1qqU8ppiOiMBgIATAdiWcAAC5qxEP4p6SCEvNyx6L5QAD+um83VS1aiUiZZzSKH+NLjNAEKKK1TsqFpUWcMG9psJTMesLEeR/k1RmZ7QhKPaXkIAA=",
+    "colour": "rgb(8 8 8)",
+    "credit": {
+      "title": "Austrianfolderjeh",
+      "maker": "Jim.henderson",
+      "date": "2008",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Austrianfolderjeh.JPG",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Austrianfolderjeh.JPG",
+      "source": "commons",
+      "line": "Austrianfolderjeh, Jim.henderson, 2008. Wikimedia Commons, Public domain."
+    }
+  }
+}

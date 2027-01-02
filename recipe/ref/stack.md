@@ -14,7 +14,7 @@ Details: `docs/research/polkadot-stack.md`. Working code: `docs/research/prototy
 | An action the app finishes even if closed | raw `signing.createAndSubmitTransaction` | none listed | from the SDK source; not on dot.li | The signer path above |
 | Rules nobody can change | `ReviveApi.call`, then `Revive.call` (`contracts.md`); typed: `product-sdk-contracts` | `ChainSubmit` | reads and writes proven on a phone (17 and 18 Dec 2026) | Read-only view. Other sites' contracts: `ECOSYSTEM.md` |
 | Live presence and signals | `product-sdk-statement-store`: `StatementStoreClient`, `ChannelStore` | `StatementSubmit`, `StatementStoreAllowance` | live, proven in CI (15 Dec 2026); untested from a site | Poll the contract |
-| Files and photos by CID | `product-sdk-cloud-storage`: `CloudStorageClient`, `store(bytes).send()`, `fetchBytes(cid)` | `BulletinAllowance` | live, proven in CI (15 Dec 2026); untested from a site | Keep the small part in the contract |
+| Files and photos by CID | `product-sdk-cloud-storage`: `fetchBytes(cid)` to read; to store, `getPreimageManager()` and `submit(bytes)` from `product-sdk-host` | `BulletinAllowance` | live, proven in CI (15 Dec 2026); stored from a site in the app (2 Jan 2027) | Keep the small part in the contract |
 | Drafts and settings on this device | `getHostLocalStorage()`, or `createLocalKvStore` in `product-sdk-local-storage` | none | untested | `localStorage`, then memory |
 | Private content | `product-sdk-crypto` (sealed box, AES-GCM, XChaCha), `product-sdk-keys`, host `deriveEntropy` | none | untested in the app | `crypto.subtle` and a key in the link |
 | Names, not addresses | `signer.getUserId()`, `lookupUsername` (`product-sdk-individuality`) | none | untested | Ask for a name |
@@ -53,7 +53,7 @@ Include a chain area (any row but `app`), the `app` area, and two areas on the s
 | `assets` | Value or ownership moves in the core action | Showing a balance | `tx.` and `query.` on `Assets`, `Nfts`, `ForeignAssets`, `Balances`, `NominationPools` or `Staking` |
 | `identity` | Personhood or a ring-VRF alias changes what someone may do | Showing a username | `readPersonhoodState`, `createRingVRFProof`, `personhoodStatus`, `personhoodInfoByProof` or `0a010000` |
 | `statements` | Live signals change what people see or do | A ping nobody reads | the statement-store package, `.subscribe(`, and `.publish(` or `.submit(` |
-| `bulletin` | Content the product depends on, fetched by CID and verified, with expiry handled | An upload nobody reads back | the cloud-storage package, `.store(`, and `fetchBytes` or `.fetch(` |
+| `bulletin` | Content the product depends on, fetched by CID and verified, with expiry handled | An upload nobody reads back | the cloud-storage package, `getPreimageManager`, and `fetchBytes` or `.fetch(`. Not `.store(…).send()`: it signs with the wrong account (`signed-in.md`) |
 | `xcm` | Value or a message crosses chains in the core flow after a dry run | Mentioning XCM | `XcmPallet` or `PolkadotXcm`, and a dry run |
 | `governance` | People read, discuss or vote on real referenda, or the product's decisions tie to them | A link to Polkassembly | `Referenda` or `ConvictionVoting` |
 | `app` | A product chat where people act, plus one more surface in the core flow | Default sign-in only | a `worker` in the deploy config, `getChatManager`, and one other surface or host storage |

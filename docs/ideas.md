@@ -19,6 +19,7 @@ Every daily site, with the person it serves, the problem, and its **shape**: the
 | `prepaid` | You pay for several up front, and the seller earns each one only by giving it; what isn't given yet stays yours | Used once (Nine Left) |
 | `split` | People who use a finished thing split what it cost; each new person lowers everyone's share, and the difference goes back to those before | Used once (Going Dutch) |
 | `meter` | Money runs from one person to another for exactly as long as something lasts, and either can stop it | Used once (By the Minute) |
+| `sealed-offers` | Many people each make one hidden offer with money behind it; all of them open together | Used once (Best Offer) |
 
 Shapes not tried yet, as a start (name your own when none fits):
 
@@ -54,3 +55,4 @@ Shapes not tried yet, as a start (name your own when none fits):
 | 2026-12-25 | `going-dutch-dec25` | Someone who makes small games and needs a matching set of boats tonight, and the maker who spent $42 on AI tools to make them | Whoever paid for the tokens won't give the result away, a store sells the whole pack, tips bring almost nothing, and everyone else pays to make the same thing again | `split` | Joining drops your name in at the top of the list, and every share on it falls together | making things |
 | 2026-12-26 | `any-requests-dec26` | A pianist who plays a hotel bar every Thursday, and guests who want one song and have no cash | Requests shouted or left on napkins, tips paid with no idea whether the song will come, and money that has to be asked for when it doesn't | `pledge` | Sliding your song up a painted line past the others: the number shows what that place costs | events |
 | 2026-12-27 | `by-the-minute-dec27` | Anyone who charges for time (a tutor, an accountant, a room by the hour) and whoever wants some of it | Short bits of time are hard to sell and risky to buy: free calls, a full hour's minimum, or a bill for going over | `meter` | Answering with your price: two lines cross under your thumb, their money falling as yours rises, and one minute splits both | work |
+| 2027-01-01 | `best-offer-jan01` | Anyone with one of something and several people who want it: a second-hand shop, someone moving house, a school auction | Offers that are accepted and never paid, bids pushed up by friends, and haggling with people who vanish | `sealed-offers` | Plus and minus change your number while your own row above it stays black | selling |

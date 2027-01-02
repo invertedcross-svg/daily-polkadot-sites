@@ -1,6 +1,7 @@
 // The product's own words that more than one screen needs, and the chat too. No DOM.
 
 import type { Failure, Sent } from "./chain/errors.ts";
+import { creditAnswer } from "./chain/host.ts";
 import type { Listing } from "./chain/fifty.ts";
 import site from "../site.json" with { type: "json" };
 import { formatCash, UNIT } from "./domain/cash.ts";
@@ -41,13 +42,14 @@ const REVERTS: Record<string, string> = {
 export function why(f: Failure): string {
   switch (f.code) {
     case "no-host": return "Paying needs the Polkadot app.";
-    case "no-account": return "Sign in to the Polkadot app first.";
+    case "no-account": return "Sign in to the Polkadot app, and say yes when it asks for your account.";
     case "not-allowed": return "The app isn’t allowed to send for this site.";
+    case "photo": return `The puzzle’s file didn’t save. Try again. The app said: ${f.detail}.`;
     case "declined": return "You turned it down in the app.";
     case "timeout": return "The network isn’t answering.";
     case "reverted": return REVERTS[f.name] ?? "The network refused it.";
     case "cash-short": return `This account holds ${money(f.have)}.`;
-    case "fees-short": return "The app’s free fee allowance has run out.";
+    case "fees-short": return `The app’s free credit for the fee hasn’t arrived. Try again in a minute. The app said: ${creditAnswer}.`;
     case "not-deployed":
     case "no-contract": return "The shop isn’t open yet.";
     case "unconfirmed":

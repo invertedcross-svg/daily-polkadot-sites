@@ -1,6 +1,7 @@
 // Everything the page says, and how it says a time.
 
 import type { Failure, Sent } from "./chain/errors.ts";
+import { creditAnswer } from "./chain/host.ts";
 import type { Fault } from "./domain/record.ts";
 import { isLunch, other, owed, when as happened, type Kind, type Line, type Lunch, type Shift } from "./domain/shifts.ts";
 import type { Problem } from "./state/book.ts";
@@ -96,11 +97,12 @@ export const esc = (text: string): string => text.replace(/[&<>"']/g, (c) => `&#
 
 /** Why something did not go out, and what to do. */
 export function failed(failure: Failure, sent: Sent, kind?: Kind): string {
+  if (failure.code === "photo") return `Not saved: ${failure.detail}.`;
   if (sent === "unknown") return "That may still go through. Look again in a minute.";
   switch (failure.code) {
-    case "no-account": return "Sign in to the Polkadot app first.";
+    case "no-account": return "Sign in, and approve in the app.";
     case "not-allowed": return "The app needs your yes to send this. Try again.";
-    case "fees-short": return "Not enough test money. Top up first.";
+    case "fees-short": return `No credit yet. The app said: ${creditAnswer}.`;
     case "no-host": return "Open Clocked On in the Polkadot app to send.";
     case "reverted": return "Your other phone just logged something. Try again.";
     default: return !kind || !isLunch(kind) ? "That didn’t send. Try again." : "That didn’t send. Try again now, or it’ll be marked late.";

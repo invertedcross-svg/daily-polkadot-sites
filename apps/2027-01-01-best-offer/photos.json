@@ -1,0 +1,72 @@
+[
+ {
+  "name": "guitar",
+  "source": "met",
+  "id": 506864,
+  "alt": "A red archtop guitar, about 1918",
+  "use": "Cut out and used on a poster",
+  "widths": [
+   2000
+  ]
+ },
+ {
+  "name": "chair",
+  "source": "cleveland",
+  "id": 150985,
+  "alt": "A carved wooden chair with a crossed back, Paris, about 1900",
+  "use": "Cut out and used on a poster",
+  "widths": [
+   2000
+  ]
+ },
+ {
+  "name": "armchair",
+  "source": "cleveland",
+  "id": 154523,
+  "alt": "A gilt armchair in violet silk, about 1755",
+  "use": "Cut out and used on a poster",
+  "widths": [
+   2000
+  ]
+ },
+ {
+  "name": "boots",
+  "source": "met",
+  "id": 158359,
+  "alt": "A pair of rust-brown leather boots with black laces, 1790 to 1820",
+  "use": "Cut out and used on a poster",
+  "widths": [
+   2000
+  ]
+ },
+ {
+  "name": "horn",
+  "source": "met",
+  "id": 824266,
+  "alt": "A brass horn wound in a circle",
+  "use": "Cut out and used on a poster",
+  "widths": [
+   2000
+  ]
+ },
+ {
+  "name": "trumpet",
+  "source": "met",
+  "id": 503553,
+  "alt": "A brass valve trumpet",
+  "use": "Cut out and used on a poster",
+  "widths": [
+   2000
+  ]
+ },
+ {
+  "name": "bike",
+  "source": "commons",
+  "id": 4143377,
+  "alt": "A red folding bicycle on a quay, a visitor's own snapshot",
+  "use": "An ordinary photo with a busy background, for a listing that keeps its background",
+  "widths": [
+   1024
+  ]
+ }
+]

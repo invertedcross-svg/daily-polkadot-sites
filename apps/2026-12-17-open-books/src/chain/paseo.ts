@@ -13,12 +13,15 @@ import book from "../../contracts/deployments.json";
 import { STATES, type Fund, type Line, type Person, type Request } from "../domain/fund.ts";
 import { scanGovernance, type GovReader } from "./governance.ts";
 import { ChainError, ERROR_WORDS, NOT_SIGNED_IN, type Backend, type Call, type Governance, type Hex, type Prepared, type SendStatus } from "./types.ts";
+import { haveCredit } from "./credit.ts";
+import { creditAnswer } from "./host.ts";
 
 const ABI = artifact.abi as Abi;
 /** The demo fund this site opens by default (deployed by the contracts workflow). */
 export const DEMO_FUND = ((book.contracts as Record<string, { address: string }>).OpenBooks?.address ?? "0x0000000000000000000000000000000000000000").toLowerCase();
 const PERSONHOOD = "0x000000000000000000000000000000000a010000" as Hex;
 const PERSON_ABI = [{ type: "function", name: "personhoodStatus", stateMutability: "view", inputs: [{ name: "who", type: "address" }, { name: "context", type: "bytes32" }], outputs: [{ name: "status", type: "uint8" }, { name: "contextAlias", type: "bytes32" }] }] as const;
+const SHORT = "Your free credit for the network's fee hasn't arrived. Try again in a minute.";
 const PGAS = 2_000_000_000;
 export const CASH_ID = 50_000_413;
 export const assetAddress = (id: number) => `0x${id.toString(16).padStart(8, "0")}${"0".repeat(24)}01200000` as Hex;
@@ -89,7 +92,11 @@ export class PaseoChain implements Backend {
 
   setSigning(s: Signing | null) { this.signing = s; }
   askToSend: (() => Promise<boolean>) | null = null;
-  topUpFees: (() => Promise<void>) | null = null;
+  topUpFees: (() => Promise<boolean>) | null = null;
+  /** Waits while the app asks the person for the account. */
+  askAccount: (() => Promise<unknown>) | null = null;
+  /** The account has no credit yet. The app may hand it out with the first transaction, so a check that fails only for want of the deposit passes. */
+  private unpaid = false;
   private maySend = false;
   /** The chat worker only: whose view to take when it can't sign (the page's account, read-only). */
   watching: string | null = null;
@@ -112,7 +119,11 @@ export class PaseoChain implements Backend {
     );
     if (!r.result.success) {
       const why = JSON.stringify(r.result.value ?? "", (_k, v) => (typeof v === "bigint" ? v.toString() : v));
-      if (/Balance|Funds|NotEnough/i.test(why)) throw new ChainError("Your Open Books account can't cover this: it needs a little test PAS for Paseo's storage deposit.", "Funds");
+      if (/Balance|Funds|NotEnough/i.test(why)) {
+        const most = r.max_storage_deposit as { type: string; value: bigint };
+        if (this.unpaid && origin === this.signing?.address && most.type === "Charge") return { data: "0x", weight: r.weight_required as Dry["weight"], deposit: most.value };
+        throw new ChainError(`${SHORT} The app said: ${creditAnswer}. ${why.slice(0, 120)}`, "Funds");
+      }
       if (/CodeNotFound|ContractNotFound/i.test(why)) throw new ChainError("There's no Open Books fund at this address on Paseo. Check the link.", "NoFund");
       throw new ChainError("Paseo couldn't run that just now. Try again in a moment.", "DryRun");
     }
@@ -183,23 +194,26 @@ export class PaseoChain implements Backend {
   private async allowance(): Promise<bigint> {
     const s = this.signing!;
     const input = encodeFunctionData({ abi: ERC20, functionName: "allowance", args: [s.h160 as Hex, this.fund] });
-    const { data } = await this.dryRaw(CASH, input, s.address);
+    const { data } = await this.dryRaw(CASH, input, READER);
     return decodeFunctionResult({ abi: ERC20, functionName: "allowance", data }) as bigint;
   }
 
   async prepare(call: Call): Promise<Prepared> {
-    if (!this.signing) throw new ChainError(NOT_SIGNED_IN, "NoAccount");
+    if (!this.signing) await this.askAccount?.();
+    const sign = this.signing;
+    if (!sign) throw new ChainError(NOT_SIGNED_IN, "NoAccount");
+    this.unpaid = !(await this.paid(sign));
     const [fn, args] = argsOf(call);
     if (call.fn === "topUp") {
       const held = await this.balance();
       if (held !== null && held < call.amount) throw new ChainError(ERROR_WORDS.NoCash, "NoCash");
       if ((await this.allowance()) < call.amount) {
         const approve = encodeFunctionData({ abi: ERC20, functionName: "approve", args: [this.fund, call.amount] });
-        const dryApprove = await this.dryRaw(CASH, approve, this.signing.address);
+        const dryApprove = await this.dryRaw(CASH, approve, sign.address);
         return { call, value: call.amount, deposit: dryApprove.deposit, token: { fn, args, dry: null, approve: { input: approve, dry: dryApprove } } };
       }
     }
-    const dry = await this.dry(fn, args, this.signing.address);
+    const dry = await this.dry(fn, args, sign.address);
     return { call, value: call.fn === "topUp" ? call.amount : 0n, deposit: dry.deposit, token: { fn, args, dry } };
   }
 
@@ -220,7 +234,6 @@ export class PaseoChain implements Backend {
       if (!(await this.askToSend())) throw new ChainError("Open Books wasn't allowed to send in the Polkadot app, so nothing was sent.", "Denied", true);
       this.maySend = true;
     }
-    if (sign.pgas && this.topUpFees) await this.ensureFees(sign.address);
     let dry = tok.dry;
     if (tok.approve) {
       onStatus?.("approving");
@@ -236,15 +249,21 @@ export class PaseoChain implements Backend {
     return { block };
   }
 
-  private async ensureFees(address: string) {
-    let units = 0n;
-    try {
-      const q = this.chain.assetHub.query as unknown as { Assets: { Account: { getValue(id: number, who: string, o: object): Promise<{ balance: bigint } | undefined> } } };
-      const acct = await withTimeout(q.Assets.Account.getValue(PGAS, address, { at: "best" }), 10_000, "Paseo");
-      units = BigInt(acct?.balance ?? 0n);
-    } catch { return; }
-    if (units >= 10_000_000_000n) return;
-    await this.topUpFees?.();
+  /**
+   * Fees and storage deposits inside the app come from its free credit (PGAS), which lands some
+   * seconds after the account. Waits for it. False when there is none yet.
+   */
+  private async paid({ address, pgas }: Signing): Promise<boolean> {
+    const ask = this.topUpFees;
+    if (!pgas || !ask) return true;
+    const q = this.chain.assetHub.query as unknown as { Assets: { Account: { getValue(id: number, who: string, o: object): Promise<{ balance: bigint } | undefined> } }; System: { Account: { getValue(who: string, o: object): Promise<{ data: { free: bigint } }> } } };
+    const balance = async () => {
+      try { return BigInt((await withTimeout(q.Assets.Account.getValue(PGAS, address, { at: "best" }), 10_000, "Paseo"))?.balance ?? 0n); } catch { return null; }
+    };
+    if (await haveCredit({ balance, ask, pause: (ms) => new Promise((r) => setTimeout(r, ms)) })) return true;
+    // An account somebody funded with 1 PAS pays its own way.
+    const own = await withTimeout(q.System.Account.getValue(address, { at: "best" }), 10_000, "Paseo").catch(() => null);
+    return (own?.data.free ?? 0n) >= 10_000_000_000n;
   }
 
   async balance() {
@@ -290,7 +309,7 @@ function watch(tx: Watchable, sign: Signing, onStatus?: (s: SendStatus) => void)
           const words = /reject|cancel|denied|declin/i.test(msg)
             ? "You didn't approve it in the Polkadot app, so nothing was sent."
             : /Payment|balance|funds/i.test(msg)
-              ? "Your Open Books account couldn't pay for this. It needs a little test PAS for Paseo's storage deposit."
+              ? `${SHORT} The app said: ${creditAnswer}. ${msg.slice(0, 120)}`
               : "It wasn't sent: " + msg.slice(0, 140);
           done(() => reject(new ChainError(words, "Submit", true)));
         },

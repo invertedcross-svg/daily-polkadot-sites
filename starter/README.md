@@ -32,6 +32,8 @@ Everything below the interface of a new product, working and tested. It has no H
 | `src/state/store.ts` | A store, and pending writes shown over confirmed state |
 | `src/chain/ports.ts`, `errors.ts` | The interfaces, and every failure as a code with data |
 | `src/chain/paseo.ts` | The contract on Paseo: dry runs, the CASH approval in one signature, fees |
+| `src/chain/credit.ts` | Waits for the app's free credit, which pays fees and deposits, before the first check |
+| `src/chain/files.ts` | Photos and files: stored through the app, read back and checked. Delete it when there are none |
 | `src/chain/watch.ts`, `tracked.ts` | Following a signed transaction; handing one to the app to follow |
 | `src/chain/host.ts` | The app: account, permissions, storage, theme, notifications, links |
 | `src/chain/statements.ts` | Live signals between phones |
@@ -44,6 +46,7 @@ Everything below the interface of a new product, working and tested. It has no H
 ## Rules the code relies on
 
 - Outside the Polkadot app and dot.li there is no chain: `place` is "browser" and only the demo works.
+- A new person is signed out, has no credit and has allowed nothing, and the sample never is. Call `app.signer()` before you store or check anything: it waits for the account (`recipe/ref/signed-in.md`).
 - `app.reader()` never prompts. `app.signer()` and `app.tx` do, so use them only where someone writes.
 - A write that moves money or gives something up: show the amount, who gets it and what cannot be undone at "review", and wait for a tap, because the app may sign without asking. A write that only records something the person just said (a vote, a log line) needs no second tap: the labelled button is the confirmation.
 - When `failed` has `sent: "unknown"`, read the contract before offering another try. `canRetry()` says which.

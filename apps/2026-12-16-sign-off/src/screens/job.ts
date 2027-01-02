@@ -459,7 +459,7 @@ export class JobScreen {
     const c = await this.ctx.paseo();
     this.backend = c;
     // The app may still be handing over Sign Off's account after its approval prompts: ask once more.
-    if (!c.me() && this.ctx.session) await timeout(this.ctx.session.retry(), 15_000, null);
+    if (!c.me() && this.ctx.session) await timeout(this.ctx.session.retry(), 120_000, null);
     if (!c.me()) throw new ChainError(NOT_SIGNED_IN, "NoAccount", true);
     return c;
   }
@@ -490,7 +490,7 @@ export class JobScreen {
             : "Open this page in the Polkadot app to see the account Sign Off pays from."),
             s ? h("button.btn.small.quiet", { type: "button", onclick: async (e: Event) => {
               (e.currentTarget as HTMLButtonElement).disabled = true;
-              await timeout(s.retry(), 15_000, null);
+              await timeout(s.retry(), 120_000, null);
               box.replaceWith(this.payingFrom(amount));
             } }, "Try again") : "");
           return;

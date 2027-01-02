@@ -9,6 +9,7 @@ Open what applies, and only that:
 | If the product | Read |
 |---|---|
 | (always) | `recipe/ref/engineering.md`, `starter/README.md` |
+| signs, pays or stores a file (nearly every product) | `recipe/ref/signed-in.md`: three failures that every new person hit, and the rules that stop them |
 | has a contract or moves money | `recipe/ref/contracts.md` |
 | (always: every product has a chat room) | `recipe/ref/chat-worker.md` |
 | uses a capability you have not used before | its row in `recipe/ref/stack.md`, then `recipe/ref/known-facts.md` |
@@ -18,7 +19,7 @@ Open what applies, and only that:
 ## Order of work
 
 1. **Finish the domain.** Stage 3 wrote the one rule the first screen needs. Now every rule the product promises, as pure functions in `src/domain/` with a property test for each promise. No new screens yet.
-2. **Chain.** Contract (if any) with its Foundry tests, then the adapter calls in `src/chain/`. Every call exists in the fake too, so the sample and the tests run the same paths. When the contract's tests pass, deploy it (`recipe/ref/contracts.md`, "Deploy it") and `git pull`: the workflow commits its address to your branch, and the preview in stage 6 needs it.
+2. **Chain.** Contract (if any) with its Foundry tests, then the adapter calls in `src/chain/`. Every call exists in the fake too, so the sample and the tests run the same paths. The fake is always signed in and always has money, so each call that writes also gets the late-account, no-credit and refused-file tests in `recipe/ref/signed-in.md`. When the contract's tests pass, deploy it (`recipe/ref/contracts.md`, "Deploy it") and `git pull`: the workflow commits its address to your branch, and the preview in stage 6 needs it.
 3. **Screens, one at a time, in the order a person meets them.** For each: build it, add its state to `quality.json`, and look at its screenshot before starting the next. Each screen keeps the contract: same type sizes, same radii, same palette jobs, same motion sentence.
 4. **The core moment.** The one action the product exists for gets the one designed motion sequence (`design/motion.md`). Give it its own state in `quality.json` with `"motion": true` and, when a tap sets it off, the tap as its last entry in `clicks`: CI films six frames from that tap.
 5. **Chat.** The room, its messages and its buttons, so the core action can be finished without opening the page. The worker's messages use the contract's voice. Then write the chat's sample: `src/worker/transcript.ts` plays the scenario through the real bot on the fake chain and writes what each side says, with the buttons, to the file named in its first argument; `package.json` runs it as `chat-sample`. The checks put it in `.quality/chat-transcript.md`. It is the only way you, the reader and the reviewers can read the chat as a conversation before someone holds a phone, and it is labeled as played on the sample. Keep the starter's frame, which needs no Node types. Press every button the chat offers at least once, leave the status line out (it is for whoever is debugging), then read the result as the person would: a menu that comes back after every message, an answer the chat does not understand, or an offer that makes no sense right after what was just done is a fault. The first transcript written this way found two.

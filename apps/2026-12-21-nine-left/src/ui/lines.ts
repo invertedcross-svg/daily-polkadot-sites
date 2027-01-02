@@ -4,6 +4,7 @@ import { formatCash, UNIT } from "../domain/cash.ts";
 import type { Terms } from "../domain/pack.ts";
 import { word } from "../domain/words.ts";
 import type { Failure, Sent } from "../chain/errors.ts";
+import { creditAnswer } from "../chain/host.ts";
 
 export const usd = (units: bigint): string => `$${formatCash(units)}`;
 export const many = (n: number, one: string, more = `${one}s`): string => `${n} ${n === 1 ? one : more}`;
@@ -40,13 +41,13 @@ export function trouble(f: Failure, sent: Sent = "no"): string {
   if (sent === "unknown") return "No answer yet. It may still go through, so look again first.";
   switch (f.code) {
     case "no-host": return "This works inside the Polkadot app.";
-    case "no-account": return "Sign in to the Polkadot app first.";
+    case "no-account": return "Sign in, and say yes when the app asks.";
     case "not-allowed": return "Allow this in the app, then try again.";
     case "declined": return "You said no, so nothing was sent.";
     case "timeout": return "No answer. Check your connection and try again.";
     case "reverted": return NO[f.name] ?? "That can’t be done now. Look again.";
     case "cash-short": return `You have ${usd(f.have)}, so you’re ${usd(f.need - f.have)} short. Add it in the app first.`;
-    case "fees-short": return "Not enough for the fee yet. Try again soon.";
+    case "fees-short": return `Your free credit for the fee isn’t here yet. Try again soon. The app said: ${creditAnswer}.`;
     case "not-deployed": case "no-contract": return "This isn’t running yet. Come back later.";
     case "dispatch": return "It was turned back, and nothing changed.";
     case "unconfirmed": case "already-sent": return "It’s already on its way. Look again in a minute.";
