@@ -12,7 +12,7 @@ test("bytes that do not hash to their ID are refused", async () => {
 });
 
 test("outside the app nothing is stored, and a file nobody has is null", async () => {
-  await assert.rejects(new BulletinFiles(() => null).put(new Uint8Array(1)), { message: "no-account" });
+  await assert.rejects(new BulletinFiles(() => null).put(new Uint8Array(1)), { message: "no-host" });
   await assert.rejects(new BulletinFiles(() => ({})).get("bafk"), { message: "timeout" });
   const f = new FakeFiles();
   assert.deepEqual(await f.get(await f.put(new Uint8Array([1]))), new Uint8Array([1]));

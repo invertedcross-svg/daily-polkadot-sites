@@ -323,4 +323,4 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: the `files.ts` of Sign Off, Clocked On, Fifty Across and Going Dutch
 - Change: take `put()` from this app. Each of them signs the upload with the person's account, which holds no allowance for files.
 - Kind: script
-- Done so far, as the owner asked on 2 Jan 2027: the notes. `recipe/ref/signed-in.md` covers this entry and the two above, and stages 4, 7 and 8 point to it. Still open: the same fixes in `starter/`, and the build check.
+- Done on 2 Jan 2027, as the owner asked: the notes (`recipe/ref/signed-in.md`), the starter, and the four apps that store files. It covers this entry and the two above. Still open: the build check, and the same sign-in and fee fixes in Open Books, Reserved, Pens Down, The Usual, Nine Left, Last Bunch and Any Requests, which store no files.

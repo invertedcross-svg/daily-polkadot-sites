@@ -2,6 +2,7 @@
 // host answers, and the chain client loads on first use.
 
 import { signals, type Signal } from "../chain/example.ts";
+import { ChainError } from "../chain/errors.ts";
 import { connect, followTheme, insideHost, openStore, type Session, type Theme } from "../chain/host.ts";
 import type { PaseoContract } from "../chain/paseo.ts";
 import type { KV, Live } from "../chain/ports.ts";
@@ -27,7 +28,10 @@ export interface App {
   kv: Promise<KV>;
   /** The contract for reading. It never prompts. */
   reader(): Promise<PaseoContract>;
-  /** The contract with the person's account. It prompts, so call it from the screens that write. */
+  /**
+   * The contract with the person's account. It prompts, so call it from the screens that write. It
+   * waits for the person to answer the app, and fails with "no-account" when no account comes.
+   */
   signer(): Promise<PaseoContract>;
   /** Asks the app for the account again. */
   retryAccount(): Promise<void>;
@@ -55,10 +59,10 @@ export function boot(): App {
   });
 
   const reader = lazy(async () => (await import("../chain/paseo.ts")).PaseoContract.open());
-  const session = lazy(async (): Promise<Session | null> => {
+  const session = lazy(async (): Promise<Session> => {
     state.set({ account: { status: "waiting" } });
     const s = await connect();
-    if (!s) return null;
+    if (!s) throw new ChainError({ code: "no-account" });
     const show = () => {
       const a = s.signing();
       state.set({ account: a ? { status: "ready", address: a.address, h160: a.h160 } : { status: "waiting" } });
@@ -69,16 +73,22 @@ export function boot(): App {
     show();
     return s;
   });
-  const signer = lazy(async () => {
+  const wired = lazy(async () => {
     const [contract, s] = await Promise.all([reader(), session()]);
-    if (s) { contract.setSigning(s.signing()); s.onChange((a) => contract.setSigning(a)); }
-    return contract;
+    contract.setSigning(s.signing());
+    s.onChange((a) => contract.setSigning(a));
+    return { contract, s };
   });
+  const signer = async () => {
+    const { contract, s } = await wired();
+    if (!s.signing() && !(await s.account())) throw new ChainError({ code: "no-account" });
+    return contract;
+  };
 
   const h160 = () => { const { account } = state.get(); return account.status === "ready" ? account.h160 : null; };
   return {
     state, kv, reader, signer,
-    retryAccount: async () => { await (await session())?.retry(); },
+    retryAccount: async () => { await (await session()).account(); },
     tx: createTx(signer),
     live: new LiveChannel<Signal>(signals, h160),
   };

@@ -3,6 +3,7 @@
 
 import { signals, type Signal } from "../chain/backup.ts";
 import { BulletinFiles } from "../chain/files.ts";
+import { ChainError } from "../chain/errors.ts";
 import { accountOf, connect, followTheme, insideHost, openStore, type Session, type Theme } from "../chain/host.ts";
 import type { PaseoContract } from "../chain/paseo.ts";
 import type { Files, KV, Live } from "../chain/ports.ts";
@@ -29,7 +30,10 @@ export interface App {
   kv: Promise<KV>;
   /** The contract for reading. It never prompts. */
   reader(): Promise<PaseoContract>;
-  /** The contract with the person's account. It prompts, so call it from the screens that write. */
+  /**
+   * The contract with the person's account. It prompts, so call it from the screens that write. It
+   * waits for the person to answer the app, and fails with "no-account" when no account comes.
+   */
   signer(): Promise<PaseoContract>;
   /** Asks the app for the account again. */
   retryAccount(): Promise<void>;
@@ -68,10 +72,10 @@ export function boot(): App {
     if (typeof last?.h160 === "string" && /^0x[0-9a-f]{40}$/.test(last.h160)) contract.watching = last.h160;
     return contract;
   });
-  const session = lazy(async (): Promise<Session | null> => {
+  const session = lazy(async (): Promise<Session> => {
     state.set({ account: { status: "waiting" } });
     const s = await connect();
-    if (!s) return null;
+    if (!s) throw new ChainError({ code: "no-account" });
     const show = () => {
       const a = s.signing();
       state.set({ account: a ? { status: "ready", address: a.address, h160: a.h160 } : { status: "waiting" } });
@@ -83,21 +87,28 @@ export function boot(): App {
     return s;
   });
   let signing: () => unknown = () => null;
-  const signer = lazy(async () => {
+  const wired = lazy(async () => {
     const [contract, s] = await Promise.all([reader(), session()]);
-    if (s) signing = () => s.signing()?.signer ?? null;
-    if (s) { contract.setSigning(s.signing()); s.onChange((a) => contract.setSigning(a)); }
-    return contract;
+    signing = () => s.signing()?.signer ?? null;
+    contract.setSigning(s.signing());
+    s.onChange((a) => contract.setSigning(a));
+    return { contract, s };
   });
+  const signer = async (): Promise<PaseoContract> => {
+    const { contract, s } = await wired();
+    if (!s.signing() && !(await s.account())) throw new ChainError({ code: "no-account" });
+    return contract;
+  };
+  const anyone = () => session().catch(() => null);
 
   return {
     state, kv, reader, signer,
-    retryAccount: async () => { await (await session())?.retry(); },
+    retryAccount: async () => { await (await anyone())?.account(); },
     tx: createTx(signer),
     // No account in a signal: it would tell anyone watching who asks whom.
     live: new LiveChannel<Signal>(signals, () => null),
     files: new BulletinFiles(() => signing()),
-    account: async () => accountOf((await session())?.signing() ?? null),
-    username: async () => (await session())?.username() ?? null,
+    account: async () => accountOf((await anyone())?.signing() ?? null),
+    username: async () => (await anyone())?.username() ?? null,
   };
 }

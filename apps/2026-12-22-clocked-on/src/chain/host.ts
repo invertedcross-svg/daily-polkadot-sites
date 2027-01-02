@@ -6,6 +6,7 @@
 
 import type { DerivationIndex } from "@parity/product-sdk-host";
 import type { Account } from "../domain/yes.ts";
+import { detailOf } from "./errors.ts";
 import type { Signing } from "./paseo.ts";
 import type { KV } from "./ports.ts";
 import { APP_URL, LABEL, SITE_NAME } from "../site.ts";
@@ -64,8 +65,11 @@ export interface Session {
   signing(): Signing | null;
   /** Called on sign-in, sign-out and a change of account. Returns the unsubscribe. */
   onChange(f: (s: Signing | null) => void): () => void;
-  /** Asks for the account again. */
-  retry(): Promise<Signing | null>;
+  /**
+   * The account, once the app has handed it over. It waits while the app is asking the person, which
+   * can take minutes, connects again when the first try failed, and gives null when they are signed out.
+   */
+  account(ms?: number): Promise<Signing | null>;
   /** The person's name in the app. It opens a permission prompt, so call it only where the name shows. */
   username(): Promise<string | null>;
 }
@@ -78,7 +82,7 @@ let connecting: Promise<Session | null> | null = null;
  * seconds either way and the account arrives through onChange whenever the app hands it over.
  */
 export function connect(): Promise<Session | null> {
-  connecting ??= open().catch(() => null);
+  connecting ??= open().catch(() => null).then((s) => { if (!s) connecting = null; return s; });
   return connecting;
 }
 
@@ -132,7 +136,9 @@ async function open(): Promise<Session | null> {
   };
   const selected = (s: { selectedAccount?: { address: string } | null }) => s.selectedAccount?.address ?? null;
 
-  const started = (async () => {
+  let starting: Promise<void> | null = null;
+  const begin = (): Promise<void> => (starting ??= meet().catch(() => undefined).finally(() => { if (!connected) starting = null; }));
+  const meet = async () => {
     const r = await manager.connect();
     if (!r.ok) return;
     connected = true;
@@ -147,13 +153,16 @@ async function open(): Promise<Session | null> {
       } else if (now && !current) void ask();
     });
     await ask();
-  })().catch(() => undefined);
-  await timeout(started, 8000, undefined);
+  };
+  await timeout(begin(), 8000, undefined);
 
   return {
     signing: () => current,
     onChange: (f) => { listeners.add(f); return () => { listeners.delete(f); }; },
-    retry: ask,
+    account: async (ms = 120_000) => {
+      await timeout(begin().then(() => current ?? ask()), ms, null);
+      return current;
+    },
     username: async () => {
       const r = await timeout(manager.getUserId(), 60_000, null);
       return r?.ok ? r.value.primaryUsername : null;
@@ -176,15 +185,28 @@ export function accountOf(s: Signing | null): Account | null {
 async function allowances(): Promise<void> {
   for (const a of ALLOWANCES) await allow(a);
 }
-async function allow(what: (typeof ALLOWANCES)[number]): Promise<void> {
-  try {
-    const h = await sdk();
-    await timeout(h.requestResourceAllocation([what]), 60_000, null);
-  } catch { /* a convenience: the send says so when fees are short */ }
+type Allowance = (typeof ALLOWANCES)[number] | { readonly tag: "BulletinAllowance"; readonly value: undefined };
+let line: Promise<unknown> = Promise.resolve();
+/** What the app answered when it was last asked for credit. */
+export let creditAnswer = "not asked";
+/** Asks the app for an allowance, after whatever was asked before has its answer. True when it gave it. */
+export function allow(what: Allowance): Promise<boolean> {
+  const mine = line.then(async () => {
+    let answer = "no answer";
+    try {
+      const h = await sdk();
+      const r = await timeout(h.requestResourceAllocation([what]), 120_000, null);
+      answer = r === null ? "no answer" : r.ok ? (r.value[0] ?? "nothing") : detailOf(r.error);
+    } catch (e) { answer = detailOf(e); }
+    if (what.tag === "SmartContractAllowance") creditAnswer = answer;
+    return answer === "Allocated";
+  });
+  line = mine;
+  return mine;
 }
 
-/** Tops up the free fee allowance when the account runs low. */
-export const topUpFees = (): Promise<void> => allow(FEES);
+/** Asks for more of the free credit that pays fees and storage deposits. */
+export const topUpFees = (): Promise<boolean> => allow(FEES);
 
 /** The app's "send transactions" permission. The contract adapter asks right before the first signature. */
 export async function askToSend(): Promise<boolean> {

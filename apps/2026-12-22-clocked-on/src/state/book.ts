@@ -388,7 +388,7 @@ export class Book {
   /** Stores the sealed record and gives the one link that opens it. Throws a ChainError. */
   async send(record: Record): Promise<Link> {
     const key = crypto.getRandomValues(new Uint8Array(32));
-    await this.d.signIn().catch(() => undefined);
+    await this.d.signIn().catch((e: unknown) => { throw toChainError(e); });
     const cid = await this.d.files.put(sealRecord(record, bytesToHex(key))).catch((e: unknown) => { throw toChainError(e); });
     const until = this.now() + KEPT;
     return { hash: `#record=${cid}.${toBase64(key)}.${until.toString(36)}`, until };

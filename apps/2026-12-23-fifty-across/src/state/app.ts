@@ -2,6 +2,7 @@
 // host answers, and the chain client loads on first use.
 
 import { BulletinFiles } from "../chain/files.ts";
+import { ChainError } from "../chain/errors.ts";
 import { connect, insideHost, openStore, type Session } from "../chain/host.ts";
 import type { PaseoContract } from "../chain/paseo.ts";
 import type { Hex, KV } from "../chain/ports.ts";
@@ -46,10 +47,10 @@ export function boot(): App {
   void place.then((inHost) => state.set({ place: inHost ? "app" : "browser" }));
 
   const reader = lazy(async () => (await import("../chain/paseo.ts")).PaseoContract.open());
-  const session = lazy(async (): Promise<Session | null> => {
+  const session = lazy(async (): Promise<Session> => {
     state.set({ account: { status: "waiting" } });
     const s = await connect();
-    if (!s) return null;
+    if (!s) throw new ChainError({ code: "no-account" });
     const show = () => {
       const a = s.signing();
       state.set({ account: a ? { status: "ready", address: a.address, h160: a.h160 } : { status: "waiting" } });
@@ -60,28 +61,35 @@ export function boot(): App {
     show();
     return s;
   });
-  const signer = lazy(async (): Promise<PaseoContract> => {
+  const wired = lazy(async () => {
     const [contract, s] = await Promise.all([reader(), session()]);
-    if (s) { contract.setSigning(s.signing()); s.onChange((a) => contract.setSigning(a)); }
-    return contract;
+    contract.setSigning(s.signing());
+    s.onChange((a) => contract.setSigning(a));
+    return { contract, s };
   });
+  const signer = async (): Promise<PaseoContract> => {
+    const { contract, s } = await wired();
+    if (!s.signing() && !(await s.account())) throw new ChainError({ code: "no-account" });
+    return contract;
+  };
+  const anyone = () => session().catch(() => null);
   const watched = lazy(async () => {
     const c = await reader(), saved = await (await kv).get<{ h160?: unknown }>("account");
     if (typeof saved?.h160 === "string" && /^0x[0-9a-f]{40}$/.test(saved.h160)) c.watching = saved.h160;
     return c;
   });
   let signing: Session | null = null;
-  void state.subscribe((s) => { if (s.account.status === "ready") void session().then((x) => { signing = x; }); });
+  void state.subscribe((s) => { if (s.account.status === "ready") void anyone().then((x) => { signing = x; }); });
 
   return {
     state,
     shop: lazy(async () => createShop({
       sample: false, reader: watched, signer, kv: await kv,
       files: new BulletinFiles(() => signing?.signing()?.signer ?? null, own),
-      username: async () => (await session())?.username() ?? null,
+      username: async () => (await anyone())?.username() ?? null,
       allowNews: async () => (await import("../chain/host.ts")).allowNotifications(),
     })),
-    retryAccount: async () => { await (await session())?.retry(); },
+    retryAccount: async () => { await (await anyone())?.account(); },
     openChat: async () => {
       const { openRoom } = await import("../chain/host.ts");
       const room = await (await kv).get<string>("home-room");

@@ -1,6 +1,7 @@
 // Lines more than one screen needs: money, counts, and what to say when something did not work.
 
 import type { Failure, Sent } from "../chain/errors.ts";
+import { creditAnswer } from "../chain/host.ts";
 import { FREE_AT, isFree, next, type Post } from "../domain/split.ts";
 
 const CENT = 10_000n;
@@ -50,16 +51,17 @@ const NO: Record<string, string> = {
 
 /** What happened and what to do, in one or two short sentences. */
 export function trouble(f: Failure, sent: Sent = "no"): string {
+  if (f.code === "photo") return `The files didn’t save. Try again. The app said: ${f.detail}.`;
   if (sent === "unknown") return "No answer yet. It may still go through, so look again first.";
   switch (f.code) {
     case "no-host": return "This works inside the Polkadot app.";
-    case "no-account": return "Sign in to the Polkadot app first.";
+    case "no-account": return "Sign in, and say yes when the app asks.";
     case "not-allowed": return "The app isn’t allowed to send this. Allow it and try again.";
     case "declined": return "You said no, so nothing was sent.";
     case "timeout": return f.during === "files" ? "The files can’t be reached, so nothing was paid. Try again." : "No answer. Check your connection and try again.";
     case "reverted": return NO[f.name] ?? "That can’t be done now. Look again.";
     case "cash-short": return `You have ${usd(f.have, "down")}, so you’re ${usd(f.need - f.have)} short. Add money in the Polkadot app.`;
-    case "fees-short": return "Your account can’t cover the fee yet. Try again in a minute.";
+    case "fees-short": return `Your free credit for the fee isn’t here yet. Try again soon. The app said: ${creditAnswer}.`;
     case "not-deployed": case "no-contract": return "This isn’t running yet. Come back later.";
     case "dispatch": return "It was turned back, and nothing changed.";
     case "unconfirmed": case "already-sent": return "It’s already on its way. Look again in a minute.";

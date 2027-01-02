@@ -40,7 +40,7 @@ Do them in order. A stage is done when its exit check passes. Run the check, rea
 3. **You do not grade your own work.** Pitch, first screen, design and product are each judged by a fresh agent that sees the evidence and none of your reasoning. Paste its verdict unedited.
 4. **Evidence, not claims.** A check passes on a file, a screenshot or a test result. A sentence that says it passes is not evidence.
 5. **Fewer words.** Every screen has a word budget and CI counts. When a control needs a sentence to explain it, redesign the control.
-6. **Start from `starter/`, never from another app.** Copying an earlier app carries its skeleton, class names and tokens into the new one, which is how fifteen sites came to share one page structure. Reading an earlier app for a chain technique is fine, and `recipe/ref/signed-in.md` names the few chain files to take.
+6. **Start from `starter/`, never from another app.** Copying an earlier app carries its skeleton, class names and tokens into the new one, which is how fifteen sites came to share one page structure. Reading an earlier app for a chain technique is fine.
 7. **Two looks are retired:** the paper object on cream (receipt, ticket, stamp, card, ledger), and the near-black photo header with a heavy sans. `design/README.md` lists what they include.
 8. **When a check or a reviewer says no three times, stop repairing.** Keep the best candidate, record what failed in `LOG.md`, and go on to the next stage: later stages do not wait for earlier ones. The report leads with what failed. A product never ships as "done" with a failing check.
 9. **Merging to `main` waits for the owner's yes.**
