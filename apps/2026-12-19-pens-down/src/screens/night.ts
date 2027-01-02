@@ -677,8 +677,10 @@ export class NightScreen {
   private async send(call: Call, s: { title: string; lede?: string; rows?: { label: string; value: string; strong?: boolean }[]; confirm: string; tone?: "danger"; before?: () => Promise<void> }): Promise<boolean> {
     if (!this.chain.me()) {
       if (!this.ctx.inHost && !this.o.demo) { toast("Open this page in the Polkadot app to do that.", "err"); return false; }
-      toast(NOT_SIGNED_IN, "err", 7000);
-      return false;
+      toast("Say yes in the Polkadot app.", "info", 7000);
+      await this.ctx.session?.retry();
+      this.me = this.chain.me();
+      if (!this.me) { toast(NOT_SIGNED_IN, "err", 7000); return false; }
     }
     this.busy = true;
     try {

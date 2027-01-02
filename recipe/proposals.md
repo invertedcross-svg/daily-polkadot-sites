@@ -358,3 +358,53 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `tools/quality/local.mjs` and the CI shots
 - Change: one more set of first-screen shots with WebGL turned off, shown to the critics. In a browser where the shader didn't run, only two flat colors were left, and every check still passed.
 - Kind: script
+## 2027-01-01 Best Offer: buttons rebuilt under the finger
+- File: `tools/quality/check.mjs`
+- Change: after a state settles, hold each button for two seconds and report it when the element is replaced though its words stay the same. A tap that starts on the old one is lost. No picture shows it; the live preview did.
+- Kind: script
+
+## 2027-01-01 Best Offer: a name sized to fit has no allowed size
+- File: `tools/quality/type.mjs`, `recipe/2-direction.md`
+- Change: let `direction.json` name one fitted style, `"fit": { "selector": ".name", "min": 44, "max": 141 }`, and check its range instead of counting each size as stray. Long names must shrink, and the check blocked every build that did it.
+- Kind: script
+
+## 2027-01-01 Best Offer: a screenshot run takes nine minutes, half of it for nothing
+- File: `tools/quality/check.mjs`, `.github/workflows/quality.yml`
+- Change: skip the dark pass when `direction.json` says `"schemes": "one"`, and cancel a run when a newer commit arrives on the same branch.
+- Kind: script
+
+## 2027-01-01 Best Offer: the first-screen word count reads sample data as the product's words
+- File: `tools/quality/copy.mjs`
+- Change: take `dt` off the first-screen count, as the count for the whole screen already does.
+- Kind: script
+
+## 2027-01-01 Best Offer: art checked only with our own best pictures
+- File: `recipe/3-first-screen.md`
+- Change: a product that shows a picture its user brings has a state with an ordinary one, cluttered and badly cropped, and the art reviewer judges that state on its own.
+- Kind: stage
+
+## 2027-01-01 Best Offer: artwork judged before any screen
+- File: `recipe/2-direction.md`
+- Change: before code, draw the first screen and the key moment as flat pictures and have a fresh art director place them beside three strong works by named artists. Three rounds took the cut-outs from 2 to 4 of 5, at a tenth of the cost of changing screens.
+- Kind: stage
+
+## 2027-01-01 Best Offer: the failure the product exists for was free to cause
+- File: `recipe/prompts/pitch-review.md`, `recipe/4-build.md`
+- Change: ask the pitch reviewer, and then the contract's tests, one more question: "How would someone do the very thing this product is meant to stop, and what does it cost them?" A winner could back out for nothing until the second product review, and it took a new contract to fix.
+- Kind: stage
+
+## 2027-01-01 Best Offer: a write that fails for everyone who is signed in
+- File: `starter/src/chain/host.ts`, `starter/src/state/app.ts`, `tools/recipe/check.mjs`
+- Change: take `Session.account()` from this app into the starter (it waits up to two minutes for the person's answer, where the starter stops at eight seconds and then says "sign in"). Add a build check: each write in `src/state` has a test whose signer and file store refuse until the account was asked for. The sample is always signed in, so it hides this.
+- Kind: script
+
+## 2027-01-01 Best Offer: a first write fails before the free credit has landed
+- File: `starter/src/chain/paseo.ts`, `starter/src/chain/host.ts`
+- Change: take `credit.ts`, `paid()` and the one-at-a-time `allow()` from this app. The starter checks a call before it asks for credit, so every new account's first write fails, and it can ask for two allowances at once, which some Android builds answer with silence.
+- Kind: script
+
+## 2027-01-01 Best Offer: photos sent with the wrong account
+- File: the `files.ts` of Sign Off, Clocked On, Fifty Across and Going Dutch
+- Change: take `put()` from this app. Each of them signs the upload with the person's account, which holds no allowance for files.
+- Kind: script
+- Done on 2 Jan 2027, as the owner asked: the notes (`recipe/ref/signed-in.md`), the starter, and the four apps that store files. It covers this entry and the two above. The build check now wants the right upload, where it used to want the wrong one. The seven apps with the sign-in and fee mistakes and no files are fixed too: Open Books, Reserved, Pens Down, The Usual, Nine Left, Last Bunch and Any Requests. Still open: a check that each write has a late-account test.

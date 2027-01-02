@@ -38,7 +38,7 @@ export interface Session {
   manager: Manager;
   signing(): Signing | null;
   onChange(f: (a: Account | null) => void): void;
-  /** Asks the app for Reserved's account again (the "Try again" button when it hasn't arrived). */
+  /** The account, once the app has handed it over. Waits up to two minutes while the app is asking, and connects again when the first try failed. */
   retry(): Promise<Account | null>;
 }
 
@@ -58,13 +58,7 @@ export async function connect(): Promise<Session | null> {
       : new DevProvider({ ss58Prefix: 0 })),
     // Runs again after a sign-out and sign-in, so everything here must be safe to repeat. Not
     // awaited: the allowance prompt mustn't hold up the account.
-    onConnect: async (_a, { requestResourceAllocation }) => {
-      void Promise.resolve()
-        .then(() => requestResourceAllocation([
-          { tag: "SmartContractAllowance", value: { tag: "Index", value: 0 } },
-        ] as never))
-        .catch(() => { /* allowances are a convenience; signing still asks */ });
-    },
+    onConnect: async () => { void topUpFees(); },
   });
   const session: Session = {
     account: null, username: null, manager,
@@ -75,7 +69,7 @@ export async function connect(): Promise<Session | null> {
       return { address: a.address, h160: a.h160Address.toLowerCase(), signer: a.getSigner(), pgas: true };
     },
     onChange: (f) => listeners.add(f),
-    retry: () => pick(),
+    retry: () => timeout(begin().then(() => session.account ?? pick()), 120_000, null),
   };
   let connected = false;
   let asking: Promise<Account | null> | null = null;
@@ -101,8 +95,11 @@ export async function connect(): Promise<Session | null> {
     asking = p;
     return p;
   };
-  const started = manager.connect().then(async (res) => {
-    if (!res.ok) return;
+  let starting: Promise<void> | null = null;
+  const begin = (): Promise<void> => (starting ??= meet().catch(() => undefined).finally(() => { if (!connected) starting = null; }));
+  // Not in the app, or the app refused: the page says so where it matters.
+  const meet = (): Promise<void> => manager.connect().then(async (res) => {
+    if (!res.ok || connected) return;
     connected = true;
     let last = selectedOf(manager.getState());
     manager.subscribe((s) => {
@@ -117,8 +114,8 @@ export async function connect(): Promise<Session | null> {
     await pick();
     const id = await timeout(manager.getUserId(), 4000, null);
     session.username = id && id.ok ? id.value.primaryUsername : null;
-  }).catch(() => { /* not in the app, or the app refused: the page says so where it matters */ });
-  await timeout(started, 8000, undefined);
+  });
+  await timeout(begin(), 8000, undefined);
   return session;
 }
 
@@ -127,12 +124,28 @@ function selectedOf(s: { selectedAccount?: unknown }): string | null {
   return a ? a.address ?? "signed-in" : null;
 }
 
-export async function topUpFees(): Promise<void> {
-  try {
-    const { requestResourceAllocation } = await hostMod();
-    await timeout(requestResourceAllocation([{ tag: "SmartContractAllowance", value: { tag: "Index", value: 0 } }] as never), 60_000, null);
-  } catch { /* the send will say if fees are short */ }
+/** What the app answered when it was last asked for credit. */
+export let creditAnswer = "not asked";
+let line: Promise<unknown> = Promise.resolve();
+/** Asks the app for an allowance, after whatever was asked before has its answer. True when it gave it. */
+function allow(what: unknown): Promise<boolean> {
+  const mine = line.then(async () => {
+    let answer = "no answer";
+    try {
+      const { requestResourceAllocation } = await hostMod();
+      const r = await timeout(requestResourceAllocation([what] as never), 120_000, null);
+      answer = r === null ? "no answer" : r.ok ? String((r.value as unknown[])[0]) : String((r.error as { message?: string } | null)?.message ?? r.error);
+    } catch (e) { answer = e instanceof Error ? e.message : String(e); }
+    if (what === FEES) creditAnswer = answer.slice(0, 120);
+    return answer === "Allocated";
+  });
+  line = mine;
+  return mine;
 }
+const FEES = { tag: "SmartContractAllowance", value: { tag: "Index", value: 0 } } as const;
+
+/** Asks for more of the free credit that pays fees and storage deposits. */
+export const topUpFees = (): Promise<boolean> => allow(FEES);
 
 /** The Polkadot app's "send transactions" permission, asked only when someone is about to sign. */
 export async function askToSend(): Promise<boolean> {

@@ -231,7 +231,7 @@ stages.build = () => {
     assets: () => both(/tx\.(Assets|Nfts|ForeignAssets|Balances|NominationPools|Staking)\./, /query\.(Assets|Nfts|ForeignAssets|System|Balances|NominationPools|Staking)\./),
     identity: () => /readPersonhoodState|createRingVRFProof|personhoodStatus|personhoodInfoByProof|0a010000/.test(src + sol),
     statements: () => /product-sdk-statement-store|getStatementStore/.test(src) && both(/\.subscribe\(/, /\.(publish|submit)\(/),
-    bulletin: () => /product-sdk-cloud-storage/.test(src) && both(/\.store\(/, /fetchBytes|\.fetch\(/),
+    bulletin: () => /product-sdk-cloud-storage/.test(src) && both(/getPreimageManager/, /fetchBytes|\.fetch\(/) && !/\.store\([^)]*\)\s*\.send\(/.test(src),
     xcm: () => both(/XcmPallet|PolkadotXcm/, /DryRunApi|dry_run|dryRun/),
     governance: () => /Referenda|ConvictionVoting/.test(src),
     app: () => worker && /getChatManager/.test(src) && /getPaymentManager|getNotificationManager|getPocketManager|contacts\.pick|getHostLocalStorage|createAndSubmitTransaction/.test(src),

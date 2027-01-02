@@ -20,6 +20,7 @@ Every daily site, with the person it serves, the problem, and its **shape**: the
 | `split` | People who use a finished thing split what it cost; each new person lowers everyone's share, and the difference goes back to those before | Used once (Going Dutch) |
 | `ration` | A few of something go one to a person, a draw settles too many, and turns even out over time | Used once (One Each) |
 | `deposit` | Money stands behind something on loan, held by neither side, and goes home by default | Used once (Comes Back) |
+| `sealed-offers` | Many people each make one hidden offer with money behind it; all of them open together | Used once (Best Offer) |
 
 Shapes not tried yet, as a start (name your own when none fits):
 
@@ -56,3 +57,4 @@ Shapes not tried yet, as a start (name your own when none fits):
 | 2026-12-26 | `any-requests-dec26` | A pianist who plays a hotel bar every Thursday, and guests who want one song and have no cash | Requests shouted or left on napkins, tips paid with no idea whether the song will come, and money that has to be asked for when it doesn't | `pledge` | Sliding your song up a painted line past the others: the number shows what that place costs | events |
 | 2026-12-28 | `one-each-dec28` | Anyone with fewer of something than people who want it: a bakery, a venue, a game maker | First come, first served rewards whoever is quickest or has the most email addresses, and checking by hand takes everyone's name | `ration` | Plus and minus put a thing in another pair of hands, and the gold pieces who miss out walk to the front of next week's line | community |
 | 2026-12-29 | `comes-back-dec29` | Anyone who lends something worth more than trust (a hall, a trailer, a flat, a camera) and whoever borrows it | Whoever holds the deposit decides what happens to it, so the other side argues from the losing end | `deposit` | Changing a word in the sentence: the day you pick moves the tide line that brings the money back | home |
+| 2027-01-01 | `best-offer-jan01` | Anyone with one of something and several people who want it: a second-hand shop, someone moving house, a school auction | Offers that are accepted and never paid, bids pushed up by friends, and haggling with people who vanish | `sealed-offers` | Plus and minus change your number while your own row above it stays black | selling |

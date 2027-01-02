@@ -32,6 +32,7 @@ How each day's app is made is in [RECIPE.md](RECIPE.md): a short runbook whose s
 | 2026-12-26 | [Any Requests](apps/2026-12-26-any-requests/README.md) | Put a dollar on a song at a piano bar. It goes to the pianist when it's played, or back to you. | A painted route line with bus scrollwork, drawn SVG, Texturina | https://any-requests-dec26.paseo.li |
 | 2026-12-28 | [One Each](apps/2026-12-28-one-each/README.md) | Give anything out by link, one to a person. Too many people is a draw, and whoever misses out goes first next time. | Three painted floors of low-poly people, WebGL, League Spartan | https://one-each-dec28.paseo.li |
 | 2026-12-29 | [Comes Back](apps/2026-12-29-comes-back/README.md) | A deposit neither side can touch, behind anything you lend. It goes home unless something is wrong. | A sentence as the form on a beach from above, shader, Rokkitt | https://comes-back-dec29.paseo.li |
+| 2027-01-01 | [Best Offer](apps/2027-01-01-best-offer/README.md) | Sell one thing to the best sealed offer. The money is already in, and they all open together. | A cut-out photo over full-width bars on white, Mozilla Headline | https://best-offer-jan01.paseo.li |
 
 Every site's contract, readable views, links and statement topics: [ECOSYSTEM.md](ECOSYSTEM.md).
 
