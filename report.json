@@ -1,0 +1,804 @@
+[
+  {
+    "state": "home",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2400,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Small Hours Bakery: Mira · 1 c\": text is 379px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 178px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 186px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 185px wider than its box",
+      "li \"Saturday 28 Nov: skipped\": text is 193px wider than its box",
+      "li \"Saturday 5 Dec: bought\": text is 179px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-wednesday",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2599,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 333px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 178px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 186px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 185px wider than its box",
+      "li \"Saturday 28 Nov: skipped\": text is 193px wider than its box",
+      "li \"Saturday 5 Dec: bought\": text is 179px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-punch",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2896,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 333px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 178px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 186px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 185px wider than its box",
+      "li \"Saturday 28 Nov: skipped\": text is 193px wider than its box",
+      "li \"Saturday 5 Dec: bought\": text is 179px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-skip-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2895,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 333px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 178px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 186px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 185px wider than its box",
+      "li \"Saturday 28 Nov: skipped\": text is 193px wider than its box",
+      "li \"Saturday 5 Dec: bought\": text is 179px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-thursday",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2590,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 333px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 178px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 186px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 185px wider than its box",
+      "li \"Saturday 28 Nov: skipped\": text is 193px wider than its box",
+      "li \"Saturday 5 Dec: bought\": text is 179px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-bake",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2773,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"57 items\": text is 65px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-saturday",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2779,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"57 items\": text is 65px wider than its box",
+      "span.sr-only \", collected\": text is 78px wider than its box",
+      "div#live.sr-only \"Mira is at the door.\": text is 136px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-sam-join",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2597,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Your usual: 1 country loaf · u\": text is 324px wider than its box",
+      "li \"Saturday 26 Dec: buys next\": text is 206px wider than its box",
+      "li \"Saturday 2 Jan: ahead\": text is 165px wider than its box",
+      "li \"Saturday 9 Jan: ahead\": text is 166px wider than its box",
+      "li \"Saturday 16 Jan: ahead\": text is 173px wider than its box",
+      "li \"Saturday 23 Jan: ahead\": text is 175px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "new-bakery",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1818,
+    "overflow": 0,
+    "errors": [
+      "\"Give the bakery a name.\" is drawn on top of input.p-name"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1740,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2360,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Small Hours Bakery: Mira · 1 c\": text is 379px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 178px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 186px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 185px wider than its box",
+      "li \"Saturday 28 Nov: skipped\": text is 193px wider than its box",
+      "li \"Saturday 5 Dec: bought\": text is 179px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-wednesday",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2591,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 333px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 178px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 186px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 185px wider than its box",
+      "li \"Saturday 28 Nov: skipped\": text is 193px wider than its box",
+      "li \"Saturday 5 Dec: bought\": text is 179px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-punch",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2888,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 333px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 178px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 186px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 185px wider than its box",
+      "li \"Saturday 28 Nov: skipped\": text is 193px wider than its box",
+      "li \"Saturday 5 Dec: bought\": text is 179px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-skip-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2886,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 333px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 178px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 186px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 185px wider than its box",
+      "li \"Saturday 28 Nov: skipped\": text is 193px wider than its box",
+      "li \"Saturday 5 Dec: bought\": text is 179px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-thursday",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2587,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 333px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 178px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 186px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 185px wider than its box",
+      "li \"Saturday 28 Nov: skipped\": text is 193px wider than its box",
+      "li \"Saturday 5 Dec: bought\": text is 179px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-bake",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2774,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"57 items\": text is 65px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-saturday",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2767,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"57 items\": text is 65px wider than its box",
+      "span.sr-only \", collected\": text is 78px wider than its box",
+      "div#live.sr-only \"Mira is at the door.\": text is 136px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-sam-join",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2586,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Your usual: 1 country loaf · u\": text is 324px wider than its box",
+      "li \"Saturday 26 Dec: buys next\": text is 206px wider than its box",
+      "li \"Saturday 2 Jan: ahead\": text is 165px wider than its box",
+      "li \"Saturday 9 Jan: ahead\": text is 166px wider than its box",
+      "li \"Saturday 16 Jan: ahead\": text is 173px wider than its box",
+      "li \"Saturday 23 Jan: ahead\": text is 175px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "new-bakery",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1817,
+    "overflow": 0,
+    "errors": [
+      "\"Give the bakery a name.\" is drawn on top of input.p-name"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1741,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2302,
+    "overflow": 0,
+    "errors": [
+      "text \"Small Hours Bakery\": text is 86px wider than its box",
+      "text \"Mira · 1 country loaf · up to \": text is 94px wider than its box",
+      "figcaption.sr-only \"Small Hours Bakery: Mira · 1 c\": text is 419px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 197px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 205px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 204px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-wednesday",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2528,
+    "overflow": 0,
+    "errors": [
+      "text \"Mira's usual\": text is 17px wider than its box",
+      "text \"1 country loaf · up to $12 a w\": text is 51px wider than its box",
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 370px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 197px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 205px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 204px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-punch",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2831,
+    "overflow": 0,
+    "errors": [
+      "text \"Mira's usual\": text is 17px wider than its box",
+      "text \"1 country loaf · up to $12 a w\": text is 51px wider than its box",
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 370px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 197px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 205px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 204px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-skip-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2820,
+    "overflow": 0,
+    "errors": [
+      "text \"Mira's usual\": text is 17px wider than its box",
+      "text \"1 country loaf · up to $12 a w\": text is 51px wider than its box",
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 370px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 197px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 205px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 204px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-thursday",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2529,
+    "overflow": 0,
+    "errors": [
+      "text \"Mira's usual\": text is 17px wider than its box",
+      "text \"1 country loaf · up to $12 a w\": text is 51px wider than its box",
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 370px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 197px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 205px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 204px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-bake",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2649,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"57 items\": text is 70px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-saturday",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2648,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"57 items\": text is 70px wider than its box",
+      "span.sr-only \", collected\": text is 85px wider than its box",
+      "div#live.sr-only \"Mira is at the door.\": text is 153px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-sam-join",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2581,
+    "overflow": 0,
+    "errors": [
+      "text \"Your usual\": text is 11px wider than its box",
+      "text \"1 country loaf · up to $12 a w\": text is 51px wider than its box",
+      "figcaption.sr-only \"Your usual: 1 country loaf · u\": text is 361px wider than its box",
+      "li \"Saturday 26 Dec: buys next\": text is 228px wider than its box",
+      "li \"Saturday 2 Jan: ahead\": text is 182px wider than its box",
+      "li \"Saturday 9 Jan: ahead\": text is 183px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "new-bakery",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1807,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1807,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2298,
+    "overflow": 0,
+    "errors": [
+      "text \"Small Hours Bakery\": text is 86px wider than its box",
+      "text \"Mira · 1 country loaf · up to \": text is 94px wider than its box",
+      "figcaption.sr-only \"Small Hours Bakery: Mira · 1 c\": text is 419px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 197px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 205px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 204px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-wednesday",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2521,
+    "overflow": 0,
+    "errors": [
+      "text \"Mira's usual\": text is 17px wider than its box",
+      "text \"1 country loaf · up to $12 a w\": text is 51px wider than its box",
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 370px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 197px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 205px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 204px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-punch",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2817,
+    "overflow": 0,
+    "errors": [
+      "text \"Mira's usual\": text is 17px wider than its box",
+      "text \"1 country loaf · up to $12 a w\": text is 51px wider than its box",
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 370px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 197px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 205px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 204px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-skip-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2818,
+    "overflow": 0,
+    "errors": [
+      "text \"Mira's usual\": text is 17px wider than its box",
+      "text \"1 country loaf · up to $12 a w\": text is 51px wider than its box",
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 370px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 197px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 205px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 204px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-thursday",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2523,
+    "overflow": 0,
+    "errors": [
+      "text \"Mira's usual\": text is 17px wider than its box",
+      "text \"1 country loaf · up to $12 a w\": text is 51px wider than its box",
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 370px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 197px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 205px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 204px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-bake",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2638,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"57 items\": text is 70px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-saturday",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2667,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"57 items\": text is 70px wider than its box",
+      "span.sr-only \", collected\": text is 85px wider than its box",
+      "div#live.sr-only \"Mira is at the door.\": text is 153px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-sam-join",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2585,
+    "overflow": 0,
+    "errors": [
+      "text \"Your usual\": text is 11px wider than its box",
+      "text \"1 country loaf · up to $12 a w\": text is 51px wider than its box",
+      "figcaption.sr-only \"Your usual: 1 country loaf · u\": text is 361px wider than its box",
+      "li \"Saturday 26 Dec: buys next\": text is 228px wider than its box",
+      "li \"Saturday 2 Jan: ahead\": text is 182px wider than its box",
+      "li \"Saturday 9 Jan: ahead\": text is 183px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "new-bakery",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1811,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1805,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Small Hours Bakery: Mira · 1 c\": text is 379px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 178px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 186px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 185px wider than its box",
+      "li \"Saturday 28 Nov: skipped\": text is 193px wider than its box",
+      "li \"Saturday 5 Dec: bought\": text is 179px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-wednesday",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 333px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 178px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 186px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 185px wider than its box",
+      "li \"Saturday 28 Nov: skipped\": text is 193px wider than its box",
+      "li \"Saturday 5 Dec: bought\": text is 179px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-punch",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 333px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 178px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 186px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 185px wider than its box",
+      "li \"Saturday 28 Nov: skipped\": text is 193px wider than its box",
+      "li \"Saturday 5 Dec: bought\": text is 179px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-skip-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 333px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 178px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 186px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 185px wider than its box",
+      "li \"Saturday 28 Nov: skipped\": text is 193px wider than its box",
+      "li \"Saturday 5 Dec: bought\": text is 179px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-thursday",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Mira's usual: 1 country loaf ·\": text is 333px wider than its box",
+      "li \"Saturday 7 Nov: bought\": text is 178px wider than its box",
+      "li \"Saturday 14 Nov: bought\": text is 186px wider than its box",
+      "li \"Saturday 21 Nov: bought\": text is 185px wider than its box",
+      "li \"Saturday 28 Nov: skipped\": text is 193px wider than its box",
+      "li \"Saturday 5 Dec: bought\": text is 179px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-bake",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"57 items\": text is 65px wider than its box",
+      "span.row-label \"Olive and rosemary\": text is 15px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-saturday",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"57 items\": text is 65px wider than its box",
+      "span.row-label \"Olive and rosemary\": text is 15px wider than its box",
+      "span.sr-only \", collected\": text is 78px wider than its box",
+      "div#live.sr-only \"Mira is at the door.\": text is 136px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-sam-join",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Your usual: 1 country loaf · u\": text is 324px wider than its box",
+      "li \"Saturday 26 Dec: buys next\": text is 206px wider than its box",
+      "li \"Saturday 2 Jan: ahead\": text is 165px wider than its box",
+      "li \"Saturday 9 Jan: ahead\": text is 166px wider than its box",
+      "li \"Saturday 16 Jan: ahead\": text is 173px wider than its box",
+      "li \"Saturday 23 Jan: ahead\": text is 175px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "new-bakery",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "\"Give the bakery a name.\" is drawn on top of input"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-wednesday",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: a.btn.ghost (16 to 437 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-punch",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: a.btn.ghost (16 to 477 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-skip-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: a.btn.ghost (16 to 437 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-thursday",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: a.btn.ghost (16 to 477 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-bake",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: a.btn.ghost (16 to 477 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-saturday",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-sam-join",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: a.btn.ghost (16 to 437 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "new-bakery",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: span#mode.mode (283 to 449 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  }
+]
