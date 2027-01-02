@@ -39,7 +39,7 @@ main:focus { outline: none; }
 .bars li > :not(.sum), .bar b, .go span, .pick, .strip .when { position: relative; top: 0.07em; }
 .sum { font: 700 var(--row) / 1 "Mozilla Headline", sans-serif; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 0.1em; min-width: calc(var(--u) * 24 + 2.75rem); padding-right: 0.5em; flex: none; }
 .bars .sum { position: relative; top: -0.05em; }
-.stage.has-photo .sum { min-width: calc(var(--u) * 15 + 2.75rem); }
+.stage.has-photo .sum, .is-tight .sum { min-width: calc(var(--u) * 11 + 2.75rem); padding-right: 0.35em; }
 .sum i { display: block; width: 1.9em; height: 0.7em; background: var(--ink); }
 .bars .stuck .sum i { background: none; border: 2px solid var(--ink); }
 
@@ -179,7 +179,7 @@ main:focus { outline: none; }
   .terms, .about, .sample { margin-top: calc(var(--u) * 6); }
   .big { font-size: calc((var(--u) * 180 + 0.75rem) * var(--fit, 1)); margin: calc(var(--u) * 24) 0 0 calc(var(--u) * 16); }
   .line { font-size: calc(var(--u) * 10 + 0.75rem); }
-  .stage.has-photo .sum { min-width: calc(var(--u) * 84 + 2.4rem); }
+  .stage.has-photo .sum, .is-tight .sum { padding-right: 0.5em; min-width: calc(var(--u) * 84 + 2.4rem); }
   .thing.is-photo { border-left-width: calc(var(--u) * 5); }
   .deal:has(.go ~ .go) .big { font-size: calc((var(--u) * 150 + 0.75rem) * var(--fit, 1)); margin-top: calc(var(--u) * 16); }
   /* Each button is as tall as a bar, so its line and the line between the last two bars are one. */

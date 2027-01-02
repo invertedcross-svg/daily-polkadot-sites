@@ -77,7 +77,7 @@ export function onDesktop(name: string, measure: Measure, o: Outline, width: num
   // Only something slim at the top can stand between two words. Anything else stands under the name.
   const tall = cut && o.ratio < 0.5 && Math.max(...upper) < 0.5;
   let size = Math.min(334, (width - 2 * M) / (full + (tall && words.length > 1 ? 0.16 : 0)));
-  const base = Math.min(306, 62 + size * CAP + Math.max(0, (bars.top - 96 - 62 - size * CAP) * 0.5));
+  const base = bars.top - 102; // every name stands on the same line
   let gap = 0;
   const spread = (width - 2 * M) / size - full;
   const h = tall ? 1040 : cut ? Math.min((height - base) * 1.14, (panel - 330) / o.ratio) : height - bars.top, w = cut ? h * o.ratio : 470;

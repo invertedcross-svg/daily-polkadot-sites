@@ -303,3 +303,8 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `recipe/2-direction.md`
 - Change: before code, draw the first screen and the key moment as flat pictures and have a fresh art director place them beside three strong works by named artists. Three rounds took the cut-outs from 2 to 4 of 5, at a tenth of the cost of changing screens.
 - Kind: stage
+
+## 2027-01-01 Best Offer: the failure the product exists for was free to cause
+- File: `recipe/prompts/pitch-review.md`, `recipe/4-build.md`
+- Change: ask the pitch reviewer, and then the contract's tests, one more question: "How would someone do the very thing this product is meant to stop, and what does it cost them?" A winner could back out for nothing until the second product review, and it took a new contract to fix.
+- Kind: stage

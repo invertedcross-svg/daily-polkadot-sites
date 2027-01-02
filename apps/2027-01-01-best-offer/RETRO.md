@@ -6,6 +6,7 @@
 - On a desktop the seller's page cut a bike in half and hid a date behind the guitar: stage 4 let it through, the fourth art review caught it.
 - The first reader was unsure on 9 of 22 screens, mostly about what a payout button does for the person tapping it: stage 4's labels.
 - The first drafts of the cut-outs had ragged edges three times over: stage 2, caught by fresh art directors before any code.
+- A winner could back out for free, and nobody asked the next best: stage 1 let it through, the product review caught it twice. It took a second contract.
 
 ## Rounds
 ROUNDS

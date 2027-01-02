@@ -104,7 +104,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     const same = mine && had?.amount === this.amount;
     const key = (sign: string, label: string, by: 1n | -1n) => el("button", { type: "button", class: "key", disabled: this.amount === (by > 0n ? l.hold : l.floor), "data-key": label, "aria-label": label, onclick: () => { this.amount = nudge(this.amount!, by, l); this.draw(); } }, sign);
     return [
-      mine ? null : el("p", { class: "bar" }, el("span", { class: "sum" }, "$", el("i", {})), el("b", {}, "Yours")),
+      mine ? null : el("p", { class: `bar ${this.poster?.picture && !this.poster.picture.cut ? "is-tight" : ""}` }, el("span", { class: "sum" }, "$", el("i", {})), el("b", {}, "Yours")),
       el("div", { class: `amount ${mine && !this.changing ? "is-in" : ""}` }, el("label", { class: "put" }, el("span", { "data-slot": "sum" }), el("span", { class: "of" }, mine && !this.changing ? ["Your offer ", el("span", {}, "is in")] : [el("span", {}, said(money(l.floor)), " to "), el("span", {}, said(money(l.hold)))])), mine && !this.changing ? el("button", { type: "button", class: "change", "data-key": "change", onclick: () => { this.changing = true; this.draw(); } }, "Change") : [key("\u2212", "Less", -1n), key("+", "More", 1n)]),
       mine && !this.changing ? null : go(mine ? "Change my offer" : "Seal my offer", "seal", same ? null : () => this.seal(f, mine)),
       el("p", { class: "sign" }, "All open ", said(signTime(l.opensAt, now))),
@@ -203,7 +203,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
       if (missed) kids.push(say(can.includes("finish") ? `${cost} is yours, and the rest goes back.` : `If they don’t answer by ${signTime(l.missedAt + ANSWER, now)}, ${cost} is yours.`));
       else if (can.includes("noShow")) kids.push(say("They had until ", by, `. Say so, and ${cost} is yours if they don’t answer in two days.`), go("They never came", "noshow", () => this.ask(noShowCall(id), "They never came?", [["They have", "Two days to answer"], ["If they don’t, you get", cash(missCost(l))], ["If they say otherwise", `${cost} is lost to both`]], "They never came")));
       else kids.push(say(l.comesAt ? `${signTime(l.comesAt, now)}. ` : `By ${by}. `, "Before they leave, they tap ", el("span", { class: "said" }, "“I have it”"), " and you’re paid."));
-    } else kids.push(has(this.who(best, me), " has it"), home);
+    } else kids.push(has(this.who(best, me), " won it"), home);
     const finish = l.state === "missed" && seller ? `Take my ${cost}` : buyer ? `Get my ${l.state === "missed" ? other : price} back` : "Send the money on";
     if (can.includes("finish")) kids.push(go(finish, "finish", () => this.ask(finishCall(id), `${finish}?`, l.state === "missed" ? [["The seller", cash(missCost(l))], ["The buyer", cash(l.price - missCost(l))]] : [["The buyer", cash(l.price)]], finish)));
     return { dark: true, kids: [...kids, rest, fetch, !buyer && !seller ? this.others(f) : null] };
@@ -227,8 +227,8 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
       let name = n;
       sheet.open({
         title: `${money(a)} for it?`,
-        rows: [[mine ? "You have put in" : "You put in now", cash(l.hold)], ["If yours is best", `${money(l.hold - a)} back`], ["If it isn’t", `${money(l.hold)} back`], ["If you win and back out", `${money(l.hold - (tenth(l) < a ? tenth(l) : a))} back`], ["Who else can touch it", "Nobody, not even us"], ...(a === l.hold ? [["If someone offers the same", "The first one wins"] as const] : [])],
-        field: { label: "Your name on it", value: name, max: NAME_MAX, set: (v) => { name = v; } },
+        rows: [[mine ? "You have put in" : "You put in now", cash(l.hold)], ["If yours is best", `${money(l.hold - a)} back`], ["If it isn’t", `${money(l.hold)} back`], ["If you win and back out", `${money(l.hold - (tenth(l) < a ? tenth(l) : a))} back`], ["If two offer the same", "The first one wins"], ["Who can read it early", "Not the seller, not us"]],
+        field: { label: "Your name, shown at the end", value: name, max: NAME_MAX, set: (v) => { name = v; } },
         yes: mine ? "Change my offer" : "Seal my offer",
         call: async () => { await w.setName(name); return w.seal(f, a, name); },
         done: async () => { this.amount = null; this.changing = false; await w.sealed(f.id); void this.ctx.remind(`${l.name} is open.`, World.opensFor(l.opensAt), f.id); },
