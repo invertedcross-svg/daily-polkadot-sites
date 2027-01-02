@@ -1,0 +1,410 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 0,
+  "note": 1
+ },
+ "home": "start",
+ "screens": [
+  {
+   "screen": "all-rows",
+   "words": 29,
+   "dataWords": 9,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "close-sheet (dialog)",
+   "words": 25,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "declined (dialog)",
+   "words": 61,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "doubted",
+   "words": 76,
+   "dataWords": 24,
+   "first": null,
+   "pages": 1.6,
+   "longBlocks": 2
+  },
+  {
+   "screen": "empty",
+   "words": 25,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "files-going",
+   "words": 70,
+   "dataWords": 37,
+   "first": null,
+   "pages": 1.7,
+   "longBlocks": 1
+  },
+  {
+   "screen": "files-gone",
+   "words": 53,
+   "dataWords": 22,
+   "first": null,
+   "pages": 1.1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "files-kept",
+   "words": 86,
+   "dataWords": 37,
+   "first": null,
+   "pages": 1.8,
+   "longBlocks": 1
+  },
+  {
+   "screen": "free",
+   "words": 48,
+   "dataWords": 21,
+   "first": null,
+   "pages": 1.4,
+   "longBlocks": 0
+  },
+  {
+   "screen": "join-sheet (dialog)",
+   "words": 53,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 1
+  },
+  {
+   "screen": "joined",
+   "words": 65,
+   "dataWords": 34,
+   "first": null,
+   "pages": 1.6,
+   "longBlocks": 1
+  },
+  {
+   "screen": "later",
+   "words": 62,
+   "dataWords": 37,
+   "first": null,
+   "pages": 1.6,
+   "longBlocks": 0
+  },
+  {
+   "screen": "link-broken",
+   "words": 34,
+   "dataWords": 8,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "maker",
+   "words": 55,
+   "dataWords": 33,
+   "first": null,
+   "pages": 1.5,
+   "longBlocks": 0
+  },
+  {
+   "screen": "mine",
+   "words": 63,
+   "dataWords": 23,
+   "first": null,
+   "pages": 1.6,
+   "longBlocks": 0
+  },
+  {
+   "screen": "not-covered",
+   "words": 58,
+   "dataWords": 24,
+   "first": null,
+   "pages": 1.5,
+   "longBlocks": 0
+  },
+  {
+   "screen": "not-covered-sheet (dialog)",
+   "words": 44,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 0
+  },
+  {
+   "screen": "offline",
+   "words": 14,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 0
+  },
+  {
+   "screen": "post",
+   "words": 77,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1.3,
+   "longBlocks": 2
+  },
+  {
+   "screen": "short (dialog)",
+   "words": 65,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 2
+  },
+  {
+   "screen": "start",
+   "words": 55,
+   "dataWords": 23,
+   "first": 30,
+   "pages": 1.5,
+   "longBlocks": 0
+  },
+  {
+   "screen": "take-back",
+   "words": 60,
+   "dataWords": 37,
+   "first": null,
+   "pages": 1.6,
+   "longBlocks": 0
+  },
+  {
+   "screen": "what-it-cost",
+   "words": 81,
+   "dataWords": 23,
+   "first": null,
+   "pages": 1.6,
+   "longBlocks": 2
+  },
+  {
+   "screen": "whats-inside",
+   "words": 93,
+   "dataWords": 48,
+   "first": null,
+   "pages": 2,
+   "longBlocks": 2
+  }
+ ],
+ "readingGrade": 1.6,
+ "interface": {
+  "chain": 15,
+  "ui": 896,
+  "chat": 298
+ },
+ "docs": {
+  "README.md": 333,
+  "PRODUCT.md": 1050
+ },
+ "longestStrings": [
+  {
+   "text": "The files stay up two weeks, and longer as people join. Anyone who gets them may use them in anything, but not sell them by themselves.",
+   "words": 26,
+   "file": "src/ui/post.ts",
+   "line": 40,
+   "area": "ui"
+  },
+  {
+   "text": "Then they go, unless someone keeps them up. It’s free, takes one yes in the app and adds two weeks.",
+   "words": 20,
+   "file": "src/ui/board.ts",
+   "line": 252,
+   "area": "ui"
+  },
+  {
+   "text": "When someone joins, they stay about two more weeks. Anyone who’s in can keep them up too, for free.",
+   "words": 19,
+   "file": "src/ui/board.ts",
+   "line": 252,
+   "area": "ui"
+  },
+  {
+   "text": "from each of the first {…}, straight to you. Then the share falls for everyone, and at {…} it’s free.",
+   "words": 18,
+   "file": "src/ui/post.ts",
+   "line": 65,
+   "area": "ui"
+  },
+  {
+   "text": "Everyone can see the picture, the file names and your name. Post only what’s yours to give.",
+   "words": 17,
+   "file": "src/ui/post.ts",
+   "line": 68,
+   "area": "ui"
+  },
+  {
+   "text": "A game, a film, a print, even to sell. Just don’t sell the files by themselves.",
+   "words": 16,
+   "file": "src/ui/board.ts",
+   "line": 255,
+   "area": "ui"
+  },
+  {
+   "text": "Once it’s down to {…} each, anyone can have it. Whoever paid more gets the difference back.",
+   "words": 16,
+   "file": "src/ui/board.ts",
+   "line": 256,
+   "area": "ui"
+  },
+  {
+   "text": "If the files aren’t what the picture shows, say so. Everyone will see how many did.",
+   "words": 16,
+   "file": "src/ui/board.ts",
+   "line": 257,
+   "area": "ui"
+  },
+  {
+   "text": "Your free credit for the fee isn’t here yet. Try again soon. The app said: {…}.",
+   "words": 15,
+   "file": "src/ui/lines.ts",
+   "line": 64,
+   "area": "ui"
+  },
+  {
+   "text": "Post it, and the people who use it pay your AI bill together.",
+   "words": 13,
+   "file": "src/ui/board.ts",
+   "line": 61,
+   "area": "ui"
+  },
+  {
+   "text": "Chats tells you when money comes back, and before the files go.",
+   "words": 12,
+   "file": "src/ui/board.ts",
+   "line": 165,
+   "area": "ui"
+  },
+  {
+   "text": "They have the files, and say these aren’t what the picture shows.",
+   "words": 12,
+   "file": "src/ui/board.ts",
+   "line": 257,
+   "area": "ui"
+  },
+  {
+   "text": "No answer yet. It may still go through, so look again first.",
+   "words": 12,
+   "file": "src/ui/lines.ts",
+   "line": 55,
+   "area": "ui"
+  },
+  {
+   "text": "The app isn’t allowed to send this. Allow it and try again.",
+   "words": 12,
+   "file": "src/ui/lines.ts",
+   "line": 59,
+   "area": "ui"
+  },
+  {
+   "text": ", so no one can join and no more money comes back.",
+   "words": 11,
+   "file": "src/ui/board.ts",
+   "line": 159,
+   "area": "ui"
+  },
+  {
+   "text": "The files can’t be reached, so nothing was paid. Try again.",
+   "words": 11,
+   "file": "src/ui/lines.ts",
+   "line": 61,
+   "area": "ui"
+  },
+  {
+   "text": "You have {…}, so you’re {…} short. Add money in the Polkadot app.",
+   "words": 11,
+   "file": "src/ui/lines.ts",
+   "line": 63,
+   "area": "ui"
+  },
+  {
+   "text": "There’s no set at that link. Here are the others.",
+   "words": 10,
+   "file": "src/ui/board.ts",
+   "line": 60,
+   "area": "ui"
+  },
+  {
+   "text": "Careful: {…} of {…} who paid say it isn’t what was shown.",
+   "words": 10,
+   "file": "src/ui/board.ts",
+   "line": 160,
+   "area": "ui"
+  },
+  {
+   "text": "Nobody yet. Send the link to someone who’d use it.",
+   "words": 10,
+   "file": "src/ui/board.ts",
+   "line": 215,
+   "area": "ui"
+  },
+  {
+   "text": "Your own figure. You never get more than this back.",
+   "words": 10,
+   "file": "src/ui/board.ts",
+   "line": 254,
+   "area": "ui"
+  },
+  {
+   "text": "The files couldn’t be kept up, so download them today.",
+   "words": 10,
+   "file": "src/ui/board.ts",
+   "line": 285,
+   "area": "ui"
+  },
+  {
+   "text": "It’s already on its way. Look again in a minute.",
+   "words": 10,
+   "file": "src/ui/lines.ts",
+   "line": 67,
+   "area": "ui"
+  },
+  {
+   "text": "Then the share falls for everyone, and at {…} it’s free.",
+   "words": 10,
+   "file": "src/ui/post.ts",
+   "line": 65,
+   "area": "ui"
+  },
+  {
+   "text": "{…} of the first {…} are in. They pay you back.",
+   "words": 9,
+   "file": "src/ui/board.ts",
+   "line": 163,
+   "area": "ui"
+  }
+ ],
+ "excuses": [],
+ "skipped": [
+  "design-words: no DESIGN.md."
+ ],
+ "findings": [
+  {
+   "rule": "label-long",
+   "state": "files-going",
+   "where": "files-going button.go.more-time",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.go.more-time",
+   "text": "Keep them till Jan 21",
+   "over": 1,
+   "states": [
+    "files-going"
+   ],
+   "level": "note"
+  }
+ ]
+}
