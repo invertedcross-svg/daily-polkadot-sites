@@ -63,8 +63,11 @@ export interface Session {
   signing(): Signing | null;
   /** Called on sign-in, sign-out and a change of account. Returns the unsubscribe. */
   onChange(f: (s: Signing | null) => void): () => void;
-  /** Asks for the account again. */
-  retry(): Promise<Signing | null>;
+  /**
+   * The account, once the app has handed it over. It waits while the app is asking the person, which
+   * can take minutes, connects again when the first try failed, and gives null when they are signed out.
+   */
+  account(ms?: number): Promise<Signing | null>;
   /** The person's name in the app. It opens a permission prompt, so call it only where the name shows. */
   username(): Promise<string | null>;
 }
@@ -77,7 +80,7 @@ let connecting: Promise<Session | null> | null = null;
  * seconds either way and the account arrives through onChange whenever the app hands it over.
  */
 export function connect(): Promise<Session | null> {
-  connecting ??= open().catch(() => null);
+  connecting ??= open().catch(() => null).then((s) => { if (!s) connecting = null; return s; });
   return connecting;
 }
 
@@ -131,7 +134,9 @@ async function open(): Promise<Session | null> {
   };
   const selected = (s: { selectedAccount?: { address: string } | null }) => s.selectedAccount?.address ?? null;
 
-  const started = (async () => {
+  let starting: Promise<void> | null = null;
+  const begin = (): Promise<void> => (starting ??= meet().catch(() => undefined).finally(() => { if (!connected) starting = null; }));
+  const meet = async () => {
     const r = await manager.connect();
     if (!r.ok) return;
     connected = true;
@@ -146,13 +151,16 @@ async function open(): Promise<Session | null> {
       } else if (now && !current) void ask();
     });
     await ask();
-  })().catch(() => undefined);
-  await timeout(started, 8000, undefined);
+  };
+  await timeout(begin(), 8000, undefined);
 
   return {
     signing: () => current,
     onChange: (f) => { listeners.add(f); return () => { listeners.delete(f); }; },
-    retry: ask,
+    account: async (ms = 120_000) => {
+      await timeout(begin().then(() => current ?? ask()), ms, null);
+      return current;
+    },
     username: async () => {
       const r = await timeout(manager.getUserId(), 60_000, null);
       return r?.ok ? r.value.primaryUsername : null;

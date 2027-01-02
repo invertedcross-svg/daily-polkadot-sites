@@ -7,6 +7,7 @@
 - The first reader was unsure on 9 of 22 screens, mostly about what a payout button does for the person tapping it: stage 4's labels.
 - The first drafts of the cut-outs had ragged edges three times over: stage 2, caught by fresh art directors before any code.
 - A winner could back out for free, and nobody asked the next best: stage 1 let it through, the product review caught it twice. It took a second contract.
+- "Put it up" always failed in the app with "Sign in": the photo was stored before anyone asked for the account. Stage 4 let it through, and the owner caught it an hour after the merge. The sample never asks for an account, so no check could see it.
 
 ## Rounds
 - Pitch: 2 rounds. House Money was sent back, Best Offer passed. Lowest: return 2.

@@ -308,3 +308,8 @@ Each entry below was made on the branch `claude/recipe-v2` during the build, by 
 - File: `recipe/prompts/pitch-review.md`, `recipe/4-build.md`
 - Change: ask the pitch reviewer, and then the contract's tests, one more question: "How would someone do the very thing this product is meant to stop, and what does it cost them?" A winner could back out for nothing until the second product review, and it took a new contract to fix.
 - Kind: stage
+
+## 2027-01-01 Best Offer: a write that fails for everyone who is signed in
+- File: `starter/src/chain/host.ts`, `starter/src/state/app.ts`, `tools/recipe/check.mjs`
+- Change: take `Session.account()` from this app into the starter (it waits up to two minutes for the person's answer, where the starter stops at eight seconds and then says "sign in"). Add a build check: each write in `src/state` has a test whose signer and file store refuse until the account was asked for. The sample is always signed in, so it hides this.
+- Kind: script

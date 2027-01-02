@@ -123,7 +123,7 @@ export class NewPage {
     const t = this.terms(), no = this.missing();
     put(this.foot, this.bad ? el("p", { role: "alert", class: "terms" }, this.bad) : null,
       go(no || "Put it up", "putup", no || this.busy ? null : () => this.up()),
-      t.floor && t.hold && t.hold >= t.floor ? el("p", { class: "terms" }, `Nobody can offer more than ${money(t.hold)}. Set it well above what you expect.`) : null);
+      t.floor && t.hold && t.hold >= t.floor ? el("p", { class: "terms" }, `Everyone puts in ${money(t.hold)}, so offers stay hidden. Nobody can offer more, so set it high.`) : null);
   }
   private up(): void {
     const t = this.terms(), { w, sheet } = this.ctx;
