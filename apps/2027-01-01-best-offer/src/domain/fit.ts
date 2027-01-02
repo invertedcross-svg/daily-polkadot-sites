@@ -64,7 +64,7 @@ export function onPhone(name: string, measure: Measure, o: Outline, bars: { top:
     const ok = lines.every((l, i) => {
       const base = baselines()[i]!, end = M + measure(l) * size, touch = reach(o, thing, base - size * X_HEIGHT, base);
       // It may cross the tip of the last letter, or cover the feet of the letters from below.
-      return end <= touch + size * 0.07 || reach(o, thing, base - size * X_HEIGHT, base - size * 0.3) === Infinity && reach(o, thing, base - size * 0.3, base) !== Infinity;
+      return end <= touch + size * 0.09 || reach(o, thing, base - size * X_HEIGHT, base - size * 0.3) === Infinity && reach(o, thing, base - size * 0.3, base) !== Infinity;
     });
     if (ok) break;
   }
@@ -85,7 +85,9 @@ export function onDesktop(name: string, measure: Measure, o: Outline, width: num
   if (tall && words.length > 1) {
     // The neck goes into the space between two words, the one nearest the middle of the bars.
     gap = Math.min(0.32, Math.max(0.16, spread / (words.length - 1)));
-    const at = (0.5 * (base - size * X_HEIGHT + base) - y) / h, mid = (edge(o, "left", at) + edge(o, "right", at)) / 2;
+    let [l, r] = [1, 0];
+    for (let Y = base - size * CAP; Y <= base; Y += 6) { const at = (Y - y) / h; l = Math.min(l, edge(o, "left", at)); r = Math.max(r, edge(o, "right", at)); }
+    const mid = (l + r) / 2;
     let best = Infinity, run = M;
     for (let i = 0; i < words.length - 1; i++) {
       run += measure(words[i]!) * size;

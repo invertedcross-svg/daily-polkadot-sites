@@ -12,7 +12,7 @@ import { measure } from "./text.ts";
 
 const state = (l: Listed["lot"], now: number, me: string | null): string => {
   switch (l.state) {
-    case "selling": return now >= l.opensAt ? "Open now" : `Offers open ${signTime(l.opensAt, now)}`;
+    case "selling": return now >= l.opensAt ? "Open now" : `Offers open\n${signTime(l.opensAt, now)}`;
     case "sold": case "missed": return l.buyer === me ? `Yours for ${money(l.price)}` : `Sold for ${money(l.price)}`;
     case "done": return l.paid ? `Sold for ${money(l.price)}` : "Went back";
     case "unsold": return "Nobody bought it";
@@ -60,6 +60,6 @@ export class ListPage {
     return el("button", { type: "button", class: `strip ${p?.picture && !p.picture.cut ? "has-photo" : ""}`, "data-key": `lot-${x.id}`, style: `--bar:${COLORS[p?.color ?? "lime"]}`, onclick: () => this.ctx.go({ at: "lot", id: x.id }) },
       url && o ? el("img", { src: url, alt: "", style: `aspect-ratio:${o.ratio}`, class: tall ? "tall" : null }) : null,
       el("span", { class: "name", style: `font-size:${(size * u).toFixed(1)}px` }, lines.map((t) => el("span", {}, said(t)))),
-      el("span", { class: "when" }, said(state(l, now, me))));
+      el("span", { class: "when" }, state(l, now, me).split("\n").map((t) => el("span", {}, said(t)))));
   }
 }
