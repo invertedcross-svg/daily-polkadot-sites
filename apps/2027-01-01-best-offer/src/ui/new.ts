@@ -75,7 +75,7 @@ export class NewPage {
   private draw(): void {
     const { f } = this;
     this.el.style.setProperty("--bar", COLORS[f.color]);
-    put(this.swatches, (Object.keys(COLORS) as Color[]).map((c) => el("button", { type: "button", "aria-label": c, "aria-pressed": c === f.color ? "true" : "false", "data-key": `color-${c}`, style: `background:${COLORS[c]}`, onclick: () => { f.color = c; this.draw(); } }, c === f.color ? "Color" : null)));
+    put(this.swatches, (Object.keys(COLORS) as Color[]).map((c) => el("button", { type: "button", "aria-label": `Color: ${c}`, "aria-pressed": c === f.color ? "true" : "false", "data-key": `color-${c}`, style: `background:${COLORS[c]}`, onclick: () => { f.color = c; this.draw(); } }, c === f.color ? "Color" : null)));
     const input = () => el("input", { type: "file", accept: "image/*", class: "hide", "data-key": "photo", onchange: (e) => { const p = (e.target as HTMLInputElement).files?.[0]; if (p) void this.take(p); } });
     put(this.window, this.made
       ? [el("img", { src: this.url, alt: f.name || "Your photo", class: this.made.picture.cut ? "cut" : "whole" }), el("label", { class: "swap" }, "Another photo", input()), this.made.picture.cut && this.file ? quiet("Keep the background", "whole", () => void this.take(this.file!, true)) : null]

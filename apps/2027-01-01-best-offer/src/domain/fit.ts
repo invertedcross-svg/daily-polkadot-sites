@@ -87,7 +87,8 @@ export function onDesktop(name: string, measure: Measure, o: Outline, width: num
     gap = Math.min(0.32, Math.max(0.16, spread / (words.length - 1)));
     let [l, r] = [1, 0];
     for (let Y = base - size * CAP; Y <= base; Y += 6) { const at = (Y - y) / h; l = Math.min(l, edge(o, "left", at)); r = Math.max(r, edge(o, "right", at)); }
-    const mid = (l + r) / 2;
+    // Halfway between the middle of all of it and the middle of the part beside the small letters.
+    const low = (0.5 * (base - size * X_HEIGHT + base) - y) / h, mid = ((l + r) / 2 + (edge(o, "left", low) + edge(o, "right", low)) / 2) / 2;
     let best = Infinity, run = M;
     for (let i = 0; i < words.length - 1; i++) {
       run += measure(words[i]!) * size;
