@@ -1,0 +1,1 @@
+{"state":"no-lunch","animations":[{"on":"svg","pseudo":null,"kind":"Animation","name":null,"props":["transform"],"ms":300,"delay":0,"easing":"steps(3)","iterations":1}],"started":[{"on":"svg","kind":"Animation","name":null,"ms":300}],"still":false,"jumps":[]}

@@ -1,0 +1,59 @@
+{
+ "app": "2026-12-22-clocked-on",
+ "state": "start",
+ "fingerprint": {
+  "display": "londrina solid",
+  "displayPx": 28,
+  "body": "overpass",
+  "ground": "#fcfcfa",
+  "groundBand": "white",
+  "groundLCh": [
+   0.991,
+   0.003,
+   null
+  ],
+  "accent": 100,
+  "radius": "0",
+  "mediaShare": 0,
+  "mediaBand": "none",
+  "skeleton": "data t btn data btn",
+  "words": 19,
+  "controls": 20,
+  "sil": "(present)"
+ },
+ "nearest": [
+  {
+   "app": "2027-01-01-best-offer",
+   "shared": [
+    "text face overpass",
+    "white ground",
+    "corner radius 0"
+   ],
+   "silhouette": 0.15
+  },
+  {
+   "app": "2026-12-23-fifty-across",
+   "shared": [
+    "accent hue (100 and 91)",
+    "corner radius 0"
+   ],
+   "silhouette": 0.14
+  },
+  {
+   "app": "2026-12-25-going-dutch",
+   "shared": [
+    "corner radius 0"
+   ],
+   "silhouette": 0.3
+  },
+  {
+   "app": "2026-12-20-the-usual",
+   "shared": [
+    "corner radius 0"
+   ],
+   "silhouette": 0.28
+  }
+ ],
+ "findings": [],
+ "blocking": 0
+}

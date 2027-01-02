@@ -1,0 +1,63 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 1,
+  "note": 0
+ },
+ "home": "start",
+ "sizes": [
+  16,
+  28,
+  84
+ ],
+ "families": [
+  "Overpass Variable",
+  "Londrina Solid"
+ ],
+ "loaded": [
+  "Londrina Solid|400|normal",
+  "Overpass Variable|100 900|normal",
+  "Londrina Solid|900|normal"
+ ],
+ "excuses": [],
+ "skipped": [],
+ "findings": [
+  {
+   "rule": "too-many-weights",
+   "state": "ask-sheet",
+   "where": "ask-sheet",
+   "measured": "400 500 700 900",
+   "limit": "3",
+   "over": 1.3333333333333333,
+   "states": [
+    "ask-sheet",
+    "backed",
+    "clocked-out",
+    "coworker",
+    "coworker-yes",
+    "empty",
+    "fix-tap",
+    "fixed",
+    "keep-copy",
+    "no-lunch-alone",
+    "no-lunch",
+    "offline-held",
+    "offline-out",
+    "offline",
+    "offline-sent",
+    "payday-dates",
+    "payday",
+    "record-expired",
+    "record",
+    "refused",
+    "remind",
+    "send-ready",
+    "send-review",
+    "start"
+   ],
+   "hits": 24,
+   "level": "count"
+  }
+ ]
+}
