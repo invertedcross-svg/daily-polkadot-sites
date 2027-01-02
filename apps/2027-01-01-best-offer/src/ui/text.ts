@@ -14,7 +14,18 @@ export function measure(text: string): number {
   kept.set(text, w);
   return w;
 }
+/** How far a line's middle stands above its baseline, at size 1: a span with no line height hangs there. */
+let mid: number | null = null;
+export function middle(): number {
+  if (mid !== null) return mid;
+  ctx ??= document.createElement("canvas").getContext("2d");
+  if (!ctx) return 0.33;
+  ctx.font = FACE;
+  const m = ctx.measureText("H");
+  return (mid = (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 200);
+}
 export async function loadFaces(): Promise<void> {
   await Promise.all([document.fonts.load(FACE), document.fonts.load("500 16px 'Overpass Variable'"), document.fonts.load("700 16px 'Overpass Variable'")]).catch(() => undefined);
   kept.clear();
+  mid = null;
 }

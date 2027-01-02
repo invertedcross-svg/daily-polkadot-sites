@@ -7,7 +7,7 @@ import { COLORS, type Color, type Poster } from "../domain/poster.ts";
 import { money } from "../domain/say.ts";
 import { stamp } from "../domain/when.ts";
 import { calm, el, put, said } from "./el.ts";
-import { measure } from "./text.ts";
+import { measure, middle } from "./text.ts";
 
 /** Units across and down, and the size of one unit in px. */
 export interface Frame { wide: boolean; w: number; h: number; u: number }
@@ -69,7 +69,7 @@ export class Stage {
     this.name.style.fontSize = px(p.size);
     this.name.style.wordSpacing = `${p.gap}em`;
     this.name.setAttribute("data-content", "");
-    put(this.name, p.lines.map((l, i) => el("span", { style: `top:${px(p.baselines[i]!)};left:${px((f.wide ? 30 : 15) - bearing(l) * p.size)}` }, l, i < p.lines.length - 1 ? " " : "")));
+    put(this.name, p.lines.map((l, i) => el("span", { style: `top:${px(p.baselines[i]! - middle() * p.size)};left:${px((f.wide ? 30 : 15) - bearing(l) * p.size)}` }, l, i < p.lines.length - 1 ? " " : "")));
     const t = p.thing;
     this.img.style.cssText = `left:${px(t.x + (f.wide ? 0 : f.w - 390))};top:${px(t.y)};width:${px(t.w)};height:${px(t.h)}`;
   }
@@ -90,7 +90,7 @@ export class Stage {
 
   private paint(s: Shown): void {
     put(this.bars, rowsOf(s, this.opening).map((r) => el("li", { class: r.mark ?? null, "data-key": r.key },
-      r.mark === "blank" ? null : [el("span", { class: "sum" }, r.amount === null ? ["$", el("i", { role: "img", "aria-label": "shut" })] : said(money(r.amount))), r.data ? said(r.text) : el("span", {}, r.text)])));
+      r.mark === "blank" ? null : [el("span", { class: "sum" }, r.key === "more" ? null : r.amount === null ? ["$", el("i", { role: "img", "aria-label": "shut" })] : said(money(r.amount))), r.data ? said(r.text) : el("span", {}, r.text)])));
   }
 }
 /** The empty space a face leaves before a first letter, so every name hangs on the same line. */
@@ -104,13 +104,13 @@ function rowsOf(s: Shown, opening: number): Row[] {
       amount: x.amount, key: String(x.place), data: x.amount !== null, text: x.amount === null ? "Won’t open" : x.who === s.me ? "You" : x.name || stamp(x.at),
       ...(x.place === s.best ? { mark: "best" as const } : x.amount === null ? { mark: "stuck" as const } : {}),
     }));
-    if (rows.length > ROWS) rows = [{ amount: null, key: "more", text: `and ${rows.length - ROWS + 1} lower`, mark: "stuck" }, ...rows.slice(rows.length - ROWS + 1)];
+    if (rows.length > ROWS) rows = [{ amount: null, key: "more", text: `${rows.length - ROWS + 1} lower` }, ...rows.slice(rows.length - ROWS + 1)];
   } else {
     // While they turn over, each stays where it is.
     const out = new Map((s.seen ? inOrder(s.seen) : []).slice(0, Math.max(0, opening - 1)).map((x) => [x.place, x.amount]));
     rows = s.offers.map((o, i) => ({ amount: out.get(i + 1) ?? null, key: String(i + 1), data: o.who !== s.me, text: o.who === s.me ? "Yours" : stamp(o.at), ...(o.who === s.me ? { mark: "yours" as const } : {}) }));
     rows.sort((a, b) => s.offers[Number(a.key) - 1]!.at - s.offers[Number(b.key) - 1]!.at);
-    if (rows.length > ROWS) rows = [{ amount: null, key: "more", text: `and ${rows.length - ROWS + 1} before` }, ...rows.slice(rows.length - ROWS + 1)];
+    if (rows.length > ROWS) rows = [{ amount: null, key: "more", text: `${rows.length - ROWS + 1} before` }, ...rows.slice(rows.length - ROWS + 1)];
   }
   while (rows.length < ROWS) rows[s.seen && !opening ? "unshift" : "push"]({ amount: null, text: "", mark: "blank", key: `b${rows.length}` });
   return rows;

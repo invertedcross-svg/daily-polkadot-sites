@@ -13,6 +13,8 @@ import { measure } from "./text.ts";
 import { cash } from "./words.ts";
 
 interface Fields { name: string; floor: string; hold: string; day: number; hour: number; by: string; place: string; note: string; until: number; color: Color }
+const show = (v: string): string => { const n = parseCash(v); return n === null ? v : money(n); };
+const HINT = "What is it?";
 const HOURS = [9, 12, 15, 18, 20, 21];
 
 export class NewPage {
@@ -34,8 +36,8 @@ export class NewPage {
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
-    this.name = el("textarea", { class: "name", rows: 2, maxlength: THING_MAX, placeholder: "Red guitar", "aria-label": "What is it", "data-key": "name", "data-content": true, spellcheck: "false", oninput: () => { this.f.name = this.name.value.replace(/\n/g, " "); this.fit(); this.foots(); }, onkeydown: (e) => { if ((e as KeyboardEvent).key === "Enter") { e.preventDefault(); this.name.blur(); } } });
-    this.el.append(el("div", { class: "stage" }, this.name, this.window), this.bars, el("section", { class: "deal" }, this.intro, this.swatches, this.foot));
+    this.name = el("textarea", { class: "name", rows: 2, maxlength: THING_MAX, placeholder: HINT, "aria-label": "What is it", "data-key": "name", "data-content": true, spellcheck: "false", oninput: () => { this.f.name = this.name.value.replace(/\n/g, " "); this.fit(); this.foots(); }, onkeydown: (e) => { if ((e as KeyboardEvent).key === "Enter") { e.preventDefault(); this.name.blur(); } } });
+    this.el.append(el("div", { class: "stage" }, this.name, this.window), this.bars, el("section", { class: "deal" }, this.swatches, this.foot, this.intro));
   }
   show(now: number, first: boolean): void {
     this.now = now;
@@ -54,7 +56,7 @@ export class NewPage {
 
   private fields(): void {
     const f = this.f;
-    const text = (k: "floor" | "hold" | "by" | "place" | "note", label: string, hint: string, max: number, sum = false) => el("li", {}, el("label", {}, el("span", {}, label), el("input", { value: f[k], placeholder: hint, maxlength: max, inputmode: sum ? "decimal" : null, autocomplete: "off", class: sum ? "sum" : null, "data-key": k, "data-content": true, oninput: (e) => { f[k] = (e.target as HTMLInputElement).value; this.foots(); } })));
+    const text = (k: "floor" | "hold" | "by" | "place" | "note", label: string, hint: string, max: number, sum = false) => el("li", {}, el("label", {}, el("span", {}, label), el("input", { value: sum && f[k] ? show(f[k]) : f[k], onchange: sum ? (e) => { const t = e.target as HTMLInputElement; if (t.value) t.value = show(t.value); } : null, placeholder: hint, maxlength: max, inputmode: sum ? "decimal" : null, autocomplete: "off", class: sum ? "sum" : null, "data-key": k, "data-content": true, oninput: (e) => { f[k] = (e.target as HTMLInputElement).value; this.foots(); } })));
     const days = (from: number, n: number, base: number) => Array.from({ length: n }, (_, i) => ({ v: from + i, t: weekday(startOf(base, from + i)) }));
     const pick = (label: string, kids: Node[]) => el("li", {}, el("div", { class: "pick", role: "group", "aria-label": label }, el("span", {}, label), kids));
     const select = (key: string, label: string, value: number, all: { v: number; t: string }[], on: (v: number) => void) => el("select", { "aria-label": label, "data-key": key, "data-content": true, onchange: (e) => { on(Number((e.target as HTMLSelectElement).value)); this.fields(); this.foots(); } }, all.map((o) => el("option", { value: o.v, selected: o.v === value }, o.t)));
@@ -77,7 +79,6 @@ export class NewPage {
     put(this.window, this.made
       ? [el("img", { src: this.url, alt: f.name || "Your photo", class: this.made.picture.cut ? "cut" : "whole" }), el("label", { class: "swap" }, "Another photo", input()), this.made.picture.cut ? quiet("Keep the background", "whole", () => void this.take(this.file!, true)) : null]
       : el("label", { class: "add" }, el("b", { "aria-hidden": "true" }, "+"), this.busy ? "One moment" : "Add a photo", el("small", {}, "A plain wall behind it works best"), input()));
-    this.window.querySelector("input")?.addEventListener("change", (e) => { const p = (e.target as HTMLInputElement).files?.[0]; if (p) void this.take(p); });
     this.fit();
     this.foots();
   }
@@ -92,7 +93,7 @@ export class NewPage {
     this.draw();
   }
   fit(): void {
-    const { wide, u, w } = frame(), text = this.f.name || "Red guitar";
+    const { wide, u, w } = frame(), text = this.f.name || HINT;
     const words = text.split(/\s+/), room = wide ? w * 0.5 : 360;
     const longest = Math.max(...words.map(measure), 0.1);
     this.name.style.fontSize = `${Math.min(wide ? 210 : 112, room / longest) * u}px`;

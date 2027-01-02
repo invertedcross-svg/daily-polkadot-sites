@@ -46,7 +46,7 @@ export class ListPage {
   }
   private strip(x: Listed, now: number, me: string | null): HTMLElement {
     const { lot: l } = x, p = this.posters.get(l.poster), url = this.urls.get(l.poster), o = p?.picture?.outline;
-    const { wide, u } = frame(), lines = breakName(l.name, measure, 2), size = Math.min(wide ? 84 : 66, (wide ? 250 : 210) / Math.max(...lines.map(measure)));
+    const { wide, u } = frame(), lines = breakName(l.name, measure, 2), size = Math.min(wide ? 128 : 62, (wide ? 340 : 210) / Math.max(...lines.map(measure)));
     return el("button", { type: "button", class: `strip ${p?.picture && !p.picture.cut ? "has-photo" : ""}`, "data-key": `lot-${x.id}`, style: `--bar:${COLORS[p?.color ?? "lime"]}`, onclick: () => this.ctx.go({ at: "lot", id: x.id }) },
       url && o ? el("img", { src: url, alt: "", style: `aspect-ratio:${o.ratio}`, class: o.ratio < 0.5 ? "tall" : null }) : null,
       el("span", { class: "name", style: `font-size:${(size * u).toFixed(1)}px` }, lines.map((t) => el("span", {}, said(t)))),

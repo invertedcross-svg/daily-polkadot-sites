@@ -33,7 +33,7 @@ export const GUITAR_OFFERS: readonly { who: Name; name: string; dollars: number;
   { who: "ana", name: "Ana", dollars: 265, at: at(2027, 1, 2, 10, 2) },
   { who: "sam", name: "Sam", dollars: 225, at: at(2027, 1, 2, 16, 15) },
 ];
-export const GUITAR = 1, TRUMPET = 2, ARMCHAIR = 3, CHAIR = 4;
+export const GUITAR = 1, TRUMPET = 2, ARMCHAIR = 3, CHAIR = 4, BIKE = 5;
 export const saltOf = (who: Name): Hex => keccak256(stringToHex(`salt ${who}`)).slice(0, 50) as Hex;
 
 type Thing = keyof typeof things;
@@ -43,11 +43,13 @@ const UPS: readonly Up[] = [
   { id: TRUMPET, name: "Round trumpet", thing: "trumpet", by: "Alder Street Finds", seller: "noor", color: "sky", note: "French. Needs a polish.", place: "12 Alder Street", floor: 40, hold: 120, listed: at(2026, 12, 28, 9, 5), opensAt: at(2027, 1, 4, 9), collectBy: at(2027, 1, 7, 18), offers: [["leo", 60, at(2026, 12, 29, 17, 20)], ["mei", 75, at(2026, 12, 30, 8, 15)], ["ida", 52, at(2026, 12, 30, 21, 47)], ["sam", 90, at(2026, 12, 31, 7, 2)], ["kit", 48, at(2027, 1, 1, 13, 5)]] },
   { id: ARMCHAIR, name: "Violet armchair", thing: "armchair", by: "Jun is moving", seller: "jun", color: "pink", note: "Very comfortable. Bring two people.", place: "3 Mill Lane, 2nd floor", floor: 60, hold: 200, listed: at(2026, 12, 29, 7), opensAt: at(2027, 1, 2, 21), collectBy: at(2027, 1, 4, 12), offers: [["ana", 130, at(2026, 12, 29, 7, 4)], ["ines", 95, at(2026, 12, 29, 7, 52)], ["tomas", 140, at(2026, 12, 30, 12, 31)], ["mei", 110, at(2026, 12, 31, 17, 18)], ["leo", 70, at(2026, 12, 31, 21, 40)], ["kit", 125, at(2027, 1, 1, 6, 55)]] },
   { id: CHAIR, name: "Paris chair", thing: "chair", by: "Mill Lane School auction", seller: "school", color: "yellow", note: "Given by the Okafor family.", place: "The school gym", floor: 50, hold: 150, listed: at(2026, 12, 29, 8), opensAt: at(2027, 1, 4, 21), collectBy: at(2027, 1, 8, 18), offers: [["sam", 80, at(2026, 12, 30, 8, 2)], ["ida", 65, at(2026, 12, 30, 20, 45)], ["tomas", 90, at(2026, 12, 31, 14, 20)], ["ana", 75, at(2027, 1, 1, 9, 33)]] },
+  // An ordinary snapshot on a busy street: it keeps its background.
+  { id: BIKE, name: "Folding bike", thing: "bike", by: "Alder Street Finds", seller: "noor", color: "yellow", note: "New tires. The bell is missing.", place: "12 Alder Street", floor: 60, hold: 200, listed: at(2026, 12, 29, 9, 30), opensAt: at(2027, 1, 5, 9), collectBy: at(2027, 1, 8, 18), offers: [["kit", 85, at(2026, 12, 29, 18, 12)], ["ana", 70, at(2026, 12, 31, 9, 44)], ["ida", 105, at(2027, 1, 1, 15, 3)]] },
 ];
 const digest = (u: Up): Hex => keccak256(stringToHex(`poster ${u.name}`));
 const poster = (u: Up, image: Uint8Array | null): Poster => {
-  const t = things[u.thing];
-  return { by: u.by, note: u.note, place: u.place, color: u.color, picture: { cut: true, outline: { ratio: t.w / t.h, left: t.left, right: t.right } }, image };
+  const t: { w: number; h: number; left: number[]; right: number[]; cut?: boolean } = things[u.thing];
+  return { by: u.by, note: u.note, place: u.place, color: u.color, picture: { cut: t.cut !== false, outline: { ratio: t.w / t.h, left: t.left, right: t.right } }, image };
 };
 
 /** The sample's posters, with their pictures from this site, and whatever people add while they try it. */
@@ -93,13 +95,13 @@ const armchair = (c: C) => {
   return to(c, at(2027, 1, 4, 13));
 };
 
-export const STAGES = ["start", "sealed", "soon", "open", "lost", "won", "seller", "sold", "stall", "noone", "missed", "over", "home", "new", "empty", "gone", "off", "quiet", "refused", "short", "noclock", "done"] as const;
+export const STAGES = ["start", "sealed", "soon", "open", "lost", "won", "seller", "sold", "stall", "photo", "noone", "missed", "over", "home", "new", "empty", "gone", "off", "quiet", "refused", "short", "noclock", "done"] as const;
 export type Stage = (typeof STAGES)[number];
 export type Opens = { at: "lot"; id: number } | { at: "stall"; who: string } | { at: "home" } | { at: "new" };
 const guitar: Opens = { at: "lot", id: GUITAR }, chairs: Opens = { at: "lot", id: ARMCHAIR };
 export const OPENS: Record<Stage, Opens> = {
-  start: guitar, sealed: guitar, soon: guitar, open: guitar, lost: guitar, won: guitar, seller: guitar, sold: guitar, stall: { at: "stall", who: PEOPLE.noor }, noone: chairs, missed: chairs, over: chairs,
-  home: { at: "home" }, new: { at: "new" }, empty: { at: "home" }, gone: { at: "lot", id: 99 }, off: { at: "lot", id: CHAIR }, quiet: { at: "lot", id: 5 }, refused: guitar, short: guitar, noclock: guitar, done: guitar,
+  start: guitar, sealed: guitar, soon: guitar, open: guitar, lost: guitar, won: guitar, seller: guitar, sold: guitar, stall: { at: "stall", who: PEOPLE.noor }, photo: { at: "lot", id: BIKE }, noone: chairs, missed: chairs, over: chairs,
+  home: { at: "home" }, new: { at: "new" }, empty: { at: "home" }, gone: { at: "lot", id: 99 }, off: { at: "lot", id: CHAIR }, quiet: { at: "lot", id: 6 }, refused: guitar, short: guitar, noclock: guitar, done: guitar,
 };
 /** What the visitor offers in the stages after their tap. */
 export const YOURS = { amount: cash(240), salt: saltOf("you"), name: "You" } as const;
@@ -120,6 +122,7 @@ export const sample: Scenario<World, Stage> = {
     seller: { as: PEOPLE.noor, play: saturday },
     sold: { as: PEOPLE.noor, play: sold },
     stall: { as: PEOPLE.you, play: saturday },
+    photo: { as: PEOPLE.you, play: saturday },
     noone: { as: PEOPLE.jun, play: armchair },
     missed: { as: PEOPLE.tomas, play: (c) => { armchair(c).as(PEOPLE.jun).run(noShowCall(ARMCHAIR)); } },
     over: { as: PEOPLE.jun, play: (c) => { armchair(c).as(PEOPLE.jun).run(noShowCall(ARMCHAIR)); to(c, at(2027, 1, 6, 14)); } },
@@ -129,7 +132,7 @@ export const sample: Scenario<World, Stage> = {
     gone: { as: PEOPLE.you, play: saturday },
     off: { as: PEOPLE.you, play: (c) => { saturday(c).as(PEOPLE.school).run(callOffCall(CHAIR)); } },
     /** Nobody made an offer. */
-    quiet: { as: PEOPLE.jun, play: (c) => { const n = saturday(c).now(); c.as(PEOPLE.jun).run(listCall({ name: "Tall lamp", poster: digest({ ...UPS[2]!, name: "lamp" }), floor: cash(20), hold: cash(60), opensAt: n + 3600, collectBy: n + 90_000 })); to(c, n + 3700).run(settleCall(5)); } },
+    quiet: { as: PEOPLE.jun, play: (c) => { const n = saturday(c).now(); c.as(PEOPLE.jun).run(listCall({ name: "Tall lamp", poster: digest({ ...UPS[2]!, name: "lamp" }), floor: cash(20), hold: cash(60), opensAt: n + 3600, collectBy: n + 90_000 })); to(c, n + 3700).run(settleCall(6)); } },
     refused: { as: PEOPLE.you, play: (c) => { saturday(c).failNext = new ChainError({ code: "declined" }); } },
     short: { as: PEOPLE.you, play: (c) => { saturday(c).fund(PEOPLE.you, -cash(1940)); } },
     noclock: { as: PEOPLE.ines, play: sunday },

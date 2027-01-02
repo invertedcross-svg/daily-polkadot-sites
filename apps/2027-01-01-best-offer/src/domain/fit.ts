@@ -49,15 +49,15 @@ export function breakName(name: string, measure: Measure, most: number): string[
 /** On a phone: the name in the top 290, the thing at the right, from behind the form up through the bars. */
 export function onPhone(name: string, measure: Measure, o: Outline, bars: { top: number; bottom: number }, cut: boolean): Poster {
   const M = 15, right = 376;
-  const w = !cut ? 390 - 190 : o.ratio <= 0.5 ? 286 : o.ratio >= 0.7 ? 334 : 286 + (o.ratio - 0.5) * 240;
+  const w = !cut ? 210 : o.ratio <= 0.5 ? 286 : o.ratio >= 0.7 ? 334 : 286 + (o.ratio - 0.5) * 240;
   let h = Math.min(690, w / o.ratio);
-  const x = !cut ? 190 : o.ratio <= 0.45 ? 169 : o.ratio < 0.7 ? 206 : 178;
+  const x = !cut ? 180 : o.ratio <= 0.45 ? 169 : o.ratio < 0.7 ? 206 : 178;
   // A tall thing starts at the top edge; a low one stands at the foot of the bars.
   let y = h > 424 ? 206 - (h - 424) * 0.714 : bars.bottom + 7 - h;
-  if (!cut) { h = Math.min(h, bars.bottom - 196); y = bars.bottom - h; }
+  if (!cut) { h = Math.min(w / o.ratio, bars.bottom - 250); y = bars.bottom - h; }
   const thing = { x, y, w: h * o.ratio > w || !cut ? w : h * o.ratio, h };
   const lines = breakName(name, measure, 3), top = 54, room = bars.top - 24 - top;
-  let size = Math.min(142, (right - M) / Math.max(...lines.map(measure)), room / (CAP + LEAD * (lines.length - 1) + 0.13));
+  let size = Math.min(141, (right - M) / Math.max(...lines.map(measure)), room / (CAP + LEAD * (lines.length - 1) + 0.13));
   const baselines = () => lines.map((_, i) => top + size * (CAP + LEAD * i));
   for (; size > 44; size -= 1) {
     const ok = lines.every((l, i) => {

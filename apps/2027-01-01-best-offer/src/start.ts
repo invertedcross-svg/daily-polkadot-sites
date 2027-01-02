@@ -18,7 +18,7 @@ import { LotPage } from "./ui/lot.ts";
 import { NewPage } from "./ui/new.ts";
 import { go, type Ctx, type Place } from "./ui/parts.ts";
 import { Sheet } from "./ui/sheet.ts";
-import { frame } from "./ui/stage.ts";
+import { Stage as Poster, frame } from "./ui/stage.ts";
 import { loadFaces } from "./ui/text.ts";
 import { trouble } from "./ui/words.ts";
 import "@fontsource-variable/overpass/wght.css";
@@ -96,12 +96,20 @@ async function open(app: App, stage: Stage | null): Promise<void> {
     stall = { who, list: all, by: first?.by ?? "" };
   }
 
-  const nothing = (sign: string, terms: string, ...kids: HTMLElement[]) => el("section", { class: "deal nothing" }, el("h1", { class: "sign" }, sign), el("p", { class: "terms" }, terms), ...kids);
+  // A page with nothing on it is still a poster: what happened stands where the thing's name would.
+  const bare = new Poster();
+  const nothing = (sign: string, terms: string, ...kids: HTMLElement[]): HTMLElement[] => {
+    page.dataset.at = "lot";
+    void bare.set(sign, null);
+    bare.draw({ offers: [], seen: null, best: 0, me: null });
+    return [bare.el, el("section", { class: "deal" }, el("p", { class: "line" }, terms), ...kids)];
+  };
   let shown = "";
   /** Puts a screen's own elements on the page, once. */
   function mount(key: string, kids: () => HTMLElement[]): void {
     if (shown === key) return;
     shown = key;
+    page.dataset.at = place.at;
     page.replaceChildren(top, ...kids());
   }
   function draw(): void {
@@ -113,11 +121,13 @@ async function open(app: App, stage: Stage | null): Promise<void> {
       el("button", { type: "button", class: "home", "data-key": "home", onclick: () => { if (place.at !== "home") ctx.go(stage && !busy ? { at: "new" } : { at: "home" }); } }, "Best Offer"),
       place.at === "lot" && seller && lots.poster ? el("button", { type: "button", class: "by", "data-key": "by", onclick: () => ctx.go({ at: "stall", who: seller }) }, said(lots.poster.by)) : null);
     if (place.at === "lot") {
-      if (full === "gone") mount("gone", () => [nothing("No such thing", "The link is cut short, or the test network was reset.", go("Sell something", "again", () => ctx.go({ at: "new" })))]);
-      else if (!full) mount(v.trouble ? "trouble" : "wait", () => [v.trouble ? nothing("Can’t reach it", trouble(v.trouble), go("Try again", "retry", () => void enter(place))) : nothing("One moment", "")]);
+      if (!full || full === "gone") document.documentElement.style.setProperty("--bar", COLORS.lime);
+      if (full === "gone") mount("gone", () => nothing("No such thing", "The link is cut short, or the test network was reset.", go("Sell something", "again", () => ctx.go({ at: "new" }))));
+      else if (!full) mount(v.trouble ? "trouble" : "wait", () => (v.trouble ? nothing("Can’t reach it", trouble(v.trouble), go("Try again", "retry", () => void enter(place))) : []));
       else {
         document.documentElement.style.setProperty("--bar", COLORS[lots.poster?.color ?? "lime"]);
         mount(`lot ${full.id}`, () => [lots.stage.el, lots.deal]);
+        page.dataset.at = "lot";
         lots.stage.fit(f);
         lots.draw();
       }
@@ -129,7 +139,7 @@ async function open(app: App, stage: Stage | null): Promise<void> {
       news.fit();
       return;
     }
-    if (place.at === "home" && v.selling === null) { mount(v.trouble ? "trouble" : "wait", () => [v.trouble ? nothing("Can’t reach it", trouble(v.trouble), go("Try again", "retry", () => void enter(place))) : nothing("One moment", "")]); return; }
+    if (place.at === "home" && v.selling === null) { mount(v.trouble ? "trouble" : "wait", () => (v.trouble ? nothing("Can’t reach it", trouble(v.trouble), go("Try again", "retry", () => void enter(place))) : [])); return; }
     mount("list", () => [list.el]);
     if (place.at === "home") list.draw("Yours", [{ name: "You sell", list: v.selling ?? [] }, { name: "You offered", list: v.wanting ?? [] }], true);
     else list.draw(stall.by || "For sale", [{ name: "", list: stall.list ?? [] }], false);
@@ -141,10 +151,10 @@ async function open(app: App, stage: Stage | null): Promise<void> {
   const first: Place = stage ? OPENS[stage] : typeof id === "number" ? { at: "lot", id } : id === "bad" ? { at: "lot", id: 999_999_999 } : location.hash === "#new" ? { at: "new" } : { at: "home" };
   history.replaceState(first, "");
   await enter(first);
-  if (stage === "new") await news.fill({ name: "Folding bike", floor: "80", hold: "250", place: "12 Alder Street", by: "Alder Street Finds", note: "New tires", color: "yellow" }, null);
+  if (stage === "new") await news.fill({ name: "Folding bike", floor: "80", hold: "250", place: "12 Alder Street", by: "Alder Street Finds", note: "New tires", color: "yellow" }, await fetch("./things/bike.webp").then((r) => r.blob()).catch(() => null));
   addEventListener("popstate", (e) => { sheet.away(); void enter((e.state as Place | null) ?? { at: "home" }); });
   addEventListener("hashchange", () => { const n = idFromHash(location.hash, "lot"); if (typeof n === "number" && (place.at !== "lot" || place.id !== n)) void enter({ at: "lot", id: n }); });
-  addEventListener("resize", () => draw());
+  addEventListener("resize", () => { draw(); bare.fit(); });
   w.state.subscribe(() => draw());
 
   // Nothing waits for a tap when the clock strikes: the page looks again at that second.

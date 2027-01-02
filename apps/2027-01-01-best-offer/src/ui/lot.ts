@@ -84,7 +84,7 @@ export class LotPage {
       el("div", { class: "amount" }, el("span", { "data-slot": "sum" }), key("\u2212", "Less", -1n), key("+", "More", 1n)),
       go(!mine ? "Seal my offer" : same ? "Your offer is in" : "Change my offer", "seal", same ? null : () => this.seal(f, mine)),
       el("p", { class: "sign" }, "Opens ", signTime(l.opensAt, now)),
-      el("p", { class: "terms" }, `Offer ${money(l.floor)} to ${money(l.hold)}. Everyone puts in ${money(l.hold)}, and what isn’t spent comes back.`),
+      el("p", { class: "terms" }, `${money(l.floor)} to ${money(l.hold)}. Everyone puts in ${money(l.hold)} and gets the rest back.`),
       mine ? quiet("Take it back", "takeback", () => this.ask(takeBackCall(f.id), "Take your offer back?", [["Comes back to you", cash(l.hold)]], "Take it back")) : null,
       this.about(f),
       this.ctx.skip ? el("p", { class: "sample" }, "Sample. ", quiet("Skip to Sunday", "skip", () => this.ctx.skip!(World.opensFor(l.opensAt)))) : null,
@@ -149,13 +149,13 @@ export class LotPage {
     if (buyer) {
       kids.push(has("It’s yours", ""));
       if (l.state === "missed") kids.push(el("p", { class: "terms" }, `The seller says you never came. Without a word from you by ${answer}, ${money(missCost(l))} is theirs.`));
-      else kids.push(el("p", { class: "terms" }, "Collect by ", by, place ? [" at ", said(place)] : null, `. Tap when it’s in your hands. ${money(l.hold - l.price)} is back with you.`));
+      else kids.push(el("p", { class: "terms" }, "Collect by ", by, place ? [" at ", said(place)] : null, l.hold > l.price ? `. ${money(l.hold - l.price)} is back with you.` : "."));
       kids.push(have(), can.includes("object") ? never() : null);
     } else if (seller) {
       kids.push(has(this.who(best, me), l.state === "missed" ? " never came" : now >= l.collectBy ? " hasn’t come" : " is coming for it"));
       if (l.state === "missed") kids.push(el("p", { class: "terms" }, `If they don’t answer by ${answer}, ${money(missCost(l))} is yours.`));
       else if (can.includes("noShow")) kids.push(el("p", { class: "terms" }, "They had until ", by, "."), go("Nobody came", "noshow", () => this.ask(noShowCall(id), "Nobody came?", [["They have two days", "to answer"], ["If they don’t", `${cash(missCost(l))} is yours`], ["The rest", "goes back to them"]], "Nobody came")));
-      else kids.push(el("p", { class: "terms" }, `By ${by}. Before you let go of it, ask for the tap: ${price} is yours the moment they say “I have it”.`));
+      else kids.push(el("p", { class: "terms" }, `By ${by}. Hand it over once they tap “I have it”.`));
     } else kids.push(has(this.who(best, me), " has it"), mine ? el("p", { class: "terms" }, `Your ${money(l.hold)} is back.`) : null);
     if (can.includes("finish")) kids.push(go("Finish it", "finish", () => this.ask(finishCall(id), "Finish it?", l.state === "missed" ? [["The seller", cash(missCost(l))], ["The buyer", cash(l.price - missCost(l))]] : [["The buyer", cash(l.price)]], "Finish it")));
     return { dark: true, kids: [...kids, rest, fetch, !buyer && !seller ? this.again() : null] };
