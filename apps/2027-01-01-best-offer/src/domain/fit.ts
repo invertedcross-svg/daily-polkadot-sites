@@ -49,12 +49,13 @@ export function breakName(name: string, measure: Measure, most: number): string[
 /** On a phone: the name in the top 290, the thing at the right, from behind the form up through the bars. */
 export function onPhone(name: string, measure: Measure, o: Outline, bars: { top: number; bottom: number }, cut: boolean): Poster {
   const M = 15, right = 376;
-  const w = !cut ? 210 : o.ratio <= 0.5 ? 286 : o.ratio >= 0.7 ? 334 : 286 + (o.ratio - 0.5) * 240;
+  const w = !cut ? 200 : o.ratio <= 0.5 ? 286 : o.ratio >= 0.7 ? 334 : 286 + (o.ratio - 0.5) * 240;
   let h = Math.min(690, w / o.ratio);
-  const x = !cut ? 180 : o.ratio <= 0.45 ? 169 : o.ratio < 0.7 ? 206 : 178;
+  const x = !cut ? 190 : o.ratio <= 0.45 ? 165 : o.ratio < 0.7 ? 206 : 178;
   // A tall thing starts at the top edge; a low one stands at the foot of the bars.
   let y = h > 424 ? 206 - (h - 424) * 0.714 : bars.bottom + 7 - h;
-  if (!cut) { h = Math.min(w / o.ratio, bars.bottom - 250); y = bars.bottom - h; }
+  // A photo that keeps its background is a block in the grid, as tall as the bars.
+  if (!cut) [h, y] = [bars.bottom - bars.top, bars.top];
   const thing = { x, y, w: h * o.ratio > w || !cut ? w : h * o.ratio, h };
   const lines = breakName(name, measure, 3), top = 54, room = bars.top - 24 - top;
   let size = Math.min(141, (right - M) / Math.max(...lines.map(measure)), room / (CAP + LEAD * (lines.length - 1) + 0.13));
@@ -77,10 +78,10 @@ export function onDesktop(name: string, measure: Measure, o: Outline, width: num
   const base = Math.min(306, 62 + size * CAP + Math.max(0, (bars.top - 96 - 62 - size * CAP) * 0.5));
   let gap = 0;
   const spread = (width - 2 * M) / size - full;
-  // A photo that keeps its background would hide letters, so it stands under the name.
-  const h = tall ? 1040 : Math.min(cut ? (height - base) * 1.14 : height - base - size * 0.19, (panel - 330) / o.ratio), w = h * o.ratio;
+  const h = tall ? 1040 : cut ? Math.min((height - base) * 1.14, (panel - 330) / o.ratio) : height - bars.top, w = cut ? h * o.ratio : 470;
   let x = Math.max(300, (270 + panel) / 2 - w / 2), y = tall ? 14 : height + h * 0.06 - h;
-  if (!cut) { y = height - h; }
+  // A photo that keeps its background is a block in the grid: the bars end at it.
+  if (!cut) [x, y] = [panel - 5 - w, bars.top];
   if (tall && words.length > 1) {
     // The neck goes into the space between two words, the one nearest the middle of the bars.
     gap = Math.min(0.32, Math.max(0.16, spread / (words.length - 1)));

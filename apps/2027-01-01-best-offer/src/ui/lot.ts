@@ -87,14 +87,14 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     const same = mine && had?.amount === this.amount;
     const key = (sign: string, label: string, by: 1n | -1n) => el("button", { type: "button", class: "key", disabled: this.amount === (by > 0n ? l.hold : l.floor), "data-key": label, "aria-label": label, onclick: () => { this.amount = nudge(this.amount!, by, l); this.draw(); } }, sign);
     return [
-      mine ? null : el("p", { class: "bar" }, el("span", { class: "sum" }, "$", el("i", {})), el("b", {}, "What others see")),
-      el("div", { class: "amount" }, el("label", { class: "put" }, el("span", { "data-slot": "sum" }), el("span", { class: "of" }, "of ", said(money(l.hold)))), key("\u2212", "Less", -1n), key("+", "More", 1n)),
+      mine ? null : el("p", { class: "bar" }, el("span", { class: "sum" }, "$", el("i", {})), el("b", {}, "Yours")),
+      el("div", { class: "amount" }, el("label", { class: "put" }, el("span", { "data-slot": "sum" }), el("span", { class: "of" }, "at most ", said(money(l.hold)))), key("\u2212", "Less", -1n), key("+", "More", 1n)),
       same ? el("p", { class: "is-in" }, "Your offer is in") : go(mine ? "Change my offer" : "Seal my offer", "seal", () => this.seal(f, mine)),
       el("p", { class: "sign" }, "Opens ", said(signTime(l.opensAt, now))),
-      el("p", { class: "terms" }, mine ? "You can change it until then." : ["Everyone puts in ", said(money(l.hold)), ". What isn’t spent comes back."]),
+      el("p", { class: "terms" }, mine ? "You can change it until then." : ["Best offer gets it. Everyone puts in ", said(money(l.hold)), " and gets back what they don’t spend."]),
       mine ? quiet("Take it back", "takeback", () => this.ask(takeBackCall(f.id), "Take your offer back?", [["Comes back to you", cash(l.hold)]], "Take it back")) : null,
       this.about(f),
-      this.ctx.skip ? el("p", { class: "sample" }, "Not a real sale. ", quiet(`Skip to ${weekday(l.opensAt)}`, "skip", () => this.ctx.skip!(World.opensFor(l.opensAt)))) : null,
+      this.ctx.skip ? el("p", { class: "sample" }, "Not a real sale. ", quiet(`Skip to ${weekday(l.opensAt)}`, "skip", () => this.ctx.skip!(World.opensFor(l.opensAt)))) : el("p", { class: "sample" }, quiet("Sell something", "sell", () => this.ctx.go({ at: "new" }))),
     ];
   }
   private about(f: Full): Kid {
