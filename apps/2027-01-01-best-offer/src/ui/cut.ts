@@ -35,7 +35,10 @@ function far(px: Uint8ClampedArray, i: number, f: Fit, x: number, y: number): nu
   const b = basis(x, y), d = [0, 0, 0];
   for (let k = 0; k < 3; k++) { let v = 0; for (let j = 0; j < 6; j++) v += f[k]![j]! * b[j]!; d[k] = px[i * 4 + k]! - v; }
   const l = 0.3 * d[0]! + 0.59 * d[1]! + 0.11 * d[2]!, rg = d[0]! - d[1]!, by = d[2]! - (d[0]! + d[1]!) / 2;
-  return Math.hypot(l * L, rg * H, by * H);
+  const v = 0.3 * px[i * 4]! + 0.59 * px[i * 4 + 1]! + 0.11 * px[i * 4 + 2]!, hue = Math.hypot(rg, by);
+  // A little darker than the wall and the same hue: the thing's shadow on it.
+  const shade = l < 0 && hue < 9 && v > (v - l) * 0.5 ? 0.4 : 1;
+  return Math.hypot(l * L * shade, rg * H, by * H);
 }
 const median = (a: number[]): number => a.sort((x, y) => x - y)[a.length >> 1] ?? 0;
 
@@ -67,7 +70,11 @@ export function findThing(px: Uint8ClampedArray, w: number, h: number): { mask: 
     while (stack.length) { const p = stack.pop()!, x = p % w; size++; for (const q of [x > 0 ? p - 1 : -1, x < w - 1 ? p + 1 : -1, p - w, p + w]) if (q >= 0 && q < raw.length && raw[q] && !id[q]) { id[q] = n; stack.push(q); } }
     sizes.push(size);
   }
-  const top = Math.max(...sizes), mask = id.map((n) => (n && sizes[n]! >= top / 20 ? 1 : 0)) as unknown as Int32Array;
+  // A smaller piece that runs off the photo is a dark corner or the floor, not the thing.
+  const off = new Set<number>();
+  for (let x = 0; x < w; x++) for (const i of [x, (h - 1) * w + x]) off.add(id[i]!);
+  for (let y = 0; y < h; y++) for (const i of [y * w, y * w + w - 1]) off.add(id[i]!);
+  const top = Math.max(...sizes), mask = id.map((n) => (n && (sizes[n] === top || (sizes[n]! >= top / 20 && !off.has(n))) ? 1 : 0)) as unknown as Int32Array;
   const out = Uint8Array.from(mask), share = out.reduce((a, b) => a + b, 0) / out.length;
   // A thing fills some of the photo and leaves some wall. Its sides don't run off the edges.
   let sides = 0;
