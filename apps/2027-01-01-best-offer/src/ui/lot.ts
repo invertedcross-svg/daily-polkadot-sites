@@ -140,7 +140,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
       unwritten || late ? [
         el("p", { class: "terms" }, stuck ? `${count(stuck, "offer")} won’t open. At ${signTime(l.opensAt + WAIT, now)} the sale goes on without.` : b && me === l.seller ? `Their ${money(b.amount!)} waits until they have it.` : "One tap pays back everyone else too."),
         go(pay, "payout", () => this.ask(unwritten ? this.ctx.w.settling(f, seen) : settleCall(f.id), `${pay}?`, [
-          ...(b ? [[`${this.name}`, `${this.plainWho(b, me)}, ${cash(b.amount!)}`] as const, ["Comes back to them", cash(l.hold - b.amount!)] as const] : []),
+          ...(b ? [[`${this.name}`, `${this.plainWho(b, me)}, ${cash(b.amount!)}`] as const, [`Comes back to ${b.who === me ? "you" : this.plainWho(b, me)}`, cash(l.hold - b.amount!)] as const] : []),
           ["Everyone else", `${cash(l.hold)} back`], ...(stuck ? [["Won’t open", `${money(tenth(l))} less each, after the wait`] as const] : []),
         ], pay)),
       ] : el("p", { class: "terms" }, `${count(stuck, "offer")} won’t open. At ${signTime(l.opensAt + WAIT, now)} the sale goes on without.`),
@@ -150,7 +150,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
   private who(s: Seen | undefined, me: string | null): Kid { return s && s.who !== me && s.name ? said(s.name) : this.plainWho(s, me); }
   private big(n: bigint): HTMLElement { const t = money(n); return el("p", { class: "big", style: `--fit:${Math.min(1, 2.05 / Math.max(measure(t), 0.1)).toFixed(3)}` }, said(t)); }
   /** For someone who didn’t get it: the seller’s other things. */
-  private others(f: Full): HTMLElement { return go("More from them", "others", () => this.stall(f)); }
+  private others(f: Full): HTMLElement { return go("The seller’s other things", "others", () => this.stall(f)); }
   private again(text = "Sell something", tap = () => this.ctx.go({ at: "new" })): HTMLElement { return go(text, "again", tap); }
 
   // ---------------------------------------------------------------- after the sale
