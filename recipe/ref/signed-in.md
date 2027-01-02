@@ -36,6 +36,8 @@ Write these for every call that signs, pays or stores. Examples are in `apps/202
 - The credit is zero, then lands; and is zero and never comes (`chain/credit.test.ts`).
 - The file store refuses once, refuses always, and never answers (`chain/files.test.ts`).
 
+The build check fails an app that stores files with `.store(…).send()`. Until 2 Jan 2027 it asked for exactly that, which is how five sites came to have the same fault.
+
 `node tools/probe/fees.mjs` runs in "Probe Paseo" and shows, for an empty account, one with only free credit and one with PAS, whether a write passes.
 
 ## Before it is called done
