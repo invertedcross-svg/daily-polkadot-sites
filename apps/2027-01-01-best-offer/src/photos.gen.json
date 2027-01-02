@@ -1,0 +1,170 @@
+{
+  "guitar": {
+    "widths": [
+      2400
+    ],
+    "ratio": 0.651,
+    "focus": "50% 50%",
+    "alt": "A red archtop guitar, about 1918",
+    "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwBQCdASoYACUAPulgpk2pJaOiNVQMASAdCWQAxchpTlY6YvSvYPhYhUMvpgv5VxgXgUcEkAAA/t61H8/8lCq9FjY363wZ9zRSKjGqThYMm8GslHdxMmo4ZgLMXMxAqSQVgXbnWJp4mb669rxp2H+fwfRJjzf1qZ9RiMSqkmXUQM7DwAA=",
+    "colour": "rgb(216 216 216)",
+    "credit": {
+      "title": "L-4 Archtop Guitar (serial no.",
+      "maker": "Gibson Mandolin-Guitar Manufacturing Co., Ltd.",
+      "date": "ca. 1918",
+      "collection": "The Metropolitan Museum of Art",
+      "page": "https://www.metmuseum.org/art/collection/search/506864",
+      "rights": "Public domain, open access (CC0)",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "met",
+      "line": "L-4 Archtop Guitar (serial no, Gibson Mandolin-Guitar Manufacturing Co., Ltd., ca. 1918. The Metropolitan Museum of Art, Public domain, open access (CC0)."
+    }
+  },
+  "chair": {
+    "widths": [
+      2000
+    ],
+    "ratio": 0.6165,
+    "focus": "50% 50%",
+    "alt": "A carved wooden chair with a crossed back, Paris, about 1900",
+    "placeholder": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBgCdASoYACcAPu1iqU2ppaQiMBVdUTAdiWUAyngsJ/tiqlcDoWUDyU3GQ9CuFvEN/Aj13CJXAAAA/ovj76slJGEtTxUBGIJ+cMfV0KOxupkIi4QEdZQJ4JdgwkSFh/h5KbDW4Dtc2/HamBcun+G9gT5hjvXdN842HB9FXays/g2i+hx7nQxZfVAAAA==",
+    "colour": "rgb(184 184 184)",
+    "credit": {
+      "title": "Side Chair",
+      "maker": "France, Paris",
+      "date": "c. 1900",
+      "collection": "The Cleveland Museum of Art",
+      "page": "https://clevelandart.org/art/1982.4",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "cleveland",
+      "line": "Side Chair, France, Paris, c. 1900. The Cleveland Museum of Art, CC0."
+    }
+  },
+  "boots": {
+    "widths": [
+      2000
+    ],
+    "ratio": 1.5043,
+    "focus": "50% 50%",
+    "alt": "A pair of dark green leather boots with red laces, 1795 to 1815",
+    "placeholder": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQBACdASoYABAAPu1kq04ppaQiMAgBMB2JZwDLLBulMiSSHG1bFN/7faIAAP7V5GUnhzsUh9izMHVVOMz0cqXhZSbsk8ATfhHkUc9lgKeZd6fbBRI7XstMAAA=",
+    "colour": "rgb(200 200 200)",
+    "credit": {
+      "title": "Boots",
+      "maker": "European",
+      "date": "1795–1815",
+      "collection": "The Metropolitan Museum of Art",
+      "page": "https://www.metmuseum.org/art/collection/search/158457",
+      "rights": "Public domain, open access (CC0)",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "met",
+      "line": "Boots, European, 1795–1815. The Metropolitan Museum of Art, Public domain, open access (CC0)."
+    }
+  },
+  "armchair": {
+    "widths": [
+      2000
+    ],
+    "ratio": 0.8603,
+    "focus": "50% 50%",
+    "alt": "A gilt armchair in violet silk, about 1755",
+    "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQBACdASoYABwAPuVeo02pJSMiMAwBIByJZQDKAB6VZr/aQMNwD8Dx0j4AANq6J19wYi4CfuMmvcAXVOjc4iORblKpg7VJFGzPjZ7TxG2BWAAA",
+    "colour": "rgb(152 152 152)",
+    "credit": {
+      "title": "Armchair",
+      "maker": "Nicolas Heurtaut (French, 1720–1771)",
+      "date": "c. 1755",
+      "collection": "The Cleveland Museum of Art",
+      "page": "https://clevelandart.org/art/1989.160",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "cleveland",
+      "line": "Armchair, Nicolas Heurtaut (French, 1720–1771), c. 1755. The Cleveland Museum of Art, CC0."
+    }
+  },
+  "lamp": {
+    "widths": [
+      2000
+    ],
+    "ratio": 0.7344,
+    "focus": "50% 50%",
+    "alt": "A reading lamp with a shell of leaded glass, about 1900",
+    "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwBACdASoYACEAPtVYoU2oJSMiNUwBABqJZwAAeiACu4Zs2UEH4yEV+WNyvp3tq4AA/vVniZlB/IisQ6ByG8TwbmiuW+p532JYMf5V1V2f5xiw7SiptdWB7meZ1YQScevhRQAA",
+    "colour": "rgb(24 24 24)",
+    "credit": {
+      "title": "Nautilus Reading Lamp",
+      "maker": "Tiffany Glass & Decorating Company (America, New York, 1892–1902)",
+      "date": "c. 1899–1902",
+      "collection": "The Cleveland Museum of Art",
+      "page": "https://clevelandart.org/art/1997.298",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "cleveland",
+      "line": "Nautilus Reading Lamp, Tiffany Glass & Decorating Company (America, New York, 1892–1902), c. 1899–1902. The Cleveland Museum of Art, CC0."
+    }
+  },
+  "teapot": {
+    "widths": [
+      2000
+    ],
+    "ratio": 0.9185,
+    "focus": "50% 50%",
+    "alt": "A white teapot painted with blue bamboo, 1914 to 1946",
+    "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACQBACdASoYABoAPulkqk2pJiQiMBgMASAdCWkAAI9ogtdJLBoVIfxjLFfq5AAA/uP676Cc2fLHGwoKkYqBiNQqVny9iEpjpOeiTIT9WhghAAAA",
+    "colour": "rgb(168 168 168)",
+    "credit": {
+      "title": "Teapot with Bamboo",
+      "maker": "Seifū Yohei IV (Japanese, 1872–1951)",
+      "date": "1914–46",
+      "collection": "The Cleveland Museum of Art",
+      "page": "https://clevelandart.org/art/2022.203",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "cleveland",
+      "line": "Teapot with Bamboo, Seifū Yohei IV (Japanese, 1872–1951), 1914–46. The Cleveland Museum of Art, CC0."
+    }
+  },
+  "lilies": {
+    "widths": [
+      2000
+    ],
+    "ratio": 0.7288,
+    "focus": "50% 50%",
+    "alt": "A table lamp of green glass lilies, about 1902",
+    "placeholder": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwBQCdASoYACEAPu1kqE2ppaOiNVQIATAdiUAZVocr+AUNvgERSCJg9l55CjFW1l06gRKAAP73cf2awtAW4/WfXB5rxhtUHGws/6P7thR9c5Rurd441VuaHyoVHs34ZCwnhFBbAgL3r2Y/B+sn7xN6gG3lGLDPupaEDAAA",
+    "colour": "rgb(8 8 8)",
+    "credit": {
+      "title": "Pond Lily Table Lamp",
+      "maker": "Tiffany Studios (United States, New York, 1902–32)",
+      "date": "c. 1902–10",
+      "collection": "The Cleveland Museum of Art",
+      "page": "https://clevelandart.org/art/2018.285",
+      "rights": "CC0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "cleveland",
+      "line": "Pond Lily Table Lamp, Tiffany Studios (United States, New York, 1902–32), c. 1902–10. The Cleveland Museum of Art, CC0."
+    }
+  },
+  "recliner": {
+    "widths": [
+      2000
+    ],
+    "ratio": 1.2422,
+    "focus": "50% 50%",
+    "alt": "A folding armchair in orange cloth, about 1880",
+    "placeholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwBACdASoYABMAPu1orE2ppiSiMAgBMB2JYwC7AB6GG+/EjKP29CyK8X9Y/Y6j/7QA/vLc/Dq5CiggyDHd9iciDmwQFzF20yFSTJQH0EswKTvRo8AfVToaiXOqYPRW7FLbB6IxNfm1NnKc9IAAAA==",
+    "colour": "rgb(8 8 8)",
+    "credit": {
+      "title": "Folding Armchair",
+      "maker": "Marks Adjustable Folding Chair Company",
+      "date": "ca. 1877–97",
+      "collection": "The Metropolitan Museum of Art",
+      "page": "https://www.metmuseum.org/art/collection/search/229",
+      "rights": "Public domain, open access (CC0)",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "met",
+      "line": "Folding Armchair, Marks Adjustable Folding Chair Company, ca. 1877–97. The Metropolitan Museum of Art, Public domain, open access (CC0)."
+    }
+  }
+}
