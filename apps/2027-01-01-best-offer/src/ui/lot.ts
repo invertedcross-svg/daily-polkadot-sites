@@ -108,7 +108,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
       el("div", { class: `amount ${mine && !this.changing ? "is-in" : ""}` }, el("label", { class: "put" }, el("span", { "data-slot": "sum" }), el("span", { class: "of" }, mine && !this.changing ? ["Your offer ", el("span", {}, "is in")] : [el("span", {}, said(money(l.floor)), " to "), el("span", {}, said(money(l.hold)))])), mine && !this.changing ? el("button", { type: "button", class: "change", "data-key": "change", onclick: () => { this.changing = true; this.draw(); } }, "Change") : [key("\u2212", "Less", -1n), key("+", "More", 1n)]),
       mine && !this.changing ? null : go(mine ? "Change my offer" : "Seal my offer", "seal", same ? null : () => this.seal(f, mine)),
       el("p", { class: "sign" }, "All open ", said(signTime(l.opensAt, now))),
-      el("p", { class: "terms" }, mine ? "You can change it until then." : ["Best offer gets it. Everyone puts in ", said(money(l.hold)), ", so offers stay hidden. You get back what you don’t spend."]),
+      el("p", { class: "terms" }, mine ? "You can change it until then." : ["Best offer gets it. Everyone puts in ", said(money(l.hold)), " to hide their offer, and gets the rest back."]),
       mine ? quiet(`Take my ${money(l.hold)} back`, "takeback", () => this.ask(takeBackCall(f.id), "Take your offer back?", [["Comes back to you", cash(l.hold)]], "Take it back")) : null,
       this.about(f),
       this.ctx.skip ? el("p", { class: "sample" }, "Not a real sale. ", quiet("See how it ends", "skip", () => this.ctx.skip!(World.opensFor(l.opensAt)))) : null,
