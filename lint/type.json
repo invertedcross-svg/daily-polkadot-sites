@@ -1,0 +1,74 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 0,
+  "note": 1
+ },
+ "home": "start",
+ "sizes": [
+  17,
+  22,
+  32,
+  42,
+  104
+ ],
+ "families": [
+  "Texturina Variable",
+  "Special Gothic Variable"
+ ],
+ "loaded": [
+  "Texturina Variable|100 900|normal",
+  "Special Gothic Variable|400 700|normal"
+ ],
+ "excuses": [],
+ "skipped": [],
+ "findings": [
+  {
+   "rule": "loud-heading",
+   "state": "ask-free desktop",
+   "where": "ask-free desktop h1.paint",
+   "selector": "h1.paint",
+   "text": "Any requests?",
+   "measured": "size, weight, face, color",
+   "limit": "under 4 differences",
+   "over": 1,
+   "states": [
+    "ask-free desktop",
+    "ask-free",
+    "crowded",
+    "home-empty",
+    "home",
+    "in-line desktop",
+    "in-line",
+    "money-back-closed",
+    "money-back-sheet",
+    "money-is-back",
+    "moon-river-up",
+    "nina-close-sheet desktop",
+    "nina-close-sheet",
+    "nina-collect-sheet",
+    "nina desktop",
+    "nina-end",
+    "nina-objection desktop",
+    "nina-objection",
+    "nina-paid",
+    "nina",
+    "nina-quiet-empty desktop",
+    "nina-quiet-empty",
+    "nina-sign desktop",
+    "nina-sign",
+    "nina-started desktop",
+    "nina-started",
+    "playing",
+    "put-declined",
+    "put-sheet",
+    "start",
+    "undone",
+    "wrong-sheet"
+   ],
+   "hits": 32,
+   "level": "note"
+  }
+ ]
+}

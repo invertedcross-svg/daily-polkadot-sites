@@ -1,0 +1,3084 @@
+{
+ "app": "2026-12-26-any-requests",
+ "skipped": [],
+ "blocked": false,
+ "reasons": [],
+ "gate": {
+  "fold": 3,
+  "screen": 5,
+  "source": 5,
+  "maxExcuses": 5
+ },
+ "score": {
+  "fold": 1,
+  "worst": 2,
+  "source": 0,
+  "ids": 2,
+  "blocking": []
+ },
+ "screens": [
+  {
+   "state": "ask-free",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "ask-free",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "ask-free",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "ask-free",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "crowded",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "crowded",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "crowded",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "crowded",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "home",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "home",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "home-empty",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "home-empty",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "home-empty",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "home-empty",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "home",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "home",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "how",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04",
+    "L08"
+   ],
+   "causes": [
+    "display",
+    "steps"
+   ],
+   "foldCauses": [
+    "display",
+    "steps"
+   ]
+  },
+  {
+   "state": "how",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04",
+    "L08"
+   ],
+   "causes": [
+    "display",
+    "steps"
+   ],
+   "foldCauses": [
+    "display",
+    "steps"
+   ]
+  },
+  {
+   "state": "how",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04",
+    "L08"
+   ],
+   "causes": [
+    "display",
+    "steps"
+   ],
+   "foldCauses": [
+    "display",
+    "steps"
+   ]
+  },
+  {
+   "state": "how",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04",
+    "L08"
+   ],
+   "causes": [
+    "display",
+    "steps"
+   ],
+   "foldCauses": [
+    "display",
+    "steps"
+   ]
+  },
+  {
+   "state": "in-line",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "in-line",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "in-line",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "in-line",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "link-broken",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "link-broken",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "link-broken",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "link-broken",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "money-back-closed",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "money-back-closed",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "money-back-closed",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "money-back-closed",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "money-back-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "money-back-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "money-back-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "money-back-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "money-is-back",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "money-is-back",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "money-is-back",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "money-is-back",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "moon-river-up",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "moon-river-up",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "moon-river-up",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "moon-river-up",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-close-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-close-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-close-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-close-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-collect-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-collect-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-collect-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-collect-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-end",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-end",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-end",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-end",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-objection",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-objection",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-objection",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-objection",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-paid",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-paid",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-paid",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-paid",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-quiet-empty",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "nina-quiet-empty",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "nina-quiet-empty",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "nina-quiet-empty",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "nina-sign",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-sign",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-sign",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-sign",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-started",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-started",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-started",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "nina-started",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "open-a-night",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-a-night",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-a-night",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-a-night",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "open-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "open-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "open-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "open-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "playing",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "playing",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "playing",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "playing",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "put-declined",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "put-declined",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "put-declined",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "put-declined",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "put-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "put-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "put-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "put-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "songs",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "songs",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "songs",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "songs",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "start",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "start",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "start",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "undone",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "undone",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "undone",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "undone",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "wrong-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "wrong-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "wrong-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  },
+  {
+   "state": "wrong-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T04"
+   ],
+   "causes": [
+    "display"
+   ],
+   "foldCauses": [
+    "display"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "crowded",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "crowded",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "crowded",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "crowded",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "home-empty",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "home-empty",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "home-empty",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "home-empty",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "home",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "home",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "How it works",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "how",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "L08",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "How it works",
+   "measured": "explainer section",
+   "state": "how",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "steps",
+   "name": "\"How it works\" section",
+   "fix": "Delete the section and make the first control obvious."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "How it works",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "how",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "L08",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "How it works",
+   "measured": "explainer section",
+   "state": "how",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "steps",
+   "name": "\"How it works\" section",
+   "fix": "Delete the section and make the first control obvious."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "How it works",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "how",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "L08",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "How it works",
+   "measured": "explainer section",
+   "state": "how",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "steps",
+   "name": "\"How it works\" section",
+   "fix": "Delete the section and make the first control obvious."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "How it works",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "how",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "L08",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "How it works",
+   "measured": "explainer section",
+   "state": "how",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "steps",
+   "name": "\"How it works\" section",
+   "fix": "Delete the section and make the first control obvious."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "in-line",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "in-line",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "in-line",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "in-line",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 256.3,
+   "el": "h1.paint",
+   "text": "Broken link",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "link-broken",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 256.3,
+   "el": "h1.paint",
+   "text": "Broken link",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "link-broken",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 310.2,
+   "el": "h1.paint",
+   "text": "Broken link",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "link-broken",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 310.2,
+   "el": "h1.paint",
+   "text": "Broken link",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "link-broken",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "money-back-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "money-back-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "money-back-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "money-back-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "moon-river-up",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "moon-river-up",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "moon-river-up",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "moon-river-up",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-close-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-close-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": -17,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-close-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": -17,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-close-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-collect-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-collect-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-collect-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-collect-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-end",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-end",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-end",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-end",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-objection",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-objection",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-objection",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-objection",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-paid",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-paid",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-paid",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-paid",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 153.5,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-sign",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 153.5,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-sign",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-sign",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-sign",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-started",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-started",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-started",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "nina-started",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Open a night",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "open-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Open a night",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "open-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Open a night",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "open-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Open a night",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "open-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "put-declined",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "put-declined",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "put-declined",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "put-declined",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "put-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "put-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "put-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "put-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "start",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "start",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "start",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "start",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "undone",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "undone",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "undone",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "undone",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "wrong-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 17.6,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "wrong-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "wrong-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  },
+  {
+   "id": "T04",
+   "y": 11,
+   "el": "h1.paint",
+   "text": "Any requests?",
+   "measured": "Texturina Variable over Special Gothic Variable",
+   "state": "wrong-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Serif headline over sans body",
+   "fix": "Use one family at two very different sizes, or two sans faces of clearly different width."
+  }
+ ],
+ "excused": [],
+ "excusesOverLimit": 0,
+ "waived": [
+  "M09"
+ ]
+}
