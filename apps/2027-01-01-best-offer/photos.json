@@ -6,7 +6,7 @@
   "alt": "A red archtop guitar, about 1918",
   "use": "Cut out and used on a poster",
   "widths": [
-   2400
+   2000
   ]
  },
  {
@@ -14,16 +14,6 @@
   "source": "cleveland",
   "id": 150985,
   "alt": "A carved wooden chair with a crossed back, Paris, about 1900",
-  "use": "Cut out and used on a poster",
-  "widths": [
-   2000
-  ]
- },
- {
-  "name": "boots",
-  "source": "met",
-  "id": 158457,
-  "alt": "A pair of dark green leather boots with red laces, 1795 to 1815",
   "use": "Cut out and used on a poster",
   "widths": [
    2000
@@ -40,40 +30,30 @@
   ]
  },
  {
-  "name": "lamp",
-  "source": "cleveland",
-  "id": 160037,
-  "alt": "A reading lamp with a shell of leaded glass, about 1900",
-  "use": "Cut out and used on a poster",
-  "widths": [
-   2000
-  ]
- },
- {
-  "name": "teapot",
-  "source": "cleveland",
-  "id": 447764,
-  "alt": "A white teapot painted with blue bamboo, 1914 to 1946",
-  "use": "Cut out and used on a poster",
-  "widths": [
-   2000
-  ]
- },
- {
-  "name": "lilies",
-  "source": "cleveland",
-  "id": 172962,
-  "alt": "A table lamp of green glass lilies, about 1902",
-  "use": "Cut out and used on a poster",
-  "widths": [
-   2000
-  ]
- },
- {
-  "name": "recliner",
+  "name": "boots",
   "source": "met",
-  "id": 229,
-  "alt": "A folding armchair in orange cloth, about 1880",
+  "id": 158359,
+  "alt": "A pair of rust-brown leather boots with black laces, 1790 to 1820",
+  "use": "Cut out and used on a poster",
+  "widths": [
+   2000
+  ]
+ },
+ {
+  "name": "horn",
+  "source": "met",
+  "id": 824266,
+  "alt": "A brass horn wound in a circle",
+  "use": "Cut out and used on a poster",
+  "widths": [
+   2000
+  ]
+ },
+ {
+  "name": "trumpet",
+  "source": "met",
+  "id": 503553,
+  "alt": "A brass valve trumpet",
   "use": "Cut out and used on a poster",
   "widths": [
    2000
