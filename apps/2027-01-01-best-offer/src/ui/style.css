@@ -173,7 +173,7 @@ main:focus { outline: none; }
   .strips { grid-template-columns: repeat(auto-fit, minmax(calc(var(--u) * 400), 1fr)); gap: calc(var(--u) * 5); flex: 1; }
   .strip { min-height: calc(var(--u) * 440); justify-content: flex-start; gap: calc(var(--u) * 18); padding: calc(var(--u) * 24) calc(var(--u) * 30); }
   .strip img { position: static; order: 3; flex: 1; min-height: 0; width: 72%; max-width: none; height: 0; margin-left: auto; object-position: right bottom; aspect-ratio: auto !important; }
-  .strip img.tall { position: absolute; width: auto; aspect-ratio: 859 / 2080 !important; bottom: auto; top: calc(var(--u) * 30); height: calc(var(--u) * 620); right: calc(var(--u) * 60); }
+  .strip img.tall { position: absolute; width: auto; bottom: auto; top: calc(var(--u) * 30); height: calc(var(--u) * 620); right: calc(var(--u) * 60); }
   .strip.has-photo img { order: 3; align-self: stretch; width: auto; height: 0; margin: calc(var(--u) * 6) calc(var(--u) * -30) calc(var(--u) * -24); object-position: center; }
 }
 @media (max-height: 700px) and (max-width: 899px) { .sheet dl > div { padding-block: calc(var(--u) * 5); } }
