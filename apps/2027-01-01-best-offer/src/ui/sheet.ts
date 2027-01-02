@@ -38,6 +38,11 @@ export class Sheet {
     this.tx = tx;
     this.el.append(this.title, this.rows, this.own, this.foot);
     tx.state.subscribe(() => this.draw());
+    this.el.addEventListener("close", () => {
+      const page = document.getElementById("app"), y = -parseFloat(document.documentElement.style.getPropertyValue("--held") || "0");
+      page?.classList.remove("is-held");
+      scrollTo(0, y);
+    });
     this.el.addEventListener("cancel", (e) => { e.preventDefault(); this.away(); });
     this.el.addEventListener("click", (e) => { if (e.target === this.el) this.away(); });
   }
@@ -49,6 +54,9 @@ export class Sheet {
     put(this.rows, ask.rows.map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, said(v)))));
     const f = ask.field;
     put(this.own, f ? el("label", {}, el("span", {}, f.label), el("input", { value: f.value, maxlength: f.max, autocomplete: "off", "data-content": true, "data-key": "field", oninput: (e) => { f.set((e.target as HTMLInputElement).value); this.call = null; } })) : null);
+    // The page behind stays where it was.
+    document.documentElement.style.setProperty("--held", `${-scrollY}px`);
+    document.getElementById("app")?.classList.add("is-held");
     this.el.showModal();
     this.title.focus();
     this.draw();

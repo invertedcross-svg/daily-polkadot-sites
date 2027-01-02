@@ -31,17 +31,17 @@ export class NewPage {
   private foot = el("div", { class: "foot" });
   private bars = el("ol", { class: "bars" });
   private swatches = el("div", { class: "swatches", role: "group", "aria-label": "Color" });
-  private intro = el("p", { class: "terms intro" });
+  private intro = el("p", { class: "intro" });
   private now = 0;
 
   constructor(ctx: Ctx) {
     this.ctx = ctx;
     this.name = el("textarea", { class: "name", rows: 2, maxlength: THING_MAX, placeholder: HINT, "aria-label": "What is it", "data-key": "name", "data-content": true, spellcheck: "false", oninput: () => { this.f.name = this.name.value.replace(/\n/g, " "); this.fit(); this.foots(); }, onkeydown: (e) => { if ((e as KeyboardEvent).key === "Enter") { e.preventDefault(); this.name.blur(); } } });
-    this.el.append(el("div", { class: "stage" }, this.name, this.window), this.bars, el("section", { class: "deal" }, this.swatches, this.foot, this.intro));
+    this.el.append(el("div", { class: "stage" }, this.name, this.window), this.intro, this.bars, el("section", { class: "deal" }, this.swatches, this.foot));
   }
   show(now: number, first: boolean): void {
     this.now = now;
-    this.intro.textContent = first ? "Sell one thing. Everyone makes one shut offer, and the best one gets it." : "";
+    this.intro.textContent = first ? "Everyone makes one hidden offer. The best one gets it." : "";
     this.fields();
     this.draw();
   }
@@ -62,13 +62,13 @@ export class NewPage {
     const select = (key: string, label: string, value: number, all: { v: number; t: string }[], on: (v: number) => void) => el("select", { "aria-label": label, "data-key": key, "data-content": true, onchange: (e) => { on(Number((e.target as HTMLSelectElement).value)); this.fields(); this.foots(); } }, all.map((o) => el("option", { value: o.v, selected: o.v === value }, o.t)));
     put(this.bars);
     this.bars.append(
-      text("floor", "From", "$150", 12, true),
-      text("hold", "Everyone puts in", "$400", 12, true),
+      text("floor", "Lowest offer", "$", 12, true),
+      text("hold", "Everyone puts in", "$", 12, true),
       pick("Opens", [select("day", "Day it opens", f.day, days(1, 6, this.now), (v) => { f.day = v; }), select("hour", "Hour it opens", f.hour, HOURS.map((h) => ({ v: h, t: clock(setDay(this.now, 1, h)) })), (v) => { f.hour = v; })]),
       pick("Collect by", [select("until", "Last day to collect", f.until, days(1, 5, startOf(this.now, f.day)).map((d) => ({ ...d })), (v) => { f.until = v; })]),
-      text("place", "Collect at", "12 Alder Street", PLACE_MAX),
-      text("by", "Seller", "Alder Street Finds", BY_MAX),
-      text("note", "Say more", "One scratch on the back", NOTE_MAX),
+      text("place", "Collect at", "Address", PLACE_MAX),
+      text("by", "Seller", "You or your shop", BY_MAX),
+      text("note", "Details", "Anything to know", NOTE_MAX),
     );
   }
   private draw(): void {
@@ -106,8 +106,8 @@ export class NewPage {
   /** What is still missing, in the order of the page. */
   private missing(): string {
     const t = this.terms();
-    if (!t.name) return "Say what it is";
-    if (!t.floor) return "Set the lowest price";
+    if (!t.name) return "Name it first";
+    if (!t.floor) return "Set the lowest offer";
     if (!t.hold || t.hold < t.floor) return "Set what everyone puts in";
     if (!t.place) return "Say where to collect it";
     if (!t.by) return "Say who sells it";
@@ -117,7 +117,7 @@ export class NewPage {
     const t = this.terms(), no = this.missing();
     put(this.foot, this.bad ? el("p", { role: "alert", class: "terms" }, this.bad) : null,
       go(no || "Put it up", "putup", no || this.busy ? null : () => this.up()),
-      el("p", { class: "terms" }, t.floor && t.hold && t.hold >= t.floor ? `Nobody can offer more than ${money(t.hold)}, so set it high. It’s ${formatCash(t.hold) === formatCash(t.floor) ? "the only price" : "what hides their number"}.` : "Everyone puts in the same sum, so it gives nothing away."));
+      t.floor && t.hold && t.hold >= t.floor ? el("p", { class: "terms" }, `Nobody can offer more than ${money(t.hold)}. Set it well above what you expect.`) : null);
   }
   private up(): void {
     const t = this.terms(), { w, sheet } = this.ctx;

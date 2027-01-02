@@ -69,7 +69,7 @@ export class LotPage {
     if (can.includes("callOff")) return { kids: [
       el("p", { class: "sign" }, "Opens ", said(signTime(l.opensAt, now))),
       go(this.copied ? "Link copied" : "Share it", "share", () => void share(this.ctx.linkTo(f.id), l.name).then((c) => { this.copied = c; this.draw(); })),
-      el("p", { class: "terms" }, offers.length ? `${count(offers.length, "offer")}, all shut. Nobody can read one early, not even you.` : "No offers yet. Send people the link."),
+      el("p", { class: "terms" }, offers.length ? "Nobody can read one early, not even you." : "No offers yet. Send people the link."),
       this.about(f),
       quiet("Call it off", "calloff", () => this.ask(callOffCall(f.id), "Call it off?", [["Offers", offers.length ? `${offers.length}, each gets ${money(l.hold)} back` : "None"], ["After that", "It can’t be undone"]], "Call it off")),
     ] };
@@ -87,14 +87,14 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     const same = mine && had?.amount === this.amount;
     const key = (sign: string, label: string, by: 1n | -1n) => el("button", { type: "button", class: "key", disabled: this.amount === (by > 0n ? l.hold : l.floor), "data-key": label, "aria-label": label, onclick: () => { this.amount = nudge(this.amount!, by, l); this.draw(); } }, sign);
     return [
-      el("p", { class: "bar" }, el("span", { class: "sum" }, "$", el("i", {})), el("b", {}, "What others see")),
+      mine ? null : el("p", { class: "bar" }, el("span", { class: "sum" }, "$", el("i", {})), el("b", {}, "What others see")),
       el("div", { class: "amount" }, el("label", { class: "put" }, el("span", { "data-slot": "sum" }), el("span", { class: "of" }, "of ", said(money(l.hold)))), key("\u2212", "Less", -1n), key("+", "More", 1n)),
-      go(!mine ? "Seal my offer" : same ? "Your offer is in" : "Change my offer", "seal", same ? null : () => this.seal(f, mine)),
+      same ? el("p", { class: "is-in" }, "Your offer is in") : go(mine ? "Change my offer" : "Seal my offer", "seal", () => this.seal(f, mine)),
       el("p", { class: "sign" }, "Opens ", said(signTime(l.opensAt, now))),
-      el("p", { class: "terms" }, `Everyone puts in ${money(l.hold)} and gets the rest back.`),
+      el("p", { class: "terms" }, mine ? "You can change it until then." : ["Everyone puts in ", said(money(l.hold)), ". What isn’t spent comes back."]),
       mine ? quiet("Take it back", "takeback", () => this.ask(takeBackCall(f.id), "Take your offer back?", [["Comes back to you", cash(l.hold)]], "Take it back")) : null,
       this.about(f),
-      this.ctx.skip ? el("p", { class: "sample" }, "Sample. ", quiet(`Skip to ${weekday(l.opensAt)}`, "skip", () => this.ctx.skip!(World.opensFor(l.opensAt)))) : null,
+      this.ctx.skip ? el("p", { class: "sample" }, "Not a real sale. ", quiet(`Skip to ${weekday(l.opensAt)}`, "skip", () => this.ctx.skip!(World.opensFor(l.opensAt)))) : null,
     ];
   }
   private about(f: Full): Kid {
@@ -112,18 +112,19 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     const { lot: l, offers } = f;
     if (!offers.length) return { kids: [el("p", { class: "sign" }, "Nobody made an offer"), this.again("Close it", () => this.ask(settleCall(f.id), "Close it?", [["Money", "None was in it"]], "Close it"))] };
     if (now < World.opensFor(l.opensAt)) return this.opening();
-    if (!seen) return { dark: true, kids: [el("p", { class: "sign" }, "Waiting for the clock"), el("p", { class: "terms" }, "The number that opens the offers hasn’t reached this phone."), go("Look again", "look", () => void this.ctx.w.look())] };
+    if (!seen) return { dark: true, kids: [el("p", { class: "big" }, "$", el("i", {})), el("p", { class: "line" }, "Almost open"), el("p", { class: "terms" }, "It’s taking longer than usual. They’ll open by themselves."), go("Look again", "look", () => void this.ctx.w.look())] };
     const b = seen[this.best(f, seen) - 1], stuck = seen.filter((s) => s.amount === null).length, unwritten = seen.some((s) => s.salt !== null && !offers[s.place - 1]!.open);
-    const me = this.ctx.w.state.get().me;
+    const me = this.ctx.w.state.get().me, mine = offers.some((o) => o.who === me), back = b?.who === me ? l.hold - b.amount! : l.hold;
+    const pay = mine && back > 0n ? `Get my ${money(back)} back` : "Pay everyone back";
     return { dark: true, kids: [
       this.big(b?.amount ?? 0n),
       el("p", { class: "line" }, this.who(b, me), b?.who === me ? " have the best offer" : " has the best offer"),
       unwritten || late ? [
-        el("p", { class: "terms" }, stuck ? `${count(stuck, "offer")} won’t open. At ${signTime(l.opensAt + WAIT, now)} the sale goes on without.` : "One tap sends everyone’s money where it goes."),
-        go("Pay it out", "payout", () => this.ask(unwritten ? this.ctx.w.settling(f, seen) : settleCall(f.id), "Pay it out?", [
+        el("p", { class: "terms" }, stuck ? `${count(stuck, "offer")} won’t open. At ${signTime(l.opensAt + WAIT, now)} the sale goes on without.` : b && me === l.seller ? `Their ${money(b.amount!)} waits until they have it.` : "One tap pays back everyone else too."),
+        go(pay, "payout", () => this.ask(unwritten ? this.ctx.w.settling(f, seen) : settleCall(f.id), `${pay}?`, [
           ...(b ? [[`${this.name}`, `${this.plainWho(b, me)}, ${cash(b.amount!)}`] as const, ["Comes back to them", cash(l.hold - b.amount!)] as const] : []),
           ["Everyone else", `${cash(l.hold)} back`], ...(stuck ? [["Won’t open", `${money(tenth(l))} less each, after the wait`] as const] : []),
-        ], "Pay it out")),
+        ], pay)),
       ] : el("p", { class: "terms" }, `${count(stuck, "offer")} won’t open. At ${signTime(l.opensAt + WAIT, now)} the sale goes on without.`),
     ] };
   }
@@ -140,13 +141,13 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     const owed = this.ctx.w.state.get().owed;
     const fetch = owed > 0n ? go(`Fetch ${money(owed)}`, "fetch", () => this.ask(withdrawCall(), "Fetch your money?", [["Comes to you", cash(owed)]], "Fetch it")) : null;
     if (l.state === "calledoff") return { kids: [el("p", { class: "sign" }, "Called off"), el("p", { class: "terms" }, mine ? `Your ${money(l.hold)} is back.` : "Every offer went back unopened."), rest, fetch, this.again()] };
-    if (l.state === "unsold") return { kids: [el("p", { class: "sign" }, "Nobody bought it"), el("p", { class: "terms" }, "Put it up again for less."), rest, fetch, this.again("Put it up again")] };
+    if (l.state === "unsold") return { kids: [el("p", { class: "sign" }, "Nobody bought it"), el("p", { class: "terms" }, "Try a lower price."), rest, fetch, this.again("Put it up again")] };
 
     const by = signTime(l.collectBy, now), place = this.poster?.place || this.poster?.by || "", answer = signTime(l.missedAt + ANSWER, now);
     const has = (who: Kid, verb: string) => el("p", { class: "line" }, who, verb);
     const kids: Kid[] = [this.big(l.price)];
-    const have = () => go("I have it", "gotit", () => this.ask(gotItCall(id), "Is it in your hands?", [["Goes to the seller", cash(l.price)], ["After that", "It can’t come back"]], "I have it"));
-    const never = () => quiet("I never got it", "never", () => this.ask(objectCall(id), "It was never handed over?", [["Comes back to you", cash(l.price)]], "I never got it"));
+    const have = () => go(l.state === "missed" ? "Yes, I have it" : "I have it", "gotit", () => this.ask(gotItCall(id), "Is it in your hands?", [["Goes to the seller", cash(l.price)], ["After that", "It can’t come back"]], "I have it"));
+    const never = () => go(`No, send my ${price} back`, "never", () => this.ask(objectCall(id), "It was never handed over?", [["Comes back to you", cash(l.price)]], "Send it back"));
     if (l.state === "done") {
       if (buyer) kids.push(has(l.paid === l.price ? "Yours now" : "Back with you", ""), el("p", { class: "terms" }, l.paid === l.price ? "The seller has the money." : l.paid ? `${money(l.price - l.paid)} came back. ${money(l.paid)} went to the seller.` : `${price} came back.`));
       else if (seller) kids.push(has(l.paid === l.price ? "Paid" : l.paid ? `${money(l.paid)} is yours` : "It went back", ""), el("p", { class: "terms" }, l.paid === l.price ? `${price} is with you.` : l.paid ? "They never came. It’s yours to sell again." : "They said it was never handed over."));
@@ -154,17 +155,18 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
       return { dark: true, kids: [...kids, rest, fetch, this.again(seller && l.paid !== l.price ? "Put it up again" : undefined)] };
     }
     if (buyer) {
-      kids.push(has("It’s yours", ""));
-      if (l.state === "missed") kids.push(el("p", { class: "terms" }, `The seller says you never came. Without a word from you by ${answer}, ${money(missCost(l))} is theirs.`));
-      else kids.push(el("p", { class: "terms" }, "Collect by ", by, place ? [" at ", said(place)] : null, l.hold > l.price ? `. ${money(l.hold - l.price)} is back with you.` : "."));
+      kids.push(has(l.state === "missed" ? "Did you get it?" : l.hold > l.price ? `It’s yours, and ${money(l.hold - l.price)} is back` : "It’s yours", ""));
+      if (l.state === "missed") kids.push(el("p", { class: "terms" }, `The seller says you never came. Answer by ${answer}, or ${money(missCost(l))} is theirs.`));
+      else kids.push(el("p", { class: "terms" }, "Collect by ", by, place ? [" at ", said(place)] : null, ". Tap when it’s in your hands: that pays the seller."));
       kids.push(have(), can.includes("object") ? never() : null);
     } else if (seller) {
-      kids.push(has(this.who(best, me), l.state === "missed" ? " never came" : now >= l.collectBy ? " hasn’t come" : " is coming for it"));
-      if (l.state === "missed") kids.push(el("p", { class: "terms" }, `If they don’t answer by ${answer}, ${money(missCost(l))} is yours.`));
-      else if (can.includes("noShow")) kids.push(el("p", { class: "terms" }, "They had until ", by, "."), go("Nobody came", "noshow", () => this.ask(noShowCall(id), "Nobody came?", [["They have two days", "to answer"], ["If they don’t", `${cash(missCost(l))} is yours`], ["The rest", "goes back to them"]], "Nobody came")));
-      else kids.push(el("p", { class: "terms" }, `By ${by}. Hand it over once they tap “I have it”.`));
+      kids.push(has(this.who(best, me), l.state === "missed" ? (can.includes("finish") ? " never answered" : " never came") : now >= l.collectBy ? " hasn’t come" : " is coming for it"));
+      if (l.state === "missed") kids.push(el("p", { class: "terms" }, can.includes("finish") ? `${money(missCost(l))} is yours, and the rest goes back.` : `If they don’t answer by ${answer}, ${money(missCost(l))} is yours.`));
+      else if (can.includes("noShow")) kids.push(el("p", { class: "terms" }, "They had until ", by, `. Say so, and ${money(missCost(l))} is yours if they don’t answer in two days.`), go("They never came", "noshow", () => this.ask(noShowCall(id), "They never came?", [["They have", "Two days to answer"], ["If they don’t, you get", cash(missCost(l))], ["They get", cash(l.price - missCost(l))]], "They never came")));
+      else kids.push(el("p", { class: "terms" }, `By ${by}. Before they leave, they tap “I have it” and you’re paid.`));
     } else kids.push(has(this.who(best, me), " has it"), mine ? el("p", { class: "terms" }, `Your ${money(l.hold)} is back.`) : null);
-    if (can.includes("finish")) kids.push(go("Finish it", "finish", () => this.ask(finishCall(id), "Finish it?", l.state === "missed" ? [["The seller", cash(missCost(l))], ["The buyer", cash(l.price - missCost(l))]] : [["The buyer", cash(l.price)]], "Finish it")));
+    const finish = l.state === "missed" && seller ? `Take my ${money(missCost(l))}` : buyer ? `Get my ${money(l.state === "missed" ? l.price - missCost(l) : l.price)} back` : "Send the money on";
+    if (can.includes("finish")) kids.push(go(finish, "finish", () => this.ask(finishCall(id), `${finish}?`, l.state === "missed" ? [["The seller", cash(missCost(l))], ["The buyer", cash(l.price - missCost(l))]] : [["The buyer", cash(l.price)]], finish)));
     return { dark: true, kids: [...kids, rest, fetch, !buyer && !seller ? this.again() : null] };
   }
 
@@ -176,7 +178,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
       let name = n;
       sheet.open({
         title: `${money(a)} for it?`,
-        rows: [[mine ? "Already in" : "Goes in now", cash(l.hold)], ["If yours is best", `${money(l.hold - a)} back`], ["If it isn’t", `${money(l.hold)} back`], ["If you win and never collect", `${money(tenth(l) < a ? tenth(l) : a)} gone`], ["Who can open it early", "Nobody"]],
+        rows: [[mine ? "Already in" : "Goes in now", cash(l.hold)], ["If yours is best", `${money(l.hold - a)} back`], ["If it isn’t", `${money(l.hold)} back`], ["If you never collect it", `${money(tenth(l) < a ? tenth(l) : a)} to the seller`], ["Who can open it early", "Nobody"]],
         field: { label: "Name on it", value: name, max: NAME_MAX, set: (v) => { name = v; } },
         yes: mine ? "Change my offer" : "Seal my offer",
         call: async () => { await w.setName(name); return w.seal(f, a, name); },

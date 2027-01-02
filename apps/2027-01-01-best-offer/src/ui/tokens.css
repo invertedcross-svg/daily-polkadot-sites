@@ -4,7 +4,7 @@
   --paper: #ffffff;
   --ink: #131410;
   --bar: #c6f11f;
-  --off: #6b6d63;
+  --off: #55574e;
   /* One poster unit: 1/390 of a phone, 1/1280 of a desktop. */
   --u: 1px;
   --m: calc(var(--u) * 15);

@@ -48,7 +48,7 @@ const words: Words = {
   failure: (f, sent) => `${f.code === "cash-short" ? `You have ${money(f.have)} and need ${money(f.need)}.` : failed[f.code] ?? "It was turned down."} ${sent === "unknown" ? "It may still go through." : still}`,
 };
 
-const title: Record<Act, string> = { offer: "Make an offer", takeBack: "Take it back", callOff: "Call it off", open: "Pay it out", settle: "Pay it out", gotIt: "I have it", noShow: "Nobody came", object: "I never got it", finish: "Finish it", payBack: "Pay the rest" };
+const title: Record<Act, string> = { offer: "Make an offer", takeBack: "Take it back", callOff: "Call it off", open: "Pay everyone back", settle: "Pay everyone back", gotIt: "I have it", noShow: "They never came", object: "I never got it", finish: "Finish it", payBack: "Pay the rest" };
 const write = "Write down amounts";
 /** The first thing to do comes first. */
 const ORDER: readonly Act[] = ["gotIt", "noShow", "object", "open", "settle", "finish", "payBack", "offer", "takeBack", "callOff"];
@@ -150,7 +150,7 @@ const next = (t: Thing) => { const l = t.full.lot; return l.state === "selling" 
 /** What needs something soonest comes first. */
 const everything = (k: Look) => [...k.selling, ...k.wanting].sort((a, b) => next(a) - next(b) || a.id - b.id);
 
-const test = " in test CASH";
+const test = " in test money";
 
 /** `world` is this phone's own, and nobody else's: it holds one thing at a time. */
 export function makeScript(world: World, ear: Ear, kv: Pick<KV, "get" | "set">): Script {
@@ -191,7 +191,7 @@ export function makeScript(world: World, ear: Ear, kv: Pick<KV, "get" | "set">):
 
   const act = async (c: Contract, me: string, t: Thing, a: Act): Promise<Reply> => {
     const { id, name, full: { lot: l, offers } } = t, hold = money(l.hold), price = sumOf(t), key = (k: string) => `${id} ${k}`;
-    /** "Red guitar: take it back? $400 in test CASH comes back." */
+    /** "Red guitar: take it back? $400 in test money comes back." */
     const sure = (label: string, then: string) => `${name}: ${/^I /.test(label) ? label : label[0]!.toLowerCase() + label.slice(1)}? ${then}`;
     const over = { tells: key("done"), then: [] };
     await front(id);

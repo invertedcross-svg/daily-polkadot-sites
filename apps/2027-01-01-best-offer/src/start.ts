@@ -56,7 +56,7 @@ async function groundOf(app: App, stage: Stage | null): Promise<Ground> {
   const { contract, tx } = openStage(sample, stage, 180), clock = new PretendClock(), kv = localStore(null);
   clock.works = stage !== "noclock";
   let n = 0;
-  const w = new World({ sample: true, reader: async () => contract, signer: async () => contract, kv, files: new SampleFiles(), clock, username: async () => "Ana", random: (k) => new Uint8Array(k).fill(++n) });
+  const w = new World({ sample: true, reader: async () => contract, signer: async () => contract, kv, files: new SampleFiles(), clock, username: async () => "Kim", random: (k) => new Uint8Array(k).fill(++n) });
   if (stage === "sealed" || stage === "soon" || stage === "open") { const { YOURS, GUITAR } = await import("./demo/sample.ts"); await kv.set(`offer:${GUITAR}`, { amount: YOURS.amount.toString(), salt: YOURS.salt, name: YOURS.name }); }
   setInterval(() => { contract.advance(1); }, 1000);
   return { w, tx, skip: (to) => { contract.advance(Math.max(0, to - contract.now())); void w.look(); } };
@@ -122,7 +122,7 @@ async function open(app: App, stage: Stage | null): Promise<void> {
       place.at === "lot" && seller && lots.poster ? el("button", { type: "button", class: "by", "data-key": "by", onclick: () => ctx.go({ at: "stall", who: seller }) }, said(lots.poster.by)) : null);
     if (place.at === "lot") {
       if (!full || full === "gone") document.documentElement.style.setProperty("--bar", COLORS.lime);
-      if (full === "gone") mount("gone", () => nothing("No such thing", "The link is cut short, or the test network was reset.", go("Sell something", "again", () => ctx.go({ at: "new" }))));
+      if (full === "gone") mount("gone", () => nothing("No such thing", "This link leads nowhere. Ask for it again.", go("Sell something", "again", () => ctx.go({ at: "new" }))));
       else if (!full) mount(v.trouble ? "trouble" : "wait", () => (v.trouble ? nothing("Can’t reach it", trouble(v.trouble), go("Try again", "retry", () => void enter(place))) : []));
       else {
         document.documentElement.style.setProperty("--bar", COLORS[lots.poster?.color ?? "lime"]);

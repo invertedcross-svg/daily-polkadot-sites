@@ -12,7 +12,7 @@ import { measure } from "./text.ts";
 
 const state = (l: Listed["lot"], now: number, me: string | null): string => {
   switch (l.state) {
-    case "selling": return now >= l.opensAt ? "Open now" : `Opens ${signTime(l.opensAt, now)}`;
+    case "selling": return now >= l.opensAt ? "Open now" : `Offers open ${signTime(l.opensAt, now)}`;
     case "sold": case "missed": return l.buyer === me ? `Yours for ${money(l.price)}` : `Sold for ${money(l.price)}`;
     case "done": return l.paid ? `Sold for ${money(l.price)}` : "Went back";
     case "unsold": return "Nobody bought it";
@@ -31,8 +31,9 @@ export class ListPage {
 
   draw(title: string, groups: readonly { name: string; list: readonly Listed[] }[], sell: boolean): void {
     const { me, now } = this.ctx.w.state.get();
-    put(this.el, el("h1", { class: "sign", "data-content": title !== "Yours" }, title),
-      groups.filter((g) => g.list.length).map((g) => [g.name ? el("h2", {}, g.name) : null, el("div", { class: "strips" }, g.list.map((x) => this.strip(x, now, me, g.list.length)))]),
+    const full = groups.filter((g) => g.list.length), one = full.length === 1 && full[0]!.name;
+    put(this.el, el("h1", { class: "sign", "data-content": !sell }, one || title),
+      full.map((g) => [g.name && !one ? el("h2", {}, g.name) : null, el("div", { class: "strips" }, g.list.map((x) => this.strip(x, now, me, g.list.length)))]),
       sell ? go("Sell something", "sell", () => this.ctx.go({ at: "new" })) : null);
     for (const g of groups) for (const x of g.list) void this.fetch(x.lot.poster);
   }

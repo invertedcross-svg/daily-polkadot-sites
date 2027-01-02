@@ -68,7 +68,7 @@ async function guitar(): Promise<void> {
   const ines = await phone("ines");
   day("Sunday, 6 pm", at(2027, 1, 3, 18, 1));
   await all(noor, tomas, kim, ines);
-  await noor.press("Pay it out");
+  await noor.press("Pay everyone back");
   await noor.press("Yes");
   await all(noor, tomas, kim, ines);
   await kim.say("hi");
@@ -90,12 +90,12 @@ async function armchair(): Promise<void> {
   c.advance(at(2027, 1, 2, 21, 1) - c.now());
   const jun = await phone("jun"), tomas = await phone("tomas"), ana = await phone("ana");
   await jun.press("Violet armchair");
-  await jun.press("Pay it out");
+  await jun.press("Pay everyone back");
   await jun.press("Yes");
   await all(jun, tomas, ana);
   await ana.say("lamp");
   await ana.press("My things");
-  await ana.press("Pay it out");
+  await ana.press("Pay everyone back");
   await ana.press("Yes");
   await all(jun);
   day("Sunday, 9:30 pm", at(2027, 1, 3, 21, 30));
@@ -105,7 +105,7 @@ async function armchair(): Promise<void> {
   await ana.press("I never got it");
   await ana.press("Yes");
   await jun.say("armchair");
-  await jun.press("Nobody came");
+  await jun.press("They never came");
   await jun.press("Yes");
   await all(jun, tomas, ana);
   day("Wednesday, 2 pm: no answer from Tomas", at(2027, 1, 6, 14));
@@ -127,7 +127,7 @@ async function auction(): Promise<void> {
   await school.press("Yes");
   day("Saturday, 7 am", at(2027, 1, 2, 7));
   await all(school, tomas);
-  await school.press("Pay it out");
+  await school.press("Pay everyone back");
   await school.press("Yes");
   await school.press("Pay the rest");
   await school.press("Yes");

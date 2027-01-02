@@ -58,7 +58,7 @@ test("an offer from a pasted link to the money in, with no page", async () => {
   for (const odd of ["a lot", "-5", "240.1234567"]) { await p.say(odd); assert.equal(p.last(), "Red guitar: type an amount, $150 to $400.", odd); }
   assert.equal(await p.purse(), 2000);
   await p.say("$240");
-  assert.equal(p.last(), "Offer $240 for Red guitar as You? $400 in test CASH goes in now. Win: $160 back. Lose: $400 back. Win and never collect: $40 gone.");
+  assert.equal(p.last(), "Offer $240 for Red guitar as You? $400 in test money goes in now. Win: $160 back. Lose: $400 back. Win and never collect: $40 gone.");
   assert.equal(await p.purse(), 2000);
   await p.press("No");
   await p.say("offer 240 for the guitar");
@@ -127,8 +127,8 @@ test("the second it opens everyone hears who has the best one; one tap pays, and
   assert.ok(ines.said.some((s) => s.text === "Red guitar. It’s open. Tomas has the best of 9: $310. Yours: $285."));
   assert.ok(noor.notes.includes("Best Offer: Red guitar. It’s open. Tomas has the best of 9: $310."));
   await ines.say("guitar");
-  await ines.press("Pay it out");
-  assert.equal(ines.last(), "Red guitar: pay it out? Tomas gets it for $310 in test CASH. Everyone else gets $400 back.");
+  await ines.press("Pay everyone back");
+  assert.equal(ines.last(), "Red guitar: pay everyone back? Tomas gets it for $310 in test money. Everyone else gets $400 back.");
   await ines.press("Yes");
   assert.equal(ines.last(), "Red guitar. Sold to Tomas for $310. $400 is back with you.");
   await tomas.look();
@@ -148,7 +148,7 @@ test("the second it opens everyone hears who has the best one; one tap pays, and
 test("nobody came: two days to answer, then a tenth of the sum is the seller’s", async () => {
   const c = at("noone"), jun = await phone(c, "jun"), tomas = await phone(c, "tomas");
   await jun.say(`#${ARMCHAIR}`);
-  await yes(jun, "Nobody came");
+  await yes(jun, "They never came");
   await tomas.look();
   assert.match(tomas.last(), /^Violet armchair\. The seller says you never came\. Answer by Wednesday, 1\u00a0pm, or lose \$20\.$/);
   assert.deepEqual(tomas.titles(), ["I have it", "I never got it"]);
@@ -156,7 +156,7 @@ test("nobody came: two days to answer, then a tenth of the sum is the seller’s
   await jun.look();
   const [a, b] = [await jun.purse(), await tomas.purse()];
   await jun.press("Finish it");
-  assert.match(jun.last(), /\$20 in test CASH is yours, \$120 goes back to/);
+  assert.match(jun.last(), /\$20 in test money is yours, \$120 goes back to/);
   await jun.press("Yes");
   assert.deepEqual([await jun.purse(), await tomas.purse()], [a + 20, b + 120]);
   await tomas.look();
@@ -169,11 +169,11 @@ test("a no-show on a small price never costs more than the price", async () => {
   offers(c, PEOPLE.ana, 1, 60, 3, "Ana");
   opened(c);
   const jun = await phone(c, "jun");
-  await yes(jun, "Pay it out");
+  await yes(jun, "Pay everyone back");
   until(c, COLLECT + 1);
   await jun.look();
-  await jun.press("Nobody came");
-  assert.match(jun.last(), /\$3 in test CASH is yours, \$0 goes back to Ana\.$/);
+  await jun.press("They never came");
+  assert.match(jun.last(), /\$3 in test money is yours, \$0 goes back to Ana\.$/);
 });
 
 test("it was never handed over, or nobody says a word: all of it goes back", async () => {
@@ -181,7 +181,7 @@ test("it was never handed over, or nobody says a word: all of it goes back", asy
     const c = lamp([["ana", 35]]), ana = await phone(c, "ana");
     opened(c);
     await ana.look();
-    await yes(ana, "Pay it out");
+    await yes(ana, "Pay everyone back");
     assert.equal(await ana.purse(), 1965);
     until(c, title === "Finish it" ? COLLECT + 2 * DAY : COLLECT);
     await ana.look();
@@ -204,7 +204,7 @@ test("an offer that won’t open costs its maker a tenth, and never anyone else"
   await jun.say("lamp");
   assert.deepEqual(jun.titles(), ["Write down amounts"]);
   await yes(jun, "Write down amounts");
-  await yes(jun, "Pay it out");
+  await yes(jun, "Pay everyone back");
   assert.match(jun.last(), /\$6 is yours too: 1 wouldn’t open\./);
   await leo.look();
   assert.match(leo.last(), /that costs \$6\. \$54 is back with you\.$/);
@@ -218,7 +218,7 @@ test("more offers than one call can pay: nobody is told their money is back befo
   const ana = await phone(c, "ana");
   opened(c);
   await ana.look();
-  await yes(ana, "Pay it out");
+  await yes(ana, "Pay everyone back");
   assert.match(ana.last(), /\$60 comes next\.$/);
   assert.equal(await ana.purse(), 1940);
   await yes(ana, "Pay the rest");
@@ -296,7 +296,7 @@ test("the chat’s words stay plain", async () => {
   const c = lamp([["ana", 35]]), ana = await phone(c, "ana"), jun = await phone(c, "jun");
   opened(c);
   for (const p of [ana, jun]) { await p.look(); await p.say("help"); await p.say("what now?"); }
-  await yes(ana, "Pay it out");
+  await yes(ana, "Pay everyone back");
   until(c, COLLECT);
   for (const p of [ana, jun]) await p.look();
   for (const { text, options } of [...ana.said, ...jun.said]) {

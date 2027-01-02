@@ -14,11 +14,12 @@ export const daysTo = (t: number, now: number): number => {
   return Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())) / 86_400_000);
 };
 
-/** "6 pm", "9:30 am". */
+/** "6 pm", "9:30 am", "noon". */
 export function clock(t: number): string {
   const d = date(t);
   const h = d.getHours();
   const m = d.getMinutes();
+  if (!m && h % 12 === 0) return h ? "noon" : "midnight";
   return `${h % 12 || 12}${m ? `:${String(m).padStart(2, "0")}` : ""}${NB}${h < 12 ? "am" : "pm"}`;
 }
 

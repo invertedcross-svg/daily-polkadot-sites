@@ -34,6 +34,8 @@ export const GUITAR_OFFERS: readonly { who: Name; name: string; dollars: number;
   { who: "sam", name: "Sam", dollars: 225, at: at(2027, 1, 2, 16, 15) },
 ];
 export const GUITAR = 1, TRUMPET = 2, ARMCHAIR = 3, CHAIR = 4, BIKE = 5;
+/** The armchair's offers, sealed like the guitar's, so their names come out too. */
+export const ARMCHAIR_OFFERS = (): readonly { amount: bigint; salt: Hex; name: string }[] => UPS[2]!.offers.map(([who, dollars]) => ({ amount: cash(dollars), salt: saltOf(who), name: who[0]!.toUpperCase() + who.slice(1) }));
 export const saltOf = (who: Name): Hex => keccak256(stringToHex(`salt ${who}`)).slice(0, 50) as Hex;
 
 type Thing = keyof typeof things;
@@ -68,7 +70,7 @@ export class SampleFiles implements Files {
 type C = FakeContract<World>;
 const to = (c: C, t: number): C => c.advance(t - c.now());
 const cash = (n: number) => BigInt(n) * UNIT;
-/** Offers on the other posters are never opened in the sample, so only their fingerprints are real. */
+/** Offers on posters that the sample never opens: only their fingerprints are real. */
 const dull = (who: Name, id: number): Hex => `0x${keccak256(stringToHex(`${who} ${id}`)).slice(2).repeat(5).slice(0, SHUT_BYTES * 2)}`;
 
 /** Everything that happened up to `until`, in order. */
@@ -77,7 +79,7 @@ function week(c: C, until: number): C {
   const acts: { at: number; run(): void }[] = [];
   for (const u of UPS) {
     acts.push({ at: u.listed, run: () => c.as(PEOPLE[u.seller]).run(listCall({ name: u.name, poster: digest(u), floor: cash(u.floor), hold: cash(u.hold), opensAt: u.opensAt, collectBy: u.collectBy })) });
-    for (const [who, dollars, t] of u.offers) acts.push({ at: t, run: () => c.as(PEOPLE[who]).run(offerCall(u.id, commitOf(u.id, PEOPLE[who], { amount: cash(dollars), salt: saltOf(who) }), dull(who, u.id), cash(u.hold), true)) });
+    u.offers.forEach(([who, dollars, t], i) => acts.push({ at: t, run: () => c.as(PEOPLE[who]).run(offerCall(u.id, commitOf(u.id, PEOPLE[who], { amount: cash(dollars), salt: saltOf(who) }), u.id === ARMCHAIR ? (sealed[9 + i] as Hex) : dull(who, u.id), cash(u.hold), true)) }));
   }
   GUITAR_OFFERS.forEach((o, i) => acts.push({ at: o.at, run: () => c.as(PEOPLE[o.who]).run(offerCall(GUITAR, commitOf(GUITAR, PEOPLE[o.who], { amount: cash(o.dollars), salt: saltOf(o.who) }), sealed[i] as Hex, cash(400), true)) }));
   for (const a of acts.sort((x, y) => x.at - y.at)) { if (a.at > until) break; to(c, a.at); a.run(); }
@@ -104,7 +106,7 @@ export const OPENS: Record<Stage, Opens> = {
   home: { at: "home" }, new: { at: "new" }, empty: { at: "home" }, gone: { at: "lot", id: 99 }, off: { at: "lot", id: CHAIR }, quiet: { at: "lot", id: 6 }, refused: guitar, short: guitar, noclock: guitar, done: guitar,
 };
 /** What the visitor offers in the stages after their tap. */
-export const YOURS = { amount: cash(240), salt: saltOf("you"), name: "You" } as const;
+export const YOURS = { amount: cash(255), salt: saltOf("you"), name: "You" } as const;
 const yours = (c: C) => c.as(PEOPLE.you).run(offerCall(GUITAR, commitOf(GUITAR, PEOPLE.you, YOURS), sealed[8] as Hex, cash(400), true));
 
 export const sample: Scenario<World, Stage> = {

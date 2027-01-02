@@ -10,7 +10,7 @@ test("days are named the way people say them", () => {
     ["Today", "Tomorrow", "Yesterday", "Sunday", "Thursday", "Jan 8", "Saturday", "Dec 25"]);
   assert.equal(plain(dayTime(at(2027, 1, 3, 18), now)), "Sunday, 6 pm");
   assert.equal(plain(inline(at(2027, 1, 2, 9, 30), now)), "tomorrow, 9:30 am");
-  assert.deepEqual([0, 12, 13].map((h) => plain(clock(at(2027, 1, 1, h)))), ["12 am", "12 pm", "1 pm"]);
+  assert.deepEqual([0, 12, 13].map((h) => plain(clock(at(2027, 1, 1, h)))), ["midnight", "noon", "1 pm"]);
 });
 
 test("a day picked keeps its hour, over the end of a month too", () => {
