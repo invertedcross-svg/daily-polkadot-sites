@@ -1,0 +1,736 @@
+[
+  {
+    "state": "home",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2991,
+    "overflow": 0,
+    "errors": [
+      "span.pile-label.sr-only \"Ulaanbaatar\": text is 90px wider than its box",
+      "span.pile-label.sr-only \"Beijing\": text is 50px wider than its box",
+      "span.sr-only \"right\": text is 31px wider than its box",
+      "span.sr-only \"Pens Down:\": text is 79px wider than its box",
+      "span.sr-only \"Priya:\": text is 39px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2453,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-handin",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2763,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-live",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 4455,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-marking",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3163,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"Question 1:\": text is 144px wider than its box",
+      "span.pile-label.sr-only \"Ulaanbaatar\": text is 90px wider than its box",
+      "span.pile-label.sr-only \"Beijing\": text is 50px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-marked",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2822,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"right\": text is 31px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-final",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2951,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-join",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2452,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2449,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "host-form",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1740,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join-number",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1740,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1334,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2954,
+    "overflow": 0,
+    "errors": [
+      "span.pile-label.sr-only \"Ulaanbaatar\": text is 90px wider than its box",
+      "span.pile-label.sr-only \"Beijing\": text is 50px wider than its box",
+      "span.sr-only \"right\": text is 31px wider than its box",
+      "span.sr-only \"Pens Down:\": text is 79px wider than its box",
+      "span.sr-only \"Priya:\": text is 39px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2462,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-handin",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2754,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-live",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 4452,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-marking",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3167,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"Question 1:\": text is 144px wider than its box",
+      "span.pile-label.sr-only \"Ulaanbaatar\": text is 90px wider than its box",
+      "span.pile-label.sr-only \"Beijing\": text is 50px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-marked",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2822,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"right\": text is 31px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-final",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2947,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-join",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2442,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2446,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "host-form",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1743,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join-number",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1732,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1330,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2881,
+    "overflow": 0,
+    "errors": [
+      "span.pile-label.sr-only \"Ulaanbaatar\": text is 91px wider than its box",
+      "span.pile-label.sr-only \"Beijing\": text is 53px wider than its box",
+      "span.sr-only \"right\": text is 33px wider than its box",
+      "span.sr-only \"Pens Down:\": text is 79px wider than its box",
+      "span.sr-only \"Priya:\": text is 39px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2505,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-handin",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2814,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-live",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 4515,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-marking",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3153,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"Question 1:\": text is 144px wider than its box",
+      "span.pile-label.sr-only \"Ulaanbaatar\": text is 91px wider than its box",
+      "span.pile-label.sr-only \"Beijing\": text is 53px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-marked",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2813,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"right\": text is 33px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-final",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2997,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-join",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2442,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2513,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "host-form",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1740,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join-number",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1733,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1333,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2881,
+    "overflow": 0,
+    "errors": [
+      "span.pile-label.sr-only \"Ulaanbaatar\": text is 91px wider than its box",
+      "span.pile-label.sr-only \"Beijing\": text is 53px wider than its box",
+      "span.sr-only \"right\": text is 33px wider than its box",
+      "span.sr-only \"Pens Down:\": text is 79px wider than its box",
+      "span.sr-only \"Priya:\": text is 39px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2511,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-handin",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2819,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-live",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 4506,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-marking",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3156,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"Question 1:\": text is 144px wider than its box",
+      "span.pile-label.sr-only \"Ulaanbaatar\": text is 91px wider than its box",
+      "span.pile-label.sr-only \"Beijing\": text is 53px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-marked",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2823,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"right\": text is 33px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-final",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2998,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-join",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2442,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2503,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "host-form",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1737,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join-number",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1730,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1339,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "span.pile-label.sr-only \"Ulaanbaatar\": text is 90px wider than its box",
+      "span.pile-label.sr-only \"Beijing\": text is 49px wider than its box",
+      "span.sr-only \"right\": text is 31px wider than its box",
+      "span.sr-only \"Pens Down:\": text is 79px wider than its box",
+      "span.sr-only \"Priya:\": text is 39px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-handin",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-live",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-marking",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"Question 1:\": text is 144px wider than its box",
+      "span.pile-label.sr-only \"Ulaanbaatar\": text is 90px wider than its box",
+      "span.pile-label.sr-only \"Beijing\": text is 49px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-marked",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "span.sr-only \"right\": text is 31px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-final",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-join",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "host-form",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "join-number",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: nav.top-nav (279 to 438 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: nav.top-nav (279 to 438 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-handin",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: nav.top-nav (279 to 438 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-live",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: nav.top-nav (279 to 438 of 390px)",
+      "past the edge: h2 (237 to 432 of 390px)",
+      "past the edge: p (237 to 432 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-marking",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: nav.top-nav (279 to 438 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-marked",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: nav.top-nav (279 to 438 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-final",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: nav.top-nav (279 to 438 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-join",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: nav.top-nav (279 to 438 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: nav.top-nav (279 to 438 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "host-form",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: nav.top-nav (279 to 438 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "join-number",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: nav.top-nav (279 to 438 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: nav.top-nav (279 to 438 of 390px)"
+    ],
+    "violations": []
+  }
+]

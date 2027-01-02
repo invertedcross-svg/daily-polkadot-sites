@@ -1,0 +1,714 @@
+{
+ "blocked": true,
+ "counts": {
+  "block": 26,
+  "count": 12,
+  "note": 1
+ },
+ "home": "home",
+ "sizes": [
+  13,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  24,
+  26,
+  28,
+  30,
+  34,
+  37,
+  42,
+  46,
+  71,
+  72,
+  75,
+  103,
+  118
+ ],
+ "families": [
+  "Archivo Black",
+  "Archivo"
+ ],
+ "loaded": [
+  "Archivo Black|400|normal",
+  "Archivo|400|normal",
+  "Archivo|500|normal",
+  "Archivo|600|normal"
+ ],
+ "excuses": [],
+ "skipped": [
+  "stray-family and stray-size: no direction.json."
+ ],
+ "findings": [
+  {
+   "rule": "straight-quotes",
+   "state": "broken-link desktop",
+   "where": "broken-link desktop p",
+   "selector": "p",
+   "text": "The number after quiz= is missing or has extra characters, so the night can't open. Links often break when they're copied across two lines.",
+   "measured": "can't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "broken-link desktop",
+    "broken-link"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-final desktop",
+   "where": "demo-final desktop p.demo-who",
+   "selector": "p.demo-who",
+   "text": "Sample night on Tom's phone. Nothing is saved.",
+   "measured": "Tom's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-final desktop",
+    "demo-final"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-final desktop",
+   "where": "demo-final desktop p",
+   "selector": "p",
+   "text": "Pens Down runs on Paseo, Polkadot's test network: the pot is test money.",
+   "measured": "Polkadot's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-final desktop",
+    "demo-final",
+    "demo-handin desktop",
+    "demo-handin",
+    "demo-join desktop",
+    "demo-join",
+    "demo-live desktop",
+    "demo-live",
+    "demo-marked desktop",
+    "demo-marked",
+    "demo-marking desktop",
+    "demo-marking",
+    "demo-sheet desktop",
+    "demo-sheet",
+    "demo-start desktop",
+    "demo-start"
+   ],
+   "hits": 16,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-handin desktop",
+   "where": "demo-handin desktop p.demo-who",
+   "selector": "p.demo-who",
+   "text": "Sample night on Priya's phone. Nothing is saved.",
+   "measured": "Priya's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-handin desktop",
+    "demo-handin",
+    "demo-marked desktop",
+    "demo-marked",
+    "demo-sheet desktop",
+    "demo-sheet"
+   ],
+   "hits": 6,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-handin desktop",
+   "where": "demo-handin desktop dd",
+   "selector": "dd",
+   "text": "Nothing. The Polkadot app's allowance covers the network fee.",
+   "measured": "app's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-handin desktop",
+    "demo-handin"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-join desktop",
+   "where": "demo-join desktop p.demo-who",
+   "selector": "p.demo-who",
+   "text": "Sample night on Ben's phone. Nothing is saved.",
+   "measured": "Ben's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-join desktop",
+    "demo-join"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-join desktop",
+   "where": "demo-join desktop h2",
+   "selector": "h2",
+   "text": "Join tonight's quiz",
+   "measured": "tonight's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-join desktop",
+    "demo-join"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-join desktop",
+   "where": "demo-join desktop p",
+   "selector": "p",
+   "text": "5 teams are in. One phone per table: you'll write your answers here, and only you and the host can read them.",
+   "measured": "you'll",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-join desktop",
+    "demo-join"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-join desktop",
+   "where": "demo-join desktop p.join-price",
+   "selector": "p.join-price",
+   "text": "$8 entry for 4 players, into tonight's pot",
+   "measured": "tonight's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-join desktop",
+    "demo-join"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-live desktop",
+   "where": "demo-live desktop p.demo-who",
+   "selector": "p.demo-who",
+   "text": "Sample night on Dev's phone. Nothing is saved.",
+   "measured": "Dev's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-live desktop",
+    "demo-live",
+    "demo-marking desktop",
+    "demo-marking",
+    "demo-start desktop",
+    "demo-start"
+   ],
+   "hits": 6,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-live desktop",
+   "where": "demo-live desktop li",
+   "selector": "li",
+   "text": "The Mitochondria's phone left the sheet for 40 s.",
+   "measured": "Mitochondria's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-live desktop",
+    "demo-live"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-start desktop",
+   "where": "demo-start desktop h2",
+   "selector": "h2",
+   "text": "Put this number on the pub's screen",
+   "measured": "pub's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-start desktop",
+    "demo-start"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop figcaption",
+   "selector": "figcaption",
+   "text": "Dev's phone meanwhile: who's in, who's still writing.",
+   "measured": "Dev's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop h2",
+   "selector": "h2",
+   "text": "Every table has its score before you've read the next question.",
+   "measured": "you've",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p",
+   "selector": "p",
+   "text": "Send a round's marks and every phone shows its own ticks and its place, while the table reorders on every screen at once.",
+   "measured": "round's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop h2",
+   "selector": "h2",
+   "text": "Answer from your team's room in Chats.",
+   "measured": "team's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p",
+   "selector": "p",
+   "text": "Each team gets its own room for the night in the Polkadot app. It says when a round opens and takes answers the way you'd text them. Nobody at the next table sees it.",
+   "measured": "you'd",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p",
+   "selector": "p",
+   "text": "Name it, set the rounds, the entry and the split. Put the quiz number on the pub's screen.",
+   "measured": "pub's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p",
+   "selector": "p",
+   "text": "Open it, read your questions, say pens down. Every phone's sheet locks together.",
+   "measured": "phone's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop h3",
+   "selector": "h3",
+   "text": "What it can't do",
+   "measured": "can't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p",
+   "selector": "p",
+   "text": "It can't stop someone Googling on a second phone, any more than paper can. It tells you when a team's sheet was left for another app while a round was open, and you decide what to make of it. Each team needs one phone with the Polkadot app to play on its phone; everyone else plays on paper. On Paseo the pot is test money.",
+   "measured": "can't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop a.btn.ghost",
+   "selector": "a.btn.ghost",
+   "text": "See a team's phone",
+   "measured": "team's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p",
+   "selector": "p",
+   "text": "Pens Down is a daily site built for the Polkadot app. It runs on Paseo, Polkadot's test network.",
+   "measured": "Polkadot's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "host-form desktop",
+   "where": "host-form desktop span",
+   "selector": "span",
+   "text": "You'll read the questions. Pens Down does the sheets, the marking and the pot.",
+   "measured": "You'll",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "host-form desktop",
+    "host-form"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "host-form desktop",
+   "where": "host-form desktop small",
+   "selector": "small",
+   "text": "If the night isn't finished by then, anyone can cancel it and every team takes its entry back.",
+   "measured": "isn't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "host-form desktop",
+    "host-form"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "join-number desktop",
+   "where": "join-number desktop span",
+   "selector": "span",
+   "text": "Type the number your host puts on the pub's screen.",
+   "measured": "pub's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "join-number desktop",
+    "join-number"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "crowded-scale",
+   "state": "demo-marking",
+   "where": "demo-marking",
+   "measured": "15/16, 16/17, 17/18, 18/19, 19/20, 22/24",
+   "limit": "steps of 1.1 or more",
+   "over": 6,
+   "states": [
+    "demo-marking",
+    "home",
+    "demo-final",
+    "demo-handin",
+    "demo-join",
+    "demo-marked",
+    "demo-sheet",
+    "demo-start",
+    "demo-live"
+   ],
+   "hits": 9,
+   "level": "count"
+  },
+  {
+   "rule": "too-many-sizes",
+   "state": "home",
+   "where": "home",
+   "measured": "14: 13 15 16 17 18 19 22 24 30 34 42 46 103 118",
+   "limit": "5",
+   "over": 2.8,
+   "states": [
+    "home",
+    "demo-marking",
+    "demo-marked",
+    "demo-final",
+    "demo-handin",
+    "demo-join",
+    "demo-live",
+    "demo-sheet",
+    "demo-start",
+    "host-form",
+    "join-number"
+   ],
+   "hits": 11,
+   "level": "count"
+  },
+  {
+   "rule": "centered-long",
+   "state": "home",
+   "where": "home p",
+   "selector": "p",
+   "text": "Teams hand in as often as they like until you call it. Each sheet is sealed on the phone, so only you and that team can read it.",
+   "measured": "3 lines",
+   "limit": "2",
+   "over": 1.5,
+   "states": [
+    "home"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "too-many-weights",
+   "state": "demo-final",
+   "where": "demo-final",
+   "measured": "400 500 600 700",
+   "limit": "3",
+   "over": 1.3333333333333333,
+   "states": [
+    "demo-final",
+    "home"
+   ],
+   "hits": 2,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "home",
+   "where": "home p",
+   "selector": "p",
+   "text": "Pens Down is a daily site built for the Polkadot app. It runs on Paseo, Polkadot's test network.",
+   "measured": "13 px",
+   "limit": "16",
+   "over": 1.2307692307692308,
+   "states": [
+    "home"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "host-form",
+   "where": "host-form small",
+   "selector": "small",
+   "text": "If the night isn't finished by then, anyone can cancel it and every team takes its entry back.",
+   "measured": "13 px",
+   "limit": "16",
+   "over": 1.2307692307692308,
+   "states": [
+    "host-form"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "tap-size",
+   "state": "demo-final",
+   "where": "demo-final a.demo-step",
+   "selector": "a.demo-step",
+   "text": "Before",
+   "measured": "13 px",
+   "limit": "14",
+   "over": 1.0769230769230769,
+   "states": [
+    "demo-final",
+    "demo-handin",
+    "demo-join",
+    "demo-live",
+    "demo-marked",
+    "demo-marking",
+    "demo-sheet",
+    "demo-start"
+   ],
+   "hits": 56,
+   "level": "count"
+  },
+  {
+   "rule": "measure",
+   "state": "home desktop",
+   "where": "home desktop p",
+   "selector": "p",
+   "text": "It can't stop someone Googling on a second phone, any more than paper can. It tells you when a team's sheet was left for another app while a round was open, and you decide what to make of it. Each team needs one phone with the Polkadot app to play on its phone; everyone else plays on paper. On Paseo the pot is test money.",
+   "measured": "about 86 characters a line",
+   "limit": "80 at most",
+   "over": 1.0754998837479657,
+   "states": [
+    "home desktop"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "demo-handin",
+   "where": "demo-handin p.aside",
+   "selector": "p.aside",
+   "text": "Answers stay on this phone until you hand in. Handing in seals them so only you and the host can read them, then the sheet locks at pens down.",
+   "measured": "15 px",
+   "limit": "16",
+   "over": 1.0666666666666667,
+   "states": [
+    "demo-handin",
+    "demo-sheet"
+   ],
+   "hits": 2,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "host-form",
+   "where": "host-form p.form-note",
+   "selector": "p.form-note",
+   "text": "You make the night in the Polkadot app, where you approve it. Here you can fill it in, or try the sample night.",
+   "measured": "15 px",
+   "limit": "16",
+   "over": 1.0666666666666667,
+   "states": [
+    "host-form"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "missing-weight",
+   "state": "demo-final desktop",
+   "where": "demo-final desktop span.won",
+   "selector": "Archivo 700",
+   "text": "Wins $30.80",
+   "measured": "Archivo 700",
+   "limit": "a loaded file",
+   "over": 1,
+   "states": [
+    "demo-final desktop",
+    "demo-final",
+    "home desktop",
+    "home"
+   ],
+   "hits": 8,
+   "level": "count"
+  },
+  {
+   "rule": "tabular",
+   "state": "home desktop",
+   "where": "home desktop span.amt",
+   "selector": "span.amt",
+   "text": "$30.80",
+   "measured": "3 rows, proportional",
+   "limit": "tabular-nums",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "count"
+  },
+  {
+   "rule": "loud-face",
+   "state": "demo-marking",
+   "where": "demo-marking",
+   "measured": "Archivo Black on 16 blocks in the first screen",
+   "limit": "3",
+   "over": 5.333333333333333,
+   "states": [
+    "demo-marking",
+    "demo-handin",
+    "demo-marked",
+    "demo-sheet",
+    "demo-final",
+    "demo-live",
+    "home",
+    "demo-start",
+    "demo-join",
+    "host-form"
+   ],
+   "hits": 10,
+   "level": "note"
+  }
+ ]
+}

@@ -1,0 +1,3505 @@
+{
+ "app": "2026-12-19-pens-down",
+ "skipped": [],
+ "blocked": true,
+ "reasons": [
+  "blocking tells: L18 Desktop is the phone column; R2 Retired look: dark poster",
+  "6 causes in the first phone viewport (limit 2)",
+  "10 causes on home phone dark (limit 4)"
+ ],
+ "gate": {
+  "fold": 3,
+  "screen": 5,
+  "source": 5,
+  "maxExcuses": 5
+ },
+ "score": {
+  "fold": 6,
+  "worst": 10,
+  "source": 2,
+  "ids": 17,
+  "blocking": [
+   "L18",
+   "R2"
+  ]
+ },
+ "screens": [
+  {
+   "state": "broken-link",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L18",
+    "S04",
+    "R2",
+    "W08",
+    "W21"
+   ],
+   "causes": [
+    "desktopColumn",
+    "display",
+    "ground",
+    "headline",
+    "explaining"
+   ],
+   "foldCauses": [
+    "desktopColumn",
+    "display",
+    "ground",
+    "headline",
+    "explaining"
+   ]
+  },
+  {
+   "state": "broken-link",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L18",
+    "S04",
+    "R2",
+    "W08",
+    "W21"
+   ],
+   "causes": [
+    "desktopColumn",
+    "display",
+    "ground",
+    "headline",
+    "explaining"
+   ],
+   "foldCauses": [
+    "desktopColumn",
+    "display",
+    "ground",
+    "headline",
+    "explaining"
+   ]
+  },
+  {
+   "state": "broken-link",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "W08",
+    "W21"
+   ],
+   "causes": [
+    "ground",
+    "headline",
+    "explaining"
+   ],
+   "foldCauses": [
+    "ground",
+    "headline",
+    "explaining"
+   ]
+  },
+  {
+   "state": "broken-link",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "W08",
+    "W21"
+   ],
+   "causes": [
+    "ground",
+    "headline",
+    "explaining"
+   ],
+   "foldCauses": [
+    "ground",
+    "headline",
+    "explaining"
+   ]
+  },
+  {
+   "state": "demo-final",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "S15"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "metaStrings"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "metaStrings"
+   ]
+  },
+  {
+   "state": "demo-final",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "S15"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "metaStrings"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "metaStrings"
+   ]
+  },
+  {
+   "state": "demo-final",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "S15",
+    "M01"
+   ],
+   "causes": [
+    "ground",
+    "metaStrings",
+    "entrance"
+   ],
+   "foldCauses": [
+    "ground",
+    "metaStrings",
+    "entrance"
+   ]
+  },
+  {
+   "state": "demo-final",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "S15",
+    "M01"
+   ],
+   "causes": [
+    "ground",
+    "metaStrings",
+    "entrance"
+   ],
+   "foldCauses": [
+    "ground",
+    "metaStrings",
+    "entrance"
+   ]
+  },
+  {
+   "state": "demo-handin",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "W27"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "buildNotes"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "buildNotes"
+   ]
+  },
+  {
+   "state": "demo-handin",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "W27"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "buildNotes"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "buildNotes"
+   ]
+  },
+  {
+   "state": "demo-handin",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "W27"
+   ],
+   "causes": [
+    "ground",
+    "buildNotes"
+   ],
+   "foldCauses": [
+    "ground",
+    "buildNotes"
+   ]
+  },
+  {
+   "state": "demo-handin",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "W27"
+   ],
+   "causes": [
+    "ground",
+    "buildNotes"
+   ],
+   "foldCauses": [
+    "ground",
+    "buildNotes"
+   ]
+  },
+  {
+   "state": "demo-join",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "W23"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "contrast"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "contrast"
+   ]
+  },
+  {
+   "state": "demo-join",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "W23"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "contrast"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "contrast"
+   ]
+  },
+  {
+   "state": "demo-join",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "W23"
+   ],
+   "causes": [
+    "ground",
+    "contrast"
+   ],
+   "foldCauses": [
+    "ground",
+    "contrast"
+   ]
+  },
+  {
+   "state": "demo-join",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "W23"
+   ],
+   "causes": [
+    "ground",
+    "contrast"
+   ],
+   "foldCauses": [
+    "ground",
+    "contrast"
+   ]
+  },
+  {
+   "state": "demo-live",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2"
+   ],
+   "causes": [
+    "display",
+    "ground"
+   ],
+   "foldCauses": [
+    "display",
+    "ground"
+   ]
+  },
+  {
+   "state": "demo-live",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2"
+   ],
+   "causes": [
+    "display",
+    "ground"
+   ],
+   "foldCauses": [
+    "display",
+    "ground"
+   ]
+  },
+  {
+   "state": "demo-live",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "R2"
+   ],
+   "causes": [
+    "ground"
+   ],
+   "foldCauses": [
+    "ground"
+   ]
+  },
+  {
+   "state": "demo-live",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "R2"
+   ],
+   "causes": [
+    "ground"
+   ],
+   "foldCauses": [
+    "ground"
+   ]
+  },
+  {
+   "state": "demo-marked",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "S15"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "metaStrings"
+   ],
+   "foldCauses": [
+    "display",
+    "ground"
+   ]
+  },
+  {
+   "state": "demo-marked",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "S15"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "metaStrings"
+   ],
+   "foldCauses": [
+    "display",
+    "ground"
+   ]
+  },
+  {
+   "state": "demo-marked",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "S15",
+    "M01"
+   ],
+   "causes": [
+    "ground",
+    "metaStrings",
+    "entrance"
+   ],
+   "foldCauses": [
+    "ground",
+    "entrance"
+   ]
+  },
+  {
+   "state": "demo-marked",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "S15",
+    "M01"
+   ],
+   "causes": [
+    "ground",
+    "metaStrings",
+    "entrance"
+   ],
+   "foldCauses": [
+    "ground",
+    "entrance"
+   ]
+  },
+  {
+   "state": "demo-marking",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "W23"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "contrast"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "contrast"
+   ]
+  },
+  {
+   "state": "demo-marking",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "W23"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "contrast"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "contrast"
+   ]
+  },
+  {
+   "state": "demo-marking",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "W23",
+    "M01"
+   ],
+   "causes": [
+    "ground",
+    "contrast",
+    "entrance"
+   ],
+   "foldCauses": [
+    "ground",
+    "contrast",
+    "entrance"
+   ]
+  },
+  {
+   "state": "demo-marking",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "W23",
+    "M01"
+   ],
+   "causes": [
+    "ground",
+    "contrast",
+    "entrance"
+   ],
+   "foldCauses": [
+    "ground",
+    "contrast",
+    "entrance"
+   ]
+  },
+  {
+   "state": "demo-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "W27"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "buildNotes"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "buildNotes"
+   ]
+  },
+  {
+   "state": "demo-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "W27"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "buildNotes"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "buildNotes"
+   ]
+  },
+  {
+   "state": "demo-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "W27",
+    "M01"
+   ],
+   "causes": [
+    "ground",
+    "buildNotes",
+    "entrance"
+   ],
+   "foldCauses": [
+    "ground",
+    "buildNotes",
+    "entrance"
+   ]
+  },
+  {
+   "state": "demo-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "W27",
+    "M01"
+   ],
+   "causes": [
+    "ground",
+    "buildNotes",
+    "entrance"
+   ],
+   "foldCauses": [
+    "ground",
+    "buildNotes",
+    "entrance"
+   ]
+  },
+  {
+   "state": "demo-start",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "S08"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "costume"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "costume"
+   ]
+  },
+  {
+   "state": "demo-start",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "S08"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "costume"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "costume"
+   ]
+  },
+  {
+   "state": "demo-start",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "S08"
+   ],
+   "causes": [
+    "ground",
+    "costume"
+   ],
+   "foldCauses": [
+    "ground",
+    "costume"
+   ]
+  },
+  {
+   "state": "demo-start",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "S08"
+   ],
+   "causes": [
+    "ground",
+    "costume"
+   ],
+   "foldCauses": [
+    "ground",
+    "costume"
+   ]
+  },
+  {
+   "state": "home",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "ids": [
+    "S04",
+    "R2",
+    "L11",
+    "I05",
+    "W08",
+    "W21",
+    "S15"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "boxes",
+    "photoScrim",
+    "headline",
+    "explaining",
+    "metaStrings"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "photoScrim",
+    "headline"
+   ]
+  },
+  {
+   "state": "home",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "ids": [
+    "S04",
+    "R2",
+    "L11",
+    "I05",
+    "W08",
+    "W21",
+    "S15"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "boxes",
+    "photoScrim",
+    "headline",
+    "explaining",
+    "metaStrings"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "photoScrim",
+    "headline"
+   ]
+  },
+  {
+   "state": "home",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "ids": [
+    "S04",
+    "R2",
+    "L03",
+    "S36",
+    "L11",
+    "L14",
+    "I05",
+    "W08",
+    "W21",
+    "S15",
+    "M01"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "cover",
+    "boxes",
+    "template",
+    "photoScrim",
+    "headline",
+    "explaining",
+    "metaStrings",
+    "entrance"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "cover",
+    "photoScrim",
+    "headline",
+    "entrance"
+   ]
+  },
+  {
+   "state": "home",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "ids": [
+    "S04",
+    "R2",
+    "L03",
+    "S36",
+    "L11",
+    "L14",
+    "I05",
+    "W08",
+    "W21",
+    "S15",
+    "M01"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "cover",
+    "boxes",
+    "template",
+    "photoScrim",
+    "headline",
+    "explaining",
+    "metaStrings",
+    "entrance"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "cover",
+    "photoScrim",
+    "headline",
+    "entrance"
+   ]
+  },
+  {
+   "state": "host-form",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2"
+   ],
+   "causes": [
+    "display",
+    "ground"
+   ],
+   "foldCauses": [
+    "display",
+    "ground"
+   ]
+  },
+  {
+   "state": "host-form",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2"
+   ],
+   "causes": [
+    "display",
+    "ground"
+   ],
+   "foldCauses": [
+    "display",
+    "ground"
+   ]
+  },
+  {
+   "state": "host-form",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "R2"
+   ],
+   "causes": [
+    "ground"
+   ],
+   "foldCauses": [
+    "ground"
+   ]
+  },
+  {
+   "state": "host-form",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "R2"
+   ],
+   "causes": [
+    "ground"
+   ],
+   "foldCauses": [
+    "ground"
+   ]
+  },
+  {
+   "state": "join-number",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "W21"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "explaining"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "explaining"
+   ]
+  },
+  {
+   "state": "join-number",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "S04",
+    "R2",
+    "W21"
+   ],
+   "causes": [
+    "display",
+    "ground",
+    "explaining"
+   ],
+   "foldCauses": [
+    "display",
+    "ground",
+    "explaining"
+   ]
+  },
+  {
+   "state": "join-number",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "W21"
+   ],
+   "causes": [
+    "ground",
+    "explaining"
+   ],
+   "foldCauses": [
+    "ground",
+    "explaining"
+   ]
+  },
+  {
+   "state": "join-number",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "R2",
+    "W21"
+   ],
+   "causes": [
+    "ground",
+    "explaining"
+   ],
+   "foldCauses": [
+    "ground",
+    "explaining"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "id": "L18",
+   "y": 0,
+   "el": "page",
+   "text": "broken-link",
+   "measured": "content spans 43% of 1280px",
+   "state": "broken-link",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "desktopColumn",
+   "name": "Desktop is the phone column",
+   "fix": "Compose the screen for the width: put the thing the screen is about (the grid, the day, the picture) beside its controls. A page meant as one reading column is excused in quality.json, lint.allow, with the reason."
+  },
+  {
+   "id": "S04",
+   "y": 414.5,
+   "el": "h1",
+   "text": "This quiz link is missing part of its number.",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fcfaf6",
+   "state": "broken-link",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "section.page.error-page",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fcfaf6)",
+   "state": "broken-link",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W08",
+   "y": 414.5,
+   "el": "h1",
+   "text": "This quiz link is missing part of its number.",
+   "measured": "heading ends in a period",
+   "state": "broken-link",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "headline",
+   "name": "Heading written as a sentence with a full stop",
+   "fix": "Use a noun phrase or the control's own label, with no period."
+  },
+  {
+   "id": "W21",
+   "y": 600,
+   "el": "p",
+   "text": "This quiz link is missing part of its number. / The number after quiz=",
+   "measured": "repeats quiz, link, miss, number",
+   "state": "broken-link",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "explaining",
+   "name": "First line restates the heading",
+   "fix": "Delete the line. Keep one only if it holds a new fact."
+  },
+  {
+   "id": "L18",
+   "y": 0,
+   "el": "page",
+   "text": "broken-link",
+   "measured": "content spans 43% of 1280px",
+   "state": "broken-link",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "desktopColumn",
+   "name": "Desktop is the phone column",
+   "fix": "Compose the screen for the width: put the thing the screen is about (the grid, the day, the picture) beside its controls. A page meant as one reading column is excused in quality.json, lint.allow, with the reason."
+  },
+  {
+   "id": "S04",
+   "y": 414.5,
+   "el": "h1",
+   "text": "This quiz link is missing part of its number.",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fefdfb",
+   "state": "broken-link",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "section.page.error-page",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fefdfb)",
+   "state": "broken-link",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W08",
+   "y": 414.5,
+   "el": "h1",
+   "text": "This quiz link is missing part of its number.",
+   "measured": "heading ends in a period",
+   "state": "broken-link",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "headline",
+   "name": "Heading written as a sentence with a full stop",
+   "fix": "Use a noun phrase or the control's own label, with no period."
+  },
+  {
+   "id": "W21",
+   "y": 600,
+   "el": "p",
+   "text": "This quiz link is missing part of its number. / The number after quiz=",
+   "measured": "repeats quiz, link, miss, number",
+   "state": "broken-link",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "explaining",
+   "name": "First line restates the heading",
+   "fix": "Delete the line. Keep one only if it holds a new fact."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "section.page.error-page",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 34.2px + photo header + one bright button (#fcfaf6)",
+   "state": "broken-link",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W08",
+   "y": 472.6,
+   "el": "h1",
+   "text": "This quiz link is missing part of its number.",
+   "measured": "heading ends in a period",
+   "state": "broken-link",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "headline",
+   "name": "Heading written as a sentence with a full stop",
+   "fix": "Use a noun phrase or the control's own label, with no period."
+  },
+  {
+   "id": "W21",
+   "y": 598.2,
+   "el": "p",
+   "text": "This quiz link is missing part of its number. / The number after quiz=",
+   "measured": "repeats quiz, link, miss, number",
+   "state": "broken-link",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "explaining",
+   "name": "First line restates the heading",
+   "fix": "Delete the line. Keep one only if it holds a new fact."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "section.page.error-page",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 34.2px + photo header + one bright button (#fefdfb)",
+   "state": "broken-link",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W08",
+   "y": 472.6,
+   "el": "h1",
+   "text": "This quiz link is missing part of its number.",
+   "measured": "heading ends in a period",
+   "state": "broken-link",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "headline",
+   "name": "Heading written as a sentence with a full stop",
+   "fix": "Use a noun phrase or the control's own label, with no period."
+  },
+  {
+   "id": "W21",
+   "y": 598.2,
+   "el": "p",
+   "text": "This quiz link is missing part of its number. / The number after quiz=",
+   "measured": "repeats quiz, link, miss, number",
+   "state": "broken-link",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "explaining",
+   "name": "First line restates the heading",
+   "fix": "Delete the line. Keep one only if it holds a new fact."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fcfaf6",
+   "state": "demo-final",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-final",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S15",
+   "y": 795.3,
+   "el": "span.sub",
+   "text": "You · 5 players",
+   "measured": "2 strings joined with middle dots",
+   "state": "demo-final",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "metaStrings",
+   "name": "Meta strings joined with middle dots or dashes",
+   "fix": "Put one fact on each line, or write one sentence."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fefdfb",
+   "state": "demo-final",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fefdfb)",
+   "state": "demo-final",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S15",
+   "y": 795.3,
+   "el": "span.sub",
+   "text": "You · 5 players",
+   "measured": "2 strings joined with middle dots",
+   "state": "demo-final",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "metaStrings",
+   "name": "Meta strings joined with middle dots or dashes",
+   "fix": "Put one fact on each line, or write one sentence."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-final",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S15",
+   "y": 640.1,
+   "el": "span.sub",
+   "text": "You · 5 players",
+   "measured": "2 strings joined with middle dots",
+   "state": "demo-final",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "metaStrings",
+   "name": "Meta strings joined with middle dots or dashes",
+   "fix": "Put one fact on each line, or write one sentence."
+  },
+  {
+   "id": "M01",
+   "y": 0,
+   "el": "header.night-head.night-scope",
+   "text": "page-in",
+   "measured": "4 elements enter with page-in",
+   "state": "demo-final",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "entrance",
+   "name": "Same fade-and-rise on many elements",
+   "fix": "Show content at once. Animate only the thing the person just changed."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fefdfb)",
+   "state": "demo-final",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S15",
+   "y": 640.1,
+   "el": "span.sub",
+   "text": "You · 5 players",
+   "measured": "2 strings joined with middle dots",
+   "state": "demo-final",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "metaStrings",
+   "name": "Meta strings joined with middle dots or dashes",
+   "fix": "Put one fact on each line, or write one sentence."
+  },
+  {
+   "id": "M01",
+   "y": 0,
+   "el": "header.night-head.night-scope",
+   "text": "page-in",
+   "measured": "4 elements enter with page-in",
+   "state": "demo-final",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "entrance",
+   "name": "Same fade-and-rise on many elements",
+   "fix": "Show content at once. Animate only the thing the person just changed."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fcfaf6",
+   "state": "demo-handin",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-handin",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W27",
+   "y": 514.6,
+   "el": "p.paper-note",
+   "text": "4 of 8 written, saved on this phone.",
+   "measured": "about the build, not the task",
+   "state": "demo-handin",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "buildNotes",
+   "name": "Build notes shown to users",
+   "fix": "Move it to the README. Keep at most one plain line on where private data stays."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fefdfb",
+   "state": "demo-handin",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fefdfb)",
+   "state": "demo-handin",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W27",
+   "y": 514.6,
+   "el": "p.paper-note",
+   "text": "4 of 8 written, saved on this phone.",
+   "measured": "about the build, not the task",
+   "state": "demo-handin",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "buildNotes",
+   "name": "Build notes shown to users",
+   "fix": "Move it to the README. Keep at most one plain line on where private data stays."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-handin",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W27",
+   "y": 389.3,
+   "el": "p.paper-note",
+   "text": "4 of 8 written, saved on this phone.",
+   "measured": "about the build, not the task",
+   "state": "demo-handin",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "buildNotes",
+   "name": "Build notes shown to users",
+   "fix": "Move it to the README. Keep at most one plain line on where private data stays."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fefdfb)",
+   "state": "demo-handin",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W27",
+   "y": 389.3,
+   "el": "p.paper-note",
+   "text": "4 of 8 written, saved on this phone.",
+   "measured": "about the build, not the task",
+   "state": "demo-handin",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "buildNotes",
+   "name": "Build notes shown to users",
+   "fix": "Move it to the README. Keep at most one plain line on where private data stays."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fcfaf6",
+   "state": "demo-join",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-join",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W23",
+   "y": 474.8,
+   "el": "p",
+   "text": "5 teams are in. One phone per table: you'll write your answers here, a",
+   "measured": "2 on this screen",
+   "state": "demo-join",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "contrast",
+   "name": "Colon-led explanation",
+   "fix": "Keep the second half."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fefdfb",
+   "state": "demo-join",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fefdfb)",
+   "state": "demo-join",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W23",
+   "y": 474.8,
+   "el": "p",
+   "text": "5 teams are in. One phone per table: you'll write your answers here, a",
+   "measured": "2 on this screen",
+   "state": "demo-join",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "contrast",
+   "name": "Colon-led explanation",
+   "fix": "Keep the second half."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-join",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W23",
+   "y": 372.4,
+   "el": "p",
+   "text": "5 teams are in. One phone per table: you'll write your answers here, a",
+   "measured": "2 on this screen",
+   "state": "demo-join",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "contrast",
+   "name": "Colon-led explanation",
+   "fix": "Keep the second half."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fefdfb)",
+   "state": "demo-join",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W23",
+   "y": 372.4,
+   "el": "p",
+   "text": "5 teams are in. One phone per table: you'll write your answers here, a",
+   "measured": "2 on this screen",
+   "state": "demo-join",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "contrast",
+   "name": "Colon-led explanation",
+   "fix": "Keep the second half."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fcfaf6",
+   "state": "demo-live",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-live",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fefdfb",
+   "state": "demo-live",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fefdfb)",
+   "state": "demo-live",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-live",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fefdfb)",
+   "state": "demo-live",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fcfaf6",
+   "state": "demo-marked",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-marked",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S15",
+   "y": 1319,
+   "el": "span.sub",
+   "text": "You · 4 players",
+   "measured": "2 strings joined with middle dots",
+   "state": "demo-marked",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": false,
+   "level": "count",
+   "cause": "metaStrings",
+   "name": "Meta strings joined with middle dots or dashes",
+   "fix": "Put one fact on each line, or write one sentence."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fefdfb",
+   "state": "demo-marked",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fefdfb)",
+   "state": "demo-marked",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S15",
+   "y": 1319,
+   "el": "span.sub",
+   "text": "You · 4 players",
+   "measured": "2 strings joined with middle dots",
+   "state": "demo-marked",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": false,
+   "level": "count",
+   "cause": "metaStrings",
+   "name": "Meta strings joined with middle dots or dashes",
+   "fix": "Put one fact on each line, or write one sentence."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-marked",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S15",
+   "y": 1119.3,
+   "el": "span.sub",
+   "text": "You · 4 players",
+   "measured": "2 strings joined with middle dots",
+   "state": "demo-marked",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": false,
+   "level": "count",
+   "cause": "metaStrings",
+   "name": "Meta strings joined with middle dots or dashes",
+   "fix": "Put one fact on each line, or write one sentence."
+  },
+  {
+   "id": "M01",
+   "y": 0,
+   "el": "header.night-head.night-scope",
+   "text": "page-in",
+   "measured": "4 elements enter with page-in",
+   "state": "demo-marked",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "entrance",
+   "name": "Same fade-and-rise on many elements",
+   "fix": "Show content at once. Animate only the thing the person just changed."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fefdfb)",
+   "state": "demo-marked",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S15",
+   "y": 1119.3,
+   "el": "span.sub",
+   "text": "You · 4 players",
+   "measured": "2 strings joined with middle dots",
+   "state": "demo-marked",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": false,
+   "level": "count",
+   "cause": "metaStrings",
+   "name": "Meta strings joined with middle dots or dashes",
+   "fix": "Put one fact on each line, or write one sentence."
+  },
+  {
+   "id": "M01",
+   "y": 0,
+   "el": "header.night-head.night-scope",
+   "text": "page-in",
+   "measured": "4 elements enter with page-in",
+   "state": "demo-marked",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "entrance",
+   "name": "Same fade-and-rise on many elements",
+   "fix": "Show content at once. Animate only the thing the person just changed."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fcfaf6",
+   "state": "demo-marking",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-marking",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W23",
+   "y": 447.4,
+   "el": "p",
+   "text": "Tap each right pile: every team in it gets the point. 0 so far.",
+   "measured": "2 on this screen",
+   "state": "demo-marking",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "contrast",
+   "name": "Colon-led explanation",
+   "fix": "Keep the second half."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fefdfb",
+   "state": "demo-marking",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fefdfb)",
+   "state": "demo-marking",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W23",
+   "y": 447.4,
+   "el": "p",
+   "text": "Tap each right pile: every team in it gets the point. 0 so far.",
+   "measured": "2 on this screen",
+   "state": "demo-marking",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "contrast",
+   "name": "Colon-led explanation",
+   "fix": "Keep the second half."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-marking",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W23",
+   "y": 332.3,
+   "el": "p",
+   "text": "Tap each right pile: every team in it gets the point. 0 so far.",
+   "measured": "2 on this screen",
+   "state": "demo-marking",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "contrast",
+   "name": "Colon-led explanation",
+   "fix": "Keep the second half."
+  },
+  {
+   "id": "M01",
+   "y": 0,
+   "el": "header.night-head.night-scope",
+   "text": "page-in",
+   "measured": "4 elements enter with page-in",
+   "state": "demo-marking",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "entrance",
+   "name": "Same fade-and-rise on many elements",
+   "fix": "Show content at once. Animate only the thing the person just changed."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fefdfb)",
+   "state": "demo-marking",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W23",
+   "y": 332.3,
+   "el": "p",
+   "text": "Tap each right pile: every team in it gets the point. 0 so far.",
+   "measured": "2 on this screen",
+   "state": "demo-marking",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "contrast",
+   "name": "Colon-led explanation",
+   "fix": "Keep the second half."
+  },
+  {
+   "id": "M01",
+   "y": 0,
+   "el": "header.night-head.night-scope",
+   "text": "page-in",
+   "measured": "4 elements enter with page-in",
+   "state": "demo-marking",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "entrance",
+   "name": "Same fade-and-rise on many elements",
+   "fix": "Show content at once. Animate only the thing the person just changed."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fcfaf6",
+   "state": "demo-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W27",
+   "y": 514.6,
+   "el": "p.paper-note",
+   "text": "4 of 8 written, saved on this phone.",
+   "measured": "about the build, not the task",
+   "state": "demo-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "buildNotes",
+   "name": "Build notes shown to users",
+   "fix": "Move it to the README. Keep at most one plain line on where private data stays."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fefdfb",
+   "state": "demo-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fefdfb)",
+   "state": "demo-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W27",
+   "y": 514.6,
+   "el": "p.paper-note",
+   "text": "4 of 8 written, saved on this phone.",
+   "measured": "about the build, not the task",
+   "state": "demo-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "buildNotes",
+   "name": "Build notes shown to users",
+   "fix": "Move it to the README. Keep at most one plain line on where private data stays."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W27",
+   "y": 389.3,
+   "el": "p.paper-note",
+   "text": "4 of 8 written, saved on this phone.",
+   "measured": "about the build, not the task",
+   "state": "demo-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "buildNotes",
+   "name": "Build notes shown to users",
+   "fix": "Move it to the README. Keep at most one plain line on where private data stays."
+  },
+  {
+   "id": "M01",
+   "y": 0,
+   "el": "header.night-head.night-scope",
+   "text": "page-in",
+   "measured": "4 elements enter with page-in",
+   "state": "demo-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "entrance",
+   "name": "Same fade-and-rise on many elements",
+   "fix": "Show content at once. Animate only the thing the person just changed."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fefdfb)",
+   "state": "demo-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W27",
+   "y": 389.3,
+   "el": "p.paper-note",
+   "text": "4 of 8 written, saved on this phone.",
+   "measured": "about the build, not the task",
+   "state": "demo-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "buildNotes",
+   "name": "Build notes shown to users",
+   "fix": "Move it to the README. Keep at most one plain line on where private data stays."
+  },
+  {
+   "id": "M01",
+   "y": 0,
+   "el": "header.night-head.night-scope",
+   "text": "page-in",
+   "measured": "4 elements enter with page-in",
+   "state": "demo-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "entrance",
+   "name": "Same fade-and-rise on many elements",
+   "fix": "Show content at once. Animate only the thing the person just changed."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fcfaf6",
+   "state": "demo-start",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-start",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S08",
+   "y": 419.9,
+   "el": "p.code-num",
+   "text": "1",
+   "measured": "rotated -2 degrees",
+   "state": "demo-start",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "costume",
+   "name": "Tilted stamp, tag or sticker",
+   "fix": "Set it straight and state the fact once in running text."
+  },
+  {
+   "id": "S04",
+   "y": 181.1,
+   "el": "h1.night-name",
+   "text": "The Wheatsheaf, Tuesday",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fefdfb",
+   "state": "demo-start",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fefdfb)",
+   "state": "demo-start",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S08",
+   "y": 419.9,
+   "el": "p.code-num",
+   "text": "1",
+   "measured": "rotated -2 degrees",
+   "state": "demo-start",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "costume",
+   "name": "Tilted stamp, tag or sticker",
+   "fix": "Set it straight and state the fact once in running text."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fcfaf6)",
+   "state": "demo-start",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S08",
+   "y": 405.3,
+   "el": "p.code-num",
+   "text": "1",
+   "measured": "rotated -2 degrees",
+   "state": "demo-start",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "costume",
+   "name": "Tilted stamp, tag or sticker",
+   "fix": "Set it straight and state the fact once in running text."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 28px + photo header + one bright button (#fefdfb)",
+   "state": "demo-start",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S08",
+   "y": 405.3,
+   "el": "p.code-num",
+   "text": "1",
+   "measured": "rotated -2 degrees",
+   "state": "demo-start",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "costume",
+   "name": "Tilted stamp, tag or sticker",
+   "fix": "Set it straight and state the fact once in running text."
+  },
+  {
+   "id": "S04",
+   "y": 425.7,
+   "el": "h1",
+   "text": "Mark a quiz round in a minute.",
+   "measured": "ground #0d0805, Archivo Black at 78.7px, button #fcfaf6",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "section.hero.night-scope",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 78.7px + photo header + one bright button (#fcfaf6)",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "L11",
+   "y": 3700.8,
+   "el": "li.msg.bot",
+   "text": "Pens Down:",
+   "measured": "card inside another card",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": false,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "I05",
+   "y": 0,
+   "el": "img table-round-1600.avif",
+   "text": "",
+   "measured": "1280 by 800px image under a gradient and large text",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "photoScrim",
+   "name": "Photo behind text with a scrim",
+   "fix": "Show the photo uncovered and set the text beside or below it."
+  },
+  {
+   "id": "W08",
+   "y": 425.7,
+   "el": "h1",
+   "text": "Mark a quiz round in a minute.",
+   "measured": "heading ends in a period",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "headline",
+   "name": "Heading written as a sentence with a full stop",
+   "fix": "Use a noun phrase or the control's own label, with no period."
+  },
+  {
+   "id": "W21",
+   "y": 3900.6,
+   "el": "p",
+   "text": "Answer from your team's room in Chats. / Each team gets its own room f",
+   "measured": "repeats answer, team, room",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": false,
+   "level": "count",
+   "cause": "explaining",
+   "name": "First line restates the heading",
+   "fix": "Delete the line. Keep one only if it holds a new fact."
+  },
+  {
+   "id": "S15",
+   "y": 2326.6,
+   "el": "span.sub",
+   "text": "You · 4 players",
+   "measured": "2 strings joined with middle dots",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": false,
+   "level": "count",
+   "cause": "metaStrings",
+   "name": "Meta strings joined with middle dots or dashes",
+   "fix": "Put one fact on each line, or write one sentence."
+  },
+  {
+   "id": "S04",
+   "y": 425.7,
+   "el": "h1",
+   "text": "Mark a quiz round in a minute.",
+   "measured": "ground #0d0805, Archivo Black at 78.7px, button #fefdfb",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "section.hero.night-scope",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 78.7px + photo header + one bright button (#fefdfb)",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "L11",
+   "y": 3700.8,
+   "el": "li.msg.bot",
+   "text": "Pens Down:",
+   "measured": "card inside another card",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": false,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "I05",
+   "y": 0,
+   "el": "img table-round-1600.avif",
+   "text": "",
+   "measured": "1280 by 800px image under a gradient and large text",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "photoScrim",
+   "name": "Photo behind text with a scrim",
+   "fix": "Show the photo uncovered and set the text beside or below it."
+  },
+  {
+   "id": "W08",
+   "y": 425.7,
+   "el": "h1",
+   "text": "Mark a quiz round in a minute.",
+   "measured": "heading ends in a period",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "headline",
+   "name": "Heading written as a sentence with a full stop",
+   "fix": "Use a noun phrase or the control's own label, with no period."
+  },
+  {
+   "id": "W21",
+   "y": 3900.6,
+   "el": "p",
+   "text": "Answer from your team's room in Chats. / Each team gets its own room f",
+   "measured": "repeats answer, team, room",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": false,
+   "level": "count",
+   "cause": "explaining",
+   "name": "First line restates the heading",
+   "fix": "Delete the line. Keep one only if it holds a new fact."
+  },
+  {
+   "id": "S15",
+   "y": 2326.6,
+   "el": "span.sub",
+   "text": "You · 4 players",
+   "measured": "2 strings joined with middle dots",
+   "state": "home",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": false,
+   "level": "count",
+   "cause": "metaStrings",
+   "name": "Meta strings joined with middle dots or dashes",
+   "fix": "Put one fact on each line, or write one sentence."
+  },
+  {
+   "id": "S04",
+   "y": 611.8,
+   "el": "h1",
+   "text": "Mark a quiz round in a minute.",
+   "measured": "ground #0d0805, Archivo Black at 46.4px, button #fcfaf6",
+   "state": "home",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "section.hero.night-scope",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 46.4px + photo header + one bright button (#fcfaf6)",
+   "state": "home",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "L03",
+   "y": 844,
+   "el": "page",
+   "text": "",
+   "measured": "7.4 screens tall at 390px",
+   "state": "home",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": false,
+   "level": "note",
+   "cause": "length",
+   "name": "Default page over 5 phone screens long",
+   "fix": "Keep the tool plus one screen. Move reference text behind a link."
+  },
+  {
+   "id": "S36",
+   "y": 0,
+   "el": "first viewport",
+   "text": "Ulaanbaatar Ulaanbaatar 4 | Beijing Beijing 1 | Host a quiz night | Tr",
+   "measured": "4 links or buttons, no field or tool",
+   "state": "home",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "cover",
+   "name": "First screen is a cover with nothing to operate",
+   "fix": "Put the product's main control on the first screen, already holding a sample to change."
+  },
+  {
+   "id": "L11",
+   "y": 4357.9,
+   "el": "li.msg.bot",
+   "text": "Pens Down:",
+   "measured": "card inside another card",
+   "state": "home",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": false,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L14",
+   "y": 5874.7,
+   "el": "a.btn.primary",
+   "text": "Host a quiz night",
+   "measured": "\"Host a quiz night\" is also the first button",
+   "state": "home",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": false,
+   "level": "count",
+   "cause": "template",
+   "name": "Closing call to action repeats the first button",
+   "fix": "End when the content ends."
+  },
+  {
+   "id": "I05",
+   "y": 0,
+   "el": "img table-round-640.avif",
+   "text": "",
+   "measured": "390 by 844px image under a gradient and large text",
+   "state": "home",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "photoScrim",
+   "name": "Photo behind text with a scrim",
+   "fix": "Show the photo uncovered and set the text beside or below it."
+  },
+  {
+   "id": "W08",
+   "y": 611.8,
+   "el": "h1",
+   "text": "Mark a quiz round in a minute.",
+   "measured": "heading ends in a period",
+   "state": "home",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "headline",
+   "name": "Heading written as a sentence with a full stop",
+   "fix": "Use a noun phrase or the control's own label, with no period."
+  },
+  {
+   "id": "W21",
+   "y": 4137.1,
+   "el": "p",
+   "text": "Answer from your team's room in Chats. / Each team gets its own room f",
+   "measured": "repeats answer, team, room",
+   "state": "home",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": false,
+   "level": "count",
+   "cause": "explaining",
+   "name": "First line restates the heading",
+   "fix": "Delete the line. Keep one only if it holds a new fact."
+  },
+  {
+   "id": "S15",
+   "y": 2798.5,
+   "el": "span.sub",
+   "text": "You · 4 players",
+   "measured": "2 strings joined with middle dots",
+   "state": "home",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": false,
+   "level": "count",
+   "cause": "metaStrings",
+   "name": "Meta strings joined with middle dots or dashes",
+   "fix": "Put one fact on each line, or write one sentence."
+  },
+  {
+   "id": "M01",
+   "y": 0,
+   "el": "section.hero.night-scope",
+   "text": "page-in",
+   "measured": "7 elements enter with page-in",
+   "state": "home",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "entrance",
+   "name": "Same fade-and-rise on many elements",
+   "fix": "Show content at once. Animate only the thing the person just changed."
+  },
+  {
+   "id": "S04",
+   "y": 611.8,
+   "el": "h1",
+   "text": "Mark a quiz round in a minute.",
+   "measured": "ground #0d0805, Archivo Black at 46.4px, button #fefdfb",
+   "state": "home",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "section.hero.night-scope",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 46.4px + photo header + one bright button (#fefdfb)",
+   "state": "home",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "L03",
+   "y": 844,
+   "el": "page",
+   "text": "",
+   "measured": "7.4 screens tall at 390px",
+   "state": "home",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": false,
+   "level": "note",
+   "cause": "length",
+   "name": "Default page over 5 phone screens long",
+   "fix": "Keep the tool plus one screen. Move reference text behind a link."
+  },
+  {
+   "id": "S36",
+   "y": 0,
+   "el": "first viewport",
+   "text": "Ulaanbaatar Ulaanbaatar 4 | Beijing Beijing 1 | Host a quiz night | Tr",
+   "measured": "4 links or buttons, no field or tool",
+   "state": "home",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "cover",
+   "name": "First screen is a cover with nothing to operate",
+   "fix": "Put the product's main control on the first screen, already holding a sample to change."
+  },
+  {
+   "id": "L11",
+   "y": 4357.9,
+   "el": "li.msg.bot",
+   "text": "Pens Down:",
+   "measured": "card inside another card",
+   "state": "home",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": false,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L14",
+   "y": 5874.7,
+   "el": "a.btn.primary",
+   "text": "Host a quiz night",
+   "measured": "\"Host a quiz night\" is also the first button",
+   "state": "home",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": false,
+   "level": "count",
+   "cause": "template",
+   "name": "Closing call to action repeats the first button",
+   "fix": "End when the content ends."
+  },
+  {
+   "id": "I05",
+   "y": 0,
+   "el": "img table-round-640.avif",
+   "text": "",
+   "measured": "390 by 844px image under a gradient and large text",
+   "state": "home",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "photoScrim",
+   "name": "Photo behind text with a scrim",
+   "fix": "Show the photo uncovered and set the text beside or below it."
+  },
+  {
+   "id": "W08",
+   "y": 611.8,
+   "el": "h1",
+   "text": "Mark a quiz round in a minute.",
+   "measured": "heading ends in a period",
+   "state": "home",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "headline",
+   "name": "Heading written as a sentence with a full stop",
+   "fix": "Use a noun phrase or the control's own label, with no period."
+  },
+  {
+   "id": "W21",
+   "y": 4137.1,
+   "el": "p",
+   "text": "Answer from your team's room in Chats. / Each team gets its own room f",
+   "measured": "repeats answer, team, room",
+   "state": "home",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": false,
+   "level": "count",
+   "cause": "explaining",
+   "name": "First line restates the heading",
+   "fix": "Delete the line. Keep one only if it holds a new fact."
+  },
+  {
+   "id": "S15",
+   "y": 2798.5,
+   "el": "span.sub",
+   "text": "You · 4 players",
+   "measured": "2 strings joined with middle dots",
+   "state": "home",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": false,
+   "level": "count",
+   "cause": "metaStrings",
+   "name": "Meta strings joined with middle dots or dashes",
+   "fix": "Put one fact on each line, or write one sentence."
+  },
+  {
+   "id": "M01",
+   "y": 0,
+   "el": "section.hero.night-scope",
+   "text": "page-in",
+   "measured": "7 elements enter with page-in",
+   "state": "home",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "entrance",
+   "name": "Same fade-and-rise on many elements",
+   "fix": "Show content at once. Animate only the thing the person just changed."
+  },
+  {
+   "id": "S04",
+   "y": 107,
+   "el": "h1.night-name",
+   "text": "Host a quiz night",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fcfaf6",
+   "state": "host-form",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fcfaf6)",
+   "state": "host-form",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S04",
+   "y": 107,
+   "el": "h1.night-name",
+   "text": "Host a quiz night",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fefdfb",
+   "state": "host-form",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fefdfb)",
+   "state": "host-form",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 34.2px + photo header + one bright button (#fcfaf6)",
+   "state": "host-form",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 34.2px + photo header + one bright button (#fefdfb)",
+   "state": "host-form",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "S04",
+   "y": 107,
+   "el": "h1.night-name",
+   "text": "Join a quiz",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fcfaf6",
+   "state": "join-number",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fcfaf6)",
+   "state": "join-number",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W21",
+   "y": 531.7,
+   "el": "p.empty",
+   "text": "Your quiz nights / Open Pens Down in the Polkadot app to see the night",
+   "measured": "repeats quiz, night",
+   "state": "join-number",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "explaining",
+   "name": "First line restates the heading",
+   "fix": "Delete the line. Keep one only if it holds a new fact."
+  },
+  {
+   "id": "S04",
+   "y": 107,
+   "el": "h1.night-name",
+   "text": "Join a quiz",
+   "measured": "ground #0d0805, Archivo Black at 53.8px, button #fefdfb",
+   "state": "join-number",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "display",
+   "name": "Near-black, giant heavy headline, one bright button",
+   "fix": "Let the working product fill the first screen and set the headline at a third of its size."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 53.8px + photo header + one bright button (#fefdfb)",
+   "state": "join-number",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W21",
+   "y": 531.7,
+   "el": "p.empty",
+   "text": "Your quiz nights / Open Pens Down in the Polkadot app to see the night",
+   "measured": "repeats quiz, night",
+   "state": "join-number",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "explaining",
+   "name": "First line restates the heading",
+   "fix": "Delete the line. Keep one only if it holds a new fact."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 34.2px + photo header + one bright button (#fcfaf6)",
+   "state": "join-number",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W21",
+   "y": 592.7,
+   "el": "p.empty",
+   "text": "Your quiz nights / Open Pens Down in the Polkadot app to see the night",
+   "measured": "repeats quiz, night",
+   "state": "join-number",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "explaining",
+   "name": "First line restates the heading",
+   "fix": "Delete the line. Keep one only if it holds a new fact."
+  },
+  {
+   "id": "R2",
+   "y": 0,
+   "el": "page ground",
+   "text": "",
+   "measured": "ground #0d0805 + Archivo Black at 34.2px + photo header + one bright button (#fefdfb)",
+   "state": "join-number",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "block",
+   "cause": "ground",
+   "name": "Retired look: dark poster",
+   "fix": "Put the working tool on the first screen, on a ground with a visible hue. Show any photo without a scrim, with the text beside or below it."
+  },
+  {
+   "id": "W21",
+   "y": 592.7,
+   "el": "p.empty",
+   "text": "Your quiz nights / Open Pens Down in the Polkadot app to see the night",
+   "measured": "repeats quiz, night",
+   "state": "join-number",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "explaining",
+   "name": "First line restates the heading",
+   "fix": "Delete the line. Keep one only if it holds a new fact."
+  },
+  {
+   "id": "M03",
+   "y": null,
+   "el": "src/style.css .pile-hit:not(.static):hover .strip:firs",
+   "text": "transform: translateY(-2px); transition: transform var(--dur-2) var(--",
+   "measured": "moves on hover, outside @media (hover: hover)",
+   "state": "source",
+   "size": "",
+   "scheme": "",
+   "fold": false,
+   "level": "count",
+   "cause": "hover",
+   "name": "Hover lift",
+   "fix": "Replace it with an :active pressed state."
+  },
+  {
+   "id": "W18",
+   "y": null,
+   "el": "src/app.ts:141",
+   "text": "Something went wrong while opening it. Reload to try again.",
+   "measured": "names no cause",
+   "state": "source",
+   "size": "",
+   "scheme": "",
+   "fold": false,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Vague or cute error",
+   "fix": "Say what failed and the fix, in one line."
+  }
+ ],
+ "excused": [],
+ "excusesOverLimit": 0,
+ "waived": []
+}

@@ -1,0 +1,631 @@
+{
+ "blocked": true,
+ "counts": {
+  "block": 18,
+  "count": 0,
+  "note": 7
+ },
+ "home": "home",
+ "screens": [
+  {
+   "screen": "broken-link",
+   "words": 59,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 2
+  },
+  {
+   "screen": "demo-final",
+   "words": 92,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1.6,
+   "longBlocks": 2
+  },
+  {
+   "screen": "demo-handin (dialog)",
+   "words": 53,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 3
+  },
+  {
+   "screen": "demo-join",
+   "words": 89,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1.2,
+   "longBlocks": 2
+  },
+  {
+   "screen": "demo-live",
+   "words": 102,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1.5,
+   "longBlocks": 2
+  },
+  {
+   "screen": "demo-marked",
+   "words": 105,
+   "dataWords": 0,
+   "first": null,
+   "pages": 2,
+   "longBlocks": 2
+  },
+  {
+   "screen": "demo-marking",
+   "words": 111,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1.5,
+   "longBlocks": 2
+  },
+  {
+   "screen": "demo-sheet",
+   "words": 91,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1.5,
+   "longBlocks": 2
+  },
+  {
+   "screen": "demo-start",
+   "words": 113,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1.6,
+   "longBlocks": 2
+  },
+  {
+   "screen": "home",
+   "words": 479,
+   "dataWords": 0,
+   "first": 25,
+   "pages": 7.4,
+   "longBlocks": 14
+  },
+  {
+   "screen": "host-form",
+   "words": 103,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1.3,
+   "longBlocks": 5
+  },
+  {
+   "screen": "join-number",
+   "words": 66,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  }
+ ],
+ "readingGrade": 3.4,
+ "interface": {
+  "ui": 1905,
+  "chain": 415,
+  "domain": 49,
+  "chat": 845
+ },
+ "docs": {
+  "README.md": 976,
+  "PRODUCT.md": 6592,
+  "DESIGN.md": 2677
+ },
+ "longestStrings": [
+  {
+   "text": "It can't stop someone Googling on a second phone, any more than paper can. It tells you when a team's sheet was left for another app while a round was open, and you decide what to make of it. Each team needs one phone with the Polkadot app to play on its phone; everyone else plays on paper. On Paseo the pot is test money.",
+   "words": 65,
+   "file": "src/screens/home.ts",
+   "line": 143,
+   "area": "ui"
+  },
+  {
+   "text": "Take their entry at the door in cash ({…} a head). This puts the same amount into the pot from your account, so the pot stays one pot. You tick their paper sheet by hand when you mark, and anything they win comes to you to hand over.",
+   "words": 47,
+   "file": "src/screens/night.ts",
+   "line": 721,
+   "area": "ui"
+  },
+  {
+   "text": "Each team gets its own room for the night in the Polkadot app. It says when a round opens and takes answers the way you'd text them. Nobody at the next table sees it.",
+   "words": 34,
+   "file": "src/screens/home.ts",
+   "line": 121,
+   "area": "ui"
+  },
+  {
+   "text": "Teams appear here as they join. A team without the Polkadot app can play on paper: take their cash, add them here, and their entry goes in the pot from your account.",
+   "words": 32,
+   "file": "src/screens/night.ts",
+   "line": 206,
+   "area": "ui"
+  },
+  {
+   "text": "Captains pay the entry from the Polkadot app at the door. The split is fixed before question one, and the winners collect from their own phones, ties shared to the cent.",
+   "words": 31,
+   "file": "src/screens/home.ts",
+   "line": 101,
+   "area": "ui"
+  },
+  {
+   "text": "The teams sealed their sheets to the key this quiz was made with, and this phone doesn't hold it. Open the quiz on the phone you made it on.",
+   "words": 29,
+   "file": "src/screens/night.ts",
+   "line": 366,
+   "area": "ui"
+  },
+  {
+   "text": "Answers stay on this phone until you hand in. Handing in seals them so only you and the host can read them, then the sheet locks at pens down.",
+   "words": 29,
+   "file": "src/screens/night.ts",
+   "line": 477,
+   "area": "ui"
+  },
+  {
+   "text": "Teams hand in as often as they like until you call it. Each sheet is sealed on the phone, so only you and that team can read it.",
+   "words": 28,
+   "file": "src/screens/home.ts",
+   "line": 67,
+   "area": "ui"
+  },
+  {
+   "text": "One approval in the Polkadot app allows the entry and joins. The entry goes into the pot, which the quiz pays to the winners by its fixed split.",
+   "words": 28,
+   "file": "src/screens/night.ts",
+   "line": 617,
+   "area": "ui"
+  },
+  {
+   "text": "One approval in the Polkadot app. The rounds, the entry and the split are fixed from now on, so every team knows the rules before it pays.",
+   "words": 27,
+   "file": "src/screens/create.ts",
+   "line": 100,
+   "area": "ui"
+  },
+  {
+   "text": "Teams open Pens Down in the Polkadot app and type the number, or open your link. Each captain pays the entry for their table in one approval.",
+   "words": 27,
+   "file": "src/screens/night.ts",
+   "line": 201,
+   "area": "ui"
+  },
+  {
+   "text": "Open Pens Down in the Polkadot app to see the nights you host or play in. Here you can open a quiz by its number, or",
+   "words": 26,
+   "file": "src/screens/mine.ts",
+   "line": 34,
+   "area": "ui"
+  },
+  {
+   "text": "{…} paid into the pot for {…} {…}. Round 1 opens when the host starts. Your quiz's room is in the Polkadot app's Chats too: you can answer there.",
+   "words": 25,
+   "file": "src/screens/night.ts",
+   "line": 415,
+   "area": "ui"
+  },
+  {
+   "text": "The number after quiz= is missing or has extra characters, so the night can't open. Links often break when they're copied across two lines.",
+   "words": 24,
+   "file": "src/app.ts",
+   "line": 175,
+   "area": "ui"
+  },
+  {
+   "text": "Send a round's marks and every phone shows its own ticks and its place, while the table reorders on every screen at once.",
+   "words": 23,
+   "file": "src/screens/home.ts",
+   "line": 85,
+   "area": "ui"
+  },
+  {
+   "text": "One captain per table pays the entry in one approval. Teams without the app play on paper: take their cash and add them.",
+   "words": 23,
+   "file": "src/screens/home.ts",
+   "line": 133,
+   "area": "ui"
+  },
+  {
+   "text": "Joining pays your entry from the app, so it can't happen in a browser. You can still look around the sample night.",
+   "words": 22,
+   "file": "src/screens/night.ts",
+   "line": 607,
+   "area": "ui"
+  },
+  {
+   "text": "Every team sees its score and its ticks as soon as this is on Paseo. Marks can't be changed after.",
+   "words": 20,
+   "file": "src/screens/night.ts",
+   "line": 402,
+   "area": "ui"
+  },
+  {
+   "text": "You make the night in the Polkadot app, where you approve it. Here you can fill it in, or",
+   "words": 19,
+   "file": "src/screens/create.ts",
+   "line": 66,
+   "area": "ui"
+  },
+  {
+   "text": "{…} {…} in. One phone per table: you'll write your answers here, and only you and the host can read them.",
+   "words": 19,
+   "file": "src/screens/night.ts",
+   "line": 593,
+   "area": "ui"
+  },
+  {
+   "text": "If the night isn't finished by then, anyone can cancel it and every team takes its entry back.",
+   "words": 18,
+   "file": "src/screens/create.ts",
+   "line": 71,
+   "area": "ui"
+  },
+  {
+   "text": "Name it, set the rounds, the entry and the split. Put the quiz number on the pub's screen.",
+   "words": 18,
+   "file": "src/screens/home.ts",
+   "line": 132,
+   "area": "ui"
+  },
+  {
+   "text": "Pens Down is a daily site built for the Polkadot app. It runs on Paseo, Polkadot's test network.",
+   "words": 18,
+   "file": "src/screens/home.ts",
+   "line": 155,
+   "area": "ui"
+  },
+  {
+   "text": "{…}. Each winning team collects from its own phone. A paper team's share comes to you to hand over.",
+   "words": 18,
+   "file": "src/screens/night.ts",
+   "line": 270,
+   "area": "ui"
+  },
+  {
+   "text": "Your sheet is sealed. The host is marking: your score lands here the moment the marks are sent.",
+   "words": 18,
+   "file": "src/screens/night.ts",
+   "line": 434,
+   "area": "ui"
+  }
+ ],
+ "excuses": [],
+ "skipped": [],
+ "findings": [
+  {
+   "rule": "product-words",
+   "where": "PRODUCT.md",
+   "measured": "6592 words",
+   "limit": 1200,
+   "over": 5.493333333333333,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "design-words",
+   "where": "DESIGN.md",
+   "measured": "2677 words",
+   "limit": 500,
+   "over": 5.354,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "home",
+   "where": "home",
+   "measured": "14 blocks",
+   "limit": 4,
+   "over": 3.5,
+   "list": [
+    "Teams hand in as often as they like until you call it. Each sheet is sealed on the phone, so only you and that team can read it.",
+    "Dev's phone meanwhile: who's in, who's still writing.",
+    "Send a round's marks and every phone shows its own ticks and its place, while the table reorders on every screen at once.",
+    "Captains pay the entry from the Polkadot app at the door. The split is fixed before question one, and the winners collect from their own phones, ties shared to the cent.",
+    "Each team gets its own room for the night in the Polkadot app. It says when a round opens and takes answers the way you'd text them. Nobody at the next table sees it.",
+    "Round 4 is open: 8 questions. Reply with answers like 4 Ulaanbaatar, then hand in.",
+    "Handed in round 4: 5 of 8 answered. You can change it until pens down.",
+    "Name it, set the rounds, the entry and the split. Put the quiz number on the pub's screen.",
+    "One captain per table pays the entry in one approval. Teams without the app play on paper: take their cash and add them.",
+    "Open it, read your questions, say pens down. Every phone's sheet locks together.",
+    "Every spelling of an answer lands in one pile. Tap the right ones, send the marks.",
+    "The pot goes out by your split. Winners collect before the last bus.",
+    "It can't stop someone Googling on a second phone, any more than paper can. It tells you when a team's sheet was left for another app while a round was open, and you decide what to make of it. Each team needs one phone with the Polkadot app to play on its phone; everyone else plays on paper. On Paseo the pot is test money.",
+    "Pens Down is a daily site built for the Polkadot app. It runs on Paseo, Polkadot's test network."
+   ],
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "home",
+   "where": "home",
+   "measured": "479 words",
+   "limit": 140,
+   "over": 3.4214285714285713,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "home",
+   "where": "home",
+   "measured": "7.4 screens",
+   "limit": 2.5,
+   "over": 2.951658767772512,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "chat-words",
+   "where": "src/worker/",
+   "measured": "845 words",
+   "limit": 300,
+   "over": 2.816666666666667,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "readme-words",
+   "where": "README.md",
+   "measured": "976 words",
+   "limit": 350,
+   "over": 2.7885714285714287,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "interface-words",
+   "where": "index.html and src/",
+   "measured": "1954 words",
+   "limit": 900,
+   "over": 2.171111111111111,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "home",
+   "where": "home p",
+   "measured": "4 sentences",
+   "limit": 2,
+   "selector": "p",
+   "text": "It can't stop someone Googling on a second phone, any more than paper can. It tells you when a team's sheet was left for another app while a round was open, and you decide what to make of it. Each team needs one phone with the Polkadot app to play on its phone; everyone else plays on paper. On Paseo the pot is test money.",
+   "over": 2,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "heading-words",
+   "state": "home",
+   "where": "home h2",
+   "measured": "11 words",
+   "limit": 7,
+   "selector": "h2",
+   "text": "Every table has its score before you've read the next question.",
+   "over": 1.5714285714285714,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "home",
+   "where": "home p",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p",
+   "text": "Each team gets its own room for the night in the Polkadot app. It says when a round opens and takes answers the way you'd text them. Nobody at the next table sees it.",
+   "over": 1.5,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "home",
+   "where": "home p",
+   "measured": "25 words",
+   "limit": 18,
+   "selector": "p",
+   "text": "It can't stop someone Googling on a second phone, any more than paper can. It tells you when a team's sheet was left for another app while a round was open, and you decide what to make of it. Each team needs one phone with the Polkadot app to play on its phone; everyone else plays on paper. On Paseo the pot is test money.",
+   "over": 1.3888888888888888,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "heading-words",
+   "state": "broken-link",
+   "where": "broken-link h1",
+   "measured": "9 words",
+   "limit": 7,
+   "selector": "h1",
+   "text": "This quiz link is missing part of its number.",
+   "over": 1.2857142857142858,
+   "states": [
+    "broken-link"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "home",
+   "where": "home p",
+   "measured": "23 words",
+   "limit": 18,
+   "selector": "p",
+   "text": "Send a round's marks and every phone shows its own ticks and its place, while the table reorders on every screen at once.",
+   "over": 1.2777777777777777,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "host-form",
+   "where": "host-form",
+   "measured": "5 blocks",
+   "limit": 4,
+   "over": 1.25,
+   "list": [
+    "You'll read the questions. Pens Down does the sheets, the marking and the pot.",
+    "You make the night in the Polkadot app, where you approve it. Here you can fill it in, or try the sample night.",
+    "Paid in CASH from the Polkadot app. 0 makes the night free.",
+    "Six tables of four: a $48 pot. 1st $33.60, 2nd $14.40.",
+    "If the night isn't finished by then, anyone can cancel it and every team takes its entry back."
+   ],
+   "states": [
+    "host-form"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "label-words",
+   "state": "demo-start",
+   "where": "demo-start button.text-btn",
+   "measured": "6 words",
+   "limit": "under 5",
+   "selector": "button.text-btn",
+   "text": "Add a team playing on paper",
+   "over": 1.2,
+   "states": [
+    "demo-start"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "demo-sheet",
+   "where": "demo-sheet p.aside",
+   "measured": "20 words",
+   "limit": 18,
+   "selector": "p.aside",
+   "text": "Answers stay on this phone until you hand in. Handing in seals them so only you and the host can read them, then the sheet locks at pens down.",
+   "over": 1.1111111111111112,
+   "states": [
+    "demo-sheet"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "home",
+   "where": "home p",
+   "measured": "20 words",
+   "limit": 18,
+   "selector": "p",
+   "text": "Captains pay the entry from the Polkadot app at the door. The split is fixed before question one, and the winners collect from their own phones, ties shared to the cent.",
+   "over": 1.1111111111111112,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "chain-words",
+   "where": "src/chain/",
+   "measured": "415 words",
+   "limit": 300,
+   "over": 1.3833333333333333,
+   "states": [],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "broken-link",
+   "where": "broken-link a.text-link",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "a.text-link",
+   "text": "Go to the start",
+   "over": 1,
+   "states": [
+    "broken-link"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "broken-link",
+   "where": "broken-link a.btn.primary",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "a.btn.primary",
+   "text": "See the sample night",
+   "over": 1,
+   "states": [
+    "broken-link"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "home",
+   "where": "home a.btn.primary",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "a.btn.primary",
+   "text": "Host a quiz night",
+   "over": 1,
+   "states": [
+    "home"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "home",
+   "where": "home a.btn.ghost",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "a.btn.ghost",
+   "text": "Try the sample night",
+   "over": 1,
+   "states": [
+    "home"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "home",
+   "where": "home a.btn.ghost",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "a.btn.ghost",
+   "text": "See a team's phone",
+   "over": 1,
+   "states": [
+    "home"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "boilerplate",
+   "where": "demo-final, demo-join, home",
+   "text": "Photographs by cottonbro studio, on Pexels.",
+   "measured": "3 screens",
+   "limit": "under 3",
+   "over": 1,
+   "states": [],
+   "level": "note"
+  }
+ ]
+}
