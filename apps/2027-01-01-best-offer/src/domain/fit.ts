@@ -64,7 +64,7 @@ export function onPhone(name: string, measure: Measure, o: Outline, bars: { top:
     const ok = lines.every((l, i) => {
       const base = baselines()[i]!, end = M + measure(l) * size, touch = reach(o, thing, base - size * X_HEIGHT, base);
       // It may cross the tip of the last letter, or cover the feet of the letters from below.
-      return end <= touch + size * 0.09 || reach(o, thing, base - size * X_HEIGHT, base - size * 0.3) === Infinity && reach(o, thing, base - size * 0.3, base) !== Infinity;
+      return end <= touch + size * 0.06 || reach(o, thing, base - size * X_HEIGHT, base - size * 0.3) === Infinity && reach(o, thing, base - size * 0.3, base) !== Infinity;
     });
     if (ok) break;
   }

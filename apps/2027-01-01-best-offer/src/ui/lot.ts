@@ -199,7 +199,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
       let name = n;
       sheet.open({
         title: `${money(a)} for it?`,
-        rows: [[mine ? "You have put in" : "You put in now", cash(l.hold)], ["If yours is best", `${money(l.hold - a)} back`], ["If it isn’t", `${money(l.hold)} back`], ["If you win and go quiet", `${money(l.hold - (tenth(l) < a ? tenth(l) : a))} back`], ["Who else can open or take it", "Nobody, not even us"], ...(a === l.hold ? [["If someone offers the same", "The first one wins"] as const] : [])],
+        rows: [[mine ? "You have put in" : "You put in now", cash(l.hold)], ["If yours is best", `${money(l.hold - a)} back`], ["If it isn’t", `${money(l.hold)} back`], ["If you win and go quiet", `${money(l.hold - (tenth(l) < a ? tenth(l) : a))} back`], ["Who else can touch it", "Nobody, not even us"], ...(a === l.hold ? [["If someone offers the same", "The first one wins"] as const] : [])],
         field: { label: "Your name on it", value: name, max: NAME_MAX, set: (v) => { name = v; } },
         yes: mine ? "Change my offer" : "Seal my offer",
         call: async () => { await w.setName(name); return w.seal(f, a, name); },
