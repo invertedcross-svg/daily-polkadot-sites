@@ -1,0 +1,83 @@
+{
+ "app": "2026-12-16-sign-off",
+ "state": "home",
+ "fingerprint": {
+  "display": "gloock",
+  "displayPx": 44,
+  "body": "hanken grotesk",
+  "ground": "#f5f7fa",
+  "groundBand": "offwhite",
+  "groundLCh": [
+   0.975,
+   0.005,
+   258
+  ],
+  "accent": 355,
+  "radius": "pill",
+  "mediaShare": 0.41,
+  "mediaBand": "half",
+  "skeleton": "p h p fig btn",
+  "words": 70,
+  "controls": 0,
+  "sil": "(present)"
+ },
+ "nearest": [
+  {
+   "app": "2026-12-24-last-bunch",
+   "shared": [
+    "corner radius pill",
+    "image share (half)"
+   ],
+   "silhouette": -0.07
+  },
+  {
+   "app": "2026-12-21-nine-left",
+   "shared": [
+    "accent hue (355 and 352)",
+    "image share (half)"
+   ],
+   "silhouette": -0.09
+  },
+  {
+   "app": "2027-01-01-best-offer",
+   "shared": [
+    "image share (half)"
+   ],
+   "silhouette": -0.06
+  },
+  {
+   "app": "2026-12-20-the-usual",
+   "shared": [
+    "image share (half)"
+   ],
+   "silhouette": -0.13
+  }
+ ],
+ "findings": [
+  {
+   "id": "no-contract",
+   "level": "note",
+   "where": "2026-12-16-sign-off",
+   "got": "no direction.json",
+   "limit": "new builds have one",
+   "fix": "Run the direction stage (recipe/2-direction.md)."
+  },
+  {
+   "id": "retired-ground",
+   "level": "block",
+   "where": "first screen",
+   "got": "#f5f7fa reads as offwhite",
+   "limit": "white, coolpale, midtone, saturated, deep, split or scene",
+   "fix": "Both grounds are retired. Use the ground the draw dealt."
+  },
+  {
+   "id": "no-control",
+   "level": "block",
+   "where": "first screen",
+   "got": "no working control with its top edge above 600 px",
+   "limit": "at least 1",
+   "fix": "The first screen is the product: put the control that does the core action in the first viewport."
+  }
+ ],
+ "blocking": 2
+}

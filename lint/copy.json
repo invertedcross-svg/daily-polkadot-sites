@@ -1,0 +1,1295 @@
+{
+ "blocked": true,
+ "counts": {
+  "block": 58,
+  "count": 0,
+  "note": 11
+ },
+ "home": "home",
+ "screens": [
+  {
+   "screen": "broken-link",
+   "words": 52,
+   "dataWords": 0,
+   "first": null,
+   "pages": 1,
+   "longBlocks": 1
+  },
+  {
+   "screen": "demo-changes",
+   "words": 366,
+   "dataWords": 0,
+   "first": null,
+   "pages": 4.2,
+   "longBlocks": 11
+  },
+  {
+   "screen": "demo-delivered",
+   "words": 356,
+   "dataWords": 0,
+   "first": null,
+   "pages": 4.1,
+   "longBlocks": 12
+  },
+  {
+   "screen": "demo-lock-sheet (dialog)",
+   "words": 112,
+   "dataWords": 0,
+   "first": null,
+   "pages": null,
+   "longBlocks": 4
+  },
+  {
+   "screen": "demo-locked",
+   "words": 324,
+   "dataWords": 0,
+   "first": null,
+   "pages": 3.4,
+   "longBlocks": 12
+  },
+  {
+   "screen": "demo-paid",
+   "words": 312,
+   "dataWords": 0,
+   "first": null,
+   "pages": 3.8,
+   "longBlocks": 11
+  },
+  {
+   "screen": "demo-silence",
+   "words": 353,
+   "dataWords": 0,
+   "first": null,
+   "pages": 3.8,
+   "longBlocks": 13
+  },
+  {
+   "screen": "demo-start",
+   "words": 321,
+   "dataWords": 0,
+   "first": null,
+   "pages": 3.1,
+   "longBlocks": 12
+  },
+  {
+   "screen": "home",
+   "words": 445,
+   "dataWords": 0,
+   "first": 70,
+   "pages": 3.9,
+   "longBlocks": 17
+  },
+  {
+   "screen": "write-a-job",
+   "words": 209,
+   "dataWords": 0,
+   "first": null,
+   "pages": 3.1,
+   "longBlocks": 7
+  }
+ ],
+ "readingGrade": 4,
+ "interface": {
+  "ui": 2840,
+  "chain": 432,
+  "domain": 74,
+  "chat": 463
+ },
+ "docs": {
+  "README.md": 986,
+  "PRODUCT.md": 13459,
+  "DESIGN.md": 2585
+ },
+ "longestStrings": [
+  {
+   "text": "Sends {…} into the Sign Off contract on Paseo, held by its rules, not by {…}. {…}. The rest is {…}'s when you sign off or say nothing for {…} days after a delivery. If {…} misses the delivery date or gives the job back, it all comes back to you.",
+   "words": 46,
+   "file": "src/state/view.ts",
+   "line": 162,
+   "area": "ui"
+  },
+  {
+   "text": "The link is the only way to read this job and lock its money: its words are sealed on Paseo, and only the link opens them. Send it the way you already talk, Instagram or WhatsApp.",
+   "words": 36,
+   "file": "src/screens/job.ts",
+   "line": 246,
+   "area": "ui"
+  },
+  {
+   "text": "Sign Off keeps a room for this job in your Chats. It posts when it's your move, reminds you before a clock runs out, answers questions, and has the same buttons as this page.",
+   "words": 34,
+   "file": "src/screens/job.ts",
+   "line": 356,
+   "area": "ui"
+  },
+  {
+   "text": "After you deliver, your client has a set number of days to sign off or ask for changes. If they say nothing, it's paid to you by itself.",
+   "words": 28,
+   "file": "src/screens/home.ts",
+   "line": 14,
+   "area": "ui"
+  },
+  {
+   "text": "In the Polkadot app this room is in {…}'s Chats. Here it's a replay run by the same bot code, and its buttons act on the demo contract.",
+   "words": 28,
+   "file": "src/screens/job.ts",
+   "line": 349,
+   "area": "ui"
+  },
+  {
+   "text": "To open it, go to Chats in the app and look for \"{…}\". A room called Sign Off says whether the bot is running and what it can see.",
+   "words": 28,
+   "file": "src/screens/job.ts",
+   "line": 359,
+   "area": "ui"
+  },
+  {
+   "text": "Your client opens it in the Polkadot app and locks the money. If you asked for a kickoff share, that part is yours on an on-time delivery.",
+   "words": 27,
+   "file": "src/screens/home.ts",
+   "line": 20,
+   "area": "ui"
+  },
+  {
+   "text": "Your client locks the money before you start. You deliver. If they sign off, or say nothing until the review date, it's paid to you by itself.",
+   "words": 27,
+   "file": "src/screens/home.ts",
+   "line": 38,
+   "area": "ui"
+  },
+  {
+   "text": "The agreed rounds of changes are used. Pick the checklist line that's missing: {…} gets one fix, {…} days, and if it still misses it, {…} comes back to you.",
+   "words": 27,
+   "file": "src/state/view.ts",
+   "line": 216,
+   "area": "ui"
+  },
+  {
+   "text": "Held by the Sign Off contract on Paseo Asset Hub. Nobody, including us, can move it except by these terms. On Paseo it holds test CASH.",
+   "words": 26,
+   "file": "src/screens/job.ts",
+   "line": 429,
+   "area": "ui"
+  },
+  {
+   "text": "The Polkadot app hasn't handed over the account it keeps for Sign Off yet. If it asked you to approve something, approve it, then try again.",
+   "words": 26,
+   "file": "src/screens/job.ts",
+   "line": 489,
+   "area": "ui"
+  },
+  {
+   "text": "The Polkadot app may ask you to approve twice: once to let Sign Off take the CASH, then the lock itself. Nothing moves until you approve.",
+   "words": 26,
+   "file": "src/screens/job.ts",
+   "line": 529,
+   "area": "ui"
+  },
+  {
+   "text": "This device doesn't hold the key you delivered with. Open Sign Off on the device you delivered from, or open your saved key link here first.",
+   "words": 26,
+   "file": "src/state/calls.ts",
+   "line": 24,
+   "area": "ui"
+  },
+  {
+   "text": "Sign Off runs on a contract on Paseo Asset Hub, with files on Bulletin. Nobody can move the money except as the job's terms say.",
+   "words": 25,
+   "file": "src/screens/home.ts",
+   "line": 70,
+   "area": "ui"
+  },
+  {
+   "text": "In the Polkadot app, each job gets a room in Chats that posts when it's your move and has the same buttons as this page.",
+   "words": 25,
+   "file": "src/screens/job.ts",
+   "line": 357,
+   "area": "ui"
+  },
+  {
+   "text": "A title, a checklist, the price and a delivery date. The words are sealed with a key that only lives in the link.",
+   "words": 23,
+   "file": "src/screens/home.ts",
+   "line": 19,
+   "area": "ui"
+  },
+  {
+   "text": "The job's room as the site replays it: the next step as a message with buttons to sign off or ask for changes",
+   "words": 23,
+   "file": "src/screens/home.ts",
+   "line": 48,
+   "area": "ui"
+  },
+  {
+   "text": "Uses round {…} of {…}. {…} has {…} days to deliver the changes, and the review clock starts again then. Tell {…} what to change in the chat.",
+   "words": 23,
+   "file": "src/state/view.ts",
+   "line": 212,
+   "area": "ui"
+  },
+  {
+   "text": "Part of it is missing, so the job can't be opened. This often happens when a link is copied across two lines.",
+   "words": 22,
+   "file": "src/app.ts",
+   "line": 162,
+   "area": "ui"
+  },
+  {
+   "text": "Each step arrives as a message with the buttons for your next move: lock, deliver, sign off, ask for changes or collect.",
+   "words": 22,
+   "file": "src/screens/home.ts",
+   "line": 62,
+   "area": "ui"
+  },
+  {
+   "text": "Writing and locking jobs happens in the Polkadot app. Here you can read a job from its link, or try the sample.",
+   "words": 22,
+   "file": "src/screens/home.ts",
+   "line": 67,
+   "area": "ui"
+  },
+  {
+   "text": "Sign Off reads each job from the Paseo test network, and it didn't respond just now. Nothing has changed with the job.",
+   "words": 22,
+   "file": "src/screens/job.ts",
+   "line": 93,
+   "area": "ui"
+  },
+  {
+   "text": "Your client locks the whole price on Paseo when they accept the job. Neither of you can take it out alone.",
+   "words": 21,
+   "file": "src/screens/home.ts",
+   "line": 13,
+   "area": "ui"
+  },
+  {
+   "text": "The rounds of changes you agreed are counted. After them, your client can only point at a checklist line that's missing.",
+   "words": 21,
+   "file": "src/screens/home.ts",
+   "line": 15,
+   "area": "ui"
+  },
+  {
+   "text": "Upload watermarked previews and the real files. Both are encrypted on this phone and stored on Bulletin; the files stay locked.",
+   "words": 21,
+   "file": "src/screens/home.ts",
+   "line": 21,
+   "area": "ui"
+  }
+ ],
+ "excuses": [],
+ "skipped": [],
+ "findings": [
+  {
+   "rule": "product-words",
+   "where": "PRODUCT.md",
+   "measured": "13459 words",
+   "limit": 1200,
+   "over": 11.215833333333334,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "design-words",
+   "where": "DESIGN.md",
+   "measured": "2585 words",
+   "limit": 500,
+   "over": 5.17,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "home",
+   "where": "home",
+   "measured": "17 blocks",
+   "limit": 4,
+   "over": 4.25,
+   "list": [
+    "For freelancers and the people who hire them",
+    "Your client locks the money before you start. You deliver. If they sign off, or say nothing until the review date, it's paid to you by itself.",
+    "On Paseo, Polkadot's test network, paid in test CASH, the dollar coin the Polkadot app shows.",
+    "Your client locks the whole price on Paseo when they accept the job. Neither of you can take it out alone.",
+    "After you deliver, your client has a set number of days to sign off or ask for changes. If they say nothing, it's paid to you by itself.",
+    "The rounds of changes you agreed are counted. After them, your client can only point at a checklist line that's missing.",
+    "A title, a checklist, the price and a delivery date. The words are sealed with a key that only lives in the link.",
+    "Your client opens it in the Polkadot app and locks the money. If you asked for a kickoff share, that part is yours on an on-time delivery.",
+    "Upload watermarked previews and the real files. Both are encrypted on this phone and stored on Bulletin; the files stay locked.",
+    "Your client signs off, asks for a round of changes, or does nothing. The review clock decides what happens next.",
+    "Collecting the rest publishes the file key, so the files open for your client at the moment you're paid.",
+    "A room for every job in Chats. Each step arrives as a message with the buttons for your next move: lock, deliver, sign off, ask for changes or collect.",
+    "Reminders before the clock runs out. A day before your review ends, and when the money is ready to collect.",
+    "Verified people, if you want them. A job can require that only someone the People chain has verified can lock it.",
+    "Approve every send in the app. Nothing moves until you approve it, with fees covered by the app's allowance.",
+    "Writing and locking jobs happens in the Polkadot app. Here you can read a job from its link, or try the sample.",
+    "Sign Off runs on a contract on Paseo Asset Hub, with files on Bulletin. Nobody can move the money except as the job's terms say."
+   ],
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "demo-silence",
+   "where": "demo-silence",
+   "measured": "13 blocks",
+   "limit": 4,
+   "over": 3.25,
+   "list": [
+    "Collect by Mon 21 Dec, 11:00 · 04:00 in Chicago",
+    "After that the files may be gone from Bulletin, and Ines can take $125 back.",
+    "Collect it. Collecting publishes your key, and the files unlock for the link holders.",
+    "Full files are sealed with your key. They unlock when you collect $125. Ines sees only the previews until then, so make sure they match the full files.",
+    "In the Polkadot app this room is in Ana's Chats. Here it's a replay run by the same bot code, and its buttons act on the demo contract.",
+    "This room follows \"Menu board\" between you and Ines: $250, 1 round of changes, 5 review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.",
+    "Ines didn't answer, so $125 is yours. Collect by Mon 21 Dec, 11:00 (04:00 in Chicago), in 7 days. After that the files may be gone from Bulletin, and Ines can take $125 back.",
+    "Ines didn't answer in 5 days, so $125 is yours to collect.",
+    "Each line is a step the contract recorded, with its block.",
+    "$125, paid on an on-time delivery",
+    "5 days after each delivery",
+    "3 days for changes or a fix",
+    "Held by the Sign Off contract on Paseo Asset Hub. Nobody, including us, can move it except by these terms. On Paseo it holds test CASH."
+   ],
+   "states": [
+    "demo-silence"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "interface-words",
+   "where": "index.html and src/",
+   "measured": "2914 words",
+   "limit": 900,
+   "over": 3.2377777777777776,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "home",
+   "where": "home",
+   "measured": "445 words",
+   "limit": 140,
+   "over": 3.1785714285714284,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "demo-delivered",
+   "where": "demo-delivered",
+   "measured": "12 blocks",
+   "limit": 4,
+   "over": 3,
+   "list": [
+    "Sign off to pay $300 and unlock the files. If you say nothing, Ana is paid when the review time ends.",
+    "Two rounds of changes on the chosen concept.",
+    "Full files are sealed with Ana's key. They unlock when Ana collects $300. No contract can check that they match the previews, so check the previews and the checklist before you sign off.",
+    "Review until Wed 16 Dec, 09:00 · 15:00 in Malta",
+    "In the Polkadot app this room is in Marco's Chats. Here it's a replay run by the same bot code, and its buttons act on the demo contract.",
+    "This room follows \"Roastery logo\" between you and Ana: $600, 2 rounds of changes, 5 review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.",
+    "Ana delivered. Your move. Review until Wed 16 Dec, 09:00 (15:00 in Malta), in 5 days. If you don't answer, Ana is paid $300.",
+    "Each line is a step the contract recorded, with its block.",
+    "$300, paid on an on-time delivery",
+    "5 days after each delivery",
+    "3 days for changes or a fix",
+    "Held by the Sign Off contract on Paseo Asset Hub. Nobody, including us, can move it except by these terms. On Paseo it holds test CASH."
+   ],
+   "states": [
+    "demo-delivered"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "demo-locked",
+   "where": "demo-locked",
+   "measured": "12 blocks",
+   "limit": 4,
+   "over": 3,
+   "list": [
+    "Deliver by Fri 11 Dec, 18:00 · 12:00 in Toronto",
+    "Deliver by Fri 11 Dec, 18:00. $300 is yours the moment you do.",
+    "Two rounds of changes on the chosen concept.",
+    "Nothing delivered yet. Previews appear here the moment you deliver.",
+    "In the Polkadot app this room is in Ana's Chats. Here it's a replay run by the same bot code, and its buttons act on the demo contract.",
+    "This room follows \"Roastery logo\" between you and Marco: $600, 2 rounds of changes, 5 review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.",
+    "Marco locked $600. Over to you. Deliver by Fri 11 Dec, 18:00 (12:00 in Toronto), in 4 days. If you miss it, Marco can take back $600.",
+    "Each line is a step the contract recorded, with its block.",
+    "$300, paid on an on-time delivery",
+    "5 days after each delivery",
+    "3 days for changes or a fix",
+    "Held by the Sign Off contract on Paseo Asset Hub. Nobody, including us, can move it except by these terms. On Paseo it holds test CASH."
+   ],
+   "states": [
+    "demo-locked"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "demo-start",
+   "where": "demo-start",
+   "measured": "12 blocks",
+   "limit": 4,
+   "over": 3,
+   "list": [
+    "All $600 comes back to you by itself if Ana misses Fri 11 Dec, 12:00.",
+    "The rest goes to Ana when you sign off, or after 5 days with no answer. You can ask for changes 2 times.",
+    "Two rounds of changes on the chosen concept.",
+    "Previews appear here once the work is delivered.",
+    "In the Polkadot app this room is in Marco's Chats. Here it's a replay run by the same bot code, and its buttons act on the demo contract.",
+    "This room follows \"Roastery logo\" between Ana and Marco: $600, 2 rounds of changes, 5 review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.",
+    "Ana wrote this job for you. Lock $600 to start. $300 of it is Ana's on an on-time delivery; the rest waits for your sign-off, and you get it back if Ana misses a deadline.",
+    "Each line is a step the contract recorded, with its block.",
+    "$300, paid on an on-time delivery",
+    "5 days after each delivery",
+    "3 days for changes or a fix",
+    "Held by the Sign Off contract on Paseo Asset Hub. Nobody, including us, can move it except by these terms. On Paseo it holds test CASH."
+   ],
+   "states": [
+    "demo-start"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "readme-words",
+   "where": "README.md",
+   "measured": "986 words",
+   "limit": 350,
+   "over": 2.817142857142857,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "demo-changes",
+   "where": "demo-changes",
+   "measured": "11 blocks",
+   "limit": 4,
+   "over": 2.75,
+   "list": [
+    "Deliver round 1 of changes by Tue 15 Dec, 15:00 · 09:00 in Toronto",
+    "Two rounds of changes on the chosen concept.",
+    "Full files are sealed with your key. They unlock when you collect $300. Marco sees only the previews until then, so make sure they match the full files.",
+    "In the Polkadot app this room is in Ana's Chats. Here it's a replay run by the same bot code, and its buttons act on the demo contract.",
+    "This room follows \"Roastery logo\" between you and Marco: $600, 2 rounds of changes, 5 review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.",
+    "Marco asked for changes (1 of 2). Deliver round 1 of changes by Tue 15 Dec, 15:00 (09:00 in Toronto), in 3 days. If you miss it, Marco can take back $300.",
+    "Each line is a step the contract recorded, with its block.",
+    "$300, paid on an on-time delivery",
+    "5 days after each delivery",
+    "3 days for changes or a fix",
+    "Held by the Sign Off contract on Paseo Asset Hub. Nobody, including us, can move it except by these terms. On Paseo it holds test CASH."
+   ],
+   "states": [
+    "demo-changes"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "demo-paid",
+   "where": "demo-paid",
+   "measured": "11 blocks",
+   "limit": 4,
+   "over": 2.75,
+   "list": [
+    "Download them by Sat 26 Dec, 10:00, while Bulletin keeps them.",
+    "Two rounds of changes on the chosen concept.",
+    "Unlocked. Download them by Sat 26 Dec, 10:00.",
+    "In the Polkadot app this room is in Marco's Chats. Here it's a replay run by the same bot code, and its buttons act on the demo contract.",
+    "This room follows \"Roastery logo\" between you and Ana: $600, 2 rounds of changes, 5 review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.",
+    "Paid. The files are yours. Download them by Sat 26 Dec, 10:00, while Bulletin keeps them.",
+    "Each line is a step the contract recorded, with its block.",
+    "$300, paid on an on-time delivery",
+    "5 days after each delivery",
+    "3 days for changes or a fix",
+    "Held by the Sign Off contract on Paseo Asset Hub. Nobody, including us, can move it except by these terms. On Paseo it holds test CASH."
+   ],
+   "states": [
+    "demo-paid"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-changes",
+   "where": "demo-changes",
+   "measured": "366 words",
+   "limit": 140,
+   "over": 2.6142857142857143,
+   "states": [
+    "demo-changes"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-delivered",
+   "where": "demo-delivered",
+   "measured": "356 words",
+   "limit": 140,
+   "over": 2.5428571428571427,
+   "states": [
+    "demo-delivered"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-silence",
+   "where": "demo-silence",
+   "measured": "353 words",
+   "limit": 140,
+   "over": 2.5214285714285714,
+   "states": [
+    "demo-silence"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "first-screen-words",
+   "state": "home",
+   "where": "home",
+   "measured": "70 words",
+   "limit": 30,
+   "over": 2.3333333333333335,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-locked",
+   "where": "demo-locked",
+   "measured": "324 words",
+   "limit": 140,
+   "over": 2.3142857142857145,
+   "states": [
+    "demo-locked"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-start",
+   "where": "demo-start",
+   "measured": "321 words",
+   "limit": 140,
+   "over": 2.2928571428571427,
+   "states": [
+    "demo-start"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "demo-paid",
+   "where": "demo-paid",
+   "measured": "312 words",
+   "limit": 140,
+   "over": 2.2285714285714286,
+   "states": [
+    "demo-paid"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-delivered",
+   "where": "demo-delivered p.msg-text",
+   "measured": "4 sentences",
+   "limit": 2,
+   "selector": "p.msg-text",
+   "text": "Ana delivered. Your move. Review until Wed 16 Dec, 09:00 (15:00 in Malta), in 5 days. If you don't answer, Ana is paid $300.",
+   "over": 2,
+   "states": [
+    "demo-delivered"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-lock-sheet (dialog)",
+   "where": "demo-lock-sheet (dialog) p.sheet-lede",
+   "measured": "4 sentences",
+   "limit": 2,
+   "selector": "p.sheet-lede",
+   "text": "Sends $600 into the Sign Off contract on Paseo, held by its rules, not by Ana. $300 of it is Ana's on an on-time delivery. The rest is Ana's when you sign off or say nothing for 5 days after a delivery. If Ana misses the delivery date or gives the job back, it all comes back to you.",
+   "over": 2,
+   "states": [
+    "demo-lock-sheet (dialog)"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-locked",
+   "where": "demo-locked p.msg-text",
+   "measured": "4 sentences",
+   "limit": 2,
+   "selector": "p.msg-text",
+   "text": "Marco locked $600. Over to you. Deliver by Fri 11 Dec, 18:00 (12:00 in Toronto), in 4 days. If you miss it, Marco can take back $600.",
+   "over": 2,
+   "states": [
+    "demo-locked"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "label-words",
+   "state": "demo-locked",
+   "where": "demo-locked button.btn.small",
+   "measured": "9 words",
+   "limit": "under 5",
+   "selector": "button.btn.small",
+   "text": "Skip ahead: Ana delivers the menu board to Ines",
+   "over": 1.8,
+   "states": [
+    "demo-locked"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "long-blocks",
+   "state": "write-a-job",
+   "where": "write-a-job",
+   "measured": "7 blocks",
+   "limit": 4,
+   "over": 1.75,
+   "list": [
+    "The client locks the money before you start. Nothing is sent until you approve it in the Polkadot app.",
+    "What you'll hand over. If something on it is missing after the agreed changes, the client can say so.",
+    "Paid in CASH, the dollar coin the Polkadot app shows. On Paseo it's test CASH.",
+    "Like a deposit, except the client's money is safe until you deliver.",
+    "It all comes back to your client if you miss Sat 9 Jan, 18:00.",
+    "The rest when your client signs off, or 5 days after a delivery if they don't answer.",
+    "2 rounds of changes, 3 days each. Then, if a checklist line is missing, one fix."
+   ],
+   "states": [
+    "write-a-job"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-changes",
+   "where": "demo-changes",
+   "measured": "4.2 screens",
+   "limit": 2.5,
+   "over": 1.6829383886255926,
+   "states": [
+    "demo-changes"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-delivered",
+   "where": "demo-delivered",
+   "measured": "4.1 screens",
+   "limit": 2.5,
+   "over": 1.6246445497630333,
+   "states": [
+    "demo-delivered"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "home",
+   "where": "home",
+   "measured": "3.9 screens",
+   "limit": 2.5,
+   "over": 1.575829383886256,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "chat-words",
+   "where": "src/worker/",
+   "measured": "463 words",
+   "limit": 300,
+   "over": 1.5433333333333332,
+   "states": [],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-silence",
+   "where": "demo-silence",
+   "measured": "3.8 screens",
+   "limit": 2.5,
+   "over": 1.5293838862559241,
+   "states": [
+    "demo-silence"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-paid",
+   "where": "demo-paid",
+   "measured": "3.8 screens",
+   "limit": 2.5,
+   "over": 1.504739336492891,
+   "states": [
+    "demo-paid"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-changes",
+   "where": "demo-changes p.unlock.locked",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.unlock.locked",
+   "text": "Full files are sealed with your key. They unlock when you collect $300. Marco sees only the previews until then, so make sure they match the full files.",
+   "over": 1.5,
+   "states": [
+    "demo-changes"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-changes",
+   "where": "demo-changes p.msg-text",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.msg-text",
+   "text": "This room follows \"Roastery logo\" between you and Marco: $600, 2 rounds of changes, 5 review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.",
+   "over": 1.5,
+   "states": [
+    "demo-changes",
+    "demo-locked"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-changes",
+   "where": "demo-changes p.msg-text",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.msg-text",
+   "text": "Marco asked for changes (1 of 2). Deliver round 1 of changes by Tue 15 Dec, 15:00 (09:00 in Toronto), in 3 days. If you miss it, Marco can take back $300.",
+   "over": 1.5,
+   "states": [
+    "demo-changes"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-changes",
+   "where": "demo-changes p.muted.small",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.muted.small",
+   "text": "Held by the Sign Off contract on Paseo Asset Hub. Nobody, including us, can move it except by these terms. On Paseo it holds test CASH.",
+   "over": 1.5,
+   "states": [
+    "demo-changes",
+    "demo-delivered",
+    "demo-locked",
+    "demo-paid",
+    "demo-silence",
+    "demo-start"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-delivered",
+   "where": "demo-delivered p.unlock.locked",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.unlock.locked",
+   "text": "Full files are sealed with Ana's key. They unlock when Ana collects $300. No contract can check that they match the previews, so check the previews and the checklist before you sign off.",
+   "over": 1.5,
+   "states": [
+    "demo-delivered"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-delivered",
+   "where": "demo-delivered p.msg-text",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.msg-text",
+   "text": "This room follows \"Roastery logo\" between you and Ana: $600, 2 rounds of changes, 5 review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.",
+   "over": 1.5,
+   "states": [
+    "demo-delivered",
+    "demo-paid"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-paid",
+   "where": "demo-paid p.msg-text",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.msg-text",
+   "text": "Paid. The files are yours. Download them by Sat 26 Dec, 10:00, while Bulletin keeps them.",
+   "over": 1.5,
+   "states": [
+    "demo-paid"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-silence",
+   "where": "demo-silence p.unlock.locked",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.unlock.locked",
+   "text": "Full files are sealed with your key. They unlock when you collect $125. Ines sees only the previews until then, so make sure they match the full files.",
+   "over": 1.5,
+   "states": [
+    "demo-silence"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-silence",
+   "where": "demo-silence p.msg-text",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.msg-text",
+   "text": "This room follows \"Menu board\" between you and Ines: $250, 1 round of changes, 5 review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.",
+   "over": 1.5,
+   "states": [
+    "demo-silence"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-silence",
+   "where": "demo-silence p.msg-text",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.msg-text",
+   "text": "Ines didn't answer, so $125 is yours. Collect by Mon 21 Dec, 11:00 (04:00 in Chicago), in 7 days. After that the files may be gone from Bulletin, and Ines can take $125 back.",
+   "over": 1.5,
+   "states": [
+    "demo-silence"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-start",
+   "where": "demo-start p.msg-text",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.msg-text",
+   "text": "This room follows \"Roastery logo\" between Ana and Marco: $600, 2 rounds of changes, 5 review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.",
+   "over": 1.5,
+   "states": [
+    "demo-start"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "demo-start",
+   "where": "demo-start p.msg-text",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.msg-text",
+   "text": "Ana wrote this job for you. Lock $600 to start. $300 of it is Ana's on an on-time delivery; the rest waits for your sign-off, and you get it back if Ana misses a deadline.",
+   "over": 1.5,
+   "states": [
+    "demo-start"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "block-sentences",
+   "state": "home",
+   "where": "home p.lede",
+   "measured": "3 sentences",
+   "limit": 2,
+   "selector": "p.lede",
+   "text": "Your client locks the money before you start. You deliver. If they sign off, or say nothing until the review date, it's paid to you by itself.",
+   "over": 1.5,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "state-words",
+   "state": "write-a-job",
+   "where": "write-a-job",
+   "measured": "209 words",
+   "limit": 140,
+   "over": 1.4928571428571429,
+   "states": [
+    "write-a-job"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "label-words",
+   "state": "demo-changes",
+   "where": "demo-changes button.btn.small",
+   "measured": "7 words",
+   "limit": "under 5",
+   "selector": "button.btn.small",
+   "text": "Skip ahead: Ines's review time runs out",
+   "over": 1.4,
+   "states": [
+    "demo-changes"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "label-words",
+   "state": "demo-silence",
+   "where": "demo-silence button.btn.small",
+   "measured": "7 words",
+   "limit": "under 5",
+   "selector": "button.btn.small",
+   "text": "Skip ahead: Ana collects $125 from Ines's job",
+   "over": 1.4,
+   "states": [
+    "demo-silence"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "demo-start",
+   "where": "demo-start p.msg-text",
+   "measured": "25 words",
+   "limit": 18,
+   "selector": "p.msg-text",
+   "text": "Ana wrote this job for you. Lock $600 to start. $300 of it is Ana's on an on-time delivery; the rest waits for your sign-off, and you get it back if Ana misses a deadline.",
+   "over": 1.3888888888888888,
+   "states": [
+    "demo-start"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-locked",
+   "where": "demo-locked",
+   "measured": "3.4 screens",
+   "limit": 2.5,
+   "over": 1.3592417061611375,
+   "states": [
+    "demo-locked"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "write-a-job",
+   "where": "write-a-job",
+   "measured": "3.1 screens",
+   "limit": 2.5,
+   "over": 1.2345971563981042,
+   "states": [
+    "write-a-job"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "page-height",
+   "state": "demo-start",
+   "where": "demo-start",
+   "measured": "3.1 screens",
+   "limit": 2.5,
+   "over": 1.232701421800948,
+   "states": [
+    "demo-start"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "home",
+   "where": "home li",
+   "measured": "22 words",
+   "limit": 18,
+   "selector": "li",
+   "text": "A room for every job in Chats. Each step arrives as a message with the buttons for your next move: lock, deliver, sign off, ask for changes or collect.",
+   "over": 1.2222222222222223,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "label-words",
+   "state": "demo-changes",
+   "where": "demo-changes button.msg-btn",
+   "measured": "6 words",
+   "limit": "under 5",
+   "selector": "button.msg-btn",
+   "text": "Deliver the changes on the page",
+   "over": 1.2,
+   "states": [
+    "demo-changes"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "label-words",
+   "state": "demo-delivered",
+   "where": "demo-delivered button.btn.small",
+   "measured": "6 words",
+   "limit": "under 5",
+   "selector": "button.btn.small",
+   "text": "Skip ahead: Marco asks for changes",
+   "over": 1.2,
+   "states": [
+    "demo-delivered"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "heading-words",
+   "state": "home",
+   "where": "home h3",
+   "measured": "8 words",
+   "limit": 7,
+   "selector": "h3",
+   "text": "They sign off, or the clock runs out",
+   "over": 1.1428571428571428,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "demo-delivered",
+   "where": "demo-delivered p.unlock.locked",
+   "measured": "20 words",
+   "limit": 18,
+   "selector": "p.unlock.locked",
+   "text": "Full files are sealed with Ana's key. They unlock when Ana collects $300. No contract can check that they match the previews, so check the previews and the checklist before you sign off.",
+   "over": 1.1111111111111112,
+   "states": [
+    "demo-delivered"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "sentence-words",
+   "state": "home",
+   "where": "home p",
+   "measured": "19 words",
+   "limit": 18,
+   "selector": "p",
+   "text": "Collecting the rest publishes the file key, so the files open for your client at the moment you're paid.",
+   "over": 1.0555555555555556,
+   "states": [
+    "home"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "label-words",
+   "state": "demo-changes",
+   "where": "demo-changes button.btn.quiet",
+   "measured": "5 words",
+   "limit": "under 5",
+   "selector": "button.btn.quiet",
+   "text": "Remind me the day before",
+   "over": 1,
+   "states": [
+    "demo-changes",
+    "demo-locked"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "label-words",
+   "state": "demo-changes",
+   "where": "demo-changes button.msg-btn",
+   "measured": "5 words",
+   "limit": "under 5",
+   "selector": "button.msg-btn",
+   "text": "Remind me the day before",
+   "over": 1,
+   "states": [
+    "demo-changes",
+    "demo-locked"
+   ],
+   "level": "block"
+  },
+  {
+   "rule": "chain-words",
+   "where": "src/chain/",
+   "measured": "432 words",
+   "limit": 300,
+   "over": 1.44,
+   "states": [],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "broken-link",
+   "where": "broken-link a.btn.primary",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "a.btn.primary",
+   "text": "Go to the start",
+   "over": 1,
+   "states": [
+    "broken-link"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "broken-link",
+   "where": "broken-link a.btn.quiet",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "a.btn.quiet",
+   "text": "See a sample job",
+   "over": 1,
+   "states": [
+    "broken-link",
+    "home"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "demo-changes",
+   "where": "demo-changes button.btn.quiet",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.btn.quiet",
+   "text": "Give the job back",
+   "over": 1,
+   "states": [
+    "demo-changes",
+    "demo-locked",
+    "demo-silence"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "demo-changes",
+   "where": "demo-changes button.msg-btn",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.msg-btn",
+   "text": "Give the job back",
+   "over": 1,
+   "states": [
+    "demo-changes",
+    "demo-locked",
+    "demo-silence"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "demo-delivered",
+   "where": "demo-delivered button.btn.primary",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.btn.primary",
+   "text": "Sign off and pay $300",
+   "over": 1,
+   "states": [
+    "demo-delivered"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "demo-delivered",
+   "where": "demo-delivered button.btn.quiet",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.btn.quiet",
+   "text": "Ask for changes (1 of 2)",
+   "over": 1,
+   "states": [
+    "demo-delivered"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "demo-delivered",
+   "where": "demo-delivered button.msg-btn",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.msg-btn",
+   "text": "Sign off and pay $300",
+   "over": 1,
+   "states": [
+    "demo-delivered"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "demo-delivered",
+   "where": "demo-delivered button.msg-btn",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.msg-btn",
+   "text": "Ask for changes (1 of 2)",
+   "over": 1,
+   "states": [
+    "demo-delivered"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "demo-locked",
+   "where": "demo-locked button.msg-btn",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.msg-btn",
+   "text": "Deliver on the page",
+   "over": 1,
+   "states": [
+    "demo-locked"
+   ],
+   "level": "note"
+  },
+  {
+   "rule": "label-long",
+   "state": "demo-start",
+   "where": "demo-start button.btn.small",
+   "measured": "4 words",
+   "limit": "under 4",
+   "selector": "button.btn.small",
+   "text": "Skip ahead: Marco locks $600",
+   "over": 1,
+   "states": [
+    "demo-start"
+   ],
+   "level": "note"
+  }
+ ]
+}

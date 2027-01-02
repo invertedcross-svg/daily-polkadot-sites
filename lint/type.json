@@ -1,0 +1,957 @@
+{
+ "blocked": true,
+ "counts": {
+  "block": 35,
+  "count": 16,
+  "note": 1
+ },
+ "home": "home",
+ "sizes": [
+  12,
+  13,
+  15,
+  16,
+  20,
+  21,
+  22,
+  24,
+  31,
+  43,
+  44
+ ],
+ "families": [
+  "Gloock",
+  "Hanken Grotesk"
+ ],
+ "loaded": [
+  "Gloock|400|normal",
+  "Hanken Grotesk|400|normal",
+  "Hanken Grotesk|700|normal",
+  "Hanken Grotesk|500|normal"
+ ],
+ "excuses": [],
+ "skipped": [
+  "stray-family and stray-size: no direction.json."
+ ],
+ "findings": [
+  {
+   "rule": "straight-quotes",
+   "state": "broken-link desktop",
+   "where": "broken-link desktop p",
+   "selector": "p",
+   "text": "Part of it is missing, so the job can't be opened. This often happens when a link is copied across two lines.",
+   "measured": "can't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "broken-link desktop",
+    "broken-link"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-changes desktop",
+   "where": "demo-changes desktop button.btn.small",
+   "selector": "button.btn.small",
+   "text": "Skip ahead: Ines's review time runs out",
+   "measured": "Ines's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-changes desktop",
+    "demo-changes"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-changes desktop",
+   "where": "demo-changes desktop h2",
+   "selector": "h2",
+   "text": "The job's room",
+   "measured": "job's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-changes desktop",
+    "demo-changes",
+    "demo-delivered desktop",
+    "demo-delivered",
+    "demo-lock-sheet desktop",
+    "demo-lock-sheet",
+    "demo-locked desktop",
+    "demo-locked",
+    "demo-paid desktop",
+    "demo-paid",
+    "demo-silence desktop",
+    "demo-silence",
+    "demo-start desktop",
+    "demo-start"
+   ],
+   "hits": 14,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-changes desktop",
+   "where": "demo-changes desktop p.muted",
+   "selector": "p.muted",
+   "text": "In the Polkadot app this room is in Ana's Chats. Here it's a replay run by the same bot code, and its buttons act on the demo contract.",
+   "measured": "Ana's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-changes desktop",
+    "demo-changes",
+    "demo-locked desktop",
+    "demo-locked",
+    "demo-silence desktop",
+    "demo-silence"
+   ],
+   "hits": 6,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-changes desktop",
+   "where": "demo-changes desktop p.room-sub",
+   "selector": "p.room-sub",
+   "text": "Sign Off · Ana's room, replayed",
+   "measured": "Ana's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-changes desktop",
+    "demo-changes",
+    "demo-locked desktop",
+    "demo-locked",
+    "demo-silence desktop",
+    "demo-silence"
+   ],
+   "hits": 6,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-changes desktop",
+   "where": "demo-changes desktop p.msg-text",
+   "selector": "p.msg-text",
+   "text": "This room follows \"Roastery logo\" between you and Marco: $600, 2 rounds of changes, 5 review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.",
+   "measured": "\"Roastery",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-changes desktop",
+    "demo-changes",
+    "demo-locked desktop",
+    "demo-locked"
+   ],
+   "hits": 4,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-delivered desktop",
+   "where": "demo-delivered desktop p.muted",
+   "selector": "p.muted",
+   "text": "In the Polkadot app this room is in Marco's Chats. Here it's a replay run by the same bot code, and its buttons act on the demo contract.",
+   "measured": "Marco's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-delivered desktop",
+    "demo-delivered",
+    "demo-lock-sheet desktop",
+    "demo-lock-sheet",
+    "demo-paid desktop",
+    "demo-paid",
+    "demo-start desktop",
+    "demo-start"
+   ],
+   "hits": 8,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-delivered desktop",
+   "where": "demo-delivered desktop p.room-sub",
+   "selector": "p.room-sub",
+   "text": "Sign Off · Marco's room, replayed",
+   "measured": "Marco's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-delivered desktop",
+    "demo-delivered",
+    "demo-lock-sheet desktop",
+    "demo-lock-sheet",
+    "demo-paid desktop",
+    "demo-paid",
+    "demo-start desktop",
+    "demo-start"
+   ],
+   "hits": 8,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-delivered desktop",
+   "where": "demo-delivered desktop p.msg-text",
+   "selector": "p.msg-text",
+   "text": "This room follows \"Roastery logo\" between you and Ana: $600, 2 rounds of changes, 5 review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.",
+   "measured": "\"Roastery",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-delivered desktop",
+    "demo-delivered",
+    "demo-paid desktop",
+    "demo-paid"
+   ],
+   "hits": 4,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-delivered desktop",
+   "where": "demo-delivered desktop p.msg-text",
+   "selector": "p.msg-text",
+   "text": "Ana delivered. Your move. Review until Wed 16 Dec, 09:00 (15:00 in Malta), in 5 days. If you don't answer, Ana is paid $300.",
+   "measured": "don't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-delivered desktop",
+    "demo-delivered"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-delivered desktop",
+   "where": "demo-delivered desktop p.unlock.locked",
+   "selector": "p.unlock.locked",
+   "text": "Full files are sealed with Ana's key. They unlock when Ana collects $300. No contract can check that they match the previews, so check the previews and the checklist before you sign off.",
+   "measured": "Ana's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-delivered desktop",
+    "demo-delivered"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-delivered desktop",
+   "where": "demo-delivered desktop p.clock-then",
+   "selector": "p.clock-then",
+   "text": "If you don't answer, Ana is paid $300.",
+   "measured": "don't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-delivered desktop",
+    "demo-delivered"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-lock-sheet desktop",
+   "where": "demo-lock-sheet desktop p.sheet-lede",
+   "selector": "p.sheet-lede",
+   "text": "Sends $600 into the Sign Off contract on Paseo, held by its rules, not by Ana. $300 of it is Ana's on an on-time delivery. The rest is Ana's when you sign off or say nothing for 5 days after a delivery. If Ana misses the delivery date or gives the job back, it all comes back to you.",
+   "measured": "Ana's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-lock-sheet desktop",
+    "demo-lock-sheet"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-lock-sheet desktop",
+   "where": "demo-lock-sheet desktop p.msg-text",
+   "selector": "p.msg-text",
+   "text": "This room follows \"Roastery logo\" between Ana and Marco: $600, 2 rounds of changes, 5 review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.",
+   "measured": "\"Roastery",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-lock-sheet desktop",
+    "demo-lock-sheet",
+    "demo-start desktop",
+    "demo-start"
+   ],
+   "hits": 4,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-lock-sheet desktop",
+   "where": "demo-lock-sheet desktop p.hint",
+   "selector": "p.hint",
+   "text": "Sealed with the job's words: only the two of you can read it.",
+   "measured": "job's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-lock-sheet desktop",
+    "demo-lock-sheet"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-lock-sheet desktop",
+   "where": "demo-lock-sheet desktop p.msg-text",
+   "selector": "p.msg-text",
+   "text": "Ana wrote this job for you. Lock $600 to start. $300 of it is Ana's on an on-time delivery; the rest waits for your sign-off, and you get it back if Ana misses a deadline.",
+   "measured": "Ana's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-lock-sheet desktop",
+    "demo-lock-sheet",
+    "demo-start desktop",
+    "demo-start"
+   ],
+   "hits": 4,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-paid desktop",
+   "where": "demo-paid desktop p.demo-end",
+   "selector": "p.demo-end",
+   "text": "That's the whole week.",
+   "measured": "That's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-paid desktop",
+    "demo-paid"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-silence desktop",
+   "where": "demo-silence desktop button.btn.small",
+   "selector": "button.btn.small",
+   "text": "Skip ahead: Ana collects $125 from Ines's job",
+   "measured": "Ines's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-silence desktop",
+    "demo-silence"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-silence desktop",
+   "where": "demo-silence desktop p.msg-text",
+   "selector": "p.msg-text",
+   "text": "This room follows \"Menu board\" between you and Ines: $250, 1 round of changes, 5 review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.",
+   "measured": "\"Menu",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-silence desktop",
+    "demo-silence"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-silence desktop",
+   "where": "demo-silence desktop p.msg-text",
+   "selector": "p.msg-text",
+   "text": "Ines didn't answer, so $125 is yours. Collect by Mon 21 Dec, 11:00 (04:00 in Chicago), in 7 days. After that the files may be gone from Bulletin, and Ines can take $125 back.",
+   "measured": "didn't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-silence desktop",
+    "demo-silence"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-silence desktop",
+   "where": "demo-silence desktop p.msg-text",
+   "selector": "p.msg-text",
+   "text": "Ines didn't answer in 5 days, so $125 is yours to collect.",
+   "measured": "didn't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-silence desktop",
+    "demo-silence"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "demo-silence desktop",
+   "where": "demo-silence desktop h2.status-line",
+   "selector": "h2.status-line",
+   "text": "Ines didn't answer, so $125 is yours",
+   "measured": "didn't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "demo-silence desktop",
+    "demo-silence"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p.lede",
+   "selector": "p.lede",
+   "text": "Your client locks the money before you start. You deliver. If they sign off, or say nothing until the review date, it's paid to you by itself.",
+   "measured": "it's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p.hint",
+   "selector": "p.hint",
+   "text": "On Paseo, Polkadot's test network, paid in test CASH, the dollar coin the Polkadot app shows.",
+   "measured": "Polkadot's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop h2",
+   "selector": "h2",
+   "text": "Silence isn't a no",
+   "measured": "isn't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p",
+   "selector": "p",
+   "text": "After you deliver, your client has a set number of days to sign off or ask for changes. If they say nothing, it's paid to you by itself.",
+   "measured": "it's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p",
+   "selector": "p",
+   "text": "The rounds of changes you agreed are counted. After them, your client can only point at a checklist line that's missing.",
+   "measured": "that's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p",
+   "selector": "p",
+   "text": "Collecting the rest publishes the file key, so the files open for your client at the moment you're paid.",
+   "measured": "you're",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop li",
+   "selector": "li",
+   "text": "Approve every send in the app. Nothing moves until you approve it, with fees covered by the app's allowance.",
+   "measured": "app's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "home desktop",
+   "where": "home desktop p",
+   "selector": "p",
+   "text": "Sign Off runs on a contract on Paseo Asset Hub, with files on Bulletin. Nobody can move the money except as the job's terms say.",
+   "measured": "job's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "home desktop",
+    "home"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "write-a-job desktop",
+   "where": "write-a-job desktop h2",
+   "selector": "h2",
+   "text": "Who it's for",
+   "measured": "it's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "write-a-job desktop",
+    "write-a-job"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "write-a-job desktop",
+   "where": "write-a-job desktop li",
+   "selector": "li",
+   "text": "The rest when your client signs off, or 5 days after a delivery if they don't answer.",
+   "measured": "don't",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "write-a-job desktop",
+    "write-a-job"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "write-a-job desktop",
+   "where": "write-a-job desktop p.hint",
+   "selector": "p.hint",
+   "text": "What you'll hand over. If something on it is missing after the agreed changes, the client can say so.",
+   "measured": "you'll",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "write-a-job desktop",
+    "write-a-job"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "write-a-job desktop",
+   "where": "write-a-job desktop p.hint",
+   "selector": "p.hint",
+   "text": "Paid in CASH, the dollar coin the Polkadot app shows. On Paseo it's test CASH.",
+   "measured": "it's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "write-a-job desktop",
+    "write-a-job"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "straight-quotes",
+   "state": "write-a-job desktop",
+   "where": "write-a-job desktop p.hint",
+   "selector": "p.hint",
+   "text": "Like a deposit, except the client's money is safe until you deliver.",
+   "measured": "client's",
+   "limit": "curly",
+   "over": 1,
+   "states": [
+    "write-a-job desktop",
+    "write-a-job"
+   ],
+   "hits": 2,
+   "level": "block"
+  },
+  {
+   "rule": "crowded-scale",
+   "state": "demo-changes",
+   "where": "demo-changes",
+   "measured": "12/13, 15/16, 20/21",
+   "limit": "steps of 1.1 or more",
+   "over": 3,
+   "states": [
+    "demo-changes",
+    "demo-delivered",
+    "demo-lock-sheet",
+    "demo-locked",
+    "demo-paid",
+    "demo-silence",
+    "demo-start",
+    "write-a-job"
+   ],
+   "hits": 8,
+   "level": "count"
+  },
+  {
+   "rule": "too-many-sizes",
+   "state": "demo-lock-sheet",
+   "where": "demo-lock-sheet",
+   "measured": "11: 10 12 13 15 16 20 21 24 27 31 43",
+   "limit": "5",
+   "over": 2.2,
+   "states": [
+    "demo-lock-sheet",
+    "demo-changes",
+    "demo-delivered",
+    "demo-locked",
+    "demo-paid",
+    "demo-silence",
+    "demo-start",
+    "write-a-job",
+    "home"
+   ],
+   "hits": 9,
+   "level": "count"
+  },
+  {
+   "rule": "caps-body",
+   "state": "home desktop",
+   "where": "home desktop figcaption",
+   "selector": "figcaption",
+   "text": "Its room, replayed from the bot code",
+   "measured": "2 lines",
+   "limit": "under one line",
+   "over": 2,
+   "states": [
+    "home desktop"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "caps-body",
+   "state": "home",
+   "where": "home p.eyebrow",
+   "selector": "p.eyebrow",
+   "text": "For freelancers and the people who hire them",
+   "measured": "2 lines",
+   "limit": "under one line",
+   "over": 2,
+   "states": [
+    "home"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "timid-scale",
+   "state": "home",
+   "where": "home",
+   "measured": "44 over 16.4 px, 2.7 times",
+   "limit": "3 times",
+   "over": 1.1181818181818182,
+   "states": [
+    "home"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "tap-size",
+   "state": "demo-changes",
+   "where": "demo-changes a.btn.small",
+   "selector": "a.btn.small",
+   "text": "Start over",
+   "measured": "12.6 px",
+   "limit": "14",
+   "over": 1.1111111111111112,
+   "states": [
+    "demo-changes",
+    "demo-delivered",
+    "demo-lock-sheet",
+    "demo-locked",
+    "demo-paid",
+    "demo-silence",
+    "demo-start"
+   ],
+   "hits": 7,
+   "level": "count"
+  },
+  {
+   "rule": "tap-size",
+   "state": "demo-changes",
+   "where": "demo-changes button",
+   "selector": "button",
+   "text": "Ana",
+   "measured": "12.6 px",
+   "limit": "14",
+   "over": 1.1111111111111112,
+   "states": [
+    "demo-changes",
+    "demo-delivered",
+    "demo-lock-sheet",
+    "demo-locked",
+    "demo-paid",
+    "demo-silence",
+    "demo-start"
+   ],
+   "hits": 14,
+   "level": "count"
+  },
+  {
+   "rule": "tap-size",
+   "state": "demo-changes",
+   "where": "demo-changes button.chip",
+   "selector": "button.chip",
+   "text": "Roastery logo",
+   "measured": "12.6 px",
+   "limit": "14",
+   "over": 1.1111111111111112,
+   "states": [
+    "demo-changes",
+    "demo-locked",
+    "demo-silence"
+   ],
+   "hits": 6,
+   "level": "count"
+  },
+  {
+   "rule": "tap-size",
+   "state": "demo-changes",
+   "where": "demo-changes button.btn.small",
+   "selector": "button.btn.small",
+   "text": "Skip ahead: Ines's review time runs out",
+   "measured": "12.6 px",
+   "limit": "14",
+   "over": 1.1111111111111112,
+   "states": [
+    "demo-changes",
+    "demo-delivered",
+    "demo-lock-sheet",
+    "demo-locked",
+    "demo-silence",
+    "demo-start"
+   ],
+   "hits": 6,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "demo-changes",
+   "where": "demo-changes p.unlock.locked",
+   "selector": "p.unlock.locked",
+   "text": "Full files are sealed with your key. They unlock when you collect $300. Marco sees only the previews until then, so make sure they match the full files.",
+   "measured": "14.5 px",
+   "limit": "16",
+   "over": 1.103448275862069,
+   "states": [
+    "demo-changes",
+    "demo-delivered",
+    "demo-silence"
+   ],
+   "hits": 3,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "demo-changes",
+   "where": "demo-changes p.msg-text",
+   "selector": "p.msg-text",
+   "text": "This room follows \"Roastery logo\" between you and Marco: $600, 2 rounds of changes, 5 review days. I'll post here whenever it's someone's move, and remind you before a clock runs out. Type a question any time.",
+   "measured": "14.5 px",
+   "limit": "16",
+   "over": 1.103448275862069,
+   "states": [
+    "demo-changes",
+    "demo-delivered",
+    "demo-lock-sheet",
+    "demo-locked",
+    "demo-paid",
+    "demo-silence",
+    "demo-start"
+   ],
+   "hits": 13,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "demo-changes",
+   "where": "demo-changes p.muted.small",
+   "selector": "p.muted.small",
+   "text": "Held by the Sign Off contract on Paseo Asset Hub. Nobody, including us, can move it except by these terms. On Paseo it holds test CASH.",
+   "measured": "14.5 px",
+   "limit": "16",
+   "over": 1.103448275862069,
+   "states": [
+    "demo-changes",
+    "demo-delivered",
+    "demo-lock-sheet",
+    "demo-locked",
+    "demo-paid",
+    "demo-silence",
+    "demo-start"
+   ],
+   "hits": 7,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "demo-lock-sheet",
+   "where": "demo-lock-sheet li",
+   "selector": "li",
+   "text": "The rest goes to Ana when you sign off, or after 5 days with no answer. You can ask for changes 2 times.",
+   "measured": "14.5 px",
+   "limit": "16",
+   "over": 1.103448275862069,
+   "states": [
+    "demo-lock-sheet",
+    "demo-start"
+   ],
+   "hits": 2,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "home",
+   "where": "home p.hint",
+   "selector": "p.hint",
+   "text": "On Paseo, Polkadot's test network, paid in test CASH, the dollar coin the Polkadot app shows.",
+   "measured": "14.5 px",
+   "limit": "16",
+   "over": 1.103448275862069,
+   "states": [
+    "home",
+    "write-a-job"
+   ],
+   "hits": 3,
+   "level": "count"
+  },
+  {
+   "rule": "body-size",
+   "state": "home",
+   "where": "home p",
+   "selector": "p",
+   "text": "Sign Off runs on a contract on Paseo Asset Hub, with files on Bulletin. Nobody can move the money except as the job's terms say.",
+   "measured": "14.5 px",
+   "limit": "16",
+   "over": 1.103448275862069,
+   "states": [
+    "home"
+   ],
+   "hits": 1,
+   "level": "count"
+  },
+  {
+   "rule": "kicker",
+   "state": "broken-link desktop",
+   "where": "broken-link desktop p.eyebrow",
+   "selector": "p.eyebrow",
+   "text": "Job link",
+   "measured": "13.4 px caps above \"This job link is incompl\"",
+   "limit": "none",
+   "over": 1,
+   "states": [
+    "broken-link desktop",
+    "broken-link",
+    "demo-changes desktop",
+    "demo-changes",
+    "demo-delivered desktop",
+    "demo-delivered",
+    "demo-lock-sheet desktop",
+    "demo-lock-sheet",
+    "demo-locked desktop",
+    "demo-locked",
+    "demo-paid desktop",
+    "demo-paid",
+    "demo-silence desktop",
+    "demo-silence",
+    "demo-start desktop",
+    "demo-start",
+    "home desktop",
+    "home",
+    "write-a-job desktop",
+    "write-a-job"
+   ],
+   "hits": 20,
+   "level": "count"
+  },
+  {
+   "rule": "loud-face",
+   "state": "demo-changes",
+   "where": "demo-changes",
+   "measured": "Gloock on 4 blocks in the first screen",
+   "limit": "3",
+   "over": 1.3333333333333333,
+   "states": [
+    "demo-changes",
+    "demo-lock-sheet",
+    "demo-locked",
+    "demo-silence"
+   ],
+   "hits": 4,
+   "level": "note"
+  }
+ ]
+}

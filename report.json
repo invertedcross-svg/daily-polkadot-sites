@@ -1,0 +1,641 @@
+[
+  {
+    "state": "home",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1568,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "write-a-job",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1459,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2896,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"To lock: $600 of $600. Kickoff\": text is 570px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-lock-sheet",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3469,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"To lock: $600 of $600. Kickoff\": text is 570px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-locked",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 2953,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Held by the contract: $600 of \": text is 700px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-delivered",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3430,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Held by the contract: $300 of \": text is 654px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-changes",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3424,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Held by the contract: $300 of \": text is 653px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-silence",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3364,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Ready for you to collect: $125\": text is 681px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-paid",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 3369,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Paid to Ana: $600 of $600. Kic\": text is 551px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "phone",
+    "scheme": "light",
+    "loadMs": 1319,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1545,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "write-a-job",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1452,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2892,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"To lock: $600 of $600. Kickoff\": text is 570px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-lock-sheet",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3472,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"To lock: $600 of $600. Kickoff\": text is 570px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-locked",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 2955,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Held by the contract: $600 of \": text is 700px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-delivered",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3422,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Held by the contract: $300 of \": text is 654px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-changes",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3422,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Held by the contract: $300 of \": text is 653px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-silence",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3358,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Ready for you to collect: $125\": text is 681px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-paid",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 3363,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Paid to Ana: $600 of $600. Kic\": text is 551px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "phone",
+    "scheme": "dark",
+    "loadMs": 1321,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1471,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "write-a-job",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1452,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2767,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"To lock: $600 of $600. Kickoff\": text is 621px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-lock-sheet",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3340,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"To lock: $600 of $600. Kickoff\": text is 621px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-locked",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 2773,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Held by the contract: $600 of \": text is 762px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-delivered",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3239,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Held by the contract: $300 of \": text is 714px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-changes",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3248,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Held by the contract: $300 of \": text is 712px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-silence",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3241,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Ready for you to collect: $125\": text is 743px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-paid",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 3242,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Paid to Ana: $600 of $600. Kic\": text is 606px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "desktop",
+    "scheme": "light",
+    "loadMs": 1327,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1468,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "write-a-job",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1450,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2767,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"To lock: $600 of $600. Kickoff\": text is 621px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-lock-sheet",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3348,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"To lock: $600 of $600. Kickoff\": text is 621px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-locked",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 2771,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Held by the contract: $600 of \": text is 762px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-delivered",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3236,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Held by the contract: $300 of \": text is 714px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-changes",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3244,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Held by the contract: $300 of \": text is 712px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-silence",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3238,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Ready for you to collect: $125\": text is 743px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-paid",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 3237,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Paid to Ana: $600 of $600. Kic\": text is 606px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "desktop",
+    "scheme": "dark",
+    "loadMs": 1323,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "write-a-job",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"To lock: $600 of $600. Kickoff\": text is 565px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-lock-sheet",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"To lock: $600 of $600. Kickoff\": text is 565px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-locked",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Held by the contract: $600 of \": text is 695px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-delivered",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Held by the contract: $300 of \": text is 649px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-changes",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Held by the contract: $300 of \": text is 648px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-silence",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Ready for you to collect: $125\": text is 674px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-paid",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "figcaption.sr-only \"Paid to Ana: $600 of $600. Kic\": text is 549px wider than its box"
+    ],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "narrow-360",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "home",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "write-a-job",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: section.card (16 to 475 of 390px)",
+      "past the edge: section.card (16 to 475 of 390px)",
+      "past the edge: section.card (16 to 475 of 390px)",
+      "past the edge: div.actionbar (0 to 491 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-start",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-lock-sheet",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "demo-locked",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: header.job-head (16 to 574 of 390px)",
+      "past the edge: figure.proof (16 to 574 of 390px)",
+      "past the edge: div.status (16 to 574 of 390px)",
+      "past the edge: div.actionbar (0 to 590 of 390px)",
+      "past the edge: section.card.deliverable (16 to 574 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-delivered",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: header.job-head (16 to 549 of 390px)",
+      "past the edge: div.status (16 to 549 of 390px)",
+      "past the edge: section.card.deliverable (16 to 549 of 390px)",
+      "past the edge: figure.proof (16 to 549 of 390px)",
+      "past the edge: div.actionbar (0 to 565 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-changes",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: header.job-head (16 to 577 of 390px)",
+      "past the edge: figure.proof (16 to 577 of 390px)",
+      "past the edge: div.status (16 to 577 of 390px)",
+      "past the edge: div.actionbar (0 to 593 of 390px)",
+      "past the edge: section.card.deliverable (16 to 577 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-silence",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [
+      "past the edge: header.job-head (16 to 579 of 390px)",
+      "past the edge: figure.proof (16 to 579 of 390px)",
+      "past the edge: div.status (16 to 579 of 390px)",
+      "past the edge: div.actionbar (0 to 595 of 390px)",
+      "past the edge: section.card.deliverable (16 to 579 of 390px)"
+    ],
+    "violations": []
+  },
+  {
+    "state": "demo-paid",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  },
+  {
+    "state": "broken-link",
+    "size": "text-200",
+    "scheme": "light",
+    "loadMs": 0,
+    "overflow": 0,
+    "errors": [],
+    "violations": []
+  }
+]
