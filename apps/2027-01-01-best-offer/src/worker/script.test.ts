@@ -127,7 +127,7 @@ test("the second it opens everyone hears who has the best one; one tap pays, and
   assert.ok(ines.said.some((s) => s.text === "Red guitar. It’s open. Tomas has the best of 9: $310. Yours: $285."));
   assert.ok(noor.notes.includes("Best Offer: Red guitar. It’s open. Tomas has the best of 9: $310."));
   await ines.say("guitar");
-  await ines.press("Finish the sale");
+  await ines.press("Get my $400 back");
   assert.equal(ines.last(), "Red guitar: finish the sale? Tomas gets it for $310 in test money. Everyone else gets $400 back.");
   await ines.press("Yes");
   assert.equal(ines.last(), "Red guitar. Sold to Tomas for $310. $400 is back with you.");
@@ -180,7 +180,7 @@ test("the winner gives it up: a tenth to the seller, and the next best steps in 
   const c = lamp([["ana", 35], ["leo", 50], ["ida", 30]]), [jun, ana, leo] = [await phone(c, "jun"), await phone(c, "ana"), await phone(c, "leo")];
   opened(c);
   await leo.look();
-  await yes(leo, "Finish the sale");
+  await yes(leo, "Get my $10 back");
   await leo.press("Give it up");
   assert.equal(leo.last(), "Tall lamp: give it up? $44 in test money goes back to you, $6 is the seller’s.");
   await leo.press("Yes");
@@ -209,7 +209,7 @@ test("whoever is asked can say no, and the seller asks on", async () => {
   const c = lamp([["ana", 35], ["leo", 50], ["ida", 30]]), [jun, ana, leo] = [await phone(c, "jun"), await phone(c, "ana"), await phone(c, "leo")];
   opened(c);
   await leo.look();
-  await yes(leo, "Finish the sale");
+  await yes(leo, "Get my $10 back");
   await yes(leo, "Give it up");
   await jun.look();
   await yes(jun, "Ask Ana");
@@ -225,7 +225,7 @@ test("when the two disagree a tenth is lost to both", async () => {
   const c = lamp([["ana", 35]]), ana = await phone(c, "ana"), jun = await phone(c, "jun");
   opened(c);
   await ana.look();
-  await yes(ana, "Finish the sale");
+  await yes(ana, "Get my $25 back");
   until(c, COLLECT + 1);
   await jun.look();
   await yes(jun, "They never came");
@@ -241,7 +241,7 @@ test("nobody says a word: all of it goes back", async () => {
     const c = lamp([["ana", 35]]), ana = await phone(c, "ana");
     opened(c);
     await ana.look();
-    await yes(ana, "Finish the sale");
+    await yes(ana, "Get my $25 back");
     assert.equal(await ana.purse(), 1965);
     until(c, COLLECT + 2 * DAY);
     await ana.look();
@@ -356,7 +356,7 @@ test("the chat’s words stay plain", async () => {
   const c = lamp([["ana", 35]]), ana = await phone(c, "ana"), jun = await phone(c, "jun");
   opened(c);
   for (const p of [ana, jun]) { await p.look(); await p.say("help"); await p.say("what now?"); }
-  await yes(ana, "Finish the sale");
+  await yes(ana, "Get my $25 back");
   until(c, COLLECT);
   for (const p of [ana, jun]) await p.look();
   for (const { text, options } of [...ana.said, ...jun.said]) {

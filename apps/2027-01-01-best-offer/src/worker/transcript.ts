@@ -95,7 +95,7 @@ async function armchair(): Promise<void> {
   await all(jun, tomas, ana);
   await ana.say("lamp");
   await ana.press("My things");
-  await ana.press("Finish the sale");
+  await ana.press("Get my $25 back");
   await ana.press("Yes");
   await all(jun);
   day("Sunday, 9:30 pm", at(2027, 1, 3, 21, 30));

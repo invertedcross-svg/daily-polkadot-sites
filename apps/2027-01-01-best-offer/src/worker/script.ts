@@ -7,7 +7,7 @@ import { ChainError, type Failure } from "../chain/errors.ts";
 import { timeout } from "../chain/host.ts";
 import type { Contract, KV } from "../chain/ports.ts";
 import { parseCash } from "../domain/cash.ts";
-import { ANSWER, missCost, tenth } from "../domain/lot.ts";
+import { ANSWER, AT_ONCE, missCost, tenth } from "../domain/lot.ts";
 import { NAME_MAX } from "../domain/seal.ts";
 import { tidy } from "../domain/poster.ts";
 import { count, money } from "../domain/say.ts";
@@ -63,6 +63,7 @@ const everyone = (sum: string, but: boolean) => `Everyone${but ? " else" : ""} g
 const wouldnt = "wouldn’t open", none = "None would open.", no = "No offers.", off = "Called off.";
 
 const to = (t: Thing) => t.best?.name || "someone";
+const big = (s: string) => s[0]!.toUpperCase() + s.slice(1);
 const buyer = (t: Thing) => (t.won ? "you" : to(t));
 const link = (t: Thing) => itemLink("lot", t.id);
 const due = (t: Thing) => inline(dueAt(t), t.now);
@@ -98,7 +99,7 @@ function line(t: Thing): string {
       if (!t.seen) return `It opened ${inline(l.opensAt, now)}. See it: ${link(t)}`;
       if (!t.best) return none + payday(t);
       const top = t.best.place === t.place, shut = t.spoiled.has(t.place);
-      return `It’s open. ${top ? "Yours is" : `${to(t)} has`} the ${n === 1 ? "only one" : `best of ${n}`}: ${money(t.best.amount!)}.${shut ? ` ${spoilt(t)}` : `${top ? "" : mine}${t.spoiled.size ? ` ${t.spoiled.size} ${wouldnt}.` : ""}`}${payday(t)}`;
+      return `It’s open. ${top ? "Yours is" : `${big(to(t))} has`} the ${n === 1 ? "only one" : `best of ${n}`}: ${money(t.best.amount!)}.${shut ? ` ${spoilt(t)}` : `${top ? "" : mine}${t.spoiled.size ? ` ${t.spoiled.size} ${wouldnt}.` : ""}`}${payday(t)}`;
     }
     case "unsold": return (n ? none : no) + home(t);
     case "calledoff": return off + home(t);
@@ -115,7 +116,7 @@ function line(t: Thing): string {
     case "asked":
       if (t.asked) return `The best offer backed out, and yours was next. Still want it for ${sumOf(t)}? Answer by ${due(t)}.`;
       if (!seller) return "It fell through.";
-      return late || !l.askedAt ? `${to(t)} ${l.askedAt ? "never answered" : "said no"}.${upNext(t)}` : `${to(t)} is asked, and has until ${due(t)}.`;
+      return late || !l.askedAt ? `${big(to(t))} ${l.askedAt ? "never answered" : "said no"}.${upNext(t)}` : `${big(to(t))} is asked, and has until ${due(t)}.`;
     default: {
       if (!seller && !t.won) return l.paid === l.price ? sold + home(t) : "It fell through.";
       if (l.paid === l.price) return seller ? `They have it. ${yours(sumOf(t))}.` : `Paid: ${sumOf(t)}.`;
@@ -145,7 +146,7 @@ function news(t: Thing): Happening[] {
     case "sold":
       if (!seller && !t.won) return lost();
       if (now >= l.collectBy) return tell(late ? "late" : "due");
-      return [...tell(l.askedAt ? `sold ${l.best}` : "sold", seller && l.comesAt ? `Sold to ${to(t)} for ${sumOf(t)}.` : undefined), ...(seller && l.comesAt ? tell(`coming ${l.comesAt}`, `${to(t)} comes ${inline(l.comesAt, now)}.`, { options: [] }) : []), ...(t.won && now > Math.max(l.collectBy - 86400, l.opensAt + 86400) ? tell("last", `Last day. ${collect(t)}`) : [])];
+      return [...tell(l.askedAt ? `sold ${l.best}` : "sold", seller && l.comesAt ? `Sold to ${to(t)} for ${sumOf(t)}.` : undefined), ...(seller && l.comesAt ? tell(`coming ${l.comesAt}`, `${big(to(t))} comes ${inline(l.comesAt, now)}.`, { options: [] }) : []), ...(t.won && now > Math.max(l.collectBy - 86400, l.opensAt + 86400) ? tell("last", `Last day. ${collect(t)}`) : [])];
     case "missed": return !seller && !t.won ? lost() : late ? tell("late") : tell("missed", undefined, seller ? known : {});
     case "asked":
       if (t.asked) return tell(`asked ${t.place}`);
@@ -154,7 +155,9 @@ function news(t: Thing): Happening[] {
   }
 }
 
-const buttons = (t: Thing): Option[] => ORDER.filter((a) => t.acts.includes(a) && !((a === "object" || a === "drop") && t.acts.includes("finish"))).map((a) => ({ id: `${a} ${t.id}`, title: a === "offer" && t.role === "in" ? "Change it" : a === "open" && t.spoiled.size ? write : a === "drop" && t.asked ? "No, thanks" : a === "coming" && t.full.lot.comesAt ? "Change when" : a === "askNext" && t.next?.name ? `Ask ${t.next.name}` : title[a] }));
+/** What the payout brings this person. */
+const comes = (t: Thing) => (t.role !== "in" || t.spoiled.has(t.place) || t.place > AT_ONCE ? 0n : t.full.lot.hold - (t.best?.place === t.place ? t.best.amount! : 0n));
+const buttons = (t: Thing): Option[] => ORDER.filter((a) => t.acts.includes(a) && !((a === "object" || a === "drop") && t.acts.includes("finish"))).map((a) => ({ id: `${a} ${t.id}`, title: a === "offer" && t.role === "in" ? "Change it" : a === "open" && t.spoiled.size ? write : (a === "open" || a === "settle") && comes(t) > 0n ? `Get my ${money(comes(t))} back` : a === "drop" && t.asked ? "No, thanks" : a === "coming" && t.full.lot.comesAt ? "Change when" : a === "askNext" && t.next?.name ? `Ask ${t.next.name}` : title[a] }));
 /** Still waiting for something to happen. */
 const going = (t: Thing) => t.asked || t.acts.includes("askNext") || (t.full.lot.state !== "asked" || t.role === "seller") && !isOver(t) && !(t.full.lot.state === "selling" && t.now >= t.full.lot.opensAt && !t.full.offers.length) && (t.role === "seller" || t.won || t.full.lot.state === "selling" || t.acts.includes("payBack"));
 const next = (t: Thing) => { const l = t.full.lot; return l.state === "selling" && t.now < l.opensAt ? l.opensAt : l.state === "sold" && t.now < l.collectBy ? l.collectBy : t.now; };
@@ -171,7 +174,7 @@ export function makeScript(world: World, ear: Ear, kv: Pick<KV, "get" | "set">):
 
   const list = (k: Look & { fresh: boolean }): { say: string; options: Option[] } => {
     const now = everything(k).filter(going), some = now.slice(0, MOST);
-    if (!some.length) return { say: k.fresh ? `${what} Buying? Paste the link.` : "Nothing going on.", options: [sell] };
+    if (!some.length) return { say: k.fresh ? `${what} Buying? Paste the link.` : k.wanting[0] ? `Nothing going on. See what else ${k.wanting[0].name}’s seller has: ${APP_URL}#stall=${k.wanting[0].full.lot.seller}` : "Nothing going on.", options: [sell] };
     const short = (t: Thing) => { const w = t.name.split(" "), s = w.length > 4 ? w.slice(0, 3).join(" ") : t.name; return some.some((o) => o !== t && o.name === t.name) ? `${s} #${t.id}` : s; };
     return { say: [...some.map((t) => `${t.name}. ${line(t)}`), ...(now.length > MOST ? [`${now.length - MOST} more: ${APP_URL}`] : [])].join("\n"), options: [...(now.length === 1 ? buttons(now[0]!) : some.map((t) => ({ id: `see ${t.id}`, title: short(t) }))), sell] };
   };

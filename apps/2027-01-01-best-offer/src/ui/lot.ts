@@ -3,7 +3,7 @@
 import { askNextCall, callOffCall, comingCall, dropCall, finishCall, gotItCall, noShowCall, objectCall, payBackCall, settleCall, stepInCall, takeBackCall, withdrawCall, type Full } from "../chain/bestoffer.ts";
 import type { Call } from "../chain/ports.ts";
 import { parseCash } from "../domain/cash.ts";
-import { ANSWER, WAIT, asking, bestOf, missCost, moves, nextBest, nudge, opener, tenth, type Seen } from "../domain/lot.ts";
+import { ANSWER, AT_ONCE, WAIT, asking, bestOf, missCost, moves, nextBest, nudge, opener, tenth, type Seen } from "../domain/lot.ts";
 import type { Poster } from "../domain/poster.ts";
 import { NAME_MAX } from "../domain/seal.ts";
 import { count, money } from "../domain/say.ts";
@@ -105,10 +105,10 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     const key = (sign: string, label: string, by: 1n | -1n) => el("button", { type: "button", class: "key", disabled: this.amount === (by > 0n ? l.hold : l.floor), "data-key": label, "aria-label": label, onclick: () => { this.amount = nudge(this.amount!, by, l); this.draw(); } }, sign);
     return [
       mine ? null : el("p", { class: "bar" }, el("span", { class: "sum" }, "$", el("i", {})), el("b", {}, "Yours")),
-      el("div", { class: `amount ${mine && !this.changing ? "is-in" : ""}` }, el("label", { class: "put" }, el("span", { "data-slot": "sum" }), el("span", { class: "of" }, mine && !this.changing ? ["Your offer ", el("span", {}, "is in")] : ["at most ", said(money(l.hold))])), mine && !this.changing ? el("button", { type: "button", class: "change", "data-key": "change", onclick: () => { this.changing = true; this.draw(); } }, "Change") : [key("\u2212", "Less", -1n), key("+", "More", 1n)]),
+      el("div", { class: `amount ${mine && !this.changing ? "is-in" : ""}` }, el("label", { class: "put" }, el("span", { "data-slot": "sum" }), el("span", { class: "of" }, mine && !this.changing ? ["Your offer ", el("span", {}, "is in")] : [said(money(l.floor)), " to ", said(money(l.hold))])), mine && !this.changing ? el("button", { type: "button", class: "change", "data-key": "change", onclick: () => { this.changing = true; this.draw(); } }, "Change") : [key("\u2212", "Less", -1n), key("+", "More", 1n)]),
       mine && !this.changing ? null : go(mine ? "Change my offer" : "Seal my offer", "seal", same ? null : () => this.seal(f, mine)),
       el("p", { class: "sign" }, "All open ", said(signTime(l.opensAt, now))),
-      el("p", { class: "terms" }, mine ? "You can change it until then." : ["Best offer gets it. Everyone puts in ", said(money(l.hold)), " and gets back what they don’t spend."]),
+      el("p", { class: "terms" }, mine ? "You can change it until then." : ["Best offer gets it. Everyone puts in the same ", said(money(l.hold)), " and gets back what they don’t spend."]),
       mine ? quiet(`Take my ${money(l.hold)} back`, "takeback", () => this.ask(takeBackCall(f.id), "Take your offer back?", [["Comes back to you", cash(l.hold)]], "Take it back")) : null,
       this.about(f),
       this.ctx.skip ? el("p", { class: "sample" }, "Not a real sale. ", quiet("See how it ends", "skip", () => this.ctx.skip!(World.opensFor(l.opensAt)))) : null,
@@ -133,7 +133,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     if (!seen) return { dark: true, kids: [el("p", { class: "big" }, "$", el("i", {})), el("p", { class: "line" }, "Almost open"), el("p", { class: "terms" }, "It’s taking longer than usual. The offers open by themselves."), go("Look again", "look", () => void this.ctx.w.look())] };
     const b = seen[this.best(f, seen) - 1], stuck = seen.filter((s) => s.amount === null).length, unwritten = seen.some((s) => s.salt !== null && !offers[s.place - 1]!.open);
     const me = this.ctx.w.state.get().me, mine = offers.some((o) => o.who === me), back = b?.who === me ? l.hold - b.amount! : l.hold;
-    const pay = mine && back > 0n ? `Get my ${money(back)} back` : me === l.seller && b ? `Sell to ${this.plainWho(b, me)}` : "Finish the sale";
+    const pay = mine && back > 0n && offers.findIndex((o) => o.who === me) < AT_ONCE ? `Get my ${money(back)} back` : me === l.seller && b ? `Sell to ${this.plainWho(b, me)}` : "Finish the sale";
     return { dark: true, kids: [
       this.big(b?.amount ?? 0n),
       el("p", { class: "line" }, this.who(b, me), b?.who === me ? " have the best offer" : " has the best offer"),
