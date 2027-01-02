@@ -5,6 +5,7 @@ import type { Call } from "../chain/ports.ts";
 import { toChainError, type Failure } from "../chain/errors.ts";
 import { canRetry, underway, type Tx } from "../state/tx.ts";
 import { el, put, said } from "./el.ts";
+import { arrow } from "./parts.ts";
 import { trouble } from "./words.ts";
 
 export interface Ask {
@@ -97,8 +98,8 @@ export class Sheet {
       void ask.done();
       return;
     }
-    const no = el("button", { type: "button", class: "no", "data-key": "no", onclick: () => this.away() }, "Not now");
-    const yes = (text: string, tap: (() => void) | null) => el("button", { type: "button", class: "go", "data-key": "yes", disabled: tap === null, onclick: tap ?? undefined }, text);
+    const no = el("button", { type: "button", class: "no", "data-key": "no", onclick: () => this.away() }, el("span", {}, "Not now"));
+    const yes = (text: string, tap: (() => void) | null) => el("button", { type: "button", class: "go", "data-key": "yes", disabled: tap === null, onclick: tap ?? undefined }, el("span", {}, text), arrow());
     if (this.stop) put(this.foot, el("p", { role: "alert" }, trouble(this.stop)), yes("Try again", () => void (ask.photo ? this.go() : this.check())), no);
     else if (this.ahead) put(this.foot, yes(ask.photo ? "Sending the photo" : ask.yes, null), el("span", { class: "no", "aria-hidden": "true" }));
     else if (t.phase === "failed") {

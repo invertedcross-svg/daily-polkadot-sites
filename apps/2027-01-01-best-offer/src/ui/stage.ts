@@ -7,7 +7,7 @@ import { COLORS, type Color, type Poster } from "../domain/poster.ts";
 import { money } from "../domain/say.ts";
 import { stamp } from "../domain/when.ts";
 import { calm, el, put, said } from "./el.ts";
-import { measure, middle } from "./text.ts";
+import { bearing, measure, middle } from "./text.ts";
 
 /** Units across and down, and the size of one unit in px. */
 export interface Frame { wide: boolean; w: number; h: number; u: number }
@@ -95,8 +95,6 @@ export class Stage {
       r.mark === "blank" ? null : [el("span", { class: "sum" }, r.key === "more" ? null : r.amount === null ? ["$", el("i", { role: "img", "aria-label": "shut" })] : said(money(r.amount))), r.data ? said(r.text) : el("span", {}, r.text)])));
   }
 }
-/** The empty space a face leaves before a first letter, so every name hangs on the same line. */
-const bearing = (line: string): number => (/^[A-Z]/.test(line) ? 0.018 : 0.03);
 
 function rowsOf(s: Shown, opening: number): Row[] {
   let rows: Row[];

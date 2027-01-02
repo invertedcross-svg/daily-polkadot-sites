@@ -14,6 +14,13 @@ export function measure(text: string): number {
   kept.set(text, w);
   return w;
 }
+/** The empty space the face leaves before a line's first letter, at size 1. */
+export function bearing(text: string): number {
+  ctx ??= document.createElement("canvas").getContext("2d");
+  if (!ctx) return 0.02;
+  ctx.font = FACE;
+  return -ctx.measureText(text).actualBoundingBoxLeft / 100;
+}
 /** How far a line's middle stands above its baseline, at size 1: a span with no line height hangs there. */
 let mid: number | null = null;
 export function middle(): number {

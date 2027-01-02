@@ -87,8 +87,8 @@ function week(c: C, until: number): C {
 }
 const OPEN = secondOf(roundFor(UPS[0]!.opensAt));
 const saturday = (c: C) => week(c, at(2027, 1, 2, 17));
-const sunday = (c: C) => week(c, OPEN + 2);
-const openGuitar = (c: C) => c.as(PEOPLE.noor).run(openCall(GUITAR, GUITAR_OFFERS.map((o, i) => ({ place: i + 1, amount: cash(o.dollars), salt: saltOf(o.who) }))));
+const sunday = (c: C) => { yours(saturday(c)); return to(c, OPEN + 2); };
+const openGuitar = (c: C) => c.as(PEOPLE.noor).run(openCall(GUITAR, [...GUITAR_OFFERS.map((o, i) => ({ place: i + 1, amount: cash(o.dollars), salt: saltOf(o.who) })), { place: 9, amount: YOURS.amount, salt: YOURS.salt }]));
 const sold = (c: C) => openGuitar(to(sunday(c), OPEN + 60));
 /** Jun's armchair: opened on Saturday night, then nobody comes. */
 const armchair = (c: C) => {
@@ -118,8 +118,8 @@ export const sample: Scenario<World, Stage> = {
     sealed: { as: PEOPLE.you, play: (c) => { yours(saturday(c)); } },
     /** Ten seconds before the clock's number. */
     soon: { as: PEOPLE.you, play: (c) => { yours(saturday(c)); to(c, OPEN - 4); } },
-    open: { as: PEOPLE.you, play: (c) => { yours(saturday(c)); to(c, OPEN + 2); } },
-    lost: { as: PEOPLE.ines, play: sold },
+    open: { as: PEOPLE.you, play: sunday },
+    lost: { as: PEOPLE.you, play: sold },
     won: { as: PEOPLE.tomas, play: sold },
     seller: { as: PEOPLE.noor, play: saturday },
     sold: { as: PEOPLE.noor, play: sold },
@@ -137,7 +137,7 @@ export const sample: Scenario<World, Stage> = {
     quiet: { as: PEOPLE.jun, play: (c) => { const n = saturday(c).now(); c.as(PEOPLE.jun).run(listCall({ name: "Tall lamp", poster: digest({ ...UPS[2]!, name: "lamp" }), floor: cash(20), hold: cash(60), opensAt: n + 3600, collectBy: n + 90_000 })); to(c, n + 3700).run(settleCall(6)); } },
     refused: { as: PEOPLE.you, play: (c) => { saturday(c).failNext = new ChainError({ code: "declined" }); } },
     short: { as: PEOPLE.you, play: (c) => { saturday(c).fund(PEOPLE.you, -cash(1940)); } },
-    noclock: { as: PEOPLE.ines, play: sunday },
+    noclock: { as: PEOPLE.you, play: sunday },
     done: { as: PEOPLE.noor, play: (c) => { sold(c).as(PEOPLE.tomas).run({ fn: "gotIt", args: [BigInt(GUITAR)] }); } },
   },
 };

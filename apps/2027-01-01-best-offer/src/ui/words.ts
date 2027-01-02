@@ -14,7 +14,7 @@ const refused: Record<string, string> = {
 };
 const said: Partial<Record<Failure["code"], string>> = {
   "no-host": "This needs the Polkadot app.",
-  "no-account": "Sign in to the Polkadot app first.",
+  "no-account": "Sign in to the Polkadot app first.",
   "not-allowed": "Try again, and say yes when the Polkadot app asks.",
   declined: "You said no, so nothing happened.",
   timeout: "The network is slow. Nothing happened.",
@@ -23,7 +23,7 @@ const said: Partial<Record<Failure["code"], string>> = {
   "already-sent": "That’s on its way already.",
 };
 export function trouble(f: Failure, sent: Sent = "no"): string {
-  if (f.code === "cash-short") return `You have ${money(f.have)}. Add ${money(f.need - f.have)} in the Polkadot app first.`;
+  if (f.code === "cash-short") return `You have ${money(f.have)}. Add ${money(f.need - f.have)} in the Polkadot app first.`;
   if (f.code === "reverted") return refused[f.name] ?? "That moved on. Look again.";
   return said[f.code] ?? (sent === "unknown" ? said.unconfirmed! : "The network turned it down. Try again.");
 }
