@@ -11,7 +11,9 @@ For anyone with one of something and several people who want it: a second-hand s
 2. Eight people seal an offer. Noor sees eight black blocks and no numbers.
 3. Sunday, 6 pm: they open. Tomas's $310 is best.
 4. One tap sends $90 back to Tomas and $400 to everyone else. His $310 waits.
-5. Tomas collects the guitar and taps "I have it". Noor is paid.
+5. Tomas says he's coming Tuesday at 11, collects the guitar and taps "I have it". Noor is paid.
+
+If he backs out, he loses $40 to Noor, and she can ask Ines, who was next at $285.
 
 ## What is on chain, and why it matters
 

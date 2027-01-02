@@ -14,7 +14,8 @@ const state = (l: Listed["lot"], now: number, me: string | null): string => {
   switch (l.state) {
     case "selling": return now >= l.opensAt ? "Open now" : `Offer until\n${signTime(l.opensAt, now)}`;
     case "sold": case "missed": return l.buyer === me ? `Yours for ${money(l.price)}` : `Sold for ${money(l.price)}`;
-    case "done": return l.paid ? `Sold for ${money(l.price)}` : "Went back";
+    case "asked": return l.buyer === me ? "Still want it?" : "It fell through";
+    case "done": return l.paid === l.price ? `Sold for ${money(l.price)}` : "It fell through";
     case "unsold": return "Nobody bought it";
     default: return "Called off";
   }

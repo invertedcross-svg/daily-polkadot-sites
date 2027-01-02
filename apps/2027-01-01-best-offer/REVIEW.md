@@ -9,11 +9,13 @@
 | The best offer wins, and the earliest of two equal ones | `test_theBestOfferWins`, `test_aTieGoesToWhoeverCameFirst` |
 | Everyone else gets everything back | `test_fortyOffersPaidInPages`, `test_aBlockedAccountStopsNobody`, `testFuzz_itHoldsWhatItOwes` |
 | The seller is paid when the buyer says "I have it" | `test_gotItPaysTheSeller` |
-| A buyer who goes quiet loses at most a tenth, after two days to answer | `test_noShowAndNoWordCostsATenth`, `test_noShowHasItsTwoDays` |
+| A buyer who backs out, or never comes, loses at most a tenth | `test_dropPaysTheSellerATenthAtOnce`, `test_noShowAndNoWordCostsATenth`, `test_noShowHasItsTwoDays` |
+| If the two disagree, neither gains | `test_whenTheyDisagreeNeitherGains`, `test_noObjectingBeforeTheSellerSpeaks` |
+| The seller can ask the next best, in order, and nobody asked is bound | `test_theNextBestIsAskedInTurn`, `test_onlyWhoeverWasAskedStepsIn`, `test_everyoneIsPaidBackBeforeTheNextIsAsked` |
 | Silence sends the money back | `test_silenceSendsItBack` |
 | A spoiled offer costs only its maker | `test_aBadOfferHoldsNobodyUp`, `test_hidingAnOfferCostsATenth` |
 
-One full sale also ran on Paseo by script: two shut offers, opened by the real public clock, paid out.
+One full sale also ran on Paseo by script: two shut offers opened together, the winner gave it up, the next best stepped in, said when, and paid.
 
 ## Not tested inside the Polkadot app
 
@@ -21,7 +23,7 @@ Everything in it: signing, CASH approval, the photo upload, the public clock's a
 
 ## Weak spots
 
-- It can't tell whether the thing is as described, or who didn't turn up. A winner who says it was never handed over gets everything back.
+- It can't tell whether the thing is as described, or who didn't turn up. When the two disagree a tenth is lost to both, so an honest buyer can lose it to a spiteful seller.
 - After closing, every amount and account is public for good.
 - Someone could open only their own offer and hope no other phone looks for twelve hours.
 - A photo with a busy room behind it keeps its background.

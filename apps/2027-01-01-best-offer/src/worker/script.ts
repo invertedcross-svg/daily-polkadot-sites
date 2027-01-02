@@ -2,7 +2,7 @@
 // from the contract (things.ts). The one thing it keeps is which poster the person has in front of
 // them, so a typed "240" means that one.
 
-import { callOffCall, finishCall, gotItCall, noShowCall, objectCall, payBackCall, settleCall, takeBackCall } from "../chain/bestoffer.ts";
+import { askNextCall, callOffCall, comingCall, dropCall, finishCall, gotItCall, noShowCall, objectCall, payBackCall, settleCall, stepInCall, takeBackCall } from "../chain/bestoffer.ts";
 import { ChainError, type Failure } from "../chain/errors.ts";
 import { timeout } from "../chain/host.ts";
 import type { Contract, KV } from "../chain/ports.ts";
@@ -11,7 +11,7 @@ import { ANSWER, missCost, tenth } from "../domain/lot.ts";
 import { NAME_MAX } from "../domain/seal.ts";
 import { tidy } from "../domain/poster.ts";
 import { count, money } from "../domain/say.ts";
-import { inline } from "../domain/when.ts";
+import { inline, readWhen } from "../domain/when.ts";
 import { APP_URL, LABEL, itemLink } from "../site.ts";
 import { World } from "../state/world.ts";
 import type { Happening, Reply, Script, Words } from "./bot.ts";
@@ -48,10 +48,10 @@ const words: Words = {
   failure: (f, sent) => `${f.code === "cash-short" ? `You have ${money(f.have)} and need ${money(f.need)}.` : failed[f.code] ?? "It was turned down."} ${sent === "unknown" ? "It may still go through." : still}`,
 };
 
-const title: Record<Act, string> = { offer: "Make an offer", takeBack: "Take it back", callOff: "Call it off", open: "Finish the sale", settle: "Finish the sale", gotIt: "I have it", noShow: "They never came", object: "I never got it", finish: "Finish it", payBack: "Pay the rest" };
+const title: Record<Act, string> = { offer: "Make an offer", takeBack: "Take it back", callOff: "Call it off", open: "Finish the sale", settle: "Finish the sale", gotIt: "I have it", noShow: "They never came", object: "I never got it", finish: "Finish it", payBack: "Pay the rest", drop: "Give it up", coming: "Say when I’m coming", askNext: "Ask the next one", stepIn: "I’ll take it" };
 const write = "Confirm the amounts";
 /** The first thing to do comes first. */
-const ORDER: readonly Act[] = ["gotIt", "noShow", "object", "open", "settle", "finish", "payBack", "offer", "takeBack", "callOff"];
+const ORDER: readonly Act[] = ["stepIn", "gotIt", "coming", "noShow", "object", "open", "settle", "finish", "askNext", "payBack", "drop", "offer", "takeBack", "callOff"];
 const sell: Option = { id: "sell", title: "Sell something" };
 const all: Option = { id: "all", title: "My things" };
 const MOST = 8;
@@ -73,14 +73,18 @@ const collect = (t: Thing) => `Collect by ${inline(t.full.lot.collectBy, t.now)}
 const limits = (t: Thing) => `${money(t.full.lot.floor)} to ${money(t.full.lot.hold)}`;
 const spoilt = (t: Thing) => `Yours ${wouldnt}: that costs ${money(tenth(t.full.lot))}.`;
 /** How a no-show is shared out, once two days have gone by. `test`: said before a yes. */
+const lostToBoth = (t: Thing) => `If they say it was never handed over, ${money(missCost(t.full.lot))} is lost to both of you.`;
 const split = (t: Thing, test = "") => { const l = t.full.lot, c = money(missCost(l)) + test; return `${t.won ? sellers(c) : yours(c)}, ${goes(money(l.price - missCost(l)), buyer(t))}.`; };
 
 /** What came back to this person, and what didn’t. */
 function home(t: Thing): string {
-  if (t.role !== "in") return "";
+  // Once the next one is asked, what came back to whom is old news.
+  if (t.role !== "in" || t.full.lot.askedAt) return "";
   const l = t.full.lot, cost = l.best > 0 && !t.won && t.spoiled.has(t.place) ? ` ${spoilt(t)}` : "", sum = back(t);
   return `${cost}${sum > 0n ? ` ${l.paidTo >= t.place ? isBack(money(sum)) : `${money(sum)} comes next`}.` : ""}`;
 }
+
+const upNext = (t: Thing) => (t.next && t.acts.includes("askNext") ? ` ${t.next.name || "The next one"} offered ${money(t.next.amount)}.` : "");
 
 /** Where one thing stands, for the person reading it. */
 function line(t: Thing): string {
@@ -102,17 +106,22 @@ function line(t: Thing): string {
       if (!seller && !t.won) return sold + home(t);
       if (late) return `Nobody answered. ${goes(sumOf(t), buyer(t))}.`;
       if (now >= l.collectBy) return `Time’s up. ${seller ? title.noShow : "Have it"}? Say so by ${due(t)}, or ${goes(sumOf(t), buyer(t))}.`;
-      if (t.won) return `Yours for ${sumOf(t)}.${home(t)} ${collect(t)}`;
-      return `${sold} You’re paid when they collect, by ${inline(l.collectBy, now)}.${t.spoiled.size ? ` ${yours(money(tenth(l) * BigInt(t.spoiled.size)))} too: ${t.spoiled.size} ${wouldnt}.` : ""}`;
+      if (t.won) return `Yours for ${sumOf(t)}.${home(t)} ${collect(t)}${l.comesAt ? ` You’re coming ${inline(l.comesAt, now)}.` : ""}`;
+      return `${sold} You’re paid when they collect, ${l.comesAt ? inline(l.comesAt, now) : `by ${inline(l.collectBy, now)}`}.${t.spoiled.size ? ` ${yours(money(tenth(l) * BigInt(t.spoiled.size)))} too: ${t.spoiled.size} ${wouldnt}.` : ""}`;
     case "missed":
       if (!seller && !t.won) return sold + home(t);
       if (late) return `No answer. ${split(t)}`;
       return seller ? `${title.noShow}. No answer by ${due(t)}: ${split(t)}` : `The seller says you never came. Answer by ${due(t)}, or lose ${money(missCost(l))}.`;
+    case "asked":
+      if (t.asked) return `The best offer backed out, and yours was next. Still want it for ${sumOf(t)}? Answer by ${due(t)}.`;
+      if (!seller) return "It fell through.";
+      return late || !l.askedAt ? `${to(t)} ${l.askedAt ? "never answered" : "said no"}.${upNext(t)}` : `${to(t)} is asked, and has until ${due(t)}.`;
     default: {
-      if (!seller && !t.won) return sold + home(t);
+      if (!seller && !t.won) return l.paid === l.price ? sold + home(t) : "It fell through.";
       if (l.paid === l.price) return seller ? `They have it. ${yours(sumOf(t))}.` : `Paid: ${sumOf(t)}.`;
-      const rest = money(l.price - l.paid);
-      return seller ? `It’s over. ${l.paid ? `${yours(money(l.paid))}, ${goes(rest, buyer(t))}` : `${goes(rest, buyer(t))}`}.` : `It’s over. ${isBack(rest)}${l.paid ? `, ${sellers(money(l.paid))}` : ""}.`;
+      const split = l.missedAt > 0 && !l.paid, cost = money(missCost(l)), rest = money(l.price - (split ? missCost(l) : l.paid));
+      if (split) return seller ? `They say it was never handed over. ${cost} is lost to both of you.${upNext(t)}` : `It fell through. ${isBack(rest)}, and ${cost} is lost to both of you.`;
+      return seller ? `It fell through. ${l.paid ? `${yours(money(l.paid))}, ${goes(rest, buyer(t))}` : goes(rest, buyer(t))}.${upNext(t)}` : `It fell through. ${isBack(rest)}${l.paid ? `, ${sellers(money(l.paid))}` : ""}.`;
     }
   }
 }
@@ -136,15 +145,18 @@ function news(t: Thing): Happening[] {
     case "sold":
       if (!seller && !t.won) return lost();
       if (now >= l.collectBy) return tell(late ? "late" : "due");
-      return [...tell("sold"), ...(t.won && now > Math.max(l.collectBy - 86400, l.opensAt + 86400) ? tell("last", `Last day. ${collect(t)}`) : [])];
+      return [...tell(l.askedAt ? `sold ${l.best}` : "sold", seller && l.comesAt ? `Sold to ${to(t)} for ${sumOf(t)}.` : undefined), ...(seller && l.comesAt ? tell(`coming ${l.comesAt}`, `${to(t)} comes ${inline(l.comesAt, now)}.`, { options: [] }) : []), ...(t.won && now > Math.max(l.collectBy - 86400, l.opensAt + 86400) ? tell("last", `Last day. ${collect(t)}`) : [])];
     case "missed": return !seller && !t.won ? lost() : late ? tell("late") : tell("missed", undefined, seller ? known : {});
+    case "asked":
+      if (t.asked) return tell(`asked ${t.place}`);
+      return seller && (late || !l.askedAt) ? tell(`asked ${l.best} over`) : [];
     default: return !seller && !t.won ? lost() : tell("done", undefined, t.won && now < dueAt(t) ? known : {});
   }
 }
 
-const buttons = (t: Thing): Option[] => ORDER.filter((a) => t.acts.includes(a) && !(a === "object" && t.acts.includes("finish"))).map((a) => ({ id: `${a} ${t.id}`, title: a === "offer" && t.role === "in" ? "Change it" : a === "open" && t.spoiled.size ? write : title[a] }));
+const buttons = (t: Thing): Option[] => ORDER.filter((a) => t.acts.includes(a) && !((a === "object" || a === "drop") && t.acts.includes("finish"))).map((a) => ({ id: `${a} ${t.id}`, title: a === "offer" && t.role === "in" ? "Change it" : a === "open" && t.spoiled.size ? write : a === "drop" && t.asked ? "No, thanks" : a === "coming" && t.full.lot.comesAt ? "Change when" : a === "askNext" && t.next?.name ? `Ask ${t.next.name}` : title[a] }));
 /** Still waiting for something to happen. */
-const going = (t: Thing) => !isOver(t) && !(t.full.lot.state === "selling" && t.now >= t.full.lot.opensAt && !t.full.offers.length) && (t.role === "seller" || t.won || t.full.lot.state === "selling" || t.acts.includes("payBack"));
+const going = (t: Thing) => t.asked || t.acts.includes("askNext") || (t.full.lot.state !== "asked" || t.role === "seller") && !isOver(t) && !(t.full.lot.state === "selling" && t.now >= t.full.lot.opensAt && !t.full.offers.length) && (t.role === "seller" || t.won || t.full.lot.state === "selling" || t.acts.includes("payBack"));
 const next = (t: Thing) => { const l = t.full.lot; return l.state === "selling" && t.now < l.opensAt ? l.opensAt : l.state === "sold" && t.now < l.collectBy ? l.collectBy : t.now; };
 /** What needs something soonest comes first. */
 const everything = (k: Look) => [...k.selling, ...k.wanting].sort((a, b) => next(a) - next(b) || a.id - b.id);
@@ -182,7 +194,7 @@ export function makeScript(world: World, ear: Ear, kv: Pick<KV, "get" | "set">):
     const cost = money(tenth(l) < amount ? tenth(l) : amount), hold = money(l.hold);
     return {
       call: await world.seal(t.full, amount, name),
-      review: `Offer ${money(amount)} for ${t.name}${name && ` as ${name}`}? ${t.role === "in" ? `Your ${hold} is already in.` : `${hold}${test} goes in now.`} Win: ${money(l.hold - amount)} back. Lose: ${hold} back. Win and go quiet: ${cost} gone.${name ? "" : " Add a name: “call me Ana”."}`,
+      review: `Offer ${money(amount)} for ${t.name}${name && ` as ${name}`}? ${t.role === "in" ? `Your ${hold} is already in.` : `${hold}${test} goes in now.`} Win: ${money(l.hold - amount)} back. Lose: ${hold} back. Win and back out: ${cost} gone.${name ? "" : " Add a name: “call me Ana”."}`,
       done: `It’s in. Opens ${inline(l.opensAt, t.now)}.`,
       then: [],
     };
@@ -191,7 +203,7 @@ export function makeScript(world: World, ear: Ear, kv: Pick<KV, "get" | "set">):
   const act = async (c: Contract, me: string, t: Thing, a: Act): Promise<Reply> => {
     const { id, name, full: { lot: l, offers } } = t, hold = money(l.hold), price = sumOf(t), key = (k: string) => `${id} ${k}`;
     /** "Red guitar: take it back? $400 in test money comes back." */
-    const sure = (label: string, then: string) => `${name}: ${/^I /.test(label) ? label : label[0]!.toLowerCase() + label.slice(1)}? ${then}`;
+    const sure = (label: string, then: string) => `${name}: ${/^I[ ’]/.test(label) ? label : label[0]!.toLowerCase() + label.slice(1)}? ${then}`;
     const over = { tells: key("done"), then: [] };
     await front(id);
     switch (a) {
@@ -211,11 +223,18 @@ export function makeScript(world: World, ear: Ear, kv: Pick<KV, "get" | "set">):
         };
       }
       case "gotIt": return { call: gotItCall(id), review: sure(title[a], `${sellers(price + test)}.`), done: "Paid. Enjoy it.", ...over };
-      case "noShow": return { call: noShowCall(id), review: sure(title[a], `No answer by ${inline(t.now + ANSWER, t.now)}: ${split(t, test)}`), done: "I’ll ask them.", tells: key("missed"), then: [] };
-      case "object": return { call: objectCall(id), review: sure(title[a], `${goes(price + test, "you")}.`), done: `${isBack(price)}.`, ...over };
+      case "noShow": return { call: noShowCall(id), review: sure(title[a], `No answer by ${inline(t.now + ANSWER, t.now)}: ${split(t, test)} ${lostToBoth(t)}`), done: "I’ll ask them.", tells: key("missed"), then: [] };
+      case "object": return { call: objectCall(id), review: sure(title[a], `${goes(money(l.price - missCost(l)) + test, "you")}, and ${money(missCost(l))} is lost to both of you.`), done: `${isBack(money(l.price - missCost(l)))}.`, ...over };
+      case "drop": return t.asked
+        ? { call: dropCall(id), review: `${name}: say no? It costs you nothing.`, done: "I’ll tell them.", then: [] }
+        : { call: dropCall(id), review: sure(title[a], `${goes(money(l.price - missCost(l)) + test, "you")}, ${sellers(money(missCost(l)))}.`), done: `${isBack(money(l.price - missCost(l)))}.`, ...over };
+      case "stepIn": return { call: stepInCall(id, l.price), review: sure(title[a], `${price}${test} goes in now. You have three days to collect. Back out: ${money(missCost(l))} gone.`), done: "It’s yours.", then: [], after: async () => { const x = await find(c, me, id); return x ? { text: `${name}. ${line(x)}`, options: buttons(x) } : null; }, tells: key(`sold ${l.best}`) };
+      case "askNext": return { call: askNextCall(id), review: `${name}: ask ${t.next?.name || "the next one"} for ${money(t.next?.amount ?? 0n)}? They have two days to answer.`, done: "Asked.", then: [] };
+      case "coming": return { say: `When? Type a day and an hour, like “tomorrow 3 pm”, by ${inline(l.collectBy, t.now)}.`, options: [] };
       case "finish": {
         const missed = l.state === "missed", mine = missed ? (t.won ? l.price - missCost(l) : missCost(l)) : t.won ? l.price : 0n;
-        return { call: finishCall(id), review: sure(title[a], missed ? split(t, test) : `${goes(price + test, buyer(t))}.`), done: mine > 0n ? `${yours(money(mine))}.` : "Done.", ...over };
+        return { call: finishCall(id), review: sure(title[a], missed ? split(t, test) : `${goes(price + test, buyer(t))}.`), done: mine > 0n ? `${yours(money(mine))}.` : "Done.", ...over,
+          ...(t.role === "seller" ? { after: async () => { const x = await find(c, me, id); return x ? { text: `${name}. ${line(x)}`, options: buttons(x) } : null; } } : {}) };
       }
       case "payBack": return { call: payBackCall(id), review: sure(title[a], `The next ${count(Math.min(10, offers.length - l.paidTo), "person", "people")} get${offers.length - l.paidTo === 1 ? "s" : ""} their test money back.`), done: "Done.", then: [] };
     }
@@ -250,6 +269,8 @@ export function makeScript(world: World, ear: Ear, kv: Pick<KV, "get" | "set">):
       const named = (s: string) => { const w = s.replace(/^(?:the|my) /, ""); return w.length < 3 ? [] : known.filter((x) => { const n = x.name.toLowerCase(); return n.includes(w) || w.includes(n); }); };
       // "240", "$240", "offer 240 for the guitar"
       const m = /^(?:i(?:'d|'ll| would)? (?:offer|give|pay)|(?:my )?offer(?: is)?|how about|make it|(?:change|raise|lower) (?:it )?to)?\s*(\$?\s*[\d.,]*\d)\s*(?:dollars|cash|usd|bucks)?(?:\s+(?:for|on)\s+(.+))?$/.exec(low);
+      const when = t?.acts.includes("coming") ? readWhen(low.replace(/^(?:i(?:'m|'ll| will| am)? (?:come|coming|be there)|see you|on|at)\s+/, ""), c.now()) : null;
+      if (t && when !== null) return when > t.full.lot.collectBy ? act(c, me, t, "coming") : { call: comingCall(t.id, when), review: `${t.name}: you come ${inline(when, t.now)}?`, done: "I’ll tell them.", then: [] };
       const amount = m ? parseCash(m[1]!) : null;
       const open = known.filter((x) => x.acts.includes("offer"));
       if (amount !== null) {

@@ -13,6 +13,8 @@ export interface Ask {
   rows: readonly (readonly [string, string])[];
   /** A field the person fills in on the sheet, such as the name on an offer. */
   field?: { label: string; value: string; max: number; set(v: string): void };
+  /** Or a list to pick one from. */
+  pick?: { label: string; value: number; all: readonly { v: number; t: string }[]; set(v: number): void };
   yes: string;
   /** Makes the call. It may have to store a photo first. */
   call(): Promise<Call>;
@@ -53,15 +55,16 @@ export class Sheet {
     [this.ask, this.call, this.stop] = [ask, null, null];
     this.title.textContent = ask.title;
     put(this.rows, ask.rows.map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, said(v)))));
-    const f = ask.field;
-    put(this.own, f ? el("label", {}, el("span", {}, f.label), el("input", { value: f.value, maxlength: f.max, autocomplete: "off", "data-content": true, "data-key": "field", oninput: (e) => { f.set((e.target as HTMLInputElement).value); this.call = null; } })) : null);
+    const f = ask.field, p = ask.pick;
+    put(this.own, f ? el("label", {}, el("span", {}, f.label), el("input", { value: f.value, maxlength: f.max, autocomplete: "off", "data-content": true, "data-key": "field", oninput: (e) => { f.set((e.target as HTMLInputElement).value); this.call = null; } }))
+      : p ? el("label", {}, el("span", {}, p.label), el("select", { "data-key": "field", onchange: (e) => { p.set(Number((e.target as HTMLSelectElement).value)); this.call = null; } }, p.all.map((o) => el("option", { value: o.v, selected: o.v === p.value }, o.t)))) : null);
     // The page behind stays where it was.
     document.documentElement.style.setProperty("--held", `${-scrollY}px`);
     document.getElementById("app")?.classList.add("is-held");
     this.el.showModal();
     this.title.focus();
     this.draw();
-    if (!ask.photo && !f) void this.check();
+    if (!ask.photo && !f && !p) void this.check();
   }
   /** Checks the call, storing a photo first when there is one. */
   private async check(): Promise<boolean> {

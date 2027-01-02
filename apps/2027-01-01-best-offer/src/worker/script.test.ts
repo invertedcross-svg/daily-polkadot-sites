@@ -58,7 +58,7 @@ test("an offer from a pasted link to the money in, with no page", async () => {
   for (const odd of ["a lot", "-5", "240.1234567"]) { await p.say(odd); assert.equal(p.last(), "Red guitar: type an amount, $150 to $400.", odd); }
   assert.equal(await p.purse(), 2000);
   await p.say("$240");
-  assert.equal(p.last(), "Offer $240 for Red guitar as You? $400 in test money goes in now. Win: $160 back. Lose: $400 back. Win and go quiet: $40 gone.");
+  assert.equal(p.last(), "Offer $240 for Red guitar as You? $400 in test money goes in now. Win: $160 back. Lose: $400 back. Win and back out: $40 gone.");
   assert.equal(await p.purse(), 2000);
   await p.press("No");
   await p.say("offer 240 for the guitar");
@@ -89,7 +89,7 @@ test("the bounds themselves are fine, and a small offer never risks more than it
   const c = lamp(), p = await phone(c, "ana");
   await p.say(LINK);
   await p.say("$60");
-  assert.match(p.last(), /Win: \$0 back\. Lose: \$60 back\. Win and go quiet: \$6 gone\./);
+  assert.match(p.last(), /Win: \$0 back\. Lose: \$60 back\. Win and back out: \$6 gone\./);
   await p.say("$20");
   await p.say("yes");
   opened(c);
@@ -151,7 +151,7 @@ test("nobody came: two days to answer, then a tenth of the sum is the seller’s
   await yes(jun, "They never came");
   await tomas.look();
   assert.match(tomas.last(), /^Violet armchair\. The seller says you never came\. Answer by Wednesday, 1\u00a0pm, or lose \$20\.$/);
-  assert.deepEqual(tomas.titles(), ["I have it", "I never got it"]);
+  assert.deepEqual(tomas.titles(), ["I have it", "I never got it", "Give it up"]);
   c.advance(2 * DAY);
   await jun.look();
   const [a, b] = [await jun.purse(), await tomas.purse()];
@@ -160,7 +160,7 @@ test("nobody came: two days to answer, then a tenth of the sum is the seller’s
   await jun.press("Yes");
   assert.deepEqual([await jun.purse(), await tomas.purse()], [a + 20, b + 120]);
   await tomas.look();
-  assert.ok(tomas.said.some((s) => s.text === "Violet armchair. It’s over. $120 is back with you, $20 is the seller’s."));
+  assert.ok(tomas.said.some((s) => s.text === "Violet armchair. It fell through. $120 is back with you, $20 is the seller’s."));
 });
 
 test("a no-show on a small price never costs more than the price", async () => {
@@ -173,17 +173,77 @@ test("a no-show on a small price never costs more than the price", async () => {
   until(c, COLLECT + 1);
   await jun.look();
   await jun.press("They never came");
-  assert.match(jun.last(), /\$3 in test money is yours, \$0 goes back to Ana\.$/);
+  assert.match(jun.last(), /\$3 in test money is yours, \$0 goes back to Ana\./);
 });
 
-test("it was never handed over, or nobody says a word: all of it goes back", async () => {
-  for (const title of ["I never got it", "Finish it"] as const) {
+test("the winner gives it up: a tenth to the seller, and the next best steps in at their own price", async () => {
+  const c = lamp([["ana", 35], ["leo", 50], ["ida", 30]]), [jun, ana, leo] = [await phone(c, "jun"), await phone(c, "ana"), await phone(c, "leo")];
+  opened(c);
+  await leo.look();
+  await yes(leo, "Finish the sale");
+  await leo.press("Give it up");
+  assert.equal(leo.last(), "Tall lamp: give it up? $44 in test money goes back to you, $6 is the seller’s.");
+  await leo.press("Yes");
+  assert.equal(await leo.purse(), 1994);
+  await jun.look();
+  assert.equal(jun.last(), "Tall lamp. It fell through. $6 is yours, $44 goes back to Leo. Ana offered $35.");
+  assert.deepEqual(jun.titles(), ["Ask Ana"]);
+  await yes(jun, "Ask Ana");
+  await ana.look();
+  assert.match(ana.last(), /^Tall lamp\. The best offer backed out, and yours was next\. Still want it for \$35\? Answer by /);
+  assert.deepEqual(ana.titles(), ["I’ll take it", "No, thanks"]);
+  await yes(ana, "I’ll take it");
+  assert.match(ana.last(), /^Tall lamp\. Yours for \$35\. Collect by /);
+  await ana.press("Say when I’m coming");
+  await ana.say("tomorrow 3 pm");
+  assert.equal(ana.last(), "Tall lamp: you come tomorrow, 3\u00a0pm?");
+  await ana.press("Yes");
+  await jun.look();
+  assert.ok(jun.said.some((s) => s.text === "Tall lamp. Ana comes tomorrow, 3\u00a0pm."));
+  await ana.say("lamp");
+  await yes(ana, "I have it");
+  assert.deepEqual([await ana.purse(), await jun.purse()], [1965, 2041]);
+});
+
+test("whoever is asked can say no, and the seller asks on", async () => {
+  const c = lamp([["ana", 35], ["leo", 50], ["ida", 30]]), [jun, ana, leo] = [await phone(c, "jun"), await phone(c, "ana"), await phone(c, "leo")];
+  opened(c);
+  await leo.look();
+  await yes(leo, "Finish the sale");
+  await yes(leo, "Give it up");
+  await jun.look();
+  await yes(jun, "Ask Ana");
+  await ana.look();
+  await yes(ana, "No, thanks");
+  assert.equal(await ana.purse(), 2000);
+  await jun.look();
+  assert.equal(jun.last(), "Tall lamp. Ana said no. Ida offered $30.");
+  assert.deepEqual(jun.titles(), ["Ask Ida"]);
+});
+
+test("when the two disagree a tenth is lost to both", async () => {
+  const c = lamp([["ana", 35]]), ana = await phone(c, "ana"), jun = await phone(c, "jun");
+  opened(c);
+  await ana.look();
+  await yes(ana, "Finish the sale");
+  until(c, COLLECT + 1);
+  await jun.look();
+  await yes(jun, "They never came");
+  await ana.look();
+  await yes(ana, "I never got it");
+  assert.deepEqual([await ana.purse(), await jun.purse()], [1994, 2000]);
+  await jun.look();
+  assert.equal(jun.last(), "Tall lamp. They say it was never handed over. $6 is lost to both of you.");
+});
+
+test("nobody says a word: all of it goes back", async () => {
+  for (const title of ["Finish it"] as const) {
     const c = lamp([["ana", 35]]), ana = await phone(c, "ana");
     opened(c);
     await ana.look();
     await yes(ana, "Finish the sale");
     assert.equal(await ana.purse(), 1965);
-    until(c, title === "Finish it" ? COLLECT + 2 * DAY : COLLECT);
+    until(c, COLLECT + 2 * DAY);
     await ana.look();
     await yes(ana, title);
     assert.equal(await ana.purse(), 2000);

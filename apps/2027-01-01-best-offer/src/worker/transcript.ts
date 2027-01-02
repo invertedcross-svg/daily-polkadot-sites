@@ -100,10 +100,18 @@ async function armchair(): Promise<void> {
   await all(jun);
   day("Sunday, 9:30 pm", at(2027, 1, 3, 21, 30));
   await all(jun, tomas, ana);
-  day("Monday, 1 pm: nobody came for the armchair, and Jun was out when Ana came for the lamp", at(2027, 1, 4, 13));
-  await all(jun, tomas, ana);
-  await ana.press("I never got it");
+  await ana.say("lamp");
+  await ana.press("Say when I’m coming");
+  await ana.say("tomorrow 11 am");
   await ana.press("Yes");
+  await all(jun);
+  day("Monday, 11 am: Ana is at the door", at(2027, 1, 4, 11));
+  await ana.say("lamp");
+  await ana.press("I have it");
+  await ana.press("Yes");
+  await all(jun);
+  day("Monday, 1 pm: nobody came for the armchair", at(2027, 1, 4, 13));
+  await all(jun, tomas, ana);
   await jun.say("armchair");
   await jun.press("They never came");
   await jun.press("Yes");
@@ -112,7 +120,15 @@ async function armchair(): Promise<void> {
   await all(jun, tomas);
   await jun.press("Finish it");
   await jun.press("Yes");
-  await all(jun, tomas);
+  await all(tomas);
+  await jun.press("Ask Ana");
+  await jun.press("Yes");
+  await all(tomas, ana);
+  await ana.press("I’ll take it");
+  await ana.press("Yes");
+  await ana.say("tomorrow 5 pm");
+  await ana.press("Yes");
+  await all(jun);
 }
 
 async function auction(): Promise<void> {

@@ -49,9 +49,9 @@ export function breakName(name: string, measure: Measure, most: number): string[
 /** On a phone: the name in the top 290, the thing at the right, from behind the form up through the bars. */
 export function onPhone(name: string, measure: Measure, o: Outline, bars: { top: number; bottom: number }, cut: boolean): Poster {
   const M = 15, right = 376;
-  const w = !cut ? 200 : o.ratio <= 0.5 ? 286 : o.ratio >= 0.7 ? 334 : 286 + (o.ratio - 0.5) * 240;
+  const w = !cut ? 212 : o.ratio <= 0.5 ? 286 : o.ratio >= 0.7 ? 334 : 286 + (o.ratio - 0.5) * 240;
   let h = Math.min(690, w / o.ratio);
-  const x = !cut ? 190 : o.ratio <= 0.45 ? 165 : o.ratio < 0.7 ? 206 : 166;
+  const x = !cut ? 178 : o.ratio <= 0.45 ? 165 : o.ratio < 0.7 ? 206 : 166;
   // A tall thing starts at the top edge; a low one stands at the foot of the bars.
   let y = h > 424 ? 206 - (h - 424) * 0.714 : bars.bottom + 7 - h;
   // A photo that keeps its background is a block in the grid, as tall as the bars.
@@ -63,8 +63,8 @@ export function onPhone(name: string, measure: Measure, o: Outline, bars: { top:
   for (; size > 44; size -= 1) {
     const ok = lines.every((l, i) => {
       const base = baselines()[i]!, end = M + measure(l) * size, touch = reach(o, thing, base - size * X_HEIGHT, base);
-      // It may cross the tip of the last letter, or cover the feet of the letters from below.
-      return end <= touch + size * 0.06 || reach(o, thing, base - size * X_HEIGHT, base - size * 0.3) === Infinity && reach(o, thing, base - size * 0.3, base) !== Infinity;
+      // It stands clear of the last letter, or covers the feet of the letters from below.
+      return end <= touch || reach(o, thing, base - size * X_HEIGHT, base - size * 0.3) === Infinity && reach(o, thing, base - size * 0.3, base) !== Infinity;
     });
     if (ok) break;
   }
@@ -73,7 +73,9 @@ export function onPhone(name: string, measure: Measure, o: Outline, bars: { top:
 
 /** On a desktop: the name on one line across the whole width, and the thing between its words or under it. */
 export function onDesktop(name: string, measure: Measure, o: Outline, width: number, height: number, bars: { top: number }, panel: number, cut: boolean): Poster {
-  const M = 30, words = name.trim().split(/\s+/), full = measure(words.join(" ")), tall = cut && o.ratio < 0.5;
+  const M = 30, words = name.trim().split(/\s+/), full = measure(words.join(" ")), upper = o.left.map((l, i) => (o.right[i] ?? 0) - l).slice(0, Math.ceil(o.left.length * 0.25));
+  // Only something slim at the top can stand between two words. Anything else stands under the name.
+  const tall = cut && o.ratio < 0.5 && Math.max(...upper) < 0.5;
   let size = Math.min(334, (width - 2 * M) / (full + (tall && words.length > 1 ? 0.16 : 0)));
   const base = Math.min(306, 62 + size * CAP + Math.max(0, (bars.top - 96 - 62 - size * CAP) * 0.5));
   let gap = 0;

@@ -75,3 +75,13 @@ export const setDay = (now: number, n: number, hour: number): number => { const 
 export const signTime = (t: number, now: number): string => `${daysTo(t, now) === 0 ? (hourOf(t) >= 17 ? "tonight" : "today") : Math.abs(daysTo(t, now)) < 7 ? weekday(t) : monthDay(t)}, ${clock(t)}`;
 /** When an offer came: "Mon 9:12 am". */
 export const stamp = (t: number): string => `${weekday(t).slice(0, 3)}${NB}${clock(t)}`;
+
+/** The full hours from 8 am to 8 pm between `now` and `until`. */
+export function slots(now: number, until: number): number[] {
+  const d = date(now), out: number[] = [];
+  for (let n = 0; n <= daysTo(until, now); n++) for (let h = 8; h <= 20; h++) {
+    const t = at(d.getFullYear(), d.getMonth() + 1, d.getDate() + n, h);
+    if (t > now && t <= until) out.push(t);
+  }
+  return out;
+}

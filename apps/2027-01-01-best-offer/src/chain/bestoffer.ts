@@ -24,6 +24,11 @@ export const noShowCall = (id: number): Call => ({ fn: "noShow", args: [BigInt(i
 export const objectCall = (id: number): Call => ({ fn: "object", args: [BigInt(id)] });
 export const finishCall = (id: number): Call => ({ fn: "finish", args: [BigInt(id)] });
 
+/** Gives it up after winning, or says no after being asked. */
+export const dropCall = (id: number): Call => ({ fn: "drop", args: [BigInt(id)] });
+export const comingCall = (id: number, at: number): Call => ({ fn: "coming", args: [BigInt(id), BigInt(at)] });
+export const askNextCall = (id: number): Call => ({ fn: "askNext", args: [BigInt(id)] });
+export const stepInCall = (id: number, price: bigint): Call => ({ fn: "stepIn", args: [BigInt(id)], takes: price });
 export const withdrawCall = (): Call => ({ fn: "withdraw", args: [] });
 
 type Raw = Record<string, unknown>;
@@ -31,7 +36,7 @@ const low = (x: unknown) => String(x).toLowerCase();
 const toLot = (r: Raw): Lot => ({
   seller: low(r.seller), buyer: low(r.buyer), name: String(r.name), poster: low(r.poster), state: d.STATES[Number(r.state)]!,
   floor: BigInt(r.floor as bigint), hold: BigInt(r.hold as bigint), price: BigInt(r.price as bigint), paid: BigInt(r.paid as bigint),
-  listedAt: Number(r.listedAt), opensAt: Number(r.opensAt), collectBy: Number(r.collectBy), missedAt: Number(r.missedAt),
+  listedAt: Number(r.listedAt), opensAt: Number(r.opensAt), collectBy: Number(r.collectBy), missedAt: Number(r.missedAt), askedAt: Number(r.askedAt), comesAt: Number(r.comesAt),
   shown: Number(r.shown), paidTo: Number(r.paidTo), best: Number(r.best),
 });
 const toOffer = (r: Raw): Offer => ({ who: low(r.who), at: Number(r.at), open: Number(r.mark) === 2, amount: BigInt(r.amount as bigint), commit: low(r.commit), shut: low(r.shut) });
@@ -87,11 +92,12 @@ function settle(id: number, x: { lot: Lot; offers: Offer[] }, c: Ctx): void {
   else { l.state = "unsold"; c.emit("Unsold", { id: BigInt(id) }); }
   payBack(x, c);
 }
-function finish(x: { lot: Lot }, toSeller: bigint, c: Ctx): void {
+function finish(x: { lot: Lot }, toSeller: bigint, c: Ctx, toBuyer = x.lot.price - toSeller): void {
   const l = x.lot;
   [l.state, l.paid] = ["done", toSeller];
   if (toSeller) c.pay(l.seller, toSeller);
-  if (l.price > toSeller) c.pay(l.buyer, l.price - toSeller);
+  if (toBuyer) c.pay(l.buyer, toBuyer);
+  c.emit("Finished", { toSeller, toBuyer });
 }
 
 export const rules: Rules<World> = {
@@ -112,7 +118,7 @@ export const rules: Rules<World> = {
       if (f === 0n || h < f) c.fail("BadPrice");
       if (o <= c.now || o > c.now + d.LONGEST || b < o + d.SOONEST || b > o + d.COLLECT) c.fail("BadTime");
       const id = s.lots.size + 1;
-      s.lots.set(id, { lot: { seller: c.me, name: String(name), poster: low(poster), state: "selling", floor: f, hold: h, price: 0n, paid: 0n, buyer: NONE, listedAt: c.now, opensAt: o, collectBy: b, missedAt: 0, shown: 0, paidTo: 0, best: 0 }, offers: [] });
+      s.lots.set(id, { lot: { seller: c.me, name: String(name), poster: low(poster), state: "selling", floor: f, hold: h, price: 0n, paid: 0n, buyer: NONE, listedAt: c.now, opensAt: o, collectBy: b, missedAt: 0, askedAt: 0, comesAt: 0, shown: 0, paidTo: 0, best: 0 }, offers: [] });
       c.emit("Listed", { id: BigInt(id), seller: c.me, opensAt });
     },
     offer: (s, [id, commit, shut], c) => {
@@ -175,7 +181,6 @@ export const rules: Rules<World> = {
       const x = waiting(s, id, c);
       if (x.lot.buyer !== c.me) c.fail("NotYours");
       finish(x, x.lot.price, c);
-      c.emit("Finished", { id, toSeller: x.lot.price, toBuyer: 0n });
     },
     noShow: (s, [id], c) => {
       const { lot: l } = waiting(s, id, c);
@@ -189,17 +194,54 @@ export const rules: Rules<World> = {
     object: (s, [id], c) => {
       const x = waiting(s, id, c), l = x.lot;
       if (l.buyer !== c.me) c.fail("NotYours");
-      if (c.now < l.collectBy) c.fail("TooEarly", BigInt(l.collectBy));
-      if (l.state === "missed" && c.now >= l.missedAt + d.ANSWER) c.fail("TooLate");
-      finish(x, 0n, c);
-      c.emit("Finished", { id, toSeller: 0n, toBuyer: l.price });
+      if (l.state !== "missed") c.fail("TooEarly", BigInt(l.collectBy));
+      if (c.now >= l.missedAt + d.ANSWER) c.fail("TooLate");
+      finish(x, 0n, c, l.price - d.missCost(l)); // the tenth is lost to both
+    },
+    coming: (s, [id, at], c) => {
+      const { lot: l } = waiting(s, id, c);
+      if (l.buyer !== c.me) c.fail("NotYours");
+      if (l.state !== "sold" || c.now >= l.collectBy) c.fail("TooLate");
+      if (Number(at) < c.now || Number(at) > l.collectBy) c.fail("BadTime");
+      l.comesAt = Number(at);
+      c.emit("Coming", { id, at });
+    },
+    drop: (s, [id], c) => {
+      const x = lotOr(s, id), l = x.lot;
+      if (l.state === "asked") {
+        if (l.buyer !== c.me) c.fail("NotYours");
+        if (!l.askedAt) c.fail("AlreadyOver");
+        l.askedAt = 0;
+        c.emit("SaidNo", { id, who: c.me });
+        return;
+      }
+      waiting(s, id, c);
+      if (l.buyer !== c.me) c.fail("NotYours");
+      finish(x, d.missCost(l), c);
+    },
+    askNext: (s, [id], c) => {
+      const x = lotOr(s, id), l = x.lot;
+      if (l.seller !== c.me) c.fail("NotYours");
+      if (!d.fell(l) || d.asking(l, c.now)) c.fail("AlreadyOver");
+      if (l.paidTo < x.offers.length) c.fail("StillPaying");
+      const next = d.nextBest(x.offers, l.best), o = x.offers[next - 1];
+      if (!o) return c.fail("NothingLeft");
+      Object.assign(l, { best: next, buyer: o.who, price: o.amount, state: "asked", askedAt: c.now, paid: 0n, missedAt: 0, comesAt: 0 });
+      c.emit("Asked", { id, who: o.who, price: o.amount });
+    },
+    stepIn: (s, [id], c) => {
+      const { lot: l } = lotOr(s, id);
+      if (l.state !== "asked") c.fail("AlreadyOver");
+      if (l.buyer !== c.me) c.fail("NotYours");
+      if (!d.asking(l, c.now)) c.fail("TooLate");
+      c.pull(l.price, "NoCash");
+      [l.state, l.collectBy] = ["sold", c.now + d.STEPPED];
+      c.emit("Sold", { id, buyer: c.me, price: l.price });
     },
     finish: (s, [id], c) => {
       const x = waiting(s, id, c), l = x.lot, missed = l.state === "missed", due = (missed ? l.missedAt : l.collectBy) + d.ANSWER;
       if (c.now < due) c.fail("TooEarly", BigInt(due));
-      const cost = missed ? d.missCost(l) : 0n;
-      finish(x, cost, c);
-      c.emit("Finished", { id, toSeller: cost, toBuyer: l.price - cost });
+      finish(x, missed ? d.missCost(l) : 0n, c);
     },
   },
 };

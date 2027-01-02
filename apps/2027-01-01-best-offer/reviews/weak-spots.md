@@ -13,12 +13,13 @@
 - Any phone that opens the page or the chat after the closing second opens every offer in one call. If some are still shut twelve hours later, anyone can close the sale without them, and each costs its maker a tenth. So someone could open only their own and hope no other phone looks for twelve hours. If none was opened, everyone gets everything back.
 - The clock is run by a group of organizations. If enough of them worked together they could open offers early.
 
-- Only silence costs a winner money. One who never came but says it was never handed over gets everything back, because nobody can prove who was there. The seller then sees who was next and can put it up again with one tap.
-- The two sides don't agree a time in the product. The sale has a last day to collect, and a place.
+- It can't know who didn't turn up. When the two disagree, a tenth is lost to both. A spiteful seller can cost an honest buyer that much, and gains nothing by it. A buyer who meets silence gets everything back.
+- Whoever was next can say no. They had their money back and owe nothing.
+- The address is on the poster, for everyone. A street corner does.
 
 ## What it reveals
 - How many offers there are and when each came, before closing. Every amount and account after closing, for good.
-- Where to collect the thing. A seller who doesn't want their address on a public poster can write a street corner.
+- Where to collect the thing. A seller can write a street corner instead.
 
 ## Limits
 - At most 40 offers on one thing. Photos last about two weeks. Paseo is a test network and can be reset.
@@ -29,7 +30,6 @@
 - A poster with no offers keeps eight pale bars. They are the places for them.
 - Names are set as large as the poster allows, so their sizes aren't the five in `direction.json`.
 - A photo that keeps its background stays a rectangle, and its edges are trimmed on a phone.
-- 'I have it' and 'Get it back' look the same on purpose: neither is the answer we want.
 
 ## A hostile person
 - *Fills a sale with empty offers:* each needs the whole sum, and taking one back frees its place.
@@ -40,4 +40,4 @@
 ## A confused person
 - *Two tabs, or a refresh while signing:* the page reads the chain again, and an offer made twice replaces the first.
 - *Changes their phone before closing:* their own number isn't shown, but the offer still opens with the others.
-- *Comes late:* the money waits two days for an answer before a tenth can be kept.
+- *Comes late:* the money waits two days for an answer before the tenth is the seller's.

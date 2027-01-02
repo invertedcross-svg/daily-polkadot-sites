@@ -52,7 +52,7 @@ Sunday, 6 pm: they open together. Tomas's is best. $90 comes back to him, and $4
 
 Tuesday: Tomas collects the guitar, and taps "I have it" at the counter. Noor's phone says Paid. She lets go of the case.
 
-The same week Jun, who is moving out, sells an armchair from $60. Nobody comes on the day: Jun says so, the buyer doesn't answer, and $20 is Jun's.
+The same week Jun, who is moving out, sells an armchair from $60. Nobody comes on the day: Jun says so, the buyer doesn't answer, and $20 is Jun's. Jun asks Ana, who was next at $130, and she takes it.
 
 Every name, amount, time and place here is something the person setting it up types in.
 
@@ -72,7 +72,7 @@ Every name, amount, time and place here is something the person setting it up ty
 - *Hidden price, visible money:* everyone puts in the same amount, set by the seller. Offers go up to it.
 - *Who opens the offers:* each is locked to the closing second with a public clock (drand). Any phone can open all of them after it. Nobody has to come back.
 - *An offer that won't open:* only its maker can have spoiled it. It costs them a tenth, and it can't win.
-- *Pickup:* the buyer taps before the thing leaves. Buyer never comes: the seller says so, and after two days without an answer keeps a tenth of the price. Seller never hands it over: the buyer says so, and it all goes back. Silence from both: it goes back.
+- *Pickup:* the buyer taps before the thing leaves. The buyer can say when they will come. Backing out costs the buyer a tenth of the sum, which is the seller's, whether they say so or never come and never answer. If the two disagree about who didn't turn up, that tenth is lost to both, so neither gains by lying. Silence from both: it all goes back. When a sale falls through, the seller can ask whoever was next, at their own price.
 
 **What a stranger can see on the chain:** each poster, how many offers it has and when each came, every amount after closing, the accounts (not names), and where to collect.
 

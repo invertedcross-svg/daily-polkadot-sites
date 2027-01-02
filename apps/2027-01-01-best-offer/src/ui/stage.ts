@@ -57,6 +57,7 @@ export class Stage {
     }
     this.img.hidden = !picture;
     this.img.classList.toggle("is-photo", !this.cut);
+    this.el.classList.toggle("has-photo", !!picture && !this.cut);
     this.fit();
   }
   fit(f: Frame = frame()): void {

@@ -90,6 +90,16 @@
       "wait": 800
     },
     {
+      "name": "armchair-fell",
+      "hash": "#demo=fell",
+      "wait": 800
+    },
+    {
+      "name": "armchair-asked",
+      "hash": "#demo=asked",
+      "wait": 800
+    },
+    {
       "name": "chair-off",
       "hash": "#demo=off",
       "wait": 800

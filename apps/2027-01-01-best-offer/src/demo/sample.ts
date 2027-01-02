@@ -2,7 +2,7 @@
 // is the only place it lives. Times are local, so "Sunday, 6 pm" reads the same everywhere.
 
 import { keccak256, stringToHex } from "viem";
-import { listCall, noShowCall, offerCall, openCall, rules, settleCall, callOffCall, type World } from "../chain/bestoffer.ts";
+import { askNextCall, comingCall, dropCall, listCall, noShowCall, offerCall, openCall, rules, settleCall, callOffCall, type World } from "../chain/bestoffer.ts";
 import { ChainError } from "../chain/errors.ts";
 import { FakeFiles, type FakeContract } from "../chain/fake.ts";
 import type { Files, Hex } from "../chain/ports.ts";
@@ -99,12 +99,19 @@ const armchair = (c: C) => {
   return to(c, at(2027, 1, 4, 13));
 };
 
-export const STAGES = ["start", "sealed", "soon", "open", "lost", "won", "seller", "sold", "stall", "photo", "noone", "missed", "over", "home", "new", "empty", "gone", "off", "quiet", "refused", "short", "noclock", "done"] as const;
+/** The same armchair, but Tomas says on Sunday that he doesn’t want it after all. */
+const dropped = (c: C) => {
+  const u = UPS[2]!;
+  week(c, u.opensAt + 60).as(PEOPLE.jun).run(openCall(ARMCHAIR, u.offers.map(([who, dollars], i) => ({ place: i + 1, amount: cash(dollars), salt: saltOf(who) }))));
+  return to(c, at(2027, 1, 3, 10)).as(PEOPLE.tomas).run(dropCall(ARMCHAIR));
+};
+
+export const STAGES = ["start", "sealed", "soon", "open", "lost", "won", "seller", "sold", "stall", "photo", "noone", "missed", "over", "fell", "asked", "home", "new", "empty", "gone", "off", "quiet", "refused", "short", "noclock", "done"] as const;
 export type Stage = (typeof STAGES)[number];
 export type Opens = { at: "lot"; id: number } | { at: "stall"; who: string } | { at: "home" } | { at: "new" };
 const guitar: Opens = { at: "lot", id: GUITAR }, chairs: Opens = { at: "lot", id: ARMCHAIR };
 export const OPENS: Record<Stage, Opens> = {
-  start: guitar, sealed: guitar, soon: guitar, open: guitar, lost: guitar, won: guitar, seller: guitar, sold: guitar, stall: { at: "stall", who: PEOPLE.noor }, photo: { at: "lot", id: BIKE }, noone: chairs, missed: chairs, over: chairs,
+  start: guitar, sealed: guitar, soon: guitar, open: guitar, lost: guitar, won: guitar, seller: guitar, sold: guitar, stall: { at: "stall", who: PEOPLE.noor }, photo: { at: "lot", id: BIKE }, noone: chairs, missed: chairs, over: chairs, fell: chairs, asked: chairs,
   home: { at: "home" }, new: { at: "new" }, empty: { at: "home" }, gone: { at: "lot", id: 99 }, off: { at: "lot", id: CHAIR }, quiet: { at: "lot", id: 6 }, refused: guitar, short: guitar, noclock: guitar, done: guitar,
 };
 /** What the visitor offers in the stages after their tap. */
@@ -124,12 +131,15 @@ export const sample: Scenario<World, Stage> = {
     lost: { as: PEOPLE.you, play: sold },
     won: { as: PEOPLE.tomas, play: sold },
     seller: { as: PEOPLE.noor, play: saturday },
-    sold: { as: PEOPLE.noor, play: sold },
+    sold: { as: PEOPLE.noor, play: (c) => { to(sold(c), OPEN + 7200).as(PEOPLE.tomas).run(comingCall(GUITAR, at(2027, 1, 5, 11))); } },
     stall: { as: PEOPLE.you, play: saturday },
     photo: { as: PEOPLE.you, play: saturday },
     noone: { as: PEOPLE.jun, play: armchair },
     missed: { as: PEOPLE.tomas, play: (c) => { armchair(c).as(PEOPLE.jun).run(noShowCall(ARMCHAIR)); } },
     over: { as: PEOPLE.jun, play: (c) => { armchair(c).as(PEOPLE.jun).run(noShowCall(ARMCHAIR)); to(c, at(2027, 1, 6, 14)); } },
+    /** Tomas gives it up, and Ana was next. */
+    fell: { as: PEOPLE.jun, play: dropped },
+    asked: { as: PEOPLE.ana, play: (c) => { dropped(c).as(PEOPLE.jun).run(askNextCall(ARMCHAIR)); } },
     home: { as: PEOPLE.noor, play: saturday },
     new: { as: PEOPLE.noor, play: saturday },
     empty: { as: PEOPLE.nobody, play: saturday },
