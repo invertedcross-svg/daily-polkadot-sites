@@ -9,3 +9,4 @@
 | `boots-*` | [Boots](https://www.metmuseum.org/art/collection/search/158359) | British | 1790–1820 | The Metropolitan Museum of Art | [Public domain, open access (CC0)](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `horn-*` | [Circular Trumpet](https://www.metmuseum.org/art/collection/search/824266) | French | ca. 1830 | The Metropolitan Museum of Art | [Public domain, open access (CC0)](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `trumpet-*` | [Valve Trumpet](https://www.metmuseum.org/art/collection/search/503553) | Elbridge G. Wright | ca. 1845 | The Metropolitan Museum of Art | [Public domain, open access (CC0)](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `bike-*` | [Austrianfolderjeh](https://commons.wikimedia.org/wiki/File:Austrianfolderjeh.JPG) | Jim.henderson | 2008 | Wikimedia Commons | [Public domain](https://commons.wikimedia.org/wiki/File:Austrianfolderjeh.JPG) |

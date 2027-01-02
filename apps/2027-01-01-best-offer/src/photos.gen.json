@@ -124,5 +124,26 @@
       "source": "met",
       "line": "Valve Trumpet, Elbridge G. Wright, ca. 1845. The Metropolitan Museum of Art, Public domain, open access (CC0)."
     }
+  },
+  "bike": {
+    "widths": [
+      1024
+    ],
+    "ratio": 1.2339,
+    "focus": "50% 50%",
+    "alt": "A red folding bicycle on a quay, a visitor's own snapshot",
+    "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABwBACdASoYABMAPu1qqU8ppiOiMBgIATAdiWcAAC5qxEP4p6SCEvNyx6L5QAD+um83VS1aiUiZZzSKH+NLjNAEKKK1TsqFpUWcMG9psJTMesLEeR/k1RmZ7QhKPaXkIAA=",
+    "colour": "rgb(8 8 8)",
+    "credit": {
+      "title": "Austrianfolderjeh",
+      "maker": "Jim.henderson",
+      "date": "2008",
+      "collection": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Austrianfolderjeh.JPG",
+      "rights": "Public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Austrianfolderjeh.JPG",
+      "source": "commons",
+      "line": "Austrianfolderjeh, Jim.henderson, 2008. Wikimedia Commons, Public domain."
+    }
   }
 }
