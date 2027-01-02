@@ -1,0 +1,24 @@
+{
+ "blocked": false,
+ "counts": {
+  "block": 0,
+  "count": 0,
+  "note": 0
+ },
+ "home": "start",
+ "sizes": [
+  12,
+  16,
+  26,
+  48
+ ],
+ "families": [
+  "Atkinson Hyperlegible Next Variable"
+ ],
+ "loaded": [
+  "Atkinson Hyperlegible Next Variable|200 800|normal"
+ ],
+ "excuses": [],
+ "skipped": [],
+ "findings": []
+}

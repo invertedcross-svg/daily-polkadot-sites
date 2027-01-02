@@ -1,0 +1,2312 @@
+{
+ "app": "2026-12-23-fifty-across",
+ "skipped": [],
+ "blocked": false,
+ "reasons": [],
+ "gate": {
+  "fold": 3,
+  "screen": 5,
+  "source": 5,
+  "maxExcuses": 5
+ },
+ "score": {
+  "fold": 1,
+  "worst": 2,
+  "source": 0,
+  "ids": 4,
+  "blocking": []
+ },
+ "screens": [
+  {
+   "state": "chat",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "chat",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "chat",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "chat",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "clues",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "clues",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "clues",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11",
+    "I06"
+   ],
+   "causes": [
+    "boxes",
+    "texture"
+   ],
+   "foldCauses": [
+    "boxes",
+    "texture"
+   ]
+  },
+  {
+   "state": "clues",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11",
+    "I06"
+   ],
+   "causes": [
+    "boxes",
+    "texture"
+   ],
+   "foldCauses": [
+    "boxes",
+    "texture"
+   ]
+  },
+  {
+   "state": "desk",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "desk",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "desk-link",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "desk-link",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "desk-link",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L09"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "desk-link",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L09"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "desk",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "desk",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "desk-stop",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "desk-stop",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "desk-stop",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L09"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "desk-stop",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L09"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "file-expired",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "file-expired",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "file-expired",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "file-expired",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "finished",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "finished",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "finished",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "finished",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "follow",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "follow",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "follow",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "follow",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "gone-expired",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "gone-expired",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "gone-expired",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "gone-expired",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "link-broken",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "link-broken",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "link-broken",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "link-broken",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "names",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "names",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "names",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "names",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "offline",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "offline",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "offline",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline-shelf",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline-shelf",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline-shelf",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12",
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "offline-shelf",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12",
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "opened",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "opened",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "opened",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "opened",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "pay-declined",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "pay-declined",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "pay-declined",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "I06"
+   ],
+   "causes": [
+    "texture"
+   ],
+   "foldCauses": [
+    "texture"
+   ]
+  },
+  {
+   "state": "pay-declined",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "I06"
+   ],
+   "causes": [
+    "texture"
+   ],
+   "foldCauses": [
+    "texture"
+   ]
+  },
+  {
+   "state": "pay",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "pay",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "pay",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "I06"
+   ],
+   "causes": [
+    "texture"
+   ],
+   "foldCauses": [
+    "texture"
+   ]
+  },
+  {
+   "state": "pay",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "I06"
+   ],
+   "causes": [
+    "texture"
+   ],
+   "foldCauses": [
+    "texture"
+   ]
+  },
+  {
+   "state": "put-up",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "put-up",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "put-up-done",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "put-up-done",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "put-up-done",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "put-up-done",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "put-up",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "put-up",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "put-up-review",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "put-up-review",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "put-up-review",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "put-up-review",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "shelf",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "shelf",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "shelf-empty",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "shelf-empty",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "shelf-empty",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "shelf-empty",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "shelf",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12",
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "shelf",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12",
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "short-error",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "short-error",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "short-error",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "I06"
+   ],
+   "causes": [
+    "texture"
+   ],
+   "foldCauses": [
+    "texture"
+   ]
+  },
+  {
+   "state": "short-error",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "I06"
+   ],
+   "causes": [
+    "texture"
+   ],
+   "foldCauses": [
+    "texture"
+   ]
+  },
+  {
+   "state": "signed",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "signed",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "signed",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "signed",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "start",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "start",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "ids": [
+    "I06"
+   ],
+   "causes": [
+    "texture"
+   ],
+   "foldCauses": [
+    "texture"
+   ]
+  },
+  {
+   "state": "start",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "ids": [
+    "I06"
+   ],
+   "causes": [
+    "texture"
+   ],
+   "foldCauses": [
+    "texture"
+   ]
+  },
+  {
+   "state": "wrong",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "wrong",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "L11"
+   ],
+   "causes": [
+    "boxes"
+   ],
+   "foldCauses": [
+    "boxes"
+   ]
+  },
+  {
+   "state": "wrong",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "wrong",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "T12"
+   ],
+   "causes": [],
+   "foldCauses": []
+  }
+ ],
+ "findings": [
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "chat",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "chat",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 358.6,
+   "el": "section.win",
+   "text": "Solve by chat",
+   "measured": "card inside another card",
+   "state": "chat",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 358.6,
+   "el": "section.win",
+   "text": "Solve by chat",
+   "measured": "card inside another card",
+   "state": "chat",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "clues",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "clues",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 162.5,
+   "el": "div.lists",
+   "text": "3",
+   "measured": "card inside another card",
+   "state": "clues",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "I06",
+   "y": 468,
+   "el": "span.cell.locked",
+   "text": "",
+   "measured": "35 identical marks",
+   "state": "clues",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "texture",
+   "name": "Quantity drawn as rows of identical marks",
+   "fix": "Set the number large. Use marks only when each one can be tapped or differs."
+  },
+  {
+   "id": "L11",
+   "y": 162.5,
+   "el": "div.lists",
+   "text": "3",
+   "measured": "card inside another card",
+   "state": "clues",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "I06",
+   "y": 468,
+   "el": "span.cell.locked",
+   "text": "",
+   "measured": "35 identical marks",
+   "state": "clues",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "texture",
+   "name": "Quantity drawn as rows of identical marks",
+   "fix": "Set the number large. Use marks only when each one can be tapped or differs."
+  },
+  {
+   "id": "L09",
+   "y": 56,
+   "el": "section.win",
+   "text": "",
+   "measured": "4 boxes within one screen height",
+   "state": "desk-link",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Everything boxed",
+   "fix": "Group by space and alignment, with one rule where the content changes."
+  },
+  {
+   "id": "L09",
+   "y": 56,
+   "el": "section.win",
+   "text": "",
+   "measured": "4 boxes within one screen height",
+   "state": "desk-link",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Everything boxed",
+   "fix": "Group by space and alignment, with one rule where the content changes."
+  },
+  {
+   "id": "L09",
+   "y": 56,
+   "el": "section.win",
+   "text": "",
+   "measured": "4 boxes within one screen height",
+   "state": "desk-stop",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Everything boxed",
+   "fix": "Group by space and alignment, with one rule where the content changes."
+  },
+  {
+   "id": "L09",
+   "y": 56,
+   "el": "section.win",
+   "text": "",
+   "measured": "4 boxes within one screen height",
+   "state": "desk-stop",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Everything boxed",
+   "fix": "Group by space and alignment, with one rule where the content changes."
+  },
+  {
+   "id": "L11",
+   "y": 253.2,
+   "el": "ol.names",
+   "text": "13",
+   "measured": "card inside another card",
+   "state": "follow",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 253.2,
+   "el": "ol.names",
+   "text": "13",
+   "measured": "card inside another card",
+   "state": "follow",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "T12",
+   "y": 65.4,
+   "el": "h1.name",
+   "text": "Short Days, by Dev Malhotra",
+   "measured": "largest text 16px, smallest 12px",
+   "state": "follow",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 65.4,
+   "el": "h1.name",
+   "text": "Short Days, by Dev Malhotra",
+   "measured": "largest text 16px, smallest 12px",
+   "state": "follow",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "L11",
+   "y": 253.2,
+   "el": "ol.names",
+   "text": "13",
+   "measured": "card inside another card",
+   "state": "names",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 253.2,
+   "el": "ol.names",
+   "text": "13",
+   "measured": "card inside another card",
+   "state": "names",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 208.9,
+   "el": "ol.names",
+   "text": "14",
+   "measured": "card inside another card",
+   "state": "names",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 208.9,
+   "el": "ol.names",
+   "text": "14",
+   "measured": "card inside another card",
+   "state": "names",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "offline",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "offline",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "T12",
+   "y": 65.4,
+   "el": "h1.name",
+   "text": "Short Days, by Dev Malhotra",
+   "measured": "largest text 16px, smallest 12px",
+   "state": "offline",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 65.4,
+   "el": "h1.name",
+   "text": "Short Days, by Dev Malhotra",
+   "measured": "largest text 16px, smallest 12px",
+   "state": "offline",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 65.4,
+   "el": "h1.name",
+   "text": "Puzzles",
+   "measured": "largest text 16px, smallest 12px",
+   "state": "offline-shelf",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "L11",
+   "y": 96,
+   "el": "ul.shelf",
+   "text": "No network. Saved puzzles still open.",
+   "measured": "card inside another card",
+   "state": "offline-shelf",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "T12",
+   "y": 65.4,
+   "el": "h1.name",
+   "text": "Puzzles",
+   "measured": "largest text 16px, smallest 12px",
+   "state": "offline-shelf",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "L11",
+   "y": 96,
+   "el": "ul.shelf",
+   "text": "No network. Saved puzzles still open.",
+   "measured": "card inside another card",
+   "state": "offline-shelf",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "opened",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "opened",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "T12",
+   "y": 65.4,
+   "el": "h1.name",
+   "text": "Short Days, by Dev Malhotra",
+   "measured": "largest text 16px, smallest 12px",
+   "state": "opened",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 65.4,
+   "el": "h1.name",
+   "text": "Short Days, by Dev Malhotra",
+   "measured": "largest text 16px, smallest 12px",
+   "state": "opened",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "pay-declined",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "pay-declined",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "I06",
+   "y": 468,
+   "el": "span.cell.locked",
+   "text": "",
+   "measured": "35 identical marks",
+   "state": "pay-declined",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "texture",
+   "name": "Quantity drawn as rows of identical marks",
+   "fix": "Set the number large. Use marks only when each one can be tapped or differs."
+  },
+  {
+   "id": "I06",
+   "y": 468,
+   "el": "span.cell.locked",
+   "text": "",
+   "measured": "35 identical marks",
+   "state": "pay-declined",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "texture",
+   "name": "Quantity drawn as rows of identical marks",
+   "fix": "Set the number large. Use marks only when each one can be tapped or differs."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "pay",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "pay",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "I06",
+   "y": 468,
+   "el": "span.cell.locked",
+   "text": "",
+   "measured": "35 identical marks",
+   "state": "pay",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "texture",
+   "name": "Quantity drawn as rows of identical marks",
+   "fix": "Set the number large. Use marks only when each one can be tapped or differs."
+  },
+  {
+   "id": "I06",
+   "y": 468,
+   "el": "span.cell.locked",
+   "text": "",
+   "measured": "35 identical marks",
+   "state": "pay",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "texture",
+   "name": "Quantity drawn as rows of identical marks",
+   "fix": "Set the number large. Use marks only when each one can be tapped or differs."
+  },
+  {
+   "id": "L11",
+   "y": 108,
+   "el": "ul.shelf",
+   "text": "One crossword at a time, its top half free. The rest is paid straight ",
+   "measured": "card inside another card",
+   "state": "shelf-empty",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 108,
+   "el": "ul.shelf",
+   "text": "One crossword at a time, its top half free. The rest is paid straight ",
+   "measured": "card inside another card",
+   "state": "shelf-empty",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 96,
+   "el": "ul.shelf",
+   "text": "One crossword at a time, its top half free. The rest is paid straight ",
+   "measured": "card inside another card",
+   "state": "shelf-empty",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 96,
+   "el": "ul.shelf",
+   "text": "One crossword at a time, its top half free. The rest is paid straight ",
+   "measured": "card inside another card",
+   "state": "shelf-empty",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "T12",
+   "y": 65.4,
+   "el": "h1.name",
+   "text": "Puzzles",
+   "measured": "largest text 16px, smallest 12px",
+   "state": "shelf",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "L11",
+   "y": 96,
+   "el": "ul.shelf",
+   "text": "Ice Cream Van",
+   "measured": "card inside another card",
+   "state": "shelf",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "T12",
+   "y": 65.4,
+   "el": "h1.name",
+   "text": "Puzzles",
+   "measured": "largest text 16px, smallest 12px",
+   "state": "shelf",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "L11",
+   "y": 96,
+   "el": "ul.shelf",
+   "text": "Ice Cream Van",
+   "measured": "card inside another card",
+   "state": "shelf",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "short-error",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "short-error",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "I06",
+   "y": 468,
+   "el": "span.cell.locked",
+   "text": "",
+   "measured": "35 identical marks",
+   "state": "short-error",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "texture",
+   "name": "Quantity drawn as rows of identical marks",
+   "fix": "Set the number large. Use marks only when each one can be tapped or differs."
+  },
+  {
+   "id": "I06",
+   "y": 468,
+   "el": "span.cell.locked",
+   "text": "",
+   "measured": "35 identical marks",
+   "state": "short-error",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "texture",
+   "name": "Quantity drawn as rows of identical marks",
+   "fix": "Set the number large. Use marks only when each one can be tapped or differs."
+  },
+  {
+   "id": "L11",
+   "y": 253.2,
+   "el": "ol.names",
+   "text": "13",
+   "measured": "card inside another card",
+   "state": "signed",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 253.2,
+   "el": "ol.names",
+   "text": "13",
+   "measured": "card inside another card",
+   "state": "signed",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "T12",
+   "y": 65.4,
+   "el": "h1.name",
+   "text": "Short Days, by Dev Malhotra",
+   "measured": "largest text 16px, smallest 12px",
+   "state": "signed",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 65.4,
+   "el": "h1.name",
+   "text": "Short Days, by Dev Malhotra",
+   "measured": "largest text 16px, smallest 12px",
+   "state": "signed",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "start",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "start",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "I06",
+   "y": 468,
+   "el": "span.cell.locked",
+   "text": "",
+   "measured": "35 identical marks",
+   "state": "start",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "texture",
+   "name": "Quantity drawn as rows of identical marks",
+   "fix": "Set the number large. Use marks only when each one can be tapped or differs."
+  },
+  {
+   "id": "I06",
+   "y": 468,
+   "el": "span.cell.locked",
+   "text": "",
+   "measured": "35 identical marks",
+   "state": "start",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "texture",
+   "name": "Quantity drawn as rows of identical marks",
+   "fix": "Set the number large. Use marks only when each one can be tapped or differs."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "wrong",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "L11",
+   "y": 133.2,
+   "el": "ol",
+   "text": "1",
+   "measured": "card inside another card",
+   "state": "wrong",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "boxes",
+   "name": "Cards inside cards",
+   "fix": "Keep one level of box and use dividers inside it."
+  },
+  {
+   "id": "T12",
+   "y": 65.4,
+   "el": "h1.name",
+   "text": "Short Days, by Dev Malhotra",
+   "measured": "largest text 16px, smallest 12px",
+   "state": "wrong",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  },
+  {
+   "id": "T12",
+   "y": 65.4,
+   "el": "h1.name",
+   "text": "Short Days, by Dev Malhotra",
+   "measured": "largest text 16px, smallest 12px",
+   "state": "wrong",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "note",
+   "cause": "scale",
+   "name": "Flat type scale",
+   "fix": "Make one thing on the screen three times the size of the body text."
+  }
+ ],
+ "excused": [],
+ "excusesOverLimit": 0,
+ "waived": []
+}
