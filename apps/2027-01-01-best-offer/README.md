@@ -23,7 +23,7 @@ If he backs out, he loses $40 to Noor, and she can ask Ines, who was next at $28
 
 After closing anyone can see every amount and the accounts that made them. Everyone puts in the same sum, so the money gives no offer away.
 
-Contract: `0x289e70df4e583f0d3220b6c13c3e4e2c854fbbb7` on Paseo Asset Hub Next. Money is test CASH.
+Contract: `0xb0cd2131a35e28d6f43a51e900ccfbf6bb98c337` on Paseo Asset Hub Next. Money is test CASH.
 
 ## Open it
 
