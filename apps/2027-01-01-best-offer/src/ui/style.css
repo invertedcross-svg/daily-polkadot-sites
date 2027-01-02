@@ -53,7 +53,7 @@ main:focus { outline: none; }
 .amount { display: grid; grid-template-columns: 1fr calc(var(--u) * 72) calc(var(--u) * 72); min-height: calc(var(--u) * 72); border-top: 3px solid var(--ink); }
 .put { display: flex; align-items: center; padding: calc(var(--u) * 4) 0 0 var(--m); min-width: 0; cursor: text; }
 .of { align-self: end; margin-bottom: calc(var(--u) * 13); line-height: 1.15; }
-.of span { display: block; }
+.of > span { display: block; white-space: nowrap; }
 .strip .when > span { display: block; }
 .key:disabled { color: color-mix(in oklab, var(--ink) 30%, var(--paper)); cursor: default; }
 .amount input { min-width: 0; height: 100%; padding: 0; font: 700 var(--price) / 1 "Mozilla Headline", sans-serif; letter-spacing: -0.01em; }

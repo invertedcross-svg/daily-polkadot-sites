@@ -105,7 +105,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     const key = (sign: string, label: string, by: 1n | -1n) => el("button", { type: "button", class: "key", disabled: this.amount === (by > 0n ? l.hold : l.floor), "data-key": label, "aria-label": label, onclick: () => { this.amount = nudge(this.amount!, by, l); this.draw(); } }, sign);
     return [
       mine ? null : el("p", { class: "bar" }, el("span", { class: "sum" }, "$", el("i", {})), el("b", {}, "Yours")),
-      el("div", { class: `amount ${mine && !this.changing ? "is-in" : ""}` }, el("label", { class: "put" }, el("span", { "data-slot": "sum" }), el("span", { class: "of" }, mine && !this.changing ? ["Your offer ", el("span", {}, "is in")] : [said(money(l.floor)), " to ", said(money(l.hold))])), mine && !this.changing ? el("button", { type: "button", class: "change", "data-key": "change", onclick: () => { this.changing = true; this.draw(); } }, "Change") : [key("\u2212", "Less", -1n), key("+", "More", 1n)]),
+      el("div", { class: `amount ${mine && !this.changing ? "is-in" : ""}` }, el("label", { class: "put" }, el("span", { "data-slot": "sum" }), el("span", { class: "of" }, mine && !this.changing ? ["Your offer ", el("span", {}, "is in")] : [el("span", {}, said(money(l.floor)), " to "), el("span", {}, said(money(l.hold)))])), mine && !this.changing ? el("button", { type: "button", class: "change", "data-key": "change", onclick: () => { this.changing = true; this.draw(); } }, "Change") : [key("\u2212", "Less", -1n), key("+", "More", 1n)]),
       mine && !this.changing ? null : go(mine ? "Change my offer" : "Seal my offer", "seal", same ? null : () => this.seal(f, mine)),
       el("p", { class: "sign" }, "All open ", said(signTime(l.opensAt, now))),
       el("p", { class: "terms" }, mine ? "You can change it until then." : ["Best offer gets it. Everyone puts in the same ", said(money(l.hold)), " and gets back what they don’t spend."]),
@@ -172,7 +172,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     const next = (seen ?? [])[nextBest(f.offers, l.best) - 1], up = () => this.again("Put it up again", () => this.ctx.again(l, this.poster));
     const on = () => (can.includes("askNext") && next ? [go(`Ask ${next.name || "the next"} for ${money(next.amount ?? 0n)}`, "asknext", () => this.ask(askNextCall(id), `Ask ${next.name || "the next one"}?`, [["Their offer", money(next.amount ?? 0n)], ["To answer", "Two days"], ["To collect", "Three days after that"]], "Ask them")), rest ? null : up()] : [up()]);
     const have = () => go("I have it", "gotit", () => this.ask(gotItCall(id), "Is it in your hands?", [["Goes to the seller", cash(l.price)], ["After that", "It can’t come back"]], "I have it"));
-    const drop = () => quiet("Give it up", "drop", () => this.ask(dropCall(id), "Give it up?", [["Comes back to you", cash(l.price - missCost(l))], ["The seller keeps", cost]], "Give it up"));
+    const drop = () => quiet("give it up", "drop", () => this.ask(dropCall(id), "Give it up?", [["Comes back to you", cash(l.price - missCost(l))], ["The seller keeps", cost]], "Give it up"));
 
     if (l.state === "asked") {
       const until = signTime(l.askedAt + ANSWER, now), open = asking(l, now);
