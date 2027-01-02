@@ -10,6 +10,7 @@ Look here when something breaks or before the live review. Rules that live in an
 
 ## Host and signing
 
+- "Sign in first", "not enough for the fee" or `Invalid: Payment` for somebody who is signed in: `recipe/ref/signed-in.md`.
 - Load nothing that signs on the home page: it asks for the send permission at once.
 - A person may hold both roles, such as an owner who books their own restaurant. Decide the role from the action, not from the account alone.
 

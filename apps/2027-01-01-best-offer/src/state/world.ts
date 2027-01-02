@@ -168,7 +168,7 @@ export class World {
   // ---------------------------------------------------------------- putting something up
 
   async list(t: Draft, p: Poster): Promise<Call> {
-    await this.signedIn(); // the photo is stored with this account, so the app is asked for it first
+    await this.signedIn(); // before the photo goes up, so nobody stores one and then has no account to list it with
     const bytes = packPoster(p), poster = await this.d.files.put(bytes);
     this.posters.set(poster, Promise.resolve(unpackPoster(bytes)));
     return listCall({ name: t.name, poster, floor: t.floor, hold: t.hold, opensAt: t.opensAt, collectBy: t.collectBy });
