@@ -1,0 +1,1714 @@
+{
+ "app": "2026-12-21-nine-left",
+ "skipped": [],
+ "blocked": false,
+ "reasons": [],
+ "gate": {
+  "fold": 3,
+  "screen": 5,
+  "source": 5,
+  "maxExcuses": 5
+ },
+ "score": {
+  "fold": 1,
+  "worst": 1,
+  "source": 0,
+  "ids": 2,
+  "blocking": []
+ },
+ "screens": [
+  {
+   "state": "back-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "back-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "back-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "back-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "birds",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "birds",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "birds",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "birds",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "bought",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "bought",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "bought",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "bought",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "buy",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "buy",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "buy",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "buy",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "buy-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "buy-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "buy-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "buy-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "came-back",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "came-back",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "came-back",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "came-back",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "cash-short",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "cash-short",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "cash-short",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "cash-short",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "class-closed",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "class-closed",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "class-closed",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "class-closed",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "dates",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "dates",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "dates",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "dates",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "dates-picked",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "dates-picked",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "dates-picked",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "dates-picked",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "door-soon",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "door-soon",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "door-soon",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "door-soon",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "empty",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "empty",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "empty",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "empty",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "here-declined",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "here-declined",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "here-declined",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "here-declined",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "here-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "here-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "here-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "here-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "late-ask",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "late-ask",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "late-ask",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "late-ask",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "link-broken",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "link-broken",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "link-broken",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "link-broken",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "nine-left",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "nine-left",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "nine-left",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "nine-left",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "none-left",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "none-left",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "none-left",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "none-left",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "offline",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "offline",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "one-class-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "one-class-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "one-class-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "one-class-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "one-left",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "one-left",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "one-left",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "one-left",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [
+    "W17"
+   ],
+   "causes": [
+    "stockStates"
+   ],
+   "foldCauses": [
+    "stockStates"
+   ]
+  },
+  {
+   "state": "pack",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "pack",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "pack",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "pack",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "prices",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "prices",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "prices",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "prices",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "room-full",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "room-full",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "room-full",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "room-full",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "setup-new",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "setup-new",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "setup-new",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "setup-new",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": true,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": true,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "start",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "ids": [
+    "S36"
+   ],
+   "causes": [
+    "cover"
+   ],
+   "foldCauses": [
+    "cover"
+   ]
+  },
+  {
+   "state": "start",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "ids": [
+    "S36"
+   ],
+   "causes": [
+    "cover"
+   ],
+   "foldCauses": [
+    "cover"
+   ]
+  },
+  {
+   "state": "stop-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "stop-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "stop-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "stop-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "stop-teaching",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "stop-teaching",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "stop-teaching",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "stop-teaching",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "teacher-away",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "teacher-away",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "teacher-away",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "teacher-away",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "teacher",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "teacher",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "teacher",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "teacher",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "time-away",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "time-away",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "time-away",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  },
+  {
+   "state": "time-away",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "ids": [],
+   "causes": [],
+   "foldCauses": []
+  }
+ ],
+ "findings": [
+  {
+   "id": "W17",
+   "y": 38,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "back-sheet",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 38,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "back-sheet",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 19.1,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "back-sheet",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 19.1,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "back-sheet",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 38,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "came-back",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 38,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "came-back",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 19.1,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "came-back",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 19.1,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "came-back",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 38,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "class-closed",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 38,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "class-closed",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 19.1,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "class-closed",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 19.1,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "class-closed",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 38,
+   "el": "p",
+   "text": "Nobody yet",
+   "measured": "stock empty line",
+   "state": "door-soon",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 38,
+   "el": "p",
+   "text": "Nobody yet",
+   "measured": "stock empty line",
+   "state": "door-soon",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 541.2,
+   "el": "p",
+   "text": "Nobody yet",
+   "measured": "stock empty line",
+   "state": "door-soon",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 541.2,
+   "el": "p",
+   "text": "Nobody yet",
+   "measured": "stock empty line",
+   "state": "door-soon",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 38,
+   "el": "p",
+   "text": "Nobody yet",
+   "measured": "stock empty line",
+   "state": "none-left",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 38,
+   "el": "p",
+   "text": "Nobody yet",
+   "measured": "stock empty line",
+   "state": "none-left",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 541.6,
+   "el": "p",
+   "text": "Nobody yet",
+   "measured": "stock empty line",
+   "state": "none-left",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 541.6,
+   "el": "p",
+   "text": "Nobody yet",
+   "measured": "stock empty line",
+   "state": "none-left",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 38,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "one-left",
+   "size": "desktop",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 38,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "one-left",
+   "size": "desktop",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 19.1,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "one-left",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "W17",
+   "y": 19.1,
+   "el": "time",
+   "text": "No date yet",
+   "measured": "stock empty line",
+   "state": "one-left",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": false,
+   "fold": true,
+   "level": "count",
+   "cause": "stockStates",
+   "name": "Stock empty state",
+   "fix": "Show the first row to fill, or a sample the person can replace."
+  },
+  {
+   "id": "S36",
+   "y": 0,
+   "el": "first viewport",
+   "text": "I’m here $15 to Ines",
+   "measured": "1 link or buttons, no field or tool",
+   "state": "start",
+   "size": "phone",
+   "scheme": "dark",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "cover",
+   "name": "First screen is a cover with nothing to operate",
+   "fix": "Put the product's main control on the first screen, already holding a sample to change."
+  },
+  {
+   "id": "S36",
+   "y": 0,
+   "el": "first viewport",
+   "text": "I’m here $15 to Ines",
+   "measured": "1 link or buttons, no field or tool",
+   "state": "start",
+   "size": "phone",
+   "scheme": "light",
+   "isDefault": true,
+   "fold": true,
+   "level": "count",
+   "cause": "cover",
+   "name": "First screen is a cover with nothing to operate",
+   "fix": "Put the product's main control on the first screen, already holding a sample to change."
+  }
+ ],
+ "excused": [],
+ "excusesOverLimit": 0,
+ "waived": []
+}

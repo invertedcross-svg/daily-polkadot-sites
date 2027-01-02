@@ -1,0 +1,1 @@
+{"state":"nine-left","animations":[],"started":[{"on":"dialog.slip","kind":"CSSAnimation","name":"opens","ms":240},{"on":"img.bird.goes","kind":"CSSAnimation","name":"goes","ms":720},{"on":"i.mark.crane","kind":"CSSAnimation","name":"lands","ms":720}],"still":false,"jumps":[]}
