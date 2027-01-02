@@ -54,9 +54,12 @@ export class World {
   async now(): Promise<number> { return (await this.d.reader()).now(); }
   async account(): Promise<string | null> { return (await this.d.signer()).me(); }
 
+  /** The account, before anything is stored or checked: the app may still be asking the person for it. */
+  private async signedIn(): Promise<void> { if (!(await this.account())) throw new ChainError({ code: "no-account" }); }
+
   /** The call that puts this person in line, with the proof the giveaway asks for. It may prompt. */
   async join(id: number, round: number, g: Giveaway): Promise<Call> {
-    if (!(await this.account())) throw new ChainError({ code: "no-account" });
+    await this.signedIn();
     return joinCall(id, round, boxOf(await this.d.secret("box")), await proofFor(g, this.d.person));
   }
 
@@ -64,6 +67,7 @@ export class World {
 
   /** Seals a code for each person who got one, in the order of the draw, and stores the file. */
   async seal(id: number, round: number, codes: readonly string[]): Promise<Hex> {
+    await this.signedIn();
     const c = await this.d.reader(), s = await readSeen(c, id);
     const r = s.round === round ? s.r : s.before!.r;
     const got = (await readLine(c, id, round, r)).filter((e) => e.rank <= cut(r) && e.state !== "passed").sort((a, b) => a.rank - b.rank);

@@ -24,7 +24,7 @@ export const homeWords = {
 };
 
 const refused = "The app said no.", away = "I can’t reach the network.", moved = "That’s no longer open.", signIn = "Open the page and sign in first.";
-const failed: Partial<Record<Failure["code"], string>> = { "no-account": signIn, "not-allowed": refused, declined: refused, timeout: away, "fees-short": "There isn’t enough for the network’s fee." };
+const failed: Partial<Record<Failure["code"], string>> = { "no-account": signIn, "not-allowed": refused, declined: refused, timeout: away, "fees-short": "Your free credit for the fee hasn’t arrived. Try again in a minute." };
 const reverted: Record<string, string> = { NotAPerson: "The app hasn’t checked you’re a person yet.", NoProof: "The app didn’t answer.", NoneLeft: "Someone took the last one.", TooEarly: "Not yet. A moment more." };
 const words: Words = {
   ask: "Reply with a number:",

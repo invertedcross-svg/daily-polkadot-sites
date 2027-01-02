@@ -107,3 +107,23 @@ export interface KV {
   /** Calls `on` with the value now and after each change, the chat worker's writes included. */
   watch<T>(key: string, on: (value: T | null) => void): () => void;
 }
+
+// ---------------------------------------------------------------- files
+
+/** Bytes kept outside the contract for two weeks, found by their fingerprint. */
+export interface Files {
+  /** Stores the bytes and gives their fingerprint. It asks the person in the app. */
+  put(bytes: Uint8Array): Promise<Hex>;
+  /** Null when nobody has them any more. What comes back always matches the fingerprint. */
+  get(digest: Hex): Promise<Uint8Array | null>;
+}
+
+// ---------------------------------------------------------------- storage on this device
+
+export interface KV {
+  readonly where: "app" | "browser" | "memory";
+  get<T>(key: string): Promise<T | null>;
+  set(key: string, value: unknown): Promise<void>;
+  /** Calls `on` with the value now and after each change, the chat worker's writes included. */
+  watch<T>(key: string, on: (value: T | null) => void): () => void;
+}

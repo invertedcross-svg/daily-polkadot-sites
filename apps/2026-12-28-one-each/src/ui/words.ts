@@ -1,6 +1,7 @@
 // Every failure in the product's own words: what happened, then what to do.
 
 import type { Failure, Sent } from "../chain/errors.ts";
+import { creditAnswer } from "../chain/host.ts";
 
 const refused: Record<string, string> = {
   AlreadyIn: "You’re in this one already.",
@@ -16,14 +17,17 @@ const refused: Record<string, string> = {
 };
 const said: Partial<Record<Failure["code"], string>> = {
   "no-host": "This needs the Polkadot app.",
-  "no-account": "Sign in to the Polkadot app first.",
+  "no-account": "Sign in to the Polkadot app, and say yes when it asks for your account.",
   "not-allowed": "Try again and say yes in the app.",
   declined: "You said no in the Polkadot app. Nothing happened.",
   timeout: "The network is slow. Nothing happened.",
-  "fees-short": "There isn’t enough for the network’s fee.",
+  "fees-short": "Your free credit for the network’s fee hasn’t arrived. Try again in a minute.",
   unconfirmed: "It may still go through. Look again soon.",
 };
 export function trouble(f: Failure, sent: Sent = "no"): string {
   if (f.code === "reverted") return refused[f.name] ?? "That moved on. Look again.";
+  // The builder can’t sign in, so the page passes on what the app answered.
+  if (f.code === "photo") return `The codes didn’t save. Try again. The app said: ${f.detail}.`;
+  if (f.code === "fees-short") return `${said[f.code]} The app said: ${creditAnswer}.${f.detail ? ` ${f.detail}` : ""}`;
   return said[f.code] ?? (sent === "unknown" ? said.unconfirmed! : "The network turned it down. Try again.");
 }
