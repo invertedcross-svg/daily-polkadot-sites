@@ -22,9 +22,8 @@
       "chat",
       "notifications",
       "host-storage",
-      "encryption",
       "assets",
-      "payments"
+      "username"
     ]
   },
   "originality": {

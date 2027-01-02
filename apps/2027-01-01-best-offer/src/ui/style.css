@@ -27,8 +27,7 @@ main:focus { outline: none; }
 .stage.is-dark { overflow: clip visible; }
 .name { font: 700 100px / 1 "Mozilla Headline", sans-serif; letter-spacing: 0; white-space: pre; }
 .stage .name > span { position: absolute; line-height: 0; }
-.thing { position: absolute; z-index: 1; pointer-events: none; max-width: none; }
-.thing.is-photo { object-fit: cover; }
+.thing { position: absolute; z-index: 1; pointer-events: none; max-width: none; object-fit: cover; object-position: left top; }
 
 .bars li, .bar { display: flex; align-items: center; gap: calc(var(--u) * 1); min-height: calc(var(--u) * 25); padding: 0 var(--m); background: var(--bar); line-height: 1.15; white-space: nowrap; }
 .bars li { margin-bottom: calc(var(--u) * 3); }

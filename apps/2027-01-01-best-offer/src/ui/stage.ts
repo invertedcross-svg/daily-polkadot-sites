@@ -71,7 +71,9 @@ export class Stage {
     this.name.setAttribute("data-content", "");
     put(this.name, p.lines.map((l, i) => el("span", { style: `top:${px(p.baselines[i]! - middle() * p.size)};left:${px((f.wide ? 30 : 15) - bearing(l) * p.size)}` }, l, i < p.lines.length - 1 ? " " : "")));
     const t = p.thing;
-    this.img.style.cssText = `left:${px(t.x + (f.wide ? 0 : f.w - 390))};top:${px(t.y)};width:${px(t.w)};height:${px(t.h)}`;
+    // The poster's edge trims the thing: the box ends there, and shows the picture from its left.
+    const x = t.x + (f.wide ? 0 : f.w - 390);
+    this.img.style.cssText = `left:${px(x)};top:${px(t.y)};width:${px(Math.min(t.w, f.w - x))};height:${px(t.h)}`;
   }
 
   /** Draws the bars. When the numbers have just come out, they turn over one after another, lowest first. */
