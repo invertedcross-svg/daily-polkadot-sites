@@ -1,0 +1,31 @@
+{
+  "seed": "2027-01-01-best-offer",
+  "axes": {"layout":"A32","layout_group":"surface","language":"B20","language_kind":"L","medium":"archive","ground":"white","type":"narrow","explain":"E4","motion":"instant","density":"dense","hue":"120-150"},
+  "vetoed": [],
+  "fact": "Every offer stays shut, even to the seller, until one second when they all open together.",
+  "fuse": {
+    "on_screen": "Each shut offer is one full-width bar with a black block where its number is, behind the thing itself. At the closing second the blocks turn into numbers, lowest first, and the best bar turns black.",
+    "first_thumb": "Plus and minus change your number. The bar above it, what others see, stays black."
+  },
+  "reference": {
+    "name": "Lucian Bernhard's Manoli poster, 1910",
+    "url": "https://www.dailyartmagazine.com/plakatstil/",
+    "take": "One object, one word, flat color. The object stands in front of the name and covers only what the letters can spare."
+  },
+  "schemes": "one",
+  "palette": [
+    { "name": "ground", "value": "#ffffff", "job": "the ground, behind the name and the thing" },
+    { "name": "ink", "value": "#131410", "job": "words, the blocks over the numbers, the button that acts" },
+    { "name": "bar", "value": "#c6f11f", "job": "the offers; the signal color, which the seller may change" },
+    { "name": "sky", "value": "#6cc5ff", "job": "the bars, when the seller picks it" },
+    { "name": "pink", "value": "#ff9fce", "job": "the bars, when the seller picks it" },
+    { "name": "yellow", "value": "#ffd400", "job": "the bars, when the seller picks it" }
+  ],
+  "fonts": [ { "family": "Mozilla Headline", "role": "display" }, { "family": "Overpass", "role": "text" } ],
+  "sizes": [16, 22, 38, 62, 141],
+  "radius": [0],
+  "motion": "Nothing travels: at the closing second the blocks turn into numbers one after another, 90 ms apart, lowest first, then the best bar turns black at once.",
+  "bans": ["an auction house catalogue", "a grid of photos with price tags", "a countdown clock", "a shadow under the thing", "a gavel or a padlock"],
+  "voice": ["Seal my offer", "8 offers, all shut.", "You said no in the app. Nothing moved.", "Say what it is", "Tomas has the best offer"],
+  "first_screen": "At 390 by 844: 'Best Offer' and the seller's name at the top left, y 20 to 40. The thing's name in two lines at 141 px from y 54 to 292, tight. The guitar, 690 px tall, runs from y 16 behind the form, its neck crossing only the tip of the last letter, its body off the right edge. Eight lime bars, 25 px high with 3 px of white between, from y 318 to 542, each with a dollar sign, a black block and when it came. Then the ninth, 'What others see', y 542 to 567. Under it '$240' at 62 px with minus and plus, y 567 to 639, and the black button 'Seal my offer', y 639 to 705. 'Opens Sunday, 6 pm' at 38 px, then two lines on the money, and 'Sample'."
+}
