@@ -18,6 +18,7 @@ Every daily site, with the person it serves, the problem, and its **shape**: the
 | `open-public` | Anyone can turn up, strangers included; personhood or rules in code keep it fair without an organiser | Used once (Last Bunch) |
 | `prepaid` | You pay for several up front, and the seller earns each one only by giving it; what isn't given yet stays yours | Used once (Nine Left) |
 | `split` | People who use a finished thing split what it cost; each new person lowers everyone's share, and the difference goes back to those before | Used once (Going Dutch) |
+| `sealed-offers` | Many people each make one hidden offer with money behind it; all of them open together | Used once (Best Offer) |
 
 Shapes not tried yet, as a start (name your own when none fits):
 
@@ -52,3 +53,4 @@ Shapes not tried yet, as a start (name your own when none fits):
 | 2026-12-24 | `last-bunch-dec24` | A flower grower with 14 bunches left an hour before the market shuts, and people nearby who would take one at the right price | Hold the price and bin them, or cut it and teach people to come late; haggling with each person while packing up | `open-public` | Pressing the falling price leaves your thumbprint in it: a clay number that is squashed flatter with every drop | selling |
 | 2026-12-25 | `going-dutch-dec25` | Someone who makes small games and needs a matching set of boats tonight, and the maker who spent $42 on AI tools to make them | Whoever paid for the tokens won't give the result away, a store sells the whole pack, tips bring almost nothing, and everyone else pays to make the same thing again | `split` | Joining drops your name in at the top of the list, and every share on it falls together | making things |
 | 2026-12-26 | `any-requests-dec26` | A pianist who plays a hotel bar every Thursday, and guests who want one song and have no cash | Requests shouted or left on napkins, tips paid with no idea whether the song will come, and money that has to be asked for when it doesn't | `pledge` | Sliding your song up a painted line past the others: the number shows what that place costs | events |
+| 2027-01-01 | `best-offer-jan01` | Anyone with one of something and several people who want it: a second-hand shop, someone moving house, a school auction | Offers that are accepted and never paid, bids pushed up by friends, and haggling with people who vanish | `sealed-offers` | stage 2 | selling |

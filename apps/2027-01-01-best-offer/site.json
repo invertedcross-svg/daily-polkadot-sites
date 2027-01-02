@@ -1,8 +1,38 @@
 {
-  "name": "product-name-jan01.paseo",
-  "displayName": "PRODUCT NAME",
-  "description": "ONE SENTENCE: WHAT IT DOES, FOR WHOM.",
-  "category": "CATEGORY",
-  "bar": { "depth": [], "stack": ["contracts", "assets", "statements", "app"], "capabilities": ["contract", "signer", "statement-store", "chat", "notifications", "host-storage", "theme", "assets"] },
-  "originality": { "shape": "SHAPE", "nearest": [] }
+  "name": "best-offer-jan01.paseo",
+  "displayName": "Best Offer",
+  "description": "Sell one thing to whoever offers most. Every offer stays shut until the same second, with the money already in.",
+  "category": "selling",
+  "bar": {
+    "depth": [
+      "crypto",
+      "multiparty",
+      "storage"
+    ],
+    "stack": [
+      "contracts",
+      "assets",
+      "bulletin",
+      "app"
+    ],
+    "capabilities": [
+      "contract",
+      "signer",
+      "bulletin",
+      "chat",
+      "notifications",
+      "host-storage",
+      "encryption",
+      "assets",
+      "payments"
+    ]
+  },
+  "originality": {
+    "shape": "sealed-offers",
+    "nearest": [
+      "last-bunch-dec24",
+      "any-requests-dec26",
+      "sign-off-dec16"
+    ]
+  }
 }
