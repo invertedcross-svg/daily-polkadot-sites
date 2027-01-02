@@ -29,7 +29,7 @@ test("at the second they all open, on any phone, and Tomas has the best one", as
   const { w } = phone("open");
   await w.show(GUITAR);
   const seen = w.state.get().seen!;
-  assert.deepEqual(seen.map((s) => [s.name, Number(s.amount! / 1_000_000n)]), [["Ida", 180], ["Leo", 240], ["Ines", 285], ["Tomas", 310], ["Mei", 205], ["Kit", 160], ["Ana", 265], ["Sam", 225], ["You", 255]]);
+  assert.deepEqual(seen.map((s) => [s.name, Number(s.amount! / 1_000_000n)]), [["Ida", 180], ["Leo", 240], ["Ines", 285], ["Tomas", 310], ["Mei", 205], ["Kit", 160], ["Ana", 265], ["Sam", 225], ["Kim", 255]]);
   assert.equal(bestOf(seen.map((s) => ({ open: true, amount: s.amount!, at: s.at }))), 4);
 });
 test("one call then pays everyone: Tomas the rest, the others all of it", async () => {

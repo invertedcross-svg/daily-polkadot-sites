@@ -48,8 +48,8 @@ const words: Words = {
   failure: (f, sent) => `${f.code === "cash-short" ? `You have ${money(f.have)} and need ${money(f.need)}.` : failed[f.code] ?? "It was turned down."} ${sent === "unknown" ? "It may still go through." : still}`,
 };
 
-const title: Record<Act, string> = { offer: "Make an offer", takeBack: "Take it back", callOff: "Call it off", open: "Pay everyone back", settle: "Pay everyone back", gotIt: "I have it", noShow: "They never came", object: "I never got it", finish: "Finish it", payBack: "Pay the rest" };
-const write = "Write down amounts";
+const title: Record<Act, string> = { offer: "Make an offer", takeBack: "Take it back", callOff: "Call it off", open: "Finish the sale", settle: "Finish the sale", gotIt: "I have it", noShow: "They never came", object: "I never got it", finish: "Finish it", payBack: "Pay the rest" };
+const write = "Confirm the amounts";
 /** The first thing to do comes first. */
 const ORDER: readonly Act[] = ["gotIt", "noShow", "object", "open", "settle", "finish", "payBack", "offer", "takeBack", "callOff"];
 const sell: Option = { id: "sell", title: "Sell something" };
@@ -109,11 +109,10 @@ function line(t: Thing): string {
       if (late) return `No answer. ${split(t)}`;
       return seller ? `${title.noShow}. No answer by ${due(t)}: ${split(t)}` : `The seller says you never came. Answer by ${due(t)}, or lose ${money(missCost(l))}.`;
     default: {
-      // The contract keeps no word of how it ended. Before the collecting time, only "I have it" can end it.
       if (!seller && !t.won) return sold + home(t);
-      const [cost, rest] = l.missedAt ? [missCost(l), l.price - missCost(l)] : [l.price, l.price];
-      if (now < l.collectBy) return seller ? `They have it. ${yours(sumOf(t))}.` : `Paid: ${sumOf(t)}.`;
-      return seller ? `It’s over. ${yours(money(cost))} if they ${l.missedAt ? "never answered" : "have it"}.` : `It’s over. ${isBack(money(rest))} unless you ${l.missedAt ? "answered" : "have it"}.`;
+      if (l.paid === l.price) return seller ? `They have it. ${yours(sumOf(t))}.` : `Paid: ${sumOf(t)}.`;
+      const rest = money(l.price - l.paid);
+      return seller ? `It’s over. ${l.paid ? `${yours(money(l.paid))}, ${goes(rest, buyer(t))}` : `${goes(rest, buyer(t))}`}.` : `It’s over. ${isBack(rest)}${l.paid ? `, ${sellers(money(l.paid))}` : ""}.`;
     }
   }
 }
@@ -183,7 +182,7 @@ export function makeScript(world: World, ear: Ear, kv: Pick<KV, "get" | "set">):
     const cost = money(tenth(l) < amount ? tenth(l) : amount), hold = money(l.hold);
     return {
       call: await world.seal(t.full, amount, name),
-      review: `Offer ${money(amount)} for ${t.name}${name && ` as ${name}`}? ${t.role === "in" ? `Your ${hold} is already in.` : `${hold}${test} goes in now.`} Win: ${money(l.hold - amount)} back. Lose: ${hold} back. Win and never collect: ${cost} gone.${name ? "" : " Add a name: “call me Ana”."}`,
+      review: `Offer ${money(amount)} for ${t.name}${name && ` as ${name}`}? ${t.role === "in" ? `Your ${hold} is already in.` : `${hold}${test} goes in now.`} Win: ${money(l.hold - amount)} back. Lose: ${hold} back. Win and go quiet: ${cost} gone.${name ? "" : " Add a name: “call me Ana”."}`,
       done: `It’s in. Opens ${inline(l.opensAt, t.now)}.`,
       then: [],
     };
@@ -218,7 +217,7 @@ export function makeScript(world: World, ear: Ear, kv: Pick<KV, "get" | "set">):
         const missed = l.state === "missed", mine = missed ? (t.won ? l.price - missCost(l) : missCost(l)) : t.won ? l.price : 0n;
         return { call: finishCall(id), review: sure(title[a], missed ? split(t, test) : `${goes(price + test, buyer(t))}.`), done: mine > 0n ? `${yours(money(mine))}.` : "Done.", ...over };
       }
-      case "payBack": return { call: payBackCall(id), review: sure(title[a], `10 at a time,${test}.`), done: "Done.", then: [] };
+      case "payBack": return { call: payBackCall(id), review: sure(title[a], `The next ${count(Math.min(10, offers.length - l.paidTo), "person", "people")} get${offers.length - l.paidTo === 1 ? "s" : ""} their test money back.`), done: "Done.", then: [] };
     }
   };
 

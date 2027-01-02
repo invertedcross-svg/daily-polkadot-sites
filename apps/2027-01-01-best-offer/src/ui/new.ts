@@ -57,7 +57,7 @@ export class NewPage {
 
   private fields(): void {
     const f = this.f;
-    const text = (k: "floor" | "hold" | "by" | "place" | "note", label: string, hint: string, max: number, sum = false) => el("li", {}, el("label", {}, el("span", {}, label), el("input", { value: sum && f[k] ? show(f[k]) : f[k], onchange: sum ? (e) => { const t = e.target as HTMLInputElement; if (t.value) t.value = show(t.value); } : null, placeholder: hint, maxlength: max, inputmode: sum ? "decimal" : null, autocomplete: "off", class: sum ? "sum" : null, "data-key": k, "data-content": true, oninput: (e) => { f[k] = (e.target as HTMLInputElement).value; this.foots(); } })));
+    const text = (k: "floor" | "hold" | "by" | "place" | "note", label: string, hint: string, max: number, sum = false) => el("li", {}, el("label", {}, el("span", {}, label), el("input", { value: sum && f[k] ? show(f[k]) : f[k], onchange: sum ? (e) => { const t = e.target as HTMLInputElement; if (t.value) t.value = show(t.value); } : null, placeholder: hint, maxlength: max, inputmode: sum ? "decimal" : null, autocomplete: "off", "data-key": k, "data-content": true, oninput: (e) => { f[k] = (e.target as HTMLInputElement).value; this.foots(); } })));
     const days = (from: number, n: number, base: number) => Array.from({ length: n }, (_, i) => ({ v: from + i, t: weekday(startOf(base, from + i)) }));
     const pick = (label: string, kids: Node[]) => el("li", {}, el("div", { class: "pick", role: "group", "aria-label": label }, el("span", {}, label), kids));
     const select = (key: string, label: string, value: number, all: { v: number; t: string }[], on: (v: number) => void) => el("select", { "aria-label": label, "data-key": key, "data-content": true, onchange: (e) => { on(Number((e.target as HTMLSelectElement).value)); this.fields(); this.foots(); } }, all.map((o) => el("option", { value: o.v, selected: o.v === value }, o.t)));
@@ -67,7 +67,7 @@ export class NewPage {
       text("hold", "Everyone puts in", "$", 12, true),
       pick("Opens", [select("day", "Day it opens", f.day, days(1, 6, this.now), (v) => { f.day = v; }), select("hour", "Hour it opens", f.hour, HOURS.map((h) => ({ v: h, t: clock(setDay(this.now, 1, h)) })), (v) => { f.hour = v; })]),
       pick("Collect by", [select("until", "Last day to collect", f.until, days(1, 5, startOf(this.now, f.day)).map((d) => ({ ...d })), (v) => { f.until = v; })]),
-      text("place", "Collect at", "Address", PLACE_MAX),
+      text("place", "Collect at", "Address, seen by all", PLACE_MAX),
       text("by", "Seller", "You or your shop", BY_MAX),
       text("note", "Details", "Anything to know", NOTE_MAX),
     );

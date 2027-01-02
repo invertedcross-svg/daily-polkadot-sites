@@ -43,8 +43,8 @@ interface Up { id: number; name: string; thing: Thing; by: string; seller: Name;
 const UPS: readonly Up[] = [
   { id: GUITAR, name: "Red guitar", thing: "guitar", by: "Alder Street Finds", seller: "noor", color: "lime", note: "Plays well. One scratch on the back.", place: "12 Alder Street", floor: 150, hold: 400, listed: at(2026, 12, 28, 9), opensAt: at(2027, 1, 3, 18), collectBy: at(2027, 1, 7, 18), offers: [] },
   { id: TRUMPET, name: "Round trumpet", thing: "trumpet", by: "Alder Street Finds", seller: "noor", color: "sky", note: "French. Needs a polish.", place: "12 Alder Street", floor: 40, hold: 120, listed: at(2026, 12, 28, 9, 5), opensAt: at(2027, 1, 4, 9), collectBy: at(2027, 1, 7, 18), offers: [["leo", 60, at(2026, 12, 29, 17, 20)], ["mei", 75, at(2026, 12, 30, 8, 15)], ["ida", 52, at(2026, 12, 30, 21, 47)], ["sam", 90, at(2026, 12, 31, 7, 2)], ["kit", 48, at(2027, 1, 1, 13, 5)]] },
-  { id: ARMCHAIR, name: "Violet armchair", thing: "armchair", by: "Jun is moving", seller: "jun", color: "pink", note: "Very comfortable. Bring two people.", place: "3 Mill Lane, 2nd floor", floor: 60, hold: 200, listed: at(2026, 12, 29, 7), opensAt: at(2027, 1, 2, 21), collectBy: at(2027, 1, 4, 12), offers: [["ana", 130, at(2026, 12, 29, 7, 4)], ["ines", 95, at(2026, 12, 29, 7, 52)], ["tomas", 140, at(2026, 12, 30, 12, 31)], ["mei", 110, at(2026, 12, 31, 17, 18)], ["leo", 70, at(2026, 12, 31, 21, 40)], ["kit", 125, at(2027, 1, 1, 6, 55)]] },
-  { id: CHAIR, name: "Paris chair", thing: "chair", by: "Mill Lane School auction", seller: "school", color: "yellow", note: "Given by the Okafor family.", place: "The school gym", floor: 50, hold: 150, listed: at(2026, 12, 29, 8), opensAt: at(2027, 1, 4, 21), collectBy: at(2027, 1, 8, 18), offers: [["sam", 80, at(2026, 12, 30, 8, 2)], ["ida", 65, at(2026, 12, 30, 20, 45)], ["tomas", 90, at(2026, 12, 31, 14, 20)], ["ana", 75, at(2027, 1, 1, 9, 33)]] },
+  { id: ARMCHAIR, name: "Violet armchair", thing: "armchair", by: "Jun", seller: "jun", color: "pink", note: "Very comfortable. Bring two people.", place: "3 Mill Lane, 2nd floor", floor: 60, hold: 200, listed: at(2026, 12, 29, 7), opensAt: at(2027, 1, 2, 21), collectBy: at(2027, 1, 4, 12), offers: [["ana", 130, at(2026, 12, 29, 7, 4)], ["ines", 95, at(2026, 12, 29, 7, 52)], ["tomas", 140, at(2026, 12, 30, 12, 31)], ["mei", 110, at(2026, 12, 31, 17, 18)], ["leo", 70, at(2026, 12, 31, 21, 40)], ["kit", 125, at(2027, 1, 1, 6, 55)]] },
+  { id: CHAIR, name: "Paris chair", thing: "chair", by: "Mill Lane School", seller: "school", color: "yellow", note: "Given by the Okafor family.", place: "The school gym", floor: 50, hold: 150, listed: at(2026, 12, 29, 8), opensAt: at(2027, 1, 4, 21), collectBy: at(2027, 1, 8, 18), offers: [["sam", 80, at(2026, 12, 30, 8, 2)], ["ida", 65, at(2026, 12, 30, 20, 45)], ["tomas", 90, at(2026, 12, 31, 14, 20)], ["ana", 75, at(2027, 1, 1, 9, 33)]] },
   // An ordinary snapshot on a busy street: it keeps its background.
   { id: BIKE, name: "Folding bike", thing: "bike", by: "Alder Street Finds", seller: "noor", color: "yellow", note: "New tires. The bell is missing.", place: "12 Alder Street", floor: 60, hold: 200, listed: at(2026, 12, 29, 9, 30), opensAt: at(2027, 1, 5, 9), collectBy: at(2027, 1, 8, 18), offers: [["kit", 85, at(2026, 12, 29, 18, 12)], ["ana", 70, at(2026, 12, 31, 9, 44)], ["ida", 105, at(2027, 1, 1, 15, 3)]] },
 ];
@@ -60,6 +60,8 @@ export class SampleFiles implements Files {
   put(bytes: Uint8Array): Promise<Hex> { return this.own.put(bytes); }
   async get(d: Hex): Promise<Uint8Array | null> {
     const u = UPS.find((x) => digest(x) === d);
+    // The chat's sample puts up one more thing, without a photo.
+    if (d === keccak256(stringToHex("poster Tall lamp"))) return packPoster({ by: "Jun", note: "With a bulb.", place: "3 Mill Lane, 2nd floor", color: "lime", picture: null, image: null });
     if (!u) return this.own.get(d);
     const r = typeof document === "undefined" ? null : await fetch(`./things/${u.thing}.webp`).catch(() => null);
     return packPoster(poster(u, r?.ok ? new Uint8Array(await r.arrayBuffer()) : new Uint8Array([0])));
@@ -106,7 +108,7 @@ export const OPENS: Record<Stage, Opens> = {
   home: { at: "home" }, new: { at: "new" }, empty: { at: "home" }, gone: { at: "lot", id: 99 }, off: { at: "lot", id: CHAIR }, quiet: { at: "lot", id: 6 }, refused: guitar, short: guitar, noclock: guitar, done: guitar,
 };
 /** What the visitor offers in the stages after their tap. */
-export const YOURS = { amount: cash(255), salt: saltOf("you"), name: "You" } as const;
+export const YOURS = { amount: cash(255), salt: saltOf("you"), name: "Kim" } as const;
 const yours = (c: C) => c.as(PEOPLE.you).run(offerCall(GUITAR, commitOf(GUITAR, PEOPLE.you, YOURS), sealed[8] as Hex, cash(400), true));
 
 export const sample: Scenario<World, Stage> = {

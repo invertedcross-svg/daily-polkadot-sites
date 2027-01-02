@@ -3,7 +3,7 @@
 import { callOffCall, finishCall, gotItCall, noShowCall, objectCall, payBackCall, settleCall, takeBackCall, withdrawCall, type Full } from "../chain/bestoffer.ts";
 import type { Call } from "../chain/ports.ts";
 import { parseCash } from "../domain/cash.ts";
-import { ANSWER, WAIT, bestOf, missCost, moves, nudge, opener, tenth, type Seen } from "../domain/lot.ts";
+import { ANSWER, WAIT, bestOf, inOrder, missCost, moves, nudge, opener, tenth, type Seen } from "../domain/lot.ts";
 import type { Poster } from "../domain/poster.ts";
 import { NAME_MAX } from "../domain/seal.ts";
 import { count, money } from "../domain/say.ts";
@@ -74,7 +74,7 @@ export class LotPage {
     // The field is one element for good, so typing in it survives a redraw.
     this.deal.querySelector("[data-slot=sum]")?.replaceWith(this.field);
   }
-  private opening(): { kids: Kid; dark?: boolean } { return { kids: [el("p", { class: "sign" }, "Opening")], dark: true }; }
+  private opening(): { kids: Kid; dark?: boolean } { return { kids: [el("p", { class: "big" }, "$", el("i", {})), el("p", { class: "line" }, "Opening")], dark: true }; }
 
   // ---------------------------------------------------------------- what stands under the poster
 
@@ -111,13 +111,14 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
       el("p", { class: "terms" }, mine ? "You can change it until then." : ["Best offer gets it. Everyone puts in ", said(money(l.hold)), " and gets back what they don’t spend."]),
       mine ? quiet(`Take my ${money(l.hold)} back`, "takeback", () => this.ask(takeBackCall(f.id), "Take your offer back?", [["Comes back to you", cash(l.hold)]], "Take it back")) : null,
       this.about(f),
-      this.ctx.skip ? el("p", { class: "sample" }, "Not a real sale. ", quiet("See how it ends", "skip", () => this.ctx.skip!(World.opensFor(l.opensAt)))) : el("p", { class: "sample" }, quiet("Sell something", "sell", () => this.ctx.go({ at: "new" }))),
+      this.ctx.skip ? el("p", { class: "sample" }, "Not a real sale. ", quiet("See how it ends", "skip", () => this.ctx.skip!(World.opensFor(l.opensAt)))) : null,
     ];
   }
   private about(f: Full): Kid {
     const p = this.poster;
-    return p ? [p.note ? el("p", { class: "about", "data-content": true }, p.note) : null, el("p", { class: "about" }, "Collect at ", said(p.place || p.by), ".")] : el("p", { class: "about" }, this.looking ? "The photo is on its way." : "The photo is gone. Photos stay two weeks.");
+    return p ? [p.note ? el("p", { class: "about", "data-content": true }, p.note) : null, el("p", { class: "about" }, "Collect from ", el("button", { type: "button", class: "quiet", "data-key": "by", "data-content": true, onclick: () => this.stall(f) }, p.by), p.place ? [", ", said(p.place)] : null, ".")] : el("p", { class: "about" }, this.looking ? "The photo is on its way." : "The photo is gone. Photos stay two weeks.");
   }
+  private stall(f: Full): void { this.ctx.go({ at: "stall", who: f.lot.seller }); }
   private typed(): void {
     const f = this.full(), v = parseCash(this.field.value);
     if (f && v !== null) this.amount = v < f.lot.floor ? f.lot.floor : v > f.lot.hold ? f.lot.hold : v;
@@ -132,7 +133,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     if (!seen) return { dark: true, kids: [el("p", { class: "big" }, "$", el("i", {})), el("p", { class: "line" }, "Almost open"), el("p", { class: "terms" }, "It’s taking longer than usual. The offers open by themselves."), go("Look again", "look", () => void this.ctx.w.look())] };
     const b = seen[this.best(f, seen) - 1], stuck = seen.filter((s) => s.amount === null).length, unwritten = seen.some((s) => s.salt !== null && !offers[s.place - 1]!.open);
     const me = this.ctx.w.state.get().me, mine = offers.some((o) => o.who === me), back = b?.who === me ? l.hold - b.amount! : l.hold;
-    const pay = mine && back > 0n ? `Get my ${money(back)} back` : "Pay everyone back";
+    const pay = mine && back > 0n ? `Get my ${money(back)} back` : me === l.seller && b ? `Sell to ${this.plainWho(b, me)}` : "Finish the sale";
     return { dark: true, kids: [
       this.big(b?.amount ?? 0n),
       el("p", { class: "line" }, this.who(b, me), b?.who === me ? " have the best offer" : " has the best offer"),
@@ -148,12 +149,15 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
   private plainWho(s: Seen | undefined, me: string | null): string { return !s ? "Nobody" : s.who === me ? "You" : s.name || "Someone"; }
   private who(s: Seen | undefined, me: string | null): Kid { return s && s.who !== me && s.name ? said(s.name) : this.plainWho(s, me); }
   private big(n: bigint): HTMLElement { const t = money(n); return el("p", { class: "big", style: `--fit:${Math.min(1, 2.05 / Math.max(measure(t), 0.1)).toFixed(3)}` }, said(t)); }
+  /** For someone who didn’t get it: the seller’s other things. */
+  private others(f: Full): HTMLElement { return go("See what else they sell", "others", () => this.stall(f)); }
   private again(text = "Sell something", tap = () => this.ctx.go({ at: "new" })): HTMLElement { return go(text, "again", tap); }
 
   // ---------------------------------------------------------------- after the sale
 
   private after(f: Full, seen: readonly Seen[] | null, me: string | null, seller: boolean, mine: boolean, now: number, can: readonly string[]): { kids: Kid; dark?: boolean } {
     const { lot: l, id } = f, price = money(l.price), best = (seen ?? [])[l.best - 1], buyer = me === l.buyer;
+    const next = inOrder(seen ?? []).filter((s) => s.amount !== null && s.who !== l.buyer && s.name).at(-1);
     const rest = can.includes("payBack") ? go("Pay the rest back", "rest", () => this.ask(payBackCall(id), "Pay the rest back?", [["Next", "10 people"]], "Pay them back")) : null;
     const owed = this.ctx.w.state.get().owed;
     const fetch = owed > 0n ? go(`Fetch ${money(owed)}`, "fetch", () => this.ask(withdrawCall(), "Fetch your money?", [["Comes to you", cash(owed)]], "Fetch it")) : null;
@@ -167,9 +171,9 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     const never = () => go(`Get my ${price} back`, "never", () => this.ask(objectCall(id), "It was never handed over?", [["Comes back to you", cash(l.price)]], "Send it back"));
     if (l.state === "done") {
       if (buyer) kids.push(has(l.paid === l.price ? "Yours now" : "Back with you", ""), el("p", { class: "terms" }, l.paid === l.price ? "The seller has the money." : l.paid ? `${money(l.price - l.paid)} came back. ${money(l.paid)} went to the seller.` : `${price} came back.`));
-      else if (seller) kids.push(has(l.paid === l.price ? "Paid" : l.paid ? `${money(l.paid)} is yours` : "It went back", ""), el("p", { class: "terms" }, l.paid === l.price ? `${price} is with you.` : l.paid ? "They never came. It’s yours to sell again." : "They said it was never handed over."));
+      else if (seller) kids.push(has(l.paid === l.price ? "Paid" : l.paid ? `${money(l.paid)} is yours` : "It went back", ""), el("p", { class: "terms" }, l.paid === l.price ? `${price} is with you.` : [l.paid ? "They never came. " : "They said it was never handed over. ", next ? [said(next.name), ` was next, at ${money(next.amount!)}.`] : "It’s yours to sell again."]));
       else kids.push(has("Sold", ""), mine ? el("p", { class: "terms" }, `Your ${money(l.hold)} is back.`) : null);
-      return { dark: true, kids: [...kids, rest, fetch, seller && l.paid !== l.price ? this.again("Put it up again", () => this.ctx.again(l, this.poster)) : this.again()] };
+      return { dark: true, kids: [...kids, rest, fetch, seller && l.paid !== l.price ? this.again("Put it up again", () => this.ctx.again(l, this.poster)) : seller || buyer ? this.again() : this.others(f)] };
     }
     if (buyer) {
       kids.push(has(l.state === "missed" ? "Did you get it?" : l.hold > l.price ? `It’s yours, and ${money(l.hold - l.price)} is back` : "It’s yours", ""));
@@ -184,7 +188,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
     } else kids.push(has(this.who(best, me), " has it"), mine ? el("p", { class: "terms" }, `Your ${money(l.hold)} is back.`) : null);
     const finish = l.state === "missed" && seller ? `Take my ${money(missCost(l))}` : buyer ? `Get my ${money(l.state === "missed" ? l.price - missCost(l) : l.price)} back` : "Send the money on";
     if (can.includes("finish")) kids.push(go(finish, "finish", () => this.ask(finishCall(id), `${finish}?`, l.state === "missed" ? [["The seller", cash(missCost(l))], ["The buyer", cash(l.price - missCost(l))]] : [["The buyer", cash(l.price)]], finish)));
-    return { dark: true, kids: [...kids, rest, fetch, !buyer && !seller ? this.again() : null] };
+    return { dark: true, kids: [...kids, rest, fetch, !buyer && !seller ? this.others(f) : null] };
   }
 
   // ---------------------------------------------------------------- asking
@@ -195,7 +199,7 @@ const wide = Math.max(measure(this.field.value), 0.1), fits = Math.min(1, 1.9 / 
       let name = n;
       sheet.open({
         title: `${money(a)} for it?`,
-        rows: [[mine ? "You have put in" : "You put in now", cash(l.hold)], ["If yours is best", `${money(l.hold - a)} back`], ["If it isn’t", `${money(l.hold)} back`], ["If you win and never come", `${money(l.hold - (tenth(l) < a ? tenth(l) : a))} back`], ["Who can open it early", "Nobody"]],
+        rows: [[mine ? "You have put in" : "You put in now", cash(l.hold)], ["If yours is best", `${money(l.hold - a)} back`], ["If it isn’t", `${money(l.hold)} back`], ["If you win and go quiet", `${money(l.hold - (tenth(l) < a ? tenth(l) : a))} back`], ["Who else can open or take it", "Nobody, not even us"], ...(a === l.hold ? [["If someone offers the same", "The first one wins"] as const] : [])],
         field: { label: "Your name on it", value: name, max: NAME_MAX, set: (v) => { name = v; } },
         yes: mine ? "Change my offer" : "Seal my offer",
         call: async () => { await w.setName(name); return w.seal(f, a, name); },

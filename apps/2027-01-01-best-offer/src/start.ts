@@ -134,10 +134,9 @@ async function open(app: App, stage: Stage | null): Promise<void> {
     const v = w.state.get(), f = frame(), full = v.full;
     const busy = [v.selling, v.wanting].some((l) => (l?.length ?? 0) > 0);
     document.documentElement.style.setProperty("--u", `${f.u}px`);
-    const seller = full && full !== "gone" ? full.lot.seller : null;
     put(top,
       el("button", { type: "button", class: "home", "data-key": "home", onclick: () => { if (place.at !== "home") ctx.go(stage && !busy ? { at: "new" } : { at: "home" }); } }, "Best Offer"),
-      place.at === "lot" && seller && lots.poster ? el("button", { type: "button", class: "by", "data-key": "by", "data-content": true, onclick: () => ctx.go({ at: "stall", who: seller }) }, said(lots.poster.by)) : null);
+      (place.at === "lot" && full && full !== "gone") || place.at === "stall" ? el("button", { type: "button", class: "by", "data-key": "sell", onclick: () => ctx.go({ at: "new" }) }, "Sell something") : null);
     if (place.at === "lot") {
       if (!full || full === "gone") document.documentElement.style.setProperty("--bar", COLORS.lime);
       if (full === "gone") mount("gone", () => nothing("No such thing", "This link leads nowhere. Ask for it again.", go("Sell something", "again", () => ctx.go({ at: "new" }))));
